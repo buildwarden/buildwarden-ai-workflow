@@ -26,6 +26,7 @@ triggers:
     - .github/
     - budget/
     - cmd/
+    - docs/
     - internal/
     - native/
     - tools/

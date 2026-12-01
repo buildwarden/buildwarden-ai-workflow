@@ -34,6 +34,7 @@ itself changes a path its step covers.
 | [`.claude/agents/`](.claude/agents/) | `design`, `build`, `review`: one step each |
 | [`.claude/skills/`](.claude/skills/) | `scope`, `human`, `tick`, `native`: one kind of session each |
 | `native/` | the scripts a native machine's schedule runs |
+| [`docs/schedules.md`](docs/schedules.md) | the prompts of the cloud scheduled tasks |
 | [`loop-profile.yaml`](loop-profile.yaml) | this repository's own profile: its gates and the loop's authority paths |
 | `budget/` | the size budgets, as a test that `make test` runs and that logs the counts (`go test -v ./budget`) |
 | `tools/convert`, [`CUTOVER.md`](CUTOVER.md) | test code that turns the old loop's open items into items, once, and the steps of the cut-over; both are deleted after it |

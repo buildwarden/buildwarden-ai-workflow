@@ -21,12 +21,12 @@ var (
 	flagWF   = regexp.MustCompile(`\s-([a-z]+)\b`)
 )
 
-// TestTextNamesRealCommands: every wf command the rules, the agents and
-// the skills name exists, with the flags they give it; and every command
-// but the report is named by one of them.
+// TestTextNamesRealCommands: every wf command the rules, the agents, the
+// skills and the scheduled prompts name exists, with the flags they give it;
+// and every command but the report is named by one of them.
 func TestTextNamesRealCommands(t *testing.T) {
 	root := filepath.Join("..", "..")
-	files := []string{"LOOP.md", "DESIGN.md", "README.md", "AGENTS.md"}
+	files := []string{"LOOP.md", "DESIGN.md", "README.md", "AGENTS.md", "docs/schedules.md"}
 	for _, pattern := range []string{".claude/agents/*.md", ".claude/skills/*/SKILL.md"} {
 		found, err := filepath.Glob(filepath.Join(root, filepath.FromSlash(pattern)))
 		if err != nil || len(found) == 0 {

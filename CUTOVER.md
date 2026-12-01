@@ -5,10 +5,9 @@ rebuilt loop running. Each step is **done**, **Jeff's**, or a **product PR** to 
 
 ## Steps
 
-1. **Done.** The stage 3 branch: `wf`, the rules, agents, skills, native scripts and CI, the hooks
-   that record sessions, and the converter with its output (`tools/convert/testdata/new`).
-2. **Jeff.** Disable the old loop's two cloud scheduled tasks and both machines' native schedules:
-   `priority_confirmed: false` only pauses them. Nothing is in flight: every open item is held.
+1. **Done.** The stage 3 branch, with the converter's output in `tools/convert/testdata/new`.
+2. **Done, 2026-12-01.** The old loop's schedules are off (the table below): `priority_confirmed:
+   false` alone only pauses them. Nothing is in flight: every open item is held.
 3. **Jeff.** Review and merge the stage 3 pull request into `main`, with "Jeff's to decide" below.
 4. **Jeff, dry run** in a cloud session started in this repository at `main`: clone
    `buildwarden/buildwarden` and `buildwarden/buildwarden-relay` under `.dev/checkouts/`, push a
@@ -16,7 +15,7 @@ rebuilt loop running. Each step is **done**, **Jeff's**, or a **product PR** to 
    and a commit it made inside a clone, are in `buildwarden/buildwarden-sessions` and nowhere
    public. A push or a recording that fails stops the cut-over: where sessions start is re-decided.
 5. **Product PR 1: tier 1 stands alone.** The product's fast gate is `make lint`, which runs
-   `tools/tier1`, and `wf mark build` runs that gate.
+   `tools/tier1`, and `wf mark build` runs that gate. The old loop still builds after it.
    - `tools/tier1/go.mod`: drop the `replace` and the `require` of `tools/workflow`; move into
      `tools/tier1` what `rules/rules.go`, `coupling/coupling.go`, `coupling/frontmatter.go` and
      `diff/diff.go` import from `tools/workflow/check` (the profile parser, the trailers).
@@ -25,7 +24,6 @@ rebuilt loop running. Each step is **done**, **Jeff's**, or a **product PR** to 
      (ORCH-01, `coupling/checks.go:107`), `FrontMatter` (FLOW-02, `coupling/frontmatter.go`). The
      new loop adds no design to a product tree, so an item that changes
      `docs/development/bootstrap.md`, as PR #115 did, could otherwise never pass build.
-   - The old loop still builds and runs after this PR.
 6. **Product PR 2: the profile and the pointer.**
    - `docs/development/loop-profile.yaml` gains two keys (the lists are proposals to settle there):
 
@@ -63,14 +61,13 @@ rebuilt loop running. Each step is **done**, **Jeff's**, or a **product PR** to 
 
    Eight items arrive, each held by its old hold, with no mark and a brief that has only its
    problem. `wf-state-migration-step` is left out: the rebuilt `wf` has no migrate step.
-8. **Jeff.** On each native machine: remove the old schedule with the old installer, make a
-   dedicated clone of this repository, clone the product repositories `wf native -machine M -clones`
-   lists under `.dev/checkouts/`, then `native/install-macos.sh install` or
-   `native\install-windows.ps1 install`. Create one cloud scheduled task that runs `/tick` here.
+8. **Jeff.** Reinstate what the table below lists: on each native machine a dedicated clone of this
+   repository, the product clones `wf native -machine M -clones` lists under `.dev/checkouts/`, then
+   its installer; then the two cloud scheduled tasks, from `docs/schedules.md`.
 9. **Jeff.** Unpause, after steps 5 to 8: `paused: false` in `.dev/queue/config.yaml`, then
    `dist/wf commit -worker jeff -m "unpause" config.yaml`. `wf` takes that change from him alone.
 10. **Acceptance** (below).
-11. **Jeff.** File what the conversion does not carry, each as an item or not at all: the 9 open and
+11. **Jeff.** File what the conversion does not carry, each as an idea or not at all: the 9 open and
     11 deferred entries of the old `backlog/native-gaps.yaml`, and the 20 observations in the five
     groups of `backlog/observations.yaml` that are not queued. The old branch keeps both files.
 12. **Product PR 3**, after acceptance: delete `tools/workflow`, `.claude/agents` and the
@@ -81,12 +78,21 @@ rebuilt loop running. Each step is **done**, **Jeff's**, or a **product PR** to 
     this repository only. Here: delete this file and `tools/convert`, and the old keys from
     `internal/profile`. Archived designs (`docs/design/`) move to this repository in their own PR.
 
+## Disabled on 2026-12-01, and what replaces it
+
+| Disabled | By | It was | Replaced by |
+|---|---|---|---|
+| the old loop: `priority_confirmed: false` on the `workflow` branch of `buildwarden/buildwarden` | not recorded | running | nothing: that branch stays frozen |
+| cloud task "BuildWarden daily loop tick", `trig_01VwugphZAqMEy7SSH79SPEr` | Claude, in Jeff's session | 2:55am America/Los_Angeles, a persistent session | a new task based in this repository, with the tick prompt of `docs/schedules.md`; the old one is re-enabled only to roll back |
+| cloud task "BuildWarden morning summary", `trig_019JtGP4CX7YN4GqvLJQMaSt` | Jeff | 7:40am America/Los_Angeles, a fresh session, `claude-sonnet-5-5`, read-only, at most 6 lines or "Quiet night." | the same task with the summary prompt of `docs/schedules.md` (a draft): its own clones `buildwarden/buildwarden` and builds `wf` from `tools/workflow`. Jeff edits and enables it: it was made over the API, and no agent can update it |
+| macOS `macbook`: the launch agent `com.buildwarden.native-tick` | Jeff, who uninstalled it | 04:40 | `native/install-macos.sh install`, from this repository's clone there |
+| Windows desktop: the scheduled task "BuildWarden native tick" | Jeff | 04:10, then every 6 hours | `native\install-windows.ps1 install`, from this repository's clone there, the old task removed |
+
 ## Acceptance
 
-Program phase P1's done-when: one item in `buildwarden/buildwarden` and one in
-`buildwarden/buildwarden-relay` complete from the new queue: `fix` items filed with the `scope`
-skill, built, reviewed and published by scheduled ticks, merged by Jeff, closed by `wf merge`. On
-the way, each of these is seen once:
+P1's done-when: one item in `buildwarden/buildwarden` and one in `buildwarden/buildwarden-relay`
+complete from the new queue: fixes scoped with the `scope` skill, built, reviewed and published by
+scheduled ticks, merged by Jeff, closed by `wf merge`. Seen once on the way:
 
 - a session started here is recorded in `buildwarden/buildwarden-sessions`;
 - the product item names a native host: its machine's scheduled run validates it and commits
@@ -107,14 +113,8 @@ the way, each of these is seen once:
 
 ## Jeff's to decide
 
-Before step 3, each one setting or one rule (`DESIGN.md`, "Provisional"):
-
-- the state on an orphan branch `queue` here; `fix` or `note` findings, a `fix` blocking until fixed
-  or accepted; the in-progress cap plus `after:` in place of the collision machinery;
-- program items as ordinary items, `merge: loop` on each product repository's
-  `program/componentization` and `merge: jeff` on this repository's; no umbrella test, sync PR,
-  development tag or program record, and the ten-point merge gate as one bullet of `LOOP.md`;
-- the final design review as triggers: raised by an agent's word or by the profile's paths, a kind
-  reviewed once, a fail reopening the design and then the build; and a host run again, at the same
-  head, once build passes after its fail;
-- the trigger and `native.unaffected` lists of step 6, and who merges on each trunk in step 7.
+Before step 3, what `DESIGN.md` lists under "Provisional": among them the finding classes, the
+in-progress cap in place of the collision machinery, program items as ordinary items (`merge: loop`
+on each product repository's `program/componentization`, `merge: jeff` on this repository's, the
+ten-point merge gate as one bullet of `LOOP.md`), the review triggers, and the choices of the
+2026-12-01 amendments. At their steps: step 6's two lists, and who merges on each trunk in step 7.

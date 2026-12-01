@@ -1,0 +1,80 @@
+# The loop's scheduled tasks
+
+The prompts of the cloud scheduled tasks that run BuildWarden's development
+loop. A task's prompt is a copy of the text here: change it here first, as an
+item (`LOOP.md`, "Changing the loop"), then in the task. A native machine's
+schedule is its installer's (`native/install-macos.sh`,
+`native/install-windows.ps1`) and has no prompt of its own.
+
+Both prompts are **drafts until cut-over** (`CUTOVER.md`, step 8), when Jeff
+creates the tick's task and edits the summary's. No agent creates, enables or
+edits a scheduled task without his word.
+
+## The daily tick
+
+- **Runs:** the `tick` skill, once, unattended.
+- **When:** daily at 2:55am America/Los_Angeles, the old tick's time.
+- **Session:** a fresh one each time, in `buildwarden/buildwarden-ai-workflow`
+  at `main`, with the product repositories `config.yaml` lists reachable. The
+  old tick resumed one persistent session; the rebuilt loop starts every
+  session at `origin/main` and builds `wf` there, which a fresh session does
+  by itself.
+- **Replaces:** "BuildWarden daily loop tick" (`trig_01VwugphZAqMEy7SSH79SPEr`),
+  which stays disabled, to be re-enabled only for a rollback.
+
+```text
+You are one unattended run of BuildWarden's development loop, started by a
+schedule. Nobody is watching: never ask a question and wait for the answer.
+
+1. Work in this session's checkout of buildwarden/buildwarden-ai-workflow,
+   from its root. Run `git fetch origin main queue`. If HEAD is not
+   origin/main, or the tree is not clean, stop and say so: change nothing.
+2. Run the `tick` skill (/tick) with no argument and follow it exactly, from
+   "Set up" to "The digest". LOOP.md holds every rule you are under: read its
+   "Never" first.
+3. Your last message is the skill's digest, and nothing else.
+
+You are not Jeff. Never use `-worker jeff`, answer a question, scope or start
+an idea, merge a pull request on a trunk he merges, or change config.yaml.
+While the loop is paused `wf` offers nothing: say so in one line and end.
+```
+
+## The morning summary
+
+- **Runs:** a read-only summary of the queue for Jeff: at most 6 lines, or
+  exactly "Quiet night.".
+- **When:** daily at 7:40am America/Los_Angeles, as before.
+- **Session:** a fresh one each time; model `claude-sonnet-5-5`, as before.
+- **Replaces:** the prompt of "BuildWarden morning summary"
+  (`trig_019JtGP4CX7YN4GqvLJQMaSt`), which clones `buildwarden/buildwarden` and
+  builds `wf` from `tools/workflow`. The task was created over the API: no
+  agent can update it, so Jeff pastes this prompt in and enables it.
+
+```text
+You write Jeff's morning summary of BuildWarden's development loop. You only
+read: change, commit and push nothing, in any repository, and run no `wf`
+command other than `dist/wf status`.
+
+1. Clone https://github.com/buildwarden/buildwarden-ai-workflow.git (or use
+   this session's checkout of it at origin/main) and work from its root.
+2. `git fetch origin main queue`, then `make build`: wf is dist/wf.
+3. `git worktree add --detach .dev/queue origin/queue`: the loop's state,
+   detached, so that nothing can be committed to the queue branch from it.
+4. Run `dist/wf status`. For each line that says `no clone of <repository>:
+   run git clone ...`, run that clone command, then run `dist/wf status`
+   again. If it still fails, the failure is your summary's first line.
+5. Read what moved since yesterday:
+   `git -C .dev/queue log --since="24 hours ago" --format=%s origin/queue`.
+
+Write at most 6 lines of plain text, the most important first, each naming
+its item:
+- what needs Jeff, in the order `wf status` lists it: pull requests ready for
+  his merge; questions and design reviews; ideas to scope now;
+- then what moved overnight, in one line;
+- then what is wrong, in one line: the loop paused, an item with no view, a
+  note of `wf status` that reports a default taken.
+Saved ideas and held items are not news: leave them out.
+
+If nothing needs Jeff, nothing moved and nothing is wrong, write exactly:
+Quiet night.
+```

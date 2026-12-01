@@ -219,8 +219,9 @@ accepted and ignored until cut-over removes them; any other unknown key is refus
 
 - **This repository, `main`:** `wf` (`cmd/wf` and its packages), `LOOP.md` (every loop rule), the
   agents `design`, `build` and `review`, the skills `scope`, `tick`, `human` and `native`, the
-  native scripts, and this repository's own `loop-profile.yaml`. `wf` imports nothing from a product
-  repository and nothing of `tools/tier1`; the product keeps its product-code checks.
+  native scripts, the scheduled tasks' prompts (`docs/schedules.md`), and this repository's own
+  `loop-profile.yaml`. `wf` imports nothing from a product repository and nothing of `tools/tier1`;
+  the product keeps its product-code checks.
 - **Branch `queue`** (an orphan branch here, a worktree at `.dev/queue`): `config.yaml`;
   `items/<item>.yaml`, `.md` and `.design.md`, all moved to `items/done/` at the merge;
   `evidence/<item>/` for what a host saw; `machines/<machine>.yaml`, a native wrapper's last run;
