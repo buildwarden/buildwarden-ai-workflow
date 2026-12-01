@@ -214,6 +214,28 @@ func TestLoadAndSave(t *testing.T) {
 	}
 }
 
+// idea leaves of the item what an idea has: its name, title and priority.
+func idea(it *Item) { *it = Item{Name: it.Name, Title: it.Title, Priority: it.Priority} }
+
+// TestAnIdeaIsItsTitle: an idea's file holds its name, title and priority and
+// nothing else, and reads back as written; so do blocks and red_main.
+func TestAnIdeaIsItsTitle(t *testing.T) {
+	it := &Item{Name: "relay-log", Title: "The relay truncates its log", Priority: 14}
+	data, err := it.Bytes()
+	want := "item: relay-log\ntitle: The relay truncates its log\npriority: 14\n"
+	if err != nil || string(data) != want {
+		t.Fatalf("an idea is written as %q, %v; want %q", data, err, want)
+	}
+	text := want + "blocks: relay-exit-code\nred_main:\n  code: 4\n  tests: 20\n"
+	back, err := Parse("relay-log.yaml", []byte(text))
+	if err != nil || back.Blocks != "relay-exit-code" || *back.RedMain != (RedMain{4, 20}) {
+		t.Fatalf("blocks and red_main were read as %+v, %v", back, err)
+	}
+	if data, _ = back.Bytes(); string(data) != text {
+		t.Errorf("blocks and red_main are written as %q; want %q", data, text)
+	}
+}
+
 // TestValidate: one refusal for each shape API.md lists, and nothing else
 // refused: every case changes the valid example in one place.
 func TestValidate(t *testing.T) {
@@ -332,6 +354,28 @@ func TestValidate(t *testing.T) {
 			it.Findings[0].Closed = Accepted
 			it.Findings[0].ClosedBy = Jeff
 		}, ""},
+		// An idea is a name and a title; a fix for a red trunk has work and
+		// its estimate, and neither a kind nor a brief.
+		{"an idea", idea, ""},
+		{"an idea that blocks an item", func(it *Item) { idea(it); it.Blocks = "other" }, ""},
+		{"an idea that blocks itself", func(it *Item) { idea(it); it.Blocks = it.Name },
+			"name one other item"},
+		{"blocks that is no name", func(it *Item) { it.Blocks = "Not A Name" },
+			"name one other item"},
+		{"an idea with work", func(it *Item) { w := it.Work[:1]; idea(it); it.Work = w },
+			"an idea is a title"},
+		{"a problem and no kind", func(it *Item) { it.Kind = "" }, "write one of fix, scoped"},
+		{"a fix for a red trunk", func(it *Item) {
+			w := it.Work[:1]
+			idea(it)
+			it.Work, it.RedMain = w, &RedMain{Code: 4, Tests: 20}
+		}, ""},
+		{"a fix for a red trunk with no work", func(it *Item) {
+			idea(it)
+			it.RedMain = &RedMain{}
+		}, "no work entry"},
+		{"a negative estimate", func(it *Item) { it.RedMain = &RedMain{Code: -1} },
+			"give two counts"},
 	}
 	for _, c := range cases {
 		it := parseExample(t)

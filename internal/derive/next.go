@@ -2,6 +2,7 @@ package derive
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 	"time"
 
@@ -26,7 +27,7 @@ type Offer struct {
 // everything passed over the reason, one line each.
 //
 // items are the open items in priority order, each with its view. merged
-// reports whether an item named in an after: has merged. takes reports
+// reports whether an item has merged. takes reports
 // whether the worker's machine lists every repository of the item; only a
 // host worker is asked.
 func Next(items []*item.Item, views map[string]*View, lim Limits, worker string,
@@ -50,7 +51,8 @@ func Next(items []*item.Item, views map[string]*View, lim Limits, worker string,
 	for _, it := range items {
 		v := views[it.Name]
 		full := lim.InProgress > 0 && started >= lim.InProgress
-		if why := passedOver(it, v, kind, full, merged, takes); why != "" {
+		waits := waiting(it, items, merged)
+		if why := passedOver(it, v, kind, full, waits, takes); why != "" {
 			idle = append(idle, it.Name+": "+why)
 			continue
 		}
@@ -86,12 +88,24 @@ func does(kind string, s Step) bool {
 	return s.Who == kind || kind == Jeff && s.Name == item.Design
 }
 
+// waiting is the items the item is after that have not merged: those its
+// after: names, and each open item whose blocks: names it.
+func waiting(it *item.Item, items []*item.Item, merged func(string) bool) []string {
+	waits := slices.DeleteFunc(slices.Clone(it.After), merged)
+	for _, other := range items {
+		if other.Blocks == it.Name {
+			waits = append(waits, other.Name)
+		}
+	}
+	return waits
+}
+
 // passedOver is why nothing of the item is offered to a worker of the kind,
 // "" when its steps are to be looked at. full says that the limit of items
 // in progress is reached, which keeps a queued item queued for every worker
 // but Jeff: the limit bounds unattended work, and a sitting is his choice.
-func passedOver(it *item.Item, v *View, kind string, full bool,
-	merged func(string) bool, takes func(*item.Item) bool,
+func passedOver(it *item.Item, v *View, kind string, full bool, waits []string,
+	takes func(*item.Item) bool,
 ) string {
 	if v == nil {
 		return "it has no view, so nothing of it is offered"
@@ -103,10 +117,8 @@ func passedOver(it *item.Item, v *View, kind string, full bool,
 	if !mine {
 		return fmt.Sprintf("%s, with no step for %s", v.State, kind)
 	}
-	for _, a := range it.After {
-		if !merged(a) {
-			return "it is after " + a + ", which has not merged"
-		}
+	if len(waits) > 0 {
+		return "it is after " + waits[0] + ", which has not merged"
 	}
 	if strings.HasPrefix(kind, "host:") && !takes(it) {
 		return "this machine does not list every repository of the item " +

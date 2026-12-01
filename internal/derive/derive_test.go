@@ -4,6 +4,7 @@ package derive_test
 
 import (
 	"errors"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -18,6 +19,7 @@ type fake struct {
 	heads   map[string]string
 	changed map[string][]string // by commit: the own delta from it to the head
 	prs     map[string]derive.PR
+	past    string // how a red-trunk fix passes its limit; "": it is within it
 	failing string
 	asked   int
 }
@@ -45,6 +47,8 @@ func (f *fake) Reaches(_ item.Work, _ string, paths []string) ([]string, bool, e
 func (f *fake) PR(k item.Work) (derive.PR, error) { return f.prs[k.Repository], f.err("PR") }
 
 func (f *fake) MergeBy(item.Work) (string, error) { return derive.Jeff, f.err("MergeBy") }
+
+func (f *fake) Past(*item.Item) (string, error) { return f.past, f.err("Past") }
 
 var when = time.Date(2026, 12, 1, 12, 0, 0, 0, time.UTC)
 
@@ -177,11 +181,116 @@ func TestCorners(t *testing.T) {
 			has(t, c.name+": what is missing", v.Missing, c.missing)
 		}
 		if c.jeff == "" && len(v.Jeff) != 0 {
-			t.Errorf("%s: Jeff's list is %q", c.name, v.Jeff)
+			t.Errorf("%s: Jeff's list is %q", c.name, jeffs(v))
 		}
 		if c.jeff != "" {
-			has(t, c.name+": Jeff's list", v.Jeff, c.jeff)
+			has(t, c.name+": Jeff's list", jeffs(v), c.jeff)
 		}
+	}
+}
+
+// TestIdeas: an item with no brief is an idea. Nothing is owed on it, it is
+// not PR ready, and it is Jeff's to scope: when he chooses, or urgently when
+// it blocks an item. The one item built with no brief is a fix for a red
+// trunk, and only while its branches are within the limit.
+func TestIdeas(t *testing.T) {
+	idea := func(it *item.Item, _ *fake) {
+		*it = item.Item{Name: it.Name, Title: "The relay\ntruncates its log", Priority: 3}
+	}
+	redMain := func(it *item.Item, _ *fake) {
+		it.Kind, it.Brief, it.RedMain = "", item.Brief{}, &item.RedMain{Code: 4, Tests: 20}
+	}
+	cases := []struct {
+		name   string
+		change func(*item.Item, *fake)
+		state  derive.State
+		owed   string
+		jeff   derive.Need
+		asked  bool // whether the World is consulted
+	}{
+		{"an idea", idea, derive.Idea, "",
+			derive.Need{Group: derive.Saved, Text: "an idea to scope: The relay truncates its log"},
+			false},
+		{"an idea that blocks an item", func(it *item.Item, f *fake) {
+			idea(it, f)
+			it.Blocks = "other"
+		}, derive.Idea, "", derive.Need{Group: derive.Urgent,
+			Text: "an idea that blocks other, to scope: The relay truncates its log"}, false},
+		// A hold on an idea changes nothing: it waits for scoping as it did.
+		{"an idea on hold", func(it *item.Item, f *fake) {
+			idea(it, f)
+			it.Ask(item.Question{Blocks: item.All, Resumes: "later", Text: "Hold", By: item.Jeff,
+				AskedAt: when})
+		}, derive.Idea, "", derive.Need{Group: derive.Saved,
+			Text: "an idea to scope: The relay truncates its log"}, false},
+		{"a fix for a red trunk, within its limit", redMain, derive.PRReady, "merge",
+			derive.Need{Group: derive.Finish, Text: "merge: buildwarden/buildwarden#7 into main"},
+			true},
+		{"a fix for a red trunk, past its limit", func(it *item.Item, f *fake) {
+			redMain(it, f)
+			f.past = "its branch changes 21 lines outside tests"
+		}, derive.Idea, "", derive.Need{Group: derive.Urgent, Text: "a fix for a red trunk, " +
+			"past its limit, to scope: its branch changes 21 lines outside tests"}, true},
+		// Jeff scoped it: the limit binds a fix built without his check-in only.
+		{"a fix for a red trunk that Jeff has scoped", func(it *item.Item, f *fake) {
+			it.RedMain, f.past = &item.RedMain{Code: 4, Tests: 20}, "its branch changes 400 lines"
+			f.failing = "Past"
+		}, derive.PRReady, "merge",
+			derive.Need{Group: derive.Finish, Text: "merge: buildwarden/buildwarden#7 into main"},
+			true},
+	}
+	for _, c := range cases {
+		it, f := passed()
+		c.change(it, f)
+		v := derivePure(t, it, f)
+		if v.State != c.state || owedLine(v) != c.owed || v.Ready != (c.state == derive.PRReady) {
+			t.Errorf("%s: want %s, owed [%s]; got %s, owed [%s], ready %v", c.name, c.state,
+				c.owed, v.State, owedLine(v), v.Ready)
+		}
+		if len(v.Jeff) != 1 || v.Jeff[0] != c.jeff {
+			t.Errorf("%s: Jeff's list is %+v, want only %+v", c.name, v.Jeff, c.jeff)
+		}
+		if c.asked != (f.asked > 0) {
+			t.Errorf("%s: the World was asked %d questions", c.name, f.asked)
+		}
+	}
+	// Jeff merged a fix that is past its limit: it is merged work, not an
+	// idea, and the merge is recorded like any other.
+	it, f := passed()
+	redMain(it, f)
+	f.past, f.prs[product] = "its branch changes 21 lines", derive.PR{Head: "h1", Merged: true}
+	if v := derivePure(t, it, f); v.State != derive.Working || owedLine(v) != "merge" {
+		t.Errorf("a merged fix past its limit: %s, owed [%s]", v.State, owedLine(v))
+	}
+}
+
+// TestJeffsListIsGrouped: what is Jeff's falls in the group of a sitting's
+// agenda it belongs to: a merge finishes work in flight; a question, a design
+// review and a design that is his are a round with him; a hold is saved for
+// when he chooses.
+func TestJeffsListIsGrouped(t *testing.T) {
+	it, f := passed()
+	it.Kind = item.Scoped
+	it.Ask(item.Question{Blocks: item.Merge, Text: "Wait?", By: "cloud/s", AskedAt: when})
+	want := []derive.Need{{Group: derive.FollowUp, Text: "q1 (blocks merge): Wait?"},
+		{Group: derive.FollowUp, Text: "design: a scoped item starts with its design; the " +
+			"brief has no use_cases, and only a sitting with Jeff writes the brief"}}
+	if v := derivePure(t, it, f); !slices.Equal(v.Jeff, want) {
+		t.Errorf("a question and a design that is Jeff's: %+v", v.Jeff)
+	}
+	it, f = passed()
+	it.Triggers = []item.Trigger{{Kind: "seam", Why: "w", By: "wf", RaisedAt: when}}
+	it.Ask(item.Question{Blocks: item.All, Resumes: "later", Text: "Hold", By: item.Jeff,
+		AskedAt: when})
+	want = []derive.Need{{Group: derive.Saved, Text: "q1 (a hold, resumes later): Hold"}}
+	if v := derivePure(t, it, f); !slices.Equal(v.Jeff, want) {
+		t.Errorf("a hold: %+v", v.Jeff)
+	}
+	it.Questions = nil
+	want = []derive.Need{{Group: derive.FollowUp,
+		Text: "design-review: the final design review, for seam (w)"}}
+	if v := derivePure(t, it, f); !slices.Equal(v.Jeff, want) {
+		t.Errorf("a design review: %+v", v.Jeff)
 	}
 }
 
@@ -201,10 +310,13 @@ func TestAMergedItemAsksNothing(t *testing.T) {
 // TestTheWorldsErrorIsReturned: derive guesses nothing when a question to
 // the World fails; the error names the item.
 func TestTheWorldsErrorIsReturned(t *testing.T) {
-	for _, method := range []string{"Head", "PR", "Reaches", "OwnDelta", "MergeBy"} {
+	for _, method := range []string{"Head", "PR", "Reaches", "OwnDelta", "MergeBy", "Past"} {
 		it, f := passed()
 		if method == "OwnDelta" {
 			f.heads[product] = "h2"
+		}
+		if method == "Past" {
+			it.Kind, it.Brief, it.RedMain = "", item.Brief{}, &item.RedMain{}
 		}
 		f.failing = method
 		v, err := derive.Derive(it, f)

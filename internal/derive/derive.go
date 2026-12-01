@@ -29,6 +29,9 @@ type World interface {
 	PR(w item.Work) (PR, error)
 	// MergeBy is who merges into the entry's trunk: "jeff" or "cloud".
 	MergeBy(w item.Work) (string, error)
+	// Past is how the branches of a fix for a red trunk pass config.yaml's
+	// limit on the lines such a fix changes, "" while they are within it.
+	Past(it *item.Item) (string, error)
 }
 
 // PR is a pull request as GitHub reports it. CI is green, red or pending.
@@ -72,12 +75,28 @@ type State string
 // The states, in the order rule 4 tries them.
 const (
 	Merged    State = "merged"
+	Idea      State = "idea"
 	Held      State = "held"
 	Queued    State = "queued"
 	PRReady   State = "pr-ready"
 	Working   State = "working"
 	NeedsHost State = "needs-host"
 	NeedsJeff State = "needs-jeff"
+)
+
+// Need is one thing that is Jeff's, in the group of a sitting's agenda it
+// belongs to (LOOP.md, "A sitting's agenda").
+type Need struct {
+	Group int
+	Text  string
+}
+
+// The agenda's groups, in its order: the first three are what Jeff must do.
+const (
+	Finish   = iota + 1 // only he can finish work in flight: a merge
+	FollowUp            // work past scoping needs a round with him
+	Urgent              // an idea to scope now, to unblock work
+	Saved               // as he chooses: an idea or a held item to scope
 )
 
 // View is everything derived about one item.
@@ -94,7 +113,7 @@ type View struct {
 	Ready   bool
 	Missing []string
 	// Jeff is each thing that is Jeff's; Notes, each default taken.
-	Jeff  []string
+	Jeff  []Need
 	Notes []string
 }
 
@@ -118,7 +137,7 @@ type deriving struct {
 	// fails: step → its latest mark is a fail that stands, with no build pass
 	// after it.
 	fails map[string]bool
-	view    *View
+	view  *View
 }
 
 // Derive computes the item's view. An error is the World's; the rules
@@ -134,6 +153,11 @@ func Derive(it *item.Item, w World) (*View, error) {
 	if err := d.read(); err != nil {
 		return nil, fmt.Errorf("item %s: %w", it.Name, err)
 	}
+	if idea, err := d.idea(); err != nil {
+		return nil, fmt.Errorf("item %s: %w", it.Name, err)
+	} else if idea {
+		return d.view, nil
+	}
 	if err := d.judge(); err != nil {
 		return nil, fmt.Errorf("item %s: %w", it.Name, err)
 	}
@@ -145,6 +169,34 @@ func Derive(it *item.Item, w World) (*View, error) {
 	d.view.Owed = owed
 	d.state()
 	return d.view, nil
+}
+
+// idea is rule 2.2: it reports whether the item awaits Jeff's scoping, having
+// no brief and being no fix for a red trunk within its limit. Nothing is
+// owed on an idea. It is Jeff's: urgent when it blocks an item or is such a
+// fix, otherwise saved for when he chooses. An item whose every pull request
+// has merged is past scoping, whatever it lacks.
+func (d *deriving) idea() (bool, error) {
+	switch it := d.it; {
+	case it.Brief.Problem != "" || d.allSettled():
+		return false, nil
+	case it.RedMain != nil:
+		past, err := d.w.Past(it)
+		if err != nil || past == "" {
+			return false, err
+		}
+		d.need(Urgent, "a fix for a red trunk, past its limit, to scope: "+past)
+	case it.Blocks != "":
+		d.need(Urgent, "an idea that blocks "+it.Blocks+", to scope: "+oneLine(it.Title))
+	default:
+		d.need(Saved, "an idea to scope: "+oneLine(it.Title))
+	}
+	d.view.State = Idea
+	return true, nil
+}
+
+func (d *deriving) need(group int, text string) {
+	d.view.Jeff = append(d.view.Jeff, Need{group, text})
 }
 
 // read asks the World for each entry's head and pull request, and for each
@@ -578,20 +630,19 @@ func (e entry) lacks() string {
 }
 
 // jeffs lists each thing that is Jeff's, whatever the item's state: every
-// open question, and beside it (state adds them) the review and the merges
-// that are owed to him.
+// open question (a hold is his to end when he chooses), and beside it (state
+// adds them) the review and the merges that are owed to him.
 func (d *deriving) jeffs() {
 	for i := range d.it.Questions {
 		q := &d.it.Questions[i]
 		if !q.Open() {
 			continue
 		}
-		what := "blocks " + q.Blocks
+		group, what := FollowUp, "blocks "+q.Blocks
 		if q.Resumes != "" {
-			what = "a hold, resumes " + q.Resumes
+			group, what = Saved, "a hold, resumes "+q.Resumes
 		}
-		d.view.Jeff = append(d.view.Jeff, fmt.Sprintf("%s (%s): %s", q.ID, what,
-			oneLine(q.Text)))
+		d.need(group, fmt.Sprintf("%s (%s): %s", q.ID, what, oneLine(q.Text)))
 	}
 }
 
@@ -604,8 +655,12 @@ func (d *deriving) state() {
 		})
 	}
 	for _, s := range v.Owed {
-		if s.Who == Jeff && s.Blocked == "" {
-			v.Jeff = append(v.Jeff, s.Name+": "+s.Why)
+		switch {
+		case s.Who != Jeff || s.Blocked != "":
+		case s.Name == item.Merge:
+			d.need(Finish, s.Name+": "+s.Why)
+		default:
+			d.need(FollowUp, s.Name+": "+s.Why)
 		}
 	}
 	pending := slices.ContainsFunc(d.entries, func(e entry) bool {
@@ -625,8 +680,8 @@ func (d *deriving) state() {
 	default:
 		v.State = NeedsJeff
 		if len(v.Jeff) == 0 {
-			v.Jeff = append(v.Jeff, "stuck: no step can start and nothing is asked "+
-				"of you, yet it is not PR ready: "+strings.Join(v.Missing, "; "))
+			d.need(FollowUp, "stuck: no step can start and nothing is asked of you, "+
+				"yet it is not PR ready: "+strings.Join(v.Missing, "; "))
 		}
 	}
 }

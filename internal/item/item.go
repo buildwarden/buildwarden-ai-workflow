@@ -69,21 +69,33 @@ func Session(worker string) string {
 // Heads names one commit per repository.
 type Heads map[string]string
 
-// Item is one item file.
+// Item is one item file. One with no brief is an idea: a title that awaits
+// Jeff's scoping, which writes its kind, its brief and its work. Blocks
+// names an item that waits for this one to merge, as if it were after it.
 type Item struct {
 	Name      string     `yaml:"item"`
 	Title     string     `yaml:"title"`
-	Kind      string     `yaml:"kind"`
+	Kind      string     `yaml:"kind,omitempty"`
 	Priority  int        `yaml:"priority"`
 	After     []string   `yaml:"after,omitempty"`
-	Brief     Brief      `yaml:"brief"`
-	Work      []Work     `yaml:"work"`
+	Blocks    string     `yaml:"blocks,omitempty"`
+	Brief     Brief      `yaml:"brief,omitempty"`
+	RedMain   *RedMain   `yaml:"red_main,omitempty"`
+	Work      []Work     `yaml:"work,omitempty"`
 	Hosts     []string   `yaml:"hosts,omitempty"`
 	Triggers  []Trigger  `yaml:"triggers,omitempty"`
 	Questions []Question `yaml:"questions,omitempty"`
 	Findings  []Finding  `yaml:"findings,omitempty"`
 	Marks     []Mark     `yaml:"marks,omitempty"`
 	Leases    []Lease    `yaml:"leases,omitempty"`
+}
+
+// RedMain is on a fix for a red trunk (its CI is failing), the one item
+// built with no brief: the filing agent's estimate of the lines it changes,
+// outside tests and in them.
+type RedMain struct {
+	Code  int `yaml:"code"`
+	Tests int `yaml:"tests"`
 }
 
 // Brief is the scoping conversation's one durable output. A fix item needs

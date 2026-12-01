@@ -228,6 +228,13 @@ func TestConfig(t *testing.T) {
 		c.Lease("host:qemu-any/macbook.r1") != time.Hour {
 		t.Error("config.yaml's limits and lease lengths are not used")
 	}
+	if got := c.RedMainLimits(); got != (RedMain{10, 50, 20, 100}) {
+		t.Errorf("the default red_main limits are %+v", got)
+	}
+	c.RedMain = RedMain{EstimateCode: 5, DiffTests: 60}
+	if got := c.RedMainLimits(); got != (RedMain{5, 50, 20, 60}) {
+		t.Errorf("red_main with two keys set is %+v", got)
+	}
 	for trunk, want := range map[string]string{"main": "jeff", "program/x": "cloud"} {
 		got, err := c.MergeBy(item.Work{Repository: "o/product", Trunk: trunk})
 		if err != nil || got != want {
@@ -268,6 +275,7 @@ func TestValidateConfig(t *testing.T) {
 machines:
   - {name: macbook, hosts: [qemu], repositories: [o/else]}
 limits: {run_steps: -1}
+red_main: {estimate_code: 3, estimate_tests: 9, diff_code: -2, diff_tests: 40}
 `)
 	s, err := Load(dir)
 	if err != nil {
@@ -277,7 +285,7 @@ limits: {run_steps: -1}
 	for _, want := range []string{`"product" is not <owner>/<name>`, "product has no trunks",
 		`merge is jeff or loop, not "anyone"`, "lists trunk main twice",
 		"o/specs is listed twice", `host "qemu" is not shaped`,
-		"machine macbook lists o/else", "limits.run_steps is -1"} {
+		"machine macbook lists o/else", "limits.run_steps is -1", "red_main.diff_code is -2"} {
 		if !strings.Contains(text, want) {
 			t.Errorf("Validate lacks %q in:\n%s", want, text)
 		}
@@ -305,7 +313,9 @@ func TestValidateItems(t *testing.T) {
 		Branch: "feat/hosts"})
 	untitled := newItem("untitled", 4)
 	untitled.Title = ""
-	dir := stateDir(t, after, trunk, hosts, untitled, newItem("fine", 5))
+	idea := &item.Item{Name: "idea", Title: "A title", Priority: 6, Blocks: "nowhere"}
+	blocker := &item.Item{Name: "blocker", Title: "A title", Priority: 7, Blocks: "fine"}
+	dir := stateDir(t, after, trunk, hosts, untitled, newItem("fine", 5), idea, blocker)
 	if err := newItem("old", 9).Save(filepath.Join(dir, "items", "old.yaml")); err != nil {
 		t.Fatal(err)
 	}
@@ -330,13 +340,14 @@ func TestValidateItems(t *testing.T) {
 		"items/hosts.yaml: no machine serving host macos-vz (macbook) lists every " +
 			"repository of the item (o/product, o/specs)",
 		"items/untitled.yaml: ",
+		"items/idea.yaml: blocks names nowhere, which is no item",
 	} {
 		if !strings.Contains(text, want) {
 			t.Errorf("Validate lacks %q in:\n%s", want, text)
 		}
 	}
 	for _, not := range []string{"names old", "names fine", "host qemu-any",
-		"items/fine.yaml"} {
+		"items/fine.yaml", "items/blocker.yaml"} {
 		if strings.Contains(text, not) {
 			t.Errorf("Validate refuses %q:\n%s", not, text)
 		}

@@ -1,17 +1,16 @@
 # LOOP.md
 
-The rules of BuildWarden's AI development loop. Every rule has one home, here.
+The rules of BuildWarden's AI development loop, each in one place: here.
 [`DESIGN.md`](DESIGN.md) gives the item file, the derivation and the
 configuration. The agents and skills under `.claude/` are procedure: where one
 disagrees with this file, this file wins and the other is fixed. Where this
-file and what `wf` checks disagree, `wf` wins for the run and the difference is
-reported to Jeff.
+file and what `wf` checks disagree, `wf` wins for the run and Jeff is told.
 
 Jeff is the owner: the human every gate below names. A product repository's
-standards (its `AGENTS.md` and what that points to) are its own, and bind its
-code, tests and documents: the loop follows them in that repository's worktree
-and does not restate them. What a product's files say about designing,
-queueing, reviewing or merging work is not among them: this file is all of it.
+standards (its `AGENTS.md` and what that points to) bind its code, tests and
+documents: the loop follows them in its worktree and does not restate them.
+What its files say about designing, queueing, reviewing or merging work is not
+among them: this file is all of that.
 
 ## Never
 
@@ -19,13 +18,13 @@ No agent, attended or not:
 
 - pushes a trunk or a program trunk, force-pushes, rewrites history that is on
   a remote, deletes a remote branch, or creates, moves or deletes a tag;
-- merges a pull request, except through `wf merge` on a trunk `config.yaml`
-  gives `merge: loop`; approves one, enables auto-merge, or changes a branch's
-  protection or rulesets;
+- merges a pull request, except by `wf merge` on a `merge: loop` trunk;
+  approves one, enables auto-merge or changes branch protection or rulesets;
 - pushes the state branch `queue` other than through `wf`;
 - uses `-worker jeff` unless Jeff is in the conversation and said so, or
   answers, accepts or reviews anything in his name;
-- changes an item's `kind` or priority, or `config.yaml`, without his word;
+- scopes or starts an idea, or changes an item's brief, `kind` or priority, or
+  `config.yaml`, without his word;
 - edits `LOOP.md`, `.claude/` or `wf` anywhere but on an item's branch in this
   repository ("Changing the loop");
 - builds on an assumption where "What goes to Jeff" says to ask;
@@ -37,7 +36,8 @@ An item is one file, `items/<item>.yaml`, on the state branch: a brief, one
 work entry per repository, the hosts it needs, questions, findings and
 append-only marks, "step S passed (or failed) at commit H". `wf` computes what
 is owed next, and the item's state, from the file, the branch heads and GitHub
-every time it looks. Nobody edits a mark or decides that a step is done.
+every time it looks. Nobody edits a mark or decides that a step is done. The
+smallest item is build, review, merge: no step is added for a special case.
 
 | Step | Who | Its section |
 |---|---|---|
@@ -48,8 +48,6 @@ every time it looks. Nobody edits a mark or decides that a step is done.
 | `review` | a fresh `review` agent | "Review" |
 | `publish` | the tick | "PR ready, publish and merge" |
 | `merge` | Jeff, or the loop on a `merge: loop` trunk | the same |
-
-The smallest item is build, review, merge. No step is added for a special case.
 
 **A mark stands until the branch itself changes a path its step covers.** Build
 and review cover every path. A host covers every path the repository's profile
@@ -70,13 +68,27 @@ answer, which the next worker reads in the item.
 
 ## Intake
 
-Jeff says "fix it" or "scope it", and the item's `kind` records his word: `fix`
-or `scoped`. No agent and no classifier decides it for him, and only he changes
-it later. Before filing, the sitting looks for an open or finished item that
-already covers the request and tells him what it found.
+Anything, a feature or a fix, enters as an **idea**: an item that is only its
+title, one sentence or a phrase (`wf new`). An idea awaits scoping: nothing is
+owed on it and no worker is offered it.
 
-A `fix` item goes straight to build, with its problem line as its brief. A fix
-that needs a decision of his reaches him by "What goes to Jeff".
+- **Jeff, bringing something, chooses**: scope it now, or save it as an idea
+  for later. The sitting first names any open or done item that covers it.
+- **An agent that finds a problem outside its item captures it** as an idea,
+  with `blocks: <item>` when it blocks one: that item is then offered to no one
+  until the idea's item merges. An agent never scopes or starts an idea.
+- **Nothing is built without Jeff's check-in.** Scoping records his word for
+  the `kind`, `fix` or `scoped`, which only he changes later, and the brief.
+  For a fix it is the short end of the same conversation: a quick check-in on
+  the shape of the fix, kept as the brief's `problem`, and then build.
+
+**The one exception is a fix for a red trunk**, one whose CI is failing. An
+agent files it with its estimate of the lines it changes (`wf new -redmain`),
+and the loop builds it with no brief. `wf` refuses the filing unless the
+trunk's CI is red and the estimate is at most 10 lines of code and 50 of tests.
+While the branch changes more than 20 lines outside tests or 100 of tests, the
+build's pass is refused and the item is an idea that needs scoping now; the
+attempt stays on its branch. `config.yaml`'s `red_main` holds the four numbers.
 
 ## Scoping and the brief
 
@@ -85,24 +97,18 @@ answers from. The agent says what it understood, proposes and compares ("is
 this what you're envisioning? here are the pros and cons against two other
 ideas") until the problem, the use cases and the approaches are clear to both.
 
-Its one durable output is the **brief**, in the item file:
-
-- `problem`: what is wrong or missing, and for whom;
-- `use_cases`: what someone will do with it once it exists;
-- `out_of_scope`: what this item will not do;
-- `approach`: the approach chosen;
-- `alternatives`: each one turned down, with why.
-
-The brief is Jeff's. The design is held to it, and so are the build and the
-review. Changing it later is his edit, never an agent's.
+Its one durable output is the **brief**, in the item file: the `problem` (what
+is wrong or missing, and for whom), the `use_cases` (what someone will do with
+it), what is `out_of_scope`, the `approach` chosen and the `alternatives`, each
+turned down with why. The brief is Jeff's: the design, the build and the review
+are held to it, and changing it is his edit, never an agent's.
 
 ## Design
 
-A scoped item has one design text, `items/<item>.design.md`, beside the item
-file. It states decisions, not history: what will be built, the choices that
-bind the builder, what a user will see, the security note where a boundary is
-touched, and how it will be tested, natively where a host is named. Mechanism
-the builder can choose is left to the builder.
+A scoped item has one design text, `items/<item>.design.md`. It states
+decisions, not history: what will be built, the choices that bind the builder,
+what a user sees, the security note where a boundary is touched, and how it is
+tested, natively where a host is named. The builder chooses the mechanism.
 
 **Pair design.** Scoping and design are one attended sitting by default, like
 working with a junior colleague. While Jeff is present, a question is asked at
@@ -115,13 +121,11 @@ then owed to the `design` agent, which continues it by "Questions". Until the
 brief has its five parts the design is Jeff's alone: no agent writes a brief.
 
 A change to a seam puts its specification first: the item has a work entry in
-the specification's repository, and each entry that depends on it names it in
-`after`.
+the specification's repository, which each dependent entry names in `after`.
 
-`wf mark ITEM design pass` records the design when the brief has all five
-parts, the design text exists, and no question that blocks it is open or
-unapplied. Whoever marks it raises each trigger it knows of ("The final design
-review") in the same command. There is no plan step and no revision round.
+`wf mark ITEM design pass` is recorded when the brief has all five parts, the
+design text exists, and no question that blocks it is open or unapplied.
+Whoever marks it raises each trigger it knows of in the same command.
 
 ## Questions
 
@@ -134,8 +138,7 @@ and the agent does not pick an option to keep going. The agent finishes only
 what does not depend on the answer, commits it, and returns "waiting on q<N>".
 
 **A question that changes nothing later** (a name, a wording, a detail one
-section owns) is collected and asked once, at the end of the step. It blocks
-the step's mark all the same.
+section owns) is asked once, at the step's end, and still blocks its mark.
 
 **A stopped item notifies Jeff** at once: a push notification naming the item,
 the question and its options, and the item's line in `QUEUE.md`. It resumes on
@@ -151,9 +154,8 @@ it changes something a trigger names.
 ## What goes to Jeff
 
 The brief and the design bind the work; how the code carries them out is the
-builder's. When an agent finds the design wrong, silent or unworkable, or a
-fix needs more than the brief gives, the finding is **Jeff's** when resolving
-it would:
+builder's. When an agent finds the design wrong, silent or unworkable, or a fix
+needs more than its brief gives, it is **Jeff's** when resolving it would:
 
 1. change a file under a specification or conformance path, or a seam (the
    profile's `triggers.seam`);
@@ -163,8 +165,7 @@ it would:
    and the design does not name;
 4. change the design's security note or a security bound;
 5. reverse an option Jeff chose: the brief, an answer, a design review;
-6. change what an existing test of approved behaviour, or a native validation
-   case, expects.
+6. change what an existing test of approved behaviour or a native case expects.
 
 The agent changes none of these. It asks, by "Questions", giving what the
 design says, what it found and the options.
@@ -175,9 +176,21 @@ bounded retry and the line that reports it, a constant inside a mechanism, and
 a fix that makes a failure stop and say what failed and how to fix it are the
 agent's, with the reference text that documents them.
 
-Also Jeff's, always: a hold (`wf hold`) and its release; accepting a `fix`
-finding instead of fixing it; the question after three fails or a stall; the
-merge on a trunk he merges; `kind`, priority and `config.yaml`.
+Also Jeff's, always: scoping; a hold (`wf hold`) and its release; accepting a
+`fix` finding instead of fixing it; the question after three fails or a stall;
+the merge on a trunk he merges; the brief, `kind`, priority and `config.yaml`.
+
+## A sitting's agenda
+
+`wf status` lists what is Jeff's in the order a sitting takes it. He must:
+
+1. do what only he can to finish work in flight: merge the PRs that are ready;
+2. follow up work past scoping that met what its design did not foresee: an
+   open question, a design review owed or failed, a brief that is not whole;
+3. scope the ideas that hold work up: one that blocks an item, and a fix for a
+   red trunk that passed its limit.
+
+As he chooses: 4, scope and design an idea or a held item; 5, bring a new one.
 
 ## The final design review
 
@@ -192,10 +205,9 @@ Jeff reviews a design only on a fixed trigger:
 
 A trigger is raised three ways: by whoever marks the design; by `wf mark ITEM
 build pass`, for each kind whose paths (the profile's `triggers`) the branch
-changes, which also catches a `fix` item; and, after that, a departure reaches
-him as a question from the builder or a `fix` finding from the reviewer. Where
-a profile lists no paths for a kind, only an agent's word raises it, and `wf
-status` says so.
+changes, which also catches a `fix` item; after that, a departure reaches him
+as the builder's question or the reviewer's `fix` finding. Where a profile
+lists no paths for a kind, only an agent's word raises it; `wf status` says so.
 
 A trigger without his review owes him `design-review`, and build and publish
 wait for it. He reviews the design against the brief (for a `fix` item, the
@@ -216,8 +228,7 @@ same change, the trunk merged in, and a draft PR to the entry's trunk.
 - It applies every answered question before any other work, and fixes every
   open `fix` finding, closing each with `wf close-finding ... -fixed`. A
   finding it disputes, or whose fix is a question, it asks Jeff about.
-- It brings the trunk in by a merge, never a rebase, and pushes by "Pushing,
-  branches and cleanup".
+- It merges the trunk in, never rebases ("Pushing, branches and cleanup").
 
 `wf mark ITEM build pass` runs the profile's gates itself at the pushed heads
 (the fast gate, and the platform gate for each other system whose build-tagged
@@ -242,10 +253,9 @@ pushed head, in a clean worktree.
 
 ## Review
 
-The review is independent: a fresh agent the tick dispatches, never the agent
-that built, with no part of the builder's conversation. It comes last and is
-only ever valid on the final diff, since any change to the branch makes its
-mark stale.
+The review is independent: a fresh agent the tick dispatches, never the
+builder, with no part of the builder's conversation. It comes last and is only
+valid on the final diff: any change to the branch makes its mark stale.
 
 - **The first pass is full:** the whole diff of each entry against its trunk.
 - **Every later pass is the delta** since the last review's commits: every
@@ -261,8 +271,7 @@ mark stale.
   brief and the design built and tested.
 - **It applies the process test** when the diff touches this repository's
   authority paths ("Changing the loop").
-- **It fixes nothing.** It files findings and reports; it never approves,
-  merges or pushes.
+- **It fixes nothing**: it files findings and never approves, merges or pushes.
 
 The mark is a pass when no `fix` finding is open, a fail when it filed one.
 
@@ -274,14 +283,12 @@ what is wrong. The classes, on every pass:
 - **`fix`** blocks. It names its trigger: the input, state or sequence that
   reaches the defect in this diff. It stays open until the builder fixes it or
   Jeff accepts it (`wf close-finding ... -accepted -worker jeff`).
-- **`note`** blocks nothing and starts no work. It is listed in the PR
-  description.
+- **`note`** blocks nothing, starts no work, and goes in the PR description.
 
-A finding with no trigger the reviewer can name is a `note`, unless it is on a
-security bound. A finding on behaviour the trunk already has, which the diff
-does not cause, is a `note` that says so; Jeff decides whether it becomes an
-item. Whether the loop was followed (state, leases, pushes) is `wf`'s to check
-and is no finding.
+A finding with no trigger the reviewer can name is a `note`, unless on a
+security bound. One on behaviour the trunk has and the diff does not cause is a
+`note` that says so; Jeff decides if it becomes an item. Whether the loop was
+followed (state, leases, pushes) is `wf`'s to check, and no finding.
 
 ## PR ready, publish and merge
 
@@ -290,9 +297,8 @@ review pass; no `fix` finding is open; no question is open, or answered and
 unapplied; no trigger is unreviewed; and every entry's PR is at the branch head
 with CI green. `wf` computes it; nobody declares it.
 
-**Publish** is the tick's: it sets each PR's description from the note, then
-the open `note` findings and any finding Jeff accepted, and makes the draft
-ready. It has no mark.
+**Publish**, the tick's, has no mark: it sets each PR's description from the
+note, the open `note` findings and those Jeff accepted, and readies the draft.
 
 **Merge** is Jeff's on every trunk `config.yaml` does not give `merge: loop`,
 in the entries' `after` order. `wf merge` records the merge commits GitHub
@@ -304,7 +310,8 @@ reports and closes the item: its files move to `items/done/`.
 item, never in a product repository's tree. It ends as the PR description. Its
 parts, each present only when it has an entry:
 
-- **What and why**: two or three sentences from the brief;
+- **What and why**: two or three sentences from the brief; for a fix for a red
+  trunk, from its title, saying that it bypassed scoping;
 - **Decided by Jeff**: each decision of the sitting and each answer;
 - **Decided without Jeff**: each choice an agent took, with one line of why;
 - **Merge order**: for an item with more than one PR.
@@ -319,9 +326,8 @@ any work, and ends by a mark or by `wf release` with the reason. A lease that
 runs out is free for the next worker. A run that ends releases what it holds,
 and is not offered again a step it gave back.
 
-- **Every session starts** in a checkout of this repository at `origin/main`,
-  builds `wf` from it (`make build`, `dist/wf`) and stops, reporting, if the
-  checkout is anything else.
+- **Every session starts** in this repository's checkout at `origin/main` and
+  builds `wf` there (`make build`); at another commit it stops and reports.
 - **State** is the branch `queue`, in a worktree at `.dev/queue`. Every `wf`
   command that changes it commits and pushes; files `wf` does not write (the
   note, the design, evidence, `QUEUE.md`) go through `wf commit`.
@@ -335,6 +341,11 @@ and is not offered again a step it gave back.
   message: what Jeff must do first, then what moved, then what is blocked and
   why. A default taken for something not configured is reported, never silent.
 - **A sitting ends** by running the tick on what it unblocked.
+- **Sessions are recorded** with the Entire CLI (the hooks in
+  `.claude/settings.json`), only to the private repository
+  `buildwarden/buildwarden-sessions`, which `.entire/settings.json` names; no
+  `entire/` ref is pushed to a public repository. A session that cannot record
+  says so as the first line of its report.
 
 ## Pushing, branches and cleanup
 
@@ -346,14 +357,6 @@ After the merge, the session that sees it removes the item's worktrees (`git
 worktree remove`) and local branches (`git branch -d`), and reports one that
 refuses instead of forcing it. Remote branches are deleted by the repository's
 own setting on merge, never by an agent.
-
-## Sessions are recorded privately
-
-Agent sessions are recorded with the Entire CLI (the hooks in
-`.claude/settings.json`), only to the private repository
-`buildwarden/buildwarden-sessions`, which `.entire/settings.json` names. No
-`entire/` ref is pushed to a public repository. A session that cannot record
-says so as the first line of its report.
 
 ## Changing the loop
 
@@ -382,7 +385,8 @@ Budgets, held by `make test`: this file 400 lines, each agent and skill file
 ## Program items
 
 A program item is an ordinary item whose work entries name a program trunk.
-Every rule above applies unchanged; there is no program kind, step or record.
+Every rule above applies unchanged: there is no program kind or step, no
+umbrella test, and no record of what GitHub or git already holds.
 
 - `config.yaml` says per trunk who merges: `jeff` (the default) or `loop`.
 - On a `merge: loop` trunk, a cloud worker that `wf next` offered the merge and
@@ -390,11 +394,7 @@ Every rule above applies unchanged; there is no program kind, step or record.
   GitHub reports the PR mergeable, the trunk's ruleset requires at least one
   check, and the merge is pinned to the head that was checked; entries go in
   their `after` order. An open `fix` finding blocks there as anywhere.
-- A program trunk moves only by merged PRs. Its merge into `main` is Jeff's.
-  Bringing `main` into it is an ordinary `fix` item. The loop creates no tag.
+- A program trunk moves only by merged PRs. An ordinary item syncs it with
+  `main`, before an item's PR and at landing only; Jeff merges it into `main`.
+- A development tag is made only when a consumer's pin needs one, by Jeff.
 - An item outside the program is held only by Jeff's `wf hold`.
-
-## Provisional
-
-Jeff has not confirmed the defaults `DESIGN.md` lists under "Provisional", nor
-two this file sets: the review fixes nothing, not even text; the note's parts.

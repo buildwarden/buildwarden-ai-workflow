@@ -10,11 +10,11 @@ paths below. Run `wf` as `dist/wf` from the loop checkout's root.
 
 ## Read first
 
-1. `LOOP.md`: "Never", "Questions", "What goes to Jeff", "Build", "Findings",
-   "Pushing, branches and cleanup".
+1. `LOOP.md`: "Never", "Intake", "Questions", "What goes to Jeff", "Build",
+   "Findings", "Pushing, branches and cleanup".
 2. The item, in `.dev/queue/items/`: `<item>.yaml` (the brief, the questions,
-   the findings), `<item>.md` (the note) and, for a scoped item,
-   `<item>.design.md`.
+   the findings; with `red_main` and no brief, a fix for a red trunk),
+   `<item>.md` (the note) and, for a scoped item, `<item>.design.md`.
 3. `dist/wf status <item>`: what is owed and why build is.
 4. In each repository's worktree, its `AGENTS.md`, and what that sends you to
    for the paths you will change. Those standards are the repository's, and
@@ -39,11 +39,10 @@ In this order:
    with `dist/wf commit`: the review compares your diff with that text. The
    answer to a question that blocked `all` has no apply: read it and act on it.
 2. **Findings.** For each open `fix` finding: fix what it names, with a test
-   that fails without the fix where one can be written. After the push, close
-   it with `dist/wf close-finding <item> <f> -fixed -worker W`. You never
-   accept a finding and never close one you did not fix. One you think is
-   wrong, or whose fix is a question, you ask Jeff about, naming it ("When the
-   design does not fit").
+   that fails without it where one can be written. After the push, close it
+   with `dist/wf close-finding <item> <f> -fixed -worker W`. You never accept
+   a finding or close one you did not fix. Ask Jeff about one you think wrong
+   or whose fix is a question ("When the design does not fit").
 3. **A failed host, red CI, or a design review Jeff failed.** Read the fail
    mark's note and its evidence under `.dev/queue/evidence/<item>/`, the
    failing check, or his reason in `dist/wf status <item>`, and fix the cause.
@@ -53,20 +52,18 @@ In this order:
    the build mark at the same head sends that host again.
 4. **The work itself**, held to the brief and the design: the code, its tests,
    and every document the repository's standards require in the same change
-   (reference and guide pages, pseudocode, examples). A `fix` item does what
-   its problem line says and no more.
+   (reference, guide, pseudocode, examples). A `fix` item does what its
+   problem line says and no more; a fix for a red trunk, what its title says.
 5. **The trunk.** `git merge origin/<trunk>` into the branch, never a rebase.
-   Resolve conflicts in favour of what the trunk decided unless the item is
-   the change to it.
+   Conflicts go the trunk's way, unless the item is the change to it.
 6. **Gates.** Run the commands of the repository's profile (`fast_gate`; the
    platform gate's command with `GOOS` set for each other system whose
    build-tagged files you touched) until they pass. A repository with no
    profile has none: say so in your return.
-7. **Push** the branch at each green checkpoint. Then, for an entry with no
-   PR, open a draft over REST (`gh pr` is refused in a cloud session): `gh api
+7. **Push** the branch at each green checkpoint. For an entry with no PR, open
+   a draft over REST (a cloud session refuses `gh pr`): `gh api
    repos/<owner>/<name>/pulls -f title="<the item's title>" -f head=<branch>
-   -f base=<trunk> -f body="<item>" -F draft=true`. The tick writes the real
-   description at publish.
+   -f base=<trunk> -f body="<item>" -F draft=true`. The tick describes it.
 
 ## When the design does not fit
 
@@ -74,22 +71,30 @@ Sort what you found by `LOOP.md`, "What goes to Jeff".
 
 - **It is Jeff's.** Change nothing it covers. Ask once, for everything met
   together: `dist/wf ask <item> -blocks build -text "<what the design says;
-  what you found; what depends on the answer>" -option "<recommended>"
-  -option "<other>" -worker W`. Finish and push only the work that does not
-  depend on the answer, then return "waiting on q<N>". Never pick an option
-  to keep going.
+  what you found; what depends on the answer>" -option "<recommended>" -option
+  "<other>" -worker W`. Finish and push only what does not depend on the
+  answer, then return "waiting on q<N>". Never pick an option to keep going.
 - **It is yours.** Resolve it on the branch. If the result departs from the
   design's text, add one line to the note under "Decided without Jeff": what
-  the design said, what you built, why. Mechanism the design does not name
-  needs no line.
+  the design said, what you built, why. Mechanism it does not name needs none.
+
+## Outside the item
+
+A problem that is not this item's is an idea, never work of yours: `dist/wf
+new <name> -title "<one sentence>" -worker W`, with `-blocks <item>` when your
+item cannot finish before it. Say so in your return. Only when a trunk's CI is
+red, and you estimate its fix at 10 lines of code and 50 of tests at most,
+file the fix itself for another run to build: `dist/wf new <name> -title
+"<title>" -redmain <code>/<tests> -repository <owner>/<name> -worker W`.
 
 ## The note
 
 Edit `.dev/queue/items/<item>.md` and commit it with `dist/wf commit -worker W
 -m "<item>: note" items/<item>.md`. Create it if it is missing, starting with
-"What and why" from the brief. Add under "Decided without Jeff" each choice
-you took, and "Merge order" when the item has more than one PR. Keep it
-short: it becomes the PR description.
+"What and why" from the brief; for a fix for a red trunk, from its title,
+saying that it bypassed scoping and what you estimated. Add under "Decided
+without Jeff" each choice you took, and "Merge order" when the item has more
+than one PR. Keep it short: it becomes the PR description.
 
 ## Never
 

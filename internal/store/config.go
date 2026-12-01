@@ -37,6 +37,9 @@ const (
 	defaultHostLease    = 1200
 )
 
+// defaultRedMain is the default of each of config.yaml's red_main keys.
+var defaultRedMain = RedMain{EstimateCode: 10, EstimateTests: 50, DiffCode: 20, DiffTests: 100}
+
 // Config is config.yaml.
 type Config struct {
 	// Paused: no worker but jeff is offered anything.
@@ -45,6 +48,7 @@ type Config struct {
 	Repositories []Repository    `yaml:"repositories"`
 	Machines     []hosts.Machine `yaml:"machines,omitempty"`
 	Limits       Limits          `yaml:"limits,omitempty"`
+	RedMain      RedMain         `yaml:"red_main,omitempty"`
 	// LeaseMinutes is a cloud or attended claim's length, HostLeaseMinutes
 	// a machine's; 0 is the default.
 	LeaseMinutes     int `yaml:"lease_minutes,omitempty"`
@@ -74,6 +78,24 @@ type Limits struct {
 	FailedInARow int `yaml:"failed_in_a_row,omitempty"`
 	RunSteps     int `yaml:"run_steps,omitempty"`
 	NativeSteps  int `yaml:"native_steps,omitempty"`
+}
+
+// RedMain bounds, in changed lines outside tests and in them, the one fix
+// that is built without Jeff's check-in, a fix for a red trunk: what its
+// filing agent may estimate, and what its branch may change when build is
+// marked. 0 is the default: 10, 50, 20, 100.
+type RedMain struct {
+	EstimateCode  int `yaml:"estimate_code,omitempty"`
+	EstimateTests int `yaml:"estimate_tests,omitempty"`
+	DiffCode      int `yaml:"diff_code,omitempty"`
+	DiffTests     int `yaml:"diff_tests,omitempty"`
+}
+
+// RedMainLimits is red_main with each default filled in.
+func (c *Config) RedMainLimits() RedMain {
+	r, d := c.RedMain, defaultRedMain
+	return RedMain{or(r.EstimateCode, d.EstimateCode), or(r.EstimateTests, d.EstimateTests),
+		or(r.DiffCode, d.DiffCode), or(r.DiffTests, d.DiffTests)}
 }
 
 // Repository returns the entry named name.
@@ -190,11 +212,15 @@ func (c *Config) validate() []error {
 		}
 	}
 	for name, n := range map[string]int{"limits.in_progress": c.Limits.InProgress,
-		"limits.failed_in_a_row": c.Limits.FailedInARow,
-		"limits.run_steps":       c.Limits.RunSteps,
-		"limits.native_steps":    c.Limits.NativeSteps,
-		"lease_minutes":          c.LeaseMinutes,
-		"host_lease_minutes":     c.HostLeaseMinutes} {
+		"limits.failed_in_a_row":  c.Limits.FailedInARow,
+		"limits.run_steps":        c.Limits.RunSteps,
+		"limits.native_steps":     c.Limits.NativeSteps,
+		"lease_minutes":           c.LeaseMinutes,
+		"host_lease_minutes":      c.HostLeaseMinutes,
+		"red_main.estimate_code":  c.RedMain.EstimateCode,
+		"red_main.estimate_tests": c.RedMain.EstimateTests,
+		"red_main.diff_code":      c.RedMain.DiffCode,
+		"red_main.diff_tests":     c.RedMain.DiffTests} {
 		if n < 0 {
 			bad("%s is %d: give a positive number, or leave it out for the default",
 				name, n)

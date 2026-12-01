@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"maps"
+	"regexp"
 	"slices"
 	"strings"
 
@@ -172,6 +173,46 @@ func (w *world) PR(k item.Work) (derive.PR, error) {
 }
 
 func (w *world) MergeBy(k item.Work) (string, error) { return w.cfg.MergeBy(k) }
+
+// testPath matches a path that is a test's: a file named ..._test..., or
+// one under a directory named test, tests or testdata.
+var testPath = regexp.MustCompile(`(^|/)(tests?|testdata)/|_test\.[^/]*$`)
+
+// Past counts the lines each branch of the item that is on the remote
+// changes against its trunk, outside tests and in them, and says how the
+// sums pass config.yaml's red_main limit; "" while they are within it.
+func (w *world) Past(it *item.Item) (string, error) {
+	code, tests := 0, 0
+	for _, k := range it.Work {
+		r, err := w.clone(k.Repository)
+		if err != nil {
+			return "", err
+		}
+		if head, err := r.Head(k.Branch); err != nil {
+			return "", err
+		} else if head == "" {
+			continue
+		}
+		lines, err := r.Lines(k.Trunk, k.Branch)
+		if err != nil {
+			return "", err
+		}
+		for path, n := range lines {
+			if testPath.MatchString(path) {
+				tests += n
+			} else {
+				code += n
+			}
+		}
+	}
+	lim := w.cfg.RedMainLimits()
+	if code <= lim.DiffCode && tests <= lim.DiffTests {
+		return "", nil
+	}
+	return fmt.Sprintf("its branch changes %d lines outside tests and %d of tests, and the "+
+		"limit is %d and %d (config.yaml, red_main); the attempt stays on %s", code, tests,
+		lim.DiffCode, lim.DiffTests, it.Work[0].Branch), nil
+}
 
 // survey derives every open item's view. An item whose derivation fails
 // has no view, so nothing of it is offered; its error is returned as a line.

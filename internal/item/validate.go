@@ -39,22 +39,24 @@ func (it *Item) isStep(s string) bool {
 // Validate checks the item's shape and returns every refusal, each saying
 // what to write instead. It reads nothing but the item: whether a trunk is
 // configured or an after: item exists is the state's check, and a scoped
-// item's five brief parts are checked when its design is marked.
+// item's five brief parts are checked when its design is marked. An idea has
+// a name and a title, and neither kind, problem nor work.
 func (it *Item) Validate() []error {
 	e := &errs{name: it.Name}
 	if !nameShape.MatchString(it.Name) {
 		e.add("the name must be lower-case letters, digits and hyphens, " +
 			"starting with a letter or digit")
 	}
-	if !slices.Contains(kinds, it.Kind) {
-		e.add("kind is %q: %s", it.Kind, oneOf(kinds))
-	}
 	if strings.TrimSpace(it.Title) == "" {
 		e.add("title is empty: say in one line what the item is")
 	}
-	if strings.TrimSpace(it.Brief.Problem) == "" {
-		e.add("brief.problem is empty: state the problem")
+	if it.Blocks != "" && (!nameShape.MatchString(it.Blocks) || it.Blocks == it.Name) {
+		e.add("blocks is %q: name one other item", it.Blocks)
 	}
+	if r := it.RedMain; r != nil && (r.Code < 0 || r.Tests < 0) {
+		e.add("red_main estimates %d and %d lines: give two counts", r.Code, r.Tests)
+	}
+	it.validateScope(e)
 	it.validateWork(e)
 	it.validateHosts(e)
 	for _, tr := range it.Triggers {
@@ -68,10 +70,28 @@ func (it *Item) Validate() []error {
 	return e.list
 }
 
-func (it *Item) validateWork(e *errs) {
-	if len(it.Work) == 0 {
-		e.add("it has no work entry: add one per repository it changes")
+// validateScope checks what Jeff's scoping writes: the kind and the problem
+// together, and the work. An idea has none of them; a fix for a red trunk
+// has its work and its estimate.
+func (it *Item) validateScope(e *errs) {
+	problem := strings.TrimSpace(it.Brief.Problem)
+	scoped := it.Kind+problem != ""
+	switch {
+	case scoped && !slices.Contains(kinds, it.Kind):
+		e.add("kind is %q: %s", it.Kind, oneOf(kinds))
+	case scoped && problem == "":
+		e.add("brief.problem is empty: state the problem")
 	}
+	switch idea := !scoped && it.RedMain == nil; {
+	case !idea && len(it.Work) == 0:
+		e.add("it has no work entry: add one per repository it changes")
+	case idea && len(it.Work) > 0:
+		e.add("it has work, and neither a kind nor a problem: an idea is a title, " +
+			"and Jeff's scoping writes the rest")
+	}
+}
+
+func (it *Item) validateWork(e *errs) {
 	var repositories []string
 	for _, w := range it.Work {
 		if slices.Contains(repositories, w.Repository) {

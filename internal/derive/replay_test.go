@@ -58,7 +58,7 @@ func TestReplayHypervRelayPerBuildChannel(t *testing.T) {
 	s.expect(derive.Working, "design")
 	q1 := s.ask(item.Design, "Which resolvers does the relay VM get?", "cloud/design1")
 	v := s.expect(derive.NeedsJeff, "design!q1")
-	has(t, "Jeff's list", v.Jeff, "q1 (blocks design)")
+	has(t, "Jeff's list", jeffs(v), "q1 (blocks design)")
 	s.answer(q1, "the host's by default; an optional [vm] dns key")
 	s.expect(derive.Working, "design")
 	s.apply(q1, "design")
@@ -69,15 +69,15 @@ func TestReplayHypervRelayPerBuildChannel(t *testing.T) {
 	// waits for it. He sent the design back twice (11-08 and 11-09).
 	for range 2 {
 		v = s.expect(derive.NeedsJeff, "design-review build!design-review")
-		has(t, "Jeff's list", v.Jeff, "design-review: the final design review, for seam")
+		has(t, "Jeff's list", jeffs(v), "design-review: the final design review, for seam")
 		s.mark(item.DesignReview, item.Fail, item.Jeff)
 		s.expect(derive.Working, "design")
 		s.mark(item.Design, item.Pass, "cloud/design1")
 	}
 	v = s.expect(derive.NeedsJeff, "design-review build!design-review")
 	if want := "design-review: the final design review, for seam (the relay's upstream " +
-		"DNS is delivered in the claim)"; len(v.Jeff) != 1 || v.Jeff[0] != want {
-		t.Errorf("Jeff's list is %q, want only %q", v.Jeff, want)
+		"DNS is delivered in the claim)"; len(v.Jeff) != 1 || v.Jeff[0].Text != want {
+		t.Errorf("Jeff's list is %q, want only %q", jeffs(v), want)
 	}
 	s.mark(item.DesignReview, item.Pass, item.Jeff)
 	if n := len(s.it.Questions); n != 1 {
@@ -160,7 +160,7 @@ func TestReplayHypervRelayPerBuildChannel(t *testing.T) {
 	// again under driver/hyperv only.
 	s.mark(vHyperv, item.Fail, windows)
 	v = s.expect(derive.NeedsJeff, "")
-	has(t, "Jeff's list", v.Jeff, "q2 (blocks all): validate/windows-hyperv failed 3 times")
+	has(t, "Jeff's list", jeffs(v), "q2 (blocks all): validate/windows-hyperv failed 3 times")
 	s.answer("q2", "go on: the range check belongs before the platform refusal")
 	v = s.expect(derive.Working, "build")
 	has(t, "build's reason", []string{v.Owed[0].Why}, vHyperv+" failed at the head")
@@ -185,7 +185,7 @@ func TestReplayHypervRelayPerBuildChannel(t *testing.T) {
 	if v.Owed[0].Who != derive.Jeff {
 		t.Errorf("the merge into main is owed to %s", v.Owed[0].Who)
 	}
-	has(t, "Jeff's list", v.Jeff, "merge: buildwarden/buildwarden#131 into main")
+	has(t, "Jeff's list", jeffs(v), "merge: buildwarden/buildwarden#131 into main")
 	w.prs[product].Merged, w.prs[product].Head = true, c5
 	v = s.expect(derive.Working, "merge")
 	if v.Owed[0].Who != derive.Cloud {
@@ -213,7 +213,7 @@ func TestReplayConfigLookupTestSymlinkedTmp(t *testing.T) {
 	v := s.expect(derive.Queued, "build")
 	has(t, "build's reason", []string{v.Owed[0].Why}, "it has no mark")
 	if len(v.Notes) != 0 || len(v.Jeff) != 0 {
-		t.Errorf("a fix item with no host has notes %q, Jeff's %q", v.Notes, v.Jeff)
+		t.Errorf("a fix item with no host has notes %q, Jeff's %q", v.Notes, jeffs(v))
 	}
 	s.claim(item.Build, builder)
 	s.expect(derive.Working, "build")
@@ -231,7 +231,7 @@ func TestReplayConfigLookupTestSymlinkedTmp(t *testing.T) {
 	s.expect(derive.PRReady, "publish")
 	w.prs[product].Draft = false
 	v = s.expect(derive.PRReady, "merge")
-	has(t, "Jeff's list", v.Jeff, "merge: buildwarden/buildwarden#131 into main")
+	has(t, "Jeff's list", jeffs(v), "merge: buildwarden/buildwarden#131 into main")
 	w.prs[product].Merged = true
 	s.mark(item.Merge, item.Pass, tick)
 	s.expect(derive.Merged, "")
@@ -268,7 +268,7 @@ func TestDesignReviewOnlyOnATrigger(t *testing.T) {
 		s.mark(item.Design, item.Pass, "cloud/design1")
 		v := s.expect(derive.Working, "build")
 		if len(v.Jeff) != 0 {
-			t.Errorf("a design that trips no trigger asks Jeff: %q", v.Jeff)
+			t.Errorf("a design that trips no trigger asks Jeff: %q", jeffs(v))
 		}
 	})
 	t.Run("a trigger", func(t *testing.T) {
@@ -277,7 +277,7 @@ func TestDesignReviewOnlyOnATrigger(t *testing.T) {
 		s.trigger("departure", "the brief said no new config key", "cloud/design1")
 		s.mark(item.Design, item.Pass, "cloud/design1")
 		v := s.expect(derive.NeedsJeff, "design-review build!design-review")
-		has(t, "Jeff's list", v.Jeff, "security (the relay accepts a new claim field), departure")
+		has(t, "Jeff's list", jeffs(v), "security (the relay accepts a new claim field), departure")
 		has(t, "what is missing", v.Missing, "the security trigger is not reviewed")
 		s.mark(item.DesignReview, item.Pass, item.Jeff)
 		s.expect(derive.Working, "build")
@@ -362,7 +362,7 @@ func TestAQuestionBlocksItsStepOnly(t *testing.T) {
 	s.mark(item.Build, item.Pass, builder)
 	q := s.ask(vQemu, "The macbook has no KVM image for arm64: validate on x86 only?", macQemu)
 	v := s.expect(derive.Working, vQemu+"!q1 "+vVz+" review:full")
-	has(t, "Jeff's list", v.Jeff, "q1 (blocks validate/qemu-any)")
+	has(t, "Jeff's list", jeffs(v), "q1 (blocks validate/qemu-any)")
 	s.mark(item.Review, item.Pass, reviewer)
 	s.expect(derive.NeedsHost, vQemu+"!q1 "+vVz)
 	s.mark(vVz, item.Pass, macVz)
@@ -394,7 +394,7 @@ func TestAHoldAndAQuestionThatBlocksAll(t *testing.T) {
 	s.it.Ask(item.Question{Blocks: item.All, Resumes: "when the windows desktop is back",
 		Text: "No machine serves windows-hyperv this week", By: item.Jeff, AskedAt: s.tick()})
 	v := s.expect(derive.Held, "")
-	has(t, "Jeff's list", v.Jeff, "q2 (a hold, resumes when the windows desktop is back)")
+	has(t, "Jeff's list", jeffs(v), "q2 (a hold, resumes when the windows desktop is back)")
 	s.answer("q2", "it is back")
 	s.apply("q2", "design")
 	s.expect(derive.Working, "build")
@@ -418,7 +418,7 @@ func TestThreeFailsAskJeff(t *testing.T) {
 	}
 	s.mark(item.Build, item.Fail, builder)
 	v := s.expect(derive.NeedsJeff, "")
-	has(t, "Jeff's list", v.Jeff, "q1 (blocks all): build failed 3 times in a row")
+	has(t, "Jeff's list", jeffs(v), "q1 (blocks all): build failed 3 times in a row")
 	if got := s.it.FailsInARow(item.Build); got != 3 {
 		t.Errorf("FailsInARow = %d", got)
 	}

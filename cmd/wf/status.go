@@ -67,7 +67,8 @@ func (e *env) queueText(s *store.State) string {
 		b.WriteString("\n**Paused** (`config.yaml`): no worker but `jeff` is offered " +
 			"anything.\n")
 	}
-	var jeff, notes []string
+	var jeff []derive.Need
+	var notes []string
 	b.WriteString("\n## Items\n\n| Item | Priority | State | Owed |\n|---|---|---|---|\n")
 	for _, it := range s.Items {
 		v := views[it.Name]
@@ -79,7 +80,8 @@ func (e *env) queueText(s *store.State) string {
 		fmt.Fprintf(&b, "| %s | %d | %s | %s |\n", it.Name, it.Priority, v.State,
 			owedLine(it, v, e.now()))
 		for _, j := range v.Jeff {
-			jeff = append(jeff, it.Name+": "+j)
+			j.Text = it.Name + ": " + j.Text
+			jeff = append(jeff, j)
 		}
 		for _, n := range v.Notes {
 			notes = append(notes, it.Name+": "+n)
@@ -94,9 +96,31 @@ func (e *env) queueText(s *store.State) string {
 		b.WriteString("| (no open item) | | | |\n")
 	}
 	fmt.Fprintf(&b, "\n%d items have merged (`items/done/`).\n", len(s.Done))
-	section(&b, "Needs Jeff", jeff)
+	agenda(&b, jeff)
 	section(&b, "Notes", append(notes, failed...))
 	return b.String()
+}
+
+// groups heads each group of a sitting's agenda, in its order (LOOP.md, "A
+// sitting's agenda").
+var groups = [...]string{
+	derive.Finish:   "Needs Jeff, 1: only he can finish these",
+	derive.FollowUp: "Needs Jeff, 2: past scoping, and needing a round with him",
+	derive.Urgent:   "Needs Jeff, 3: to scope now, to unblock work",
+	derive.Saved:    "As Jeff chooses, 4: saved for scoping",
+}
+
+// agenda writes what is Jeff's, a section for each group that has any.
+func agenda(b *strings.Builder, needs []derive.Need) {
+	for group, heading := range groups {
+		var lines []string
+		for _, n := range needs {
+			if n.Group == group {
+				lines = append(lines, n.Text)
+			}
+		}
+		section(b, heading, lines)
+	}
 }
 
 // section writes a heading and its lines as a list, or nothing with none.
@@ -118,7 +142,7 @@ func (e *env) itemText(s *store.State, it *item.Item) (string, error) {
 	}
 	var b strings.Builder
 	fmt.Fprintf(&b, "# %s: %s\n\n%s (%s, priority %d)\n", it.Name, v.State, it.Title,
-		it.Kind, it.Priority)
+		cmp.Or(it.Kind, "no kind yet"), it.Priority)
 	var heads, owed, passes []string
 	for _, k := range it.Work {
 		heads = append(heads, fmt.Sprintf("%s %s is at %s", k.Repository, k.Branch,
@@ -141,7 +165,7 @@ func (e *env) itemText(s *store.State, it *item.Item) (string, error) {
 	if !v.Ready {
 		section(&b, "Missing to be PR ready", v.Missing)
 	}
-	section(&b, "Needs Jeff", v.Jeff)
+	agenda(&b, v.Jeff)
 	section(&b, "Notes", append(v.Notes, e.world.defaults(it)...))
 	return b.String(), nil
 }

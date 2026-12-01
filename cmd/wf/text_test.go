@@ -69,6 +69,17 @@ func TestTextNamesRealCommands(t *testing.T) {
 	}
 }
 
+// linesStarting counts the lines of text that start with prefix.
+func linesStarting(text, prefix string) int {
+	n := 0
+	for line := range strings.Lines(text) {
+		if strings.HasPrefix(line, prefix) {
+			n++
+		}
+	}
+	return n
+}
+
 // TestDesignExamplesParse: DESIGN.md's three examples, the item file,
 // config.yaml and the profile, are read by the parsers as they stand, so
 // every key the design names is a key wf reads.
@@ -88,6 +99,20 @@ func TestDesignExamplesParse(t *testing.T) {
 	}
 	for _, bad := range it.Validate() {
 		t.Error(bad)
+	}
+	// The example names red_main in a comment: on its own item, a fix for a
+	// red trunk, the key is read as it is written there.
+	red := regexp.MustCompile(`(?m)^# (red_main: \{.*\})`).FindStringSubmatch(blocks[0][1])
+	if red == nil {
+		t.Fatal("DESIGN.md's item example names no red_main")
+	}
+	fix, err := item.Parse("DESIGN.md's red_main", []byte("item: a-fix\ntitle: T\npriority: 1\n"+
+		red[1]+"\nwork: [{repository: o/r, trunk: main, branch: feat/a-fix}]\n"))
+	if err != nil || fix.RedMain == nil || fix.RedMain.Code != 8 || len(fix.Validate()) != 0 {
+		t.Fatalf("the red_main line of DESIGN.md's example: %+v, %v", fix, err)
+	}
+	if it.Blocks == "" || linesStarting(blocks[1][1], "red_main:") != 1 {
+		t.Fatal("DESIGN.md's examples name no blocks, or no red_main in config.yaml")
 	}
 	dir := t.TempDir()
 	write(t, blocks[1][1], dir, "config.yaml")

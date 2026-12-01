@@ -1,6 +1,7 @@
 package repo
 
 import (
+	"maps"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -190,6 +191,38 @@ func TestChangedShowIsAncestor(t *testing.T) {
 		if got, err := f.repo.IsAncestor(c.a, c.b); err != nil || got != c.want {
 			t.Fatalf("IsAncestor(%s, %s) = %v, %v", c.a, c.b, got, err)
 		}
+	}
+}
+
+// TestLines: the lines a branch adds and removes against its merge base
+// with the trunk, by path; what the trunk gained since is not counted, and a
+// binary file is refused.
+func TestLines(t *testing.T) {
+	f := newFixture(t)
+	f.commit("feat/x", "a.txt", "new_test.go")
+	f.commit("feat/x", "a.txt")
+	dir := f.repo.Dir
+	if err := os.WriteFile(filepath.Join(dir, "b.txt"), nil, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	gitIn(t, dir, "commit", "-q", "-am", "empty b.txt")
+	gitIn(t, dir, "push", "-q", "origin", "feat/x")
+	f.commit("main", "c.txt")
+	got, err := f.repo.Lines("main", "feat/x")
+	want := map[string]int{"a.txt": 2, "new_test.go": 1, "b.txt": 1}
+	if err != nil || !maps.Equal(got, want) {
+		t.Fatalf("Lines = %v, %v; want %v", got, err, want)
+	}
+	gitIn(t, dir, "checkout", "-q", "feat/x")
+	if err := os.WriteFile(filepath.Join(dir, "x.bin"), []byte{0, 1, 2, 0}, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	gitIn(t, dir, "add", "-A")
+	gitIn(t, dir, "commit", "-q", "-m", "a binary file")
+	gitIn(t, dir, "push", "-q", "origin", "feat/x")
+	if _, err := f.repo.Lines("main", "feat/x"); err == nil ||
+		!strings.Contains(err.Error(), "a binary file") {
+		t.Fatalf("Lines of a branch with a binary file: %v", err)
 	}
 }
 

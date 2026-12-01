@@ -1,12 +1,14 @@
 package main
 
 import (
+	"cmp"
 	"errors"
 	"fmt"
 	"maps"
 	"strings"
 
 	"github.com/buildwarden/buildwarden-ai-workflow/internal/derive"
+	"github.com/buildwarden/buildwarden-ai-workflow/internal/gh"
 	"github.com/buildwarden/buildwarden-ai-workflow/internal/item"
 	"github.com/buildwarden/buildwarden-ai-workflow/internal/store"
 )
@@ -38,27 +40,19 @@ func jeffOnly(what, worker string) error {
 	return nil
 }
 
-// cmdNew files an item, in a sitting with Jeff: its kind is his word. The
-// branch is feat/<item>; a repository's trunk is its first unless given;
-// without -priority the item goes last.
+// cmdNew files an item. With a title alone it is an idea, which any worker
+// may capture, with -blocks when it blocks an item. With -redmain it is a
+// fix for a red trunk, the one item built without Jeff's check-in. Anything
+// more scopes the item at filing, in a sitting with Jeff. The branch is
+// feat/<item>; a repository's trunk is its first unless given; without
+// -priority the item goes last.
 func cmdNew(e *env, o *opts, words []string) error {
-	err := need("title", o.title, "kind", o.kind, "problem", o.problem, "repository",
-		strings.Join(o.repository, " "), "worker", o.worker)
-	if err == nil {
-		err = jeffOnly("filing an item, with its kind", o.worker)
-	}
-	if err == nil && o.priority < 0 {
-		err = usagef("wf new: -priority %d is below 1, the first", o.priority)
-	}
+	flags, what, err := o.item(words[0])
 	if err != nil {
 		return err
 	}
-	name := words[0]
-	return e.change(o.worker, name+": new "+o.kind+" item", func(s *store.State,
-		_ *world,
-	) error {
-		it := &item.Item{Name: name, Title: o.title, Kind: o.kind, Priority: o.priority,
-			After: o.after, Brief: item.Brief{Problem: o.problem}, Hosts: o.host}
+	return e.change(o.worker, flags.Name+": new item", func(s *store.State, w *world) error {
+		it := *flags // a change applied again starts from the flags again
 		for _, r := range o.repository {
 			repository, trunk, _ := strings.Cut(r, "@")
 			entry, err := s.Config.Repository(repository)
@@ -69,7 +63,7 @@ func cmdNew(e *env, o *opts, words []string) error {
 				trunk = entry.Trunks[0].Name
 			}
 			it.Work = append(it.Work, item.Work{Repository: repository, Trunk: trunk,
-				Branch: "feat/" + name})
+				Branch: "feat/" + it.Name})
 		}
 		for _, other := range s.Items {
 			if o.priority == 0 {
@@ -77,16 +71,80 @@ func cmdNew(e *env, o *opts, words []string) error {
 			}
 		}
 		it.Priority = max(it.Priority, 1)
-		if err := s.Add(it); err != nil {
+		if err := s.Add(&it); err != nil {
 			return err
 		}
 		if bad := s.Validate(); len(bad) > 0 {
 			return fmt.Errorf("the item is not filed, wf validate would fail: %w",
 				errors.Join(bad...))
 		}
-		e.say("filed\t%s\t%s\tpriority %d", name, o.kind, it.Priority)
-		return nil
+		e.say("filed\t%s\t%s\tpriority %d", it.Name, what, it.Priority)
+		return e.redMain(s, w, &it)
 	})
+}
+
+// item is the item wf new's flags describe, before its work and its place
+// in the queue, and what it is: an idea, a red-main fix, or its kind.
+func (o *opts) item(name string) (it *item.Item, what string, err error) {
+	if err := need("title", o.title, "worker", o.worker); err != nil {
+		return nil, "", err
+	}
+	it = &item.Item{Name: name, Title: o.title, Kind: o.kind, Priority: o.priority,
+		After: o.after, Blocks: o.blocks, Brief: item.Brief{Problem: o.problem},
+		Hosts: o.host}
+	what = cmp.Or(o.kind, "idea")
+	switch scoping := what != "idea" || o.problem != "" || o.priority != 0 ||
+		len(o.host)+len(o.after) > 0; {
+	case scoping && o.worker != item.Jeff:
+		return nil, "", jeffOnly("scoping an item (-kind, -problem, -host, -priority, "+
+			"-after)", o.worker)
+	case o.priority < 0:
+		return nil, "", usagef("wf new: -priority %d is below 1, the first", o.priority)
+	case o.redmain == "":
+		return it, what, nil
+	}
+	it.RedMain = &item.RedMain{}
+	_, err = fmt.Sscanf(o.redmain+"\n", "%d/%d\n", &it.RedMain.Code, &it.RedMain.Tests)
+	if err != nil {
+		err = usagef("wf new: -redmain %q is not CODE/TESTS, the lines the fix is "+
+			"estimated to change, as 6/30", o.redmain)
+	}
+	return it, "red-main fix", err
+}
+
+// redMain refuses a fix for a red trunk that may not start without Jeff's
+// check-in: one estimated over config.yaml's red_main, or whose trunk's CI
+// is not red at its head. An item that is no such fix passes.
+func (e *env) redMain(s *store.State, w *world, it *item.Item) error {
+	lim, red := s.Config.RedMainLimits(), it.RedMain
+	const idea = "file the idea (wf new ITEM -title T) and Jeff scopes it"
+	if red == nil {
+		return nil
+	}
+	if red.Code > lim.EstimateCode || red.Tests > lim.EstimateTests {
+		return fmt.Errorf("the estimate, %d lines of code and %d of tests, is over %d "+
+			"and %d (config.yaml, red_main): %s", red.Code, red.Tests,
+			lim.EstimateCode, lim.EstimateTests, idea)
+	}
+	for _, k := range it.Work {
+		clone, err := w.clone(k.Repository)
+		if err != nil {
+			return err
+		}
+		head, err := clone.Head(k.Trunk)
+		if err != nil {
+			return err
+		}
+		ci, _, err := e.gh.CI(k.Repository, k.Trunk, head)
+		if err != nil {
+			return err
+		}
+		if ci != gh.Red {
+			return fmt.Errorf("CI of %s in %s is %s at %s, not red: %s", k.Trunk,
+				k.Repository, ci, head, idea)
+		}
+	}
+	return nil
 }
 
 // cmdAsk asks Jeff a question that blocks a step, or all, and prints its id.

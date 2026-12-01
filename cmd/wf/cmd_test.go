@@ -33,6 +33,10 @@ func TestUsage(t *testing.T) {
 		{"one of them", []string{"close-finding", "x", "f1", "-worker", "jeff"}},
 		{"one of them", []string{"native", "-machine", "mac", "-clones", "-check"}},
 		{"-title is required", []string{"new", "x", "-kind", "fix"}},
+		{"-redmain \"small\" is not CODE/TESTS", []string{"new", "x", "-title", "T", "-redmain",
+			"small", "-worker", "cloud/s1"}},
+		{"-redmain \"3/4x\" is not CODE/TESTS", []string{"new", "x", "-title", "T", "-redmain",
+			"3/4x", "-worker", "cloud/s1"}},
 	} {
 		f.exits(2, c.want, c.args...)
 	}

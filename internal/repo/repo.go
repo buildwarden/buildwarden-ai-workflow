@@ -124,6 +124,29 @@ func (r Repo) Changed(trunk, branch string) ([]string, error) {
 	return lines(out), err
 }
 
+// Lines is, for each path the branch changes against its merge base with
+// origin/<trunk>, the lines it adds and removes there. A binary file has no
+// such count and is an error.
+func (r Repo) Lines(trunk, branch string) (map[string]int, error) {
+	out, err := r.git("diff", "--numstat", "--no-renames",
+		"refs/remotes/origin/"+trunk+"...refs/remotes/origin/"+branch)
+	if err != nil {
+		return nil, err
+	}
+	counts := map[string]int{}
+	for _, l := range lines(out) {
+		var added, removed int
+		f := strings.SplitN(l, "\t", 3)
+		_, err := fmt.Sscanf(l, "%d\t%d\t", &added, &removed)
+		if err != nil || len(f) < 3 {
+			return nil, fmt.Errorf("%s changes a file whose lines git does not count "+
+				"(%q): a binary file", branch, l)
+		}
+		counts[f[2]] = added + removed
+	}
+	return counts, nil
+}
+
 // Show is the file at path as the revision ref has it.
 func (r Repo) Show(ref, path string) ([]byte, error) {
 	cmd := exec.Command("git", "show", ref+":"+path)

@@ -16,11 +16,12 @@ loop stays there, paused, and nothing here drives a product repository.
 An **item** is one YAML file: a brief, one work entry per repository, the
 hosts it needs, questions, findings, and append-only marks, "step S passed (or
 failed) at commit H". It has no phase and no stored list of steps: what is
-owed next is computed from the file, the branch heads and GitHub. The steps
-are `design` (when Jeff said "scope it"), `build`, `validate/<host>` for the
-hosts the item names, `review` by a fresh agent on the final diff, and
-`merge`, which is Jeff's. A mark stands until the branch itself changes a path
-its step covers.
+owed next is computed from the file, the branch heads and GitHub. It starts
+as an **idea**, a title that anyone may file, and nothing is built on it until
+Jeff has scoped it. The steps are `design` (for a scoped item), `build`,
+`validate/<host>` for the hosts the item names, `review` by a fresh agent on
+the final diff, and `merge`, which is Jeff's. A mark stands until the branch
+itself changes a path its step covers.
 
 ## What is here
 
@@ -46,7 +47,7 @@ Every session starts in a checkout of this repository at `origin/main`:
 make build                                  # dist/wf, from this checkout
 git worktree add -B queue .dev/queue origin/queue   # once; CUTOVER.md creates the branch
 dist/wf validate
-dist/wf status                              # every item's state, and Jeff's list
+dist/wf status                              # every item's state, and what is Jeff's, in his agenda's order
 ```
 
 Product repositories are clones under `.dev/checkouts/<owner>/<name>`; work
@@ -54,8 +55,8 @@ happens in worktrees under `.scratch/`.
 
 | To | Run |
 |---|---|
-| bring Jeff's idea or bug in, scope it and design it with him | the `scope` skill |
-| go through what waits on Jeff: questions, design reviews, merges | the `human` skill |
+| bring Jeff's idea or bug in: save it for later, or scope it and design it with him | the `scope` skill |
+| go through what waits on Jeff, in his agenda's order: merges, questions and design reviews, ideas to scope now | the `human` skill |
 | run the loop once, unattended | the `tick` skill |
 | validate on a native machine | the `native` skill, as `/native attended <machine>`; the machine's schedule runs it `unattended` |
 

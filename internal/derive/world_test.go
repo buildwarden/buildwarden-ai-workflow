@@ -229,6 +229,9 @@ func (w *world) MergeBy(k item.Work) (string, error) {
 	return derive.Jeff, nil
 }
 
+// Past: no test repository holds a fix for a red trunk past its limit.
+func (w *world) Past(*item.Item) (string, error) { return "", nil }
+
 // answer is one recorded answer of a World.
 type answer struct {
 	paths  []string
@@ -290,6 +293,13 @@ func (r *recording) PR(k item.Work) (derive.PR, error) {
 func (r *recording) MergeBy(k item.Work) (string, error) {
 	return r.ask(fmt.Sprint("MergeBy ", k), func() answer {
 		s, _ := r.live.MergeBy(k)
+		return answer{text: s}
+	}).text, nil
+}
+
+func (r *recording) Past(it *item.Item) (string, error) {
+	return r.ask("Past "+it.Name, func() answer {
+		s, _ := r.live.Past(it)
 		return answer{text: s}
 	}).text, nil
 }
@@ -393,7 +403,7 @@ func (s *scenario) expect(state derive.State, owed string) *derive.View {
 	v := s.view()
 	if v.State != state || owedLine(v) != owed {
 		s.t.Fatalf("want %s, owed [%s]\n got %s, owed [%s]\n missing %q\n jeff %q", state, owed,
-			v.State, owedLine(v), v.Missing, v.Jeff)
+			v.State, owedLine(v), v.Missing, jeffs(v))
 	}
 	return v
 }
@@ -532,6 +542,15 @@ func (s *scenario) closeFinding(id, how, by string) {
 func (s *scenario) trigger(kind, why, by string) {
 	s.it.Triggers = append(s.it.Triggers, item.Trigger{Kind: kind, Why: why, By: by,
 		RaisedAt: s.tick()})
+}
+
+// jeffs is the lines of Jeff's list, whatever their group.
+func jeffs(v *derive.View) []string {
+	var lines []string
+	for _, n := range v.Jeff {
+		lines = append(lines, n.Text)
+	}
+	return lines
 }
 
 // has fails unless some line contains want.

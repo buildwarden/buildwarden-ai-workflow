@@ -45,7 +45,7 @@ func (e *env) flush() {
 // opts are the flags of every command; a command takes the ones it lists.
 type opts struct {
 	worker, why, note, text, class, rule, where, title, kind, problem string
-	resumes, blocks, at, machine, session, m, o                       string
+	resumes, blocks, at, machine, session, m, o, redmain              string
 	option, trigger, repository, host, after                          list
 	priority, top                                                     int
 	all, fixed, accepted, stale, clones, prepare, check               bool
@@ -63,7 +63,7 @@ func (o *opts) register(fs *flag.FlagSet, names string) {
 		"text": &o.text, "class": &o.class, "rule": &o.rule, "where": &o.where,
 		"title": &o.title, "kind": &o.kind, "problem": &o.problem, "resumes": &o.resumes,
 		"blocks": &o.blocks, "at": &o.at, "machine": &o.machine, "session": &o.session,
-		"m": &o.m, "o": &o.o}
+		"m": &o.m, "o": &o.o, "redmain": &o.redmain}
 	lists := map[string]*list{"option": &o.option, "trigger": &o.trigger,
 		"repository": &o.repository, "host": &o.host, "after": &o.after}
 	ints := map[string]*int{"priority": &o.priority, "top": &o.top}
@@ -111,9 +111,11 @@ var commands = []command{
 		"class rule where text worker", 1, cmdFind},
 	{"close-finding", "ITEM F -fixed|-accepted -worker W", "fixed accepted worker", 2,
 		cmdCloseFinding},
-	{"new", "ITEM -title T -kind fix|scoped -problem T -repository R[@TRUNK]... " +
-		"[-host H]... [-priority N] [-after ITEM]... -worker jeff",
-		"title kind problem repository host priority after worker", 1, cmdNew},
+	{"new", "ITEM -title T [-blocks ITEM] [-redmain CODE/TESTS -repository R[@TRUNK]...] " +
+		"-worker W | ITEM -title T -kind fix|scoped -problem T -repository R[@TRUNK]... " +
+		"[-host H]... [-priority N] [-after ITEM]... [-blocks ITEM] -worker jeff",
+		"title blocks redmain kind problem repository host priority after worker", 1,
+		cmdNew},
 	{"hold", "ITEM -why T -resumes WHEN -worker jeff", "why resumes worker", 1, cmdHold},
 	{"commit", "-worker W -m MSG PATH...", "worker m", -1, cmdCommit},
 	{"rounds", "[-top N]", "top", 0, cmdRounds},

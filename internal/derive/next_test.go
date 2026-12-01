@@ -133,6 +133,51 @@ func TestNextWaitsForAfter(t *testing.T) {
 	}
 }
 
+// TestNextOffersNobodyAnIdea: an idea is owed nothing, so no worker is
+// offered it, Jeff included: scoping is a sitting, not a step.
+func TestNextOffersNobodyAnIdea(t *testing.T) {
+	q := newQueue()
+	q.add("idea", derive.Queued).Title = "A title"
+	v, err := derive.Derive(q.items[0], &fake{})
+	if err != nil || v.State != derive.Idea {
+		t.Fatalf("an item with a title only: %+v, %v", v, err)
+	}
+	q.views["idea"] = v
+	for _, worker := range []string{"cloud/s1", "jeff", macQemu} {
+		got, idle := q.next(derive.Limits{}, worker)
+		if got != "" {
+			t.Errorf("%s is offered [%s] of an idea", worker, got)
+		}
+		has(t, "the idle lines", idle, "idea: idea, with no step for "+item.Kind(worker))
+	}
+}
+
+// TestNextWaitsForWhatBlocksAnItem: an item is not offered while an open
+// item names it in blocks, as if it were after that item; it is once the
+// blocking item has merged, or no longer names it.
+func TestNextWaitsForWhatBlocksAnItem(t *testing.T) {
+	q := newQueue()
+	q.add("a", derive.Working, cloud(item.Build), derive.Step{Name: item.Merge, Who: derive.Jeff})
+	blocker := q.add("found", derive.Idea)
+	blocker.Blocks = "a"
+	q.add("b", derive.Working, cloud(item.Review))
+	for _, worker := range []string{"cloud/s1", "jeff"} {
+		got, idle := q.next(derive.Limits{}, worker)
+		if strings.Contains(got, "a ") {
+			t.Errorf("%s is offered [%s] while found blocks a", worker, got)
+		}
+		has(t, "the idle lines", idle, "a: it is after found, which has not merged")
+	}
+	if blocker.After != nil || len(q.items[0].After) != 0 {
+		t.Error("Next wrote the blocking item into an after:")
+	}
+	q.items = []*item.Item{q.items[0], q.items[2]} // found merged: it is no open item
+	q.merged["found"] = true
+	if got, _ := q.next(derive.Limits{}, "cloud/s1"); got != "a build, b review" {
+		t.Errorf("offered [%s] once the blocking item merged", got)
+	}
+}
+
 // TestNextLimitsItemsInProgress: a queued item is not started while the
 // limit's worth of items are started and neither merged nor held; started
 // items go on, and each queued item offered counts toward the limit.

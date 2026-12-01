@@ -102,7 +102,9 @@ Commit the design and the note together, every time you stop:
   `release`.
 - Write to a product repository: the design lives with the item.
 - Widen the item past the brief's `out_of_scope`. What you find beyond it is
-  one line in your return, for Jeff.
+  an idea: `dist/wf new <name> -title "<one sentence>" -worker W`, with
+  `-blocks <item>` when the design cannot be finished before it. Name it in
+  your return; never scope or start it.
 
 ## Return
 

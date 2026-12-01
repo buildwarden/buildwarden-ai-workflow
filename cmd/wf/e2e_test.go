@@ -21,7 +21,8 @@ func TestFixItem(t *testing.T) {
 	new := []string{"new", "fix-a", "-title", "Fix the readme", "-kind", "fix", "-problem",
 		"The readme names the wrong command", "-repository", "o/r"}
 	f.exits(2, "-worker is required", new...)
-	f.exits(1, "filing an item, with its kind is Jeff's", append(new, "-worker", cloud1)...)
+	f.exits(1, "scoping an item (-kind, -problem, -host, -priority, -after) is Jeff's",
+		append(new, "-worker", cloud1)...)
 	f.exits(2, "-priority -5 is below 1", append(new, "-worker", "jeff", "-priority", "-5")...)
 	f.ok(append(new, "-worker", "jeff")...)
 	f.wantState("fix-a", "queued")

@@ -5,10 +5,9 @@ description: One unattended run of the loop. Takes what wf next offers a cloud w
 
 # Tick: one run of the loop
 
-The rules are in `LOOP.md`; this is the procedure. Read its "Never" and
-"Workers, runs and leases" first. Argument: none, or one item's name, which
-limits the run to that item (a sitting's hand-off). You dispatch and record;
-you do not design, build or review yourself.
+The rules are in `LOOP.md`: read its "Never" and "Workers, runs and leases"
+first. Argument: none, or an item, to limit the run to it (a sitting's
+hand-off). You dispatch and record: you never design, build or review.
 
 ## Set up
 
@@ -37,9 +36,8 @@ dist/wf validate
 
 ## The run
 
-Repeat until `dist/wf next -worker $W` exits 3 (keep its idle lines for the
-digest). A run limited to one item reads `dist/wf next -worker $W -all` and
-ends when no line is that item's.
+Repeat until `dist/wf next -worker $W` exits 3 (its idle lines go in the
+digest); for one item, until `dist/wf next -worker $W -all` has no line of it.
 
 1. Read the offer, `ITEM<tab>STEP<tab>WHY`, and `dist/wf claim ITEM STEP
    -worker $W`. Held by another worker: ask again. Any other refusal ends the run.
@@ -70,7 +68,8 @@ for a review, at the pushed head and clean. Give the agent only:
   design returned. `wf` checks the step itself (`build pass` runs the gates).
   A refused mark says what is missing: dispatch a fresh agent of the same kind
   once with that text. Refused again: mark it `fail` with the refusal as the
-  note, or release it if that is refused too.
+  note, or release it if that is refused too. Refused because the item is an
+  idea (a fix for a red trunk past its limit): release it at once.
 - **"Waiting on q<N>"**: `dist/wf release ITEM STEP -worker $W -why "waiting
   on q<N>"`, then notify Jeff now, before the next step.
 - **Not done, or the agent died**: `dist/wf release ITEM STEP -worker $W -why
@@ -80,8 +79,9 @@ for a review, at the pushed head and clean. Give the agent only:
 ## Stopping at a question
 
 A question stops its item, not the run. The moment one is asked (by an agent,
-or by `wf` after three fails or a stall), or a `design-review` becomes owed,
-send Jeff a push notification (the PushNotification tool): the item, the
+or by `wf` after three fails or a stall), a `design-review` becomes owed, or
+an idea needs scoping now (one filed with `-blocks`, or a mark refused on
+one), send Jeff a push notification (the PushNotification tool): the item, the
 question, its options, recommended first, and "answer in a sitting: /human".
 Without the tool, say so at the top of the digest. Never answer, pick an
 option, or dispatch work that depends on the answer.
@@ -97,8 +97,8 @@ repos/<owner>/<name>/pulls/<n> -F body=@<file>` and `gh api -X POST
 repos/<owner>/<name>/pulls/<n>/ccr/ready_for_review`. Publish has no mark.
 
 Once Jeff has merged every PR of an item, `wf next` offers its `merge` step:
-`dist/wf merge` then records the merges and closes the item. Remove its
-worktrees (`git worktree remove`) and local branches (`git branch -d`).
+`dist/wf merge` records the merges and closes it. Remove its worktrees (`git
+worktree remove`) and local branches (`git branch -d`).
 
 ## The digest
 
@@ -113,8 +113,8 @@ dist/wf release -session "${W#cloud/}" -why "run ended"
 Your last message is the digest, all Jeff reads: short, in this order, a part
 with nothing in it left out (with none, one line says so):
 
-1. **Needs you**: each question with its options, design review and PR ready
-   for his merge, one line each.
+1. **Needs you**, in `wf status`'s order: each PR to merge, question with its
+   options, design review and idea to scope now, one line each.
 2. **Moved**: each item and the marks this run recorded.
 3. **Blocked**: each step given back, refused or waiting on a host, and why.
 4. **Notes**: `wf validate` lines, defaults `wf status` reported, `paused`.

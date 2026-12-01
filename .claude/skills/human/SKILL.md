@@ -1,32 +1,38 @@
 ---
 name: human
-description: A sitting with Jeff on what the loop needs from him - open questions, final design reviews, findings only he can accept, holds, priorities, and PRs ready for his merge. Each answer is recorded and the item resumes at once. Use when Jeff asks what is waiting on him, answers a notification, or wants to review a design.
+description: A sitting with Jeff on what the loop needs from him, in the agenda's order - PRs ready for his merge, work past scoping that needs a round with him (open questions, final design reviews), ideas that need scoping now - and then what he chooses to scope, which the scope skill takes. Each answer is recorded and the item resumes at once. Use when Jeff asks what is waiting on him, answers a notification, or wants to review a design.
 ---
 
 # Human: what the loop needs from Jeff
 
-The rules are in `LOOP.md` ("Questions", "What goes to Jeff", "The final
-design review", "Findings", "PR ready, publish and merge"); this is how the
-sitting goes. Jeff is here, so the worker is `jeff`, and every command you run
-with it records something he said in this conversation, in his words. Never
-infer a yes.
-
-A new idea, a bug or more design on an item is the `scope` skill's sitting.
+The rules are in `LOOP.md` ("A sitting's agenda", "Questions", "What goes to
+Jeff", "The final design review", "Findings", "PR ready, publish and merge");
+this is how the sitting goes. Jeff is here, so the worker is `jeff`, and every
+command you run with it records something he said in this conversation, in
+his words. Never infer a yes.
 
 ## Start
 
-Set up as the `tick` skill's "Set up" does. Then `dist/wf status`: its list
-under Jeff's name is the agenda. Tell him how many things wait and of what
-kind, and take them in this order unless he picks another: questions that
-stop an item, design reviews, findings, merges, then anything else.
+Set up as the `tick` skill's "Set up" does. Then `dist/wf status`: its
+sections under Jeff's name are the agenda. Tell him how many things wait in
+each, and take them in this order unless he picks another. He must:
+
+1. finish what only he can: the PRs ready for his merge ("A merge");
+2. give a round to work past scoping: "A question", "A final design review";
+   a design that is his, its brief not whole, is the `scope` skill's;
+3. scope now what holds work up: an idea that blocks an item, a fix for a red
+   trunk that passed its limit. Go on with the `scope` skill for each.
+
+Then offer, as he chooses and with the `scope` skill: (4) an idea or a held
+item under "saved for scoping", to scope and design; (5) something new.
 
 ## A question
 
 `dist/wf status <item>` and the item file give the question, its options and
 who asked. Before he answers, give him what he needs to decide: what the
 brief and the design say, what the agent found, what each option costs, and
-which one the agent recommended and why. If you see a better option than the
-ones offered, say so. Talk it through; this is a conversation, not a prompt.
+which the agent recommended and why. If you see a better option, say so. Talk
+it through; this is a conversation, not a prompt.
 
 When he has decided, say the answer back in one line, then:
 
@@ -34,18 +40,18 @@ When he has decided, say the answer back in one line, then:
 
 It prints what the item is now owed. Add the answer to the note under
 "Decided by Jeff" and commit it (`dist/wf commit -worker jeff -m "<item>: q<N>
-answered" items/<item>.md`). The answer is folded in where the work stands by
-the agent that takes the item next; nothing is redesigned because of it. If
-his answer changes the brief, edit the brief in the item file with him and
-commit it the same way. If it is to keep what a `fix` finding names, that is
-him accepting the finding: record that too ("A finding").
+answered" items/<item>.md`). The agent that takes the item next folds it in
+where the work stands; nothing is redesigned because of it. If it changes the
+brief, edit the brief in the item file with him and commit it the same way.
+If it is to keep what a `fix` finding names, he accepts it: "A finding".
 
 A question after three fails or a stall is asking "what now?": show him the
 fail marks' notes or the release reasons, and offer the real choices: try
 again as it is (the machine was at fault), try again with a hint, change the
 design, hold the item, or drop it. The next worker reads his answer in the
-item. Dropping is removing the item's files under `.dev/queue/items/` and
-`dist/wf commit -worker jeff -m "<item>: dropped, <why>"` with their paths.
+item. Dropping an item, or an idea, is removing its files under
+`.dev/queue/items/` and `dist/wf commit -worker jeff -m "<item>: dropped,
+<why>"` with their paths.
 
 ## A final design review
 
@@ -96,10 +102,10 @@ once every PR has merged.
   Releasing it is answering the hold's question. When `dist/wf status <item>`
   then gives him its design (the brief is not whole, as on every item
   converted from the old loop), go on with the `scope` skill for that item.
-- **Priority, `kind`, `after`, the brief**: edit `items/<item>.yaml` with him
-  and `dist/wf commit -worker jeff -m "<item>: <what>" items/<item>.yaml`.
-- **`config.yaml`** (`paused`, limits, trunks, machines): the same, and say
-  what the change will let the loop do before he confirms it.
+- **Priority, `kind`, `after`, `blocks`, the brief**: edit the item's file with
+  him and `dist/wf commit -worker jeff -m "<item>: <what>" items/<item>.yaml`.
+- **`config.yaml`** (`paused`, limits, `red_main`, trunks, machines): the same,
+  and say what the change will let the loop do before he confirms it.
 
 ## End
 
@@ -109,6 +115,6 @@ scheduled run. While the loop is paused that run is offered nothing: say so.
 
 ## Never
 
-- Use `-worker jeff` for anything he did not say in this sitting.
+- Scope or start an idea, or use `-worker jeff`, for what he did not say here.
 - Merge, approve or mark ready a PR.
 - Answer for him because the recommended option looks obvious.

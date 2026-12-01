@@ -167,7 +167,7 @@ func (s *State) File(it *item.Item, suffix string) string {
 }
 
 // Validate returns everything wrong with the state: config.yaml, every item
-// file, and what an item needs of the rest: its after names items, its
+// file, and what an item needs of the rest: its after and blocks name items, its
 // entries name a listed repository and trunk, and each of its hosts has a
 // machine that serves it and lists the item's repositories.
 func (s *State) Validate() []error {
@@ -204,6 +204,9 @@ func (s *State) placed(it *item.Item) []error {
 		case find(s.Items, a) == nil && !s.Merged(a):
 			out = append(out, fmt.Errorf("after names %s, which is no item", a))
 		}
+	}
+	if b := it.Blocks; b != "" && find(s.Items, b) == nil && !s.Merged(b) {
+		out = append(out, fmt.Errorf("blocks names %s, which is no item", b))
 	}
 	var repositories []string
 	for _, w := range it.Work {

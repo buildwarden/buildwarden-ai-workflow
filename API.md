@@ -19,12 +19,12 @@ const ( Fix = "fix"; Scoped = "scoped"; Note = "note"; Pass = "pass"; Fail = "fa
 func ValidateStep(host string) string; func HostOf(step string) (host string, ok bool) // "validate/<host>" and back
 func Kind(worker string) string; func Session(worker string) string // "host:qemu-any/macbook.r7" → "host:qemu-any"; "macbook.r7"
 type Heads map[string]string // repository → commit id
-type Item struct { Name string `yaml:"item"`; Title string `yaml:"title"`; Kind string `yaml:"kind"`
-	Priority int `yaml:"priority"`; After []string `yaml:"after,omitempty"`; Brief Brief `yaml:"brief"`; Work []Work `yaml:"work"`
+type Item struct { Name string `yaml:"item"`; Title string `yaml:"title"`; Kind string `yaml:"kind,omitempty"`; Priority int `yaml:"priority"`
+	After []string `yaml:"after,omitempty"`; Blocks string `yaml:"blocks,omitempty"`; Brief Brief `yaml:"brief,omitempty"`; RedMain *RedMain `yaml:"red_main,omitempty"`; Work []Work `yaml:"work,omitempty"`
 	Hosts []string `yaml:"hosts,omitempty"`; Triggers []Trigger `yaml:"triggers,omitempty"`; Questions []Question `yaml:"questions,omitempty"`
 	Findings []Finding `yaml:"findings,omitempty"`; Marks []Mark `yaml:"marks,omitempty"`; Leases []Lease `yaml:"leases,omitempty"` }
 type Brief struct { Problem string `yaml:"problem"`; UseCases []string `yaml:"use_cases,omitempty"`; OutOfScope []string `yaml:"out_of_scope,omitempty"`
-	Approach string `yaml:"approach,omitempty"`; Alternatives []string `yaml:"alternatives,omitempty"` }
+	Approach string `yaml:"approach,omitempty"`; Alternatives []string `yaml:"alternatives,omitempty"` }; type RedMain struct { Code int `yaml:"code"`; Tests int `yaml:"tests"` } // a red-trunk fix's estimate
 type Work struct { Repository string `yaml:"repository"`; Trunk string `yaml:"trunk"`; Branch string `yaml:"branch"`
 	PR int `yaml:"pr,omitempty"`; After []string `yaml:"after,omitempty"` }
 type Trigger struct { Kind string `yaml:"kind"`; Why string `yaml:"why"`; By string `yaml:"by"`
@@ -55,7 +55,7 @@ func (it *Item) Rounds() Rounds; type Rounds struct { Item, Kind string; Marks, 
 
 `Parse` decodes and does not validate; it and `Bytes` bring times to UTC and the second. `Validate` reads the item
 alone, not its leases, and refuses what the file's shape excludes (`validate.go` is the list): a value outside a closed
-set, a name, host or id of the wrong shape, a work entry or a mark lacking a part, `accepted` not by `jeff`.
+set, a name, host or id of the wrong shape, a work entry or a mark lacking a part, `accepted` not by `jeff`. An idea (no `kind`, no `brief.problem`, no `red_main`) has no work; any other item has some.
 
 ## derive (imports item)
 
@@ -65,19 +65,19 @@ type World interface { // every git, GitHub, profile and config question derive 
 	OwnDelta(w item.Work, from, to string) ([]string, error) // the paths the branch itself changed (DESIGN.md)
 	Reaches(w item.Work, host string, paths []string) ([]string, bool, error) // reached, mapped: native.unaffected
 	PR(w item.Work) (PR, error)                              // the zero PR when w.PR == 0
-	MergeBy(w item.Work) (string, error) }                   // "jeff" | "cloud"
+	MergeBy(w item.Work) (string, error); Past(it *item.Item) (string, error) } // "jeff" | "cloud"; how a red-trunk fix's branches pass config.yaml's limit, "" within it
 type PR struct { Head, MergeCommit, CI string; Draft, Merged, Mergeable bool } // CI: Green | Red | Pending
 type Step struct { Name, Who, Why string; From item.Heads // Who: Jeff | Cloud | "host:<host>"; From, review only: the
 	Blocked string } // commits a delta pass starts from, nil for a full pass. Blocked: the question's id or "design-review"; "" can start
-type State string // Merged | Held | Queued | PRReady | Working | NeedsHost | NeedsJeff: "merged", "held", ..., "needs-jeff"
+type State string; type Need struct { Group int; Text string } // Merged | Idea | Held | Queued | PRReady | Working | NeedsHost | NeedsJeff: "merged", "idea", ..., "needs-jeff"; Group, the agenda's (LOOP.md): Finish | FollowUp | Urgent | Saved, 1 to 4
 type View struct { State State; Heads item.Heads
 	Owed   []Step; Passes map[string]bool // D2 in lane order, blocked steps included; D1 for each step that has a mark
 	Ready  bool; Missing []string         // D3; when not ready, each thing lacking, one line
-	Jeff, Notes []string } // D4, each thing that is Jeff's; defaults taken and reported (a host with no unaffected entry)
+	Jeff []Need; Notes []string } // D4, each thing that is Jeff's; defaults taken and reported (a host with no unaffected entry)
 func Derive(it *item.Item, w World) (*View, error) // pure; its tests replay two recorded items on a real git repository
 type Limits struct { Paused bool; InProgress, Steps int }; type Offer struct { Item *item.Item; Step Step } // 0: no limit
-// Next is D7. items: the open items in priority order, each with its view. merged: whether an item named in after: has
-// merged. takes: whether a host worker's machine lists the item's repositories. A session's steps taken: its marks and live leases.
+// Next is D7. items: the open items in priority order, each with its view. merged: whether an item (one named in after:, or one whose
+// blocks: names the item) has merged. takes: whether a host worker's machine lists the item's repositories. A session's steps taken: its marks and live leases.
 func Next(items []*item.Item, views map[string]*View, lim Limits, worker string, now time.Time,
 	merged func(name string) bool, takes func(*item.Item) bool) (offers []Offer, idle []string)
 ```
@@ -86,7 +86,7 @@ Where DESIGN.md is silent: an entry whose PR has merged is settled, its head the
 account; once every entry is settled the one owed step is `merge`, for `cloud`, which `wf merge` records. An answered
 question that is not applied owes build whatever it blocked (while design is owed, design folds it in); the answer
 to a question that blocked `all` has nothing to apply. A `design-review` fail, like a `design` mark, makes an older build mark stale. `design-review` is owed only once design is not, and build then carries `Blocked:
-"design-review"`. When no step can start, nothing is Jeff's and the item is not PR ready, the state is `needs-jeff`
+"design-review"`. An idea is owed nothing and has one `Need`; an item whose every PR merged is no idea. When no step can start, nothing is Jeff's and the item is not PR ready, the state is `needs-jeff`
 with a line starting `stuck:`. `Next` offers a worker the steps of its kind, and Jeff also `design`, which is his alone while `Brief.Lacks`.
 
 ## store (imports item, hosts)
@@ -94,18 +94,18 @@ with a line starting `stuck:`. `Next` offers a worker the steps of its kind, and
 ```go
 const ( Branch = "queue"; QueueFile = "QUEUE.md"; ConfigFile = "config.yaml"; Tries = 3 )
 type Config struct { Paused bool `yaml:"paused"`; Repositories []Repository `yaml:"repositories"`; Machines []hosts.Machine `yaml:"machines,omitempty"`
-	Limits Limits `yaml:"limits,omitempty"`; LeaseMinutes int `yaml:"lease_minutes,omitempty"`; HostLeaseMinutes int `yaml:"host_lease_minutes,omitempty"` }
+	Limits Limits `yaml:"limits,omitempty"`; RedMain RedMain `yaml:"red_main,omitempty"`; LeaseMinutes int `yaml:"lease_minutes,omitempty"`; HostLeaseMinutes int `yaml:"host_lease_minutes,omitempty"` }
 type Repository struct { Name string `yaml:"name"`; Profile string `yaml:"profile,omitempty"`; Trunks []Trunk `yaml:"trunks"` }
 type Trunk struct { Name string `yaml:"name"`; Merge string `yaml:"merge,omitempty"` } // "" and jeff, or loop; MergeBy: "jeff" | "cloud"
 type Limits struct { InProgress int `yaml:"in_progress,omitempty"`; FailedInARow int `yaml:"failed_in_a_row,omitempty"`
 	RunSteps int `yaml:"run_steps,omitempty"`; NativeSteps int `yaml:"native_steps,omitempty"` } // 0: 5, 3, 24, 8
-func (c *Config) Repository(name string) (*Repository, error); func (c *Config) MergeBy(w item.Work) (string, error)
-func (c *Config) InProgress() int; func (c *Config) FailedInARow() int; func (c *Config) Steps(worker string) int // by kind
+func (c *Config) Repository(name string) (*Repository, error); func (c *Config) MergeBy(w item.Work) (string, error); func (c *Config) InProgress() int; func (c *Config) FailedInARow() int; func (c *Config) Steps(worker string) int // by kind
+type RedMain struct { EstimateCode, EstimateTests, DiffCode, DiffTests int }; func (c *Config) RedMainLimits() RedMain // yaml: estimate_code, ..., diff_tests; 0: 10, 50, 20, 100, which RedMainLimits fills in
 func (c *Config) Lease(worker string) time.Duration   // 120 minutes, or 1200 for a host worker, unless set
 type State struct { Dir string; Config Config; Items, Done []*item.Item } // items/*.yaml by priority then name; items/done/
 func Load(dir string) (*State, error); func (s *State) Merged(name string) bool // a checkout of Branch; the item is in items/done/
 func (s *State) Item(name string) (*item.Item, error) // an open item; the error says so when it is done
-func (s *State) Validate() []error // config.yaml and every file; and: after names an item, a trunk is listed, a host has a taking machine
+func (s *State) Validate() []error // config.yaml and every file; and: after and blocks name an item, a trunk is listed, a host has a taking machine
 func (s *State) Add(it *item.Item) error              // refuses a name already used, open or done
 func (s *State) Close(it *item.Item)                  // its items/<name>.* files move to items/done/ when the change is saved
 func (s *State) File(it *item.Item, suffix string) string // <Dir>/items/<name><suffix>: .yaml | .md | .design.md
@@ -163,7 +163,7 @@ func (r Repo) Fetch() error; func (r Repo) Head(branch string) (string, error) /
 // OwnDelta: base is git merge-base <to> origin/<trunk>; tree is from's when from contains base, else git merge-tree
 // --write-tree <from> <base> (exit 1 still gives it); result: git diff --name-only --no-renames <tree> <to>. git 2.38.
 func (r Repo) OwnDelta(trunk, from, to string) ([]string, error)
-func (r Repo) Changed(trunk, branch string) ([]string, error) // against the merge base with origin/<trunk>
+func (r Repo) Changed(trunk, branch string) ([]string, error); func (r Repo) Lines(trunk, branch string) (map[string]int, error) // against the merge base with origin/<trunk>: the paths; the lines added and removed in each (a binary file is an error)
 func (r Repo) Show(ref, path string) ([]byte, error); func (r Repo) IsAncestor(a, b string) (bool, error)
 func Worktree(scratch, repository, name string) string; func CleanAt(dir, sha string) error // <scratch>/<owner>/<name>/<item>; HEAD is sha, nothing uncommitted
 package rounds // imports item
@@ -181,18 +181,18 @@ go in any order. Exit: 0 done; 1 refused or failed; 2 usage, as an unknown flag 
 | Command | Does |
 |---|---|
 | `validate` | prints `State.Validate`'s lines; exit 1 with any |
-| `status [ITEM] [-o FILE]` | every item's state, Jeff's list and each default taken (a profile with no paths for a trigger kind), or one item's `View`; `-o` writes it to FILE, as `QUEUE.md` is written |
+| `status [ITEM] [-o FILE]` | every item's state, what is Jeff's under a heading for each group of the agenda that has any, and each default taken (a profile with no paths for a trigger kind), or one item's `View`; `-o` writes it to FILE, as `QUEUE.md` is written |
 | `next -worker W [-all]` | prints `ITEM<tab>STEP<tab>WHY` for the first offer, or all; exit 3 with the idle lines |
 | `claim ITEM STEP -worker W` | leases a step `next` would offer W, or says why it is not offered and what the item is owed. `next`, `claim` and `gate` refuse while `ConfigPushed` does |
 | `release ITEM STEP -worker W -why T` | also `release -session S -why T` and `release -stale -machine M -session S`: these print `released<tab>ITEM<tab>STEP<tab>WORKER` a lease, exit 3 with none |
-| `mark ITEM STEP pass\|fail -worker W [-note T] [-trigger KIND=WHY]...` | W holds the step's lease (`design-review` is Jeff's and needs none); a fail, and any host mark, needs `-note`. Checks the step's row of DESIGN.md's table; a build, validate or review mark is at the remote heads with each worktree clean at its head. `build pass`: no open `fix` finding, answers applied, each entry's open PR recorded, the gates run in the worktrees, a trigger raised for each kind the changed paths touch. `review`: pass with no open `fix` finding, fail with one. `-trigger` goes with `design pass`. Applies D5. `publish` and `merge` are refused |
+| `mark ITEM STEP pass\|fail -worker W [-note T] [-trigger KIND=WHY]...` | refused on an idea, so on a red-trunk fix past its limit. W holds the step's lease (`design-review` is Jeff's and needs none); a fail, and any host mark, needs `-note`. Checks the step's row of DESIGN.md's table; a build, validate or review mark is at the remote heads with each worktree clean at its head. `build pass`: no open `fix` finding, answers applied, each entry's open PR recorded, the gates run in the worktrees, a trigger raised for each kind the changed paths touch. `review`: pass with no open `fix` finding, fail with one. `-trigger` goes with `design pass`. Applies D5. `publish` and `merge` are refused |
 | `merge ITEM -worker W` | once every PR is merged, marks `merge` and closes the item, for any worker. Before that, for a cloud worker that holds the `merge` lease on a `merge: loop` trunk, merges the next PR in `after` order when the item is PR ready, the PR mergeable and the ruleset requires a check; otherwise exit 3 saying what it waits for |
 | `ask ITEM -blocks STEP\|all -text T [-option T]... -worker W` | prints the new id |
 | `answer ITEM Q -text T -worker jeff` | then prints what the item is now owed |
 | `apply ITEM Q [-at SHA] -worker W` | `-at` is a commit of the item's branch on the remote; without it, and only while design is owed, `design` |
 | `find ITEM -class fix\|note -rule R -where W -text T -worker W` | prints the new id |
 | `close-finding ITEM F -fixed\|-accepted -worker W` | `-fixed` needs a push since the finding; `-accepted` is refused unless W is `jeff` |
-| `new ITEM -title T -kind fix\|scoped -problem T -repository R[@TRUNK]... [-host H]... [-priority N] [-after ITEM]... -worker jeff` | Jeff's, so refused from any other worker; the branch is `feat/<item>`; the trunk, the repository's first unless given; without `-priority`, last; refused when `validate` would fail |
+| `new ITEM -title T [-blocks ITEM] -worker W` | with these alone, an idea, from any worker. With `-redmain CODE/TESTS -repository R[@TRUNK]...`, a fix for a red trunk, from any worker: refused when the estimate is over `red_main`'s or `gh.CI` of a trunk's head is not `Red`. With `-kind fix\|scoped -problem T -repository R[@TRUNK]... [-host H]... [-priority N] [-after ITEM]...`, scoped at filing, and refused unless W is `jeff`, as each of those five flags is. The branch is `feat/<item>`; the trunk, the repository's first unless given; without `-priority`, last; refused when `validate` would fail |
 | `hold ITEM -why T -resumes WHEN -worker jeff` | asks the hold question; `answer` ends it, with nothing to apply |
 | `commit -worker W -m MSG PATH...` | `store.Commit`, paths relative to the state directory: the note, the design, evidence, `QUEUE.md`, a machine's status, a hand edit of an item file, or of `config.yaml` from `jeff` alone |
 | `rounds [-top N]` | each item's marks, repeats and fails, done items included |
