@@ -20,7 +20,8 @@ The tick holds the step's lease and gave you the item's name, its worker name
    item, `<item>.design.md`.
 3. In each repository's worktree (`.scratch/<owner>/<name>/<item>`, at the
    pushed head), its `AGENTS.md` and the standards it points to for the paths
-   the diff changes. Rules are read as the branch has them.
+   the diff changes, as the branch has them. Its rules about designing,
+   queueing, reviewing or merging work are not among them (`LOOP.md`, opening).
 
 Do not read the builder's return or transcript. The diff, the item and the
 standards are what you judge.
@@ -39,8 +40,7 @@ standards are what you judge.
   does the delta break a rule; does the branch still match the brief, the
   design and Jeff's answers. Do not judge the rest of the diff again, and do
   not restate an earlier finding.
-  A fix is where re-reviews have found real defects: a small delta is not a
-  reason for a light pass.
+  Re-reviews of fixes have found real defects: a small delta is no light pass.
 
 ## What to judge
 

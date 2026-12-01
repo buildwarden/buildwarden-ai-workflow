@@ -289,7 +289,7 @@ Jeff has not confirmed these. Each is one setting or one rule.
   message and `QUEUE.md`), and the reviewer fixing text itself.
 - The umbrella test, the ten-point merge gate as a list, the allowance that lets a finding not
   block on a loop-merged trunk, per-merge sync PRs, automated dev tags, program records,
-  `wf trunk`, `wf rules`, and every import of `tools/tier1`.
+  `wf trunk`, `wf rules`, and the `check` package `tools/tier1` imports.
 - The native-gap backlog and the gate's fingerprint and stamp: a gap is an ordinary held item,
   and a machine runs when a step is owed to it. The old backlog's 20 gaps not done and its 20
   observations not queued are Jeff's to file (`CUTOVER.md`).

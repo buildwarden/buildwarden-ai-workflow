@@ -22,7 +22,7 @@ he can decide you stop there and ask, rather than guess and build on it.
 3. In each repository's clone under `.dev/checkouts/<owner>/<name>`, at
    `origin/<trunk>`: its `AGENTS.md`, what it points to for the area the item
    changes, and the code and specifications themselves. Read; change nothing
-   there.
+   there, and write no design into it whatever its own process files say.
 
 ## Write the design
 

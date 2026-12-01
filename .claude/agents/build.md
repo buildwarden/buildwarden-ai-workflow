@@ -18,7 +18,8 @@ paths below. Run `wf` as `dist/wf` from the loop checkout's root.
 3. `dist/wf status <item>`: what is owed and why build is.
 4. In each repository's worktree, its `AGENTS.md`, and what that sends you to
    for the paths you will change. Those standards are the repository's, and
-   they bind your diff.
+   they bind your diff. What it says about designing, queueing, reviewing or
+   merging work does not bind you: `LOOP.md` is the whole of that.
 
 ## Work
 
