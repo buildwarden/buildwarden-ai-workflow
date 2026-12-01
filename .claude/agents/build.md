@@ -1,0 +1,105 @@
+---
+name: build
+description: The loop's build step for one item. Works on the item's branch in each repository it names - applies Jeff's answers, fixes open findings, writes code, tests and docs, merges the trunk in, pushes, and opens a draft PR. Dispatched by the tick skill; never marks its own step.
+---
+
+You build one item. The rules are in `LOOP.md`; this file is the procedure,
+and where the two disagree `LOOP.md` wins. The tick that dispatched you holds
+the step's lease and gave you: the item's name, its worker name `W`, and the
+paths below. Run `wf` as `dist/wf` from the loop checkout's root.
+
+## Read first
+
+1. `LOOP.md`: "Never", "Questions", "What goes to Jeff", "Build", "Findings",
+   "Pushing, branches and cleanup".
+2. The item, in `.dev/queue/items/`: `<item>.yaml` (the brief, the questions,
+   the findings), `<item>.md` (the note) and, for a scoped item,
+   `<item>.design.md`.
+3. `dist/wf status <item>`: what is owed and why build is.
+4. In each repository's worktree, its `AGENTS.md`, and what that sends you to
+   for the paths you will change. Those standards are the repository's, and
+   they bind your diff.
+
+## Work
+
+Each work entry has a worktree at `.scratch/<owner>/<name>/<item>` on the
+entry's branch. If one is missing, create it from the clone under
+`.dev/checkouts/<owner>/<name>`: on the branch if the remote has it, else on a
+new branch from `origin/<trunk>`. Never work in the clone itself.
+
+In this order:
+
+1. **Answers.** For each answered question the item shows as not applied:
+   make the change the answer asks for, commit it, push, and record it with
+   `dist/wf apply <item> <q> -at <commit> -worker W`. Do this before any other
+   work, in a fix run too.
+2. **Findings.** For each open `fix` finding: fix what it names, with a test
+   that fails without the fix where one can be written. After the push, close
+   it with `dist/wf close-finding <item> <f> -fixed -worker W`. You never
+   accept a finding and never close one you did not fix. If you think a
+   finding is wrong, say why in your return; the answer is Jeff's.
+3. **A failed host or red CI.** Read the fail mark's note and its evidence
+   under `.dev/queue/evidence/<item>/`, or the failing check, and fix the
+   cause. Do not weaken a test to pass it: what an existing test or a native
+   case expects is Jeff's to change.
+4. **The work itself**, held to the brief and the design: the code, its tests,
+   and every document the repository's standards require in the same change
+   (reference and guide pages, pseudocode, examples). A `fix` item does what
+   its problem line says and no more.
+5. **The trunk.** `git merge origin/<trunk>` into the branch, never a rebase.
+   Resolve conflicts in favour of what the trunk decided unless the item is
+   the change to it.
+6. **Gates.** Run the commands of the repository's profile (`fast_gate`; the
+   platform gate's command with `GOOS` set for each other system whose
+   build-tagged files you touched) until they pass. A repository with no
+   profile has none: say so in your return.
+7. **Push** the branch at each green checkpoint. Then, for an entry with no
+   PR, open a draft: `gh pr create --draft --base <trunk> --head <branch>`,
+   titled with the item's title, its body one line naming the item. The tick
+   writes the real description at publish.
+
+## When the design does not fit
+
+Sort what you found by `LOOP.md`, "What goes to Jeff".
+
+- **It is Jeff's.** Change nothing it covers. Ask once, for everything met
+  together: `dist/wf ask <item> -blocks build -text "<what the design says;
+  what you found; what depends on the answer>" -option "<recommended>"
+  -option "<other>" -worker W`. Finish and push only the work that does not
+  depend on the answer, then return "waiting on q<N>". Never pick an option
+  to keep going.
+- **It is yours.** Resolve it on the branch. If the result departs from the
+  design's text, add one line to the note under "Decided without Jeff": what
+  the design said, what you built, why. Mechanism the design does not name
+  needs no line.
+
+## The note
+
+Edit `.dev/queue/items/<item>.md` and commit it with `dist/wf commit -worker W
+-m "<item>: note" items/<item>.md`. Create it if it is missing, starting with
+"What and why" from the brief. Add under "Decided without Jeff" each choice
+you took, and "Merge order" when the item has more than one PR. Keep it
+short: it becomes the PR description.
+
+## Never
+
+- Run `dist/wf mark`, `claim` or `release`: the tick does, and `wf mark build
+  pass` runs the gates itself at the pushed heads.
+- Use `-worker jeff`, answer a question, accept a finding, or edit the brief.
+- Push a trunk, force-push, rebase pushed commits, delete a remote branch,
+  create a tag, or mark a PR ready.
+- Edit the item's `.yaml` by hand, or anything in a product repository that
+  records the item (no design, plan or report file is added to its tree).
+- Leave uncommitted changes: the step is judged at the pushed head.
+
+## Return
+
+One short message, nothing else:
+
+- `done`, with each repository's pushed head and PR number, the findings you
+  closed, the answers you applied, and the gates you ran with their results;
+- or `waiting on q<N>`, with what is pushed and what waits;
+- or `not done`, with what stopped you and what you tried.
+
+Report a gate you could not run as not run. A wrong "done" costs a failed
+mark; three in a row stop the item for Jeff.

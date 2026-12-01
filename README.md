@@ -1,20 +1,71 @@
 # buildwarden-ai-workflow
 
-The BuildWarden loop: the Loop Contract, the queue, run reports, wf, skills and agents (the repository's name is provisional).
+The BuildWarden loop: how BuildWarden's repositories are developed with AI
+agents, and the one human, Jeff, who owns its gates. It holds the loop's
+rules, its tool `wf`, its agents and skills, and, on the branch `queue`, its
+state. (The repository's name is provisional.)
 
-This repository is one component of BuildWarden's componentization program,
-which splits the project into components that meet only at written seams. The
-umbrella design says where the program ends, which component holds what, and
-the order of the phases:
+The loop was rebuilt here, simplified, from the one that lived in
+[`buildwarden/buildwarden`](https://github.com/buildwarden/buildwarden) under
+`tools/workflow`. This is the part of the componentization program's phase P1
+that moves the loop out of the product repository. Until cut-over the old loop
+stays there, paused, and nothing here drives a product repository.
 
-- [Componentization](https://github.com/buildwarden/buildwarden/blob/main/docs/design/componentization.md)
-- [Program north star](https://github.com/buildwarden/buildwarden/blob/main/docs/design/program-north-star.md)
-- The seam specifications and their conformance suites:
-  [`buildwarden/buildwarden-specs`](https://github.com/buildwarden/buildwarden-specs)
+## The loop in one paragraph
 
-The repository is empty until its phase of the program starts. Work lands on
-the program trunk, `program/componentization`, by merged pull requests only, and
-reaches `main` in the program's landing merge.
+An **item** is one YAML file: a brief, one work entry per repository, the
+hosts it needs, questions, findings, and append-only marks, "step S passed (or
+failed) at commit H". It has no phase and no stored list of steps: what is
+owed next is computed from the file, the branch heads and GitHub. The steps
+are `design` (when Jeff said "scope it"), `build`, `validate/<host>` for the
+hosts the item names, `review` by a fresh agent on the final diff, and
+`merge`, which is Jeff's. A mark stands until the branch itself changes a path
+its step covers.
+
+## What is here
+
+| Path | Holds |
+|---|---|
+| [`LOOP.md`](LOOP.md) | every rule of the loop, each in one place |
+| [`DESIGN.md`](DESIGN.md) | the design: the item file, the derivation, the configuration, what is provisional |
+| [`API.md`](API.md) | `wf`'s packages and commands |
+| `cmd/wf` and its packages | `wf`, the tool that derives what is owed and records marks |
+| [`.claude/agents/`](.claude/agents/) | `design`, `build`, `review`: one step each |
+| [`.claude/skills/`](.claude/skills/) | `scope`, `human`, `tick`, `native`: one kind of session each |
+| `native/` | the scripts a native machine's schedule runs |
+| `budget/` | the size budgets, as a test |
+| branch `queue` | `config.yaml`, `items/`, `evidence/`, `QUEUE.md` |
+
+## Using it
+
+Every session starts in a checkout of this repository at `origin/main`:
+
+```bash
+make build                                  # dist/wf, from this checkout
+git worktree add -B queue .dev/queue origin/queue
+dist/wf validate
+dist/wf status                              # every item's state, and Jeff's list
+```
+
+Product repositories are clones under `.dev/checkouts/<owner>/<name>`; work
+happens in worktrees under `.scratch/`.
+
+| To | Run |
+|---|---|
+| bring Jeff's idea or bug in, scope it and design it with him | the `scope` skill |
+| go through what waits on Jeff: questions, design reviews, merges | the `human` skill |
+| run the loop once, unattended | the `tick` skill |
+| validate on a native machine | the `native` skill, as `/native <machine>` |
+
+## Developing it
+
+```bash
+make test     # includes the budgets
+make lint     # go vet and golangci-lint
+```
+
+Changes land on `main` by pull requests Jeff merges. See
+[`AGENTS.md`](AGENTS.md).
 
 ## License
 

@@ -2,22 +2,23 @@
 
 Context for AI agents working in this repository.
 
-This is the BuildWarden loop (`buildwarden/buildwarden-ai-workflow`), a component of the
-componentization program. Its design, and the standards it follows until it
-has its own, live in
-[`buildwarden/buildwarden`](https://github.com/buildwarden/buildwarden):
+This is the BuildWarden loop (`buildwarden/buildwarden-ai-workflow`): the
+rules, the tool, the agents and the skills that develop BuildWarden's
+repositories. It is a component of the componentization program, and how
+BuildWarden is developed is its whole scope: nothing here says what BuildWarden
+does, and no product repository's code or checks are imported here.
 
-- the program: `docs/design/componentization.md` and
-  `docs/design/program-north-star.md`;
-- the standards: `docs/development/README.md`;
-- the Loop Contract (LOOP-01 to LOOP-09), the rules the development loop runs
-  under in every repository it works in: `docs/development/loop-contract.md`,
-  until it moves to
-  [`buildwarden/buildwarden-ai-workflow`](https://github.com/buildwarden/buildwarden-ai-workflow), the
-  loop's repository.
+## Where things are
 
-This repository is not adopted yet: it has no loop profile (PROFILE-01) until
-its phase starts.
+| You need | Read |
+|---|---|
+| The loop's rules, every one | [`LOOP.md`](LOOP.md) |
+| Why the loop has this shape; the item file, the derivation, the configuration | [`DESIGN.md`](DESIGN.md) |
+| The Go layout of `wf` and its commands | [`API.md`](API.md) |
+| A step's procedure | [`.claude/agents/`](.claude/agents/): `design`, `build`, `review` |
+| A session's procedure | [`.claude/skills/`](.claude/skills/): `scope` and `human` (sittings with Jeff), `tick` (an unattended run), `native` (a native machine) |
+| The queue: items, notes, designs, evidence, `config.yaml`, `QUEUE.md` | the orphan branch `queue`, checked out at `.dev/queue` |
+| A product repository's own standards | that repository's `AGENTS.md`, in its clone under `.dev/checkouts/<owner>/<name>` |
 
 ## Principles
 
@@ -39,10 +40,17 @@ readings of it decide most cases:
 
 ## Working here
 
-- `program/componentization` is the program trunk. It is not a trunk: it moves only by
-  merged pull requests, and no agent pushes to it directly, force-pushes it or
-  deletes it.
-- Never push `main`, force-push, or delete a remote branch (FLOW-16, FLOW-17).
-- Agent sessions are recorded only to `buildwarden/buildwarden-sessions` (FLOW-18):
+- A loop session starts at `origin/main`, runs `make build` and uses
+  `dist/wf`. It follows `LOOP.md`; start with its "Never".
+- A change to this repository is an item like any other, on a feature branch,
+  merged by Jeff (`LOOP.md`, "Changing the loop"). A rule has one home, in
+  `LOOP.md`; an agent or skill file is procedure and states none.
+- Before pushing: `make test` and `make lint`. `make test` includes the size
+  budgets (`budget/`): `LOOP.md` 400 lines, each agent or skill file 120, `wf`
+  6,000 lines of Go outside its tests. Over budget, cut before adding.
+- Never push `main` or a program trunk, force-push, or delete a remote
+  branch. `main` and `program/componentization` move only by merged pull
+  requests. The `queue` branch is pushed only by `wf`.
+- Agent sessions are recorded only to `buildwarden/buildwarden-sessions`:
   `.entire/settings.json` names it, and the `sessions-private` check enforces
   it.
