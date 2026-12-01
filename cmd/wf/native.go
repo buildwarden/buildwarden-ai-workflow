@@ -103,12 +103,12 @@ func (e *env) listed(s *store.State, m *hosts.Machine, only []string) ([]listed,
 // runIn runs one command in dir, through its script's interpreter on
 // Windows, its output on wf's stderr: wf's stdout carries only its report
 // lines. A failure's error is its cause on one line.
-func runIn(dir string, argv []string) error {
+func (e *env) runIn(dir string, argv []string) error {
 	argv, err := interpreter(runtime.GOOS, dir, argv, exec.LookPath)
 	if err == nil {
 		cmd := exec.Command(argv[0], argv[1:]...)
 		cmd.Dir = dir
-		cmd.Stdout, cmd.Stderr = os.Stderr, os.Stderr
+		cmd.Stdout, cmd.Stderr = e.stderr, e.stderr
 		err = cmd.Run()
 	}
 	if err != nil {
@@ -172,7 +172,7 @@ func (e *env) nativePrepare(s *store.State, m *hosts.Machine) error {
 			}
 			for _, argv := range l.profile.Native.Prepare[h] {
 				what := strings.Join(argv, " ") + " in " + l.name
-				if err := runIn(l.dir, argv); err != nil {
+				if err := e.runIn(l.dir, argv); err != nil {
 					fmt.Fprintf(e.stdout, "stale\t%s\t%s failed "+
 						"(native.prepare): %v\n", h, what, err)
 					break
@@ -231,14 +231,14 @@ func (e *env) nativeCheck(s *store.State, m *hosts.Machine) error {
 			continue
 		}
 		if tc := l.profile.ToolchainCheck; len(tc) > 0 {
-			err := runIn(l.dir, tc)
+			err := e.runIn(l.dir, tc)
 			report(err == nil, "%s toolchain: %s%s", l.name, strings.Join(tc, " "),
 				because(err))
 		}
 		for _, h := range m.Hosts {
 			for _, argv := range l.profile.Native.Check[h] {
 				word := "ok  "
-				err := runIn(l.dir, argv)
+				err := e.runIn(l.dir, argv)
 				if err != nil {
 					word = "warn"
 				}

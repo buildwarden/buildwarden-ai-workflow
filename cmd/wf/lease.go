@@ -42,8 +42,8 @@ func cmdClaim(e *env, o *opts, words []string) error {
 	})
 }
 
-// said is what wf next said of the item, or where to look when it said
-// nothing.
+// said is what wf next said of the item, or its one line when it offers the
+// worker nothing at all, or where to look when it said nothing.
 func said(idle []string, name string) string {
 	var lines []string
 	for _, l := range idle {
@@ -51,10 +51,13 @@ func said(idle []string, name string) string {
 			lines = append(lines, l)
 		}
 	}
-	if len(lines) == 0 {
-		return "wf status " + name + " says what it is owed, and to whom"
+	switch {
+	case len(lines) > 0:
+		return strings.Join(lines, "; ")
+	case len(idle) == 1:
+		return idle[0]
 	}
-	return strings.Join(lines, "; ")
+	return "wf status " + name + " says what it is owed, and to whom"
 }
 
 // cmdRelease gives a step back without a mark, or every step a session

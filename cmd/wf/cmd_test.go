@@ -1,0 +1,369 @@
+package main
+
+import (
+	"flag"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"github.com/buildwarden/buildwarden-ai-workflow/internal/item"
+)
+
+// TestUsage: an unknown command, flag or word is exit status 2 and says
+// what the command takes; every command's flags are ones wf knows.
+func TestUsage(t *testing.T) {
+	f := newFixture(t)
+	for _, c := range commands {
+		(&opts{}).register(flag.NewFlagSet(c.name, flag.ContinueOnError), c.flags) // panics on a flag opts lacks
+	}
+	for _, c := range []struct {
+		want string
+		args []string
+	}{
+		{"no command", nil},
+		{`no command "frobnicate"`, []string{"frobnicate"}},
+		{"flag provided but not defined: -force", []string{"claim", "x", "build", "-force"}},
+		{"usage: wf claim ITEM STEP -worker W", []string{"claim", "x", "-worker", "jeff"}},
+		{"it takes other words", []string{"mark", "x", "build", "pass", "again"}},
+		{"-worker is required", []string{"next"}},
+		{"is not jeff, cloud/<session>", []string{"next", "-worker", "bob"}},
+		{"pass or fail", []string{"mark", "x", "build", "done", "-worker", "jeff"}},
+		{"one of them", []string{"close-finding", "x", "f1", "-worker", "jeff"}},
+		{"one of them", []string{"native", "-machine", "mac", "-clones", "-check"}},
+		{"-title is required", []string{"new", "x", "-kind", "fix"}},
+	} {
+		f.exits(2, c.want, c.args...)
+	}
+	out, errs, code := f.wf("-nope")
+	if code != 2 || !strings.Contains(out+errs, "usage: wf [-state DIR]") {
+		t.Fatalf("an unknown global flag: exit %d\n%s%s", code, out, errs)
+	}
+	f.exits(1, `no item "x"`, "claim", "x", "build", "-worker", "cloud/s1")
+}
+
+// TestNew: the item is refused when the state would not validate with it.
+func TestNew(t *testing.T) {
+	f := newFixture(t)
+	base := []string{"-title", "T", "-problem", "P"}
+	for _, c := range []struct {
+		want string
+		args []string
+	}{
+		{"kind is", []string{"new", "a", "-kind", "big", "-repository", "o/r"}},
+		{"lists no repository", []string{"new", "a", "-kind", "fix", "-repository", "o/x"}},
+		{"lists no trunk", []string{"new", "a", "-kind", "fix", "-repository", "o/r@dev"}},
+		{"no machine in config.yaml serves host macos-vz", []string{"new", "a", "-kind",
+			"fix", "-repository", "o/r", "-host", "macos-vz"}},
+		{"after names b, which is no item", []string{"new", "a", "-kind", "fix",
+			"-repository", "o/r", "-after", "b"}},
+	} {
+		f.exits(1, c.want, append(c.args, base...)...)
+	}
+	f.ok(append([]string{"new", "a", "-kind", "fix", "-repository", "o/r@program/x",
+		"-priority", "7"}, base...)...)
+	f.ok(append([]string{"new", "b", "-kind", "fix", "-repository", "o/r", "-after", "a"},
+		base...)...)
+	f.exits(1, "exists already", append([]string{"new", "a", "-kind", "fix",
+		"-repository", "o/r"}, base...)...)
+	a, b := f.item("a"), f.item("b")
+	if a.Work[0].Trunk != "program/x" || a.Work[0].Branch != "feat/a" || a.Priority != 7 ||
+		b.Work[0].Trunk != "main" || b.Priority != 8 {
+		t.Fatalf("the items are %+v and %+v", a, b)
+	}
+	// b waits for a; the idle line says so.
+	f.wantNext("cloud/s1", "a build")
+	f.exits(1, "b: it is after a, which has not merged", "claim", "b", "build", "-worker",
+		"cloud/s1")
+}
+
+// built takes a fix item through a passing build and returns its head.
+func (f *fixture) built(name, trunk string, paths ...string) string {
+	f.t.Helper()
+	f.ok("new", name, "-title", "T", "-kind", "fix", "-problem", "P", "-repository",
+		"o/r@"+trunk)
+	f.take("cloud/b", name, "build")
+	head := f.push(name, trunk, paths...)
+	f.github.open(name, trunk)
+	f.ok("mark", name, "build", "pass", "-worker", "cloud/b")
+	return head
+}
+
+// TestFindings: a fix finding fails the review and reopens build; build
+// passes only once it is closed, at commits pushed since; accepting one is
+// Jeff's.
+func TestFindings(t *testing.T) {
+	f := newFixture(t)
+	f.built("x", "main", "README.md")
+	f.take("cloud/r", "x", "review")
+	f.exits(1, "no fix finding is open", "mark", "x", "review", "fail", "-worker",
+		"cloud/r", "-note", "n")
+	find := []string{"find", "x", "-rule", "brief", "-where", "o/r:README.md:1", "-text",
+		"the command is still wrong", "-worker", "cloud/r"}
+	if id := f.ok(append(find, "-class", "fix")...); id != "f1\n" {
+		t.Fatalf("wf find printed %q", id)
+	}
+	f.ok(append(find, "-class", "note")...)
+	f.exits(1, "class", append(find, "-class", "must")...)
+	f.exits(1, "f1 is an open fix finding", "mark", "x", "review", "pass", "-worker",
+		"cloud/r")
+	f.ok("mark", "x", "review", "fail", "-worker", "cloud/r", "-note", "f1")
+	f.wantNext("cloud/b", "x build")
+
+	f.take("cloud/b", "x", "build")
+	f.exits(1, "f1 is an open fix finding", "mark", "x", "build", "pass", "-worker", "cloud/b")
+	f.exits(1, "nothing is pushed since", "close-finding", "x", "f1", "-fixed", "-worker",
+		"cloud/b")
+	f.exits(1, "accepting a finding is Jeff's", "close-finding", "x", "f1", "-accepted",
+		"-worker", "cloud/b")
+	head := f.push("x", "main", "README.md")
+	f.ok("close-finding", "x", "f1", "-fixed", "-worker", "cloud/b")
+	f.ok("mark", "x", "build", "pass", "-worker", "cloud/b")
+	f.ok("close-finding", "x", "f2", "-accepted", "-worker", "jeff")
+	it := f.item("x")
+	if f1 := it.Findings[0]; f1.Closed != item.Fixed || f1.ClosedAt["o/r"] != head ||
+		it.Findings[1].ClosedBy != "jeff" {
+		t.Fatalf("the findings are %+v", it.Findings)
+	}
+	if out := f.wantState("x", "working"); !strings.Contains(out, "a delta pass") {
+		t.Fatalf("the review after the fix is not a delta pass:\n%s", out)
+	}
+}
+
+// TestThreeFailsAndAnswers: the third fail of a step in a row asks Jeff a
+// question that stops the item; his answer is applied by a commit of the
+// branch before build passes again.
+func TestThreeFailsAndAnswers(t *testing.T) {
+	f := newFixture(t)
+	f.ok("new", "x", "-title", "T", "-kind", "fix", "-problem", "P", "-repository", "o/r")
+	head := f.push("x", "main", "README.md")
+	for i := range 3 {
+		f.take("cloud/b", "x", "build")
+		out := f.ok("mark", "x", "build", "fail", "-worker", "cloud/b", "-note", "no luck")
+		if asked := strings.Contains(out, "asked Jeff q1: build failed 3 times"); asked != (i == 2) {
+			t.Fatalf("fail %d: %s", i+1, out)
+		}
+	}
+	f.exits(3, "x: needs-jeff, with no step for cloud", "next", "-worker", "cloud/b")
+	f.ok("answer", "x", "q1", "-text", "use the other API", "-worker", "jeff")
+	f.exits(1, "q1 is answered already", "answer", "x", "q1", "-text", "t", "-worker", "jeff")
+	f.take("cloud/b", "x", "build")
+	f.github.open("x", "main")
+	f.exits(1, "the answer to q1 is not applied", "mark", "x", "build", "pass", "-worker",
+		"cloud/b")
+	f.exits(1, "the design is not owed", "apply", "x", "q1", "-worker", "cloud/b")
+	f.exits(1, "is no commit of the item's branch", "apply", "x", "q1", "-at",
+		strings.Repeat("0", 40), "-worker", "cloud/b")
+	f.ok("apply", "x", "q1", "-at", head, "-worker", "cloud/b")
+	f.ok("mark", "x", "build", "pass", "-worker", "cloud/b")
+	if it := f.item("x"); it.Questions[0].Applied != head || it.Questions[0].By != "wf" {
+		t.Fatalf("the question is %+v", it.Questions[0])
+	}
+}
+
+// TestHoldAndPause: a hold stops an item until Jeff answers it, with
+// nothing to apply; paused stops every unattended worker.
+func TestHoldAndPause(t *testing.T) {
+	f := newFixture(t)
+	f.ok("new", "x", "-title", "T", "-kind", "fix", "-problem", "P", "-repository", "o/r")
+	f.exits(1, "a hold is Jeff's", "hold", "x", "-why", "w", "-resumes", "r", "-worker",
+		"cloud/s1")
+	f.ok("hold", "x", "-why", "the release comes first", "-resumes", "after v1.2", "-worker",
+		"jeff")
+	f.exits(1, "is held already", "hold", "x", "-why", "w", "-resumes", "r", "-worker", "jeff")
+	out := f.wantState("x", "held")
+	if !strings.Contains(out, "q1 (a hold, resumes after v1.2): the release comes first") {
+		t.Fatalf("Jeff's list lacks the hold:\n%s", out)
+	}
+	f.wantNext("cloud/s1")
+	out = f.ok("answer", "x", "q1", "-text", "resume", "-worker", "jeff")
+	if !strings.Contains(out, "owed\tbuild (cloud)") {
+		t.Fatalf("wf answer on a hold: %s", out)
+	}
+	f.exits(1, "needs no apply", "apply", "x", "q1", "-worker", "cloud/s1")
+	f.wantNext("cloud/s1", "x build")
+
+	cfg := filepath.Join(f.state(), "config.yaml")
+	write(t, strings.Replace(configText, "paused: false", "paused: true", 1), cfg)
+	f.ok("commit", "-worker", "jeff", "-m", "pause", "config.yaml")
+	f.exits(3, "the loop is paused", "next", "-worker", "cloud/s1")
+	f.exits(1, "the loop is paused", "claim", "x", "build", "-worker", "cloud/s1")
+	if out := f.ok("status"); !strings.Contains(out, "**Paused**") {
+		t.Fatalf("wf status does not say the loop is paused:\n%s", out)
+	}
+}
+
+// TestLoopMerge: on a trunk config.yaml gives merge: loop, a cloud worker's
+// wf merge merges the ready pull request, pinned to its head, and closes
+// the item; it refuses where no check is required.
+func TestLoopMerge(t *testing.T) {
+	f := newFixture(t)
+	head := f.built("p", "program/x", "README.md")
+	f.take("cloud/r", "p", "review")
+	f.ok("mark", "p", "review", "pass", "-worker", "cloud/r")
+	pr := f.github.prs["1"]
+	f.exits(1, "o/r#1 is a draft: publish it first", "merge", "p", "-worker", "cloud/m")
+	pr.Draft = false
+	f.wantNext("cloud/m", "p merge")
+	f.exits(3, "waits for the merge, which is cloud's", "merge", "p", "-worker", "jeff")
+
+	f.github.required = nil
+	f.exits(1, "requires no check", "merge", "p", "-worker", "cloud/m")
+	f.github.required = []string{"ci-ok"}
+	pr.Mergeable = "unknown"
+	f.exits(1, "does not report o/r#1 mergeable", "merge", "p", "-worker", "cloud/m")
+	pr.Mergeable = "clean"
+	out := f.ok("merge", "p", "-worker", "cloud/m")
+	if !pr.Merged || !strings.Contains(out, "merged\to/r#1\tinto program/x as merge-of-"+head) {
+		t.Fatalf("wf merge: merged %v\n%s", pr.Merged, out)
+	}
+	done, err := item.Load(filepath.Join(f.state(), "items", "done", "p.yaml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if m := done.Last(item.Merge); m == nil || m.At["o/r"] != head ||
+		!strings.Contains(m.Note, "merge-of-"+head) {
+		t.Fatalf("the merge mark is %+v", m)
+	}
+}
+
+// TestCI: CI that has not finished, or is red, keeps an
+// item from PR ready; red reopens build.
+func TestCI(t *testing.T) {
+	f := newFixture(t)
+	head := f.built("x", "main", "README.md")
+	f.take("cloud/r", "x", "review")
+	f.ok("mark", "x", "review", "pass", "-worker", "cloud/r")
+	f.wantState("x", "pr-ready")
+	f.github.ci[head] = "ci-ok\tin_progress\t"
+	if out := f.wantState("x", "working"); !strings.Contains(out, "CI is pending on o/r#1") {
+		t.Fatalf("pending CI: %s", out)
+	}
+	f.github.ci[head] = "ci-ok\tcompleted\tfailure"
+	f.wantNext("cloud/b", "x build")
+}
+
+// TestReleases: a step given back twice at the same commits asks Jeff; a
+// session's end and a machine's stale leases are released by name.
+func TestReleases(t *testing.T) {
+	f := newFixture(t)
+	f.ok("new", "x", "-title", "T", "-kind", "fix", "-problem", "P", "-repository", "o/r",
+		"-host", "qemu-any")
+	f.push("x", "main", "README.md")
+	f.exits(1, "nothing to release", "release", "x", "build", "-worker", "cloud/a", "-why", "w")
+	f.take("cloud/a", "x", "build")
+	f.ok("release", "x", "build", "-worker", "cloud/a", "-why", "the tool was missing")
+	f.take("cloud/b", "x", "build")
+	out := f.ok("release", "x", "build", "-worker", "cloud/b", "-why", "still missing")
+	if !strings.Contains(out, "asked Jeff q1: build was given back twice in a row") {
+		t.Fatalf("the second release did not ask Jeff:\n%s", out)
+	}
+	f.ok("answer", "x", "q1", "-text", "retry it as it is", "-worker", "jeff")
+	f.ok("apply", "x", "q1", "-at", f.item("x").Leases[0].At["o/r"], "-worker", "cloud/b")
+
+	f.take("cloud/c", "x", "build")
+	f.exits(3, "", "release", "-session", "nobody", "-why", "run ended")
+	out = f.ok("release", "-session", "c", "-why", "run ended")
+	if out != "released\tx\tbuild\tcloud/c\n" {
+		t.Fatalf("wf release -session printed %q", out)
+	}
+	f.take("cloud/c", "x", "build")
+	f.github.open("x", "main")
+	f.ok("mark", "x", "build", "pass", "-worker", "cloud/c")
+	f.take("host:qemu-any/mac.r1", "x", "validate/qemu-any")
+	f.exits(3, "", "release", "-stale", "-machine", "mac", "-session", "mac.r1")
+	out = f.ok("release", "-stale", "-machine", "mac", "-session", "mac.r2")
+	if out != "released\tx\tvalidate/qemu-any\thost:qemu-any/mac.r1\n" {
+		t.Fatalf("wf release -stale printed %q", out)
+	}
+	f.exits(1, "does not serve the host", "next", "-worker", "host:windows-hyperv/mac.r2")
+	f.exits(1, "names no machine", "next", "-worker", "host:qemu-any/laptop.r1")
+}
+
+// TestNative: the wrapper's three readings of a machine's repositories.
+func TestNative(t *testing.T) {
+	f := newFixture(t)
+	if out := f.ok("native", "-machine", "mac", "-clones"); out != "o/r\tmain\tprogram/x\n" {
+		t.Fatalf("wf native -clones printed %q", out)
+	}
+	f.exits(1, `no machine "pc"`, "native", "-machine", "pc", "-clones")
+	if out := f.ok("native", "-machine", "mac", "-prepare"); out != "" {
+		t.Fatalf("wf native -prepare with no prepare command printed %q", out)
+	}
+	out := f.ok("native", "-machine", "mac", "-check")
+	if !strings.Contains(out, "ok    the clone of o/r is clean") {
+		t.Fatalf("wf native -check: %s", out)
+	}
+
+	// The profile on the trunk gains prepare and check commands.
+	seed := filepath.Join(f.root, "seed")
+	write(t, "version: 1\ntrunk: main\ntoolchain_check: [git, --version]\nnative:\n"+
+		"  prepare:\n    qemu-any: [[git, --version], [git, no-such-command], [git, status]]\n"+
+		"  check: {qemu-any: [[git, no-such-command]]}\n", seed, "loop-profile.yaml")
+	git(t, seed, "commit", "-q", "-am", "profile")
+	git(t, seed, "push", "-q", filepath.Join(f.root, "remote", "o", "r.git"), "main")
+	out = f.ok("native", "-machine", "mac", "-prepare")
+	if !strings.HasPrefix(out, "prepared\tqemu-any\tgit --version in o/r\nstale\tqemu-any\t"+
+		"git no-such-command in o/r failed (native.prepare): exit status") ||
+		strings.Count(out, "\n") != 2 {
+		t.Fatalf("wf native -prepare printed %q", out)
+	}
+	out = f.ok("native", "-machine", "mac", "-check")
+	if !strings.Contains(out, "ok    o/r toolchain: git --version") ||
+		!strings.Contains(out, "warn  o/r qemu-any: git no-such-command: exit status") {
+		t.Fatalf("wf native -check: %s", out)
+	}
+	if err := os.RemoveAll(filepath.Join(f.root, "checkouts", "o", "r")); err != nil {
+		t.Fatal(err)
+	}
+	f.exits(1, "no clone of o/r: run git clone https://github.com/o/r.git", "native",
+		"-machine", "mac", "-check")
+}
+
+// TestInterpreter: on Windows a script runs through its #! line's
+// interpreter; elsewhere, and for anything else, the command is unchanged.
+func TestInterpreter(t *testing.T) {
+	dir := t.TempDir()
+	write(t, "#!/usr/bin/env bash\n", dir, "a.sh")
+	write(t, "#!/bin/sh -e -u\r\n", dir, "b.sh")
+	look := func(name string) (string, error) { return "C:/bin/" + name, nil }
+	for _, c := range []struct {
+		goos string
+		argv []string
+		want string
+	}{
+		{"linux", []string{"a.sh", "x"}, "a.sh x"},
+		{"windows", []string{"a.sh", "x"}, "C:/bin/bash a.sh x"},
+		{"windows", []string{"b.sh"}, "C:/bin/sh -e b.sh"},
+		{"windows", []string{"git", "status"}, "git status"},
+	} {
+		got, err := interpreter(c.goos, dir, c.argv, look)
+		if err != nil || strings.Join(got, " ") != c.want {
+			t.Errorf("interpreter(%s, %v) = %v, %v; want %s", c.goos, c.argv, got, err, c.want)
+		}
+	}
+}
+
+// TestStatusFile: wf status -o writes QUEUE.md, and wf commit pushes it; an
+// unchanged queue writes an unchanged file.
+func TestStatusFile(t *testing.T) {
+	f := newFixture(t)
+	f.ok("new", "x", "-title", "T", "-kind", "fix", "-problem", "P", "-repository", "o/r",
+		"-host", "qemu-any")
+	queue := filepath.Join(f.state(), "QUEUE.md")
+	f.ok("status", "-o", queue)
+	if out := f.ok("commit", "-worker", "cloud/s1", "-m", "queue", "QUEUE.md"); !strings.Contains(
+		out, "pushed to origin/queue") {
+		t.Fatalf("wf commit: %s", out)
+	}
+	text, _ := os.ReadFile(queue)
+	if !strings.Contains(string(text), "| x | 1 | queued | build (cloud) |") {
+		t.Fatalf("QUEUE.md:\n%s", text)
+	}
+	f.ok("status", "-o", queue)
+	if out := f.ok("commit", "-worker", "cloud/s1", "-m", "queue", "QUEUE.md"); out !=
+		"nothing to commit\n" {
+		t.Fatalf("the second wf commit: %s", out)
+	}
+	f.exits(2, "-m is required", "commit", "-worker", "cloud/s1", "QUEUE.md")
+}

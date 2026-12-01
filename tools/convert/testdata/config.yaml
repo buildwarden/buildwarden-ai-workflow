@@ -1,0 +1,34 @@
+# The configuration the nine converted items validate against: the old
+# loop's config.yaml and hosts.yaml in the rebuilt loop's keys. It is the
+# starting point for cut-over, and Jeff's to confirm: paused, who merges on
+# each trunk, and the machines.
+paused: true
+repositories:
+  - name: buildwarden/buildwarden
+    profile: docs/development/loop-profile.yaml
+    trunks:
+      - {name: main, merge: jeff}
+      - {name: program/componentization, merge: loop}
+  - name: buildwarden/buildwarden-specs
+    trunks:
+      - {name: main, merge: jeff}
+      - {name: program/componentization, merge: loop}
+  - name: buildwarden/buildwarden-relay
+    trunks:
+      - {name: main, merge: jeff}
+      - {name: program/componentization, merge: loop}
+  - name: buildwarden/buildwarden-ai-workflow
+    trunks:
+      - {name: main, merge: jeff}
+machines:
+  - name: macbook
+    hosts: [macos-vz, macos-qemu, macos-finch, qemu-any, container-any, macos-any]
+    repositories: [buildwarden/buildwarden, buildwarden/buildwarden-relay]
+  - name: windows-desktop
+    hosts: [windows-hyperv, container-any, linux-kvm, windows-any]
+    repositories:
+      - buildwarden/buildwarden
+      - buildwarden/buildwarden-relay
+      - buildwarden/buildwarden-specs
+      - buildwarden/buildwarden-ai-workflow
+limits: {in_progress: 5, failed_in_a_row: 3, run_steps: 24, native_steps: 8}
