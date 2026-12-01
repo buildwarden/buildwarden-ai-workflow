@@ -284,7 +284,7 @@ Jeff has not confirmed these. Each is one setting or one rule.
 - Phases, rounds, step templates, `Back()`, `-r<N>` suffixes, refresh steps, the `process` and
   `tracked` kinds, `migrate`, `statestep`, `lead`, and state read from history strings.
 - The steps branch-setup, plan, guide, merge-main, consolidate, open-pr, close and
-  `answer-q<N>`; the agents `wf-plan`, `wf-guide` and `wf-publish`; a separate intake skill.
+  `answer-q<N>`; the agents `wf-plan`, `wf-guide` and `wf-publish`.
 - `areas.yaml`, the relation table, `wf declare`, the collision limits, `waiting_on_human`;
   design front-matter, amendment bullets, `approved at <sha>` lines, the `assumed` question
   kind, the MUST and SHOULD classes, report files, the digest file (a run's digest is its last

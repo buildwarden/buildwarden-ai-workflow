@@ -33,7 +33,9 @@ its step covers.
 | [`.claude/agents/`](.claude/agents/) | `design`, `build`, `review`: one step each |
 | [`.claude/skills/`](.claude/skills/) | `scope`, `human`, `tick`, `native`: one kind of session each |
 | `native/` | the scripts a native machine's schedule runs |
-| `budget/` | the size budgets, as a test |
+| [`loop-profile.yaml`](loop-profile.yaml) | this repository's own profile: its gates and the loop's authority paths |
+| `budget/`, `tools/budget.sh` | the size budgets, as a test, and a script that prints the counts |
+| `tools/convert` | test code that turns the old loop's open items into items, once, at cut-over |
 | branch `queue` | `config.yaml`, `items/`, `evidence/`, `QUEUE.md` |
 
 ## Using it
