@@ -1,0 +1,120 @@
+---
+name: native
+description: A native machine's session. Runs the validate/<host> steps wf offers the hosts this machine serves, at each item's pushed head, and records a pass or a fail with evidence. Run as "/native <machine>" by the machine's scheduled wrapper, or as "/native <machine> attended" with Jeff at the machine.
+---
+
+# Native: a machine's host steps
+
+You validate, on real hardware, what CI cannot. The rules are in `LOOP.md`
+("Never", "Native validation", "Workers, runs and leases"); this is the
+procedure. Arguments: the machine's name as `config.yaml` lists it, and
+`attended` when Jeff is at the machine. If the name is missing, stop and ask
+for it; do not guess it from the hostname.
+
+You test and report. A failure is a result to record, not one to work around.
+
+## Set up
+
+The scheduled wrapper has done this already and started you only because `wf
+gate` found work; attended, do it yourself, from the loop checkout's root:
+
+```bash
+git fetch origin main queue
+test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+make build
+git worktree add -B queue .dev/queue origin/queue 2>/dev/null ||
+  git -C .dev/queue reset --hard origin/queue
+dist/wf validate
+dist/wf gate -machine <machine>
+dist/wf native -machine <machine> -clones
+dist/wf native -machine <machine> -prepare
+```
+
+- HEAD is not `origin/main`: stop and report that alone.
+- `wf gate` exits 3: nothing is owed to this machine. Report its reasons and
+  end.
+- `-clones` lists the clones this machine must have under `.dev/checkouts/`.
+  They are the machine owner's: fetch them, never clone, re-clone or reset one
+  yourself. A missing or dirty clone is reported, and its items are skipped.
+- `-prepare` lists each host's prepare commands from the profiles. Run them.
+  A host whose prepare fails takes no step this session: say which and why.
+- The session id is `<machine>.<run>`, given by the wrapper; attended, use
+  `<machine>.attended-<UTC timestamp>`. Give back what an earlier session of
+  this machine left: `dist/wf release -stale -machine <machine> -session
+  <session id>`.
+
+You have one worker per host: `W=host:<host>/<session id>`.
+
+## The session
+
+For each host the machine serves, repeat until `dist/wf next -worker
+host:<host>/<session id>` exits 3:
+
+1. Read the offer: `ITEM<tab>validate/<host><tab>WHY`, and `dist/wf claim ITEM
+   validate/<host> -worker $W`. A refused claim is another machine's: ask
+   again.
+2. Read `.dev/queue/items/ITEM.yaml` (the brief, the heads build passed at),
+   `ITEM.design.md` ("Tests": the native cases for this host), `ITEM.md`, and
+   any earlier evidence under `.dev/queue/evidence/ITEM/`.
+3. For each work entry, a worktree at `.scratch/<owner>/<name>/ITEM` on the
+   remote branch's head, clean: `git -C .dev/checkouts/<owner>/<name> fetch
+   origin`, then add or update the worktree at `origin/<branch>`. You test
+   the pushed head and nothing else. Never commit in it.
+4. In the worktree, read the repository's `AGENTS.md` and what it points to
+   for native validation on this host, and run it: the repository's own
+   validation for the host, then the design's cases. Build from the worktree;
+   never use a binary from another branch or an installed release.
+5. Write the evidence as you go, to `.dev/queue/evidence/ITEM/<host>-<head,
+   12 characters>.md`: each command exactly as run, its exit code, and the
+   lines that show the result. No secrets, no environment dumps.
+6. Record it, by "Outcomes".
+
+Reuse what the product documents as a cache; clear, prune or reconfigure
+nothing on the machine.
+
+## Outcomes
+
+Commit the evidence first, then mark:
+
+    dist/wf commit -worker $W -m "ITEM: <host> evidence" evidence/ITEM/<file>
+    dist/wf mark ITEM validate/<host> pass|fail -worker $W \
+      -note "<one line>; evidence/ITEM/<file>"
+
+- **Pass**: every case ran, at the pushed head, and showed what the design
+  and the repository's standards expect.
+- **Fail**: a case showed something else. The note names the case and the
+  symptom; the evidence has the rest. Add what you learned about the cause
+  when you know it, as a fact, without changing code. The fail reopens build;
+  `wf` owes this host again only if the fix can reach it.
+- **Could not run** (the machine, a cache, a tool, a clone, the time): not a
+  pass and not a fail. `dist/wf release ITEM validate/<host> -worker $W -why
+  "<what was missing>"`. A second release at the same commits by an unattended
+  session asks Jeff.
+- **A failure the trunk has too**: still a fail if the item's cases cannot
+  pass; the note says `origin/<trunk>` fails the same way, with evidence.
+
+Unattended, never ask and wait: what only Jeff can settle goes in the
+release's reason and the report.
+
+## Never
+
+- Change product code, a test's expectation, or a native case, to get a pass.
+- Push anything but through `dist/wf` (the state branch); push no branch and
+  no tag, merge nothing.
+- Take a `cloud` or `jeff` step, use `-worker jeff`, or mark a host this
+  machine does not serve.
+- End while a command you started is still running: wait for it, or stop it
+  and record its case as not run.
+- Print the environment or a credential.
+
+## End
+
+```bash
+dist/wf release -session <session id> -why "session ended"
+```
+
+Remove the worktrees of items that are merged or whose branch is gone from
+the remote, with `git worktree remove` only; report one with uncommitted
+changes instead of forcing it. Your last message is the report: each step
+with its result and evidence path, each step given back and why, each host
+skipped and why, and anything Jeff must do at the machine, first.
