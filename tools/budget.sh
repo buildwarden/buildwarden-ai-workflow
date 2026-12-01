@@ -9,13 +9,13 @@
 #   LOOP.md                               400 lines
 #   each .claude/agents/*.md              120 lines
 #   each .claude/skills/*/SKILL.md        120 lines
-#   non-test Go, every tracked .go file   6500 lines, summed
+#   non-test Go, every tracked .go file   6000 lines, summed
 #
 # A file that does not exist yet is reported and passes. Only tracked files
-# are counted, so build output and local state are not. The Go figure is CI's
-# ceiling; budget/'s test holds the tighter working budget.
+# are counted, so build output and local state are not. The numbers are those
+# of budget/'s test, which make test runs; this script prints the counts.
 
-loop_max=400 file_max=120 go_max=6500
+loop_max=400 file_max=120 go_max=6000
 over=0
 
 # count prints a file's lines.

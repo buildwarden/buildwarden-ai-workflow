@@ -23,9 +23,10 @@ var texts = map[string]int{
 	"API.md":    200,
 }
 
-// skipped are the directories at the module's root that are not its source:
-// local state and build output (.gitignore).
-var skipped = []string{".git", ".dev", ".scratch", ".tmp", "dist", "bin"}
+// skipped are the directories of the module that are not its source: local
+// state, build output and a session's own worktrees (.gitignore).
+var skipped = []string{".git", ".dev", ".scratch", ".tmp", "dist", "bin",
+	filepath.Join(".claude", "worktrees")}
 
 func lines(t *testing.T, path string) int {
 	t.Helper()

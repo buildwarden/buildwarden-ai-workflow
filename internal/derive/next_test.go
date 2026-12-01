@@ -84,6 +84,24 @@ func TestNextOffersAWorkerItsKindInPriorityOrder(t *testing.T) {
 	has(t, "the idle lines", idle, "a: working, with no step for host:windows-hyperv")
 }
 
+// TestNextOffersJeffTheDesign: a sitting with Jeff does the design, so he
+// is offered it beside the steps that are his alone, also while paused; no
+// other cloud step is his.
+func TestNextOffersJeffTheDesign(t *testing.T) {
+	q := newQueue()
+	q.add("a", derive.Working, cloud(item.Design))
+	q.add("b", derive.Working, cloud(item.Build), cloud(item.Review))
+	for _, paused := range []bool{false, true} {
+		got, _ := q.next(derive.Limits{Paused: paused}, "jeff")
+		if got != "a design" {
+			t.Errorf("paused %v: jeff is offered [%s], want [a design]", paused, got)
+		}
+	}
+	if got, _ := q.next(derive.Limits{}, "cloud/s1"); got != "a design, b build, b review" {
+		t.Errorf("a cloud worker is offered [%s]", got)
+	}
+}
+
 func TestNextWhilePaused(t *testing.T) {
 	q := newQueue()
 	q.add("a", derive.Working, cloud(item.Build), host(qemu),

@@ -70,8 +70,8 @@ nothing uncommitted. Give the agent only:
   $W -note "<one line>"`, with `-trigger KIND="<why>"` for each trigger a
   design returned. `wf` checks the step itself; for `build pass` it runs the
   gates and records the PRs. A refused mark says what is missing: dispatch a
-  fresh agent of the same kind once with that text, and if the mark is
-  refused again, `dist/wf mark ITEM STEP fail -worker $W -note "<refusal>"`.
+  fresh agent of the same kind once with that text. Refused again: `dist/wf mark
+  ITEM STEP fail -worker $W -note "<refusal>"`, or a release if that is refused.
 - **"Waiting on q<N>"**: `dist/wf release ITEM STEP -worker $W -why "waiting
   on q<N>"`, then notify Jeff now, before the next step.
 - **Not done, or the agent died**: `dist/wf release ITEM STEP -worker $W -why
@@ -91,14 +91,14 @@ answer, pick an option, or dispatch work that depends on the answer.
 
 For each work entry's PR, write the description from
 `.dev/queue/items/ITEM.md` as it stands, followed by "Findings": each open
-`note` finding and each finding Jeff accepted, one line each. Then `gh pr edit
-<n> --repo <owner>/<name> --body-file <file>` and `gh pr ready <n> --repo
-<owner>/<name>`. Publish has no mark. Never approve or enable auto-merge.
+`note` finding and each finding Jeff accepted, one line each. Then, over REST
+(`gh pr` is refused in a cloud session), `gh api -X PATCH
+repos/<owner>/<name>/pulls/<n> -F body=@<file>` and `gh api -X POST
+repos/<owner>/<name>/pulls/<n>/ccr/ready_for_review`. Publish has no mark.
 
-For each item `dist/wf status` shows `pr-ready`, run `dist/wf merge ITEM
--worker $W`: it records a merge Jeff has made and closes the item. Then remove
-the item's worktrees (`git worktree remove`) and local branches (`git branch
--d`); report one that refuses, and force nothing.
+Once Jeff has merged every PR of an item, `wf next` offers its `merge` step:
+`dist/wf merge` then records the merges and closes the item. Remove its
+worktrees (`git worktree remove`) and local branches (`git branch -d`).
 
 ## The digest
 

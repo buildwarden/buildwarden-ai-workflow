@@ -353,10 +353,11 @@ A change to this repository is an ordinary item with a work entry here, and
 Jeff merges it. A running session keeps the loop it started with; a change
 reaches the loop at the next session's start, after his merge.
 
-The **authority paths** are the paths this repository's profile lists under
-`triggers.security`: `LOOP.md`, `.claude/`, `wf`'s source, the native scripts
-and the workflows. A branch that changes one raises the `security` trigger, so
-Jeff reviews it, and its review applies the **process test**:
+The **authority paths** are the paths this repository's `loop-profile.yaml`
+lists under `triggers.security`: `LOOP.md`, `.claude/`, `wf`'s source, the
+native scripts, the workflows and that file. A branch that changes one raises
+the `security` trigger, so Jeff reviews it, and its review applies the
+**process test**:
 
 1. *Authority.* Read by its effect, not by the files it names, does the change
    let the loop take without Jeff a step, merge, push, tag or decision it could

@@ -1,0 +1,21 @@
+# This repository's profile under the loop it holds (DESIGN.md,
+# "Configuration"): config.yaml names this file for
+# buildwarden/buildwarden-ai-workflow.
+version: 1
+trunk: main
+fast_gate:
+  - [make, test]
+  - [make, lint]
+toolchain_check: [go, version]
+triggers:
+  # The authority paths (LOOP.md, "Changing the loop"): a branch that changes
+  # one raises the security trigger, so Jeff reviews it, and its review
+  # applies the process test.
+  security:
+    - LOOP.md
+    - .claude/
+    - cmd/
+    - internal/
+    - native/
+    - .github/workflows/
+    - loop-profile.yaml

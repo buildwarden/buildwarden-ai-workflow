@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/buildwarden/buildwarden-ai-workflow/internal/item"
+	"github.com/buildwarden/buildwarden-ai-workflow/internal/profile"
 )
 
 // TestUsage: an unknown command, flag or word is exit status 2 and says
@@ -366,4 +367,22 @@ func TestStatusFile(t *testing.T) {
 		t.Fatalf("the second wf commit: %s", out)
 	}
 	f.exits(2, "-m is required", "commit", "-worker", "cloud/s1", "QUEUE.md")
+}
+
+// TestOwnProfile: this repository's own profile parses, and lists the
+// loop's authority paths as its security trigger.
+func TestOwnProfile(t *testing.T) {
+	data, err := os.ReadFile(filepath.Join("..", "..", "loop-profile.yaml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, err := profile.Parse("loop-profile.yaml", data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := p.Triggered([]string{"LOOP.md", "README.md", "cmd/wf/main.go", "native/x.sh",
+		".claude/agents/build.md", ".github/workflows/ci.yml", "internal/item/item.go"})
+	if len(got) != 1 || len(got["security"]) != 6 {
+		t.Fatalf("the profile's triggers for the authority paths are %v", got)
+	}
 }

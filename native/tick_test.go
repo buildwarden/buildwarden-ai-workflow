@@ -305,8 +305,8 @@ func TestTickCleanWorktrees(t *testing.T) {
 }
 
 // fakeWF stands in for dist/wf in TestTick: it records each call in $WF_LOG
-// and answers the commands the wrapper runs, as API.md and
-// API-CHANGES-native-ci.md give them. commit does what wf commit does.
+// and answers the commands the wrapper runs, as API.md's table of commands
+// gives them. commit does what wf commit does.
 const fakeWF = `#!/bin/sh
 echo "wf $*" >>"$WF_LOG"
 case "$1 $2" in

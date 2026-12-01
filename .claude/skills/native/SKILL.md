@@ -1,15 +1,15 @@
 ---
 name: native
-description: A native machine's session. Runs the validate/<host> steps wf offers the hosts this machine serves, at each item's pushed head, and records a pass or a fail with evidence. Run as "/native <machine>" by the machine's scheduled wrapper, or as "/native <machine> attended" with Jeff at the machine.
+description: A native machine's session. Runs the validate/<host> steps wf offers the hosts this machine serves, at each item's pushed head, and records a pass or a fail with evidence. Run as "/native unattended <machine>" by the machine's scheduled wrapper, or as "/native attended <machine>" with Jeff at the machine.
 ---
 
 # Native: a machine's host steps
 
 You validate, on real hardware, what CI cannot. The rules are in `LOOP.md`
 ("Never", "Native validation", "Workers, runs and leases"); this is the
-procedure. Arguments: the machine's name as `config.yaml` lists it, and
-`attended` when Jeff is at the machine. If the name is missing, stop and ask
-for it; do not guess it from the hostname.
+procedure. Arguments: `unattended`, or `attended` when Jeff is at the machine,
+then the machine's name as `config.yaml` lists it. If the name is missing,
+stop and ask for it; do not guess it from the hostname.
 
 You test and report. A failure is a result to record, not one to work around.
 
@@ -31,13 +31,13 @@ dist/wf native -machine <machine> -prepare
 ```
 
 - HEAD is not `origin/main`: stop and report that alone.
-- `wf gate` exits 3: nothing is owed to this machine. Report its reasons and
-  end.
+- `wf gate` exits 3: nothing is owed here. Report its reasons and end.
 - `-clones` lists the clones this machine must have under `.dev/checkouts/`.
   They are the machine owner's: fetch them, never clone, re-clone or reset one
   yourself. A missing or dirty clone is reported, and its items are skipped.
-- `-prepare` lists each host's prepare commands from the profiles. Run them.
-  A host whose prepare fails takes no step this session: say which and why.
+- `-prepare` runs each host's prepare commands from the profiles and prints
+  `prepared` or `stale`, a line each. A host it prints `stale` for, or the
+  wrapper's prompt names as stale, takes no step this session: say which.
 - The session id is `<machine>.<run>`, given by the wrapper; attended, use
   `<machine>.attended-<UTC timestamp>`. Give back what an earlier session of
   this machine left: `dist/wf release -stale -machine <machine> -session

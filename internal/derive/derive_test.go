@@ -117,6 +117,15 @@ func TestCorners(t *testing.T) {
 			it.Ask(item.Question{Blocks: item.All, Resumes: "after the release",
 				Text: "Hold", By: item.Jeff, AskedAt: when})
 		}, derive.Held, "", "q1 is open", "q1 (a hold, resumes after the release)"},
+		{"a hold Jeff has answered has nothing to apply", func(it *item.Item, _ *fake) {
+			it.Ask(item.Question{Blocks: item.All, Resumes: "after the release",
+				Text: "Hold", By: item.Jeff, AskedAt: when, Answer: "resume",
+				AnsweredAt: &when})
+		}, derive.PRReady, "merge", "", "merge:"},
+		{"any other answer owes build until it is applied", func(it *item.Item, _ *fake) {
+			it.Ask(item.Question{Blocks: item.All, Text: "What now?", By: "wf",
+				AskedAt: when, Answer: "retry", AnsweredAt: &when})
+		}, derive.Working, "build", "the answer to q1 is not applied", ""},
 		{"not started", func(it *item.Item, f *fake) {
 			it.Marks, it.Work[0].PR = nil, 0
 			f.heads[product] = ""

@@ -1,8 +1,8 @@
 # The loop
 
-How BuildWarden's AI development loop works after its stage 3 rebuild. `LOOP.md` will hold the
-rules agents follow; this is the design they come from, and [`API.md`](API.md) is the code's
-shape. Stage 3 is the part of program phase P1 that moves the loop out of the product repository.
+How BuildWarden's AI development loop works after its stage 3 rebuild, the part of program
+phase P1 that moves the loop out of the product repository. [`LOOP.md`](LOOP.md) holds the rules
+agents follow; this is the design they come from, and [`API.md`](API.md) is the code's shape.
 
 An **item** is one YAML file. It holds a brief, one work entry per repository, the hosts it
 needs, questions, findings, and append-only **marks**: "step S passed (or failed) at commit H".
@@ -12,8 +12,7 @@ are computed from the file, the branch heads and GitHub each time `wf` looks.
 ## The item file
 
 ```yaml
-# items/relay-exit-code.yaml. Beside it: relay-exit-code.md, the note of its decisions, which
-# ends as the PR description, and relay-exit-code.design.md, a scoped item's design.
+# items/relay-exit-code.yaml. Beside it: its note (.md) and, scoped, its design (.design.md).
 item: relay-exit-code                 # the file's name
 title: The relay's exit code is unreadable after a failed build
 kind: scoped                          # fix | scoped: Jeff's word at intake; only he changes it
@@ -91,7 +90,8 @@ every other time field is a UTC time. Unknown keys are refused.
 | `merge` | Jeff; a cloud worker on a trunk configured `merge: loop` | `wf merge` sees every PR merged; it records the merge commits and closes the item |
 
 The smallest item is build, review, merge. There is no plan, guide, consolidation or close step:
-build covers the first two, and the review carries consolidation's two checks.
+build covers the first two, and the review carries consolidation's checks. A build, validate or
+review mark is of the worktree: each entry's must be clean at its branch's head on the remote.
 
 ## Derivation
 
@@ -105,11 +105,11 @@ is the paths the branch itself changed since; trunk's changes arriving by a merg
    until the branch itself changes anything. `design` and `design-review` marks never go stale.
    A step *passes* when its latest mark is a pass that stands.
 2. **What is owed**, taking the first that applies:
-   1. a pass `merge` mark: nothing, the item is merged;
+   1. a pass `merge` mark: nothing, it is merged; every PR merged and no such mark: `merge`;
    2. an open question that blocks `all`: nothing;
    3. a scoped item whose latest `design` or `design-review` mark is missing or a fail: `design`;
    4. `build`, when it does not pass, a `fix` finding is open, a `validate` fail stands, CI is
-      red at the head, or an answered question blocking build is not applied;
+      red at the head, or an answered question is not applied (a hold's answer needs none);
    5. each on its own: `validate/<host>` for every host that does not pass, and `review` when it
       does not pass: a full pass when the item has no review mark, afterwards the delta from
       the last review's commits, with full judgment;
@@ -128,14 +128,15 @@ is the paths the branch itself changed since; trunk's changes arriving by a merg
    his merge, whatever the item's state.
 5. **Three fails.** When the last `limits.failed_in_a_row` marks of one step are fails, `wf mark`
    asks Jeff a question that blocks `all`.
-6. **Stall.** A worker that gives a step back without a mark records the heads. A second release
-   of the same step in a row at the same heads, both by unattended workers, asks Jeff a question
-   that blocks `all`. Counting starts again after it.
+6. **Stall.** A release without a mark records the heads. A second release of the same step in a
+   row at the same heads, both by unattended workers, asks Jeff a question that blocks `all`.
+   Counting starts again after it.
 7. **Offering** (`wf next`). Items go by priority. A worker is offered an owed step of its kind
-   that no other worker leases. Not offered: anything unattended while `paused`; an item whose
-   `after` items are not merged; a queued item while `limits.in_progress` items are started and
-   neither merged nor held; a host step to a machine that does not list every repository of the
-   item; anything once the session has taken `limits.run_steps` (`native_steps` on a machine).
+   that no other worker leases; Jeff also `design`, which a sitting with him does. Not offered:
+   anything unattended while `paused`; an item whose `after` items are not merged; a queued
+   item while `limits.in_progress` items are started and neither merged nor held; a host step
+   to a machine that does not list every repository of the item; anything once the session has
+   taken `limits.run_steps` (`native_steps` on a machine).
 
 A failure is therefore a fail mark or an open `fix` finding: build runs again, the review owes
 a delta pass, and a host is owed again only if the fix touched a path that can reach it.
@@ -223,54 +224,59 @@ accepted and ignored until cut-over removes them; any other unknown key is refus
 ## Where things live, and how a session starts
 
 - **This repository, `main`:** `wf` (`cmd/wf` and its packages), `LOOP.md` (every loop rule),
-  the agents `design`, `build` and `review`, the skills `intake`, `tick`, `human` and `native`,
-  the native scripts, and this repository's own `loop-profile.yaml`. `wf` imports nothing from
-  a product repository and nothing of `tools/tier1`; the product keeps its product-code checks.
+  the agents `design`, `build` and `review`, the skills `scope` (intake, scoping and pair
+  design), `tick`, `human` and `native`, the native scripts, and this repository's own
+  `loop-profile.yaml`. `wf` imports nothing from a product repository and nothing of
+  `tools/tier1`; the product keeps its product-code checks.
 - **Branch `queue`** (an orphan branch here, a worktree at `.dev/queue`): `config.yaml`;
   `items/<item>.yaml`, `.md` and `.design.md`, all moved to `items/done/` at the merge;
-  `evidence/<item>/` for what a host saw; `QUEUE.md`, written by `wf status -o`. Every `wf`
-  command that changes an item makes one commit and pushes it; on a rejected push it applies
-  the change again to the state that won. Other files go through `wf commit`. `git push` is the
-  only compare-and-swap all worker kinds share, and `wf` never force-pushes.
+  `evidence/<item>/` for what a host saw; `machines/<machine>.yaml`, a native wrapper's last
+  run; `QUEUE.md`, written by `wf status -o`. Every `wf` command that changes an item makes
+  one commit and pushes it; on a rejected push it applies the change again to the state that
+  won. Other files go through `wf commit`. `git push` is the only compare-and-swap all worker
+  kinds share, and `wf` never force-pushes.
 - **Each product repository:** its profile file and one pointer in `AGENTS.md`. Nothing is added
-  to its tree per item: the design and the note stay with the item. Its archived designs move
-  here.
+  to its tree per item: the design and the note stay with the item. Archived designs move here.
 
 Every loop session starts in a checkout of this repository at `origin/main`, runs `make build`
 and uses `dist/wf`: the tool is always its own HEAD. Product repositories are clones under
-`.dev/checkouts/<owner>/<name>`; `wf` reads them and never clones (it prints the command). Work
-happens in a worktree at `.scratch/<owner>/<name>/<item>`. The tick passes each agent the
-product's `AGENTS.md` path to read first.
+`.dev/checkouts/<owner>/<name>`; `wf` fetches and reads them and never clones (it prints the
+command). Work happens in a worktree at `.scratch/<owner>/<name>/<item>`. The tick passes each
+agent the product's `AGENTS.md` path to read first.
 
 ## Program items
 
-A program item is an ordinary item whose work entries name a program trunk. `config.yaml` says
-per trunk who merges. On a `merge: loop` trunk a cloud worker runs `wf merge`, which merges when
-the item is PR ready, GitHub reports the PR mergeable, the trunk's ruleset requires at least one
-check, and the merge is pinned to the head that was checked. Entries merge in their `after`
-order. Bringing `main` into a program trunk is an ordinary `fix` item.
+A program item is an ordinary item whose work entries name a program trunk; `config.yaml` says
+per trunk who merges. On a `merge: loop` trunk a cloud worker's `wf merge` merges when the item
+is PR ready, the PR mergeable, the trunk's ruleset requires a check and the merge is pinned to
+the checked head, entries in `after` order. Bringing `main` in is an ordinary `fix` item.
 
 ## Provisional
 
 Jeff has not confirmed these. Each is one setting or one rule.
 
-- State is the orphan branch `queue` of this repository.
-- An open `fix` finding blocks until it is fixed or Jeff accepts it; findings are `fix` or
-  `note` on every pass.
-- Concurrency is `limits.in_progress` plus `after:`.
-- A program item is an ordinary item; `merge: jeff | loop` per trunk.
+- State is the orphan branch `queue` of this repository. Concurrency is `limits.in_progress`
+  plus `after:`. A program item is an ordinary item; `merge: jeff | loop` per trunk.
+- An open `fix` finding blocks until fixed or accepted by Jeff; `fix` or `note` on every pass.
 - The process test is a section of the `review` agent, applied when a diff touches the paths
   this repository's profile lists under `triggers.security` (its authority paths).
-- One `LOOP.md`. Budgets, enforced by `budget/`'s test: `LOOP.md` 400 lines, this file 300,
-  `API.md` 200, each agent or skill file 120, non-test Go 6,000.
-- Chosen here where the design was silent: the three item files side by side in `items/`;
-  review and hosts both owed as soon as build passes, neither waiting for the other; a fail
-  mark going stale on any change; `publish` as a step with no mark; red CI reopening build;
-  `paused` in place of `priority_confirmed`; the profile read at the trunk, not the branch; a
-  repository with no profile building with no gates, reported; the per-session step caps kept;
-  re-claiming a held step as its renewal; the old profile keys tolerated; the trigger path
-  lists above, which are examples; a stopped item notifying Jeff by the session's push
-  notification and its line in `QUEUE.md`.
+- One `LOOP.md`. Budgets, held by `budget/`'s test: `LOOP.md` 400 lines, this file 300,
+  `API.md` 200, each agent or skill file 120, non-test Go 6,000 (it is about 5,300).
+- Chosen in the design where it was silent: the three item files side by side in `items/`;
+  review and hosts both owed as soon as build passes; a fail mark going stale on any change;
+  `publish` as a step with no mark; red CI reopening build; `paused` in place of
+  `priority_confirmed`; the profile read at the trunk, not the branch; a repository with no
+  profile building with no gates, reported; the per-session step caps kept; re-claiming a held
+  step as its renewal; the old profile keys tolerated; the trigger path lists above, which are
+  examples; a stopped item notifying Jeff by the session's push notification and `QUEUE.md`.
+- Chosen in the build: the worktree check of a mark; a fail and a host's mark need a note;
+  `build pass` is refused while a `fix` finding is open, and `close-finding -fixed` until
+  something is pushed; a trigger kind is raised once, so a second departure does not ask
+  again; each fail past the third in a row asks again; `design-review` needs no claim; `wf
+  new` is recorded as Jeff's and puts an item last unless told; `wf` fetches each clone but
+  reads the state checkout as it stands; agents open, describe and ready pull requests over
+  REST, not `wf`; `QUEUE.md` carries no time; `wf merge` refuses, and does not wait, while
+  GitHub has not worked out mergeability.
 - `-worker jeff` is taken on trust, as `human` was: unattended agents are told never to use it.
 
 ## Not carried over
@@ -278,14 +284,17 @@ Jeff has not confirmed these. Each is one setting or one rule.
 - Phases, rounds, step templates, `Back()`, `-r<N>` suffixes, refresh steps, the `process` and
   `tracked` kinds, `migrate`, `statestep`, `lead`, and state read from history strings.
 - The steps branch-setup, plan, guide, merge-main, consolidate, open-pr, close and
-  `answer-q<N>`; the agents `wf-plan`, `wf-guide` and `wf-publish`.
-- `areas.yaml`, the relation table, `wf declare`, the collision limits and `waiting_on_human`.
-- Design front-matter, amendment bullets, `approved at <sha>` lines, the `assumed` question
-  kind, the MUST and SHOULD classes, report files, the digest.
+  `answer-q<N>`; the agents `wf-plan`, `wf-guide` and `wf-publish`; a separate intake skill.
+- `areas.yaml`, the relation table, `wf declare`, the collision limits, `waiting_on_human`;
+  design front-matter, amendment bullets, `approved at <sha>` lines, the `assumed` question
+  kind, the MUST and SHOULD classes, report files, the digest file (a run's digest is its last
+  message and `QUEUE.md`), and the reviewer fixing text itself.
 - The umbrella test, the ten-point merge gate as a list, the allowance that lets a finding not
-  block on a loop-merged trunk, per-merge sync PRs, automated dev tags, program records.
-- The native-gap backlog and the gate's fingerprint: a gap is an ordinary held item, and a
-  machine runs when a step is owed to it. `wf` no longer reads machine status files; a wrapper
-  that writes one commits it with `wf commit`.
-- A host's `attended` flag: the stall rule asks Jeff after two releases instead.
-- A reader for the old `workflow` branch: it stays frozen, and its 73 done items are not read.
+  block on a loop-merged trunk, per-merge sync PRs, automated dev tags, program records,
+  `wf trunk`, `wf rules`, and every import of `tools/tier1`.
+- The native-gap backlog and the gate's fingerprint and stamp: a gap is an ordinary held item,
+  and a machine runs when a step is owed to it. `wf` reads no machine status file.
+- A host's `attended` flag; a native session's led steps; legacy commit statuses in CI; the
+  installers' per-host checks and Entire-hooks check (`wf native -check` runs the profile's).
+- A reader for the old `workflow` branch, which stays frozen with its 73 done items.
+  `tools/convert`, test code, turns its nine open items into held items once, at cut-over.

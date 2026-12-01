@@ -54,9 +54,10 @@ In this order:
    build-tagged files you touched) until they pass. A repository with no
    profile has none: say so in your return.
 7. **Push** the branch at each green checkpoint. Then, for an entry with no
-   PR, open a draft: `gh pr create --draft --base <trunk> --head <branch>`,
-   titled with the item's title, its body one line naming the item. The tick
-   writes the real description at publish.
+   PR, open a draft over REST (`gh pr` is refused in a cloud session): `gh api
+   repos/<owner>/<name>/pulls -f title="<the item's title>" -f head=<branch>
+   -f base=<trunk> -f body="<item>" -F draft=true`. The tick writes the real
+   description at publish.
 
 ## When the design does not fit
 
