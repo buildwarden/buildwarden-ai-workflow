@@ -301,11 +301,11 @@ func (d *deriving) unreviewed() []item.Trigger {
 }
 
 // unapplied are the questions Jeff answered whose answer nothing has folded
-// in yet.
+// in yet. A hold's answer ends the hold: it has nothing to fold in.
 func (d *deriving) unapplied() []string {
 	var ids []string
 	for i := range d.it.Questions {
-		if q := &d.it.Questions[i]; !q.Open() && q.Applied == "" {
+		if q := &d.it.Questions[i]; !q.Open() && q.Applied == "" && q.Resumes == "" {
 			ids = append(ids, q.ID)
 		}
 	}

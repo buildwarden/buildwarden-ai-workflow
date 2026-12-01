@@ -1,0 +1,274 @@
+package main
+
+import (
+	"errors"
+	"fmt"
+	"maps"
+	"strings"
+
+	"github.com/buildwarden/buildwarden-ai-workflow/internal/derive"
+	"github.com/buildwarden/buildwarden-ai-workflow/internal/item"
+	"github.com/buildwarden/buildwarden-ai-workflow/internal/store"
+)
+
+// edit is a command that changes one item: it runs fn on the item with its
+// view, inside one change of the state.
+func (e *env) edit(worker, name, what string,
+	fn func(it *item.Item, v *derive.View, w *world) error,
+) error {
+	return e.change(worker, name+": "+what, func(s *store.State, w *world) error {
+		it, err := s.Item(name)
+		if err != nil {
+			return err
+		}
+		v, err := derive.Derive(it, w)
+		if err != nil {
+			return err
+		}
+		return fn(it, v, w)
+	})
+}
+
+// jeffOnly refuses a command that records Jeff's word from any other worker.
+func jeffOnly(what, worker string) error {
+	if worker != item.Jeff {
+		return fmt.Errorf("%s is Jeff's: it takes -worker jeff, in a sitting with "+
+			"him", what)
+	}
+	return nil
+}
+
+// cmdNew files an item, in a sitting with Jeff: its kind is his word. The
+// branch is feat/<item>; a repository's trunk is its first unless given;
+// without -priority the item goes last.
+func cmdNew(e *env, o *opts, words []string) error {
+	err := need("title", o.title, "kind", o.kind, "problem", o.problem, "repository",
+		strings.Join(o.repository, " "))
+	if err != nil {
+		return err
+	}
+	name := words[0]
+	return e.change(item.Jeff, name+": new "+o.kind+" item", func(s *store.State,
+		_ *world,
+	) error {
+		it := &item.Item{Name: name, Title: o.title, Kind: o.kind, Priority: o.priority,
+			After: o.after, Brief: item.Brief{Problem: o.problem}, Hosts: o.host}
+		for _, r := range o.repository {
+			repository, trunk, _ := strings.Cut(r, "@")
+			entry, err := s.Config.Repository(repository)
+			if err != nil {
+				return err
+			}
+			if trunk == "" && len(entry.Trunks) > 0 {
+				trunk = entry.Trunks[0].Name
+			}
+			it.Work = append(it.Work, item.Work{Repository: repository, Trunk: trunk,
+				Branch: "feat/" + name})
+		}
+		for _, other := range s.Items {
+			if o.priority == 0 {
+				it.Priority = max(it.Priority, other.Priority+1)
+			}
+		}
+		it.Priority = max(it.Priority, 1)
+		if err := s.Add(it); err != nil {
+			return err
+		}
+		if bad := s.Validate(); len(bad) > 0 {
+			return fmt.Errorf("the item is not filed, wf validate would fail: %w",
+				errors.Join(bad...))
+		}
+		e.say("filed\t%s\t%s\tpriority %d", name, o.kind, it.Priority)
+		return nil
+	})
+}
+
+// cmdAsk asks Jeff a question that blocks a step, or all, and prints its id.
+func cmdAsk(e *env, o *opts, words []string) error {
+	if err := need("blocks", o.blocks, "text", o.text, "worker", o.worker); err != nil {
+		return err
+	}
+	return e.edit(o.worker, words[0], "ask", func(it *item.Item, _ *derive.View,
+		_ *world,
+	) error {
+		e.say("%s", it.Ask(item.Question{Text: o.text, Options: o.option, Blocks: o.blocks,
+			By: o.worker, AskedAt: e.now()}))
+		return nil
+	})
+}
+
+// cmdHold is Jeff holding an item: a question that blocks all and says when
+// the item resumes. Answering it ends the hold.
+func cmdHold(e *env, o *opts, words []string) error {
+	if err := need("why", o.why, "resumes", o.resumes, "worker", o.worker); err != nil {
+		return err
+	}
+	if err := jeffOnly("a hold", o.worker); err != nil {
+		return err
+	}
+	return e.edit(o.worker, words[0], "hold", func(it *item.Item, _ *derive.View,
+		_ *world,
+	) error {
+		if q := it.Hold(); q != nil {
+			return fmt.Errorf("%s is held already, by %s: wf answer ends that hold",
+				it.Name, q.ID)
+		}
+		e.say("%s", it.Ask(item.Question{Text: o.why, Blocks: item.All, Resumes: o.resumes,
+			By: o.worker, AskedAt: e.now()}))
+		return nil
+	})
+}
+
+// cmdAnswer records Jeff's answer and prints what the item is now owed.
+func cmdAnswer(e *env, o *opts, words []string) error {
+	if err := need("text", o.text, "worker", o.worker); err != nil {
+		return err
+	}
+	if err := jeffOnly("an answer", o.worker); err != nil {
+		return err
+	}
+	return e.edit(o.worker, words[0], "answer "+words[1], func(it *item.Item,
+		_ *derive.View, w *world,
+	) error {
+		q, err := it.Question(words[1])
+		if err != nil {
+			return err
+		}
+		if !q.Open() {
+			return fmt.Errorf("%s is answered already: %s", q.ID, q.Answer)
+		}
+		when := e.now()
+		q.Answer, q.AnsweredAt = o.text, &when
+		v, err := derive.Derive(it, w)
+		if err != nil {
+			return err
+		}
+		e.say("answered\t%s\t%s\tnow %s", it.Name, q.ID, v.State)
+		for _, st := range v.Owed {
+			e.say("owed\t%s\t%s", stepLine(it, st, when), st.Why)
+		}
+		return nil
+	})
+}
+
+// cmdApply records where an answer was folded in: a commit of the item's
+// branch, or, without -at and while the design is owed, the design text.
+func cmdApply(e *env, o *opts, words []string) error {
+	if err := need("worker", o.worker); err != nil {
+		return err
+	}
+	return e.edit(o.worker, words[0], "apply "+words[1], func(it *item.Item,
+		v *derive.View, w *world,
+	) error {
+		q, err := it.Question(words[1])
+		switch {
+		case err != nil:
+			return err
+		case q.Open():
+			return fmt.Errorf("%s has no answer to apply yet", q.ID)
+		case q.Applied != "" || q.Resumes != "":
+			return fmt.Errorf("%s needs no apply: it is applied (%s), or was a hold",
+				q.ID, q.Applied)
+		}
+		q.Applied = o.at
+		if o.at == "" {
+			if len(v.Owed) == 0 || v.Owed[0].Name != item.Design {
+				return fmt.Errorf("the design is not owed, so the answer is " +
+					"folded into the branch: name that commit with -at")
+			}
+			q.Applied = item.Design
+		} else if err := onBranch(it, w, o.at); err != nil {
+			return err
+		}
+		e.say("applied\t%s\t%s\t%s", it.Name, q.ID, q.Applied)
+		return nil
+	})
+}
+
+// onBranch refuses a commit that is on no branch of the item on the remote.
+func onBranch(it *item.Item, w *world, sha string) error {
+	for _, k := range it.Work {
+		r, err := w.clone(k.Repository)
+		if err != nil {
+			return err
+		}
+		head, err := r.Head(k.Branch)
+		if err != nil {
+			return err
+		}
+		if on, err := r.IsAncestor(sha, head); head != "" && err == nil && on {
+			return nil
+		}
+	}
+	return fmt.Errorf("%s is no commit of the item's branch on the remote: push the "+
+		"commit that folds the answer in, and name it", sha)
+}
+
+// cmdFind files a finding at the heads and prints its id.
+func cmdFind(e *env, o *opts, words []string) error {
+	err := need("class", o.class, "rule", o.rule, "where", o.where, "text", o.text,
+		"worker", o.worker)
+	if err != nil {
+		return err
+	}
+	return e.edit(o.worker, words[0], "find", func(it *item.Item, v *derive.View,
+		_ *world,
+	) error {
+		e.say("%s", it.AddFinding(item.Finding{Class: o.class, Rule: o.rule,
+			Where: o.where, Text: o.text, By: o.worker, FoundAt: v.Heads}))
+		return nil
+	})
+}
+
+// cmdCloseFinding closes a finding as fixed, at commits pushed since it was
+// found, or as accepted, which is Jeff's alone.
+func cmdCloseFinding(e *env, o *opts, words []string) error {
+	if err := need("worker", o.worker); err != nil {
+		return err
+	}
+	if o.fixed == o.accepted {
+		return usagef("wf close-finding: give -fixed or -accepted, one of them")
+	}
+	how := item.Fixed
+	if o.accepted {
+		how = item.Accepted
+		if err := jeffOnly("accepting a finding", o.worker); err != nil {
+			return err
+		}
+	}
+	return e.edit(o.worker, words[0], how+" "+words[1], func(it *item.Item,
+		v *derive.View, _ *world,
+	) error {
+		f, err := it.Finding(words[1])
+		if err != nil {
+			return err
+		}
+		if f.Closed != "" {
+			return fmt.Errorf("%s is closed already, as %s", f.ID, f.Closed)
+		}
+		if o.fixed && maps.Equal(f.FoundAt, v.Heads) {
+			return fmt.Errorf("%s was found at these commits and nothing is pushed "+
+				"since: push the fix first", f.ID)
+		}
+		f.Closed, f.ClosedBy, f.ClosedAt = how, o.worker, v.Heads
+		e.say("closed\t%s\t%s\t%s", it.Name, f.ID, how)
+		return nil
+	})
+}
+
+// cmdCommit commits and pushes files of the state branch that wf does not
+// write: a note, a design, evidence, QUEUE.md, a hand edit of an item file.
+// The paths are relative to the state directory.
+func cmdCommit(e *env, o *opts, words []string) error {
+	if err := need("worker", o.worker, "m", o.m); err != nil {
+		return err
+	}
+	if err := checkWorker(o.worker); err != nil {
+		return err
+	}
+	lines, err := store.Commit(e.state, o.worker, o.m, words)
+	for _, l := range lines {
+		fmt.Fprintln(e.stdout, l)
+	}
+	return err
+}

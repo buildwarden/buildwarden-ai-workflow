@@ -58,7 +58,7 @@ func Next(items []*item.Item, views map[string]*View, lim Limits, worker string,
 		for _, s := range v.Owed {
 			why := ""
 			switch {
-			case s.Who != kind:
+			case !does(kind, s):
 				continue
 			case left == 0:
 				why = "past this session's cap of steps"
@@ -79,6 +79,13 @@ func Next(items []*item.Item, views map[string]*View, lim Limits, worker string,
 	return offers, idle
 }
 
+// does reports whether a worker of the kind does the step: the steps that
+// are its kind's, and for Jeff also design, which a sitting with him does
+// until he leaves (DESIGN.md, "Pair design").
+func does(kind string, s Step) bool {
+	return s.Who == kind || kind == Jeff && s.Name == item.Design
+}
+
 // passedOver is why nothing of the item is offered to a worker of the kind,
 // "" when its steps are to be looked at. full says that the limit of items
 // in progress is reached, which keeps a queued item queued.
@@ -90,7 +97,7 @@ func passedOver(it *item.Item, v *View, kind string, full bool,
 	}
 	mine := false
 	for _, s := range v.Owed {
-		mine = mine || s.Who == kind
+		mine = mine || does(kind, s)
 	}
 	if !mine {
 		return fmt.Sprintf("%s, with no step for %s", v.State, kind)
