@@ -17,14 +17,20 @@ type fixture struct {
 	repo      Repo
 }
 
-func gitIn(t *testing.T, dir string, args ...string) string {
-	t.Helper()
+// gitCmd is git in dir with a fixed identity and no machine configuration,
+// so a test reads the same on every machine.
+func gitCmd(dir string, args ...string) *exec.Cmd {
 	cmd := exec.Command("git", args...)
 	cmd.Dir = dir
 	cmd.Env = append(os.Environ(), "GIT_CONFIG_GLOBAL="+os.DevNull,
 		"GIT_CONFIG_SYSTEM="+os.DevNull, "GIT_AUTHOR_NAME=t", "GIT_AUTHOR_EMAIL=t@example.com",
 		"GIT_COMMITTER_NAME=t", "GIT_COMMITTER_EMAIL=t@example.com")
-	out, err := cmd.CombinedOutput()
+	return cmd
+}
+
+func gitIn(t *testing.T, dir string, args ...string) string {
+	t.Helper()
+	out, err := gitCmd(dir, args...).CombinedOutput()
 	if err != nil {
 		t.Fatalf("git %v: %v: %s", args, err, out)
 	}
@@ -148,15 +154,15 @@ func TestOwnDelta(t *testing.T) {
 	// branch's own.
 	f.commit("main", "b.txt")
 	gitIn(t, dir, "checkout", "-q", "feat/x")
-	if out, err := exec.Command("git", "-C", dir, "merge", "-q", "--no-edit",
-		"main").CombinedOutput(); err == nil {
-		t.Fatalf("the merge did not conflict: %s", out)
+	out, err := gitCmd(dir, "merge", "-q", "--no-edit", "main").CombinedOutput()
+	if err == nil || !strings.Contains(string(out), "CONFLICT") {
+		t.Fatalf("the merge did not stop on a conflict: %v: %s", err, out)
 	}
 	if err := os.WriteFile(filepath.Join(dir, "b.txt"), []byte("resolved\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	gitIn(t, dir, "add", "-A")
-	gitIn(t, dir, "commit", "-q", "--no-edit")
+	gitIn(t, dir, "commit", "-q", "-m", "merge main, resolving b.txt")
 	gitIn(t, dir, "push", "-q", "origin", "feat/x")
 	check("a merge that needed a resolution", c3, gitIn(t, dir, "rev-parse", "HEAD"), "b.txt")
 }
