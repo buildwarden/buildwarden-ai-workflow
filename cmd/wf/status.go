@@ -140,6 +140,7 @@ func (e *env) itemText(s *store.State, it *item.Item) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	waits(s, it, v)
 	var b strings.Builder
 	fmt.Fprintf(&b, "# %s: %s\n\n%s (%s, priority %d)\n", it.Name, v.State, it.Title,
 		cmp.Or(it.Kind, "no kind yet"), it.Priority)

@@ -141,18 +141,22 @@ is the paths the branch itself changed since; trunk's changes arriving by a merg
 7. **Offering** (`wf next`). Items go by priority. A worker is offered an owed step of its kind that
    no other worker leases; Jeff also `design`, which a sitting with him does. Not offered: anything
    to a worker other than `jeff` while `paused`; an item while one it is `after`, or an open one
-   whose `blocks` names it, has not merged; to anyone but `jeff`, a queued item while
-   `limits.in_progress` items are started and neither merged nor held; a host step to a machine that
+   whose `blocks` names it, has not merged (`wf status` shows its steps as `waits for <item>`); to
+   anyone but `jeff`, a queued item that is no fix for a red trunk while `limits.in_progress` items
+   are started and neither merged nor held; a host step to a machine that
    does not list every repository of the item; a step to the session that gave it back; anything
    once the session has taken `limits.run_steps` (`native_steps` on a machine).
 
 ## Human gates
 
-**Intake.** Anything enters as an idea: a title, which any worker may file (`wf new`), owed nothing.
-Jeff scopes it now or saves it for later. Scoping records his word for `kind` and writes the brief;
-for a fix, a quick check-in on its shape, then build. Nothing is built without it, except a fix for
-a red trunk: an agent files it with an estimate within `red_main`, `wf` checks through `gh` that the
-trunk's CI is red, and holds the branch to `red_main`'s limit (rule 2.2).
+**Intake.** Anything enters as an idea: a title, which any worker may file (`wf new`), owed nothing;
+`wf` records no mark, question or finding on one. Jeff scopes it now or saves it for later. Scoping
+records his word for `kind` and writes the brief, a hand edit of the item's file that `wf commit`
+takes from `jeff` alone; for a fix, a quick check-in on its shape, then build. Nothing is built
+without it, except a fix for a red trunk: an agent files it with an estimate within `red_main`, `wf`
+checks through `gh` that the trunk's CI is red, files it at priority 1, does not hold it to
+`limits.in_progress`, and holds the branch to `red_main`'s limit (rule 2.2). Lines are added plus
+removed, as `git diff --numstat` counts them.
 
 **Scoping and pair design** are one attended sitting by default, a live back-and-forth and not
 pick-an-answer. Its one durable output is the **brief**, which the design is held to. Handing off is
@@ -236,7 +240,7 @@ Every loop session starts in a checkout of this repository at `origin/main`, run
 uses `dist/wf`: the tool is always its own HEAD. `wf` fetches and reads the product clones and never
 clones (it prints the command). The tick passes each agent the product's `AGENTS.md` path to read
 first. `config.yaml` is read as pushed: `wf` offers and changes nothing while the checkout's copy
-differs, and takes its change from `jeff` alone.
+differs, and takes its change, like a hand edit of an item's file, from `jeff` alone.
 
 ## Program items
 
@@ -273,8 +277,9 @@ program cuts (`LOOP.md`, "Program items"). He has not confirmed these, each one 
 - Chosen with the amendments of 2026-12-01: an item with no brief is an idea, scoped by Jeff's edit
   of its file; `blocks` holds the item it names as `after` would; the red check is the trunk head's
   CI at filing; the limit is derived at every look, so a branch cut back within it is built again,
-  and binds no fix Jeff has scoped; a binary file is past it; the fix goes last unless Jeff says; a
-  hold is listed with the saved ideas.
+  and binds no fix Jeff has scoped; a binary file is past it; the fix is filed at priority 1, ties
+  by name, and `limits.in_progress` never holds it; `wf commit` takes no item file from a worker
+  other than `jeff`, whatever the edit; a hold is listed with the saved ideas.
 - `-worker jeff` is taken on trust, as `human` was: unattended agents are told never to use it.
 
 ## Not carried over

@@ -23,8 +23,8 @@ No agent, attended or not:
 - pushes the state branch `queue` other than through `wf`;
 - uses `-worker jeff` unless Jeff is in the conversation and said so, or
   answers, accepts or reviews anything in his name;
-- scopes or starts an idea, or changes an item's brief, `kind` or priority, or
-  `config.yaml`, without his word;
+- scopes or starts an idea, or edits an item's file (its brief, `kind`, work,
+  priority) or `config.yaml` by hand, without his word;
 - edits `LOOP.md`, `.claude/` or `wf` anywhere but on an item's branch in this
   repository ("Changing the loop");
 - builds on an assumption where "What goes to Jeff" says to ask;
@@ -70,25 +70,33 @@ answer, which the next worker reads in the item.
 
 Anything, a feature or a fix, enters as an **idea**: an item that is only its
 title, one sentence or a phrase (`wf new`). An idea awaits scoping: nothing is
-owed on it and no worker is offered it.
+owed or recorded on it (no mark, question or finding) and no worker is offered
+it.
 
 - **Jeff, bringing something, chooses**: scope it now, or save it as an idea
   for later. The sitting first names any open or done item that covers it.
 - **An agent that finds a problem outside its item captures it** as an idea,
   with `blocks: <item>` when it blocks one: that item is then offered to no one
-  until the idea's item merges. An agent never scopes or starts an idea.
+  until the idea's item merges, and `wf status` shows its steps as waiting for
+  it. An agent never scopes or starts an idea.
 - **Nothing is built without Jeff's check-in.** Scoping records his word for
-  the `kind`, `fix` or `scoped`, which only he changes later, and the brief.
+  the `kind`, `fix` or `scoped`, and the brief. It is an edit of the item's
+  file, which `wf commit` takes from `jeff` alone, as every later hand edit.
   For a fix it is the short end of the same conversation: a quick check-in on
   the shape of the fix, kept as the brief's `problem`, and then build.
 
 **The one exception is a fix for a red trunk**, one whose CI is failing. An
 agent files it with its estimate of the lines it changes (`wf new -redmain`),
-and the loop builds it with no brief. `wf` refuses the filing unless the
-trunk's CI is red and the estimate is at most 10 lines of code and 50 of tests.
-While the branch changes more than 20 lines outside tests or 100 of tests, the
-build's pass is refused and the item is an idea that needs scoping now; the
-attempt stays on its branch. `config.yaml`'s `red_main` holds the four numbers.
+and the loop builds it with no brief, and first: it is filed at priority 1, and
+`limits.in_progress` does not hold it, since the items in progress wait on it.
+`wf` refuses the filing unless the trunk's CI is red and the estimate is at
+most 10 lines of code and 50 of tests. While the branch changes more than 20
+lines outside tests or 100 of tests, the build's pass is refused and the item
+is an idea that needs scoping now; the attempt stays on its branch. Lines are
+counted as `git diff --numstat` does, added plus removed, so a modified line
+counts twice, in the estimate too. `config.yaml`'s `red_main` holds the four
+numbers. Red CI on an item's PR that its trunk has too is the trunk's: the
+builder files this fix, or the idea, with `blocks: <its item>`, and leaves it.
 
 ## Scoping and the brief
 
@@ -330,11 +338,13 @@ and is not offered again a step it gave back.
   builds `wf` there (`make build`); at another commit it stops and reports.
 - **State** is the branch `queue`, in a worktree at `.dev/queue`. Every `wf`
   command that changes it commits and pushes; files `wf` does not write (the
-  note, the design, evidence, `QUEUE.md`) go through `wf commit`.
+  note, the design, evidence, `QUEUE.md`) go through `wf commit`, an item's
+  file and `config.yaml` from `jeff` alone.
 - **Product repositories** are clones under `.dev/checkouts/<owner>/<name>`;
   work happens in a worktree at `.scratch/<owner>/<name>/<item>`.
 - **Order** is the items' priority, then `after:`. Agents start no item past
-  `limits.in_progress` in progress, and a run takes no more than its step cap.
+  `limits.in_progress` in progress, a fix for a red trunk apart, and a run
+  takes no more than its step cap.
   While `paused` is true every worker but `jeff` is offered nothing and says
   so, the tick a sitting ends with and a native session with him included.
 - **A run reports** by writing `QUEUE.md` (`wf status -o`) and by its last

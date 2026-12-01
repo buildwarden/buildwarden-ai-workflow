@@ -89,9 +89,8 @@ func markable(name, step, result string, o *opts) error {
 // check is the step's row of the table. It completes the mark.
 func (m *marking) check(triggers []string) error {
 	step, pass := m.mark.Step, m.mark.Result == item.Pass
-	if m.v.State == derive.Idea {
-		return fmt.Errorf("the item is an idea, and nothing is marked on one before "+
-			"Jeff scopes it (%s): wf release the step", m.v.Jeff[0].Text)
+	if err := scopedFirst(m.v); err != nil {
+		return fmt.Errorf("%w: wf release the step", err)
 	}
 	if step == item.DesignReview {
 		return m.designReview(pass)

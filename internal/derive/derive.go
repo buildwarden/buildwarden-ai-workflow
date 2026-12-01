@@ -60,7 +60,8 @@ const (
 // Step is one owed step. Who is "jeff", "cloud" or "host:<host>". From is
 // set for review only: the commits a delta pass starts from, nil for a
 // full pass. Blocked is what the step waits for, a question's id or
-// "design-review"; a step with none can start.
+// "design-review"; a step with none can start. wf's views also name there
+// the item a whole item waits for (Waiting).
 type Step struct {
 	Name    string
 	Who     string

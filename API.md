@@ -76,6 +76,7 @@ type View struct { State State; Heads item.Heads
 	Jeff []Need; Notes []string } // D4, each thing that is Jeff's; defaults taken and reported (a host with no unaffected entry)
 func Derive(it *item.Item, w World) (*View, error) // pure; its tests replay two recorded items on a real git repository
 type Limits struct { Paused bool; InProgress, Steps int }; type Offer struct { Item *item.Item; Step Step } // 0: no limit
+func Waiting(it *item.Item, items []*item.Item, merged func(string) bool) []string // the unmerged items it is after, by after: or their blocks:
 // Next is D7. items: the open items in priority order, each with its view. merged: whether an item (one named in after:, or one whose
 // blocks: names the item) has merged. takes: whether a host worker's machine lists the item's repositories. A session's steps taken: its marks and live leases.
 func Next(items []*item.Item, views map[string]*View, lim Limits, worker string, now time.Time,
@@ -114,7 +115,7 @@ func (s *State) File(it *item.Item, suffix string) string // <Dir>/items/<name><
 // hand edit), commits those paths only, as "<message>\n\nWorker: <worker>", and pushes. On a rejected push it takes its commit back,
 // fast-forwards and runs fn again, Tries times in all: it pushes or changes nothing. fn's first error is returned; a later one is Code 4.
 func Change(dir, worker, message string, fn func(*State) error) error; func ConfigPushed(dir string) error
-// Commit is wf commit, for files wf does not write. It validates, refuses config.yaml from any worker but jeff, commits paths and pushes; a rejected push is
+// Commit is wf commit, for files wf does not write. It validates, refuses config.yaml and items/**.yaml from any worker but jeff, commits paths and pushes; a rejected push is
 // replayed by cherry-pick. A conflict keeps the remote's QueueFile; any other restores the commit and is Code 5.
 func Commit(dir, worker, message string, paths []string) (lines []string, err error)
 func (s *State) Claim(it *item.Item, step, worker string, now time.Time) error // leases only; or extends the worker's own
@@ -181,20 +182,20 @@ go in any order. Exit: 0 done; 1 refused or failed; 2 usage, as an unknown flag 
 | Command | Does |
 |---|---|
 | `validate` | prints `State.Validate`'s lines; exit 1 with any |
-| `status [ITEM] [-o FILE]` | every item's state, what is Jeff's under a heading for each group of the agenda that has any, and each default taken (a profile with no paths for a trigger kind), or one item's `View`; `-o` writes it to FILE, as `QUEUE.md` is written |
+| `status [ITEM] [-o FILE]` | every item's state and owed steps (`waits for` a question, `design-review`, or the item it is after), what is Jeff's under a heading for each group of the agenda that has any, and each default taken (a profile with no paths for a trigger kind), or one item's `View`; `-o` writes it to FILE, as `QUEUE.md` is written |
 | `next -worker W [-all]` | prints `ITEM<tab>STEP<tab>WHY` for the first offer, or all; exit 3 with the idle lines |
 | `claim ITEM STEP -worker W` | leases a step `next` would offer W, or says why it is not offered and what the item is owed. `next`, `claim` and `gate` refuse while `ConfigPushed` does |
 | `release ITEM STEP -worker W -why T` | also `release -session S -why T` and `release -stale -machine M -session S`: these print `released<tab>ITEM<tab>STEP<tab>WORKER` a lease, exit 3 with none |
-| `mark ITEM STEP pass\|fail -worker W [-note T] [-trigger KIND=WHY]...` | refused on an idea, so on a red-trunk fix past its limit. W holds the step's lease (`design-review` is Jeff's and needs none); a fail, and any host mark, needs `-note`. Checks the step's row of DESIGN.md's table; a build, validate or review mark is at the remote heads with each worktree clean at its head. `build pass`: no open `fix` finding, answers applied, each entry's open PR recorded, the gates run in the worktrees, a trigger raised for each kind the changed paths touch. `review`: pass with no open `fix` finding, fail with one. `-trigger` goes with `design pass`. Applies D5. `publish` and `merge` are refused |
+| `mark ITEM STEP pass\|fail -worker W [-note T] [-trigger KIND=WHY]...` | refused on an idea, so on a red-trunk fix past its limit, as `ask`, `hold`, `answer`, `apply`, `find` and `close-finding` are. W holds the step's lease (`design-review` is Jeff's and needs none); a fail, and any host mark, needs `-note`. Checks the step's row of DESIGN.md's table; a build, validate or review mark is at the remote heads with each worktree clean at its head. `build pass`: no open `fix` finding, answers applied, each entry's open PR recorded, the gates run in the worktrees, a trigger raised for each kind the changed paths touch. `review`: pass with no open `fix` finding, fail with one. `-trigger` goes with `design pass`. Applies D5. `publish` and `merge` are refused |
 | `merge ITEM -worker W` | once every PR is merged, marks `merge` and closes the item, for any worker. Before that, for a cloud worker that holds the `merge` lease on a `merge: loop` trunk, merges the next PR in `after` order when the item is PR ready, the PR mergeable and the ruleset requires a check; otherwise exit 3 saying what it waits for |
 | `ask ITEM -blocks STEP\|all -text T [-option T]... -worker W` | prints the new id |
 | `answer ITEM Q -text T -worker jeff` | then prints what the item is now owed |
 | `apply ITEM Q [-at SHA] -worker W` | `-at` is a commit of the item's branch on the remote; without it, and only while design is owed, `design` |
 | `find ITEM -class fix\|note -rule R -where W -text T -worker W` | prints the new id |
 | `close-finding ITEM F -fixed\|-accepted -worker W` | `-fixed` needs a push since the finding; `-accepted` is refused unless W is `jeff` |
-| `new ITEM -title T [-blocks ITEM] -worker W` | with these alone, an idea, from any worker. With `-redmain CODE/TESTS -repository R[@TRUNK]...`, a fix for a red trunk, from any worker: refused when the estimate is over `red_main`'s or `gh.CI` of a trunk's head is not `Red`. With `-kind fix\|scoped -problem T -repository R[@TRUNK]... [-host H]... [-priority N] [-after ITEM]...`, scoped at filing, and refused unless W is `jeff`, as each of those five flags is. The branch is `feat/<item>`; the trunk, the repository's first unless given; without `-priority`, last; refused when `validate` would fail |
+| `new ITEM -title T [-blocks ITEM] -worker W` | with these alone, an idea, from any worker. With `-redmain CODE/TESTS -repository R[@TRUNK]...`, a fix for a red trunk, from any worker: refused when the estimate is over `red_main`'s or `gh.CI` of a trunk's head is not `Red`. With `-kind fix\|scoped -problem T -repository R[@TRUNK]... [-host H]... [-priority N] [-after ITEM]...`, scoped at filing, and refused unless W is `jeff`, as each of those five flags is. The branch is `feat/<item>`; the trunk, the repository's first unless given; without `-priority`, last, and a red-trunk fix at 1; refused when `validate` would fail |
 | `hold ITEM -why T -resumes WHEN -worker jeff` | asks the hold question; `answer` ends it, with nothing to apply |
-| `commit -worker W -m MSG PATH...` | `store.Commit`, paths relative to the state directory: the note, the design, evidence, `QUEUE.md`, a machine's status, a hand edit of an item file, or of `config.yaml` from `jeff` alone |
+| `commit -worker W -m MSG PATH...` | `store.Commit`, paths relative to the state directory: the note, the design, evidence, `QUEUE.md`, a machine's status; from `jeff` alone, a hand edit of an item's file or of `config.yaml`: from any other worker it is refused, naming the file |
 | `rounds [-top N]` | each item's marks, repeats and fails, done items included |
 | `gate -machine M` | exit 0 with the offers when `next` would offer one of M's hosts a step, else 3, the reason on the first line |
 | `native -machine M -clones\|-prepare\|-check` | `-clones`: `<owner>/<name><tab><trunk>...` for each repository M lists; `-prepare` runs each served host's `native.prepare` and prints `prepared\|stale<tab><host><tab><what>`; `-check`, the installers': each clone present, named and clean, `toolchain_check`, and `native.check` as warnings |

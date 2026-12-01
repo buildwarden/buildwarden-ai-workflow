@@ -84,7 +84,7 @@ rebuilt loop running. Each step is **done**, **Jeff's**, or a **product PR** to 
 |---|---|---|---|
 | the old loop: `priority_confirmed: false` on the `workflow` branch of `buildwarden/buildwarden` | not recorded | running | nothing: that branch stays frozen |
 | cloud task "BuildWarden daily loop tick", `trig_01VwugphZAqMEy7SSH79SPEr` | Claude, in Jeff's session | 2:55am America/Los_Angeles, a persistent session | a new task based in this repository, with the tick prompt of `docs/schedules.md`; the old one is re-enabled only to roll back |
-| cloud task "BuildWarden morning summary", `trig_019JtGP4CX7YN4GqvLJQMaSt` | Jeff | 7:40am America/Los_Angeles, a fresh session, `claude-sonnet-5-5`, read-only, at most 6 lines or "Quiet night." | the same task with the summary prompt of `docs/schedules.md` (a draft): its own clones `buildwarden/buildwarden` and builds `wf` from `tools/workflow`. Jeff edits and enables it: it was made over the API, and no agent can update it |
+| cloud task "BuildWarden morning summary", `trig_019JtGP4CX7YN4GqvLJQMaSt` | Jeff | 7:40am America/Los_Angeles, a fresh session, `claude-sonnet-5-5`, read-only, at most 6 lines or "Quiet night." | the same task, its prompt replaced by the summary prompt of `docs/schedules.md` (a draft). Jeff edits and enables it: it was made over the API, and no agent can update it |
 | macOS `macbook`: the launch agent `com.buildwarden.native-tick` | Jeff, who uninstalled it | 04:40 | `native/install-macos.sh install`, from this repository's clone there |
 | Windows desktop: the scheduled task "BuildWarden native tick" | Jeff | 04:10, then every 6 hours | `native\install-windows.ps1 install`, from this repository's clone there, the old task removed |
 

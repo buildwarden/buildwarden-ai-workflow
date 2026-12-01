@@ -51,7 +51,7 @@ func Next(items []*item.Item, views map[string]*View, lim Limits, worker string,
 	for _, it := range items {
 		v := views[it.Name]
 		full := lim.InProgress > 0 && started >= lim.InProgress
-		waits := waiting(it, items, merged)
+		waits := Waiting(it, items, merged)
 		if why := passedOver(it, v, kind, full, waits, takes); why != "" {
 			idle = append(idle, it.Name+": "+why)
 			continue
@@ -88,9 +88,9 @@ func does(kind string, s Step) bool {
 	return s.Who == kind || kind == Jeff && s.Name == item.Design
 }
 
-// waiting is the items the item is after that have not merged: those its
+// Waiting is the items the item is after that have not merged: those its
 // after: names, and each open item whose blocks: names it.
-func waiting(it *item.Item, items []*item.Item, merged func(string) bool) []string {
+func Waiting(it *item.Item, items []*item.Item, merged func(string) bool) []string {
 	waits := slices.DeleteFunc(slices.Clone(it.After), merged)
 	for _, other := range items {
 		if other.Blocks == it.Name {
@@ -104,6 +104,7 @@ func waiting(it *item.Item, items []*item.Item, merged func(string) bool) []stri
 // "" when its steps are to be looked at. full says that the limit of items
 // in progress is reached, which keeps a queued item queued for every worker
 // but Jeff: the limit bounds unattended work, and a sitting is his choice.
+// It does not hold a fix for a red trunk, which the items in progress wait on.
 func passedOver(it *item.Item, v *View, kind string, full bool, waits []string,
 	takes func(*item.Item) bool,
 ) string {
@@ -124,7 +125,7 @@ func passedOver(it *item.Item, v *View, kind string, full bool, waits []string,
 		return "this machine does not list every repository of the item " +
 			"(config.yaml, machines)"
 	}
-	if full && !it.Started() && kind != Jeff {
+	if full && !it.Started() && kind != Jeff && it.RedMain == nil {
 		return "queued, and the limit of items in progress is reached " +
 			"(config.yaml, limits.in_progress)"
 	}

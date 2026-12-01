@@ -40,8 +40,17 @@ func TestCapture(t *testing.T) {
 		f.exits(1, "relay-log: idea, with no step for "+item.Kind(worker)+"; it is idea, and "+
 			"owed nothing", "claim", "relay-log", "build", "-worker", worker)
 	}
-	f.exits(1, "the item is an idea, and nothing is marked on one before Jeff scopes it", "mark",
-		"relay-log", "design-review", "pass", "-worker", "jeff")
+	// Nothing is recorded on an idea, which shows its title only.
+	for _, record := range [][]string{
+		{"mark", "relay-log", "design-review", "pass", "-worker", "jeff"},
+		{"ask", "relay-log", "-blocks", "all", "-text", "T", "-worker", cloud1},
+		{"hold", "relay-log", "-why", "T", "-resumes", "later", "-worker", "jeff"},
+		{"find", "relay-log", "-class", "note", "-rule", "R", "-where", "o/r:a", "-text", "T",
+			"-worker", cloud1},
+	} {
+		f.exits(1, "the item is an idea, and nothing is recorded on one before Jeff scopes it",
+			record...)
+	}
 
 	// A host worker and Jeff capture the same way; a name is used once.
 	f.ok("new", "from-a-host", "-title", "T", "-worker", "host:qemu-any/mac.r1")
@@ -71,8 +80,12 @@ func TestCapture(t *testing.T) {
 	f.exits(1, "x: it is after found, which has not merged", "claim", "x", "build", "-worker",
 		cloud1)
 	if out := f.ok("status"); !strings.Contains(out, "## Needs Jeff, 3: to scope now, to "+
-		"unblock work\n\n- found: an idea that blocks x, to scope: The gate reads the wrong file\n") {
-		t.Fatalf("wf status does not list the blocking idea as urgent:\n%s", out)
+		"unblock work\n\n- found: an idea that blocks x, to scope: The gate reads the wrong file\n") ||
+		!strings.Contains(out, "| x | 1 | queued | build (cloud, waits for found) |") {
+		t.Fatalf("wf status does not list the blocking idea as urgent, or x as waiting:\n%s", out)
+	}
+	if out := f.ok("status", "x"); !strings.Contains(out, "- build (cloud, waits for found): ") {
+		t.Fatalf("wf status x does not say what x waits for:\n%s", out)
 	}
 
 	// Jeff scopes it, in a sitting: the kind, the brief and the work, by hand
@@ -83,6 +96,8 @@ func TestCapture(t *testing.T) {
 	if err := found.Save(filepath.Join(f.state(), "items", "found.yaml")); err != nil {
 		t.Fatal(err)
 	}
+	f.exits(1, "items/found.yaml is Jeff's: wf commit takes a hand edit of config.yaml or of "+
+		"an item's file", "commit", "-worker", cloud1, "-m", "found: scoped", "items/found.yaml")
 	f.ok("commit", "-worker", "jeff", "-m", "found: scoped", "items/found.yaml")
 	f.wantState("found", "queued")
 	f.wantNext(cloud1, "found build")
@@ -166,11 +181,13 @@ func TestRedMain(t *testing.T) {
 
 	// Past the limit when build is marked: the pass is refused, whoever
 	// holds the step, and the worker gives it back.
-	f.ok(file("fix-two", "0/0")...)
+	if out := f.ok(file("fix-two", "0/0")...); out != "filed\tfix-two\tred-main fix\tpriority 1\n" {
+		t.Fatalf("a second fix for a red trunk is not filed first: %q", out)
+	}
 	f.take(cloud1, "fix-two", "build")
 	f.lines("fix-two", map[string]int{"cmd/fix.go": 21})
 	f.github.open("fix-two", "main")
-	f.exits(1, "build of fix-two is not marked: the item is an idea, and nothing is marked on "+
+	f.exits(1, "build of fix-two is not marked: the item is an idea, and nothing is recorded on "+
 		"one before Jeff scopes it (a fix for a red trunk, past its limit, to scope: its "+
 		"branch changes 21 lines outside tests and 0 of tests", "mark", "fix-two", "build",
 		"pass", "-worker", cloud1)

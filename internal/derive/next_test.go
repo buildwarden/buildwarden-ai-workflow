@@ -208,6 +208,12 @@ func TestNextLimitsItemsInProgress(t *testing.T) {
 	if got, _ := q.next(derive.Limits{InProgress: 1}, "jeff"); got != "q2 design" {
 		t.Errorf("in_progress 1: jeff is offered [%s], want [q2 design]", got)
 	}
+	// Nor does it hold a fix for a red trunk, which the items in progress
+	// wait on.
+	q.items[2].RedMain = &item.RedMain{}
+	if got, _ := q.next(derive.Limits{InProgress: 1}, "cloud/s1"); got != "a build, q1 build" {
+		t.Errorf("in_progress 1: offered [%s], want the red-trunk fix q1 too", got)
+	}
 }
 
 func TestNextAsksWhetherTheMachineTakesTheItem(t *testing.T) {

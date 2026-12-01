@@ -1,6 +1,7 @@
 package main
 
 import (
+	"cmp"
 	"fmt"
 	"maps"
 	"regexp"
@@ -232,9 +233,21 @@ func (e *env) survey(s *store.State) (map[string]*derive.View, []string) {
 			failed = append(failed, err.Error())
 			continue
 		}
-		views[it.Name] = v
+		views[it.Name] = waits(s, it, v)
 	}
 	return views, failed
+}
+
+// waits names, on each owed step nothing else blocks, the item the whole
+// item waits for (its after:, or that item's blocks:), so that every view
+// says why an item that reads as ready does not move.
+func waits(s *store.State, it *item.Item, v *derive.View) *derive.View {
+	for i := range v.Owed {
+		if on := derive.Waiting(it, s.Items, s.Merged); len(on) > 0 {
+			v.Owed[i].Blocked = cmp.Or(v.Owed[i].Blocked, on[0])
+		}
+	}
+	return v
 }
 
 // repositories are the repositories of the item's work entries.

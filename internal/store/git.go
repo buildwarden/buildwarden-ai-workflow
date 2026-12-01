@@ -236,9 +236,9 @@ const queueKept = QueueFile + ": kept the remote's; write it again with wf statu
 const kept = "the commit is kept locally: run wf commit again to push it"
 
 // Commit is wf commit, for the files wf does not write itself: a note, a
-// design, evidence, QUEUE.md, a hand edit of an item file. It refuses a
-// state wf validate fails and, from any worker but jeff, a change to
-// config.yaml; then it commits the paths and pushes. On a rejected push
+// design, evidence, QUEUE.md, Jeff's hand edit of an item file. It refuses
+// a state wf validate fails and, from any worker but jeff, a change to
+// config.yaml or to an item's file; then it commits the paths and pushes. On a rejected push
 // it replays its commit on origin/queue by cherry-pick, Tries pushes in
 // all: a conflict in QueueFile keeps the remote's copy; any other conflict,
 // or a replayed state that fails wf validate, restores the commit, unpushed,
@@ -288,9 +288,18 @@ func Commit(dir, worker, message string, paths []string) ([]string, error) {
 	}
 }
 
+// jeffs reports whether the path is one only Jeff changes by hand:
+// config.yaml, or an item's file, which says what is built and in what
+// order. Every other worker changes an item through wf's commands.
+func jeffs(path string) bool {
+	return path == ConfigFile ||
+		strings.HasPrefix(path, itemsDir+"/") && strings.HasSuffix(path, ".yaml")
+}
+
 // staged stages the paths and returns those that changed. From any worker
-// but jeff it refuses a change to config.yaml, staged among the paths or in
-// a commit made by hand that the push would take along, and unstages.
+// but jeff it refuses a change to a file that is Jeff's, staged among the
+// paths or in a commit made by hand that the push would take along, and
+// unstages.
 func (g stateGit) staged(worker string, paths []string) ([]string, error) {
 	if err := g.stage(paths); err != nil {
 		return nil, err
@@ -300,14 +309,17 @@ func (g stateGit) staged(worker string, paths []string) ([]string, error) {
 	if err != nil {
 		return nil, err
 	}
-	unpushed, err := g.lines("diff", "--name-only", origin, "HEAD", "--", ConfigFile)
-	carried := slices.Contains(append(unpushed, staged...), ConfigFile)
-	if err != nil || worker == jeff || !carried {
+	unpushed, err := g.lines("diff", "--name-only", origin+"...HEAD")
+	carried := slices.IndexFunc(append(unpushed, staged...), jeffs)
+	if err != nil || worker == jeff || carried < 0 {
 		return staged, err
 	}
 	_, _ = g.run(append([]string{"reset", "-q", "--"}, paths...)...)
-	return nil, fmt.Errorf("%s is Jeff's: wf commit takes a change to it with -worker "+
-		"jeff, in a sitting with him; nothing is committed", ConfigFile)
+	return nil, fmt.Errorf("%s is Jeff's: wf commit takes a hand edit of %s or of an "+
+		"item's file (its kind, brief, work, priority, after, blocks) with -worker "+
+		"jeff, in a sitting with him, and any other worker changes an item with "+
+		"wf's commands; nothing is committed", append(unpushed, staged...)[carried],
+		ConfigFile)
 }
 
 // replay brings the checkout's one unpushed commit onto origin/queue. left

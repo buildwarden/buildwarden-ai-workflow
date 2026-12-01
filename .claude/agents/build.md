@@ -46,6 +46,8 @@ In this order:
 3. **A failed host, red CI, or a design review Jeff failed.** Read the fail
    mark's note and its evidence under `.dev/queue/evidence/<item>/`, the
    failing check, or his reason in `dist/wf status <item>`, and fix the cause.
+   A check the trunk fails too is not this item's: do not fix it here, file
+   it with `-blocks <item>` ("Outside the item") and return saying so.
    Do not weaken a test to pass it: what an existing test or a native case
    expects is Jeff's to change. When a host's fail is not the code's (the
    machine, a cache, a flake), change nothing and return `done` saying so:
@@ -83,9 +85,11 @@ Sort what you found by `LOOP.md`, "What goes to Jeff".
 A problem that is not this item's is an idea, never work of yours: `dist/wf
 new <name> -title "<one sentence>" -worker W`, with `-blocks <item>` when your
 item cannot finish before it. Say so in your return. Only when a trunk's CI is
-red, and you estimate its fix at 10 lines of code and 50 of tests at most,
+red, and you estimate its fix at 10 lines of code and 50 of tests at most
+(added plus removed, as `git diff --numstat` counts: a modified line is two),
 file the fix itself for another run to build: `dist/wf new <name> -title
-"<title>" -redmain <code>/<tests> -repository <owner>/<name> -worker W`.
+"<title>" -redmain <code>/<tests> -repository <owner>/<name> -worker W`,
+again with `-blocks <item>` when the red check is on your item's PR.
 
 ## The note
 

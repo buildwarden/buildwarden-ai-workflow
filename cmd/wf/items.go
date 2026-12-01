@@ -13,8 +13,8 @@ import (
 	"github.com/buildwarden/buildwarden-ai-workflow/internal/store"
 )
 
-// edit is a command that changes one item: it runs fn on the item with its
-// view, inside one change of the state.
+// edit is a command that changes one item that is no idea: it runs fn on the
+// item with its view, inside one change of the state.
 func (e *env) edit(worker, name, what string,
 	fn func(it *item.Item, v *derive.View, w *world) error,
 ) error {
@@ -27,8 +27,22 @@ func (e *env) edit(worker, name, what string,
 		if err != nil {
 			return err
 		}
+		if err := scopedFirst(v); err != nil {
+			return err
+		}
 		return fn(it, v, w)
 	})
+}
+
+// scopedFirst refuses a record on an idea: a mark, a question, a hold or a
+// finding. Nothing of an idea is shown but its title, so nothing is kept on
+// one; scoping it, or dropping it, is Jeff's edit of its file.
+func scopedFirst(v *derive.View) error {
+	if v.State != derive.Idea {
+		return nil
+	}
+	return fmt.Errorf("the item is an idea, and nothing is recorded on one before "+
+		"Jeff scopes it (%s)", v.Jeff[0].Text)
 }
 
 // jeffOnly refuses a command that records Jeff's word from any other worker.
@@ -45,7 +59,7 @@ func jeffOnly(what, worker string) error {
 // fix for a red trunk, the one item built without Jeff's check-in. Anything
 // more scopes the item at filing, in a sitting with Jeff. The branch is
 // feat/<item>; a repository's trunk is its first unless given; without
-// -priority the item goes last.
+// -priority the item goes last, and a fix for a red trunk first.
 func cmdNew(e *env, o *opts, words []string) error {
 	flags, what, err := o.item(words[0])
 	if err != nil {
@@ -66,7 +80,7 @@ func cmdNew(e *env, o *opts, words []string) error {
 				Branch: "feat/" + it.Name})
 		}
 		for _, other := range s.Items {
-			if o.priority == 0 {
+			if o.priority == 0 && it.RedMain == nil {
 				it.Priority = max(it.Priority, other.Priority+1)
 			}
 		}
