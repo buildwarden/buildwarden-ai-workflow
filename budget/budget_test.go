@@ -1,0 +1,110 @@
+package budget
+
+import (
+	"bytes"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+// The budgets, in lines. Change one here and in DESIGN.md's "Provisional".
+const (
+	goLines = 6000 // every non-test .go file of the module, summed
+	oneFile = 120  // each agent and each skill file
+)
+
+// texts are the documents with a budget of their own. One that does not
+// exist yet is reported and passes.
+var texts = map[string]int{
+	"LOOP.md":   400,
+	"DESIGN.md": 300,
+	"API.md":    200,
+}
+
+// skipped are the directories at the module's root that are not its source:
+// local state and build output (.gitignore).
+var skipped = []string{".git", ".dev", ".scratch", ".tmp", "dist", "bin"}
+
+func lines(t *testing.T, path string) int {
+	t.Helper()
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	n := bytes.Count(data, []byte("\n"))
+	if len(data) > 0 && !bytes.HasSuffix(data, []byte("\n")) {
+		n++
+	}
+	return n
+}
+
+// TestTexts: each budgeted document is within its budget.
+func TestTexts(t *testing.T) {
+	for name, budget := range texts {
+		path := filepath.Join("..", name)
+		if _, err := os.Stat(path); os.IsNotExist(err) {
+			t.Logf("%s does not exist yet: nothing to count", name)
+			continue
+		}
+		if n := lines(t, path); n > budget {
+			t.Errorf("%s has %d lines; its budget is %d: cut before adding", name, n, budget)
+		}
+	}
+}
+
+// TestAgentsAndSkills: each agent and skill file is within the one-file
+// budget.
+func TestAgentsAndSkills(t *testing.T) {
+	var files []string
+	for _, pattern := range []string{
+		"../.claude/agents/*.md", "../.claude/skills/*/SKILL.md",
+	} {
+		found, err := filepath.Glob(pattern)
+		if err != nil {
+			t.Fatal(err)
+		}
+		files = append(files, found...)
+	}
+	if len(files) == 0 {
+		t.Log("no agent or skill file exists yet: nothing to count")
+	}
+	for _, path := range files {
+		if n := lines(t, path); n > oneFile {
+			t.Errorf("%s has %d lines; the budget for one agent or skill file is %d",
+				strings.TrimPrefix(path, "../"), n, oneFile)
+		}
+	}
+}
+
+// TestGo: the module's non-test Go is within its budget.
+func TestGo(t *testing.T) {
+	total := 0
+	err := filepath.WalkDir("..", func(path string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		rel, _ := filepath.Rel("..", path)
+		if d.IsDir() {
+			for _, s := range skipped {
+				if rel == s {
+					return filepath.SkipDir
+				}
+			}
+			return nil
+		}
+		if strings.HasSuffix(path, ".go") && !strings.HasSuffix(path, "_test.go") {
+			total += lines(t, path)
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("%d non-test Go lines of %d", total, goLines)
+	if total > goLines {
+		t.Errorf("the module has %d non-test Go lines; its budget is %d: cut scope "+
+			"before adding", total, goLines)
+	}
+}
