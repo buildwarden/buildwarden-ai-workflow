@@ -180,7 +180,8 @@ var testPath = regexp.MustCompile(`(^|/)(tests?|testdata)/|_test\.[^/]*$`)
 
 // Past counts the lines each branch of the item that is on the remote
 // changes against its trunk, outside tests and in them, and says how the
-// sums pass config.yaml's red_main limit; "" while they are within it.
+// sums pass config.yaml's red_main limit; "" while they are within it. A
+// binary file is past any limit.
 func (w *world) Past(it *item.Item) (string, error) {
 	code, tests := 0, 0
 	for _, k := range it.Work {
@@ -198,9 +199,14 @@ func (w *world) Past(it *item.Item) (string, error) {
 			return "", err
 		}
 		for path, n := range lines {
-			if testPath.MatchString(path) {
+			switch {
+			case n < 0:
+				return fmt.Sprintf("its branch changes %s, a binary file, "+
+					"which has no lines to count; the attempt stays on %s",
+					path, k.Branch), nil
+			case testPath.MatchString(path):
 				tests += n
-			} else {
+			default:
 				code += n
 			}
 		}

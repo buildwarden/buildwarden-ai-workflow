@@ -191,6 +191,17 @@ func TestRedMain(t *testing.T) {
 	f.take(cloud2, "fix-two", "build")
 	f.ok("mark", "fix-two", "build", "pass", "-worker", cloud2)
 
+	// A binary file has no lines to count: it is past any limit.
+	f.ok(file("fix-bin", "1/0")...)
+	f.lines("fix-bin", map[string]int{"cmd/fix.go": 1})
+	write(t, "a\x00b", f.worktree("fix-bin"), "cmd/blob.bin")
+	f.lines("fix-bin", nil)
+	if out := f.wantState("fix-bin", "idea"); !strings.Contains(out, "its branch changes "+
+		"cmd/blob.bin, a binary file, which has no lines to count; the attempt stays on "+
+		"feat/fix-bin") {
+		t.Fatalf("wf status of a fix with a binary file:\n%s", out)
+	}
+
 	// The four numbers are config.yaml's.
 	config := read(t, f.state(), "config.yaml") + "red_main: {estimate_code: 3, estimate_tests: 4, " +
 		"diff_code: 5, diff_tests: 6}\n"

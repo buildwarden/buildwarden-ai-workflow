@@ -163,7 +163,7 @@ func (r Repo) Fetch() error; func (r Repo) Head(branch string) (string, error) /
 // OwnDelta: base is git merge-base <to> origin/<trunk>; tree is from's when from contains base, else git merge-tree
 // --write-tree <from> <base> (exit 1 still gives it); result: git diff --name-only --no-renames <tree> <to>. git 2.38.
 func (r Repo) OwnDelta(trunk, from, to string) ([]string, error)
-func (r Repo) Changed(trunk, branch string) ([]string, error); func (r Repo) Lines(trunk, branch string) (map[string]int, error) // against the merge base with origin/<trunk>: the paths; the lines added and removed in each (a binary file is an error)
+func (r Repo) Changed(trunk, branch string) ([]string, error); func (r Repo) Lines(trunk, branch string) (map[string]int, error) // against the merge base with origin/<trunk>: the paths; the lines added and removed in each (-1: a binary file)
 func (r Repo) Show(ref, path string) ([]byte, error); func (r Repo) IsAncestor(a, b string) (bool, error)
 func Worktree(scratch, repository, name string) string; func CleanAt(dir, sha string) error // <scratch>/<owner>/<name>/<item>; HEAD is sha, nothing uncommitted
 package rounds // imports item

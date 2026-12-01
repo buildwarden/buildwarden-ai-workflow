@@ -196,7 +196,7 @@ func TestChangedShowIsAncestor(t *testing.T) {
 
 // TestLines: the lines a branch adds and removes against its merge base
 // with the trunk, by path; what the trunk gained since is not counted, and a
-// binary file is refused.
+// binary file, which has no lines, is -1.
 func TestLines(t *testing.T) {
 	f := newFixture(t)
 	f.commit("feat/x", "a.txt", "new_test.go")
@@ -220,9 +220,9 @@ func TestLines(t *testing.T) {
 	gitIn(t, dir, "add", "-A")
 	gitIn(t, dir, "commit", "-q", "-m", "a binary file")
 	gitIn(t, dir, "push", "-q", "origin", "feat/x")
-	if _, err := f.repo.Lines("main", "feat/x"); err == nil ||
-		!strings.Contains(err.Error(), "a binary file") {
-		t.Fatalf("Lines of a branch with a binary file: %v", err)
+	want["x.bin"] = -1
+	if got, err := f.repo.Lines("main", "feat/x"); err != nil || !maps.Equal(got, want) {
+		t.Fatalf("Lines of a branch with a binary file = %v, %v; want %v", got, err, want)
 	}
 }
 

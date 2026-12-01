@@ -273,7 +273,7 @@ program cuts (`LOOP.md`, "Program items"). He has not confirmed these, each one 
 - Chosen with the amendments of 2026-12-01: an item with no brief is an idea, scoped by Jeff's edit
   of its file; `blocks` holds the item it names as `after` would; the red check is the trunk head's
   CI at filing; the limit is derived at every look, so a branch cut back within it is built again,
-  and binds no fix Jeff has scoped; a binary file is refused; the fix goes last unless Jeff says; a
+  and binds no fix Jeff has scoped; a binary file is past it; the fix goes last unless Jeff says; a
   hold is listed with the saved ideas.
 - `-worker jeff` is taken on trust, as `human` was: unattended agents are told never to use it.
 
