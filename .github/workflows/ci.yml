@@ -1,8 +1,7 @@
 name: ci
 
 # The repository's CI. ci-ok is the one check its rulesets require: it passes
-# only when every job it needs passed or was skipped. Until the repository has
-# a go.mod (its phase has not started), the go job passes without building.
+# only when every job it needs passed or was skipped.
 on:
   push:
     branches: [main, 'program/**']
@@ -13,31 +12,51 @@ permissions:
   contents: read
 
 jobs:
-  go:
+  # wf and the native scripts run on all three: a native machine is a Mac or a
+  # Windows desktop (Git Bash), the cloud is Linux.
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: make build
+      - run: make test
+
+  lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - id: mod
-        run: |
-          if [ -f go.mod ]; then
-            echo "present=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "present=false" >> "$GITHUB_OUTPUT"
-            echo "no go.mod yet: nothing to vet or test"
-          fi
-      - if: steps.mod.outputs.present == 'true'
-        uses: actions/setup-go@v5
+      - uses: actions/setup-go@v5
         with:
-          go-version-file: go.mod
-      - if: steps.mod.outputs.present == 'true'
-        run: go vet ./...
-      - if: steps.mod.outputs.present == 'true'
-        run: go test ./...
+          go-version-file: go.mod  # golangci-lint reads this toolchain's export data
+      - run: go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.6.2
+      - run: make lint
+
+  # The size budgets (DESIGN.md, "Provisional"): LOOP.md, each agent and skill
+  # file, and the module's non-test Go. The script prints every count.
+  budget:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: tools/budget.sh
 
   ci-ok:
-    needs: [go]
+    needs: [test, lint, budget]
     if: always()
     runs-on: ubuntu-latest
     steps:
