@@ -428,6 +428,8 @@ func TestTick(t *testing.T) {
 			cmd := exec.Command(bash, filepath.Join(loop, "native", "native-tick.sh"), "m")
 			cmd.Env = gitEnv(append([]string{"HOME=" + tmp, "BW_STATE_DIR=" + filepath.Join(tmp, "state"),
 				"BW_MIN_FREE_GB=0", "WF_LOG=" + wfLog, "CLAUDE_LOG=" + claudeLog,
+				// The run reads no keychain: on macOS the real one has no item.
+				"ANTHROPIC_API_KEY=" + testKey,
 				"PATH=" + filepath.Join(tmp, "bin") + string(os.PathListSeparator) + os.Getenv("PATH"),
 			}, c.env...)...)
 			out, code := runCode(t, cmd)
@@ -515,6 +517,7 @@ func TestTickRefusals(t *testing.T) {
 			cmd := exec.Command(bash, filepath.Join(loop, "native", "native-tick.sh"), "m")
 			cmd.Env = gitEnv("HOME="+tmp, "BW_STATE_DIR="+filepath.Join(tmp, "state"),
 				"BW_MIN_FREE_GB=0", "WF_LOG="+filepath.Join(tmp, "wf.log"), "WF_GATE=0",
+				"ANTHROPIC_API_KEY="+testKey,
 				"CLAUDE_LOG="+filepath.Join(tmp, "claude.log"),
 				"PATH="+filepath.Join(tmp, "bin")+string(os.PathListSeparator)+os.Getenv("PATH"))
 			out, code := runCode(t, cmd)
