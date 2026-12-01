@@ -1,0 +1,224 @@
+package derive_test
+
+// The corners of the derivation, against a World that is a few maps.
+
+import (
+	"errors"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/buildwarden/buildwarden-ai-workflow/internal/derive"
+	"github.com/buildwarden/buildwarden-ai-workflow/internal/item"
+)
+
+// fake is a World of maps, keyed by repository. failing names the one
+// method that returns an error; asked counts every question.
+type fake struct {
+	heads   map[string]string
+	changed map[string][]string // the own delta from any other commit to the head
+	prs     map[string]derive.PR
+	failing string
+	asked   int
+}
+
+var errWorld = errors.New("the remote is unreachable")
+
+func (f *fake) err(method string) error {
+	f.asked++
+	if f.failing == method {
+		return errWorld
+	}
+	return nil
+}
+
+func (f *fake) Head(k item.Work) (string, error) { return f.heads[k.Repository], f.err("Head") }
+
+func (f *fake) OwnDelta(k item.Work, _, _ string) ([]string, error) {
+	return f.changed[k.Repository], f.err("OwnDelta")
+}
+
+func (f *fake) Reaches(_ item.Work, _ string, paths []string) ([]string, bool, error) {
+	return paths, true, f.err("Reaches")
+}
+
+func (f *fake) PR(k item.Work) (derive.PR, error) { return f.prs[k.Repository], f.err("PR") }
+
+func (f *fake) MergeBy(item.Work) (string, error) { return derive.Jeff, f.err("MergeBy") }
+
+var when = time.Date(2026, 12, 1, 12, 0, 0, 0, time.UTC)
+
+// passed is a fix item with one host whose every step passed at commit
+// "h1", and the World in which it is PR ready and published.
+func passed() (*item.Item, *fake) {
+	it := &item.Item{Name: "an-item", Title: "A title", Kind: item.Fix, Hosts: []string{qemu},
+		Brief: item.Brief{Problem: "a problem"},
+		Work:  []item.Work{{Repository: product, Trunk: "main", Branch: "feat/an-item", PR: 7}}}
+	for _, step := range []string{item.Build, vQemu, item.Review} {
+		it.AddMark(item.Mark{Step: step, Result: item.Pass, By: "cloud/s", When: when,
+			At: item.Heads{product: "h1"}})
+	}
+	return it, &fake{heads: map[string]string{product: "h1"},
+		changed: map[string][]string{},
+		prs:     map[string]derive.PR{product: {Head: "h1", CI: derive.Green}}}
+}
+
+func TestCorners(t *testing.T) {
+	cases := []struct {
+		name    string
+		change  func(*item.Item, *fake)
+		state   derive.State
+		owed    string
+		missing string // a line Missing has; "" : nothing is missing
+		jeff    string // a line Jeff's list has; "" : it is empty
+	}{
+		{"every step passed", func(*item.Item, *fake) {}, derive.PRReady, "merge", "",
+			"merge: buildwarden/buildwarden#7 into main"},
+		{"the pull request is behind the branch", func(_ *item.Item, f *fake) {
+			f.prs[product] = derive.PR{Head: "h0", CI: derive.Green}
+		}, derive.Working, "", "buildwarden/buildwarden#7 is at h0 and its branch at h1", ""},
+		{"the branch is gone and nothing merged", func(_ *item.Item, f *fake) {
+			f.heads[product] = ""
+		}, derive.Working, "build",
+			"build does not pass: its pass is stale: buildwarden/buildwarden has no branch", ""},
+		{"the branch moved under every mark", func(_ *item.Item, f *fake) {
+			f.heads[product], f.changed[product] = "h2", []string{"a.go", "b.go", "c.go", "d.go"}
+			f.prs[product] = derive.PR{Head: "h2", CI: derive.Pending}
+		}, derive.Working, "build", "feat/an-item changed a.go, b.go, c.go and 1 more since h1", ""},
+		{"the branch moved and changed nothing of its own", func(_ *item.Item, f *fake) {
+			f.heads[product] = "h2"
+			f.prs[product] = derive.PR{Head: "h2", CI: derive.Green}
+		}, derive.PRReady, "merge", "", "merge:"},
+		{"a host failed and the branch then changed", func(it *item.Item, f *fake) {
+			it.AddMark(item.Mark{Step: vQemu, Result: item.Fail, By: macQemu, When: when,
+				At: item.Heads{product: "h1"}})
+			f.heads[product], f.changed[product] = "h2", []string{"a.go"}
+		}, derive.Working, "build", "validate/qemu-any does not pass: it failed, and", ""},
+		{"a mark that names no commit", func(it *item.Item, _ *fake) {
+			it.Marks[2].At = nil
+		}, derive.Working, "review:full", // with no commit to start from, a full pass
+			"review does not pass: its pass is stale: its mark names no commit of", ""},
+		// A hand edit: build's pass stands and its pull request is gone. No
+		// rule owes a step, so the view says so to Jeff instead of nothing.
+		{"stuck", func(it *item.Item, _ *fake) { it.Work[0].PR = 0 }, derive.NeedsJeff, "",
+			"buildwarden/buildwarden has no pull request", "stuck: no step can start"},
+		{"a merged pull request and no merge mark", func(_ *item.Item, f *fake) {
+			f.prs[product] = derive.PR{Head: "h1", Merged: true}
+			f.heads[product] = ""
+		}, derive.Working, "merge", "", ""},
+		{"a draft", func(_ *item.Item, f *fake) {
+			f.prs[product] = derive.PR{Head: "h1", CI: derive.Green, Draft: true}
+		}, derive.PRReady, "publish", "", ""},
+		{"a question that blocks merge", func(it *item.Item, _ *fake) {
+			it.Ask(item.Question{Blocks: item.Merge, Text: "Wait for the release?", By: "cloud/s",
+				AskedAt: when})
+		}, derive.NeedsJeff, "", "q1 is open", "q1 (blocks merge): Wait for the release?"},
+		{"a hold on a ready item", func(it *item.Item, _ *fake) {
+			it.Ask(item.Question{Blocks: item.All, Resumes: "after the release",
+				Text: "Hold", By: item.Jeff, AskedAt: when})
+		}, derive.Held, "", "q1 is open", "q1 (a hold, resumes after the release)"},
+		{"not started", func(it *item.Item, f *fake) {
+			it.Marks, it.Work[0].PR = nil, 0
+			f.heads[product] = ""
+		}, derive.Queued, "build", "build does not pass: it has no mark", ""},
+		{"a scoped item whose design was never marked", func(it *item.Item, _ *fake) {
+			it.Kind = item.Scoped
+		}, derive.Working, "design", "design is owed: a scoped item starts with its design", ""},
+	}
+	for _, c := range cases {
+		it, f := passed()
+		c.change(it, f)
+		v := derivePure(t, it, f)
+		if v.State != c.state || owedLine(v) != c.owed {
+			t.Errorf("%s: want %s, owed [%s]; got %s, owed [%s]", c.name, c.state, c.owed,
+				v.State, owedLine(v))
+		}
+		if c.missing == "" && len(v.Missing) != 0 {
+			t.Errorf("%s: missing %q", c.name, v.Missing)
+		}
+		if v.Ready && len(v.Missing) != 0 || v.Ready != (v.State == derive.PRReady) {
+			t.Errorf("%s: ready is %v with missing %q in state %s", c.name, v.Ready, v.Missing,
+				v.State)
+		}
+		if c.missing != "" {
+			has(t, c.name+": what is missing", v.Missing, c.missing)
+		}
+		if c.jeff == "" && len(v.Jeff) != 0 {
+			t.Errorf("%s: Jeff's list is %q", c.name, v.Jeff)
+		}
+		if c.jeff != "" {
+			has(t, c.name+": Jeff's list", v.Jeff, c.jeff)
+		}
+	}
+}
+
+// TestAMergedItemAsksNothing: once the merge is marked the item is merged,
+// whatever the repositories say, and the World is not consulted.
+func TestAMergedItemAsksNothing(t *testing.T) {
+	it, f := passed()
+	it.AddMark(item.Mark{Step: item.Merge, Result: item.Pass, By: "cloud/s", When: when,
+		At: item.Heads{product: "m1"}})
+	f.failing = "Head"
+	v, err := derive.Derive(it, f)
+	if err != nil || v.State != derive.Merged || len(v.Owed) != 0 || f.asked != 0 {
+		t.Errorf("a merged item: %+v, %v, %d questions asked", v, err, f.asked)
+	}
+}
+
+// TestTheWorldsErrorIsReturned: derive guesses nothing when a question to
+// the World fails; the error names the item.
+func TestTheWorldsErrorIsReturned(t *testing.T) {
+	for _, method := range []string{"Head", "PR", "Reaches", "OwnDelta", "MergeBy"} {
+		it, f := passed()
+		if method == "OwnDelta" {
+			f.heads[product] = "h2"
+		}
+		f.failing = method
+		v, err := derive.Derive(it, f)
+		if v != nil || !errors.Is(err, errWorld) || !strings.Contains(err.Error(), "item an-item") {
+			t.Errorf("%s fails: view %+v, error %v", method, v, err)
+		}
+	}
+}
+
+// TestACircleOfEntriesIsRefused: two entries each after the other can
+// never merge; the error says what to remove.
+func TestACircleOfEntriesIsRefused(t *testing.T) {
+	it, f := passed()
+	it.Work = append(it.Work, item.Work{Repository: specs, Trunk: "main", Branch: "feat/an-item",
+		PR: 8, After: []string{product}})
+	it.Work[0].After = []string{specs}
+	for i := range it.Marks {
+		it.Marks[i].At[specs] = "s1"
+	}
+	f.heads[specs] = "s1"
+	f.prs[specs] = derive.PR{Head: "s1", CI: derive.Green}
+	if _, err := derive.Derive(it, f); err == nil || !strings.Contains(err.Error(), "circle") {
+		t.Errorf("a circle of after: lines: %v", err)
+	}
+}
+
+// TestTheOwnDeltaIsAskedOncePerCommit: three marks at one commit cost one
+// question, so a status over the whole queue stays cheap.
+func TestTheOwnDeltaIsAskedOncePerCommit(t *testing.T) {
+	it, f := passed()
+	f.heads[product] = "h2"
+	f.prs[product] = derive.PR{Head: "h2", CI: derive.Green}
+	n := &counting{World: f}
+	if _, err := derive.Derive(it, n); err != nil {
+		t.Fatal(err)
+	}
+	if n.deltas != 1 {
+		t.Errorf("OwnDelta was asked %d times for one commit", n.deltas)
+	}
+}
+
+type counting struct {
+	derive.World
+	deltas int
+}
+
+func (c *counting) OwnDelta(k item.Work, from, to string) ([]string, error) {
+	c.deltas++
+	return c.World.OwnDelta(k, from, to)
+}
