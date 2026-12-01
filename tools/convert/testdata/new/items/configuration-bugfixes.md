@@ -1,10 +1,10 @@
 # Configuration bugfixes: two documented keys that are never read, doctor reporting ok for a runtime it never ran, a file in the working directory hiding an installed runtime, and load-time checks skipped for a key in another letter case
 
-Converted from the old loop's queue file `queue/configuration-bugfixes.yaml` by `tools/convert`. The brief holds the old source text as its problem; its other parts are not written yet.
+Converted from the old loop's queue file `queue/configuration-bugfixes.yaml` by `tools/convert`. The brief holds the old source text as its problem; its other parts are not written yet, so the item's next step is a scope sitting with Jeff.
 
 ## Design
 
-The old loop's design is `docs/design/configuration-bugfixes.md` on `feat/configuration-bugfixes` of buildwarden/buildwarden: not written. It becomes `items/configuration-bugfixes.design.md` when the item resumes.
+The old loop's design is `docs/design/configuration-bugfixes.md` on `feat/configuration-bugfixes` of buildwarden/buildwarden: not written. No mark carries it over: on resume the design is owed again, as `items/configuration-bugfixes.design.md`, starting from that text.
 
 ## Not carried over
 

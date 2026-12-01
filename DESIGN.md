@@ -50,8 +50,7 @@ questions:
     asked_at: 2026-12-02T10:12:00Z
     answer: fail the build
     answered_at: 2026-12-02T10:30:00Z
-    applied: design                   # the branch commit that folded the answer in, or
-                                      # "design" when it was folded into the design text
+    applied: design                   # or the branch commit that carries the answer
 findings:
   - id: f1
     class: fix                        # fix blocks; note is listed in the PR description
@@ -82,7 +81,7 @@ every other time field is a UTC time. Unknown keys are refused.
 | Step | Run by | `wf` records it when |
 |---|---|---|
 | `design` (scoped items only) | the sitting with Jeff; the `design` agent once he leaves | the brief has all five parts, the design text exists, no question blocking it is open or unapplied |
-| `design-review` (only on a trigger) | Jeff | he passes it: every trigger gets `reviewed_at`. A fail sends the item back to design |
+| `design-review` (only on a trigger) | Jeff | he passes it: every trigger gets `reviewed_at`. A fail reopens the work: the design of a scoped item, then build |
 | `build` | the `build` agent: branch, code, tests, docs, trunk merged in, a draft PR | every entry has a PR, the profile's gates pass at the head (`wf` runs them), answers are applied; `wf` adds a trigger for each kind whose paths the branch changes and that has none yet |
 | `validate/<host>` | a native session on a machine serving the host | build passes at the heads; pass or fail with evidence |
 | `review` | a fresh `review` agent the tick dispatches, never the builder | pass: no `fix` finding is open. fail: it filed one |
@@ -103,20 +102,23 @@ is the paths the branch itself changed since; trunk's changes arriving by a merg
    `validate/<host>` covers every path not under that repository's `native.unaffected.<host>`;
    with no entry for the host every change re-runs it, and `wf status` says so. A fail stands
    until the branch itself changes anything. `design` and `design-review` marks never go stale.
-   A step *passes* when its latest mark is a pass that stands.
+   Build follows the design: a `build` mark older than the latest `design` mark, or than a
+   `design-review` fail, does not stand. A step *passes* when its latest mark is a standing pass.
 2. **What is owed**, taking the first that applies:
    1. a pass `merge` mark: nothing, it is merged; every PR merged and no such mark: `merge`;
    2. an open question that blocks `all`: nothing;
-   3. a scoped item whose latest `design` or `design-review` mark is missing or a fail: `design`;
-   4. `build`, when it does not pass, a `fix` finding is open, a `validate` fail stands, CI is
-      red at the head, or an answered question is not applied (a hold's answer needs none);
+   3. a scoped item whose latest `design` or `design-review` mark is missing or a fail: `design`,
+      which is Jeff's until the brief has its five parts;
+   4. `build`, when it does not pass, a `fix` finding is open, a `validate` fail stands with no
+      build pass after it, CI is red, or an answer is unapplied (one that blocked `all` needs none);
    5. each on its own: `validate/<host>` for every host that does not pass, and `review` when it
       does not pass: a full pass when the item has no review mark, afterwards the delta from
       the last review's commits, with full judgment;
    6. when the item is PR ready (rule 3): `publish` while a PR is a draft, then `merge`.
 
    A trigger with no `reviewed_at` owes `design-review` to Jeff beside these, and build and
-   publish wait for it. A step is not offered while an open question blocks it.
+   publish wait for it; after a fail of his it is owed again once a `design` or `build` pass
+   follows. A step is not offered while an open question blocks it.
 3. **PR ready.** At one head per entry: build, every `validate/<host>` and review pass; no `fix`
    finding is open; no question is open, or answered and unapplied; no trigger is unreviewed;
    every entry has a PR whose head is the branch head and whose CI is green. Review therefore
@@ -129,14 +131,15 @@ is the paths the branch itself changed since; trunk's changes arriving by a merg
 5. **Three fails.** When the last `limits.failed_in_a_row` marks of one step are fails, `wf mark`
    asks Jeff a question that blocks `all`.
 6. **Stall.** A release without a mark records the heads. A second release of the same step in a
-   row at the same heads, both by unattended workers, asks Jeff a question that blocks `all`.
-   Counting starts again after it.
+   row at the same heads, neither by `jeff`, asks Jeff a question that blocks `all`. Counting
+   starts again after it.
 7. **Offering** (`wf next`). Items go by priority. A worker is offered an owed step of its kind
    that no other worker leases; Jeff also `design`, which a sitting with him does. Not offered:
-   anything unattended while `paused`; an item whose `after` items are not merged; a queued
-   item while `limits.in_progress` items are started and neither merged nor held; a host step
-   to a machine that does not list every repository of the item; anything once the session has
-   taken `limits.run_steps` (`native_steps` on a machine).
+   anything to a worker other than `jeff` while `paused`; an item whose `after` items are not
+   merged; to anyone but `jeff`, a queued item while `limits.in_progress` items are started and
+   neither merged nor held; a host step to a machine that does not list every repository of
+   the item; a step to the session that gave it back; anything once the session has taken
+   `limits.run_steps` (`native_steps` on a machine).
 
 A failure is therefore a fail mark or an open `fix` finding: build runs again, the review owes
 a delta pass, and a host is owed again only if the fix touched a path that can reach it.
@@ -147,42 +150,36 @@ a delta pass, and a host is owed again only if the fix touched a path that can r
 it for him. A `fix` item goes straight to build with its problem line as the brief.
 
 **Scoping** is a live back-and-forth, not pick-an-answer: "is this what you're envisioning? here
-are pros and cons versus a few other ideas", until the problem, the use cases and the candidate
-approaches are clear. Its one durable output is the **brief**: problem, use cases, out of scope,
-approach chosen, alternatives turned down. The design is held to the brief.
+are pros and cons versus a few other ideas". Its one durable output is the **brief**: problem,
+use cases, out of scope, approach chosen, alternatives turned down. The design is held to it.
 
 **Pair design.** Scoping and design are one attended sitting by default, like working with a
-junior colleague. While Jeff is present a question is asked at once in the conversation, and
-what he decides goes into the note under "Decided by Jeff". Handing off to the loop is Jeff
-leaving: the unmarked design is then owed to the `design` agent, which continues it.
-Unattended, a question whose answer changes what follows **stops** the design at that point: it
-is asked early and nothing is built on an assumption. Questions that do not affect later
-sections are collected and asked once at the end. Both block `design`. A stopped item notifies
-Jeff, and resumes on his answer in the sitting that takes it, not at the next daily run.
+junior colleague: while Jeff is present a question is asked at once in the conversation.
+Handing off to the loop is Jeff leaving: the unmarked design is then owed to the `design`
+agent. Unattended, a question whose answer changes what follows **stops** the design at that
+point: it is asked early and nothing is built on an assumption. Questions that do not affect
+later sections are collected and asked once at the end. A stopped item notifies Jeff, and
+resumes on his answer in the sitting that takes it, not at the next daily run.
 
 **Answers** are folded into the design where it stands, and the question records where
-(`applied`). They are not revisions: no step repeats and nothing is re-reviewed because of one.
-There is no plan step.
+(`applied`: `design`, or the commit that carries the answer). They are not revisions: no step
+repeats and nothing is re-reviewed because of one. There is no plan step.
 
 **The final design review** is Jeff's and is required only on fixed triggers: a change to a
 seam or common specification, a security boundary, a user-facing surface, or a departure from
-the brief or from an answer he gave. The design agent raises a trigger when it marks the
-design; `wf mark build` raises one when the branch changes a path the profile lists for a kind,
-which also catches a `fix` item; after that a departure reaches Jeff as a question from the
-builder or a `fix` finding from the reviewer. With no trigger the review is skipped, and every
-decision taken without him is listed in the note, so in the PR description: the merge is his
-backstop. A reviewed kind stays reviewed.
-
-**Also Jeff's:** a question that blocks a step; a hold (`wf hold`); accepting a `fix` finding
-instead of fixing it; the question after three fails or a stall; the merge on a trunk he merges;
-`kind`, priority and `config.yaml`. A sitting ends by running the tick on what it unblocked.
+the brief or from an answer he gave. Whoever marks the design raises a trigger; `wf mark build`
+raises one when the branch changes a path the profile lists for a kind, which also catches a
+`fix` item (a kind with no paths listed is reported by `wf status` and in the build mark: only
+an agent's word raises it); after that a departure reaches Jeff as a question or a `fix`
+finding. With no trigger the review is skipped, and every decision taken without him is in the
+note, so in the PR description: the merge is his backstop. A reviewed kind stays reviewed.
 
 ## Configuration
 
 `config.yaml`, at the root of the state branch:
 
 ```yaml
-paused: false                 # true: unattended workers are offered nothing
+paused: false                 # true: no worker but jeff is offered anything
 repositories:                 # every repository an item may name
   - name: buildwarden/buildwarden
     profile: docs/development/loop-profile.yaml   # absent: no gates run, and build's mark says so
@@ -242,14 +239,16 @@ Every loop session starts in a checkout of this repository at `origin/main`, run
 and uses `dist/wf`: the tool is always its own HEAD. Product repositories are clones under
 `.dev/checkouts/<owner>/<name>`; `wf` fetches and reads them and never clones (it prints the
 command). Work happens in a worktree at `.scratch/<owner>/<name>/<item>`. The tick passes each
-agent the product's `AGENTS.md` path to read first.
+agent the product's `AGENTS.md` path to read first. `config.yaml` is read as pushed: `wf` offers
+and changes nothing while the checkout's copy differs, and takes its change from `jeff` alone.
 
 ## Program items
 
 A program item is an ordinary item whose work entries name a program trunk; `config.yaml` says
-per trunk who merges. On a `merge: loop` trunk a cloud worker's `wf merge` merges when the item
-is PR ready, the PR mergeable, the trunk's ruleset requires a check and the merge is pinned to
-the checked head, entries in `after` order. Bringing `main` in is an ordinary `fix` item.
+per trunk who merges. On a `merge: loop` trunk a cloud worker that holds the merge's lease
+merges with `wf merge` when the item is PR ready, the PR mergeable, the trunk's ruleset requires
+a check and the merge is pinned to the checked head, entries in `after` order. Bringing `main`
+in is an ordinary `fix` item.
 
 ## Provisional
 
@@ -260,23 +259,22 @@ Jeff has not confirmed these. Each is one setting or one rule.
 - An open `fix` finding blocks until fixed or accepted by Jeff; `fix` or `note` on every pass.
 - The process test is a section of the `review` agent, applied when a diff touches the paths
   this repository's profile lists under `triggers.security` (its authority paths).
-- One `LOOP.md`. Budgets, held by `budget/`'s test: `LOOP.md` 400 lines, this file 300,
-  `API.md` 200, each agent or skill file 120, non-test Go 6,000 (it is about 5,300).
+- One `LOOP.md`. Budgets, held by `budget/`'s test, which logs the counts: `LOOP.md` 400 lines,
+  this file 300, `API.md` 200, each agent or skill file 120, non-test Go 6,000 (about 5,500).
 - Chosen in the design where it was silent: the three item files side by side in `items/`;
   review and hosts both owed as soon as build passes; a fail mark going stale on any change;
   `publish` as a step with no mark; red CI reopening build; `paused` in place of
   `priority_confirmed`; the profile read at the trunk, not the branch; a repository with no
-  profile building with no gates, reported; the per-session step caps kept; re-claiming a held
-  step as its renewal; the old profile keys tolerated; the trigger path lists above, which are
-  examples; a stopped item notifying Jeff by the session's push notification and `QUEUE.md`.
+  profile building with no gates, reported; the per-session step caps; re-claiming a held step
+  as its renewal; a stopped item notifying Jeff by push notification and `QUEUE.md`.
 - Chosen in the build: the worktree check of a mark; a fail and a host's mark need a note;
   `build pass` is refused while a `fix` finding is open, and `close-finding -fixed` until
   something is pushed; a trigger kind is raised once, so a second departure does not ask
   again; each fail past the third in a row asks again; `design-review` needs no claim; `wf
-  new` is recorded as Jeff's and puts an item last unless told; `wf` fetches each clone but
-  reads the state checkout as it stands; agents open, describe and ready pull requests over
-  REST, not `wf`; `QUEUE.md` carries no time; `wf merge` refuses, and does not wait, while
-  GitHub has not worked out mergeability.
+  new` puts an item last unless told; agents open, describe and ready pull requests over REST,
+  not `wf`; `QUEUE.md` carries no time; `wf merge` does not wait for GitHub's mergeability.
+- Chosen after review: a failed design review reopening build; a host run again after a build
+  pass at the same head; the brief rule of 2.3; one empty delta review after Jeff accepts all.
 - `-worker jeff` is taken on trust, as `human` was: unattended agents are told never to use it.
 
 ## Not carried over
@@ -293,8 +291,10 @@ Jeff has not confirmed these. Each is one setting or one rule.
   block on a loop-merged trunk, per-merge sync PRs, automated dev tags, program records,
   `wf trunk`, `wf rules`, and every import of `tools/tier1`.
 - The native-gap backlog and the gate's fingerprint and stamp: a gap is an ordinary held item,
-  and a machine runs when a step is owed to it. `wf` reads no machine status file.
+  and a machine runs when a step is owed to it. The old backlog's 20 gaps not done and its 20
+  observations not queued are Jeff's to file (`CUTOVER.md`).
 - A host's `attended` flag; a native session's led steps; legacy commit statuses in CI; the
   installers' per-host checks and Entire-hooks check (`wf native -check` runs the profile's).
 - A reader for the old `workflow` branch, which stays frozen with its 73 done items.
-  `tools/convert`, test code, turns its nine open items into held items once, at cut-over.
+  `tools/convert`, test code, turns its open items into held items with no mark, once, at
+  cut-over; `wf-state-migration-step` is left out. `native-push.sh` and `native-tag.sh`.

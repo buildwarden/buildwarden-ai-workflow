@@ -1,10 +1,10 @@
 # A work directory inside the build context is served to the build; a Dockerfile FROM value reaches the container runtime's command line unchecked (security fix)
 
-Converted from the old loop's queue file `queue/workdir-in-context.yaml` by `tools/convert`. The brief holds the old source text as its problem; its other parts are not written yet.
+Converted from the old loop's queue file `queue/workdir-in-context.yaml` by `tools/convert`. The brief holds the old source text as its problem; its other parts are not written yet, so the item's next step is a scope sitting with Jeff.
 
 ## Design
 
-The old loop's design is `docs/design/workdir-in-context.md` on `feat/workdir-in-context` of buildwarden/buildwarden: written, and reviewed by Jeff. It becomes `items/workdir-in-context.design.md` when the item resumes.
+The old loop's design is `docs/design/workdir-in-context.md` on `feat/workdir-in-context` of buildwarden/buildwarden: written, and reviewed by Jeff in the old loop on 2026-11-17. No mark carries it over: on resume the design is owed again, as `items/workdir-in-context.design.md`, starting from that text.
 
 Its trigger's kind, surface, is the converter's guess from the old file.
 

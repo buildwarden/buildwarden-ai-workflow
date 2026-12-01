@@ -1,10 +1,10 @@
 # A Dockerfile FROM naming a host path boots that host file as the VM disk (qemu, firecracker), and a FROM that does not translate silently boots the default image (security fix)
 
-Converted from the old loop's queue file `queue/vm-from-host-path.yaml` by `tools/convert`. The brief holds the old source text as its problem; its other parts are not written yet.
+Converted from the old loop's queue file `queue/vm-from-host-path.yaml` by `tools/convert`. The brief holds the old source text as its problem; its other parts are not written yet, so the item's next step is a scope sitting with Jeff.
 
 ## Design
 
-The old loop's design is `docs/design/vm-from-host-path.md` on `feat/vm-from-host-path` of buildwarden/buildwarden: not written. It becomes `items/vm-from-host-path.design.md` when the item resumes.
+The old loop's design is `docs/design/vm-from-host-path.md` on `feat/vm-from-host-path` of buildwarden/buildwarden: not written. No mark carries it over: on resume the design is owed again, as `items/vm-from-host-path.design.md`, starting from that text.
 
 ## Not carried over
 

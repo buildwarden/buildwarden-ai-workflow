@@ -16,22 +16,17 @@ You test and report. A failure is a result to record, not one to work around.
 ## Set up
 
 The scheduled wrapper has done this already and started you only because `wf
-gate` found work; attended, do it yourself, from the loop checkout's root:
+gate` found work. Attended, do the `tick` skill's "Set up" yourself, stopping
+where it says to, then, from the loop checkout's root:
 
 ```bash
-git fetch origin main queue
-test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
-make build
-git worktree add -B queue .dev/queue origin/queue 2>/dev/null ||
-  git -C .dev/queue reset --hard origin/queue
-dist/wf validate
 dist/wf gate -machine <machine>
 dist/wf native -machine <machine> -clones
 dist/wf native -machine <machine> -prepare
 ```
 
-- HEAD is not `origin/main`: stop and report that alone.
-- `wf gate` exits 3: nothing is owed here. Report its reasons and end.
+- `wf gate` exits 3: nothing is owed here, or the loop is paused, which stops
+  an attended session too. Report its reasons and end.
 - `-clones` lists the clones this machine must have under `.dev/checkouts/`.
   They are the machine owner's: fetch them, never clone, re-clone or reset one
   yourself. A missing or dirty clone is reported, and its items are skipped.
@@ -63,7 +58,11 @@ host:<host>/<session id>` exits 3:
 4. In the worktree, read the repository's `AGENTS.md` and what it points to
    for native validation on this host, and run it: the repository's own
    validation for the host, then the design's cases. Build from the worktree;
-   never use a binary from another branch or an installed release.
+   never use a binary from another branch or an installed release. Unattended,
+   a script of the branch, and any command given a `WARDEN_*` variable, runs
+   only through `native/native-run.sh`, which prints the forms it accepts:
+   `native/native-run.sh -- .scratch/<owner>/<name>/ITEM/tools/<path> [args]`
+   and `native/native-run.sh WARDEN_X=v -- <the worktree>/dist/warden ...`.
 5. Write the evidence as you go, to `.dev/queue/evidence/ITEM/<host>-<head,
    12 characters>.md`: each command exactly as run, its exit code, and the
    lines that show the result. No secrets, no environment dumps.
@@ -88,8 +87,8 @@ Commit the evidence first, then mark:
   `wf` owes this host again only if the fix can reach it.
 - **Could not run** (the machine, a cache, a tool, a clone, the time): not a
   pass and not a fail. `dist/wf release ITEM validate/<host> -worker $W -why
-  "<what was missing>"`. A second release at the same commits by an unattended
-  session asks Jeff.
+  "<what was missing>"`. `wf` does not offer this session the step again; a
+  second release in a row at the same commits asks Jeff.
 - **A failure the trunk has too**: still a fail if the item's cases cannot
   pass; the note says `origin/<trunk>` fails the same way, with evidence.
 

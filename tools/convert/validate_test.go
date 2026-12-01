@@ -8,9 +8,11 @@ import (
 	"github.com/buildwarden/buildwarden-ai-workflow/internal/store"
 )
 
-// TestNineValidate: the nine converted items, with testdata/config.yaml,
-// are a state wf validate passes: every item file has the shape wf reads,
-// names a listed repository and trunk, and each of its hosts has a machine.
+// TestNineValidate: the converted items, with testdata/config.yaml, are a
+// state wf validate passes: every item file has the shape wf reads, names a
+// listed repository and trunk, and each of its hosts has a machine. Each is
+// held, and once its hold ends nothing is owed to an unattended worker: the
+// design of an item with no brief is Jeff's.
 func TestNineValidate(t *testing.T) {
 	dir := t.TempDir()
 	copies, err := filepath.Glob(filepath.Join("testdata", "new", "items", "*"))
@@ -36,8 +38,9 @@ func TestNineValidate(t *testing.T) {
 		t.Fatalf("the state has %d open items, want %d", len(s.Items), len(wants))
 	}
 	for _, it := range s.Items {
-		if it.Hold() == nil {
-			t.Errorf("%s is not held: every converted item waits for Jeff's word", it.Name)
+		if it.Hold() == nil || len(it.Marks) != 0 || it.Brief.Lacks() != "use_cases" {
+			t.Errorf("%s is not held, or has a mark or a brief: every converted item "+
+				"waits for Jeff's word, then for a scope sitting", it.Name)
 		}
 	}
 }

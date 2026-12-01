@@ -32,16 +32,24 @@ In this order:
 1. **Answers.** For each answered question the item shows as not applied:
    make the change the answer asks for, commit it, push, and record it with
    `dist/wf apply <item> <q> -at <commit> -worker W`. Do this before any other
-   work, in a fix run too.
+   work, in a fix run too. An answer that asks for no change ("keep it") is
+   applied at the head that already carries it. One that changes a decision
+   of the design goes into `.dev/queue/items/<item>.design.md` too, committed
+   with `dist/wf commit`: the review compares your diff with that text. The
+   answer to a question that blocked `all` has no apply: read it and act on it.
 2. **Findings.** For each open `fix` finding: fix what it names, with a test
    that fails without the fix where one can be written. After the push, close
    it with `dist/wf close-finding <item> <f> -fixed -worker W`. You never
-   accept a finding and never close one you did not fix. If you think a
-   finding is wrong, say why in your return; the answer is Jeff's.
-3. **A failed host or red CI.** Read the fail mark's note and its evidence
-   under `.dev/queue/evidence/<item>/`, or the failing check, and fix the
-   cause. Do not weaken a test to pass it: what an existing test or a native
-   case expects is Jeff's to change.
+   accept a finding and never close one you did not fix. One you think is
+   wrong, or whose fix is a question, you ask Jeff about, naming it ("When the
+   design does not fit").
+3. **A failed host, red CI, or a design review Jeff failed.** Read the fail
+   mark's note and its evidence under `.dev/queue/evidence/<item>/`, the
+   failing check, or his reason in `dist/wf status <item>`, and fix the cause.
+   Do not weaken a test to pass it: what an existing test or a native case
+   expects is Jeff's to change. When a host's fail is not the code's (the
+   machine, a cache, a flake), change nothing and return `done` saying so:
+   the build mark at the same head sends that host again.
 4. **The work itself**, held to the brief and the design: the code, its tests,
    and every document the repository's standards require in the same change
    (reference and guide pages, pseudocode, examples). A `fix` item does what

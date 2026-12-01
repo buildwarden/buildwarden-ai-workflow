@@ -120,10 +120,9 @@ check() {
 	esac
 	[ -z "$(git -C "$repo" status --porcelain --untracked-files=no)" ] && ok "checkout is clean" ||
 		bad "checkout has local changes; use a dedicated clone"
-	# The routes by which a session runs a branch's script and pushes a branch.
-	for s in native-run.sh native-push.sh; do
-		[ -x "$repo/native/$s" ] && ok "$s is executable" || bad "native/$s is missing or not executable"
-	done
+	# The route by which a session runs a branch's script.
+	[ -x "$repo/native/native-run.sh" ] && ok "native-run.sh is executable" ||
+		bad "native/native-run.sh is missing or not executable"
 	git -C "$repo" fetch -q origin queue && ok "can fetch origin" || bad "cannot fetch origin's queue branch"
 	git -C "$repo" push --dry-run -q origin "refs/remotes/origin/queue:refs/heads/queue" 2>/dev/null &&
 		ok "can push the queue branch" || bad "cannot push the queue branch (credentials?)"

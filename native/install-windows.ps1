@@ -99,11 +99,9 @@ function Check {
     else { Bad "origin is '$url', want buildwarden/buildwarden-ai-workflow" }
     if ((In-Bash $bash "git -C '$r' status --porcelain --untracked-files=no") -eq '') { Ok 'checkout is clean' }
     else { Bad 'checkout has local changes; use a dedicated clone' }
-    # The routes by which a session runs a branch's script and pushes a branch.
-    foreach ($s in 'native-run.sh', 'native-push.sh') {
-        if (In-Bash $bash "test -x '$r/native/$s' && echo yes") { Ok "$s is executable" }
-        else { Bad "native/$s is missing or not executable" }
-    }
+    # The route by which a session runs a branch's script.
+    if (In-Bash $bash "test -x '$r/native/native-run.sh' && echo yes") { Ok 'native-run.sh is executable' }
+    else { Bad 'native/native-run.sh is missing or not executable' }
     if ($null -ne (In-Bash $bash "git -C '$r' fetch -q origin queue")) { Ok 'can fetch origin' }
     else { Bad "cannot fetch origin's queue branch" }
     if ($null -ne (In-Bash $bash "git -C '$r' push --dry-run -q origin refs/remotes/origin/queue:refs/heads/queue")) {

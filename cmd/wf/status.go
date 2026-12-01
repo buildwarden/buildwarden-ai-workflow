@@ -64,8 +64,8 @@ func (e *env) queueText(s *store.State) string {
 	b.WriteString("# Queue\n\nWritten by `wf status -o`. Do not edit: the item files " +
 		"are the state.\n")
 	if s.Config.Paused {
-		b.WriteString("\n**Paused** (`config.yaml`): unattended workers are offered " +
-			"nothing.\n")
+		b.WriteString("\n**Paused** (`config.yaml`): no worker but `jeff` is offered " +
+			"anything.\n")
 	}
 	var jeff, notes []string
 	b.WriteString("\n## Items\n\n| Item | Priority | State | Owed |\n|---|---|---|---|\n")

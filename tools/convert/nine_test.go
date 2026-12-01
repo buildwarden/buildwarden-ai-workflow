@@ -16,14 +16,14 @@ import (
 
 var update = flag.Bool("update", false, "rewrite testdata/new from testdata/old")
 
-// want is what one of the nine open items of the old queue becomes.
-// testdata/old holds copies of them as they stood on 2026-12-01.
+// want is what one of the nine open items of the old queue becomes; the
+// one in left becomes nothing. testdata/old holds copies of them as they
+// stood on 2026-12-01.
 type want struct {
 	priority  int
 	repos     []string
 	hosts     []string
-	marks     []string // step, in order
-	trigger   string   // "<kind> reviewed" | "<kind> unreviewed" | ""
+	trigger   string // its kind, never reviewed; "" for none
 	questions int
 	open      int    // design questions without an answer
 	resumes   string // the hold's
@@ -32,20 +32,16 @@ type want struct {
 const product = "buildwarden/buildwarden"
 
 var wants = map[string]want{
-	"wf-state-migration-step": {priority: 1, repos: []string{product}, questions: 1,
-		resumes: "program-end"},
 	"program-land": {priority: 2, repos: []string{product}, questions: 1,
 		resumes: "every program trunk has the program's last phase merged"},
 	"prebuilt-artifacts": {priority: 3, repos: []string{product},
 		hosts: []string{"macos-finch", "macos-vz", "windows-hyperv", "qemu-any"},
-		marks: []string{"design", "design-review"}, trigger: "seam reviewed",
-		questions: 10, resumes: "program-end"},
-	"workdir-in-context": {priority: 4, repos: []string{product},
-		marks: []string{"design", "design-review"}, trigger: "surface reviewed",
+		trigger: "seam", questions: 10, resumes: "program-end"},
+	"workdir-in-context": {priority: 4, repos: []string{product}, trigger: "surface",
 		questions: 4, resumes: "program-end"},
 	"relay-collector-failure-fails-open": {priority: 5,
 		repos:   []string{product, "buildwarden/buildwarden-specs"},
-		trigger: "seam unreviewed", questions: 8, open: 7,
+		trigger: "seam", questions: 8, open: 7,
 		resumes: "the relay's separation (M1 onward) has merged"},
 	"vm-from-host-path":      {priority: 6, repos: []string{product}, questions: 1, resumes: "program-end"},
 	"configuration-bugfixes": {priority: 7, repos: []string{product}, questions: 1, resumes: "program-end"},
@@ -60,8 +56,9 @@ var wants = map[string]want{
 // files and notes it writes are testdata/new, there to be read.
 func TestConvertNine(t *testing.T) {
 	olds, err := filepath.Glob(filepath.Join("testdata", "old", "*.yaml"))
-	if err != nil || len(olds) != len(wants) {
-		t.Fatalf("testdata/old holds %d files, want %d (%v)", len(olds), len(wants), err)
+	if err != nil || len(olds) != len(wants)+len(left) {
+		t.Fatalf("testdata/old holds %d files, want %d (%v)", len(olds),
+			len(wants)+len(left), err)
 	}
 	out := t.TempDir()
 	if *update {
@@ -85,10 +82,16 @@ func TestConvertNine(t *testing.T) {
 			}
 			check(t, &it, name, w)
 			for _, part := range []string{"## Design", "## Not carried over",
-				"## History in the old loop", "docs/design/" + name + ".md"} {
+				"## History in the old loop", "docs/design/" + name + ".md",
+				"No mark carries it over"} {
 				if !strings.Contains(note, part) {
 					t.Errorf("the note lacks %q", part)
 				}
+			}
+			// The plans name the route to a branch's script as it is here.
+			if strings.Contains(note, "tools/workflow/native") ||
+				strings.Contains(string(data), "marks:") || strings.Contains(string(data), "reviewed_at") {
+				t.Error("the item carries a mark, a review or the old loop's script path")
 			}
 			if decided := strings.Contains(note, "## Decided by Jeff"); decided !=
 				(w.questions-w.open > 1) {
@@ -156,23 +159,9 @@ func check(t *testing.T, it *item, name string, w want) {
 			t.Errorf("host %q", h)
 		}
 	}
-	var marks []string
-	for _, m := range it.Marks {
-		marks = append(marks, m.Step)
-		if m.Result != "pass" || m.By == "" || m.When.IsZero() ||
-			(m.Step == "design-review" && m.By != "jeff") {
-			t.Errorf("mark %+v", m)
-		}
-	}
-	if !slices.Equal(marks, w.marks) {
-		t.Errorf("marks %v, want %v", marks, w.marks)
-	}
 	trigger := ""
 	for _, tr := range it.Triggers {
-		trigger = tr.Kind + " unreviewed"
-		if tr.ReviewedAt != nil {
-			trigger = tr.Kind + " reviewed"
-		}
+		trigger = tr.Kind
 		if tr.Why == "" || tr.By == "" || tr.RaisedAt.IsZero() {
 			t.Errorf("trigger %+v", tr)
 		}
@@ -214,10 +203,6 @@ func checkQuestions(t *testing.T, it *item, w want) {
 	if len(it.Questions) != w.questions || holds != 1 || open != w.open {
 		t.Errorf("%d questions, %d holds, %d open; want %d, 1, %d", len(it.Questions), holds,
 			open, w.questions, w.open)
-	}
-	// A design mark never stands beside an open design question.
-	if open > 0 && len(it.Marks) > 0 {
-		t.Errorf("marks %+v with %d design questions open", it.Marks, open)
 	}
 }
 

@@ -31,7 +31,6 @@
       "Bash(dist/wf:*)",
       "Bash(./dist/wf:*)",
       "Bash(native/native-run.sh:*)",
-      "Bash(native/native-push.sh:*)",
       "Bash(make:*)",
       "Bash(go:*)",
       "Bash(mise:*)",

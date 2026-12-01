@@ -37,7 +37,7 @@ type Finding struct { // Class: fix | note; open: Closed == ""; else fixed | acc
 	ID string `yaml:"id"`; Class string `yaml:"class"`; Rule string `yaml:"rule"`; Where string `yaml:"where"`; Text string `yaml:"text"`
 	By string `yaml:"by"`; FoundAt Heads `yaml:"found_at"`; Closed string `yaml:"closed,omitempty"`
 	ClosedAt Heads `yaml:"closed_at,omitempty"`; ClosedBy string `yaml:"closed_by,omitempty"` }
-func (q *Question) Open() bool; func (f *Finding) Blocking() bool // no answer yet; an open fix finding
+func (q *Question) Open() bool; func (q *Question) Unapplied() bool; func (f *Finding) Blocking() bool; func (b *Brief) Lacks() string // no answer yet; answered, unapplied and not blocking All; an open fix finding; the first part a brief lacks, or ""
 type Mark struct { Step string `yaml:"step"`; Result string `yaml:"result"`; At Heads `yaml:"at,omitempty"` // Result: pass | fail
 	By string `yaml:"by"`; When time.Time `yaml:"when"`; Note string `yaml:"note,omitempty"` }
 type Lease struct { // live while Released == nil and now is before Until; the other fields record a release
@@ -84,10 +84,10 @@ func Next(items []*item.Item, views map[string]*View, lim Limits, worker string,
 
 Where DESIGN.md is silent: an entry whose PR has merged is settled, its head the PR's and no mark stale on its
 account; once every entry is settled the one owed step is `merge`, for `cloud`, which `wf merge` records. An answered
-question that is not applied owes build whatever it blocked (while design is owed, design folds it in); a hold's
-answer has nothing to apply. `design-review` is owed only once design is not, and build then carries `Blocked:
+question that is not applied owes build whatever it blocked (while design is owed, design folds it in); the answer
+to a question that blocked `all` has nothing to apply. A `design-review` fail, like a `design` mark, makes an older build mark stale. `design-review` is owed only once design is not, and build then carries `Blocked:
 "design-review"`. When no step can start, nothing is Jeff's and the item is not PR ready, the state is `needs-jeff`
-with a line starting `stuck:`. `Next` offers a worker the steps of its kind, and Jeff also `design`.
+with a line starting `stuck:`. `Next` offers a worker the steps of its kind, and Jeff also `design`, which is his alone while `Brief.Lacks`.
 
 ## store (imports item, hosts)
 
@@ -109,16 +109,16 @@ func (s *State) Validate() []error // config.yaml and every file; and: after nam
 func (s *State) Add(it *item.Item) error              // refuses a name already used, open or done
 func (s *State) Close(it *item.Item)                  // its items/<name>.* files move to items/done/ when the change is saved
 func (s *State) File(it *item.Item, suffix string) string // <Dir>/items/<name><suffix>: .yaml | .md | .design.md
-// Change is how every wf command that edits items writes. It loads dir, runs fn, saves each item whose text fn changed
-// (refusing one that fails Validate), commits those paths only, as "<message>\n\nWorker: <worker>", and pushes. On a
-// rejected push it takes its commit back, fast-forwards to origin/queue and runs fn again, Tries times in all: it pushes
-// or changes nothing. fn's first error commits nothing and is returned; a later one is a CommitError, Code 4.
-func Change(dir, worker, message string, fn func(*State) error) error
-// Commit is wf commit, for files wf does not write. It validates, commits paths and pushes; a rejected push is
+// Change is how every wf command that edits items writes. It refuses while ConfigPushed does (config.yaml is not origin/queue's).
+// It loads dir, runs fn, saves each item whose text fn changed (refusing one that fails Validate or whose file has an uncommitted
+// hand edit), commits those paths only, as "<message>\n\nWorker: <worker>", and pushes. On a rejected push it takes its commit back,
+// fast-forwards and runs fn again, Tries times in all: it pushes or changes nothing. fn's first error is returned; a later one is Code 4.
+func Change(dir, worker, message string, fn func(*State) error) error; func ConfigPushed(dir string) error
+// Commit is wf commit, for files wf does not write. It validates, refuses config.yaml from any worker but jeff, commits paths and pushes; a rejected push is
 // replayed by cherry-pick. A conflict keeps the remote's QueueFile; any other restores the commit and is Code 5.
 func Commit(dir, worker, message string, paths []string) (lines []string, err error)
 func (s *State) Claim(it *item.Item, step, worker string, now time.Time) error // leases only; or extends the worker's own
-// Release turns the lease into a release entry at the heads and applies D6. Nil heads, jeff or an open question stall nothing.
+// Release turns the lease into a release entry at the heads (one per repository, "" with no branch) and applies D6. Nil heads, jeff or an open question stall nothing.
 func (s *State) Release(it *item.Item, step, worker string, at item.Heads, why string, now time.Time) (stalled bool, err error)
 func (s *State) ReleaseSession(session, why string, now time.Time) []Released
 func (s *State) ReleaseStale(machine, current, why string, now time.Time) []Released // never a run named attended-...
@@ -138,7 +138,7 @@ type Triggers struct { Seam, Security, Surface []string }; type PlatformGate str
 func Parse(name string, data []byte) (*Profile, error); func (p *Profile) CheckTrunk(name, firstTrunk string) error
 func Match(paths []string, p string) bool // "dir/" matches everything under it; any other entry, that file
 func (p *Profile) Reaches(host string, changed []string) (reached []string, mapped bool) // not under unaffected
-func (p *Profile) Triggered(changed []string) map[string][]string                        // kind → changed paths
+func (p *Profile) Triggered(changed []string) map[string][]string; func (t Triggers) Paths() map[string][]string // kind → changed paths; kind → listed paths
 package hosts // imports nothing
 type Machine struct { Name string `yaml:"name"`; Hosts []string `yaml:"hosts"`; Repositories []string `yaml:"repositories"`; Note string `yaml:"note,omitempty"` }
 func Find(ms []Machine, name string) (*Machine, error); func (m *Machine) Missing(repositories []string) []string
@@ -181,20 +181,20 @@ go in any order. Exit: 0 done; 1 refused or failed; 2 usage, as an unknown flag 
 | Command | Does |
 |---|---|
 | `validate` | prints `State.Validate`'s lines; exit 1 with any |
-| `status [ITEM] [-o FILE]` | every item's state and Jeff's list, or one item's `View`; `-o` writes it to FILE, as `QUEUE.md` is written |
+| `status [ITEM] [-o FILE]` | every item's state, Jeff's list and each default taken (a profile with no paths for a trigger kind), or one item's `View`; `-o` writes it to FILE, as `QUEUE.md` is written |
 | `next -worker W [-all]` | prints `ITEM<tab>STEP<tab>WHY` for the first offer, or all; exit 3 with the idle lines |
-| `claim ITEM STEP -worker W` | leases a step `next` would offer W, or says why it is not offered |
+| `claim ITEM STEP -worker W` | leases a step `next` would offer W, or says why it is not offered and what the item is owed. `next`, `claim` and `gate` refuse while `ConfigPushed` does |
 | `release ITEM STEP -worker W -why T` | also `release -session S -why T` and `release -stale -machine M -session S`: these print `released<tab>ITEM<tab>STEP<tab>WORKER` a lease, exit 3 with none |
 | `mark ITEM STEP pass\|fail -worker W [-note T] [-trigger KIND=WHY]...` | W holds the step's lease (`design-review` is Jeff's and needs none); a fail, and any host mark, needs `-note`. Checks the step's row of DESIGN.md's table; a build, validate or review mark is at the remote heads with each worktree clean at its head. `build pass`: no open `fix` finding, answers applied, each entry's open PR recorded, the gates run in the worktrees, a trigger raised for each kind the changed paths touch. `review`: pass with no open `fix` finding, fail with one. `-trigger` goes with `design pass`. Applies D5. `publish` and `merge` are refused |
-| `merge ITEM -worker W` | once every PR is merged, marks `merge` and closes the item, for any worker. Before that, for a cloud worker on a `merge: loop` trunk, merges the next PR in `after` order when the item is PR ready, the PR mergeable and not a draft, and the ruleset requires a check; otherwise exit 3 saying what it waits for |
+| `merge ITEM -worker W` | once every PR is merged, marks `merge` and closes the item, for any worker. Before that, for a cloud worker that holds the `merge` lease on a `merge: loop` trunk, merges the next PR in `after` order when the item is PR ready, the PR mergeable and the ruleset requires a check; otherwise exit 3 saying what it waits for |
 | `ask ITEM -blocks STEP\|all -text T [-option T]... -worker W` | prints the new id |
 | `answer ITEM Q -text T -worker jeff` | then prints what the item is now owed |
 | `apply ITEM Q [-at SHA] -worker W` | `-at` is a commit of the item's branch on the remote; without it, and only while design is owed, `design` |
 | `find ITEM -class fix\|note -rule R -where W -text T -worker W` | prints the new id |
 | `close-finding ITEM F -fixed\|-accepted -worker W` | `-fixed` needs a push since the finding; `-accepted` is refused unless W is `jeff` |
-| `new ITEM -title T -kind fix\|scoped -problem T -repository R[@TRUNK]... [-host H]... [-priority N] [-after ITEM]...` | Jeff's, so recorded as his; the branch is `feat/<item>`; the trunk, the repository's first unless given; without `-priority`, last; refused when `validate` would fail |
+| `new ITEM -title T -kind fix\|scoped -problem T -repository R[@TRUNK]... [-host H]... [-priority N] [-after ITEM]... -worker jeff` | Jeff's, so refused from any other worker; the branch is `feat/<item>`; the trunk, the repository's first unless given; without `-priority`, last; refused when `validate` would fail |
 | `hold ITEM -why T -resumes WHEN -worker jeff` | asks the hold question; `answer` ends it, with nothing to apply |
-| `commit -worker W -m MSG PATH...` | `store.Commit`, paths relative to the state directory: the note, the design, evidence, `QUEUE.md`, a machine's status, a hand edit of an item file or `config.yaml` |
+| `commit -worker W -m MSG PATH...` | `store.Commit`, paths relative to the state directory: the note, the design, evidence, `QUEUE.md`, a machine's status, a hand edit of an item file, or of `config.yaml` from `jeff` alone |
 | `rounds [-top N]` | each item's marks, repeats and fails, done items included |
 | `gate -machine M` | exit 0 with the offers when `next` would offer one of M's hosts a step, else 3, the reason on the first line |
 | `native -machine M -clones\|-prepare\|-check` | `-clones`: `<owner>/<name><tab><trunk>...` for each repository M lists; `-prepare` runs each served host's `native.prepare` and prints `prepared\|stale<tab><host><tab><what>`; `-check`, the installers': each clone present, named and clean, `toolchain_check`, and `native.check` as warnings |

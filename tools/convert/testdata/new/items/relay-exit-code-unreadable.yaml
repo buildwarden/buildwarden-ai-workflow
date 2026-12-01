@@ -10,7 +10,7 @@ work:
     branch: feat/relay-exit-code-unreadable
 questions:
   - id: q1
-    text: 'FLOW-20 freeze: not a program item and not exempt (not a fix for a regression on main under FLOW-09, nor a security fix). Resume when Jeff says, or when the freeze ends.'
+    text: 'FLOW-20 freeze: not a program item and not exempt (not a fix for a regression on main under FLOW-09, nor a security fix). Resume when Jeff says, or when the freeze ends. Recommended: resume it'
     options:
       - resume it
     blocks: all

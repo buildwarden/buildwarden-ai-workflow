@@ -204,6 +204,16 @@ func TestHoldAndPause(t *testing.T) {
 	if out := f.ok("status"); !strings.Contains(out, "**Paused**") {
 		t.Fatalf("wf status does not say the loop is paused:\n%s", out)
 	}
+
+	// Jeff drops the item: its files are removed, and wf commit takes that.
+	if err := os.Remove(filepath.Join(f.state(), "items", "x.yaml")); err != nil {
+		t.Fatal(err)
+	}
+	f.ok("commit", "-worker", "jeff", "-m", "x: dropped, superseded", "items/x.yaml")
+	f.exits(1, `no item "x"`, "status", "x")
+	if git(t, f.state(), "status", "--porcelain") != "" {
+		t.Fatal("the state checkout is not clean after the drop")
+	}
 }
 
 // TestLoopMerge: on a trunk config.yaml gives merge: loop, a cloud worker

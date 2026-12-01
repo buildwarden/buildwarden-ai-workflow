@@ -10,7 +10,7 @@ work:
     branch: feat/program-land
 questions:
   - id: q1
-    text: 'Held until the program''s end (program-north-star Decision 12): program-land lands the componentization program, so it starts only once every program trunk has the program''s last phase merged. Resume then, or earlier on Jeff''s word for an early landing.'
+    text: 'Held until the program''s end (program-north-star Decision 12): program-land lands the componentization program, so it starts only once every program trunk has the program''s last phase merged. Resume then, or earlier on Jeff''s word for an early landing. Recommended: resume it'
     options:
       - resume it
     blocks: all

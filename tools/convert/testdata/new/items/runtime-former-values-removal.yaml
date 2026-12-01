@@ -10,7 +10,7 @@ work:
     branch: feat/runtime-former-values-removal
 questions:
   - id: q1
-    text: 'Held until 1.0 (runtime-cli-project-path a4 (d), Jeff, 2026-11-15): resume in the change that prepares 1.0, and not before runtime-cli-project-path''s PR has merged. Not a program item and not exempt from the FLOW-20 freeze.'
+    text: 'Held until 1.0 (runtime-cli-project-path a4 (d), Jeff, 2026-11-15): resume in the change that prepares 1.0, and not before runtime-cli-project-path''s PR has merged. Not a program item and not exempt from the FLOW-20 freeze. Recommended: resume it'
     options:
       - resume it
     blocks: all

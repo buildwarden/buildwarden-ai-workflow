@@ -8,8 +8,8 @@ state. (The repository's name is provisional.)
 The loop was rebuilt here, simplified, from the one that lived in
 [`buildwarden/buildwarden`](https://github.com/buildwarden/buildwarden) under
 `tools/workflow`. This is the part of the componentization program's phase P1
-that moves the loop out of the product repository. Until cut-over the old loop
-stays there, paused, and nothing here drives a product repository.
+that moves the loop out of the product repository. Until cut-over ([`CUTOVER.md`](CUTOVER.md)) the old
+loop stays there, paused, and nothing here drives a product repository.
 
 ## The loop in one paragraph
 
@@ -34,8 +34,8 @@ its step covers.
 | [`.claude/skills/`](.claude/skills/) | `scope`, `human`, `tick`, `native`: one kind of session each |
 | `native/` | the scripts a native machine's schedule runs |
 | [`loop-profile.yaml`](loop-profile.yaml) | this repository's own profile: its gates and the loop's authority paths |
-| `budget/`, `tools/budget.sh` | the size budgets, as a test, and a script that prints the counts |
-| `tools/convert` | test code that turns the old loop's open items into items, once, at cut-over |
+| `budget/` | the size budgets, as a test that `make test` runs and that logs the counts (`go test -v ./budget`) |
+| `tools/convert`, [`CUTOVER.md`](CUTOVER.md) | test code that turns the old loop's open items into items, once, and the steps of the cut-over; both are deleted after it |
 | branch `queue` | `config.yaml`, `items/`, `evidence/`, `QUEUE.md` |
 
 ## Using it
@@ -44,7 +44,7 @@ Every session starts in a checkout of this repository at `origin/main`:
 
 ```bash
 make build                                  # dist/wf, from this checkout
-git worktree add -B queue .dev/queue origin/queue
+git worktree add -B queue .dev/queue origin/queue   # once; CUTOVER.md creates the branch
 dist/wf validate
 dist/wf status                              # every item's state, and Jeff's list
 ```
@@ -57,7 +57,7 @@ happens in worktrees under `.scratch/`.
 | bring Jeff's idea or bug in, scope it and design it with him | the `scope` skill |
 | go through what waits on Jeff: questions, design reviews, merges | the `human` skill |
 | run the loop once, unattended | the `tick` skill |
-| validate on a native machine | the `native` skill, as `/native <machine>` |
+| validate on a native machine | the `native` skill, as `/native attended <machine>`; the machine's schedule runs it `unattended` |
 
 ## Developing it
 

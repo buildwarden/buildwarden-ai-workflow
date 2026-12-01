@@ -18,7 +18,7 @@ triggers:
     raised_at: 2026-11-17T13:51:43Z
 questions:
   - id: q1
-    text: 'Hold (Jeff, 2026-11-21): a follow-up of the relay''s component separation (the componentization program''s relay split, M1 onward), not before. The componentization program (FLOW-20) is the north star until it completes (Jeff, 2026-11-21): work not part of the component split waits; there is no release before the program ends and usage is low, so this item is cheaper done on the post-split structure. On resume the design is redone against the separated relay (its repository, its guest API and the collector seam as they stand then) and reviewed again.'
+    text: 'Hold (Jeff, 2026-11-21): a follow-up of the relay''s component separation (the componentization program''s relay split, M1 onward), not before. The componentization program (FLOW-20) is the north star until it completes (Jeff, 2026-11-21): work not part of the component split waits; there is no release before the program ends and usage is low, so this item is cheaper done on the post-split structure. On resume the design is redone against the separated relay (its repository, its guest API and the collector seam as they stand then) and reviewed again. Recommended: resume: the relay separation has completed (name its item and merge); the item goes back to Design against the separated relay'
     options:
       - 'resume: the relay separation has completed (name its item and merge); the item goes back to Design against the separated relay'
       - resume earlier on Jeffs word, naming why

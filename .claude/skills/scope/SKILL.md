@@ -29,7 +29,7 @@ it?"** It is his call every time. Do not recommend one because the change
 looks small or large, and do not decide from the wording of his request.
 
 On "fix it": agree the one-line problem, the repository and any native host,
-file it (step 3's command, `-kind fix`) and hand off (step 5).
+file it (step 3's `dist/wf new`, with `-kind fix`), then do step 5.4 only.
 
 ## 2. The scoping conversation
 
@@ -64,19 +64,20 @@ durable output of scoping, and everything after is held to it. Then file:
 
     dist/wf new <item> -title "<title>" -kind scoped -problem "<problem>" \
       -repository <owner>/<name>[@<trunk>] [-host <host>]... \
-      [-priority N] [-after <item>]...
+      [-priority N] [-after <item>]... -worker jeff
+    dist/wf claim <item> design -worker jeff
 
-Propose the name; ask him for the priority and anything it must wait for. Add
-the rest of the brief to `.dev/queue/items/<item>.yaml`, start the note
-`items/<item>.md` ("What and why", then "Decided by Jeff"), and commit both:
-`dist/wf commit -worker jeff -m "<item>: brief" items/<item>.yaml
-items/<item>.md`.
+Propose the name; ask him for the priority and anything it must wait for.
+Claim at once, and again every hour or so (a lease lasts two): the sitting
+holds the design until he leaves. Then add the rest of the brief to
+`.dev/queue/items/<item>.yaml`, start the note `items/<item>.md` ("What and
+why", then "Decided by Jeff"), and commit both: `dist/wf commit -worker jeff
+-m "<item>: brief" items/<item>.yaml items/<item>.md`.
 
 ## 4. Pair design, same sitting
 
-Do not stop at the brief unless he wants to. Say "shall we design it now?" and
-carry on: `dist/wf claim <item> design -worker jeff`, then write
-`items/<item>.design.md` in the parts the `design` agent's file gives.
+Do not stop at the brief unless he wants to: say "shall we design it now?" and
+write `items/<item>.design.md` in the parts the `design` agent's file gives.
 
 Design out loud: one part at a time, proposed, with his reaction before the
 next. While he is here, **every question is asked at once, in the
@@ -90,9 +91,9 @@ said was out of scope") and let him change the brief or the design.
 `LOOP.md`'s table: a seam or common specification, a security boundary, a
 user-facing surface, a departure from the brief. Commit the design and the
 note, then `dist/wf mark <item> design pass -worker jeff [-trigger
-KIND="<why>"]...`. With a trigger, his final review is owed: he has just seen
-the whole design, so ask whether this was that review, and on his yes, `dist/wf
-mark <item> design-review pass -worker jeff`. With none, say there is no review.
+KIND="<why>"]...`. With a trigger his final review is owed: he has just seen
+the design, so ask whether this was it, and on his yes `dist/wf mark <item>
+design-review pass -worker jeff`. With none, say there is no review.
 
 ## 5. Handing off
 
@@ -100,16 +101,16 @@ Handing off is Jeff leaving, whenever that is. Before he goes:
 
 1. Commit what exists with `dist/wf commit -worker jeff`: the brief, the note
    and the design as far as it stands, with a line where it stopped.
-2. If the design is unmarked, give it back: `dist/wf release <item> design
-   -worker jeff -why "handed off"`. The `design` agent continues it.
+2. If the design is unmarked and you hold it, give it back: `dist/wf release
+   <item> design -worker jeff -why "handed off"`. The `design` agent continues.
 3. Tell him what happens without him:
    - a question whose answer changes what follows **stops** the design and
-     notifies him at once; nothing is built on a guess;
-   - smaller questions arrive together, once, at the end of the design;
+     notifies him: nothing is built on a guess. The rest come once, at its end;
    - his answers are folded in where the design stands, with no new round;
    - he reviews the finished design only if it raised a trigger; otherwise
      what was decided without him is in the PR description, for his merge.
-4. Run the `tick` skill for this item, so the loop starts on it now.
+4. Run the `tick` skill for this item, so the loop starts on it now (while
+   the loop is paused it is offered nothing: tell him).
 
 ## Never
 

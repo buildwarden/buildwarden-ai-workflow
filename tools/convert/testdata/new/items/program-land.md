@@ -1,10 +1,10 @@
 # Land the componentization program: one squash merge per repository from program/componentization to its trunk, the final tags, and FLOW-20 retired (program-north-star Decision 12)
 
-Converted from the old loop's queue file `queue/program-land.yaml` by `tools/convert`. The brief holds the old source text as its problem; its other parts are not written yet.
+Converted from the old loop's queue file `queue/program-land.yaml` by `tools/convert`. The brief holds the old source text as its problem; its other parts are not written yet, so the item's next step is a scope sitting with Jeff.
 
 ## Design
 
-The old loop's design is `docs/design/program-land.md` on `feat/program-land` of buildwarden/buildwarden: not written. It becomes `items/program-land.design.md` when the item resumes.
+The old loop's design is `docs/design/program-land.md` on `feat/program-land` of buildwarden/buildwarden: not written. No mark carries it over: on resume the design is owed again, as `items/program-land.design.md`, starting from that text.
 
 ## Not carried over
 

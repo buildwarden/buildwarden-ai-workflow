@@ -89,8 +89,7 @@ func denied(deny []string, command string) bool {
 // old loop's record fixed or rejected.
 func TestSettingsRules(t *testing.T) {
 	allow, deny := settings(t)
-	for _, rule := range []string{"Bash(native/native-run.sh:*)",
-		"Bash(native/native-push.sh:*)", "Bash(dist/wf:*)"} {
+	for _, rule := range []string{"Bash(native/native-run.sh:*)", "Bash(dist/wf:*)"} {
 		if !slices.Contains(allow, rule) {
 			t.Errorf("allow lacks %s", rule)
 		}
@@ -104,7 +103,7 @@ func TestSettingsRules(t *testing.T) {
 		if strings.HasPrefix(r, "Bash(.scratch/*/tools") {
 			t.Errorf("allow rule %q admits a branch's scripts unchecked", r)
 		}
-		// Every push goes through wf or native-push.sh.
+		// The session pushes nothing itself: wf pushes the state branch.
 		if strings.HasPrefix(r, "Bash(git push") || strings.Contains(r, " push ") ||
 			strings.HasSuffix(r, " push)") {
 			t.Errorf("allow rule %q allows a push", r)
@@ -281,7 +280,6 @@ func TestRealHomeDenies(t *testing.T) {
 		".scratch/o/r/x/dist/warden clean",
 		".scratch/o/r/x/dist/warden clean --driver container",
 		"native/native-run.sh -- .scratch/o/r/x/tools/x.sh",
-		"native/native-push.sh o/r x",
 		"finch vm status",
 		"finch image rm warden-holder:x",
 		"mise exec -- go test ./...",
@@ -300,9 +298,10 @@ func TestRealHomeDenies(t *testing.T) {
 }
 
 // TestPushAndCloneRules: every push the session would run itself is denied,
-// so wf and native-push.sh are the only routes; in a product clone it runs
-// only fetch and worktree; and no rule lets it run the tag script, the
-// wrapper or an installer.
+// so wf, which pushes the state branch, is the only route: a native session
+// pushes no branch and no tag (LOOP.md, "Never"). In a product clone it runs
+// only fetch and worktree, and no rule lets it run the wrapper or an
+// installer.
 func TestPushAndCloneRules(t *testing.T) {
 	allow, deny := settings(t)
 	for _, c := range []struct {
@@ -325,8 +324,6 @@ func TestPushAndCloneRules(t *testing.T) {
 		// " push". The -F form avoids it.
 		{`git -C .scratch/o/r/x commit -m "a push fix"`, true, true},
 		{"git -C .scratch/o/r/x commit -F ../x.msg", true, false},
-		{"native/native-push.sh o/r x", true, false},
-		{"native/native-tag.sh o/r v0.1.0 " + strings.Repeat("a", 40), false, false},
 		{"native/native-tick.sh macbook", false, false},
 		{"native/install-macos.sh install", false, false},
 		{"gh pr merge 12", false, true},
@@ -348,7 +345,7 @@ func TestPushAndCloneRules(t *testing.T) {
 // the plist holds the keychain item's names, never the key.
 func TestScriptShapes(t *testing.T) {
 	scripts, err := filepath.Glob("*.sh")
-	if err != nil || len(scripts) < 5 {
+	if err != nil || len(scripts) != 3 {
 		t.Fatalf("native scripts: %v, %v", scripts, err)
 	}
 	grepQ := regexp.MustCompile(`\| *grep +-[a-zA-Z]*q`)

@@ -18,7 +18,6 @@ triggers:
     why: 'the old loop required a design review (design_review: required)'
     by: cloud/20261112T230554Z
     raised_at: 2026-11-15T23:20:31Z
-    reviewed_at: 2026-11-15T23:30:24Z
 questions:
   - id: q1
     text: '(a1 in the old loop) The lookup, made precise (design: The lookup; Decision 2). Jeff''s sentence gives the two places and the trigger: "warden looks for necessary artifacts to be on PATH and searches its own directory if they''re not found or not on or above a minimum version". Proceeding with: the first directory on PATH that holds the artifact is the PATH candidate and no later entry is tried; warden''s own directory met on PATH is that candidate when it comes first, so a copy in a later entry is never used (driver-contract''s rule); a candidate reached through a relative or empty PATH entry stops the lookup with an error, as driver-contract''s lookup does; a PATH candidate that fails its check is passed over, with a stderr line on every run, for the copy beside warden; if that is missing or fails too, a fixable error names both; no flag, variable or config key names an artifact''s file; a kernel and initramfs set uses the same lookup as an executable, the whole set from one directory; no execute permission is asked for, since the host runs almost none of these files; a newer artifact is used without comment; every file is read once into the build''s work directory and the check, the digest and every later use are of that copy; every build writes <output>/host-files.json (each file''s path, version, digest, found: PATH or beside-warden, what was passed over; the container images with the IDs they resolved to; Hyper-V''s relay boot disk; vz''s baked executor) and warden doctor --driver <name> prints a Host files block. The name is host-files.json and not artifacts.json because artifacts/ in the output directory is the build''s own outputs. The lookup never runs a file. It finds BuildWarden''s own relay and executor wherever they are installed; a different build of them on PATH is used and recorded and is not a supported substitution (GLOBAL-08 stands). Recommended: (A) as stated'
@@ -126,7 +125,7 @@ questions:
     answered_at: 2026-11-15T23:28:36Z
     applied: design
   - id: q10
-    text: '(q1 in the old loop) Hold (Jeff, 2026-11-21), replacing the K1 hold: until the componentization program (FLOW-20) completes. The componentization program (FLOW-20) is the north star until it completes (Jeff, 2026-11-21): work not part of the component split waits; there is no release before the program ends and usage is low, so this item is cheaper done on the post-split structure. On resume the item returns to Design once for the delta the program''s structure brings (K1''s and later phases'': the lookup beside the driver, relaysource, what a driver binary reports for host-files.json, BOOT-02), and that delta is reviewed (FLOW-06, FLOW-19).'
+    text: '(q1 in the old loop) Hold (Jeff, 2026-11-21), replacing the K1 hold: until the componentization program (FLOW-20) completes. The componentization program (FLOW-20) is the north star until it completes (Jeff, 2026-11-21): work not part of the component split waits; there is no release before the program ends and usage is low, so this item is cheaper done on the post-split structure. On resume the item returns to Design once for the delta the program''s structure brings (K1''s and later phases'': the lookup beside the driver, relaysource, what a driver binary reports for host-files.json, BOOT-02), and that delta is reviewed (FLOW-06, FLOW-19). Recommended: resume: the componentization program has completed (name the process item that retired FLOW-20); the item goes back to Design for the delta'
     options:
       - 'resume: the componentization program has completed (name the process item that retired FLOW-20); the item goes back to Design for the delta'
       - resume earlier on Jeffs word, naming why
@@ -134,14 +133,3 @@ questions:
     resumes: program-end
     by: jeff
     asked_at: 2026-11-21T19:20:00Z
-marks:
-  - step: design
-    result: pass
-    by: cloud/20261112T230554Z
-    when: 2026-11-15T23:20:31Z
-    note: the old loop's design step
-  - step: design-review
-    result: pass
-    by: jeff
-    when: 2026-11-15T23:30:24Z
-    note: the old loop's design review

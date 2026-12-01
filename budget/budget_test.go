@@ -9,7 +9,8 @@ import (
 	"testing"
 )
 
-// The budgets, in lines. Change one here and in DESIGN.md's "Provisional".
+// The budgets, in lines: this file is their one check, run by make test.
+// Change one here and where LOOP.md, DESIGN.md and AGENTS.md state it.
 const (
 	goLines = 6000 // every non-test .go file of the module, summed
 	oneFile = 120  // each agent and each skill file
@@ -18,9 +19,10 @@ const (
 // texts are the documents with a budget of their own. One that does not
 // exist yet is reported and passes.
 var texts = map[string]int{
-	"LOOP.md":   400,
-	"DESIGN.md": 300,
-	"API.md":    200,
+	"LOOP.md":    400,
+	"DESIGN.md":  300,
+	"API.md":     200,
+	"CUTOVER.md": 120, // deleted, with tools/convert, after cut-over
 }
 
 // skipped are the directories of the module that are not its source: local
@@ -49,7 +51,9 @@ func TestTexts(t *testing.T) {
 			t.Logf("%s does not exist yet: nothing to count", name)
 			continue
 		}
-		if n := lines(t, path); n > budget {
+		n := lines(t, path)
+		t.Logf("%d lines of %d: %s", n, budget, name)
+		if n > budget {
 			t.Errorf("%s has %d lines; its budget is %d: cut before adding", name, n, budget)
 		}
 	}
@@ -72,7 +76,9 @@ func TestAgentsAndSkills(t *testing.T) {
 		t.Log("no agent or skill file exists yet: nothing to count")
 	}
 	for _, path := range files {
-		if n := lines(t, path); n > oneFile {
+		n := lines(t, path)
+		t.Logf("%d lines of %d: %s", n, oneFile, strings.TrimPrefix(path, "../"))
+		if n > oneFile {
 			t.Errorf("%s has %d lines; the budget for one agent or skill file is %d",
 				strings.TrimPrefix(path, "../"), n, oneFile)
 		}

@@ -34,8 +34,8 @@ func Next(items []*item.Item, views map[string]*View, lim Limits, worker string,
 ) (offers []Offer, idle []string) {
 	kind := item.Kind(worker)
 	if lim.Paused && kind != Jeff {
-		return nil, []string{"the loop is paused (config.yaml, paused): an unattended " +
-			"worker is offered nothing"}
+		return nil, []string{"the loop is paused (config.yaml, paused): no worker but " +
+			"jeff is offered anything"}
 	}
 	left := -1 // no cap
 	if lim.Steps > 0 {

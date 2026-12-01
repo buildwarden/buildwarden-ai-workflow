@@ -13,10 +13,9 @@ triggers:
     why: 'the old loop required a design review (design_review: required)'
     by: cloud/20261117T105743Z
     raised_at: 2026-11-17T13:41:32Z
-    reviewed_at: 2026-11-17T18:38:23Z
 questions:
   - id: q1
-    text: 'Hold (Jeff, 2026-11-21), replacing the K1 hold: until the componentization program (FLOW-20) completes. The componentization program (FLOW-20) is the north star until it completes (Jeff, 2026-11-21): work not part of the component split waits; there is no release before the program ends and usage is low, so this item is cheaper done on the post-split structure. On resume the item returns to Design once for the delta the program''s structure brings (K1''s and later phases'': newRequest''s refusal, the kit''s work-directory backstop, the FROM check under the base image, start.base_image), and that delta is reviewed (FLOW-06, FLOW-19).'
+    text: 'Hold (Jeff, 2026-11-21), replacing the K1 hold: until the componentization program (FLOW-20) completes. The componentization program (FLOW-20) is the north star until it completes (Jeff, 2026-11-21): work not part of the component split waits; there is no release before the program ends and usage is low, so this item is cheaper done on the post-split structure. On resume the item returns to Design once for the delta the program''s structure brings (K1''s and later phases'': newRequest''s refusal, the kit''s work-directory backstop, the FROM check under the base image, start.base_image), and that delta is reviewed (FLOW-06, FLOW-19). Recommended: resume: the componentization program has completed (name the process item that retired FLOW-20); the item goes back to Design for the delta'
     options:
       - 'resume: the componentization program has completed (name the process item that retired FLOW-20); the item goes back to Design for the delta'
       - resume earlier on Jeffs word, naming why
@@ -60,14 +59,3 @@ questions:
     answer: (a) unchanged and out of this item, recorded under What this item does not do (Jeff, 2026-11-17)
     answered_at: 2026-11-17T18:38:22Z
     applied: design
-marks:
-  - step: design
-    result: pass
-    by: cloud/20261117T105743Z
-    when: 2026-11-17T13:41:32Z
-    note: the old loop's design step
-  - step: design-review
-    result: pass
-    by: jeff
-    when: 2026-11-17T18:38:23Z
-    note: the old loop's design review

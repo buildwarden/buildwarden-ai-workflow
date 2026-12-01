@@ -1,10 +1,10 @@
 # Remove the transitional detection of former container runtime values at 1.0: TRANSITIONAL(runtime-former-values)
 
-Converted from the old loop's queue file `queue/runtime-former-values-removal.yaml` by `tools/convert`. The brief holds the old source text as its problem; its other parts are not written yet.
+Converted from the old loop's queue file `queue/runtime-former-values-removal.yaml` by `tools/convert`. The brief holds the old source text as its problem; its other parts are not written yet, so the item's next step is a scope sitting with Jeff.
 
 ## Design
 
-The old loop's design is `docs/design/runtime-former-values-removal.md` on `feat/runtime-former-values-removal` of buildwarden/buildwarden: not written. It becomes `items/runtime-former-values-removal.design.md` when the item resumes.
+The old loop's design is `docs/design/runtime-former-values-removal.md` on `feat/runtime-former-values-removal` of buildwarden/buildwarden: not written. No mark carries it over: on resume the design is owed again, as `items/runtime-former-values-removal.design.md`, starting from that text.
 
 ## Not carried over
 

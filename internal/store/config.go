@@ -39,7 +39,7 @@ const (
 
 // Config is config.yaml.
 type Config struct {
-	// Paused: unattended workers are offered nothing.
+	// Paused: no worker but jeff is offered anything.
 	Paused bool `yaml:"paused"`
 	// Repositories are every repository an item may name.
 	Repositories []Repository    `yaml:"repositories"`

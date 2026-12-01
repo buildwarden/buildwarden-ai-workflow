@@ -9,7 +9,8 @@
 // For each <in>/<item>.yaml that writes <state>/items/<item>.yaml and,
 // beside it, <item>.md, the item's note. It reads no product repository and
 // no done item, and refuses to replace a file that is there. Without -in
-// and -out, TestCutover is skipped.
+// and -out, TestCutover is skipped. Give both as absolute paths: go test
+// runs in this directory. CUTOVER.md has the whole procedure.
 //
 // What becomes what:
 //
@@ -20,17 +21,19 @@
 //   - repos, or -repository when the item names none, become the work
 //     entries, each on -trunk;
 //   - the host steps become hosts;
-//   - a done design step becomes a design pass mark, unless a question of
-//     that design is still open; a done design review becomes Jeff's
-//     design-review pass mark;
-//   - design_review: required becomes a trigger, reviewed when the review
-//     was done; its kind is seam when the item named seams or altered a
-//     relationship, else surface, which is a guess the note says;
+//   - no step becomes a mark. Every open item is held, and Jeff's holds say
+//     the design is redone and reviewed on resume: the old design and its
+//     review are recorded in the note, with their dates, and nothing else;
+//   - design_review: required becomes an unreviewed trigger; its kind is
+//     seam when the item named seams or altered a relationship, else
+//     surface, which is a guess the note says;
 //   - a blocking question becomes a question that blocks all, with its
 //     resumes: the hold; an assumed question becomes a question that blocks
-//     design, answered and applied when Jeff had confirmed it;
+//     design, answered and applied when Jeff had confirmed it; either keeps
+//     the old recommendation in its text;
 //   - everything else (steps, phase, round, areas, budget, history) is not
-//     state any more, and is kept as text in the note.
+//     state any more, and is kept as text in the note;
+//   - an item named in left is not converted: it is closed at cut-over.
 package convert
 
 import (
@@ -113,7 +116,6 @@ type item struct {
 	Hosts     []string   `yaml:"hosts,omitempty"`
 	Triggers  []trigger  `yaml:"triggers,omitempty"`
 	Questions []question `yaml:"questions,omitempty"`
-	Marks     []mark     `yaml:"marks,omitempty"`
 }
 
 type brief struct {
@@ -127,11 +129,10 @@ type work struct {
 }
 
 type trigger struct {
-	Kind       string     `yaml:"kind"`
-	Why        string     `yaml:"why"`
-	By         string     `yaml:"by"`
-	RaisedAt   time.Time  `yaml:"raised_at"`
-	ReviewedAt *time.Time `yaml:"reviewed_at,omitempty"`
+	Kind     string    `yaml:"kind"`
+	Why      string    `yaml:"why"`
+	By       string    `yaml:"by"`
+	RaisedAt time.Time `yaml:"raised_at"`
 }
 
 type question struct {
@@ -147,12 +148,10 @@ type question struct {
 	Applied    string     `yaml:"applied,omitempty"`
 }
 
-type mark struct {
-	Step   string    `yaml:"step"`
-	Result string    `yaml:"result"`
-	By     string    `yaml:"by"`
-	When   time.Time `yaml:"when"`
-	Note   string    `yaml:"note,omitempty"`
+// left are the old items that are not converted, each with why.
+var left = map[string]string{
+	"wf-state-migration-step": "it asks for a migrate step of the old wf, which the " +
+		"rebuilt wf has no use for",
 }
 
 var (
@@ -225,25 +224,28 @@ func convert(o *oldItem, repository, trunk string) (*item, string, error) {
 	design, designed := o.done(designStep)
 	review, reviewed := o.done(reviewStep)
 	designDone, reviewDone := o.event("done "+design.ID), o.event("done "+review.ID)
-	open, err := o.questions(it, designDone)
-	if err != nil {
+	if err := o.questions(it, designDone); err != nil {
 		return nil, "", err
 	}
-	if designed && open == 0 {
-		it.Marks = append(it.Marks, mark{Step: "design", Result: "pass",
-			By: worker(designDone.By), When: designDone.At,
-			Note: "the old loop's design step"})
-	}
-	if reviewed {
-		it.Marks = append(it.Marks, mark{Step: "design-review", Result: "pass",
-			By: worker(reviewDone.By), When: reviewDone.At,
-			Note: "the old loop's design review"})
-	}
 	if o.Review == "required" {
-		it.Triggers = []trigger{o.trigger(designDone, reviewDone, reviewed)}
+		t := trigger{Kind: "surface", By: worker(designDone.By), RaisedAt: designDone.At,
+			Why: "the old loop required a design review (design_review: required)"}
+		if len(o.Seams) > 0 || (o.Alters != nil && *o.Alters) {
+			t.Kind = "seam"
+		}
+		it.Triggers = []trigger{t}
 	}
-	return it, note(o, it, designed, reviewed), nil
+	state := "not written"
+	switch {
+	case reviewed:
+		state = "written, and reviewed by Jeff in the old loop on " + day(reviewDone.At)
+	case designed:
+		state = "written on " + day(designDone.At) + ", not reviewed"
+	}
+	return it, note(o, it, state), nil
 }
+
+func day(t time.Time) string { return t.UTC().Format("2006-01-02") }
 
 // hosts returns the hosts the item's steps name, each once.
 func (o *oldItem) hosts() []string {
@@ -257,78 +259,53 @@ func (o *oldItem) hosts() []string {
 	return hosts
 }
 
-// trigger is the trigger design_review: required becomes.
-func (o *oldItem) trigger(designDone, reviewDone oldEvent, reviewed bool) trigger {
-	t := trigger{Kind: "surface", By: worker(designDone.By), RaisedAt: designDone.At,
-		Why: "the old loop required a design review (design_review: required)"}
-	if len(o.Seams) > 0 || (o.Alters != nil && *o.Alters) {
-		t.Kind = "seam"
-	}
-	if reviewed {
-		t.ReviewedAt = &reviewDone.At
-	}
-	return t
-}
-
 // questions adds the old questions to it, renumbered q1, q2, ... in the
-// file's order, and returns how many design questions are still open.
-func (o *oldItem) questions(it *item, designDone oldEvent) (open int, err error) {
+// file's order.
+func (o *oldItem) questions(it *item, designDone oldEvent) error {
 	for i, q := range o.Questions {
 		n := question{ID: fmt.Sprintf("q%d", i+1), Text: q.Question, Options: q.Options}
 		if n.ID != q.ID {
 			n.Text = "(" + q.ID + " in the old loop) " + n.Text
 		}
-		switch q.Kind {
-		case "blocking":
+		if q.Recommended != "" {
+			n.Text += " Recommended: " + q.Recommended
+		}
+		switch {
+		case q.Kind == "blocking" && q.Status == "open":
 			asked := o.mentions(q.ID)
 			n.Blocks, n.Resumes = "all", q.Resumes
 			n.By, n.AskedAt = worker(asked.By), asked.At
-			if q.Status != "open" {
-				return 0, fmt.Errorf("question %s: a blocking question that is %s",
-					q.ID, q.Status)
-			}
-		case "assumed":
+		case q.Kind == "assumed" && q.Status == "open":
 			n.Blocks, n.By, n.AskedAt = "design", worker(designDone.By), designDone.At
-			if q.Recommended != "" {
-				n.Text += " Recommended: " + q.Recommended
-			}
-			switch q.Status {
-			case "open":
-				open++
-			case "confirmed":
-				at := o.event("assumed question " + q.ID + " confirmed").At
-				n.Answer, n.AnsweredAt, n.Applied = q.Answer, &at, "design"
-			default:
-				return 0, fmt.Errorf("question %s: an assumed question that is %s",
-					q.ID, q.Status)
-			}
+		case q.Kind == "assumed" && q.Status == "confirmed":
+			n.Blocks, n.By, n.AskedAt = "design", worker(designDone.By), designDone.At
+			at := o.event("assumed question " + q.ID + " confirmed").At
+			n.Answer, n.AnsweredAt, n.Applied = q.Answer, &at, "design"
+		case q.Kind == "blocking" || q.Kind == "assumed":
+			return fmt.Errorf("question %s: %s question that is %s", q.ID,
+				map[string]string{"blocking": "a blocking", "assumed": "an assumed"}[q.Kind],
+				q.Status)
 		default:
-			return 0, fmt.Errorf("question %s: kind %q", q.ID, q.Kind)
+			return fmt.Errorf("question %s: kind %q", q.ID, q.Kind)
 		}
 		it.Questions = append(it.Questions, n)
 	}
-	return open, nil
+	return nil
 }
 
 // note is the item's note: what the old file held that the new one has no
-// field for, as text.
-func note(o *oldItem, it *item, designed, reviewed bool) string {
+// field for, as text. state is what became of the old design.
+func note(o *oldItem, it *item, state string) string {
 	var b strings.Builder
 	p := func(format string, a ...any) { fmt.Fprintf(&b, format, a...) }
 	p("# %s\n\nConverted from the old loop's queue file `queue/%s.yaml` by `tools/convert`. ",
 		o.Title, o.Feature)
 	p("The brief holds the old source text as its problem; its other parts are not written " +
-		"yet.\n")
-	state := "not written"
-	switch {
-	case reviewed:
-		state = "written, and reviewed by Jeff"
-	case designed:
-		state = "written, not reviewed"
-	}
+		"yet, so the item's next step is a scope sitting with Jeff.\n")
 	p("\n## Design\n\nThe old loop's design is `%s` on `%s` of %s: %s. ", o.Design, o.Branch,
 		it.Work[0].Repository, state)
-	p("It becomes `items/%s.design.md` when the item resumes.\n", o.Feature)
+	p("No mark carries it over: on resume the design is owed again, as "+
+		"`items/%s.design.md`, starting from that text.\n", o.Feature)
 	for _, t := range it.Triggers {
 		p("\nIts trigger's kind, %s, is the converter's guess from the old file.\n",
 			t.Kind)
@@ -338,7 +315,8 @@ func note(o *oldItem, it *item, designed, reviewed bool) string {
 	}
 	for _, s := range o.Steps {
 		if h, ok := strings.CutPrefix(s.Affinity, "host:"); ok && s.Note != "" {
-			p("\n## Validation on %s, as the old plan gave it\n\n%s\n", h, s.Note)
+			plan := strings.ReplaceAll(s.Note, "tools/workflow/native/", "native/")
+			p("\n## Validation on %s, as the old plan gave it\n\n%s\n", h, plan)
 		}
 	}
 	p("\n## Not carried over\n\n")
@@ -433,6 +411,10 @@ func run(in, out, repository, trunk string) error {
 		return err
 	}
 	for _, p := range paths {
+		if why, ok := left[strings.TrimSuffix(filepath.Base(p), ".yaml")]; ok {
+			fmt.Printf("%s is left out: %s\n", filepath.Base(p), why)
+			continue
+		}
 		name, data, note, err := convertFile(p, repository, trunk)
 		if err != nil {
 			return err

@@ -63,9 +63,9 @@ standards or the code:
   not depend on it, commit, and return "waiting on q<N>". Write nothing on an
   assumed answer.
 - **The answer changes nothing later** (a name, a wording, a detail one
-  section owns): write the section with your recommendation marked "(asked,
-  q?)", keep going, and ask all of these once at the end, each with `dist/wf
-  ask ... -blocks design`. Then return "waiting on" them.
+  section owns): write the section with your recommendation marked "(asked)",
+  keep going, and ask all of these together at the end, in one `dist/wf ask
+  ... -blocks design` that numbers them. Then return "waiting on q<N>".
 - **It is yours to settle** (not Jeff's by "What goes to Jeff", not against
   the brief): decide, and add one line to the note under "Decided without
   Jeff".

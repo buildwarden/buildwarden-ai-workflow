@@ -1,10 +1,10 @@
 # Relay: an exit code it cannot read is recorded as 0, success
 
-Converted from the old loop's queue file `queue/relay-exit-code-unreadable.yaml` by `tools/convert`. The brief holds the old source text as its problem; its other parts are not written yet.
+Converted from the old loop's queue file `queue/relay-exit-code-unreadable.yaml` by `tools/convert`. The brief holds the old source text as its problem; its other parts are not written yet, so the item's next step is a scope sitting with Jeff.
 
 ## Design
 
-The old loop's design is `docs/design/relay-exit-code-unreadable.md` on `feat/relay-exit-code-unreadable` of buildwarden/buildwarden: not written. It becomes `items/relay-exit-code-unreadable.design.md` when the item resumes.
+The old loop's design is `docs/design/relay-exit-code-unreadable.md` on `feat/relay-exit-code-unreadable` of buildwarden/buildwarden: not written. No mark carries it over: on resume the design is owed again, as `items/relay-exit-code-unreadable.design.md`, starting from that text.
 
 ## Not carried over
 

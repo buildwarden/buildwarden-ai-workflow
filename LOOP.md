@@ -8,8 +8,10 @@ file and what `wf` checks disagree, `wf` wins for the run and the difference is
 reported to Jeff.
 
 Jeff is the owner: the human every gate below names. A product repository's
-standards (its `AGENTS.md` and what that points to) are its own: the loop
-follows them in that repository's worktree and does not restate them.
+standards (its `AGENTS.md` and what that points to) are its own, and bind its
+code, tests and documents: the loop follows them in that repository's worktree
+and does not restate them. What a product's files say about designing,
+queueing, reviewing or merging work is not among them: this file is all of it.
 
 ## Never
 
@@ -31,12 +33,11 @@ No agent, attended or not:
 
 ## Items and steps
 
-An item is one file, `items/<item>.yaml`, on the state branch. It holds a
-brief, one work entry per repository, the hosts it needs, questions, findings
-and append-only marks: "step S passed (or failed) at commit H". What is owed
-next, and the item's state, are computed by `wf` from the file, the branch
-heads and GitHub every time it looks. Nobody edits a mark or decides by hand
-that a step is done: `wf mark` checks and records it.
+An item is one file, `items/<item>.yaml`, on the state branch: a brief, one
+work entry per repository, the hosts it needs, questions, findings and
+append-only marks, "step S passed (or failed) at commit H". `wf` computes what
+is owed next, and the item's state, from the file, the branch heads and GitHub
+every time it looks. Nobody edits a mark or decides that a step is done.
 
 | Step | Who | Its section |
 |---|---|---|
@@ -58,11 +59,14 @@ do not count. A `design` or `design-review` mark does not go stale.
 
 **A failure is a fail mark or an open `fix` finding.** Build runs again. After
 it, review owes a pass on the delta, and a host is owed again only if the fix
-touched a path that can reach it. Nothing else repeats.
+touched a path that can reach it. Nothing else repeats. When a host's fail is
+not the code's (a flake, a full disk), the builder changes nothing and says
+so: the build mark at the same head sends that host, and only it, again.
 
 **Three fails of one step in a row ask Jeff**, by a question that blocks the
 whole item. So does a step given back twice in a row at the same commits by
-unattended workers. Neither is retried past: the item waits for his answer.
+workers other than Jeff. Neither is retried past: the item waits for his
+answer, which the next worker reads in the item.
 
 ## Intake
 
@@ -107,7 +111,8 @@ into the note under "Decided by Jeff".
 
 **Handing off is Jeff leaving.** The sitting commits the brief, the design as
 far as it stands and the note, and gives the step back. The unmarked design is
-then owed to the `design` agent, which continues it by "Questions".
+then owed to the `design` agent, which continues it by "Questions". Until the
+brief has its five parts the design is Jeff's alone: no agent writes a brief.
 
 A change to a seam puts its specification first: the item has a work entry in
 the specification's repository, and each entry that depends on it names it in
@@ -137,9 +142,11 @@ the question and its options, and the item's line in `QUEUE.md`. It resumes on
 his answer, in the sitting that takes the answer, not at the next daily run.
 
 **An answer is folded in where the work stands**: into the design text, or
-into the branch by the builder before any other work. `wf apply` records where.
-An answer is not a revision: it adds no step, no new design and no design
-review, unless the answer itself changes something a trigger names.
+into the branch by the builder before any other work. `wf apply` records where
+(the head as it stands, when the answer asks for no change). One that changes
+a decision of a marked design is written into the design text too. An answer
+is not a revision: it adds no step, no new design and no design review, unless
+it changes something a trigger names.
 
 ## What goes to Jeff
 
@@ -186,13 +193,16 @@ Jeff reviews a design only on a fixed trigger:
 A trigger is raised three ways: by whoever marks the design; by `wf mark ITEM
 build pass`, for each kind whose paths (the profile's `triggers`) the branch
 changes, which also catches a `fix` item; and, after that, a departure reaches
-him as a question from the builder or a `fix` finding from the reviewer.
+him as a question from the builder or a `fix` finding from the reviewer. Where
+a profile lists no paths for a kind, only an agent's word raises it, and `wf
+status` says so.
 
 A trigger without his review owes him `design-review`, and build and publish
 wait for it. He reviews the design against the brief (for a `fix` item, the
 note and the draft PR) and passes or fails it with `wf mark ITEM design-review
-pass|fail -worker jeff`. A fail sends the item back to design with his reason.
-A kind he has reviewed stays reviewed.
+pass|fail -worker jeff`. A fail reopens the work with his reason: a scoped
+item's design is redone, then build runs again; a `fix` item goes back to
+build. He reviews what comes back. A kind he has passed stays reviewed.
 
 With no trigger the review is skipped. Every decision taken without him is in
 the note, so in the PR description: the merge is his backstop.
@@ -203,10 +213,9 @@ One agent does the whole of it, in a worktree per repository on the item's
 branch: the code, its tests, the documents the product's rules require in the
 same change, the trunk merged in, and a draft PR to the entry's trunk.
 
-- It reads the product's `AGENTS.md` first and follows that repository's
-  standards.
 - It applies every answered question before any other work, and fixes every
-  open `fix` finding, closing each with `wf close-finding ... -fixed`.
+  open `fix` finding, closing each with `wf close-finding ... -fixed`. A
+  finding it disputes, or whose fix is a question, it asks Jeff about.
 - It brings the trunk in by a merge, never a rebase, and pushes by "Pushing,
   branches and cleanup".
 
@@ -225,10 +234,9 @@ pushed head, in a clean worktree.
 - The cases are the product's: its `AGENTS.md` says how a host validates.
 - Pass or fail, the mark's note names the evidence, kept under
   `evidence/<item>/` on the state branch: the commands and what was seen.
-- A fail is recorded as a fail with what failed. The session does not fix
-  product code; the fail reopens build.
-- A case the session could not run is not a pass: the step is given back with
-  the reason.
+- A fail is recorded with what failed, and reopens build: the session fixes
+  no product code. A case it could not run is neither a pass nor a fail: the
+  step is given back with the reason.
 - The session changes nothing on its machine outside the loop's checkout, its
   worktrees and the caches the product documents, and never clears those.
 
@@ -299,7 +307,6 @@ parts, each present only when it has an entry:
 - **What and why**: two or three sentences from the brief;
 - **Decided by Jeff**: each decision of the sitting and each answer;
 - **Decided without Jeff**: each choice an agent took, with one line of why;
-- **Validated**: each host, and where its evidence is;
 - **Merge order**: for an item with more than one PR.
 
 Each agent adds its lines in the step that made the decision.
@@ -309,7 +316,8 @@ Each agent adds its lines in the step that made the decision.
 A worker is `jeff`, `cloud/<session>` or `host:<host>/<machine>.<run>`. A
 worker takes only what `wf next` offers it, claims it with `wf claim` before
 any work, and ends by a mark or by `wf release` with the reason. A lease that
-runs out is free for the next worker. A run that ends releases what it holds.
+runs out is free for the next worker. A run that ends releases what it holds,
+and is not offered again a step it gave back.
 
 - **Every session starts** in a checkout of this repository at `origin/main`,
   builds `wf` from it (`make build`, `dist/wf`) and stops, reporting, if the
@@ -319,10 +327,10 @@ runs out is free for the next worker. A run that ends releases what it holds.
   note, the design, evidence, `QUEUE.md`) go through `wf commit`.
 - **Product repositories** are clones under `.dev/checkouts/<owner>/<name>`;
   work happens in a worktree at `.scratch/<owner>/<name>/<item>`.
-- **Order** is the items' priority, then `after:`. No more than
-  `limits.in_progress` items are in progress at once, and a run takes no more
-  than its step cap. While `paused` is true, unattended workers are offered
-  nothing and say so.
+- **Order** is the items' priority, then `after:`. Agents start no item past
+  `limits.in_progress` in progress, and a run takes no more than its step cap.
+  While `paused` is true every worker but `jeff` is offered nothing and says
+  so, the tick a sitting ends with and a native session with him included.
 - **A run reports** by writing `QUEUE.md` (`wf status -o`) and by its last
   message: what Jeff must do first, then what moved, then what is blocked and
   why. A default taken for something not configured is reported, never silent.
@@ -330,10 +338,9 @@ runs out is free for the next worker. A run that ends releases what it holds.
 
 ## Pushing, branches and cleanup
 
-An item has one branch name, `feat/<item>`, in each repository it works in. An
-agent pushes it without asking at each green checkpoint (committed, and the
-profile's gates passing) and opens the draft PR without asking. The pushed
-branch is the backup and the hand-off point.
+An item has one branch, `feat/<item>`, in each repository it works in. An agent
+pushes it at each green checkpoint (committed, the profile's gates passing) and
+opens the draft PR, both without asking: the branch is the hand-off point.
 
 After the merge, the session that sees it removes the item's worktrees (`git
 worktree remove`) and local branches (`git branch -d`), and reports one that
@@ -342,10 +349,11 @@ own setting on merge, never by an agent.
 
 ## Sessions are recorded privately
 
-Agent sessions are recorded with the Entire CLI, only to the private
-repository `buildwarden/buildwarden-sessions`, which `.entire/settings.json`
-names. No `entire/` ref is pushed to a public repository. A session that cannot
-record says so as the first line of its report.
+Agent sessions are recorded with the Entire CLI (the hooks in
+`.claude/settings.json`), only to the private repository
+`buildwarden/buildwarden-sessions`, which `.entire/settings.json` names. No
+`entire/` ref is pushed to a public repository. A session that cannot record
+says so as the first line of its report.
 
 ## Changing the loop
 
@@ -354,10 +362,9 @@ Jeff merges it. A running session keeps the loop it started with; a change
 reaches the loop at the next session's start, after his merge.
 
 The **authority paths** are the paths this repository's `loop-profile.yaml`
-lists under `triggers.security`: `LOOP.md`, `.claude/`, `wf`'s source, the
-native scripts, the workflows and that file. A branch that changes one raises
-the `security` trigger, so Jeff reviews it, and its review applies the
-**process test**:
+lists under `triggers.security`: everything that states, runs or checks the
+loop. A branch that changes one raises the `security` trigger, so Jeff reviews
+it, and its review applies the **process test**:
 
 1. *Authority.* Read by its effect, not by the files it names, does the change
    let the loop take without Jeff a step, merge, push, tag or decision it could
@@ -369,8 +376,8 @@ the `security` trigger, so Jeff reviews it, and its review applies the
    interaction with Jeff that decided nothing, a repeated step, text? A change
    that only adds is a `note` finding saying so.
 
-Budgets, enforced in CI: this file 400 lines, each agent and skill file 120,
-`wf` 6,000 lines of Go outside its tests. Over budget, cut before adding.
+Budgets, held by `make test`: this file 400 lines, each agent and skill file
+120, `wf` 6,000 lines of Go outside its tests. Over budget, cut before adding.
 
 ## Program items
 
@@ -378,22 +385,16 @@ A program item is an ordinary item whose work entries name a program trunk.
 Every rule above applies unchanged; there is no program kind, step or record.
 
 - `config.yaml` says per trunk who merges: `jeff` (the default) or `loop`.
-- On a `merge: loop` trunk, a cloud worker runs `wf merge`. It merges only when
-  the item is PR ready, GitHub reports the PR mergeable, the trunk's ruleset
-  requires at least one check, and the merge is pinned to the head that was
-  checked; entries go in their `after` order. An open `fix` finding blocks
-  there as anywhere.
+- On a `merge: loop` trunk, a cloud worker that `wf next` offered the merge and
+  that claimed it runs `wf merge`. It merges only when the item is PR ready,
+  GitHub reports the PR mergeable, the trunk's ruleset requires at least one
+  check, and the merge is pinned to the head that was checked; entries go in
+  their `after` order. An open `fix` finding blocks there as anywhere.
 - A program trunk moves only by merged PRs. Its merge into `main` is Jeff's.
-- Bringing `main` into a program trunk is an ordinary `fix` item.
+  Bringing `main` into it is an ordinary `fix` item. The loop creates no tag.
 - An item outside the program is held only by Jeff's `wf hold`.
-
-Dropped from the old program rule, each **Jeff's to confirm**: the umbrella
-test; the sync PR after every merge; automated development tags (the loop
-creates no tag); program records; the ten-point merge gate as a list (the
-bullet above replaces it); and the automatic hold of items outside the program.
 
 ## Provisional
 
 Jeff has not confirmed the defaults `DESIGN.md` lists under "Provisional", nor
-two this file sets: the review fixes nothing, not even text, because any change
-to the branch makes its own mark stale; and the parts of the note.
+two this file sets: the review fixes nothing, not even text; the note's parts.

@@ -1,10 +1,10 @@
 # Relay: a collector failure on build-script, bootstrap or cwd is served as 404, so exclusive trust becomes append (fails open)
 
-Converted from the old loop's queue file `queue/relay-collector-failure-fails-open.yaml` by `tools/convert`. The brief holds the old source text as its problem; its other parts are not written yet.
+Converted from the old loop's queue file `queue/relay-collector-failure-fails-open.yaml` by `tools/convert`. The brief holds the old source text as its problem; its other parts are not written yet, so the item's next step is a scope sitting with Jeff.
 
 ## Design
 
-The old loop's design is `docs/design/relay-collector-failure-fails-open.md` on `feat/relay-collector-failure-fails-open` of buildwarden/buildwarden: written, not reviewed. It becomes `items/relay-collector-failure-fails-open.design.md` when the item resumes.
+The old loop's design is `docs/design/relay-collector-failure-fails-open.md` on `feat/relay-collector-failure-fails-open` of buildwarden/buildwarden: written on 2026-11-17, not reviewed. No mark carries it over: on resume the design is owed again, as `items/relay-collector-failure-fails-open.design.md`, starting from that text.
 
 Its trigger's kind, seam, is the converter's guess from the old file.
 

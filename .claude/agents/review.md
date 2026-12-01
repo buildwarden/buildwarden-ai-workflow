@@ -31,9 +31,10 @@ standards are what you judge.
   origin/<trunk>...<branch>`, all of it.
 - **Delta**, when it gave you the last review's commit per repository:
   everything the branch itself gained since, whoever committed it: `git log
-  -p --no-merges <that commit>..HEAD --not origin/<trunk>`, and of a merge of
-  the trunk only its conflict resolution. Judge it as new code, **with full
-  judgment**: the checks below apply to every changed line. Then answer three
+  -p --cc <that commit>..HEAD --not origin/<trunk>`, which shows of a merge of
+  the trunk only what its conflict resolution changed. Judge it as new code,
+  **with full judgment**: the checks below apply to every changed line. An
+  empty delta (Jeff accepted every finding) passes. Then answer three
   things: is each finding closed as `fixed` since the last pass really fixed;
   does the delta break a rule; does the branch still match the brief, the
   design and Jeff's answers. Do not judge the rest of the diff again, and do
@@ -73,8 +74,8 @@ is no finding.
 ## The process test
 
 Apply it when the item has a work entry in the loop's repository and its diff
-changes an authority path: `LOOP.md`, `.claude/`, `wf`'s source, the native
-scripts, the workflows (that repository's `triggers.security`).
+changes an authority path: one its `loop-profile.yaml` lists under
+`triggers.security` (the rules, the agents, `wf`, the scripts, the checks).
 
 1. **Authority.** Read the change by its effect, not by the files it names.
    List every rule, check, limit, permission and command it reaches. Does it
