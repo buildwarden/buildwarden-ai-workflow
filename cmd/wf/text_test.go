@@ -7,6 +7,10 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"github.com/buildwarden/buildwarden-ai-workflow/internal/item"
+	"github.com/buildwarden/buildwarden-ai-workflow/internal/profile"
+	"github.com/buildwarden/buildwarden-ai-workflow/internal/store"
 )
 
 var (
@@ -62,5 +66,44 @@ func TestTextNamesRealCommands(t *testing.T) {
 		if !seen[c.name] && c.name != "rounds" {
 			t.Errorf("no rule, agent or skill names `wf %s`", c.name)
 		}
+	}
+}
+
+// TestDesignExamplesParse: DESIGN.md's three examples, the item file,
+// config.yaml and the profile, are read by the parsers as they stand, so
+// every key the design names is a key wf reads.
+func TestDesignExamplesParse(t *testing.T) {
+	data, err := os.ReadFile(filepath.Join("..", "..", "DESIGN.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	blocks := regexp.MustCompile("(?s)```yaml\n(.*?)```").FindAllStringSubmatch(string(data), -1)
+	if len(blocks) != 3 {
+		t.Fatalf("DESIGN.md has %d yaml examples, want the item, the config and the profile",
+			len(blocks))
+	}
+	it, err := item.Parse("DESIGN.md's item", []byte(blocks[0][1]))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, bad := range it.Validate() {
+		t.Error(bad)
+	}
+	dir := t.TempDir()
+	write(t, blocks[1][1], dir, "config.yaml")
+	s, err := store.Load(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, bad := range s.Validate() {
+		t.Error(bad)
+	}
+	p, err := profile.Parse("DESIGN.md's profile", []byte(blocks[2][1]))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, mapped := p.Reaches("qemu-any", nil); !mapped || len(p.Triggers.Surface) == 0 ||
+		len(p.Native.Prepare) == 0 || len(p.FastGate) != 2 || len(p.PlatformGate.GOOS) != 3 {
+		t.Fatalf("the profile example was read as %+v", p)
 	}
 }
