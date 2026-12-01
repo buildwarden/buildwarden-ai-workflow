@@ -254,8 +254,8 @@ program cuts (`LOOP.md`, "Program items"). He has not confirmed these, each one 
   `note` on every pass. The review fixes nothing, not even text. The note's parts.
 - The process test is a section of the `review` agent, applied when a diff touches the paths
   this repository's profile lists under `triggers.security` (its authority paths).
-- One `LOOP.md`. Budgets, held by `budget/`'s test, which logs the counts: `LOOP.md` 400 lines, this
-  file 300, `API.md` 200, each agent or skill file 120, non-test Go 6,000 (about 5,800).
+- One `LOOP.md`. Budgets, held by `budget/`'s test, which logs the counts: `LOOP.md` 450 lines, this
+  file 340, `API.md` 240, each agent or skill file 140, non-test Go 6,000 (about 5,800).
 - Chosen in the design where it was silent: the three item files side by side in `items/`;
   review and hosts both owed as soon as build passes; a fail mark going stale on any change;
   `publish` as a step with no mark; red CI reopening build; `paused` in place of

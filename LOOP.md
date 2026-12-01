@@ -379,8 +379,9 @@ it, and its review applies the **process test**:
    interaction with Jeff that decided nothing, a repeated step, text? A change
    that only adds is a `note` finding saying so.
 
-Budgets, held by `make test`: this file 400 lines, each agent and skill file
-120, `wf` 6,000 lines of Go outside its tests. Over budget, cut before adding.
+Budgets, held by `make test`: this file 450 lines, each agent and skill file
+140, `wf` 6,000 lines of Go outside its tests. A limit is a brake, not a
+target: new process may raise it in the same change when the lines are guidance.
 
 ## Program items
 

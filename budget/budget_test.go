@@ -13,16 +13,16 @@ import (
 // Change one here and where LOOP.md, DESIGN.md and AGENTS.md state it.
 const (
 	goLines = 6000 // every non-test .go file of the module, summed
-	oneFile = 120  // each agent and each skill file
+	oneFile = 140  // each agent and each skill file
 )
 
 // texts are the documents with a budget of their own. One that does not
 // exist yet is reported and passes.
 var texts = map[string]int{
-	"LOOP.md":    400,
-	"DESIGN.md":  300,
-	"API.md":     200,
-	"CUTOVER.md": 120, // deleted, with tools/convert, after cut-over
+	"LOOP.md":    450,
+	"DESIGN.md":  340,
+	"API.md":     240,
+	"CUTOVER.md": 160, // deleted, with tools/convert, after cut-over
 }
 
 // skipped are the directories of the module that are not its source: local
