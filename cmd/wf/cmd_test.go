@@ -46,7 +46,7 @@ func TestUsage(t *testing.T) {
 // TestNew: the item is refused when the state would not validate with it.
 func TestNew(t *testing.T) {
 	f := newFixture(t)
-	base := []string{"-title", "T", "-problem", "P"}
+	base := []string{"-title", "T", "-problem", "P", "-worker", "jeff"}
 	for _, c := range []struct {
 		want string
 		args []string
@@ -81,7 +81,7 @@ func TestNew(t *testing.T) {
 // built takes a fix item through a passing build and returns its head.
 func (f *fixture) built(name, trunk string, paths ...string) string {
 	f.t.Helper()
-	f.ok("new", name, "-title", "T", "-kind", "fix", "-problem", "P", "-repository",
+	f.file(name, "-title", "T", "-kind", "fix", "-problem", "P", "-repository",
 		"o/r@"+trunk)
 	f.take("cloud/b", name, "build")
 	head := f.push(name, trunk, paths...)
@@ -132,33 +132,45 @@ func TestFindings(t *testing.T) {
 }
 
 // TestThreeFailsAndAnswers: the third fail of a step in a row asks Jeff a
-// question that stops the item; his answer is applied by a commit of the
-// branch before build passes again.
+// question that stops the item. His answer to it has nothing to apply; the
+// answer to a question that blocked a step is applied by the commit of the
+// branch that carries it before build passes.
 func TestThreeFailsAndAnswers(t *testing.T) {
 	f := newFixture(t)
-	f.ok("new", "x", "-title", "T", "-kind", "fix", "-problem", "P", "-repository", "o/r")
+	f.file("x", "-title", "T", "-kind", "fix", "-problem", "P", "-repository", "o/r")
 	head := f.push("x", "main", "README.md")
 	for i := range 3 {
-		f.take("cloud/b", "x", "build")
-		out := f.ok("mark", "x", "build", "fail", "-worker", "cloud/b", "-note", "no luck")
+		f.take("cloud/b"+string(rune('1'+i)), "x", "build")
+		out := f.ok("mark", "x", "build", "fail", "-worker", "cloud/b"+string(rune('1'+i)),
+			"-note", "no luck")
 		if asked := strings.Contains(out, "asked Jeff q1: build failed 3 times"); asked != (i == 2) {
 			t.Fatalf("fail %d: %s", i+1, out)
 		}
 	}
 	f.exits(3, "x: needs-jeff, with no step for cloud", "next", "-worker", "cloud/b")
-	f.ok("answer", "x", "q1", "-text", "use the other API", "-worker", "jeff")
+	out := f.ok("answer", "x", "q1", "-text", "use the other API", "-worker", "jeff")
+	if !strings.Contains(out, "owed\tbuild (cloud)\tit failed at the head") {
+		t.Fatalf("wf answer to the three-fails question: %s", out)
+	}
 	f.exits(1, "q1 is answered already", "answer", "x", "q1", "-text", "t", "-worker", "jeff")
+	f.exits(1, "needs no apply", "apply", "x", "q1", "-at", head, "-worker", "cloud/b")
+
 	f.take("cloud/b", "x", "build")
 	f.github.open("x", "main")
-	f.exits(1, "the answer to q1 is not applied", "mark", "x", "build", "pass", "-worker",
+	q := strings.TrimSpace(f.ok("ask", "x", "-blocks", "build", "-text", "Keep the old flag?",
+		"-worker", "cloud/b"))
+	f.exits(3, "x build: it waits for q2", "next", "-worker", "cloud/c")
+	f.ok("answer", "x", q, "-text", "keep it", "-worker", "jeff")
+	f.exits(1, "the answer to q2 is not applied", "mark", "x", "build", "pass", "-worker",
 		"cloud/b")
-	f.exits(1, "the design is not owed", "apply", "x", "q1", "-worker", "cloud/b")
-	f.exits(1, "is no commit of the item's branch", "apply", "x", "q1", "-at",
+	f.exits(1, "the design is not owed", "apply", "x", q, "-worker", "cloud/b")
+	f.exits(1, "is no commit of the item's branch", "apply", "x", q, "-at",
 		strings.Repeat("0", 40), "-worker", "cloud/b")
-	f.ok("apply", "x", "q1", "-at", head, "-worker", "cloud/b")
+	f.ok("apply", "x", q, "-at", head, "-worker", "cloud/b") // the head carries "keep it"
 	f.ok("mark", "x", "build", "pass", "-worker", "cloud/b")
-	if it := f.item("x"); it.Questions[0].Applied != head || it.Questions[0].By != "wf" {
-		t.Fatalf("the question is %+v", it.Questions[0])
+	if it := f.item("x"); it.Questions[1].Applied != head || it.Questions[0].By != "wf" ||
+		it.Questions[0].Applied != "" {
+		t.Fatalf("the questions are %+v", it.Questions)
 	}
 }
 
@@ -166,7 +178,7 @@ func TestThreeFailsAndAnswers(t *testing.T) {
 // nothing to apply; paused stops every unattended worker.
 func TestHoldAndPause(t *testing.T) {
 	f := newFixture(t)
-	f.ok("new", "x", "-title", "T", "-kind", "fix", "-problem", "P", "-repository", "o/r")
+	f.file("x", "-title", "T", "-kind", "fix", "-problem", "P", "-repository", "o/r")
 	f.exits(1, "a hold is Jeff's", "hold", "x", "-why", "w", "-resumes", "r", "-worker",
 		"cloud/s1")
 	f.ok("hold", "x", "-why", "the release comes first", "-resumes", "after v1.2", "-worker",
@@ -194,19 +206,22 @@ func TestHoldAndPause(t *testing.T) {
 	}
 }
 
-// TestLoopMerge: on a trunk config.yaml gives merge: loop, a cloud worker's
-// wf merge merges the ready pull request, pinned to its head, and closes
-// the item; it refuses where no check is required.
+// TestLoopMerge: on a trunk config.yaml gives merge: loop, a cloud worker
+// that holds the merge's lease merges the ready pull request, pinned to its
+// head, and wf merge closes the item; it refuses where no check is required.
 func TestLoopMerge(t *testing.T) {
 	f := newFixture(t)
 	head := f.built("p", "program/x", "README.md")
 	f.take("cloud/r", "p", "review")
 	f.ok("mark", "p", "review", "pass", "-worker", "cloud/r")
 	pr := f.github.prs["1"]
-	f.exits(1, "o/r#1 is a draft: publish it first", "merge", "p", "-worker", "cloud/m")
+	f.exits(1, "merge of p is not offered to cloud/m: it is owed publish (cloud)", "claim", "p",
+		"merge", "-worker", "cloud/m")
 	pr.Draft = false
 	f.wantNext("cloud/m", "p merge")
 	f.exits(3, "waits for the merge, which is cloud's", "merge", "p", "-worker", "jeff")
+	f.exits(1, "the merge of p is not leased to cloud/m", "merge", "p", "-worker", "cloud/m")
+	f.take("cloud/m", "p", "merge")
 
 	f.github.required = nil
 	f.exits(1, "requires no check", "merge", "p", "-worker", "cloud/m")
@@ -225,6 +240,56 @@ func TestLoopMerge(t *testing.T) {
 	if m := done.Last(item.Merge); m == nil || m.At["o/r"] != head ||
 		!strings.Contains(m.Note, "merge-of-"+head) {
 		t.Fatalf("the merge mark is %+v", m)
+	}
+}
+
+// TestLoopMergeIsOffered: the loop merges only what wf next offers it, so
+// not while paused and not before the item's after items; and who merges is
+// config.yaml as pushed, which only Jeff's wf commit changes.
+func TestLoopMergeIsOffered(t *testing.T) {
+	f := newFixture(t)
+	for name, trunk := range map[string]string{"a": "main", "p": "program/x"} {
+		f.built(name, trunk, "README.md")
+		f.take("cloud/r", name, "review")
+		f.ok("mark", name, "review", "pass", "-worker", "cloud/r")
+	}
+	for _, pr := range f.github.prs {
+		pr.Draft = false
+	}
+	f.wantNext("cloud/m", "p merge")
+	jeff := func(message, file, old, new string) {
+		t.Helper()
+		write(t, strings.Replace(read(t, f.state(), file), old, new, 1), f.state(), file)
+		f.ok("commit", "-worker", "jeff", "-m", message, file)
+	}
+	refused := func(why string) {
+		t.Helper()
+		f.exits(1, why, "claim", "p", "merge", "-worker", "cloud/m")
+		f.exits(1, "the merge of p is not leased to cloud/m", "merge", "p", "-worker", "cloud/m")
+	}
+	jeff("p waits for a", "items/p.yaml", "brief:", "after: [a]\nbrief:")
+	refused("p: it is after a, which has not merged")
+	jeff("p waits for nothing", "items/p.yaml", "after: [a]\n", "")
+	jeff("pause", "config.yaml", "paused: false", "paused: true")
+	refused("the loop is paused")
+	jeff("resume", "config.yaml", "paused: true", "paused: false")
+
+	// An unattended worker gives itself the merge on main: nothing reads its
+	// copy of config.yaml, and wf commit does not take it.
+	config := read(t, f.state(), "config.yaml")
+	write(t, strings.Replace(config, "{name: main}", "{name: main, merge: loop}", 1),
+		f.state(), "config.yaml")
+	for _, args := range [][]string{{"next"}, {"claim", "a", "merge"}, {"merge", "a"}} {
+		f.exits(1, "config.yaml is not origin/queue's", append(args, "-worker", "cloud/m")...)
+	}
+	f.exits(1, "config.yaml is Jeff's", "commit", "-worker", "cloud/m", "-m", "config",
+		"config.yaml")
+	write(t, config, f.state(), "config.yaml")
+	f.wantNext("jeff", "a merge")
+	for n, pr := range f.github.prs {
+		if pr.Merged {
+			t.Errorf("pull request %s was merged", n)
+		}
 	}
 }
 
@@ -248,7 +313,7 @@ func TestCI(t *testing.T) {
 // session's end and a machine's stale leases are released by name.
 func TestReleases(t *testing.T) {
 	f := newFixture(t)
-	f.ok("new", "x", "-title", "T", "-kind", "fix", "-problem", "P", "-repository", "o/r",
+	f.file("x", "-title", "T", "-kind", "fix", "-problem", "P", "-repository", "o/r",
 		"-host", "qemu-any")
 	f.push("x", "main", "README.md")
 	f.exits(1, "nothing to release", "release", "x", "build", "-worker", "cloud/a", "-why", "w")
@@ -259,8 +324,14 @@ func TestReleases(t *testing.T) {
 	if !strings.Contains(out, "asked Jeff q1: build was given back twice in a row") {
 		t.Fatalf("the second release did not ask Jeff:\n%s", out)
 	}
-	f.ok("answer", "x", "q1", "-text", "retry it as it is", "-worker", "jeff")
-	f.ok("apply", "x", "q1", "-at", f.item("x").Leases[0].At["o/r"], "-worker", "cloud/b")
+	// His answer has nothing to apply: build is owed again as it was.
+	out = f.ok("answer", "x", "q1", "-text", "retry it as it is", "-worker", "jeff")
+	if !strings.Contains(out, "now working") || strings.Contains(out, "not applied") {
+		t.Fatalf("wf answer to a stall: %s", out)
+	}
+	// A session is not offered again what it gave back.
+	f.exits(1, "this session gave it back (still missing): another takes it", "claim", "x", "build", "-worker",
+		"cloud/b")
 
 	f.take("cloud/c", "x", "build")
 	f.exits(3, "", "release", "-session", "nobody", "-why", "run ended")
@@ -268,9 +339,9 @@ func TestReleases(t *testing.T) {
 	if out != "released\tx\tbuild\tcloud/c\n" {
 		t.Fatalf("wf release -session printed %q", out)
 	}
-	f.take("cloud/c", "x", "build")
+	f.take("cloud/d", "x", "build")
 	f.github.open("x", "main")
-	f.ok("mark", "x", "build", "pass", "-worker", "cloud/c")
+	f.ok("mark", "x", "build", "pass", "-worker", "cloud/d")
 	f.take("host:qemu-any/mac.r1", "x", "validate/qemu-any")
 	f.exits(3, "", "release", "-stale", "-machine", "mac", "-session", "mac.r1")
 	out = f.ok("release", "-stale", "-machine", "mac", "-session", "mac.r2")
@@ -279,6 +350,17 @@ func TestReleases(t *testing.T) {
 	}
 	f.exits(1, "does not serve the host", "next", "-worker", "host:windows-hyperv/mac.r2")
 	f.exits(1, "names no machine", "next", "-worker", "host:qemu-any/laptop.r1")
+
+	// A step given back twice before its branch is pushed stalls too.
+	f.file("y", "-title", "T", "-kind", "fix", "-problem", "P", "-repository", "o/r")
+	f.take("cloud/e", "y", "build")
+	f.ok("release", "y", "build", "-worker", "cloud/e", "-why", "the agent died")
+	f.take("cloud/f", "y", "build")
+	out = f.ok("release", "y", "build", "-worker", "cloud/f", "-why", "it died again")
+	if !strings.Contains(out, "asked Jeff q1: build was given back twice in a row with no "+
+		"new commit (at o/r with no branch yet)") {
+		t.Fatalf("two releases before the first push did not ask Jeff:\n%s", out)
+	}
 }
 
 // TestNative: the wrapper's three readings of a machine's repositories.
@@ -349,7 +431,7 @@ func TestInterpreter(t *testing.T) {
 // unchanged queue writes an unchanged file.
 func TestStatusFile(t *testing.T) {
 	f := newFixture(t)
-	f.ok("new", "x", "-title", "T", "-kind", "fix", "-problem", "P", "-repository", "o/r",
+	f.file("x", "-title", "T", "-kind", "fix", "-problem", "P", "-repository", "o/r",
 		"-host", "qemu-any")
 	queue := filepath.Join(f.state(), "QUEUE.md")
 	f.ok("status", "-o", queue)
@@ -369,8 +451,9 @@ func TestStatusFile(t *testing.T) {
 	f.exits(2, "-m is required", "commit", "-worker", "cloud/s1", "QUEUE.md")
 }
 
-// TestOwnProfile: this repository's own profile parses, and lists the
-// loop's authority paths as its security trigger.
+// TestOwnProfile: this repository's own profile parses, and lists as its
+// security trigger the loop's authority paths: what states the loop, what
+// runs it and what checks it.
 func TestOwnProfile(t *testing.T) {
 	data, err := os.ReadFile(filepath.Join("..", "..", "loop-profile.yaml"))
 	if err != nil {
@@ -380,9 +463,12 @@ func TestOwnProfile(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	got := p.Triggered([]string{"LOOP.md", "README.md", "cmd/wf/main.go", "native/x.sh",
-		".claude/agents/build.md", ".github/workflows/ci.yml", "internal/item/item.go"})
-	if len(got) != 1 || len(got["security"]) != 6 {
+	authority := []string{"LOOP.md", "cmd/wf/main.go", "native/x.sh", "internal/item/item.go",
+		".claude/agents/build.md", ".claude/settings.json", ".github/workflows/ci.yml",
+		"Makefile", "budget/budget_test.go", ".golangci.yml", ".entire/settings.json",
+		"tools/convert/convert_test.go", "go.mod", "loop-profile.yaml"}
+	got := p.Triggered(append([]string{"README.md", "LICENSE"}, authority...))
+	if len(got) != 1 || len(got["security"]) != len(authority) {
 		t.Fatalf("the profile's triggers for the authority paths are %v", got)
 	}
 }

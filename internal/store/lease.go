@@ -1,6 +1,7 @@
 package store
 
 import (
+	"cmp"
 	"fmt"
 	"maps"
 	"slices"
@@ -56,9 +57,11 @@ func (s *State) Claim(it *item.Item, step, worker string, now time.Time) error {
 // release entry that records the heads and why. It reports whether the
 // release stalled the step (D6): the step's release before this one, with no
 // stall between, was at the same heads, and both were by unattended
-// workers. A stall asks Jeff a question that blocks all. Nil heads and
-// jeff stall nothing, and while the item has an open question a release
-// records no heads, so it is never counted: the item already waits on Jeff.
+// workers. A stall asks Jeff a question that blocks all. at names every
+// repository of the item, with "" where the remote has no branch yet, so a
+// step given back twice before its first push stalls too. Nil heads and jeff
+// stall nothing, and while the item has an open question a release records
+// no heads, so it is never counted: the item already waits on Jeff.
 func (s *State) Release(it *item.Item, step, worker string, at item.Heads, why string,
 	now time.Time) (stalled bool, err error) {
 	l := held(it, step)
@@ -110,7 +113,7 @@ func lastRelease(it *item.Item, step string) *item.Lease {
 func headsText(at item.Heads) string {
 	var parts []string
 	for _, r := range slices.Sorted(maps.Keys(at)) {
-		parts = append(parts, r+" "+at[r])
+		parts = append(parts, r+" "+cmp.Or(at[r], "with no branch yet"))
 	}
 	return strings.Join(parts, ", ")
 }

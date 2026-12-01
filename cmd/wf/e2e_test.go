@@ -18,8 +18,12 @@ const (
 // ready, publish, his merge, closed. Nothing else is owed on the way.
 func TestFixItem(t *testing.T) {
 	f := newFixture(t)
-	f.ok("new", "fix-a", "-title", "Fix the readme", "-kind", "fix", "-problem",
-		"The readme names the wrong command", "-repository", "o/r")
+	new := []string{"new", "fix-a", "-title", "Fix the readme", "-kind", "fix", "-problem",
+		"The readme names the wrong command", "-repository", "o/r"}
+	f.exits(2, "-worker is required", new...)
+	f.exits(1, "filing an item, with its kind is Jeff's", append(new, "-worker", cloud1)...)
+	f.exits(2, "-priority -5 is below 1", append(new, "-worker", "jeff", "-priority", "-5")...)
+	f.ok(append(new, "-worker", "jeff")...)
 	f.wantState("fix-a", "queued")
 	f.wantNext(cloud1, "fix-a build")
 	f.wantNext("jeff")
@@ -42,6 +46,12 @@ func TestFixItem(t *testing.T) {
 	it := f.item("fix-a")
 	if it.Work[0].PR != pr.Number || it.Marks[0].At["o/r"] != head || len(it.Leases) != 0 {
 		t.Fatalf("after build: pr %d, mark %+v, leases %v", it.Work[0].PR, it.Marks, it.Leases)
+	}
+	// What the profile does not list is said, in the mark and in wf status.
+	unlisted := "the profile of o/r at main lists no triggers.security, triggers.surface"
+	if out := f.ok("status"); !strings.Contains(it.Marks[0].Note, "gates green; "+unlisted) ||
+		strings.Count(out, unlisted) != 1 {
+		t.Fatalf("the unlisted trigger kinds: mark note %q, status:\n%s", it.Marks[0].Note, out)
 	}
 
 	// The review is a full pass, by another session, and passes with no
@@ -96,12 +106,12 @@ func TestFixItem(t *testing.T) {
 // wf new, then the rest of the brief by hand and wf commit.
 func (f *fixture) scoped(name string, hosts ...string) {
 	f.t.Helper()
-	args := []string{"new", name, "-title", "A scoped item", "-kind", "scoped", "-problem",
+	args := []string{name, "-title", "A scoped item", "-kind", "scoped", "-problem",
 		"Something is missing", "-repository", "o/r"}
 	for _, h := range hosts {
 		args = append(args, "-host", h)
 	}
-	f.ok(args...)
+	f.file(args...)
 	it := f.item(name)
 	it.Brief.UseCases = []string{"an operator does a thing"}
 	it.Brief.OutOfScope = []string{"the other driver"}
@@ -272,16 +282,142 @@ func TestDesignReview(t *testing.T) {
 		t.Fatalf("the unreviewed trigger does not keep the item from PR ready:\n%s", out)
 	}
 
-	// A fail sends the item back to design; the pass after it is final.
+	// A fail sends the item back: the design is redone and he reviews it,
+	// then the branch is made to follow it. What he failed is never ready.
 	f.ok("mark", "scoped-c", "design-review", "fail", "-worker", "jeff", "-note",
 		"the specification change is not in the brief")
 	f.wantNext(cloud1, "scoped-c design")
 	f.take(cloud1, "scoped-c", "design")
 	f.ok("mark", "scoped-c", "design", "pass", "-worker", cloud1, "-trigger", "seam=again")
+	f.exits(3, "scoped-c build: it waits for design-review", "next", "-worker", cloud2)
 	f.ok("mark", "scoped-c", "design-review", "pass", "-worker", "jeff")
+	out = f.wantState("scoped-c", "working")
+	if !strings.Contains(out, "build (cloud): its pass is stale: Jeff failed the design "+
+		"review since: the specification change is not in the brief") {
+		t.Fatalf("the failed review does not reopen build:\n%s", out)
+	}
+	f.take(cloud1, "scoped-c", "build")
+	f.push("scoped-c", "main", "specs/s.md")
+	f.ok("mark", "scoped-c", "build", "pass", "-worker", cloud1)
+	f.take(cloud2, "scoped-c", "review")
+	f.ok("mark", "scoped-c", "review", "pass", "-worker", cloud2)
 	f.wantState("scoped-c", "pr-ready")
 	if it := f.item("scoped-c"); len(it.Triggers) != 2 || it.Triggers[1].By != "wf" ||
 		it.Triggers[0].ReviewedAt == nil || it.Triggers[1].ReviewedAt == nil {
 		t.Fatalf("the triggers are %+v; want surface and seam, both reviewed", it.Triggers)
 	}
+}
+
+// TestDesignReviewFailOnAFixItem: a fix item has no design to redo, so
+// Jeff's fail reopens build with his reason, and he reviews what comes back.
+func TestDesignReviewFailOnAFixItem(t *testing.T) {
+	f := newFixture(t)
+	f.built("fx", "main", "specs/s.md")
+	f.take(cloud2, "fx", "review")
+	f.ok("mark", "fx", "review", "pass", "-worker", cloud2)
+	f.wantNext("jeff", "fx design-review")
+	f.exits(1, "add -note", "mark", "fx", "design-review", "fail", "-worker", "jeff")
+	f.ok("mark", "fx", "design-review", "fail", "-worker", "jeff", "-note",
+		"drop the specification change")
+	f.wantNext("jeff")
+	out := f.wantState("fx", "working")
+	if !strings.Contains(out, "Jeff failed the design review since: drop the specification") {
+		t.Fatalf("the failed review does not reopen build:\n%s", out)
+	}
+	f.take(cloud1, "fx", "build")
+	f.push("fx", "main", "specs/s.md")
+	f.ok("mark", "fx", "build", "pass", "-worker", cloud1)
+	f.wantNext("jeff", "fx design-review")
+	f.ok("mark", "fx", "design-review", "pass", "-worker", "jeff")
+	f.take(cloud2, "fx", "review")
+	f.ok("mark", "fx", "review", "pass", "-worker", cloud2)
+	f.wantState("fx", "pr-ready")
+}
+
+// TestBriefIsJeffs: until a scoped item's brief has its five parts the
+// design is Jeff's, so a tick that runs during the sitting takes nothing;
+// and his sitting starts a design whatever the limit of items in progress.
+func TestBriefIsJeffs(t *testing.T) {
+	f := newFixture(t)
+	f.built("busy", "main", "README.md")
+	write(t, strings.Replace(configText, "failed_in_a_row: 3", "in_progress: 1", 1),
+		f.state(), "config.yaml")
+	f.ok("commit", "-worker", "jeff", "-m", "one at a time", "config.yaml")
+	f.file("sc", "-title", "T", "-kind", "scoped", "-problem", "P", "-repository", "o/r")
+	f.exits(1, "sc: queued, with no step for cloud; it is owed design (jeff)", "claim", "sc",
+		"design", "-worker", cloud1)
+	out := f.wantState("sc", "queued")
+	if !strings.Contains(out, "design (jeff): a scoped item starts with its design; the "+
+		"brief has no use_cases, and only a sitting with Jeff writes the brief") {
+		t.Fatalf("the design of an item with no brief is not Jeff's:\n%s", out)
+	}
+	f.take("jeff", "sc", "design")
+	it := f.item("sc")
+	it.Brief.UseCases, it.Brief.OutOfScope = []string{"a use"}, []string{"the rest"}
+	it.Brief.Approach, it.Brief.Alternatives = "the simple one", []string{"another: why not"}
+	if err := it.Save(filepath.Join(f.state(), "items", "sc.yaml")); err != nil {
+		t.Fatal(err)
+	}
+	// A wf command does not carry the brief under its own message.
+	f.exits(1, "items/sc.yaml has changes that are not committed", "claim", "sc", "design",
+		"-worker", "jeff")
+	f.ok("commit", "-worker", "jeff", "-m", "sc: brief", "items/sc.yaml")
+	f.exits(1, "jeff holds it until", "claim", "sc", "design", "-worker", cloud1)
+	f.ok("release", "sc", "design", "-worker", "jeff", "-why", "handed off")
+	f.wantNext(cloud1, "busy review", "sc design")
+}
+
+// TestAFailThatIsNotTheCodes: a host fail reopens build; a build that
+// passes again at the same head sends the host again, and build is not
+// owed a second time, so nothing loops.
+func TestAFailThatIsNotTheCodes(t *testing.T) {
+	f := newFixture(t)
+	f.file("fl", "-title", "T", "-kind", "fix", "-problem", "P", "-repository", "o/r",
+		"-host", "qemu-any")
+	f.take(cloud1, "fl", "build")
+	head := f.push("fl", "main", "driver/qemu/q.go")
+	f.github.open("fl", "main")
+	f.ok("mark", "fl", "build", "pass", "-worker", cloud1)
+	f.take(mac, "fl", "validate/qemu-any")
+	f.ok("mark", "fl", "validate/qemu-any", "fail", "-worker", mac, "-note",
+		"the machine's disk was full; evidence/fl/qemu-any.md")
+	f.wantNext(mac)
+	f.wantNext(cloud1, "fl build")
+	f.take(cloud1, "fl", "build")
+	f.ok("mark", "fl", "build", "pass", "-worker", cloud1, "-note", "no change: not the code's")
+	f.exits(1, "build of fl is not offered", "claim", "fl", "build", "-worker", cloud1)
+	out := f.wantState("fl", "working")
+	if !strings.Contains(out, "it failed at the head, and build passed again since") {
+		t.Fatalf("the host is not owed again at the same head:\n%s", out)
+	}
+	f.take(mac, "fl", "validate/qemu-any")
+	f.ok("mark", "fl", "validate/qemu-any", "pass", "-worker", mac, "-note",
+		"all cases; evidence/fl/qemu-any-2.md")
+	if it := f.item("fl"); it.Last("validate/qemu-any").At["o/r"] != head {
+		t.Fatalf("the host passed at %v, want the unchanged head %s", it.Marks, head)
+	}
+}
+
+// TestAFindingWhoseFixIsAQuestion: the builder asks, Jeff says "keep it" and
+// accepts the finding, the head that already carries his answer is named,
+// and the review passes on an empty delta. No commit is invented.
+func TestAFindingWhoseFixIsAQuestion(t *testing.T) {
+	f := newFixture(t)
+	head := f.built("pc", "main", "cmd/main.go")
+	f.take(cloud2, "pc", "review")
+	f.ok("find", "pc", "-class", "fix", "-rule", "design", "-where", "o/r:cmd/main.go:1",
+		"-text", "the design has no errNotRegular: remove it or ask", "-worker", cloud2)
+	f.ok("mark", "pc", "review", "fail", "-worker", cloud2, "-note", "f1")
+	f.take(cloud1, "pc", "build")
+	f.ok("ask", "pc", "-blocks", "build", "-text", "f1: keep errNotRegular?", "-option",
+		"keep it", "-option", "remove it", "-worker", cloud1)
+	f.ok("release", "pc", "build", "-worker", cloud1, "-why", "waiting on q1")
+	f.ok("answer", "pc", "q1", "-text", "keep it", "-worker", "jeff")
+	f.ok("close-finding", "pc", "f1", "-accepted", "-worker", "jeff")
+	f.take("cloud/s3", "pc", "build")
+	f.ok("apply", "pc", "q1", "-at", head, "-worker", "cloud/s3")
+	f.ok("mark", "pc", "build", "pass", "-worker", "cloud/s3")
+	f.take("cloud/s4", "pc", "review")
+	f.ok("mark", "pc", "review", "pass", "-worker", "cloud/s4")
+	f.wantState("pc", "pr-ready")
 }

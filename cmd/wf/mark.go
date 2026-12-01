@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"maps"
 	"os"
 	"os/exec"
 	"slices"
@@ -127,12 +128,11 @@ func blocking(it *item.Item) string {
 }
 
 // unapplied is the first question Jeff answered whose answer nothing has
-// folded in yet, "" with none. A hold's answer ends the hold and has
-// nothing to fold in.
+// folded in yet, "" with none.
 func unapplied(it *item.Item) string {
-	for _, q := range it.Questions {
-		if !q.Open() && q.Applied == "" && q.Resumes == "" {
-			return q.ID
+	for i := range it.Questions {
+		if it.Questions[i].Unapplied() {
+			return it.Questions[i].ID
 		}
 	}
 	return ""
@@ -194,16 +194,9 @@ func (m *marking) design(pass bool, triggers []string) error {
 // designed checks what a design is marked on: a brief with all five parts,
 // and the design text committed beside the item.
 func (m *marking) designed() error {
-	b := m.it.Brief
-	for _, part := range []struct {
-		name  string
-		empty bool
-	}{{"use_cases", len(b.UseCases) == 0}, {"out_of_scope", len(b.OutOfScope) == 0},
-		{"approach", b.Approach == ""}, {"alternatives", len(b.Alternatives) == 0}} {
-		if part.empty {
-			return fmt.Errorf("the brief has no %s: a design is held to a brief with "+
-				"all five parts", part.name)
-		}
+	if part := m.it.Brief.Lacks(); part != "" {
+		return fmt.Errorf("the brief has no %s: a design is held to a brief with "+
+			"all five parts", part)
 	}
 	text := m.s.File(m.it, ".design.md")
 	if info, err := os.Stat(text); err != nil || info.Size() == 0 {
@@ -310,9 +303,10 @@ func (m *marking) gates(k item.Work) (failed []string, err error) {
 	if err != nil {
 		return nil, err
 	}
+	if note := unlisted(k, p); note != "" {
+		m.mark.Note = strings.TrimPrefix(m.mark.Note+"; "+note, "; ")
+	}
 	if p == nil {
-		m.mark.Note = strings.TrimPrefix(m.mark.Note+"; config.yaml names no profile "+
-			"for "+k.Repository+", so no gate ran there", "; ")
 		return nil, nil
 	}
 	clone, err := m.w.clone(k.Repository)
@@ -336,7 +330,7 @@ func (m *marking) gates(k item.Work) (failed []string, err error) {
 		}
 	}
 	triggered := p.Triggered(changed)
-	for _, kind := range []string{"seam", "security", "surface"} {
+	for _, kind := range slices.Sorted(maps.Keys(triggered)) {
 		if paths := triggered[kind]; len(paths) > 0 {
 			m.raise(kind, "the branch changes "+strings.Join(paths, ", "), "wf")
 		}
@@ -414,8 +408,9 @@ func unmerged(it *item.Item, w *world) (next *item.Work, commits item.Heads, err
 
 // mergeNext merges the entry's pull request, pinned to its head, when the
 // item is PR ready, the trunk is the loop's to merge, the worker is a cloud
-// worker, GitHub reports it mergeable and the trunk's ruleset requires a
-// check. Otherwise it says what the merge waits for, with exit status 3.
+// worker that holds the merge's lease (so wf next offered it: not paused,
+// its after items merged), GitHub reports it mergeable and the trunk's
+// ruleset requires a check. Otherwise it says what the merge waits for.
 func (e *env) mergeNext(it *item.Item, v *derive.View, k item.Work, worker string,
 	w *world,
 ) error {
@@ -432,6 +427,10 @@ func (e *env) mergeNext(it *item.Item, v *derive.View, k item.Work, worker strin
 		e.say("%s into %s waits for the merge, which is %s's", prKey(k), k.Trunk, who)
 		return errNothing
 	}
+	if l := it.Live(item.Merge, e.now()); l == nil || l.By != worker {
+		return fmt.Errorf("the merge of %s is not leased to %s: wf claim it first, "+
+			"which wf next offers when the loop may merge", it.Name, worker)
+	}
 	pr, err := w.PR(k)
 	if err != nil {
 		return err
@@ -441,8 +440,6 @@ func (e *env) mergeNext(it *item.Item, v *derive.View, k item.Work, worker strin
 		return err
 	}
 	switch {
-	case pr.Draft:
-		return fmt.Errorf("%s is a draft: publish it first", prKey(k))
 	case !pr.Mergeable:
 		return fmt.Errorf("GitHub does not report %s mergeable, or has not worked it "+
 			"out yet: run wf merge again, or look at the pull request", prKey(k))

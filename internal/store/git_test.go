@@ -113,6 +113,76 @@ func TestChangeRefuses(t *testing.T) {
 	}
 }
 
+// TestChangeReadsThePushedConfig: who merges, the limits and paused are
+// never a session's own copy, so a change is refused while config.yaml is
+// not origin/queue's, committed or not; and wf commit takes a change to it
+// from jeff alone.
+func TestChangeReadsThePushedConfig(t *testing.T) {
+	a, _ := remote(t, newItem("one", 1))
+	write(t, a, ConfigFile, strings.Replace(testConfig, "paused: false", "paused: true", 1))
+	ran := false
+	err := Change(a, "cloud/s1", "mark one", func(*State) error { ran = true; return nil })
+	if err == nil || ran || !strings.Contains(err.Error(), "config.yaml is not origin/queue's") {
+		t.Errorf("a change on an edited config.yaml: %v, fn ran: %v", err, ran)
+	}
+	head := git(t, a, "rev-parse", "HEAD")
+	for _, paths := range [][]string{{ConfigFile}, {"."}} {
+		_, err = Commit(a, "cloud/s1", "pause", paths)
+		if err == nil || !strings.Contains(err.Error(), "config.yaml is Jeff's") ||
+			git(t, a, "rev-parse", "HEAD") != head ||
+			git(t, a, "diff", "--cached", "--name-only") != "" {
+			t.Errorf("wf commit %v of config.yaml by a cloud worker: %v", paths, err)
+		}
+	}
+	git(t, a, "commit", "-q", "-m", "by hand", ConfigFile)
+	write(t, a, "items/one.md", "The note.\n")
+	if _, err = Commit(a, "cloud/s1", "note", []string{"items/one.md"}); err == nil ||
+		!strings.Contains(err.Error(), "config.yaml is Jeff's") {
+		t.Errorf("wf commit pushing a hand commit of config.yaml: %v", err)
+	}
+	if err := Change(a, "cloud/s1", "mark one", mark("one", "abc")); err == nil {
+		t.Error("a change on an unpushed config.yaml was accepted")
+	}
+	if _, err = Commit(a, "jeff", "pause", []string{ConfigFile}); err != nil ||
+		!strings.Contains(pushed(t, a, ConfigFile), "paused: true") {
+		t.Errorf("Jeff's wf commit of config.yaml: %v", err)
+	}
+	if err := Change(a, "cloud/s1", "mark one", mark("one", "abc")); err != nil {
+		t.Errorf("a change once config.yaml is pushed: %v", err)
+	}
+}
+
+// TestChangeLeavesHandEdits: a command does not carry an uncommitted hand
+// edit of the item it changes under its own message; another item's is
+// left as it is.
+func TestChangeLeavesHandEdits(t *testing.T) {
+	a, _ := remote(t, newItem("one", 1), newItem("two", 2))
+	edited := strings.Replace(read(t, a, "items/one.yaml"), "priority: 1", "priority: 9", 1)
+	write(t, a, "items/one.yaml", edited)
+	err := Change(a, "cloud/s1", "mark one", mark("one", "abc"))
+	if err == nil || !strings.Contains(err.Error(),
+		"items/one.yaml has changes that are not committed") ||
+		read(t, a, "items/one.yaml") != edited {
+		t.Errorf("a change of a hand-edited item: %v", err)
+	}
+	if err := Change(a, "cloud/s1", "mark two", mark("two", "abc")); err != nil {
+		t.Fatal(err)
+	}
+	if st := git(t, a, "status", "--porcelain"); st != "M items/one.yaml" {
+		t.Errorf("the hand edit after another item's change: %q", st)
+	}
+	write(t, a, "items/two.md", "A note nobody committed.\n")
+	err = Change(a, "cloud/s1", "close two", func(s *State) error {
+		two, err := s.Item("two")
+		s.Close(two)
+		return err
+	})
+	if err == nil || !strings.Contains(err.Error(), "items/two.md has changes") ||
+		!exists(a, "items/two.yaml") {
+		t.Errorf("closing an item whose note is not committed: %v", err)
+	}
+}
+
 // TestChangeAddClose: an added item is written and committed; a closed
 // item's files all move to items/done/ in the one commit, its last change
 // with them.
@@ -178,7 +248,6 @@ func TestChangeRetries(t *testing.T) {
 		t.Fatal(err)
 	}
 	write(t, a, "items/one.md", "A note in progress.\n")
-	write(t, a, ConfigFile, testConfig+"lease_minutes: 30\n")
 	runs := 0
 	err := Change(a, "cloud/s1", "mark one", func(s *State) error {
 		runs++
@@ -191,7 +260,7 @@ func TestChangeRetries(t *testing.T) {
 		!strings.Contains(pushed(t, a, "items/two.yaml"), "bbb") {
 		t.Error("one of the two changes is lost")
 	}
-	if st := git(t, a, "status", "--porcelain"); st != "M config.yaml\n?? items/one.md" {
+	if st := git(t, a, "status", "--porcelain"); st != "?? items/one.md" {
 		t.Errorf("the session's other work: %q", st)
 	}
 	if n := git(t, a, "rev-list", "--count", origin+"..HEAD"); n != "0" {

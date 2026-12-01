@@ -88,7 +88,8 @@ func does(kind string, s Step) bool {
 
 // passedOver is why nothing of the item is offered to a worker of the kind,
 // "" when its steps are to be looked at. full says that the limit of items
-// in progress is reached, which keeps a queued item queued.
+// in progress is reached, which keeps a queued item queued for every worker
+// but Jeff: the limit bounds unattended work, and a sitting is his choice.
 func passedOver(it *item.Item, v *View, kind string, full bool,
 	merged func(string) bool, takes func(*item.Item) bool,
 ) string {
@@ -111,14 +112,16 @@ func passedOver(it *item.Item, v *View, kind string, full bool,
 		return "this machine does not list every repository of the item " +
 			"(config.yaml, machines)"
 	}
-	if full && !it.Started() {
+	if full && !it.Started() && kind != Jeff {
 		return "queued, and the limit of items in progress is reached " +
 			"(config.yaml, limits.in_progress)"
 	}
 	return ""
 }
 
-// cannotStart is why the worker is not offered the owed step, "" when it is.
+// cannotStart is why the worker is not offered the owed step, "" when it
+// is. A session is not offered again a step it gave back, so a run cannot
+// loop on it; Jeff is.
 func cannotStart(it *item.Item, s Step, worker string, now time.Time) string {
 	if s.Blocked != "" {
 		return "it waits for " + s.Blocked
@@ -126,6 +129,12 @@ func cannotStart(it *item.Item, s Step, worker string, now time.Time) string {
 	if l := it.Live(s.Name, now); l != nil && l.By != worker {
 		until := l.Until.UTC().Format(time.RFC3339)
 		return fmt.Sprintf("%s holds it until %s", l.By, until)
+	}
+	for _, l := range it.Leases {
+		if l.Step == s.Name && l.Released != nil && worker != Jeff &&
+			sameSession(l.By, worker) {
+			return "this session gave it back (" + l.Why + "): another takes it"
+		}
 	}
 	return ""
 }

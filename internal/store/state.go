@@ -41,6 +41,9 @@ type State struct {
 	// writes only what changed; closed names the items Close moved.
 	loaded map[string][]byte
 	closed []string
+	// uncommitted are the paths under items/ the checkout holds changed and
+	// not committed, as Change found them before the command ran.
+	uncommitted []string
 }
 
 // Load reads a checkout of the state branch: config.yaml, items/*.yaml and
@@ -246,6 +249,7 @@ func (s *State) save() ([]string, error) {
 		}
 		texts[it] = data
 		invalid = append(invalid, named(folder, it, it.Validate())...)
+		invalid = append(invalid, s.handEdited(it, folder)...)
 		return nil
 	}
 	for _, it := range s.Items {
@@ -284,6 +288,24 @@ func (s *State) save() ([]string, error) {
 	}
 	slices.Sort(paths)
 	return paths, nil
+}
+
+// handEdited is a refusal for each file of the item the change would commit
+// that the checkout already holds changed and not committed: its item file,
+// and for a closed item its note and design, which move with it.
+func (s *State) handEdited(it *item.Item, folder string) []error {
+	files := suffixes[:1]
+	if folder == doneDir {
+		files = suffixes
+	}
+	var out []error
+	for _, suffix := range files {
+		if p := path.Join(itemsDir, it.Name+suffix); slices.Contains(s.uncommitted, p) {
+			out = append(out, fmt.Errorf("%s has changes that are not committed: wf "+
+				"commit them first, or drop them", p))
+		}
+	}
+	return out
 }
 
 // moveDone moves a closed item's files from items/ to items/done/ and

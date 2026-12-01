@@ -94,6 +94,16 @@ func write(t *testing.T, text string, path ...string) {
 	}
 }
 
+// read is the file's text.
+func read(t *testing.T, path ...string) string {
+	t.Helper()
+	data, err := os.ReadFile(filepath.Join(path...))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(data)
+}
+
 func newFixture(t *testing.T) *fixture {
 	t.Helper()
 	if _, err := exec.LookPath("git"); err != nil {
@@ -162,6 +172,12 @@ func (f *fixture) ok(args ...string) string {
 		f.t.Fatalf("wf %s: exit %d\n%s%s", strings.Join(args, " "), code, out, errs)
 	}
 	return out
+}
+
+// file is wf new in a sitting with Jeff; args are the item and its flags.
+func (f *fixture) file(args ...string) string {
+	f.t.Helper()
+	return f.ok(append(append([]string{"new"}, args...), "-worker", "jeff")...)
 }
 
 // exits runs a command that must end with the exit status and say want, on

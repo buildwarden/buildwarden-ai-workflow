@@ -66,6 +66,12 @@ type Triggers struct {
 	Surface  []string `yaml:"surface"`
 }
 
+// Paths is each trigger kind that is raised by paths, with its list.
+func (t Triggers) Paths() map[string][]string {
+	return map[string][]string{"seam": t.Seam, "security": t.Security,
+		"surface": t.Surface}
+}
+
 // Old is the old loop's seven profile keys. Nothing reads them.
 type Old struct {
 	Component     any `yaml:"component"`
@@ -122,8 +128,10 @@ func (p *Profile) check() error {
 	if (len(p.PlatformGate.GOOS) == 0) != (len(p.PlatformGate.Command) == 0) {
 		return errors.New("platform_gate needs both goos and command, or neither")
 	}
-	paths := map[string][]string{"triggers.seam": p.Triggers.Seam,
-		"triggers.security": p.Triggers.Security, "triggers.surface": p.Triggers.Surface}
+	paths := map[string][]string{}
+	for kind, ps := range p.Triggers.Paths() {
+		paths["triggers."+kind] = ps
+	}
 	for host, ps := range p.Native.Unaffected {
 		paths["native.unaffected."+host] = ps
 	}
@@ -178,8 +186,7 @@ func (p *Profile) Reaches(host string, changed []string) (reached []string, mapp
 // the changed paths that touch them. A kind nothing touches has no entry.
 func (p *Profile) Triggered(changed []string) map[string][]string {
 	out := map[string][]string{}
-	for kind, paths := range map[string][]string{"seam": p.Triggers.Seam,
-		"security": p.Triggers.Security, "surface": p.Triggers.Surface} {
+	for kind, paths := range p.Triggers.Paths() {
 		for _, c := range changed {
 			if Match(paths, c) {
 				out[kind] = append(out[kind], c)

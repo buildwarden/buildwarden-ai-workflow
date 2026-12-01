@@ -358,13 +358,20 @@ type scenario struct {
 func newScenario(t *testing.T, w *world, kind string, hosts []string, repositories ...string,
 ) *scenario {
 	it := &item.Item{Name: "an-item", Title: "A title", Kind: kind, Priority: 10,
-		Brief: item.Brief{Problem: "a problem"}, Hosts: hosts}
+		Brief: fullBrief(), Hosts: hosts}
 	for _, r := range repositories {
 		it.Work = append(it.Work, item.Work{Repository: r, Trunk: "main",
 			Branch: "feat/" + it.Name})
 	}
 	return &scenario{t: t, it: it, w: w, pr: 130,
 		now: time.Date(2026, 11, 8, 9, 0, 0, 0, time.UTC)}
+}
+
+// fullBrief is a brief with all five parts, as a scope sitting leaves it.
+func fullBrief() item.Brief {
+	return item.Brief{Problem: "a problem", UseCases: []string{"a use"},
+		OutOfScope: []string{"the rest"}, Approach: "the simple one",
+		Alternatives: []string{"the clever one: too much"}}
 }
 
 func (s *scenario) tick() time.Time {
@@ -412,6 +419,13 @@ func (s *scenario) claim(step, by string) {
 func (s *scenario) mark(step, result, by string) {
 	s.t.Helper()
 	s.record(step, result, by, s.owes(step, by))
+}
+
+// fail is a fail mark with its note.
+func (s *scenario) fail(step, by, note string) {
+	s.t.Helper()
+	s.mark(step, item.Fail, by)
+	s.it.Marks[len(s.it.Marks)-1].Note = note
 }
 
 // reviewFails is a review that finds something to fix: wf find, then wf mark

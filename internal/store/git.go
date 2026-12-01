@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 )
 
@@ -132,7 +133,7 @@ func Change(dir, worker, message string, fn func(*State) error) error {
 		return err
 	}
 	for try := 1; ; try++ {
-		paths, err := apply(dir, fn)
+		paths, err := g.apply(fn)
 		if err != nil && try > 1 {
 			return &CommitError{4, fmt.Sprintf("the push was rejected, and on the "+
 				"state that won the change is refused: %v; nothing is changed",
@@ -166,11 +167,36 @@ func Change(dir, worker, message string, fn func(*State) error) error {
 	}
 }
 
-// apply loads the state, runs fn on it and saves what fn changed.
-func apply(dir string, fn func(*State) error) ([]string, error) {
-	s, err := Load(dir)
+// ConfigPushed refuses a checkout whose config.yaml is not origin/queue's,
+// committed or not: who merges, the limits and paused are what is pushed,
+// never a session's own copy. Everything that offers or changes calls it.
+func ConfigPushed(dir string) error {
+	diff, err := stateGit{dir}.lines("diff", "--name-only", origin, "--", ConfigFile)
+	if err == nil && len(diff) > 0 {
+		err = fmt.Errorf("%s is not %s's: Jeff's change to it goes through wf commit "+
+			"-worker jeff first; any other is dropped (git checkout %s -- %s)",
+			ConfigFile, origin, origin, ConfigFile)
+	}
+	return err
+}
+
+// apply loads the state, runs fn on it and saves what fn changed. save
+// refuses an item file with a hand edit that is not committed, which the
+// command's commit would otherwise carry under its own message.
+func (g stateGit) apply(fn func(*State) error) ([]string, error) {
+	if err := ConfigPushed(g.dir); err != nil {
+		return nil, err
+	}
+	s, err := Load(g.dir)
 	if err != nil {
 		return nil, err
+	}
+	dirty, err := g.lines("status", "--porcelain", "--untracked-files=all", "--", itemsDir)
+	if err != nil {
+		return nil, err
+	}
+	for _, l := range dirty { // "XY <path>"
+		s.uncommitted = append(s.uncommitted, strings.TrimSpace(l[2:]))
 	}
 	if err := fn(s); err != nil {
 		return nil, err
@@ -211,7 +237,8 @@ const kept = "the commit is kept locally: run wf commit again to push it"
 
 // Commit is wf commit, for the files wf does not write itself: a note, a
 // design, evidence, QUEUE.md, a hand edit of an item file. It refuses a
-// state wf validate fails, commits the paths and pushes. On a rejected push
+// state wf validate fails and, from any worker but jeff, a change to
+// config.yaml; then it commits the paths and pushes. On a rejected push
 // it replays its commit on origin/queue by cherry-pick, Tries pushes in
 // all: a conflict in QueueFile keeps the remote's copy; any other conflict,
 // or a replayed state that fails wf validate, restores the commit, unpushed,
@@ -229,11 +256,7 @@ func Commit(dir, worker, message string, paths []string) ([]string, error) {
 		return nil, fmt.Errorf("wf validate fails, so nothing is committed:\n%s",
 			strings.Join(bad, "\n"))
 	}
-	if err := g.stage(paths); err != nil {
-		return nil, err
-	}
-	staged, err := g.lines(append([]string{"diff", "--cached", "--name-only", "--"},
-		paths...)...)
+	staged, err := g.staged(worker, paths)
 	if err != nil {
 		return nil, err
 	}
@@ -263,6 +286,28 @@ func Commit(dir, worker, message string, paths []string) ([]string, error) {
 			return out, err
 		}
 	}
+}
+
+// staged stages the paths and returns those that changed. From any worker
+// but jeff it refuses a change to config.yaml, staged among the paths or in
+// a commit made by hand that the push would take along, and unstages.
+func (g stateGit) staged(worker string, paths []string) ([]string, error) {
+	if err := g.stage(paths); err != nil {
+		return nil, err
+	}
+	staged, err := g.lines(append([]string{"diff", "--cached", "--name-only", "--"},
+		paths...)...)
+	if err != nil {
+		return nil, err
+	}
+	unpushed, err := g.lines("diff", "--name-only", origin, "HEAD", "--", ConfigFile)
+	carried := slices.Contains(append(unpushed, staged...), ConfigFile)
+	if err != nil || worker == jeff || !carried {
+		return staged, err
+	}
+	_, _ = g.run(append([]string{"reset", "-q", "--"}, paths...)...)
+	return nil, fmt.Errorf("%s is Jeff's: wf commit takes a change to it with -worker "+
+		"jeff, in a sitting with him; nothing is committed", ConfigFile)
 }
 
 // replay brings the checkout's one unpushed commit onto origin/queue. left

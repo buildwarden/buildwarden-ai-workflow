@@ -95,6 +95,44 @@ func (w *world) profile(k item.Work) (*profile.Profile, error) {
 	return p, nil
 }
 
+// unlisted is the default taken where the entry's repository configures
+// less than the loop reads: no profile, or no paths for a trigger kind. It
+// is reported in wf status and in the build mark's note; "" with none.
+func unlisted(k item.Work, p *profile.Profile) string {
+	if p == nil {
+		return "config.yaml names no profile for " + k.Repository + ", so no gate " +
+			"runs there and no changed path raises a design review"
+	}
+	var none []string
+	lists := p.Triggers.Paths()
+	for _, kind := range slices.Sorted(maps.Keys(lists)) {
+		if len(lists[kind]) == 0 {
+			none = append(none, "triggers."+kind)
+		}
+	}
+	if len(none) == 0 {
+		return ""
+	}
+	return fmt.Sprintf("the profile of %s at %s lists no %s: for these no changed "+
+		"path raises Jeff's design review, only an agent's word", k.Repository, k.Trunk,
+		strings.Join(none, ", "))
+}
+
+// defaults are the unlisted lines of the item's entries, each once.
+func (w *world) defaults(it *item.Item) []string {
+	var out []string
+	for _, k := range it.Work {
+		p, err := w.profile(k)
+		if err != nil {
+			continue // Derive reports a profile that cannot be read
+		}
+		if note := unlisted(k, p); note != "" && !slices.Contains(out, note) {
+			out = append(out, note)
+		}
+	}
+	return out
+}
+
 func (w *world) Reaches(k item.Work, host string, paths []string) ([]string, bool, error) {
 	p, err := w.profile(k)
 	if err != nil || p == nil {
@@ -184,6 +222,9 @@ func machineOf(s *store.State, worker string) (*hosts.Machine, error) {
 // everything passed over the reason, one line each.
 func (e *env) offers(s *store.State, worker string) ([]derive.Offer, []string, error) {
 	if err := checkWorker(worker); err != nil {
+		return nil, nil, err
+	}
+	if err := store.ConfigPushed(s.Dir); err != nil {
 		return nil, nil, err
 	}
 	lim := derive.Limits{Paused: s.Config.Paused, InProgress: s.Config.InProgress()}

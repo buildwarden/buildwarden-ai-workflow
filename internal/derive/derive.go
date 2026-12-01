@@ -115,7 +115,9 @@ type deriving struct {
 	entries []entry
 	deltas  map[string][]string // repository, from → own delta to the head
 	why     map[string]string   // step → why it does not pass
-	fails   map[string]bool     // step → its latest mark is a fail that stands
+	// fails: step → its latest mark is a fail that stands, with no build pass
+	// after it.
+	fails map[string]bool
 	view    *View
 }
 
@@ -242,6 +244,38 @@ func (d *deriving) stale(m *item.Mark) (string, error) {
 	return "", nil
 }
 
+// after is the marks made after m.
+func (d *deriving) after(m *item.Mark) []item.Mark {
+	for i := range d.it.Marks {
+		if &d.it.Marks[i] == m {
+			return d.it.Marks[i+1:]
+		}
+	}
+	return nil
+}
+
+// passed reports whether one of the marks is a pass of one of the steps.
+func passed(marks []item.Mark, steps ...string) bool {
+	return slices.ContainsFunc(marks, func(m item.Mark) bool {
+		return m.Result == item.Pass && slices.Contains(steps, m.Step)
+	})
+}
+
+// redesigned is why a build mark does not stand on a branch that is as it
+// was: build follows the design, so a design mark or a design review Jeff
+// failed, made after it, reopens it.
+func (d *deriving) redesigned(build *item.Mark) string {
+	for _, m := range d.after(build) {
+		switch {
+		case m.Step == item.Design:
+			return "the design was marked again since"
+		case m.Step == item.DesignReview && m.Result == item.Fail:
+			return "Jeff failed the design review since: " + oneLine(m.Note)
+		}
+	}
+	return ""
+}
+
 // judge is rule 1 for every step that has a mark: Passes, and why not.
 func (d *deriving) judge() error {
 	steps := []string{item.Design, item.DesignReview, item.Build, item.Review}
@@ -258,12 +292,17 @@ func (d *deriving) judge() error {
 		if err != nil {
 			return err
 		}
+		if step == item.Build && stale == "" {
+			stale = d.redesigned(m)
+		}
 		switch {
 		case m.Result == item.Pass && stale == "":
 			d.view.Passes[step] = true
 			continue
 		case m.Result == item.Pass:
 			d.why[step] = "its pass is stale: " + stale
+		case stale == "" && passed(d.after(m), item.Build):
+			d.why[step] = "it failed at the head, and build passed again since"
 		case stale == "":
 			d.why[step] = "it failed at the head"
 			d.fails[step] = true
@@ -301,11 +340,12 @@ func (d *deriving) unreviewed() []item.Trigger {
 }
 
 // unapplied are the questions Jeff answered whose answer nothing has folded
-// in yet. A hold's answer ends the hold: it has nothing to fold in.
+// in yet. The answer to a question that blocked all (a hold, three fails, a
+// stall) has nothing to fold in: the next worker reads it in the item.
 func (d *deriving) unapplied() []string {
 	var ids []string
 	for i := range d.it.Questions {
-		if q := &d.it.Questions[i]; !q.Open() && q.Applied == "" && q.Resumes == "" {
+		if q := &d.it.Questions[i]; q.Unapplied() {
 			ids = append(ids, q.ID)
 		}
 	}
@@ -334,6 +374,15 @@ func (d *deriving) designOwed() (why string, owed bool) {
 		return m.Step + " failed: " + oneLine(m.Note), true
 	}
 	return "", false
+}
+
+// sentBack reports whether Jeff's latest design review is a fail that the
+// work has not answered yet with a design or a build: he reviews again what
+// comes back, not what he failed.
+func (d *deriving) sentBack() bool {
+	m := d.it.Last(item.DesignReview)
+	return m != nil && m.Result == item.Fail &&
+		!passed(d.after(m), item.Design, item.Build)
 }
 
 // buildWhy is rule 2.4: each reason build is owed.
@@ -385,19 +434,18 @@ func (d *deriving) owed() ([]Step, error) {
 		return nil, nil
 	}
 	if why, owed := d.designOwed(); owed {
-		return []Step{d.step(item.Design, Cloud, why)}, nil
+		who := Cloud
+		if part := d.it.Brief.Lacks(); part != "" {
+			who, why = Jeff, why+"; the brief has no "+part+", and only a sitting "+
+				"with Jeff writes the brief"
+		}
+		return []Step{d.step(item.Design, who, why)}, nil
 	}
 	var steps []Step
 	waits := ""
-	if trs := d.unreviewed(); len(trs) > 0 {
+	if trs := d.unreviewed(); len(trs) > 0 && !d.sentBack() {
 		waits = item.DesignReview
-		why := triggerLine(trs)
-		m := d.it.Last(item.DesignReview)
-		if d.it.Kind == item.Fix && m != nil && m.Result == item.Fail {
-			why += "; you failed it before, and a fix item has no design to go back " +
-				"to: make it scoped, or pass it"
-		}
-		steps = append(steps, d.step(item.DesignReview, Jeff, why))
+		steps = append(steps, d.step(item.DesignReview, Jeff, triggerLine(trs)))
 	}
 	if why := d.buildWhy(); len(why) > 0 {
 		build := d.step(item.Build, Cloud, strings.Join(why, "; "))

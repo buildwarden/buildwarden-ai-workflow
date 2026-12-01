@@ -43,12 +43,18 @@ func jeffOnly(what, worker string) error {
 // without -priority the item goes last.
 func cmdNew(e *env, o *opts, words []string) error {
 	err := need("title", o.title, "kind", o.kind, "problem", o.problem, "repository",
-		strings.Join(o.repository, " "))
+		strings.Join(o.repository, " "), "worker", o.worker)
+	if err == nil {
+		err = jeffOnly("filing an item, with its kind", o.worker)
+	}
+	if err == nil && o.priority < 0 {
+		err = usagef("wf new: -priority %d is below 1, the first", o.priority)
+	}
 	if err != nil {
 		return err
 	}
 	name := words[0]
-	return e.change(item.Jeff, name+": new "+o.kind+" item", func(s *store.State,
+	return e.change(o.worker, name+": new "+o.kind+" item", func(s *store.State,
 		_ *world,
 	) error {
 		it := &item.Item{Name: name, Title: o.title, Kind: o.kind, Priority: o.priority,
@@ -151,8 +157,9 @@ func cmdAnswer(e *env, o *opts, words []string) error {
 	})
 }
 
-// cmdApply records where an answer was folded in: a commit of the item's
-// branch, or, without -at and while the design is owed, the design text.
+// cmdApply records where an answer was folded in: the commit of the item's
+// branch that carries it, or, without -at and while the design is owed, the
+// design text.
 func cmdApply(e *env, o *opts, words []string) error {
 	if err := need("worker", o.worker); err != nil {
 		return err
@@ -166,9 +173,9 @@ func cmdApply(e *env, o *opts, words []string) error {
 			return err
 		case q.Open():
 			return fmt.Errorf("%s has no answer to apply yet", q.ID)
-		case q.Applied != "" || q.Resumes != "":
-			return fmt.Errorf("%s needs no apply: it is applied (%s), or was a hold",
-				q.ID, q.Applied)
+		case !q.Unapplied():
+			return fmt.Errorf("%s needs no apply: it is applied (%s), or it blocked "+
+				"all", q.ID, q.Applied)
 		}
 		q.Applied = o.at
 		if o.at == "" {
@@ -201,7 +208,7 @@ func onBranch(it *item.Item, w *world, sha string) error {
 		}
 	}
 	return fmt.Errorf("%s is no commit of the item's branch on the remote: push the "+
-		"commit that folds the answer in, and name it", sha)
+		"commit that carries the answer, and name it", sha)
 }
 
 // cmdFind files a finding at the heads and prints its id.

@@ -155,16 +155,16 @@ func TestReplayHypervRelayPerBuildChannel(t *testing.T) {
 	s.expect(derive.NeedsHost, vHyperv)
 
 	// Native failure 3 (5ac5532) is the step's third fail in a row: wf asks
-	// Jeff, and nothing is owed until he answers. His answer is folded in
-	// by the build that fixes the failure, again under driver/hyperv only.
+	// Jeff, and nothing is owed until he answers. His answer has nothing to
+	// apply: the build the fail reopened reads it and fixes the failure,
+	// again under driver/hyperv only.
 	s.mark(vHyperv, item.Fail, windows)
 	v = s.expect(derive.NeedsJeff, "")
 	has(t, "Jeff's list", v.Jeff, "q2 (blocks all): validate/windows-hyperv failed 3 times")
 	s.answer("q2", "go on: the range check belongs before the platform refusal")
 	v = s.expect(derive.Working, "build")
-	has(t, "build's reason", []string{v.Owed[0].Why}, "the answer to q2 is not applied")
+	has(t, "build's reason", []string{v.Owed[0].Why}, vHyperv+" failed at the head")
 	c5 := s.commit("driver/hyperv/setupslots_windows.go", "docs/book/src/guide/windows.md")
-	s.apply("q2", c5)
 	s.mark(item.Build, item.Pass, builder)
 	s.expect(derive.Working, vHyperv+" review:delta")
 	s.mark(vHyperv, item.Pass, windows)
@@ -307,18 +307,47 @@ func TestDesignReviewOnlyOnATrigger(t *testing.T) {
 		s.mark(item.DesignReview, item.Pass, item.Jeff)
 		s.expect(derive.PRReady, "publish")
 	})
-	// A fix item has no design to go back to: a failed review stays Jeff's.
+	// A design review Jeff fails reopens build with his reason, and he
+	// reviews again what comes back. A fix item has no design to redo.
 	t.Run("failed on a fix item", func(t *testing.T) {
 		s := newScenario(t, newWorld(t, product), item.Fix, nil, product)
 		s.commit("cmd/warden/main.go")
 		s.mark(item.Build, item.Pass, builder)
 		s.mark(item.Review, item.Pass, reviewer)
 		s.trigger("surface", "the branch changes cmd/warden/", "wf")
-		s.mark(item.DesignReview, item.Fail, item.Jeff)
-		v := s.expect(derive.NeedsJeff, "design-review")
-		has(t, "Jeff's list", v.Jeff, "make it scoped, or pass it")
-		s.it.Kind = item.Scoped // his word
+		s.fail(item.DesignReview, item.Jeff, "no new flag")
+		v := s.expect(derive.Working, "build")
+		has(t, "build's reason", []string{v.Owed[0].Why},
+			"Jeff failed the design review since: no new flag")
+		s.commit("cmd/warden/main.go")
+		s.mark(item.Build, item.Pass, builder)
+		s.expect(derive.Working, "design-review review:delta")
+		s.mark(item.Review, item.Pass, reviewer)
+		s.mark(item.DesignReview, item.Pass, item.Jeff)
+		s.expect(derive.PRReady, "publish")
+	})
+	// On a scoped item the design is redone first, he reviews it, and then
+	// the branch is made to follow it: the code he rejected is never ready.
+	t.Run("failed on a scoped item after its build", func(t *testing.T) {
+		s := newScenario(t, newWorld(t, product), item.Scoped, nil, product)
+		s.mark(item.Design, item.Pass, "cloud/design1")
+		s.commit("specs/claim.md")
+		s.mark(item.Build, item.Pass, builder)
+		s.mark(item.Review, item.Pass, reviewer)
+		s.trigger("seam", "the branch changes specs/", "wf")
+		s.fail(item.DesignReview, item.Jeff, "the brief has no specification change")
 		s.expect(derive.Working, "design")
+		s.mark(item.Design, item.Pass, "cloud/design2")
+		v := s.expect(derive.NeedsJeff, "design-review build!design-review")
+		has(t, "build's reason", []string{v.Owed[1].Why},
+			"Jeff failed the design review since: the brief has no specification change")
+		s.mark(item.DesignReview, item.Pass, item.Jeff)
+		s.expect(derive.Working, "build")
+		s.commit("specs/claim.md")
+		s.mark(item.Build, item.Pass, builder)
+		s.expect(derive.Working, "review:delta")
+		s.mark(item.Review, item.Pass, reviewer)
+		s.expect(derive.PRReady, "publish")
 	})
 }
 

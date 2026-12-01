@@ -158,6 +158,11 @@ func TestNextLimitsItemsInProgress(t *testing.T) {
 			has(t, "the idle lines", idle, "q1: queued, and the limit of items in progress is reached")
 		}
 	}
+	// The limit bounds unattended work: a sitting with Jeff starts a design
+	// whatever is in progress.
+	if got, _ := q.next(derive.Limits{InProgress: 1}, "jeff"); got != "q2 design" {
+		t.Errorf("in_progress 1: jeff is offered [%s], want [q2 design]", got)
+	}
 }
 
 func TestNextAsksWhetherTheMachineTakesTheItem(t *testing.T) {
@@ -205,6 +210,31 @@ func TestNextRespectsLeases(t *testing.T) {
 		}
 		if c.want == "" {
 			has(t, "the idle lines", idle, "a build: cloud/s2 holds it until 2026-12-01T13:00:00Z")
+		}
+	}
+}
+
+// TestNextDoesNotOfferASessionWhatItGaveBack: a run that releases a step is
+// not offered it again, so it cannot loop on it; another session is, and so
+// is Jeff, who hands a design off and may sit down to it again.
+func TestNextDoesNotOfferASessionWhatItGaveBack(t *testing.T) {
+	q := newQueue()
+	a := q.add("a", derive.Working, cloud(item.Design), host(qemu))
+	a.Leases = []item.Lease{
+		{Step: item.Design, By: "cloud/s1", Released: &when, Why: "the agent died"},
+		{Step: item.Design, By: "jeff", Released: &when, Why: "handed off"},
+		{Step: vQemu, By: macVz, Released: &when, Why: "no cache"},
+	}
+	got, idle := q.next(derive.Limits{}, "cloud/s1")
+	if got != "" {
+		t.Errorf("the session that gave design back is offered [%s]", got)
+	}
+	has(t, "the idle lines", idle,
+		"a design: this session gave it back (the agent died): another takes it")
+	for worker, want := range map[string]string{"cloud/s2": "a design", "jeff": "a design",
+		macQemu: "", "host:qemu-any/macbook.r2": "a validate/qemu-any"} {
+		if got, _ := q.next(derive.Limits{}, worker); got != want {
+			t.Errorf("%s is offered [%s], want [%s]", worker, got, want)
 		}
 	}
 }

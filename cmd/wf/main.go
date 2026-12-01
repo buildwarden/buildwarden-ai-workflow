@@ -112,8 +112,8 @@ var commands = []command{
 	{"close-finding", "ITEM F -fixed|-accepted -worker W", "fixed accepted worker", 2,
 		cmdCloseFinding},
 	{"new", "ITEM -title T -kind fix|scoped -problem T -repository R[@TRUNK]... " +
-		"[-host H]... [-priority N] [-after ITEM]...",
-		"title kind problem repository host priority after", 1, cmdNew},
+		"[-host H]... [-priority N] [-after ITEM]... -worker jeff",
+		"title kind problem repository host priority after worker", 1, cmdNew},
 	{"hold", "ITEM -why T -resumes WHEN -worker jeff", "why resumes worker", 1, cmdHold},
 	{"commit", "-worker W -m MSG PATH...", "worker m", -1, cmdCommit},
 	{"rounds", "[-top N]", "top", 0, cmdRounds},

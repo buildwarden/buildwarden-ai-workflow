@@ -96,6 +96,22 @@ type Brief struct {
 	Alternatives []string `yaml:"alternatives,omitempty"`
 }
 
+// Lacks is the first part a brief that binds a design does not have, "" when
+// it has all five.
+func (b *Brief) Lacks() string {
+	switch {
+	case len(b.UseCases) == 0:
+		return "use_cases"
+	case len(b.OutOfScope) == 0:
+		return "out_of_scope"
+	case b.Approach == "":
+		return "approach"
+	case len(b.Alternatives) == 0:
+		return "alternatives"
+	}
+	return ""
+}
+
 // Work is the item's work in one repository. After names the repositories
 // whose entries merge first.
 type Work struct {
@@ -135,6 +151,12 @@ type Question struct {
 
 // Open reports whether the question still waits for Jeff's answer.
 func (q *Question) Open() bool { return q.Answer == "" }
+
+// Unapplied reports whether the question has an answer that nothing has
+// folded in yet. The answer to a question that blocks All needs no apply.
+func (q *Question) Unapplied() bool {
+	return !q.Open() && q.Applied == "" && q.Blocks != All
+}
 
 // Finding is one thing a pass over the work found. Class is fix or note. It
 // is open while Closed is empty; Closed is then fixed or accepted. Where is

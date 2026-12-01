@@ -122,17 +122,41 @@ func TestCorners(t *testing.T) {
 				Text: "Hold", By: item.Jeff, AskedAt: when, Answer: "resume",
 				AnsweredAt: &when})
 		}, derive.PRReady, "merge", "", "merge:"},
-		{"any other answer owes build until it is applied", func(it *item.Item, _ *fake) {
+		{"so has the answer to wf's own question", func(it *item.Item, _ *fake) {
 			it.Ask(item.Question{Blocks: item.All, Text: "What now?", By: "wf",
-				AskedAt: when, Answer: "retry", AnsweredAt: &when})
-		}, derive.Working, "build", "the answer to q1 is not applied", ""},
+				AskedAt: when, Answer: "retry it as it is", AnsweredAt: &when})
+		}, derive.PRReady, "merge", "", "merge:"},
+		{"the answer to a question that blocked a step owes build until it is applied",
+			func(it *item.Item, _ *fake) {
+				it.Ask(item.Question{Blocks: item.Review, Text: "Keep the flag?", By: "cloud/s",
+					AskedAt: when, Answer: "keep it", AnsweredAt: &when})
+			}, derive.Working, "build", "the answer to q1 is not applied", ""},
+		// The fail is not the code's: build passes again at the same head, and
+		// that sends the host again. Nothing else repeats.
+		{"a host failed at the head", func(it *item.Item, _ *fake) {
+			it.AddMark(item.Mark{Step: vQemu, Result: item.Fail, By: macQemu, When: when,
+				At: item.Heads{product: "h1"}})
+		}, derive.Working, "build", "validate/qemu-any does not pass: it failed at the head", ""},
+		{"a host failed at the head and build passed again there", func(it *item.Item, _ *fake) {
+			for _, m := range []item.Mark{{Step: vQemu, Result: item.Fail, By: macQemu},
+				{Step: item.Build, Result: item.Pass, By: "cloud/s"}} {
+				m.When, m.At = when, item.Heads{product: "h1"}
+				it.AddMark(m)
+			}
+		}, derive.NeedsHost, vQemu, "it failed at the head, and build passed again since", ""},
 		{"not started", func(it *item.Item, f *fake) {
 			it.Marks, it.Work[0].PR = nil, 0
 			f.heads[product] = ""
 		}, derive.Queued, "build", "build does not pass: it has no mark", ""},
 		{"a scoped item whose design was never marked", func(it *item.Item, _ *fake) {
-			it.Kind = item.Scoped
+			it.Kind, it.Brief = item.Scoped, fullBrief()
 		}, derive.Working, "design", "design is owed: a scoped item starts with its design", ""},
+		// The brief is the sitting's: until it has its five parts the design
+		// is Jeff's, and no unattended worker is offered it.
+		{"a scoped item whose brief is not written", func(it *item.Item, _ *fake) {
+			it.Kind = item.Scoped
+		}, derive.NeedsJeff, "design", "design is owed",
+			"design: a scoped item starts with its design; the brief has no use_cases"},
 	}
 	for _, c := range cases {
 		it, f := passed()

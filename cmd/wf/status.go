@@ -46,6 +46,15 @@ func stepLine(it *item.Item, s derive.Step, now time.Time) string {
 	return line + ")"
 }
 
+// owedLine is every step the item is owed, on one line.
+func owedLine(it *item.Item, v *derive.View, now time.Time) string {
+	var owed []string
+	for _, st := range v.Owed {
+		owed = append(owed, stepLine(it, st, now))
+	}
+	return strings.Join(owed, "; ")
+}
+
 // queueText is every open item's state and Jeff's list: what wf status
 // prints and QUEUE.md holds. It carries no time, so an unchanged queue
 // writes an unchanged file.
@@ -67,17 +76,18 @@ func (e *env) queueText(s *store.State) string {
 				it.Priority)
 			continue
 		}
-		var owed []string
-		for _, st := range v.Owed {
-			owed = append(owed, stepLine(it, st, e.now()))
-		}
 		fmt.Fprintf(&b, "| %s | %d | %s | %s |\n", it.Name, it.Priority, v.State,
-			strings.Join(owed, "; "))
+			owedLine(it, v, e.now()))
 		for _, j := range v.Jeff {
 			jeff = append(jeff, it.Name+": "+j)
 		}
 		for _, n := range v.Notes {
 			notes = append(notes, it.Name+": "+n)
+		}
+		for _, n := range e.world.defaults(it) {
+			if !slices.Contains(notes, n) {
+				notes = append(notes, n)
+			}
 		}
 	}
 	if len(s.Items) == 0 {
@@ -132,7 +142,7 @@ func (e *env) itemText(s *store.State, it *item.Item) (string, error) {
 		section(&b, "Missing to be PR ready", v.Missing)
 	}
 	section(&b, "Needs Jeff", v.Jeff)
-	section(&b, "Notes", v.Notes)
+	section(&b, "Notes", append(v.Notes, e.world.defaults(it)...))
 	return b.String(), nil
 }
 

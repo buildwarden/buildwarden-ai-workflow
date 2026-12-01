@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/buildwarden/buildwarden-ai-workflow/internal/derive"
+	"github.com/buildwarden/buildwarden-ai-workflow/internal/item"
 	"github.com/buildwarden/buildwarden-ai-workflow/internal/store"
 )
 
@@ -30,8 +31,8 @@ func cmdClaim(e *env, o *opts, words []string) error {
 		if !slices.ContainsFunc(offers, func(f derive.Offer) bool {
 			return f.Item == it && f.Step.Name == step
 		}) {
-			return fmt.Errorf("%s of %s is not offered to %s: %s", step, name,
-				o.worker, said(idle, name))
+			return fmt.Errorf("%s of %s is not offered to %s: %s%s", step, name,
+				o.worker, said(s, idle, name), e.owes(s, it))
 		}
 		if err := s.Claim(it, step, o.worker, e.now()); err != nil {
 			return err
@@ -42,22 +43,37 @@ func cmdClaim(e *env, o *opts, words []string) error {
 	})
 }
 
-// said is what wf next said of the item, or its one line when it offers the
-// worker nothing at all, or where to look when it said nothing.
-func said(idle []string, name string) string {
-	var lines []string
+// said is why wf next does not offer the item's step: what it said of the
+// item and its lines about the whole run (paused, the session's cap), which
+// name no item, each ending in "; "; "" when it said neither.
+func said(s *store.State, idle []string, name string) string {
+	var own, run []string
 	for _, l := range idle {
-		if strings.HasPrefix(l, name+":") || strings.HasPrefix(l, name+" ") {
-			lines = append(lines, l)
+		first, _, _ := strings.Cut(strings.ReplaceAll(l, ":", " "), " ")
+		switch _, err := s.Item(first); {
+		case first == name:
+			own = append(own, l)
+		case err != nil:
+			run = append(run, l)
 		}
 	}
-	switch {
-	case len(lines) > 0:
-		return strings.Join(lines, "; ")
-	case len(idle) == 1:
-		return idle[0]
+	var b strings.Builder
+	for _, l := range append(own, run...) {
+		b.WriteString(l + "; ")
 	}
-	return "wf status " + name + " says what it is owed, and to whom"
+	return b.String()
+}
+
+// owes is what the item is owed, and to whom, on one line.
+func (e *env) owes(s *store.State, it *item.Item) string {
+	v, err := derive.Derive(it, e.worldOf(s))
+	if err != nil {
+		return err.Error()
+	}
+	if len(v.Owed) == 0 {
+		return fmt.Sprintf("it is %s, and owed nothing", v.State)
+	}
+	return "it is owed " + owedLine(it, v, e.now())
 }
 
 // cmdRelease gives a step back without a mark, or every step a session
@@ -97,7 +113,11 @@ func cmdRelease(e *env, o *opts, words []string) error {
 		if err != nil {
 			return err
 		}
-		stalled, err := s.Release(it, step, o.worker, v.Heads, o.why, e.now())
+		at := item.Heads{} // one per entry, "" where the remote has no branch
+		for _, k := range it.Work {
+			at[k.Repository] = v.Heads[k.Repository]
+		}
+		stalled, err := s.Release(it, step, o.worker, at, o.why, e.now())
 		if err != nil {
 			return err
 		}
