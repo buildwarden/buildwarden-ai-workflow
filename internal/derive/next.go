@@ -41,37 +41,32 @@ func Next(items []*item.Item, views map[string]*View, lim Limits, worker string,
 	if lim.Steps > 0 {
 		taken := taken(items, worker, now)
 		if left = lim.Steps - taken; left <= 0 {
-			return nil, []string{fmt.Sprintf("this session has taken %d steps, its cap "+
-				"of %d: end it, and a new session takes the next", taken, lim.Steps)}
+			return nil, []string{fmt.Sprintf("this session has taken %d steps, its "+
+				"cap of %d: end it, and a new session takes the next", taken,
+				lim.Steps)}
 		}
 	}
 	started := inProgress(items, views)
 	for _, it := range items {
 		v := views[it.Name]
-		if v == nil {
-			idle = append(idle, it.Name+": it has no view, so nothing is offered of it")
-			continue
-		}
-		if why := passedOver(it, v, kind, merged, takes); why != "" {
+		full := lim.InProgress > 0 && started >= lim.InProgress
+		if why := passedOver(it, v, kind, full, merged, takes); why != "" {
 			idle = append(idle, it.Name+": "+why)
-			continue
-		}
-		if !it.Started() && lim.InProgress > 0 && started >= lim.InProgress {
-			idle = append(idle, fmt.Sprintf("%s: queued, and %d items are in progress, "+
-				"the limit (limits.in_progress)", it.Name, started))
 			continue
 		}
 		before := len(offers)
 		for _, s := range v.Owed {
-			if s.Who != kind {
+			why := ""
+			switch {
+			case s.Who != kind:
 				continue
+			case left == 0:
+				why = "past this session's cap of steps"
+			default:
+				why = cannotStart(it, s, worker, now)
 			}
-			if why := cannotStart(it, s, worker, now); why != "" {
+			if why != "" {
 				idle = append(idle, it.Name+" "+s.Name+": "+why)
-				continue
-			}
-			if left == 0 {
-				idle = append(idle, it.Name+" "+s.Name+": past this session's cap of steps")
 				continue
 			}
 			left--
@@ -85,10 +80,14 @@ func Next(items []*item.Item, views map[string]*View, lim Limits, worker string,
 }
 
 // passedOver is why nothing of the item is offered to a worker of the kind,
-// "" when its steps are to be looked at.
-func passedOver(it *item.Item, v *View, kind string, merged func(string) bool,
-	takes func(*item.Item) bool,
+// "" when its steps are to be looked at. full says that the limit of items
+// in progress is reached, which keeps a queued item queued.
+func passedOver(it *item.Item, v *View, kind string, full bool,
+	merged func(string) bool, takes func(*item.Item) bool,
 ) string {
+	if v == nil {
+		return "it has no view, so nothing of it is offered"
+	}
 	mine := false
 	for _, s := range v.Owed {
 		mine = mine || s.Who == kind
@@ -105,6 +104,10 @@ func passedOver(it *item.Item, v *View, kind string, merged func(string) bool,
 		return "this machine does not list every repository of the item " +
 			"(config.yaml, machines)"
 	}
+	if full && !it.Started() {
+		return "queued, and the limit of items in progress is reached " +
+			"(config.yaml, limits.in_progress)"
+	}
 	return ""
 }
 
@@ -114,7 +117,8 @@ func cannotStart(it *item.Item, s Step, worker string, now time.Time) string {
 		return "it waits for " + s.Blocked
 	}
 	if l := it.Live(s.Name, now); l != nil && l.By != worker {
-		return fmt.Sprintf("%s holds it until %s", l.By, l.Until.UTC().Format(time.RFC3339))
+		until := l.Until.UTC().Format(time.RFC3339)
+		return fmt.Sprintf("%s holds it until %s", l.By, until)
 	}
 	return ""
 }

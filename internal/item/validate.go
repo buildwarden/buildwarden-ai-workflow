@@ -81,16 +81,17 @@ func (it *Item) validateWork(e *errs) {
 	}
 	for _, w := range it.Work {
 		if w.Repository == "" || w.Trunk == "" || w.Branch == "" {
-			e.add("the work entry %q needs a repository, a trunk and a branch", w.Repository)
+			e.add("the work entry %q needs a repository, a trunk and a branch",
+				w.Repository)
 		}
 		for _, a := range w.After {
 			switch {
 			case a == w.Repository:
-				e.add("the work entry %s is after itself: remove it from its after",
-					w.Repository)
+				e.add("the work entry %s is after itself: remove it from its "+
+					"after", w.Repository)
 			case !slices.Contains(repositories, a):
-				e.add("the work entry %s is after %s, which the item has no entry for",
-					w.Repository, a)
+				e.add("the work entry %s is after %s, which the item has no "+
+					"entry for", w.Repository, a)
 			}
 		}
 	}
@@ -160,7 +161,8 @@ func (it *Item) validateMarks(e *errs) {
 				"review, merge or validate/<a host the item lists>", i+1, m.Step)
 		}
 		if !slices.Contains(results, m.Result) {
-			e.add("mark %d (%s) has result %q: %s", i+1, m.Step, m.Result, oneOf(results))
+			e.add("mark %d (%s) has result %q: %s", i+1, m.Step, m.Result,
+				oneOf(results))
 		}
 		if m.By == "" || m.When.IsZero() {
 			e.add("mark %d (%s) needs by and when", i+1, m.Step)

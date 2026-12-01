@@ -24,7 +24,7 @@ type World interface {
 	// Reaches is the paths among paths that can reach host, which is every
 	// one not under the repository's native.unaffected.<host>. mapped is
 	// false when the profile has no entry for the host.
-	Reaches(w item.Work, host string, paths []string) (reached []string, mapped bool, err error)
+	Reaches(w item.Work, host string, paths []string) ([]string, bool, error)
 	// PR is the entry's pull request; the zero PR when w.PR == 0.
 	PR(w item.Work) (PR, error)
 	// MergeBy is who merges into the entry's trunk: "jeff" or "cloud".
@@ -110,21 +110,20 @@ type entry struct {
 
 // deriving is one call of Derive.
 type deriving struct {
-	it       *item.Item
-	w        World
-	entries  []entry
-	deltas   map[string][]string // repository, from → own delta to the head
-	unmapped map[string]bool     // repository, host → no native.unaffected entry
-	why      map[string]string   // step → why it does not pass
-	fails    map[string]bool     // step → its latest mark is a fail that stands
-	view     *View
+	it      *item.Item
+	w       World
+	entries []entry
+	deltas  map[string][]string // repository, from → own delta to the head
+	why     map[string]string   // step → why it does not pass
+	fails   map[string]bool     // step → its latest mark is a fail that stands
+	view    *View
 }
 
 // Derive computes the item's view. An error is the World's; the rules
 // themselves refuse nothing, and report what they cannot place.
 func Derive(it *item.Item, w World) (*View, error) {
 	d := &deriving{it: it, w: w, deltas: map[string][]string{},
-		unmapped: map[string]bool{}, why: map[string]string{}, fails: map[string]bool{},
+		why: map[string]string{}, fails: map[string]bool{},
 		view: &View{Heads: item.Heads{}, Passes: map[string]bool{}}}
 	if m := it.Last(item.Merge); m != nil && m.Result == item.Pass {
 		d.view.State = Merged
@@ -174,9 +173,9 @@ func (d *deriving) read() error {
 				return err
 			}
 			if !mapped {
-				d.unmapped[w.Repository+"\x00"+host] = true
-				d.note("%s: %s lists no native.unaffected.%s, so every change of its "+
-					"branch re-runs the host", item.ValidateStep(host), w.Repository, host)
+				d.note("%s: %s lists no native.unaffected.%s, so every change of "+
+					"its branch re-runs the host", item.ValidateStep(host),
+					w.Repository, host)
 			}
 		}
 	}
@@ -226,10 +225,13 @@ func (d *deriving) stale(m *item.Mark) (string, error) {
 		if err != nil {
 			return "", err
 		}
-		mapped := !d.unmapped[repository+"\x00"+host]
-		if isHost && m.Result == item.Pass && mapped && len(paths) > 0 {
-			if paths, _, err = d.w.Reaches(e.work, host, paths); err != nil {
+		if isHost && m.Result == item.Pass && len(paths) > 0 {
+			reached, mapped, err := d.w.Reaches(e.work, host, paths)
+			if err != nil {
 				return "", err
+			}
+			if mapped { // with no mapping every change reaches the host
+				paths = reached
 			}
 		}
 		if len(paths) > 0 {
@@ -272,6 +274,9 @@ func (d *deriving) judge() error {
 	}
 	return nil
 }
+
+// name is the entry's pull request, as <repository>#<number>.
+func (e entry) name() string { return fmt.Sprintf("%s#%d", e.work.Repository, e.work.PR) }
 
 // ci is the entry's CI at its head: "" with no pull request, pending while
 // the pull request has not caught up with the branch.
@@ -349,7 +354,7 @@ func (d *deriving) buildWhy() []string {
 	}
 	for _, e := range d.entries {
 		if !e.settled && e.ci() == Red {
-			why = append(why, fmt.Sprintf("CI is red on %s#%d", e.work.Repository, e.work.PR))
+			why = append(why, "CI is red on "+e.name())
 		}
 	}
 	for _, id := range d.unapplied() {
@@ -387,7 +392,8 @@ func (d *deriving) owed() ([]Step, error) {
 	if trs := d.unreviewed(); len(trs) > 0 {
 		waits = item.DesignReview
 		why := triggerLine(trs)
-		if m := d.it.Last(item.DesignReview); m != nil && m.Result == item.Fail {
+		m := d.it.Last(item.DesignReview)
+		if d.it.Kind == item.Fix && m != nil && m.Result == item.Fail {
 			why += "; you failed it before, and a fix item has no design to go back " +
 				"to: make it scoped, or pass it"
 		}
@@ -437,8 +443,8 @@ func (d *deriving) review() Step {
 func (d *deriving) publishOrMerge() (Step, error) {
 	for _, e := range d.entries {
 		if !e.settled && e.pr.Draft {
-			return d.step(item.Publish, Cloud, fmt.Sprintf("%s#%d is a draft: set its "+
-				"description from the note and make it ready", e.work.Repository, e.work.PR)), nil
+			return d.step(item.Publish, Cloud, e.name()+" is a draft: set its "+
+				"description from the note and make it ready"), nil
 		}
 	}
 	next, err := d.nextToMerge()
@@ -449,8 +455,7 @@ func (d *deriving) publishOrMerge() (Step, error) {
 	if err != nil {
 		return Step{}, err
 	}
-	return d.step(item.Merge, who, fmt.Sprintf("%s#%d into %s", next.work.Repository,
-		next.work.PR, next.work.Trunk)), nil
+	return d.step(item.Merge, who, next.name()+" into "+next.work.Trunk), nil
 }
 
 // nextToMerge is the first entry not merged whose after entries all are.
@@ -460,8 +465,8 @@ func (d *deriving) nextToMerge() (entry, error) {
 		settled[e.work.Repository] = e.settled
 	}
 	for _, e := range d.entries {
-		waits := slices.ContainsFunc(e.work.After, func(r string) bool { return !settled[r] })
-		if !e.settled && !waits {
+		waits := func(r string) bool { return !settled[r] }
+		if !e.settled && !slices.ContainsFunc(e.work.After, waits) {
 			return e, nil
 		}
 	}
@@ -510,17 +515,16 @@ func (d *deriving) missing() []string {
 
 // lacks is what the entry's pull request lacks for rule 3, "" when nothing.
 func (e entry) lacks() string {
-	name := fmt.Sprintf("%s#%d", e.work.Repository, e.work.PR)
 	switch {
 	case e.settled:
 		return ""
 	case e.work.PR == 0:
 		return e.work.Repository + " has no pull request"
 	case e.pr.Head != e.head:
-		return fmt.Sprintf("%s is at %s and its branch at %s", name, short(e.pr.Head),
+		return fmt.Sprintf("%s is at %s and its branch at %s", e.name(), short(e.pr.Head),
 			short(e.head))
 	case e.pr.CI != Green:
-		return fmt.Sprintf("CI is %s on %s", e.pr.CI, name)
+		return fmt.Sprintf("CI is %s on %s", e.pr.CI, e.name())
 	}
 	return ""
 }
@@ -573,8 +577,8 @@ func (d *deriving) state() {
 	default:
 		v.State = NeedsJeff
 		if len(v.Jeff) == 0 {
-			v.Jeff = append(v.Jeff, "stuck: no step can start and nothing is asked of "+
-				"you, yet it is not PR ready: "+strings.Join(v.Missing, "; "))
+			v.Jeff = append(v.Jeff, "stuck: no step can start and nothing is asked "+
+				"of you, yet it is not PR ready: "+strings.Join(v.Missing, "; "))
 		}
 	}
 }

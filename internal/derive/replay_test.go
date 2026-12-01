@@ -74,7 +74,11 @@ func TestReplayHypervRelayPerBuildChannel(t *testing.T) {
 		s.expect(derive.Working, "design")
 		s.mark(item.Design, item.Pass, "cloud/design1")
 	}
-	s.expect(derive.NeedsJeff, "design-review build!design-review")
+	v = s.expect(derive.NeedsJeff, "design-review build!design-review")
+	if want := "design-review: the final design review, for seam (the relay's upstream " +
+		"DNS is delivered in the claim)"; len(v.Jeff) != 1 || v.Jeff[0] != want {
+		t.Errorf("Jeff's list is %q, want only %q", v.Jeff, want)
+	}
 	s.mark(item.DesignReview, item.Pass, item.Jeff)
 	if n := len(s.it.Questions); n != 1 {
 		t.Fatalf("two failed design reviews in a row asked Jeff: %d questions", n)
@@ -167,10 +171,14 @@ func TestReplayHypervRelayPerBuildChannel(t *testing.T) {
 	s.expect(derive.Working, "review:delta")
 	s.mark(item.Review, item.Pass, reviewer)
 
-	// PR ready: the tick publishes, then the merge is Jeff's.
+	// PR ready: the tick publishes, then the merge is Jeff's. Six builds
+	// later the design's marks still pass: they never go stale.
 	v = s.expect(derive.PRReady, "publish")
 	if !v.Ready || len(v.Missing) != 0 {
 		t.Errorf("PR ready with something missing: %q", v.Missing)
+	}
+	if !v.Passes[item.Design] || !v.Passes[item.DesignReview] {
+		t.Errorf("the design's marks went stale: %v", v.Passes)
 	}
 	w.prs[product].Draft = false
 	v = s.expect(derive.PRReady, "merge")
@@ -481,6 +489,24 @@ func TestAnswersAreAppliedAtACommit(t *testing.T) {
 	s.expect(derive.PRReady, "publish")
 }
 
+// TestAFailGoesStaleOnAnyChange: a host's fail stands until the branch
+// changes anything, a path that cannot reach the host included. Were it
+// filtered as a pass is, a fix under such a path would owe build for ever.
+func TestAFailGoesStaleOnAnyChange(t *testing.T) {
+	w := newWorld(t, product)
+	w.unaffected[product] = driverPaths()
+	s := newScenario(t, w, item.Fix, []string{hyperv, qemu}, product)
+	s.commit("driver/hostutil.go")
+	s.mark(item.Build, item.Pass, builder)
+	s.mark(item.Review, item.Pass, reviewer)
+	s.mark(vQemu, item.Pass, macQemu)
+	s.mark(vHyperv, item.Fail, windows) // the guide's command was wrong, not the code
+	s.expect(derive.Working, "build")
+	s.commit("docs/book/src/guide/windows.md")
+	s.mark(item.Build, item.Pass, builder)
+	s.expect(derive.Working, vHyperv+" review:delta")
+}
+
 // TestAHostWithNoMapping: with no native.unaffected entry for a host, every
 // change of the branch re-runs it, and the view says so.
 func TestAHostWithNoMapping(t *testing.T) {
@@ -581,7 +607,9 @@ func TestTwoRepositories(t *testing.T) {
 	s.mark(item.Build, item.Pass, builder)
 	s.mark(item.Review, item.Pass, reviewer)
 
-	// Jeff merges it and GitHub deletes the branch.
+	// Jeff merges it, with a commit no step saw (his call), and GitHub
+	// deletes the branch. The entry is settled: nothing is owed for it.
+	w.repos[specs].commit(branch, "specs/claim/v1.md")
 	w.prs[specs].Merged, w.prs[specs].Head = true, w.repos[specs].head(branch)
 	w.repos[specs].git("checkout", "-q", "main")
 	w.repos[specs].git("branch", "-q", "-D", branch)

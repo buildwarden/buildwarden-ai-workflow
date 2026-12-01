@@ -16,7 +16,7 @@ import (
 // method that returns an error; asked counts every question.
 type fake struct {
 	heads   map[string]string
-	changed map[string][]string // the own delta from any other commit to the head
+	changed map[string][]string // by commit: the own delta from it to the head
 	prs     map[string]derive.PR
 	failing string
 	asked   int
@@ -34,8 +34,8 @@ func (f *fake) err(method string) error {
 
 func (f *fake) Head(k item.Work) (string, error) { return f.heads[k.Repository], f.err("Head") }
 
-func (f *fake) OwnDelta(k item.Work, _, _ string) ([]string, error) {
-	return f.changed[k.Repository], f.err("OwnDelta")
+func (f *fake) OwnDelta(_ item.Work, from, _ string) ([]string, error) {
+	return f.changed[from], f.err("OwnDelta")
 }
 
 func (f *fake) Reaches(_ item.Work, _ string, paths []string) ([]string, bool, error) {
@@ -82,7 +82,7 @@ func TestCorners(t *testing.T) {
 		}, derive.Working, "build",
 			"build does not pass: its pass is stale: buildwarden/buildwarden has no branch", ""},
 		{"the branch moved under every mark", func(_ *item.Item, f *fake) {
-			f.heads[product], f.changed[product] = "h2", []string{"a.go", "b.go", "c.go", "d.go"}
+			f.heads[product], f.changed["h1"] = "h2", []string{"a.go", "b.go", "c.go", "d.go"}
 			f.prs[product] = derive.PR{Head: "h2", CI: derive.Pending}
 		}, derive.Working, "build", "feat/an-item changed a.go, b.go, c.go and 1 more since h1", ""},
 		{"the branch moved and changed nothing of its own", func(_ *item.Item, f *fake) {
@@ -92,7 +92,7 @@ func TestCorners(t *testing.T) {
 		{"a host failed and the branch then changed", func(it *item.Item, f *fake) {
 			it.AddMark(item.Mark{Step: vQemu, Result: item.Fail, By: macQemu, When: when,
 				At: item.Heads{product: "h1"}})
-			f.heads[product], f.changed[product] = "h2", []string{"a.go"}
+			f.heads[product], f.changed["h1"] = "h2", []string{"a.go"}
 		}, derive.Working, "build", "validate/qemu-any does not pass: it failed, and", ""},
 		{"a mark that names no commit", func(it *item.Item, _ *fake) {
 			it.Marks[2].At = nil
@@ -199,17 +199,26 @@ func TestACircleOfEntriesIsRefused(t *testing.T) {
 }
 
 // TestTheOwnDeltaIsAskedOncePerCommit: three marks at one commit cost one
-// question, so a status over the whole queue stays cheap.
+// question, so a status over the whole queue stays cheap; marks at two
+// commits are each judged by their own delta.
 func TestTheOwnDeltaIsAskedOncePerCommit(t *testing.T) {
 	it, f := passed()
-	f.heads[product] = "h2"
-	f.prs[product] = derive.PR{Head: "h2", CI: derive.Green}
+	f.heads[product] = "h3"
+	f.prs[product] = derive.PR{Head: "h3", CI: derive.Green}
 	n := &counting{World: f}
 	if _, err := derive.Derive(it, n); err != nil {
 		t.Fatal(err)
 	}
 	if n.deltas != 1 {
 		t.Errorf("OwnDelta was asked %d times for one commit", n.deltas)
+	}
+	f.changed["h1"] = []string{"a.go"}
+	it.AddMark(item.Mark{Step: item.Build, Result: item.Pass, By: "cloud/s", When: when,
+		At: item.Heads{product: "h2"}})
+	v := derivePure(t, it, f)
+	if owedLine(v) != vQemu+" review:delta" || !v.Passes[item.Build] {
+		t.Errorf("marks at h1 and h2 with a.go changed between: owed [%s], passes %v",
+			owedLine(v), v.Passes)
 	}
 }
 
