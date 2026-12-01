@@ -1,5 +1,4 @@
-# The native scripts run under sh and bash on every host, Git Bash included:
-# they keep LF endings whatever the host's core.autocrlf.
-*.sh text eol=lf
-# The converter's tests compare these byte for byte.
-tools/convert/testdata/** text eol=lf
+# Every text file keeps LF endings whatever the host's core.autocrlf: the
+# native scripts run under sh and bash on every host, Git Bash included, and
+# tests read the documents and compare test data byte for byte.
+* text=auto eol=lf

@@ -213,7 +213,7 @@ func (e *env) nativeCheck(s *store.State, m *hosts.Machine) error {
 			return strings.TrimSpace(string(out))
 		}
 		url := git("remote", "get-url", "origin")
-		bare := strings.TrimSuffix(url, ".git")
+		bare := strings.TrimSuffix(filepath.ToSlash(url), ".git")
 		named := strings.HasSuffix(bare, "/"+r) || strings.HasSuffix(bare, ":"+r)
 		report(named, "the clone %s has origin %s", filepath.ToSlash(clone.Dir), url)
 		report(git("status", "--porcelain", "--untracked-files=no") == "",
