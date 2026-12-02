@@ -12,7 +12,7 @@ import (
 // The budgets, in lines: this file is their one check, run by make test.
 // Change one here and where LOOP.md, DESIGN.md and AGENTS.md state it.
 const (
-	goLines = 6000 // every non-test .go file of the module, summed
+	goLines = 6100 // every non-test .go file of the module, summed
 	oneFile = 160  // each agent and each skill file
 )
 

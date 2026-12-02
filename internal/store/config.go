@@ -66,7 +66,8 @@ type Repository struct {
 }
 
 // Trunk is a branch pull requests merge into. Merge says who merges there:
-// jeff, which "" also means, or loop.
+// jeff, which "" also means; loop, a cloud worker; or the name of a machine
+// of machines, whose wrapper merges.
 type Trunk struct {
 	Name  string `yaml:"name"`
 	Merge string `yaml:"merge,omitempty"`
@@ -110,9 +111,9 @@ func (c *Config) Repository(name string) (*Repository, error) {
 		"repositories", name)
 }
 
-// MergeBy says who merges the work entry's pull request: "jeff", or
-// "cloud" on a trunk configured merge: loop. A trunk the repository does
-// not list is an error.
+// MergeBy says who merges the work entry's pull request: "jeff"; "cloud"
+// on a trunk configured merge: loop; "machine:<name>" on one configured
+// merge: <name>. A trunk the repository does not list is an error.
 func (c *Config) MergeBy(w item.Work) (string, error) {
 	r, err := c.Repository(w.Repository)
 	if err != nil {
@@ -122,13 +123,22 @@ func (c *Config) MergeBy(w item.Work) (string, error) {
 		if t.Name != w.Trunk {
 			continue
 		}
-		if t.Merge == "loop" {
+		switch t.Merge {
+		case "", "jeff":
+			return "jeff", nil
+		case "loop":
 			return "cloud", nil
 		}
-		return "jeff", nil
+		return MachinePrefix + t.Merge, nil
 	}
 	return "", fmt.Errorf("config.yaml lists no trunk %q for %s: Jeff adds it under the "+
 		"repository's trunks", w.Trunk, w.Repository)
+}
+
+// merger reports whether a trunk's merge names one who merges.
+func (c *Config) merger(merge string) bool {
+	_, err := hosts.Find(c.Machines, merge)
+	return err == nil || slices.Contains([]string{"", "jeff", "loop"}, merge)
 }
 
 func or(n, def int) int {
@@ -146,6 +156,11 @@ func (c *Config) FailedInARow() int { return or(c.Limits.FailedInARow, defaultFa
 
 // isHost reports whether the worker is a native machine's.
 func isHost(worker string) bool { return strings.HasPrefix(worker, "host:") }
+
+// MachinePrefix starts the kind of a machine's wrapper, the worker
+// machine:<machine>/<machine>.<run>, which takes only the merges of the
+// trunks config.yaml gives its machine.
+const MachinePrefix = "machine:"
 
 // Steps is how many steps one session of the worker's kind may take:
 // native_steps on a machine, run_steps otherwise.
@@ -193,9 +208,9 @@ func (c *Config) validate() []error {
 			if t.Name == "" {
 				bad("repository %s: trunk %d has no name", r.Name, j+1)
 			}
-			if !slices.Contains([]string{"", "jeff", "loop"}, t.Merge) {
-				bad("repository %s: trunk %s: merge is jeff or loop, not %q",
-					r.Name, t.Name, t.Merge)
+			if !c.merger(t.Merge) {
+				bad("repository %s: trunk %s: merge is jeff, loop or a machine "+
+					"of machines, not %q", r.Name, t.Name, t.Merge)
 			}
 			if slices.ContainsFunc(r.Trunks[:j], func(o Trunk) bool {
 				return o.Name == t.Name

@@ -14,7 +14,10 @@
 #      under .scratch/<owner>/<name>/ whose item is done or whose branch is
 #      gone from origin;
 #   4. releases the leases an earlier session of this machine left;
-#   5. asks wf gate whether a step is owed to one of the machine's hosts, and
+#   5. merges, with wf merge, the pull requests that are ready on the trunks
+#      config.yaml gives this machine (merge: <machine>): the wrapper does
+#      it, not a session;
+#   6. asks wf gate whether a step is owed to one of the machine's hosts, and
 #      only then starts a headless Claude Code session on the native skill.
 #      An idle run starts no agent and costs nothing.
 #
@@ -435,6 +438,29 @@ reset_clones cleanup
 # earlier scheduled session of this machine left are released first.
 stage="release"
 wf_release -stale -machine "$machine" -session "$session" || stop "wf release -stale failed"
+# The merges config.yaml gives this machine (a trunk's merge: <machine>) are
+# the wrapper's, not the session's: wf merge holds each to its conditions. One
+# that does not merge is released with the reason and waits for the next run.
+stage="merge"
+merger="machine:$machine/$session"
+rc=0
+owed=$(dist/wf next -all -worker "$merger") || rc=$?
+case $rc in
+0 | 3) ;;
+*) stop "wf next for the machine's merges failed" ;;
+esac
+[ $rc -eq 0 ] || owed=""
+while IFS="$(printf '\t')" read -r name step _; do
+	[ "$step" = merge ] || continue
+	if ! out=$(dist/wf claim "$name" merge -worker "$merger" 2>&1 &&
+		dist/wf merge "$name" -worker "$merger" 2>&1); then
+		why=$(printf '%s\n' "$out" | tail -n 1)
+		wf_release "$name" merge -worker "$merger" -why "not merged: $why" >/dev/null || true
+	fi
+	printf 'merge: %s\n%s\n' "$name" "$out"
+done <<EOF
+$owed
+EOF
 stage="gate"
 if [ "${BW_FORCE:-}" = 1 ]; then
 	echo "gate: skipped (BW_FORCE=1)"

@@ -148,7 +148,7 @@ func (s *State) ReleaseSession(session, why string, now time.Time) []Released {
 	}, why, now)
 }
 
-// ReleaseStale releases every live lease of a host worker whose session
+// ReleaseStale releases every live lease of a host or machine worker whose session
 // names the machine, <machine>.<run>, other than current, the wrapper's own
 // run: what an earlier scheduled session of the machine left. A session
 // whose run starts attended- is skipped, so a scheduled run never frees the
@@ -156,7 +156,8 @@ func (s *State) ReleaseSession(session, why string, now time.Time) []Released {
 func (s *State) ReleaseStale(machine, current, why string, now time.Time) []Released {
 	return s.releaseLive(func(by string) bool {
 		run, ok := strings.CutPrefix(item.Session(by), machine+".")
-		return ok && run != "" && item.Session(by) != current && isHost(by) &&
+		native := isHost(by) || strings.HasPrefix(by, MachinePrefix)
+		return ok && run != "" && item.Session(by) != current && native &&
 			!strings.HasPrefix(run, "attended-")
 	}, why, now)
 }

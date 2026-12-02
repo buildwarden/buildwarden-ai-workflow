@@ -90,7 +90,7 @@ every other time field is a UTC time. Unknown keys are refused.
 | `validate/<host>` | a native session on a machine serving the host | build passes at the heads; pass or fail with evidence |
 | `review` | a fresh `review` agent the tick dispatches, never the builder | pass: no `fix` finding is open. fail: it filed one |
 | `publish` | the tick | no mark: the PR description is set from the note and the draft made ready |
-| `merge` | Jeff; a cloud worker on a trunk configured `merge: loop` | `wf merge` sees every PR merged; it records the merge commits and closes the item |
+| `merge` | Jeff; a cloud worker on a trunk configured `merge: loop`; a machine's wrapper on one configured `merge: <machine>` | `wf merge` sees every PR merged; it records the merge commits and closes the item |
 
 The smallest item is build, review, merge. There is no plan, guide, consolidation or close step:
 build covers the first two, and the review carries consolidation's checks. A build, validate or
@@ -208,7 +208,7 @@ repositories:                 # every repository an item may name
   - name: buildwarden/buildwarden
     profile: docs/development/loop-profile.yaml   # absent: no gates run, and build's mark says so
     trunks:                   # the first is the default
-      - {name: main, merge: jeff}                      # merge: jeff (default) | loop
+      - {name: main, merge: jeff}                      # merge: jeff (default) | loop | <machine>
       - {name: program/componentization, merge: loop}
 machines:                     # native machines: the hosts each serves, the repositories cloned
   - {name: macbook, hosts: [macos-vz, qemu-any], repositories: [buildwarden/buildwarden]}
@@ -284,8 +284,8 @@ program cuts (`LOOP.md`, "Program items"). He has not confirmed these, each one 
 - The process test is a section of the `review` agent, applied when a diff touches the paths
   this repository's profile lists under `triggers.security` (its authority paths).
 - One `LOOP.md`. Budgets, held by `budget/`'s test, which logs the counts: `LOOP.md` 480 lines, this
-  file 360, `API.md` 240, each agent or skill file 160, `docs/` 160 in all, non-test Go 6,000
-  (about 5,980). A limit is a brake, not a target: guidance is not cut to fit one.
+  file 360, `API.md` 240, each agent or skill file 160, `docs/` 160 in all, non-test Go 6,100
+  (about 6,010; raised from 6,000 for a machine's merge). A limit is a brake, not a target: guidance is not cut to fit one.
 - Chosen in the design where it was silent: the three item files side by side in `items/`;
   review and hosts both owed as soon as build passes; a fail mark going stale on any change;
   `publish` as a step with no mark; red CI reopening build; `paused` in place of

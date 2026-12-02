@@ -193,16 +193,18 @@ func need(flags ...string) error {
 	return nil
 }
 
-// checkWorker refuses a worker that is not jeff, cloud/<session> or
-// host:<host>/<machine>.<run>.
+// checkWorker refuses a worker that is not jeff, cloud/<session>,
+// host:<host>/<machine>.<run> or machine:<machine>/<machine>.<run>.
 func checkWorker(worker string) error {
 	kind, session := item.Kind(worker), item.Session(worker)
 	_, host := strings.CutPrefix(kind, "host:")
-	if worker == item.Jeff || (kind == "cloud" || host) && session != "" {
+	machine, merger := strings.CutPrefix(kind, store.MachinePrefix)
+	merger = merger && strings.HasPrefix(session, machine+".")
+	if worker == item.Jeff || (kind == "cloud" || host || merger) && session != "" {
 		return nil
 	}
-	return usagef("wf: -worker %q is not jeff, cloud/<session> or "+
-		"host:<host>/<machine>.<run>", worker)
+	return usagef("wf: -worker %q is not jeff, cloud/<session>, "+
+		"host:<host>/<machine>.<run> or machine:<machine>/<machine>.<run>", worker)
 }
 
 // run is wf: it returns the exit status. 0 done; 1 refused or failed; 2
