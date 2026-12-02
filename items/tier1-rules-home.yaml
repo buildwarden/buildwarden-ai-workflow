@@ -17,3 +17,7 @@ marks:
     by: cloud/20261202T042622Z
     when: 2026-12-02T04:33:41Z
     note: 'LINT-01/02/05 moved to docs/development/tier1.md; README index, loop-contract and rules.yaml refs updated; draft PR #173'
+leases:
+  - step: review
+    by: cloud/20261202T042622Z
+    until: 2026-12-02T06:35:55Z
