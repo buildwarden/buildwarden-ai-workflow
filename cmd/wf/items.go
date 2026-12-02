@@ -90,7 +90,8 @@ func cmdNew(e *env, o *opts, words []string) error {
 // cmdScope records Jeff's scoping of an item that awaits it, an idea or a
 // fix for a red trunk: his word for the kind, the problem, and what wf new
 // takes for an item scoped at filing. The rest of a scoped item's brief is
-// his edit of the file.
+// his edit of the file. A fix that came out over its limit is his from here:
+// the record of it goes, and its attempt stays on its branch.
 func cmdScope(e *env, o *opts, words []string) error {
 	if err := need("kind", o.kind, "problem", o.problem, "worker", o.worker); err != nil {
 		return err
@@ -113,6 +114,9 @@ func cmdScope(e *env, o *opts, words []string) error {
 			return err
 		}
 		it.Priority = cmp.Or(o.priority, it.Priority)
+		if it.RedMain != nil {
+			it.RedMain.Over = ""
+		}
 		if err := sound(s, "scoped"); err != nil {
 			return err
 		}

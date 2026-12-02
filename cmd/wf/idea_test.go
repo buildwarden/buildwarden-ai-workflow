@@ -144,7 +144,7 @@ func TestScope(t *testing.T) {
 	want := item.Item{Name: "relay-log", Title: "The relay truncates its log", Kind: item.Fix,
 		Priority: 1, After: []string{"x"}, Blocks: "x",
 		Brief: item.Brief{Problem: "The log is cut at 64 KiB"}, Hosts: []string{"qemu-any"},
-		Work:  []item.Work{{Repository: "o/r", Trunk: "program/x", Branch: "feat/relay-log"}}}
+		Work: []item.Work{{Repository: "o/r", Trunk: "program/x", Branch: "feat/relay-log"}}}
 	if got := f.item("relay-log"); !reflect.DeepEqual(*got, want) {
 		t.Fatalf("the scoped item is %+v, want %+v", *got, want)
 	}
@@ -199,16 +199,12 @@ func (f *fixture) lines(name string, files map[string]int) {
 // TestRedMain: a fix for a red trunk is the one item a worker other than
 // Jeff files to be built: only while the trunk's CI is red and its estimate
 // is within config.yaml's red_main, 10 lines of code and 50 of tests by
-// default. Build passes while its branch changes at most 20 lines outside
-// tests and 100 of tests; past that the pass is refused and the item is an
-// idea, urgent, with the attempt on its branch, until Jeff scopes it.
+// default. The fix is measured once, when its build is marked a pass: within
+// 20 lines outside tests and 100 of tests it is an ordinary fix from then on.
 func TestRedMain(t *testing.T) {
 	f := newFixture(t)
 	trunk := git(t, filepath.Join(f.root, "remote", "o", "r.git"), "rev-parse", "main")
-	file := func(name, estimate string) []string {
-		return []string{"new", name, "-title", "The lint job fails on main", "-redmain", estimate,
-			"-repository", "o/r", "-worker", cloud1}
-	}
+	file := redMainFix
 	f.exits(1, "CI of main in o/r is green at "+trunk+", not red: file the idea",
 		file("fix-ci", "10/50")...)
 	f.github.ci[trunk] = "ci-ok\tin_progress\t"
@@ -229,10 +225,19 @@ func TestRedMain(t *testing.T) {
 		t.Fatalf("the filed fix is %+v", it)
 	}
 
-	// Within the limit, at its edge: it is built like any fix item.
-	f.wantState("fix-ci", "queued")
+	// Nothing is measured before the build is marked: the fix is offered and
+	// built whatever its branch holds. wf status says that Jeff did not scope it.
+	f.lines("fix-ci", map[string]int{"cmd/draft.go": 400})
+	if out := f.wantState("fix-ci", "queued"); !strings.Contains(out, "(a fix for a red trunk, "+
+		"not scoped by Jeff: estimated at 10 lines of code and 50 of tests, priority 1)") {
+		t.Fatalf("wf status of a fix for a red trunk:\n%s", out)
+	}
 	f.wantNext(cloud1, "fix-ci build")
 	f.take(cloud1, "fix-ci", "build")
+	git(t, f.worktree("fix-ci"), "rm", "-q", "cmd/draft.go")
+
+	// Within the limit, at its edge: the pass is recorded, and it goes on like
+	// any fix item.
 	f.lines("fix-ci", map[string]int{"cmd/fix.go": 19, "docs/fix.md": 1, "cmd/fix_test.go": 60,
 		"driver/testdata/golden.txt": 30, "tests/case.txt": 10})
 	f.github.open("fix-ci", "main")
@@ -240,58 +245,14 @@ func TestRedMain(t *testing.T) {
 	f.wantState("fix-ci", "working")
 	f.wantNext(cloud2, "fix-ci review")
 
-	// One test line more, and it is an idea: nothing is owed or offered.
-	f.lines("fix-ci", map[string]int{"test/more.txt": 1})
-	past := "a fix for a red trunk, past its limit, to scope: its branch changes 20 lines " +
-		"outside tests and 101 of tests, and the limit is 20 and 100 (config.yaml, red_main); " +
-		"the attempt stays on feat/fix-ci"
-	if out := f.wantState("fix-ci", "idea"); !strings.Contains(out, "- "+past+"\n") {
-		t.Fatalf("wf status of a fix past its limit:\n%s", out)
-	}
-	f.wantNext(cloud2)
-	if out := f.ok("status"); !strings.Contains(out, "## Needs Jeff, 3: to scope now, to "+
-		"unblock work\n\n- fix-ci: "+past+"\n") {
-		t.Fatalf("wf status does not list the fix past its limit as urgent:\n%s", out)
-	}
-
-	// Past the limit when build is marked: the pass is refused, whoever
-	// holds the step, and the worker gives it back.
-	if out := f.ok(file("fix-two", "0/0")...); out != "filed\tfix-two\tred-main fix\tpriority 1\n" {
-		t.Fatalf("a second fix for a red trunk is not filed first: %q", out)
-	}
-	f.take(cloud1, "fix-two", "build")
-	f.lines("fix-two", map[string]int{"cmd/fix.go": 21})
-	f.github.open("fix-two", "main")
-	f.exits(1, "build of fix-two is not marked: the item is an idea, and nothing is recorded on "+
-		"one before Jeff scopes it (a fix for a red trunk, past its limit, to scope: its "+
-		"branch changes 21 lines outside tests and 0 of tests", "mark", "fix-two", "build",
-		"pass", "-worker", cloud1)
-	if it := f.item("fix-two"); len(it.Marks) != 0 {
-		t.Fatalf("the refused pass left marks: %+v", it.Marks)
-	}
-	f.ok("release", "fix-two", "build", "-worker", cloud1, "-why", "past the red-main limit")
-	f.wantState("fix-two", "idea")
-
-	// Jeff scopes it: his check-in is the kind and the problem. The limit
-	// bound the fix built without it, and binds no longer.
-	it = f.item("fix-two")
-	it.Kind, it.Brief.Problem = item.Fix, "The lint job reads a file main no longer has"
-	if err := it.Save(filepath.Join(f.state(), "items", "fix-two.yaml")); err != nil {
-		t.Fatal(err)
-	}
-	f.ok("commit", "-worker", "jeff", "-m", "fix-two: scoped", "items/fix-two.yaml")
-	f.take(cloud2, "fix-two", "build")
-	f.ok("mark", "fix-two", "build", "pass", "-worker", cloud2)
-
-	// A binary file has no lines to count: it is past any limit.
-	f.ok(file("fix-bin", "1/0")...)
-	f.lines("fix-bin", map[string]int{"cmd/fix.go": 1})
-	write(t, "a\x00b", f.worktree("fix-bin"), "cmd/blob.bin")
-	f.lines("fix-bin", nil)
-	if out := f.wantState("fix-bin", "idea"); !strings.Contains(out, "its branch changes "+
-		"cmd/blob.bin, a binary file, which has no lines to count; the attempt stays on "+
-		"feat/fix-bin") {
-		t.Fatalf("wf status of a fix with a binary file:\n%s", out)
+	// It was measured once. What the branch gains afterwards, a finding's fix
+	// for one, is built and marked with no second look at its size.
+	f.lines("fix-ci", map[string]int{"cmd/more.go": 300, "test/more.txt": 300})
+	f.wantState("fix-ci", "working")
+	f.take(cloud2, "fix-ci", "build")
+	f.ok("mark", "fix-ci", "build", "pass", "-worker", cloud2)
+	if it := f.item("fix-ci"); it.RedMain.Over != "" || len(it.Marks) != 2 {
+		t.Fatalf("a fix measured once was measured again: %+v", it)
 	}
 
 	// The four numbers are config.yaml's.
@@ -303,9 +264,133 @@ func TestRedMain(t *testing.T) {
 	f.ok(file("fix-three", "3/4")...)
 	f.take(cloud1, "fix-three", "build")
 	f.lines("fix-three", map[string]int{"cmd/fix.go": 5, "cmd/fix_test.go": 7})
-	if out := f.wantState("fix-three", "idea"); !strings.Contains(out, "5 lines outside tests "+
-		"and 7 of tests, and the limit is 5 and 6") {
-		t.Fatalf("wf status with red_main configured:\n%s", out)
+	f.github.open("fix-three", "main")
+	f.exits(1, "changes 5 lines outside tests and 7 of tests; the limit is 5 and 6", "mark",
+		"fix-three", "build", "pass", "-worker", cloud1)
+}
+
+// redMainFix is the wf new command of a cloud worker that files a fix for a
+// red trunk with the estimate.
+func redMainFix(name, estimate string) []string {
+	return []string{"new", name, "-title", "The lint job fails on main", "-redmain", estimate,
+		"-repository", "o/r", "-worker", cloud1}
+}
+
+// TestRedMainOverItsLimit: a fix for a red trunk that is over the limit when
+// its build is marked gets no pass. wf records it on the item, once, and gives
+// the step back; the item is then Jeff's to scope, in his agenda's third
+// group with the branch named, whatever happens to the branch afterwards.
+// Nothing offers a second build. His scoping clears the record, and no limit
+// binds the fix he has scoped.
+func TestRedMainOverItsLimit(t *testing.T) {
+	f := newFixture(t)
+	file := redMainFix
+	trunk := git(t, filepath.Join(f.root, "remote", "o", "r.git"), "rev-parse", "main")
+	f.github.ci[trunk] = "ci-ok\tcompleted\tfailure"
+	f.ok(file("fix-two", "0/0")...)
+	f.take(cloud1, "fix-two", "build")
+	f.lines("fix-two", map[string]int{"cmd/fix.go": 21})
+	f.github.open("fix-two", "main")
+	over := "its attempt, on feat/fix-two, changes 21 lines outside tests and 0 of tests; the " +
+		"limit is 20 and 100 (config.yaml, red_main)"
+	f.exits(1, "build of fix-two is not marked, and the step is given back: a fix for a red "+
+		"trunk is built without Jeff's scoping only within a limit, and "+over+". That is "+
+		"recorded on the item, which is Jeff's to scope now", "mark", "fix-two", "build", "pass",
+		"-worker", cloud1)
+	it := f.item("fix-two")
+	if len(it.Marks) != 0 || len(it.Leases) != 0 || it.RedMain.Over != over || it.Work[0].PR != 0 ||
+		len(it.Triggers) != 0 {
+		t.Fatalf("the fix over its limit is recorded as %+v, red_main %+v", it, it.RedMain)
+	}
+	if log := git(t, f.state(), "log", "-1", "--format=%s", "origin/queue"); log !=
+		"fix-two: over the limit of a fix for a red trunk, to Jeff" {
+		t.Fatalf("the commit that records it is %q", log)
+	}
+	urgent := "## Needs Jeff, 3: to scope now, to unblock work\n\n- fix-two: a fix for a red " +
+		"trunk, over its limit, to scope: " + over + "\n"
+	if out := f.ok("status"); !strings.Contains(out, urgent) ||
+		!strings.Contains(out, "| fix-two | 1 | idea |  |\n") {
+		t.Fatalf("wf status does not list the fix over its limit as urgent, and an idea:\n%s", out)
+	}
+
+	// No second build is offered, to this worker or another, and none is
+	// taken or marked: the record is not a fail to retry.
+	offered := func() {
+		t.Helper()
+		f.wantState("fix-two", "idea")
+		for _, worker := range []string{cloud1, cloud2, "jeff"} {
+			f.wantNext(worker)
+			f.exits(1, "it is idea, and owed nothing", "claim", "fix-two", "build", "-worker",
+				worker)
+		}
+		f.exits(1, "the item is an idea, and nothing is recorded on one before Jeff scopes it "+
+			"(a fix for a red trunk, over its limit, to scope: "+over, "mark", "fix-two", "build",
+			"pass", "-worker", cloud1)
+	}
+	offered()
+
+	// It is sticky. The branch trimmed back within the limit, or grown, or
+	// the trunk green again: the item waits for Jeff as it did, and what was
+	// measured is what was recorded.
+	f.lines("fix-two", map[string]int{"cmd/fix.go": 3})
+	offered()
+	f.lines("fix-two", map[string]int{"cmd/fix.go": 3, "cmd/other.go": 90})
+	delete(f.github.ci, trunk)
+	offered()
+	if it := f.item("fix-two"); it.RedMain.Over != over || len(it.Marks) != 0 {
+		t.Fatalf("a look at the item changed what was recorded: %+v", it.RedMain)
+	}
+
+	// Until Jeff scopes it, wf status says that he did not; a pull request's
+	// description takes that line from there, and from nowhere else.
+	unscoped := "(a fix for a red trunk, not scoped by Jeff: estimated at 0 lines of code and " +
+		"0 of tests, priority 1)"
+	if out := f.ok("status", "fix-two"); !strings.Contains(out, unscoped) {
+		t.Fatalf("wf status of a fix Jeff has not scoped:\n%s", out)
+	}
+	f.exits(1, "scoping an item (-kind, -problem, -host, -priority, -after) is Jeff's", "scope",
+		"fix-two", "-kind", "fix", "-problem", "P", "-worker", cloud1)
+
+	// Jeff's scoping clears it: his check-in is the kind and the problem, the
+	// attempt is still on its branch, and no limit binds the fix from here.
+	f.ok("scope", "fix-two", "-kind", "fix", "-problem",
+		"The lint job reads a file main no longer has", "-worker", "jeff")
+	it = f.item("fix-two")
+	if it.RedMain == nil || it.RedMain.Over != "" || it.Kind != item.Fix || it.Priority != 1 ||
+		len(it.Work) != 1 {
+		t.Fatalf("the fix Jeff scoped is %+v, red_main %+v", it, it.RedMain)
+	}
+	out := f.wantState("fix-two", "queued")
+	if strings.Contains(out, "not scoped by Jeff") || strings.Contains(out, "Needs Jeff") ||
+		!strings.Contains(out, "(fix, priority 1)") {
+		t.Fatalf("wf status still says that Jeff did not scope the fix:\n%s", out)
+	}
+	f.wantNext(cloud2, "fix-two build")
+	f.take(cloud2, "fix-two", "build")
+	f.ok("mark", "fix-two", "build", "pass", "-worker", cloud2)
+	f.wantNext(cloud1, "fix-two review")
+
+	// A binary file has no lines to count: it is over any limit.
+	f.github.ci[trunk] = "ci-ok\tcompleted\tfailure"
+	f.ok(file("fix-bin", "1/0")...)
+	f.take(cloud1, "fix-bin", "build")
+	f.lines("fix-bin", map[string]int{"cmd/fix.go": 1})
+	write(t, "a\x00b", f.worktree("fix-bin"), "cmd/blob.bin")
+	f.lines("fix-bin", nil)
+	f.github.open("fix-bin", "main")
+	f.exits(1, "its attempt, on feat/fix-bin, changes cmd/blob.bin, a binary file, which has no "+
+		"lines to count", "mark", "fix-bin", "build", "pass", "-worker", cloud1)
+	f.wantState("fix-bin", "idea")
+
+	// A pass refused for what it lacks records nothing: the fix is not in
+	// place yet, and it is measured when it is.
+	f.ok(file("fix-gate", "1/0")...)
+	f.take(cloud1, "fix-gate", "build")
+	f.lines("fix-gate", map[string]int{"cmd/fix.go": 2})
+	f.exits(1, "o/r has no open pull request of feat/fix-gate", "mark", "fix-gate", "build",
+		"pass", "-worker", cloud1)
+	if it := f.item("fix-gate"); it.RedMain.Over != "" || len(it.Marks) != 0 || len(it.Leases) != 1 {
+		t.Fatalf("a refused pass of a fix within its limit left %+v", it)
 	}
 }
 

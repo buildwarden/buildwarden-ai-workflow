@@ -68,8 +68,11 @@ for a review, at the pushed head and clean. Give the agent only:
   design returned. `wf` checks the step itself (`build pass` runs the gates).
   A refused mark says what is missing: dispatch a fresh agent of the same kind
   once with that text. Refused again: mark it `fail` with the refusal as the
-  note, or release it if that is refused too. Refused because the item is an
-  idea (a fix for a red trunk past its limit): release it at once.
+  note, or release it if that is refused too.
+- **A build pass not marked because a fix for a red trunk is over its limit**
+  is no refusal to retry: `wf` has written it on the item and given the step
+  back. Dispatch no builder, and give no agent that text or the limit: nothing
+  is retried or trimmed. The item is Jeff's to scope: notify him now.
 - **"Waiting on q<N>"**: `dist/wf release ITEM STEP -worker $W -why "waiting
   on q<N>"`, then notify Jeff now, before the next step.
 - **Not done, or the agent died**: `dist/wf release ITEM STEP -worker $W -why
@@ -80,9 +83,11 @@ for a review, at the pushed head and clean. Give the agent only:
 
 A question stops its item, not the run. The moment one is asked (by an agent,
 or by `wf` after three fails or a stall), a `design-review` becomes owed, or
-an idea needs scoping now (one filed with `-blocks`, or a mark refused on
-one), send Jeff a push notification (the PushNotification tool): the item, the
-question, its options, recommended first, and "answer in a sitting: /human".
+an idea needs scoping now (one filed with `-blocks`, or a fix for a red trunk
+that `wf mark` found over its limit), send Jeff a push notification (the
+PushNotification tool): the item, the question, its options, recommended
+first, and "answer in a sitting: /human"; for an idea, its line of `dist/wf
+status`, which names the branch that holds a fix's attempt.
 Without the tool, say so at the top of the digest. Never answer, pick an
 option, or dispatch work that depends on the answer.
 
@@ -91,7 +96,9 @@ option, or dispatch work that depends on the answer.
 For each work entry's PR, write the description from
 `.dev/queue/items/ITEM.md` as it stands, followed by "Validated" (each host's
 pass mark, with its note) and "Findings" (each open `note` finding and each
-finding Jeff accepted), one line each, from the item file. Then, over REST
+finding Jeff accepted), one line each, from the item file. When `dist/wf
+status ITEM` heads the item "a fix for a red trunk, not scoped by Jeff", put
+that line first: he reads there that it bypassed scoping. Then, over REST
 (`gh pr` is refused in a cloud session), `gh api -X PATCH
 repos/<owner>/<name>/pulls/<n> -F body=@<file>` and `gh api -X POST
 repos/<owner>/<name>/pulls/<n>/ccr/ready_for_review`. Publish has no mark.

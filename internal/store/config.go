@@ -82,8 +82,9 @@ type Limits struct {
 
 // RedMain bounds, in changed lines outside tests and in them, the one fix
 // that is built without Jeff's check-in, a fix for a red trunk: what its
-// filing agent may estimate, and what its branch may change when build is
-// marked. 0 is the default: 10, 50, 20, 100.
+// filing agent may estimate for the loop to start it, and the size over
+// which wf mark, checking once, hands the built fix to Jeff instead of
+// recording its pass. 0 is the default: 10, 50, 20, 100.
 type RedMain struct {
 	EstimateCode  int `yaml:"estimate_code,omitempty"`
 	EstimateTests int `yaml:"estimate_tests,omitempty"`

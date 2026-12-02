@@ -134,6 +134,21 @@ func section(b *strings.Builder, heading string, lines []string) {
 	}
 }
 
+// kindLine is the item's kind as wf status heads it: Jeff's word for it, or
+// what the item is while it has none. That a fix for a red trunk is built
+// without his scoping is said here, while it is so, and nowhere else: publish
+// copies it into the pull request's description.
+func kindLine(it *item.Item) string {
+	switch {
+	case it.Kind != "":
+		return it.Kind
+	case it.RedMain != nil:
+		return fmt.Sprintf("a fix for a red trunk, not scoped by Jeff: estimated at %d "+
+			"lines of code and %d of tests", it.RedMain.Code, it.RedMain.Tests)
+	}
+	return "no kind yet"
+}
+
 // itemText is one item's view, whole.
 func (e *env) itemText(s *store.State, it *item.Item) (string, error) {
 	v, err := derive.Derive(it, e.worldOf(s))
@@ -143,7 +158,7 @@ func (e *env) itemText(s *store.State, it *item.Item) (string, error) {
 	waits(s, it, v)
 	var b strings.Builder
 	fmt.Fprintf(&b, "# %s: %s\n\n%s (%s, priority %d)\n", it.Name, v.State, it.Title,
-		cmp.Or(it.Kind, "no kind yet"), it.Priority)
+		kindLine(it), it.Priority)
 	var heads, owed, passes []string
 	for _, k := range it.Work {
 		heads = append(heads, fmt.Sprintf("%s %s is at %s", k.Repository, k.Branch,

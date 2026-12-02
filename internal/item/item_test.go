@@ -218,7 +218,9 @@ func TestLoadAndSave(t *testing.T) {
 func idea(it *Item) { *it = Item{Name: it.Name, Title: it.Title, Priority: it.Priority} }
 
 // TestAnIdeaIsItsTitle: an idea's file holds its name, title and priority and
-// nothing else, and reads back as written; so do blocks and red_main.
+// nothing else, and reads back as written; so do blocks and red_main. An item
+// awaits scoping while it has no brief, unless it is a fix for a red trunk
+// that nothing has recorded as over its limit.
 func TestAnIdeaIsItsTitle(t *testing.T) {
 	it := &Item{Name: "relay-log", Title: "The relay truncates its log", Priority: 14}
 	data, err := it.Bytes()
@@ -228,11 +230,24 @@ func TestAnIdeaIsItsTitle(t *testing.T) {
 	}
 	text := want + "blocks: relay-exit-code\nred_main:\n  code: 4\n  tests: 20\n"
 	back, err := Parse("relay-log.yaml", []byte(text))
-	if err != nil || back.Blocks != "relay-exit-code" || *back.RedMain != (RedMain{4, 20}) {
+	if err != nil || back.Blocks != "relay-exit-code" || *back.RedMain != (RedMain{4, 20, ""}) {
 		t.Fatalf("blocks and red_main were read as %+v, %v", back, err)
 	}
 	if data, _ = back.Bytes(); string(data) != text {
 		t.Errorf("blocks and red_main are written as %q; want %q", data, text)
+	}
+	if !it.Unscoped() || back.Unscoped() {
+		t.Errorf("an idea awaits scoping, and a fix for a red trunk does not: %v, %v",
+			it.Unscoped(), back.Unscoped())
+	}
+	back.RedMain.Over = "its attempt changes 21 lines outside tests"
+	if data, _ = back.Bytes(); !back.Unscoped() || string(data) != text+"  over: "+
+		back.RedMain.Over+"\n" {
+		t.Errorf("a fix recorded as over its limit: unscoped %v, written as %q",
+			back.Unscoped(), data)
+	}
+	if back.Brief.Problem = "P"; back.Unscoped() {
+		t.Error("an item with a brief awaits scoping")
 	}
 }
 

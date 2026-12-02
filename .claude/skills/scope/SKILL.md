@@ -35,17 +35,22 @@ save it for later?"** It is his call every time, for a fix as for a feature.
 - **Scope it now, anything else.** Steps 2 to 5.
 
 **An idea already saved**, picked by him or listed to scope now, gets the same
-conversation; a fix for a red trunk that passed its limit has its attempt on
-its branch. In place of `dist/wf new`, record what scoping settles with:
+conversation. A fix for a red trunk that came out over its limit has its
+attempt on the branch `dist/wf status` names: read that diff with him first.
+He decides what the fix should be; the build that follows starts from the
+attempt or replaces it. In place of `dist/wf new`, record what scoping
+settles with:
 
     dist/wf scope <item> -kind fix|scoped -problem "<problem>" \
       -repository <owner>/<name>[@<trunk>] [-host <host>]... \
       [-priority N] [-after <item>]... -worker jeff
 
 It keeps the idea's title, its `blocks` and, unless he gives one, its
-priority. Never write an idea's `kind`, `brief` or `work` into its file by
-hand. For a scoped item the claim, the rest of the brief and the note then
-follow as in step 3.
+priority; a fix for a red trunk has its work already and takes no
+`-repository`. Never write an idea's `kind`, `brief` or `work` into its file
+by hand. For a scoped item the claim, the rest of the brief and the note then
+follow as in step 3; where a note exists already, rewrite its "What and why"
+from the brief.
 
 ## 2. The scoping conversation
 

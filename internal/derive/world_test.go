@@ -229,9 +229,6 @@ func (w *world) MergeBy(k item.Work) (string, error) {
 	return derive.Jeff, nil
 }
 
-// Past: no test repository holds a fix for a red trunk past its limit.
-func (w *world) Past(*item.Item) (string, error) { return "", nil }
-
 // answer is one recorded answer of a World.
 type answer struct {
 	paths  []string
@@ -293,13 +290,6 @@ func (r *recording) PR(k item.Work) (derive.PR, error) {
 func (r *recording) MergeBy(k item.Work) (string, error) {
 	return r.ask(fmt.Sprint("MergeBy ", k), func() answer {
 		s, _ := r.live.MergeBy(k)
-		return answer{text: s}
-	}).text, nil
-}
-
-func (r *recording) Past(it *item.Item) (string, error) {
-	return r.ask("Past "+it.Name, func() answer {
-		s, _ := r.live.Past(it)
 		return answer{text: s}
 	}).text, nil
 }

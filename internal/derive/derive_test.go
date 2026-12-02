@@ -19,7 +19,6 @@ type fake struct {
 	heads   map[string]string
 	changed map[string][]string // by commit: the own delta from it to the head
 	prs     map[string]derive.PR
-	past    string // how a red-trunk fix passes its limit; "": it is within it
 	failing string
 	asked   int
 }
@@ -47,8 +46,6 @@ func (f *fake) Reaches(_ item.Work, _ string, paths []string) ([]string, bool, e
 func (f *fake) PR(k item.Work) (derive.PR, error) { return f.prs[k.Repository], f.err("PR") }
 
 func (f *fake) MergeBy(item.Work) (string, error) { return derive.Jeff, f.err("MergeBy") }
-
-func (f *fake) Past(*item.Item) (string, error) { return f.past, f.err("Past") }
 
 var when = time.Date(2026, 12, 1, 12, 0, 0, 0, time.UTC)
 
@@ -192,7 +189,9 @@ func TestCorners(t *testing.T) {
 // TestIdeas: an item with no brief is an idea. Nothing is owed on it, it is
 // not PR ready, and it is Jeff's to scope: when he chooses, or urgently when
 // it blocks an item. The one item built with no brief is a fix for a red
-// trunk, and only while its branches are within the limit.
+// trunk, until wf mark records on it that it came out over its limit: from
+// then on it is an idea whatever its branch is, since nothing is measured
+// here, and until Jeff scopes it.
 func TestIdeas(t *testing.T) {
 	idea := func(it *item.Item, _ *fake) {
 		*it = item.Item{Name: it.Name, Title: "The relay\ntruncates its log", Priority: 3}
@@ -226,15 +225,23 @@ func TestIdeas(t *testing.T) {
 		{"a fix for a red trunk, within its limit", redMain, derive.PRReady, "merge",
 			derive.Need{Group: derive.Finish, Text: "merge: buildwarden/buildwarden#7 into main"},
 			true},
-		{"a fix for a red trunk, past its limit", func(it *item.Item, f *fake) {
+		{"a fix for a red trunk, recorded as over its limit", func(it *item.Item, f *fake) {
 			redMain(it, f)
-			f.past = "its branch changes 21 lines outside tests"
-		}, derive.Idea, "", derive.Need{Group: derive.Urgent, Text: "a fix for a red trunk, " +
-			"past its limit, to scope: its branch changes 21 lines outside tests"}, true},
+			it.RedMain.Over = "its attempt, on feat/an-item, changes 21 lines outside tests"
+		}, derive.Idea, "", derive.Need{Group: derive.Urgent, Text: "a fix for a red trunk, over " +
+			"its limit, to scope: its attempt, on feat/an-item, changes 21 lines outside tests"},
+			true},
+		// It stays his whatever the branch becomes: trimmed, or grown.
+		{"a fix recorded as over its limit, its branch changed since", func(it *item.Item, f *fake) {
+			redMain(it, f)
+			it.RedMain.Over = "its attempt, on feat/an-item, changes 21 lines outside tests"
+			f.heads[product], f.changed["h1"] = "h2", []string{"relay/exit.go"}
+		}, derive.Idea, "", derive.Need{Group: derive.Urgent, Text: "a fix for a red trunk, over " +
+			"its limit, to scope: its attempt, on feat/an-item, changes 21 lines outside tests"},
+			true},
 		// Jeff scoped it: the limit binds a fix built without his check-in only.
-		{"a fix for a red trunk that Jeff has scoped", func(it *item.Item, f *fake) {
-			it.RedMain, f.past = &item.RedMain{Code: 4, Tests: 20}, "its branch changes 400 lines"
-			f.failing = "Past"
+		{"a fix for a red trunk that Jeff has scoped", func(it *item.Item, _ *fake) {
+			it.RedMain = &item.RedMain{Code: 4, Tests: 20, Over: "left by a hand edit"}
 		}, derive.PRReady, "merge",
 			derive.Need{Group: derive.Finish, Text: "merge: buildwarden/buildwarden#7 into main"},
 			true},
@@ -254,13 +261,14 @@ func TestIdeas(t *testing.T) {
 			t.Errorf("%s: the World was asked %d questions", c.name, f.asked)
 		}
 	}
-	// Jeff merged a fix that is past its limit: it is merged work, not an
+	// Jeff merged a fix that is over its limit: it is merged work, not an
 	// idea, and the merge is recorded like any other.
 	it, f := passed()
 	redMain(it, f)
-	f.past, f.prs[product] = "its branch changes 21 lines", derive.PR{Head: "h1", Merged: true}
+	it.RedMain.Over, f.prs[product] = "its attempt changes 21 lines", derive.PR{Head: "h1",
+		Merged: true}
 	if v := derivePure(t, it, f); v.State != derive.Working || owedLine(v) != "merge" {
-		t.Errorf("a merged fix past its limit: %s, owed [%s]", v.State, owedLine(v))
+		t.Errorf("a merged fix over its limit: %s, owed [%s]", v.State, owedLine(v))
 	}
 }
 
@@ -310,13 +318,10 @@ func TestAMergedItemAsksNothing(t *testing.T) {
 // TestTheWorldsErrorIsReturned: derive guesses nothing when a question to
 // the World fails; the error names the item.
 func TestTheWorldsErrorIsReturned(t *testing.T) {
-	for _, method := range []string{"Head", "PR", "Reaches", "OwnDelta", "MergeBy", "Past"} {
+	for _, method := range []string{"Head", "PR", "Reaches", "OwnDelta", "MergeBy"} {
 		it, f := passed()
 		if method == "OwnDelta" {
 			f.heads[product] = "h2"
-		}
-		if method == "Past" {
-			it.Kind, it.Brief, it.RedMain = "", item.Brief{}, &item.RedMain{}
 		}
 		f.failing = method
 		v, err := derive.Derive(it, f)

@@ -17,7 +17,8 @@ The tick holds the step's lease and gave you the item's name, its worker name
    repository.
 2. The item, in `.dev/queue/items/`: `<item>.yaml` (the brief, every question
    with its answer, every finding), `<item>.md` (the note) and, for a scoped
-   item, `<item>.design.md`. A fix for a red trunk has its title for a brief.
+   item, `<item>.design.md`. A fix for a red trunk that Jeff has not scoped
+   has its title for a brief.
 3. In each repository's worktree (`.scratch/<owner>/<name>/<item>`, at the
    pushed head), its `AGENTS.md` and the standards it points to for the paths
    the diff changes, as the branch has them. Its rules about designing,

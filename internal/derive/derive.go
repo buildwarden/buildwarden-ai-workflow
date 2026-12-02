@@ -29,9 +29,6 @@ type World interface {
 	PR(w item.Work) (PR, error)
 	// MergeBy is who merges into the entry's trunk: "jeff" or "cloud".
 	MergeBy(w item.Work) (string, error)
-	// Past is how the branches of a fix for a red trunk pass config.yaml's
-	// limit on the lines such a fix changes, "" while they are within it.
-	Past(it *item.Item) (string, error)
 }
 
 // PR is a pull request as GitHub reports it. CI is green, red or pending.
@@ -154,9 +151,7 @@ func Derive(it *item.Item, w World) (*View, error) {
 	if err := d.read(); err != nil {
 		return nil, fmt.Errorf("item %s: %w", it.Name, err)
 	}
-	if idea, err := d.idea(); err != nil {
-		return nil, fmt.Errorf("item %s: %w", it.Name, err)
-	} else if idea {
+	if d.idea() {
 		return d.view, nil
 	}
 	if err := d.judge(); err != nil {
@@ -173,27 +168,24 @@ func Derive(it *item.Item, w World) (*View, error) {
 }
 
 // idea is rule 2.2: it reports whether the item awaits Jeff's scoping, having
-// no brief and being no fix for a red trunk within its limit. Nothing is
-// owed on an idea. It is Jeff's: urgent when it blocks an item or is such a
-// fix, otherwise saved for when he chooses. An item whose every pull request
-// has merged is past scoping, whatever it lacks.
-func (d *deriving) idea() (bool, error) {
+// no brief and being no fix for a red trunk, or one that wf mark found over
+// its limit. That was recorded once, on the item: nothing here measures a
+// branch. Nothing is owed on an idea. It is Jeff's: urgent when it blocks an
+// item or is such a fix, otherwise saved for when he chooses. An item whose
+// every pull request has merged is past scoping, whatever it lacks.
+func (d *deriving) idea() bool {
 	switch it := d.it; {
-	case it.Brief.Problem != "" || d.allSettled():
-		return false, nil
+	case !it.Unscoped() || d.allSettled():
+		return false
 	case it.RedMain != nil:
-		past, err := d.w.Past(it)
-		if err != nil || past == "" {
-			return false, err
-		}
-		d.need(Urgent, "a fix for a red trunk, past its limit, to scope: "+past)
+		d.need(Urgent, "a fix for a red trunk, over its limit, to scope: "+it.RedMain.Over)
 	case it.Blocks != "":
 		d.need(Urgent, "an idea that blocks "+it.Blocks+", to scope: "+oneLine(it.Title))
 	default:
 		d.need(Saved, "an idea to scope: "+oneLine(it.Title))
 	}
 	d.view.State = Idea
-	return true, nil
+	return true
 }
 
 func (d *deriving) need(group int, text string) {

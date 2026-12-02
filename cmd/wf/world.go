@@ -179,32 +179,27 @@ func (w *world) MergeBy(k item.Work) (string, error) { return w.cfg.MergeBy(k) }
 // one under a directory named test, tests or testdata.
 var testPath = regexp.MustCompile(`(^|/)(tests?|testdata)/|_test\.[^/]*$`)
 
-// Past counts the lines each branch of the item that is on the remote
-// changes against its trunk, outside tests and in them, and says how the
-// sums pass config.yaml's red_main limit; "" while they are within it. A
-// binary file is past any limit.
-func (w *world) Past(it *item.Item) (string, error) {
-	code, tests := 0, 0
+// over measures a fix for a red trunk as it was built: the lines its
+// branches change against their trunks, outside tests and in them. It says
+// how the sums are over config.yaml's red_main limit, naming the branch that
+// holds the attempt; "" within the limit. A binary file is over any limit.
+// wf mark asks this once for a fix; nothing derives it afterwards.
+func (w *world) over(it *item.Item) (string, error) {
+	code, tests, branch := 0, 0, it.Work[0].Branch
 	for _, k := range it.Work {
 		r, err := w.clone(k.Repository)
 		if err != nil {
 			return "", err
 		}
-		if head, err := r.Head(k.Branch); err != nil {
-			return "", err
-		} else if head == "" {
-			continue
-		}
 		lines, err := r.Lines(k.Trunk, k.Branch)
 		if err != nil {
 			return "", err
 		}
-		for path, n := range lines {
-			switch {
+		for _, path := range slices.Sorted(maps.Keys(lines)) {
+			switch n := lines[path]; {
 			case n < 0:
-				return fmt.Sprintf("its branch changes %s, a binary file, "+
-					"which has no lines to count; the attempt stays on %s",
-					path, k.Branch), nil
+				return fmt.Sprintf("its attempt, on %s, changes %s, a binary "+
+					"file, which has no lines to count", branch, path), nil
 			case testPath.MatchString(path):
 				tests += n
 			default:
@@ -216,9 +211,9 @@ func (w *world) Past(it *item.Item) (string, error) {
 	if code <= lim.DiffCode && tests <= lim.DiffTests {
 		return "", nil
 	}
-	return fmt.Sprintf("its branch changes %d lines outside tests and %d of tests, and the "+
-		"limit is %d and %d (config.yaml, red_main); the attempt stays on %s", code, tests,
-		lim.DiffCode, lim.DiffTests, it.Work[0].Branch), nil
+	return fmt.Sprintf("its attempt, on %s, changes %d lines outside tests and %d of "+
+		"tests; the limit is %d and %d (config.yaml, red_main)", branch, code, tests,
+		lim.DiffCode, lim.DiffTests), nil
 }
 
 // survey derives every open item's view. An item whose derivation fails

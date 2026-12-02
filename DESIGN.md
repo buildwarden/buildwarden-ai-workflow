@@ -27,6 +27,7 @@ brief:                                # Jeff's scoping writes it; an item with n
   approach: ...                       # the approach chosen
   alternatives: [...]                 # each one turned down, with why
 # red_main: {code: 8, tests: 30}      # a fix for a red trunk: its estimate, and no kind or brief
+#   over: <what wf mark counted>      # set once, when the fix as built is over the limit; wf scope clears it
 work:                                 # one entry per repository
   - repository: buildwarden/buildwarden-specs
     trunk: main                       # a trunk config.yaml lists for the repository
@@ -110,9 +111,8 @@ is the paths the branch itself changed since; trunk's changes arriving by a merg
 2. **What is owed**, taking the first that applies:
    1. a pass `merge` mark: nothing, it is merged; every PR merged and no such mark: `merge`;
    2. nothing, for an idea and under an open question that blocks `all`. An item with no brief is an
-      idea. So is a fix for a red trunk (`red_main`, no brief) while its branches, summed, change
-      more lines than `red_main`'s `diff_code` outside tests or `diff_tests` in them; a test's path
-      has `_test.` in its file name, or a directory `test`, `tests` or `testdata`;
+      idea, unless it is a fix for a red trunk (`red_main`) with no `red_main.over`. That is read
+      from the file alone: no branch is measured here ("Human gates", "A fix for a red trunk");
    3. a scoped item whose latest `design` or `design-review` mark is missing or a fail: `design`,
       which is Jeff's until the brief has its five parts;
    4. `build`, when it does not pass, a `fix` finding is open, a `validate` fail stands with no
@@ -133,7 +133,8 @@ is the paths the branch itself changed since; trunk's changes arriving by a merg
    `needs-host` (only host steps are); `needs-jeff` (no step is, and something is Jeff's). `wf
    status` lists what is Jeff's, whatever the state, by the groups of a sitting's agenda
    (`LOOP.md`): PRs awaiting his merge; open questions, unreviewed triggers and designs that are
-   his; ideas that block an item or are a fix past `red_main`; then the other ideas and the holds.
+   his; ideas that block an item or are a fix over `red_main`'s limit; then the other ideas and the
+   holds.
 5. **Three fails.** When the last `limits.failed_in_a_row` marks of one step are fails, `wf mark`
    asks Jeff a question that blocks `all`.
 6. **Stall.** A release without a mark records the heads. A second in a row of the same step at the
@@ -153,11 +154,23 @@ is the paths the branch itself changed since; trunk's changes arriving by a merg
 `wf` records no mark, question or finding on one. Jeff scopes it now or saves it for later. Scoping
 records his word for `kind` and writes the brief: `wf scope` (`wf new`, when he scopes at filing)
 writes the kind, the problem and the work, and the rest of a brief is a hand edit of the item's
-file; `wf` takes both from `jeff` alone. For a fix it is a quick check-in on its shape, then build. Nothing is built
-without it, except a fix for a red trunk: an agent files it with an estimate within `red_main`, `wf`
-checks through `gh` that the trunk's CI is red, files it at priority 1, does not hold it to
-`limits.in_progress`, and holds the branch to `red_main`'s limit (rule 2.2). Lines are added plus
-removed, as `git diff --numstat` counts them.
+file; `wf` takes both from `jeff` alone. For a fix it is a quick check-in on its shape, then build.
+Nothing is built without it, with one exception.
+
+**A fix for a red trunk** is that exception. An agent files it with an
+estimate within `red_main`'s; `wf` checks through `gh` that the trunk's CI is red, files it at
+priority 1 and does not hold it to `limits.in_progress`. The estimate gates the start only. The size
+is checked once, by `wf mark ITEM build pass`, before the gates, while the item has neither a brief
+nor a build pass: its branches' lines against the merge base with their trunks, added plus removed
+as `git diff --numstat` counts them, summed outside tests and in them (a test's path has `_test.`
+in its file name, or a directory `test`, `tests` or `testdata`). Within `diff_code` and `diff_tests`
+the mark goes on, and nothing measures the fix again. Over either, or with a binary file, `wf`
+records no mark: in a commit of its own it writes what it counted to `red_main.over`, drops the
+build's leases and exits 1. The item is then an idea, in the agenda's third group with its branch
+named, until `wf scope` clears the field: the limit is a guideline, so nothing re-derives it,
+retries the build or tells a builder to trim, and no limit binds a fix Jeff has scoped. That such a
+fix was built without his scoping is not kept in the note: `wf status ITEM` heads the item with it
+while it has no kind, and publish copies that line.
 
 **Scoping and pair design** are one attended sitting by default, a live back-and-forth and not
 pick-an-answer. Its one durable output is the **brief**, which the design is held to. Handing off is
@@ -277,9 +290,9 @@ program cuts (`LOOP.md`, "Program items"). He has not confirmed these, each one 
   pass at the same head; the brief rule of 2.3; one empty delta review after Jeff accepts all.
 - Chosen with the amendments of 2026-12-01: an item with no brief is an idea, scoped by `wf scope`,
   which leaves an item that is scoped to Jeff's edit of its file; `blocks` holds the item it names as `after` would; the red check is the trunk head's
-  CI at filing; the limit is derived at every look, so a branch cut back within it is built again,
-  and binds no fix Jeff has scoped; a binary file is past it; the fix is filed at priority 1, ties
-  by name, and `limits.in_progress` never holds it; `wf commit` takes no item file from a worker
+  CI at filing; the fix is measured before the gates of its build mark, so a pass the gates refuse
+  is measured again when it is marked again, and an over result is final; a binary file is over; the
+  fix is filed at priority 1, ties by name, and `limits.in_progress` never holds it, scoped or not; `wf commit` takes no item file from a worker
   other than `jeff`, whatever the edit; a hold is listed with the saved ideas.
 - `-worker jeff` is taken on trust, as `human` was: unattended agents are told never to use it.
 

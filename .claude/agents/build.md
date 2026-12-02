@@ -56,6 +56,9 @@ In this order:
    and every document the repository's standards require in the same change
    (reference, guide, pseudocode, examples). A `fix` item does what its
    problem line says and no more; a fix for a red trunk, what its title says.
+   Fix the cause properly on either, with the tests the standards ask for:
+   the `red_main` numbers in the item's file are what its filer guessed
+   before reading the code, and are no size for you to keep to or cut to.
 5. **The trunk.** `git merge origin/<trunk>` into the branch, never a rebase.
    Conflicts go the trunk's way, unless the item is the change to it.
 6. **Gates.** Run the commands of the repository's profile (`fast_gate`; the
@@ -95,10 +98,10 @@ again with `-blocks <item>` when the red check is on your item's PR.
 
 Edit `.dev/queue/items/<item>.md` and commit it with `dist/wf commit -worker W
 -m "<item>: note" items/<item>.md`. Create it if it is missing, starting with
-"What and why" from the brief; for a fix for a red trunk, from its title,
-saying that it bypassed scoping and what you estimated. Add under "Decided
-without Jeff" each choice you took, and "Merge order" when the item has more
-than one PR. Keep it short: it becomes the PR description.
+"What and why" from the brief; for a fix for a red trunk with no brief, from
+its title. Add under "Decided without Jeff" each choice you took, and "Merge
+order" when the item has more than one PR. Keep it short: it becomes the PR
+description.
 
 ## Never
 

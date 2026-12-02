@@ -21,7 +21,7 @@ each, and take them in this order unless he picks another. He must:
 2. give a round to work past scoping: "A question", "A final design review";
    a design that is his, its brief not whole, is the `scope` skill's;
 3. scope now what holds work up: an idea that blocks an item, a fix for a red
-   trunk that passed its limit. Go on with the `scope` skill for each.
+   trunk that came out over its limit. Go on with the `scope` skill for each.
 
 Then offer, as he chooses and with the `scope` skill: (4) an idea or a held
 item under "saved for scoping", to scope and design; (5) something new.

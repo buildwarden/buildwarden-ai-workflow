@@ -24,7 +24,9 @@ type Item struct { Name string `yaml:"item"`; Title string `yaml:"title"`; Kind 
 	Hosts []string `yaml:"hosts,omitempty"`; Triggers []Trigger `yaml:"triggers,omitempty"`; Questions []Question `yaml:"questions,omitempty"`
 	Findings []Finding `yaml:"findings,omitempty"`; Marks []Mark `yaml:"marks,omitempty"`; Leases []Lease `yaml:"leases,omitempty"` }
 type Brief struct { Problem string `yaml:"problem"`; UseCases []string `yaml:"use_cases,omitempty"`; OutOfScope []string `yaml:"out_of_scope,omitempty"`
-	Approach string `yaml:"approach,omitempty"`; Alternatives []string `yaml:"alternatives,omitempty"` }; type RedMain struct { Code int `yaml:"code"`; Tests int `yaml:"tests"` } // a red-trunk fix's estimate
+	Approach string `yaml:"approach,omitempty"`; Alternatives []string `yaml:"alternatives,omitempty"` }
+type RedMain struct { Code int `yaml:"code"`; Tests int `yaml:"tests"`; Over string `yaml:"over,omitempty"` } // a red-trunk fix's estimate; Over: what wf mark counted when the fix came out over its limit, cleared by wf scope
+func (it *Item) Unscoped() bool // awaits Jeff's scoping: no brief, and no RedMain or one with Over
 type Work struct { Repository string `yaml:"repository"`; Trunk string `yaml:"trunk"`; Branch string `yaml:"branch"`
 	PR int `yaml:"pr,omitempty"`; After []string `yaml:"after,omitempty"` }
 type Trigger struct { Kind string `yaml:"kind"`; Why string `yaml:"why"`; By string `yaml:"by"`
@@ -46,7 +48,7 @@ type Lease struct { // live while Released == nil and now is before Until; the o
 func Parse(name string, data []byte) (*Item, error); func Load(path string) (*Item, error) // Load refuses a file not named <item>.yaml
 func (it *Item) Bytes() ([]byte, error); func (it *Item) Save(path string) error // the canonical text; Save writes it
 func (it *Item) Validate() []error; func (it *Item) Last(steps ...string) *Mark // shape only; the latest mark of any of the steps, or nil
-func (it *Item) AddMark(m Mark); func (it *Item) FailsInARow(step string) int // AddMark drops the step's leases; the fails that end its marks
+func (it *Item) AddMark(m Mark); func (it *Item) Drop(step string); func (it *Item) FailsInARow(step string) int // AddMark drops the step's leases, as Drop does; the fails that end its marks
 func (it *Item) Ask(q Question) string; func (it *Item) AddFinding(f Finding) string // set the next id (q1, f1, ...), append, return it
 func (it *Item) Question(id string) (*Question, error); func (it *Item) Finding(id string) (*Finding, error); func (it *Item) Hold() *Question // Hold: the open question that blocks All and has a Resumes
 func (it *Item) Live(step string, now time.Time) *Lease; func (it *Item) Started() bool // Started: has a mark or a lease entry
@@ -65,7 +67,7 @@ type World interface { // every git, GitHub, profile and config question derive 
 	OwnDelta(w item.Work, from, to string) ([]string, error) // the paths the branch itself changed (DESIGN.md)
 	Reaches(w item.Work, host string, paths []string) ([]string, bool, error) // reached, mapped: native.unaffected
 	PR(w item.Work) (PR, error)                              // the zero PR when w.PR == 0
-	MergeBy(w item.Work) (string, error); Past(it *item.Item) (string, error) } // "jeff" | "cloud"; how a red-trunk fix's branches pass config.yaml's limit, "" within it
+	MergeBy(w item.Work) (string, error) }                   // "jeff" | "cloud"
 type PR struct { Head, MergeCommit, CI string; Draft, Merged, Mergeable bool } // CI: Green | Red | Pending
 type Step struct { Name, Who, Why string; From item.Heads // Who: Jeff | Cloud | "host:<host>"; From, review only: the
 	Blocked string } // commits a delta pass starts from, nil for a full pass. Blocked: the question's id or "design-review"; "" can start
@@ -87,7 +89,7 @@ Where DESIGN.md is silent: an entry whose PR has merged is settled, its head the
 account; once every entry is settled the one owed step is `merge`, for `cloud`, which `wf merge` records. An answered
 question that is not applied owes build whatever it blocked (while design is owed, design folds it in); the answer
 to a question that blocked `all` has nothing to apply. A `design-review` fail, like a `design` mark, makes an older build mark stale. `design-review` is owed only once design is not, and build then carries `Blocked:
-"design-review"`. An idea is owed nothing and has one `Need`; an item whose every PR merged is no idea. When no step can start, nothing is Jeff's and the item is not PR ready, the state is `needs-jeff`
+"design-review"`. An idea (`Item.Unscoped`, which no World question enters) is owed nothing and has one `Need`; an item whose every PR merged is no idea. When no step can start, nothing is Jeff's and the item is not PR ready, the state is `needs-jeff`
 with a line starting `stuck:`. `Next` offers a worker the steps of its kind, and Jeff also `design`, which is his alone while `Brief.Lacks`.
 
 ## store (imports item, hosts)
@@ -182,11 +184,11 @@ go in any order. Exit: 0 done; 1 refused or failed; 2 usage, as an unknown flag 
 | Command | Does |
 |---|---|
 | `validate` | prints `State.Validate`'s lines; exit 1 with any |
-| `status [ITEM] [-o FILE]` | every item's state and owed steps (`waits for` a question, `design-review`, or the item it is after), what is Jeff's under a heading for each group of the agenda that has any, and each default taken (a profile with no paths for a trigger kind), or one item's `View`; `-o` writes it to FILE, as `QUEUE.md` is written |
+| `status [ITEM] [-o FILE]` | every item's state and owed steps (`waits for` a question, `design-review`, or the item it is after), what is Jeff's under a heading for each group of the agenda that has any, and each default taken (a profile with no paths for a trigger kind), or one item's `View`, headed by its title and kind: `no kind yet` for an idea, `a fix for a red trunk, not scoped by Jeff: estimated at ...` for one with `red_main` and no kind, which publish copies; `-o` writes it to FILE, as `QUEUE.md` is written |
 | `next -worker W [-all]` | prints `ITEM<tab>STEP<tab>WHY` for the first offer, or all; exit 3 with the idle lines |
 | `claim ITEM STEP -worker W` | leases a step `next` would offer W, or says why it is not offered and what the item is owed. `next`, `claim` and `gate` refuse while `ConfigPushed` does |
 | `release ITEM STEP -worker W -why T` | also `release -session S -why T` and `release -stale -machine M -session S`: these print `released<tab>ITEM<tab>STEP<tab>WORKER` a lease, exit 3 with none |
-| `mark ITEM STEP pass\|fail -worker W [-note T] [-trigger KIND=WHY]...` | refused on an idea, so on a red-trunk fix past its limit, as `ask`, `hold`, `answer`, `apply`, `find` and `close-finding` are. W holds the step's lease (`design-review` is Jeff's and needs none); a fail, and any host mark, needs `-note`. Checks the step's row of DESIGN.md's table; a build, validate or review mark is at the remote heads with each worktree clean at its head. `build pass`: no open `fix` finding, answers applied, each entry's open PR recorded, the gates run in the worktrees, a trigger raised for each kind the changed paths touch. `review`: pass with no open `fix` finding, fail with one. `-trigger` goes with `design pass`. Applies D5. `publish` and `merge` are refused |
+| `mark ITEM STEP pass\|fail -worker W [-note T] [-trigger KIND=WHY]...` | refused on an idea, as `ask`, `hold`, `answer`, `apply`, `find` and `close-finding` are. W holds the step's lease (`design-review` is Jeff's and needs none); a fail, and any host mark, needs `-note`. Checks the step's row of DESIGN.md's table; a build, validate or review mark is at the remote heads with each worktree clean at its head. `build pass`: no open `fix` finding, answers applied, each entry's open PR recorded, the gates run in the worktrees, a trigger raised for each kind the changed paths touch. Before any of that, on an item with `red_main`, no brief and no build pass yet, `repo.Lines` of each entry are summed once: over `red_main`'s `diff_code` or `diff_tests`, or with a binary file, nothing of the mark is kept, a second commit (`ITEM: over the limit of a fix for a red trunk, to Jeff`) sets `red_main.over` and drops the build's leases, and the exit is 1 with what was counted. `review`: pass with no open `fix` finding, fail with one. `-trigger` goes with `design pass`. Applies D5. `publish` and `merge` are refused |
 | `merge ITEM -worker W` | once every PR is merged, marks `merge` and closes the item, for any worker. Before that, for a cloud worker that holds the `merge` lease on a `merge: loop` trunk, merges the next PR in `after` order when the item is PR ready, the PR mergeable and the ruleset requires a check; otherwise exit 3 saying what it waits for |
 | `ask ITEM -blocks STEP\|all -text T [-option T]... -worker W` | prints the new id |
 | `answer ITEM Q -text T -worker jeff` | then prints what the item is now owed |
@@ -194,7 +196,7 @@ go in any order. Exit: 0 done; 1 refused or failed; 2 usage, as an unknown flag 
 | `find ITEM -class fix\|note -rule R -where W -text T -worker W` | prints the new id |
 | `close-finding ITEM F -fixed\|-accepted -worker W` | `-fixed` needs a push since the finding; `-accepted` is refused unless W is `jeff` |
 | `new ITEM -title T [-blocks ITEM] -worker W` | with these alone, an idea, from any worker. With `-redmain CODE/TESTS -repository R[@TRUNK]...`, a fix for a red trunk, from any worker: refused when the estimate is over `red_main`'s or `gh.CI` of a trunk's head is not `Red`. With `-kind fix\|scoped -problem T -repository R[@TRUNK]... [-host H]... [-priority N] [-after ITEM]...`, scoped at filing, and refused unless W is `jeff`, as each of those five flags is. The branch is `feat/<item>`; the trunk, the repository's first unless given; without `-priority`, last, and a red-trunk fix at 1; refused when `validate` would fail |
-| `scope ITEM -kind fix\|scoped -problem T [-repository R[@TRUNK]]... [-host H]... [-priority N] [-after ITEM]... -worker jeff` | Jeff's scoping of an item that has neither kind nor problem, an idea or a fix for a red trunk: writes them with the hosts, the `after` items and a work entry per `-repository`, as `new` does (one code path), keeps the priority unless given, and prints `scoped<tab>ITEM<tab>KIND<tab>priority N`. Refused from any worker but `jeff`, on an item that is scoped (changing one is his edit of its file), and when `validate` would fail |
+| `scope ITEM -kind fix\|scoped -problem T [-repository R[@TRUNK]]... [-host H]... [-priority N] [-after ITEM]... -worker jeff` | Jeff's scoping of an item that has neither kind nor problem, an idea or a fix for a red trunk: writes them with the hosts, the `after` items and a work entry per `-repository`, as `new` does (one code path), keeps the priority unless given, and prints `scoped<tab>ITEM<tab>KIND<tab>priority N`. Clears `red_main.over`. Refused from any worker but `jeff`, on an item that is scoped (changing one is his edit of its file), and when `validate` would fail |
 | `hold ITEM -why T -resumes WHEN -worker jeff` | asks the hold question; `answer` ends it, with nothing to apply |
 | `commit -worker W -m MSG PATH...` | `store.Commit`, paths relative to the state directory: the note, the design, evidence, `QUEUE.md`, a machine's status; from `jeff` alone, a hand edit of an item's file or of `config.yaml`: from any other worker it is refused, naming the file |
 | `rounds [-top N]` | each item's marks, repeats and fails, done items included |

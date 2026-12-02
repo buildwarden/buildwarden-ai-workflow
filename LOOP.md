@@ -91,13 +91,13 @@ agent files it with its estimate of the lines it changes (`wf new -redmain`),
 and the loop builds it with no brief, and first: it is filed at priority 1, and
 `limits.in_progress` does not hold it, since the items in progress wait on it.
 `wf` refuses the filing unless the trunk's CI is red and the estimate is at
-most 10 lines of code and 50 of tests. While the branch changes more than 20
-lines outside tests or 100 of tests, the build's pass is refused and the item
-is an idea that needs scoping now; the attempt stays on its branch. Lines are
-counted as `git diff --numstat` does, added plus removed, so a modified line
-counts twice, in the estimate too. `config.yaml`'s `red_main` holds the four
-numbers. Red CI on an item's PR that its trunk has too is the trunk's: the
-builder files this fix, or the idea, with `blocks: <its item>`, and leaves it.
+most 10 lines of code and 50 of tests: anything larger is filed as an idea,
+and is Jeff's to scope. Lines are counted as `git diff --numstat` does, added
+plus removed, so a modified line counts twice. The estimate decides whether
+the loop may start; it does not bind the build, which fixes the cause
+properly, as on any item. Red CI on an item's PR that its trunk has too is the
+trunk's: the builder files this fix, or the idea, with `blocks: <its item>`,
+and leaves it.
 
 ## Scoping and the brief
 
@@ -197,9 +197,33 @@ the merge on a trunk he merges; the brief, `kind`, priority and `config.yaml`.
 2. follow up work past scoping that met what its design did not foresee: an
    open question, a design review owed or failed, a brief that is not whole;
 3. scope the ideas that hold work up: one that blocks an item, and a fix for a
-   red trunk that passed its limit.
+   red trunk that came out over its limit (below).
 
 As he chooses: 4, scope and design an idea or a held item; 5, bring a new one.
+
+## A fix for a red trunk, measured once
+
+The estimate lets the loop start such a fix without Jeff. Whether it also
+finishes without him is decided once, by `wf`, when the fix is put in place:
+at `wf mark ITEM build pass`, before the gates run, `wf` counts the lines its
+branches change against their trunks.
+
+- **At most 20 lines outside tests and 100 of tests**: the mark goes on as for
+  any item, and from there the fix is an ordinary one. It is not measured
+  again, whatever a finding's fix adds later.
+- **More, or a binary file**: no pass is recorded. `wf` writes what it counted
+  on the item (`red_main.over`) and gives the step back, and the item is an
+  idea that needs scoping now: Jeff's, with its branch named in his agenda. It
+  stays there whatever happens to the branch afterwards: nothing retries the
+  build, measures again, or trims the fix to fit. The tick notifies him.
+- **Jeff scoping it** (`wf scope`) clears the record. The attempt stays on its
+  branch for him to look at, and no limit binds a fix he has scoped.
+
+**The limit is a guideline, not a challenge.** No builder is told it, asked to
+keep a fix small, or sent back to cut one down: a fix that comes out larger is
+not a failed build, it is a fix that deserves his scoping, and it reaches him
+early. A test's path has `_test.` in its file name, or a directory `test`,
+`tests` or `testdata`. `config.yaml`'s `red_main` holds the four numbers.
 
 ## The final design review
 
@@ -308,6 +332,8 @@ with CI green. `wf` computes it; nobody declares it.
 
 **Publish**, the tick's, has no mark: it sets each PR's description from the
 note, the open `note` findings and those Jeff accepted, and readies the draft.
+For a fix for a red trunk that Jeff has not scoped, the description says so
+first, in the words `wf status ITEM` heads the item with.
 
 **Merge** is Jeff's on every trunk `config.yaml` does not give `merge: loop`,
 in the entries' `after` order. `wf merge` records the merge commits GitHub
@@ -320,7 +346,9 @@ item, never in a product repository's tree. It ends as the PR description. Its
 parts, each present only when it has an entry:
 
 - **What and why**: two or three sentences from the brief; for a fix for a red
-  trunk, from its title, saying that it bypassed scoping;
+  trunk that Jeff has not scoped, from its title. That it bypassed scoping is
+  not the note's to say: `wf status` says it while it is so, and publish
+  copies it, so the claim ends when he scopes the fix;
 - **Decided by Jeff**: each decision of the sitting and each answer;
 - **Decided without Jeff**: each choice an agent took, with one line of why;
 - **Merge order**: for an item with more than one PR.

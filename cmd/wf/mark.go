@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"maps"
 	"os"
@@ -15,7 +16,9 @@ import (
 	"github.com/buildwarden/buildwarden-ai-workflow/internal/store"
 )
 
-// marking is one wf mark: the item, its view and the mark being made.
+// marking is one wf mark: the item, its view and the mark being made. over
+// is set when the mark is the first build pass of a fix for a red trunk that
+// came out over its limit: what was measured.
 type marking struct {
 	e    *env
 	s    *store.State
@@ -23,17 +26,23 @@ type marking struct {
 	it   *item.Item
 	v    *derive.View
 	mark item.Mark
+	over string
 }
 
+// errOver ends a mark that is not made because the fix is over its limit.
+var errOver = errors.New("over the limit")
+
 // cmdMark checks the step's row of DESIGN.md's table, appends the mark and
-// applies the three-fails rule.
+// applies the three-fails rule. A fix for a red trunk that is over its limit
+// gets no mark: tooBig records that instead.
 func cmdMark(e *env, o *opts, words []string) error {
 	name, step, result := words[0], words[1], words[2]
 	if err := markable(name, step, result, o); err != nil {
 		return err
 	}
+	var over string
 	message := fmt.Sprintf("%s: %s %s", name, step, result)
-	return e.change(o.worker, message, func(s *store.State, w *world) error {
+	err := e.change(o.worker, message, func(s *store.State, w *world) error {
 		it, err := s.Item(name)
 		if err != nil {
 			return err
@@ -47,6 +56,9 @@ func cmdMark(e *env, o *opts, words []string) error {
 		if err := m.check(o.trigger); err != nil {
 			return fmt.Errorf("%s of %s is not marked: %w", step, name, err)
 		}
+		if over = m.over; over != "" {
+			return errOver
+		}
 		it.AddMark(m.mark)
 		e.say("marked\t%s\t%s\t%s", name, step, result)
 		n := it.FailsInARow(step)
@@ -59,6 +71,37 @@ func cmdMark(e *env, o *opts, words []string) error {
 		}
 		return nil
 	})
+	if errors.Is(err, errOver) {
+		return e.tooBig(name, o.worker, over)
+	}
+	return err
+}
+
+// tooBig records, once, that a fix for a red trunk came out over its limit:
+// what was measured goes on the item, in a commit that says so, and the
+// build is given back. The item is Jeff's to scope from then on, whatever
+// its branch becomes: nothing derives this again, and wf scope clears it.
+func (e *env) tooBig(name, worker, over string) error {
+	message := name + ": over the limit of a fix for a red trunk, to Jeff"
+	err := e.change(worker, message, func(s *store.State, _ *world) error {
+		it, err := s.Item(name)
+		if err != nil {
+			return err
+		}
+		if it.RedMain == nil || it.Brief.Problem != "" {
+			return fmt.Errorf("%s was scoped meanwhile: run wf mark again", name)
+		}
+		it.RedMain.Over = over
+		it.Drop(item.Build)
+		return nil
+	})
+	if err != nil {
+		return err
+	}
+	return fmt.Errorf("build of %s is not marked, and the step is given back: a fix for "+
+		"a red trunk is built without Jeff's scoping only within a limit, and %s. That "+
+		"is recorded on the item, which is Jeff's to scope now: nothing builds or "+
+		"measures it again before he does", name, over)
 }
 
 // markable refuses a mark that no item's state could make right.
@@ -255,10 +298,27 @@ func (m *marking) atHeads() error {
 	return nil
 }
 
+// measure is the one time a fix for a red trunk is measured: when its build
+// is marked a pass and no pass is recorded yet, unless Jeff has scoped it.
+// It sets over when the fix is over its limit.
+func (m *marking) measure() (err error) {
+	pass := func(k item.Mark) bool { return k.Step == item.Build && k.Result == item.Pass }
+	if m.it.RedMain != nil && m.it.Brief.Problem == "" &&
+		!slices.ContainsFunc(m.it.Marks, pass) {
+		m.over, err = m.w.over(m.it)
+	}
+	return err
+}
+
 // build is the build step's row: findings fixed, answers applied, a pull
 // request for every entry, and the profile's gates passing in the worktree.
-// It raises a trigger for each kind whose paths the branch changes.
+// It raises a trigger for each kind whose paths the branch changes. A fix
+// for a red trunk is measured before any of it: over its limit, the row is
+// not checked, since there is no pass to record.
 func (m *marking) build() error {
+	if err := m.measure(); err != nil || m.over != "" {
+		return err
+	}
 	if id := blocking(m.it); id != "" {
 		return fmt.Errorf("%s is an open fix finding: fix it and wf close-finding it, "+
 			"or Jeff accepts it", id)

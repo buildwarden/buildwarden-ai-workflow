@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -92,10 +93,19 @@ type Item struct {
 
 // RedMain is on a fix for a red trunk (its CI is failing), the one item
 // built with no brief: the filing agent's estimate of the lines it changes,
-// outside tests and in them.
+// outside tests and in them. Over is set once, by wf mark, when the fix as
+// built came out over config.yaml's limit: what was measured. The item then
+// awaits Jeff's scoping, whatever its branch becomes, and wf scope clears it.
 type RedMain struct {
-	Code  int `yaml:"code"`
-	Tests int `yaml:"tests"`
+	Code  int    `yaml:"code"`
+	Tests int    `yaml:"tests"`
+	Over  string `yaml:"over,omitempty"`
+}
+
+// Unscoped reports whether the item awaits Jeff's scoping: it has no brief,
+// and is no fix for a red trunk, or is one that came out over its limit.
+func (it *Item) Unscoped() bool {
+	return it.Brief.Problem == "" && (it.RedMain == nil || it.RedMain.Over != "")
 }
 
 // Brief is the scoping conversation's one durable output. A fix item needs
@@ -307,18 +317,17 @@ func (it *Item) Last(steps ...string) *Mark {
 	return nil
 }
 
-// AddMark appends m and drops every lease entry of m.Step: a mark ends the
-// step's claim and its release record.
+// AddMark appends m and drops the step's leases: a mark ends the step's
+// claim and its release record.
 func (it *Item) AddMark(m Mark) {
 	m.When = utc(m.When)
 	it.Marks = append(it.Marks, m)
-	var kept []Lease
-	for _, l := range it.Leases {
-		if l.Step != m.Step {
-			kept = append(kept, l)
-		}
-	}
-	it.Leases = kept
+	it.Drop(m.Step)
+}
+
+// Drop removes every lease entry of the step.
+func (it *Item) Drop(step string) {
+	it.Leases = slices.DeleteFunc(it.Leases, func(l Lease) bool { return l.Step == step })
 }
 
 // FailsInARow counts the fail marks that end the step's marks.
