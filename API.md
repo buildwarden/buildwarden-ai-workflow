@@ -6,7 +6,7 @@ its derivation rules are D1 to D7. Module `github.com/buildwarden/buildwarden-ai
 is the size test. Several fields or functions share a line here to save lines; the code has them one a line.
 
 YAML is decoded with `KnownFields(true)` and written with 2-space indent and LF. Times are UTC, RFC 3339 to the
-second. An error says what to do next. A worker is `jeff`, `cloud/<session>` or `host:<host>/<machine>.<run>`. Each
+second. An error says what to do next. A worker is `jeff`, `cloud/<session>`, `host:<host>/<machine>.<run>` or `machine:<machine>/<machine>.<run>` (a machine's wrapper, for merge). Each
 package ships its tests and fakes what it does not own; no test reads a product repository or the network.
 
 ## item (imports nothing)
@@ -67,10 +67,10 @@ type World interface { // every git, GitHub, profile and config question derive 
 	OwnDelta(w item.Work, from, to string) ([]string, error) // the paths the branch itself changed (DESIGN.md)
 	Reaches(w item.Work, host string, paths []string) ([]string, bool, error) // reached, mapped: native.unaffected
 	PR(w item.Work) (PR, error)                              // the zero PR when w.PR == 0
-	MergeBy(w item.Work) (string, error)                     // "jeff" | "cloud"
+	MergeBy(w item.Work) (string, error)                     // "jeff" | "cloud" | "machine:<machine>"
 	InFlight(name string) bool }                             // the item named is open and scoped: an idea that blocks it is urgent
 type PR struct { Head, MergeCommit, CI string; Draft, Merged, Mergeable bool } // CI: Green | Red | Pending
-type Step struct { Name, Who, Why string; From item.Heads // Who: Jeff | Cloud | "host:<host>"; From, review only: the
+type Step struct { Name, Who, Why string; From item.Heads // Who: Jeff | Cloud | "host:<host>" | "machine:<machine>" (merge); From, review only: the
 	Blocked string } // commits a delta pass starts from, nil for a full pass. Blocked: the question's id or "design-review"; "" can start
 type State string; type Need struct { Group int; Text string } // Merged | Idea | Held | Queued | PRReady | Working | NeedsHost | NeedsJeff: "merged", "idea", ..., "needs-jeff"; Group, the agenda's (LOOP.md): Finish | FollowUp | Urgent | Saved, 1 to 4
 type View struct { State State; Heads item.Heads
@@ -100,7 +100,7 @@ const ( Branch = "queue"; QueueFile = "QUEUE.md"; ConfigFile = "config.yaml"; Tr
 type Config struct { Paused bool `yaml:"paused"`; Repositories []Repository `yaml:"repositories"`; Machines []hosts.Machine `yaml:"machines,omitempty"`
 	Limits Limits `yaml:"limits,omitempty"`; RedMain RedMain `yaml:"red_main,omitempty"`; LeaseMinutes int `yaml:"lease_minutes,omitempty"`; HostLeaseMinutes int `yaml:"host_lease_minutes,omitempty"` }
 type Repository struct { Name string `yaml:"name"`; Profile string `yaml:"profile,omitempty"`; Trunks []Trunk `yaml:"trunks"` }
-type Trunk struct { Name string `yaml:"name"`; Merge string `yaml:"merge,omitempty"` } // "" and jeff, or loop; MergeBy: "jeff" | "cloud"
+type Trunk struct { Name string `yaml:"name"`; Merge string `yaml:"merge,omitempty"` } // "" and jeff, loop, or a machine's name; MergeBy: "jeff" | "cloud" | "machine:<machine>"
 type Limits struct { InProgress int `yaml:"in_progress,omitempty"`; FailedInARow int `yaml:"failed_in_a_row,omitempty"`
 	RunSteps int `yaml:"run_steps,omitempty"`; NativeSteps int `yaml:"native_steps,omitempty"` } // 0: 5, 3, 24, 8
 func (c *Config) Repository(name string) (*Repository, error); func (c *Config) MergeBy(w item.Work) (string, error); func (c *Config) InProgress() int; func (c *Config) FailedInARow() int; func (c *Config) Steps(worker string) int // by kind
@@ -190,7 +190,7 @@ go in any order. Exit: 0 done; 1 refused or failed; 2 usage, as an unknown flag 
 | `claim ITEM STEP -worker W` | leases a step `next` would offer W, or says why it is not offered and what the item is owed. `next`, `claim` and `gate` refuse while `ConfigPushed` does |
 | `release ITEM STEP -worker W -why T` | also `release -session S -why T` and `release -stale -machine M -session S`: these print `released<tab>ITEM<tab>STEP<tab>WORKER` a lease, exit 3 with none |
 | `mark ITEM STEP pass\|fail -worker W [-note T] [-trigger KIND=WHY]...` | refused on an idea, as `ask`, `hold`, `answer`, `apply`, `find` and `close-finding` are. W holds the step's lease (`design-review` is Jeff's and needs none); a fail, and any host mark, needs `-note`. Checks the step's row of DESIGN.md's table; a build, validate or review mark is at the remote heads with each worktree clean at its head. `build pass`: no open `fix` finding, answers applied, each entry's open PR recorded, the gates run in the worktrees, a trigger raised for each kind the changed paths touch. Before any of that, on an item with `red_main`, no brief and no build pass yet, `repo.Lines` of each entry are summed once: over `red_main`'s `diff_code` or `diff_tests`, or with a binary file, nothing of the mark is kept, a second commit (`ITEM: over the limit of a fix for a red trunk, to Jeff`) sets `red_main.over` and drops the build's leases, and the exit is 1 with what was counted. `review`: pass with no open `fix` finding, fail with one. `-trigger` goes with `design pass`. Applies D5. `publish` and `merge` are refused |
-| `merge ITEM -worker W` | once every PR is merged, marks `merge` and closes the item, for any worker. Before that, for a cloud worker that holds the `merge` lease on a `merge: loop` trunk, merges the next PR in `after` order when the item is PR ready, the PR mergeable and the ruleset requires a check; otherwise exit 3 saying what it waits for |
+| `merge ITEM -worker W` | once every PR is merged, marks `merge` and closes the item, for any worker. Before that, for the worker that holds the `merge` lease and whose kind the trunk names (a cloud worker on `merge: loop`; `machine:<machine>/<machine>.<run>`, the machine's wrapper, on `merge: <machine>`), merges the next PR in `after` order when the item is PR ready, the PR mergeable and the ruleset requires a check; otherwise exit 3 saying what it waits for |
 | `ask ITEM -blocks STEP\|all -text T [-option T]... -worker W` | prints the new id |
 | `answer ITEM Q -text T -worker jeff` | then prints what the item is now owed |
 | `apply ITEM Q [-at SHA] -worker W` | `-at` is a commit of the item's branch on the remote; without it, and only while design is owed, `design` |

@@ -70,7 +70,7 @@ marks:                                # append-only
   - step: build
     result: pass                      # pass | fail
     at: {buildwarden/buildwarden-specs: 77a01c2, buildwarden/buildwarden: 4be1c0d}
-    by: cloud/s2                      # jeff | cloud/<session> | host:<host>/<machine>.<run>
+    by: cloud/s2                      # jeff | cloud/<session> | host:<host>/<machine>.<run> | machine:<machine>/<machine>.<run>
     when: 2026-12-03T02:10:00Z
     note: gates green                 # a host names its evidence here
 leases:                               # a live claim; a release stays until the step's next mark
@@ -90,7 +90,7 @@ every other time field is a UTC time. Unknown keys are refused.
 | `validate/<host>` | a native session on a machine serving the host | build passes at the heads; pass or fail with evidence |
 | `review` | a fresh `review` agent the tick dispatches, never the builder | pass: no `fix` finding is open. fail: it filed one |
 | `publish` | the tick | no mark: the PR description is set from the note and the draft made ready |
-| `merge` | Jeff; a cloud worker on a trunk configured `merge: loop` | `wf merge` sees every PR merged; it records the merge commits and closes the item |
+| `merge` | Jeff; a cloud worker on a trunk configured `merge: loop`; a machine's wrapper on one configured `merge: <machine>` | `wf merge` sees every PR merged; it records the merge commits and closes the item |
 
 The smallest item is build, review, merge. There is no plan, guide, consolidation or close step:
 build covers the first two, and the review carries consolidation's checks. A build, validate or
@@ -146,7 +146,7 @@ is the paths the branch itself changed since; trunk's changes arriving by a merg
    anyone but `jeff`, a queued item that is no fix for a red trunk while `limits.in_progress` items
    are started and neither merged nor held; a host step to a machine that
    does not list every repository of the item; a step to the session that gave it back; anything
-   once the session has taken `limits.run_steps` (`native_steps` on a machine).
+   once the session has taken `limits.run_steps` (`native_steps` in a native session).
 
 ## Human gates
 
@@ -208,14 +208,14 @@ repositories:                 # every repository an item may name
   - name: buildwarden/buildwarden
     profile: docs/development/loop-profile.yaml   # absent: no gates run, and build's mark says so
     trunks:                   # the first is the default
-      - {name: main, merge: jeff}                      # merge: jeff (default) | loop
+      - {name: main, merge: jeff}                      # merge: jeff (default) | loop | <machine>
       - {name: program/componentization, merge: loop}
 machines:                     # native machines: the hosts each serves, the repositories cloned
   - {name: macbook, hosts: [macos-vz, qemu-any], repositories: [buildwarden/buildwarden]}
 limits: {in_progress: 5, failed_in_a_row: 3, run_steps: 24, native_steps: 8}   # the defaults
 red_main: {estimate_code: 10, estimate_tests: 50, diff_code: 20, diff_tests: 100}   # the defaults
-lease_minutes: 120            # a cloud or attended claim; the default
-host_lease_minutes: 1200      # a machine's claim; the default
+lease_minutes: 120            # any claim but a native session's; the default
+host_lease_minutes: 1200      # a native session's claim (a host: worker); the default
 ```
 
 The profile, a file in each product repository, read at the entry's trunk:
@@ -279,13 +279,13 @@ Jeff settled on 2026-12-01 the smallest rewrite, the state on a fresh `queue` br
 program cuts (`LOOP.md`, "Program items"). He has not confirmed these, each one setting or one rule.
 
 - Concurrency is `limits.in_progress` plus `after:`. A program item is an ordinary item; `merge:
-  jeff | loop` per trunk. An open `fix` finding blocks until fixed or accepted by Jeff; `fix` or
+  jeff | loop | <machine>` per trunk. An open `fix` finding blocks until fixed or accepted by Jeff; `fix` or
   `note` on every pass. The review fixes nothing, not even text. The note's parts.
 - The process test is a section of the `review` agent, applied when a diff touches the paths
   this repository's profile lists under `triggers.security` (its authority paths).
 - One `LOOP.md`. Budgets, held by `budget/`'s test, which logs the counts: `LOOP.md` 480 lines, this
-  file 360, `API.md` 240, each agent or skill file 160, `docs/` 160 in all, non-test Go 6,000
-  (about 5,980). A limit is a brake, not a target: guidance is not cut to fit one.
+  file 360, `API.md` 240, each agent or skill file 160, `docs/` 160 in all, non-test Go 6,100
+  (about 6,010; raised from 6,000 for a machine's merge). A limit is a brake, not a target: guidance is not cut to fit one.
 - Chosen in the design where it was silent: the three item files side by side in `items/`;
   review and hosts both owed as soon as build passes; a fail mark going stale on any change;
   `publish` as a step with no mark; red CI reopening build; `paused` in place of

@@ -27,7 +27,8 @@ type World interface {
 	Reaches(w item.Work, host string, paths []string) ([]string, bool, error)
 	// PR is the entry's pull request; the zero PR when w.PR == 0.
 	PR(w item.Work) (PR, error)
-	// MergeBy is who merges into the entry's trunk: "jeff" or "cloud".
+	// MergeBy is who merges into the entry's trunk: "jeff", "cloud" or
+	// "machine:<machine>".
 	MergeBy(w item.Work) (string, error)
 	// InFlight reports whether the item of that name is open and past
 	// Jeff's scoping: work that an idea which blocks it holds up.
@@ -57,7 +58,8 @@ const (
 	Jeff  = item.Jeff
 )
 
-// Step is one owed step. Who is "jeff", "cloud" or "host:<host>". From is
+// Step is one owed step. Who is "jeff", "cloud", "host:<host>" or, for a
+// merge, "machine:<machine>". From is
 // set for review only: the commits a delta pass starts from, nil for a
 // full pass. Blocked is what the step waits for, a question's id or
 // "design-review"; a step with none can start. wf's views also name there

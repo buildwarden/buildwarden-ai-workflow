@@ -20,6 +20,7 @@ repositories:
     trunks:
       - {name: main, merge: jeff}
       - {name: program/x, merge: loop}
+      - {name: program/y, merge: macbook}
   - name: o/specs
     trunks:
       - {name: main}
@@ -235,7 +236,8 @@ func TestConfig(t *testing.T) {
 	if got := c.RedMainLimits(); got != (RedMain{5, 50, 20, 60}) {
 		t.Errorf("red_main with two keys set is %+v", got)
 	}
-	for trunk, want := range map[string]string{"main": "jeff", "program/x": "cloud"} {
+	for trunk, want := range map[string]string{"main": "jeff", "program/x": "cloud",
+		"program/y": "machine:macbook"} {
 		got, err := c.MergeBy(item.Work{Repository: "o/product", Trunk: trunk})
 		if err != nil || got != want {
 			t.Errorf("MergeBy(%s) = %q, %v; want %s", trunk, got, err, want)
@@ -274,6 +276,7 @@ func TestValidateConfig(t *testing.T) {
     trunks: [{name: main}]
 machines:
   - {name: macbook, hosts: [qemu], repositories: [o/else]}
+  - {name: loop, hosts: [qemu-any]}
 limits: {run_steps: -1}
 red_main: {estimate_code: 3, estimate_tests: 9, diff_code: -2, diff_tests: 40}
 `)
@@ -283,9 +286,9 @@ red_main: {estimate_code: 3, estimate_tests: 9, diff_code: -2, diff_tests: 40}
 	}
 	text := lines(s.Validate())
 	for _, want := range []string{`"product" is not <owner>/<name>`, "product has no trunks",
-		`merge is jeff or loop, not "anyone"`, "lists trunk main twice",
+		`merge is jeff, loop or a machine of machines, not "anyone"`, "lists trunk main twice",
 		"o/specs is listed twice", `host "qemu" is not shaped`,
-		"machine macbook lists o/else", "limits.run_steps is -1", "red_main.diff_code is -2"} {
+		"machine macbook lists o/else", "machine loop: jeff and loop are who", "limits.run_steps is -1", "red_main.diff_code is -2"} {
 		if !strings.Contains(text, want) {
 			t.Errorf("Validate lacks %q in:\n%s", want, text)
 		}

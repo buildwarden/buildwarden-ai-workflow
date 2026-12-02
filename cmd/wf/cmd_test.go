@@ -257,6 +257,37 @@ func TestLoopMerge(t *testing.T) {
 	}
 }
 
+// TestMachineMerge: on a trunk config.yaml gives merge: <machine>, the
+// merge is that machine's wrapper's, the worker machine:<machine>/<machine>.
+// <run>: no cloud worker, host worker or other machine is offered it or
+// merges, and the wrapper's wf merge merges and closes the item.
+func TestMachineMerge(t *testing.T) {
+	f := newFixture(t)
+	write(t, strings.Replace(read(t, f.state(), "config.yaml"), "merge: loop", "merge: mac", 1),
+		f.state(), "config.yaml")
+	f.ok("commit", "-worker", "jeff", "-m", "mac merges program/x", "config.yaml")
+	f.built("p", "program/x", "README.md")
+	f.take("cloud/r", "p", "review")
+	f.ok("mark", "p", "review", "pass", "-worker", "cloud/r")
+	pr := f.github.prs["1"]
+	pr.Draft = false
+	const mac = "machine:mac/mac.r1"
+	f.wantNext(mac, "p merge")
+	for _, other := range []string{"cloud/m", "machine:win/win.r1", "host:qemu-any/mac.r1"} {
+		f.wantNext(other)
+		f.exits(3, "waits for the merge, which is machine:mac's", "merge", "p", "-worker", other)
+	}
+	f.exits(2, "is not jeff, cloud/<session>", "next", "-worker", "machine:mac/win.r1")
+	f.take(mac, "p", "merge")
+	if out := f.ok("merge", "p", "-worker", mac); !pr.Merged || !strings.Contains(out, "merged\tp\t") {
+		t.Fatalf("wf merge: merged %v\n%s", pr.Merged, out)
+	}
+	write(t, strings.Replace(read(t, f.state(), "config.yaml"), "merge: mac", "merge: laptop", 1),
+		f.state(), "config.yaml")
+	f.exits(1, "merge is jeff, loop or a machine of machines", "commit", "-worker", "jeff", "-m",
+		"x", "config.yaml")
+}
+
 // TestLoopMergeIsOffered: the loop merges only what wf next offers it, so
 // not while paused and not before the item's after items; and who merges is
 // config.yaml as pushed, which only Jeff's wf commit changes.

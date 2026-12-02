@@ -18,7 +18,8 @@ No agent, attended or not:
 
 - pushes a trunk or a program trunk, force-pushes, rewrites history that is on
   a remote, deletes a remote branch, or creates, moves or deletes a tag;
-- merges a pull request, except by `wf merge` on a `merge: loop` trunk;
+- merges a pull request: only `wf merge` does, on a trunk `config.yaml`
+  gives the loop or a machine;
   approves one, enables auto-merge or changes branch protection or rulesets;
 - pushes the state branch `queue` other than through `wf`;
 - uses `-worker jeff` unless Jeff is in the conversation and said so, or
@@ -47,7 +48,7 @@ smallest item is build, review, merge: no step is added for a special case.
 | `validate/<host>`, only the item's hosts | a native session | "Native validation" |
 | `review` | a fresh `review` agent | "Review" |
 | `publish` | the tick | "PR ready, publish and merge" |
-| `merge` | Jeff, or the loop on a `merge: loop` trunk | the same |
+| `merge` | Jeff, or whom `config.yaml` gives the trunk: the loop or a machine | the same |
 
 **A mark stands until the branch itself changes a path its step covers.** Build
 and review cover every path. A host covers every path the repository's profile
@@ -354,8 +355,8 @@ note, the open `note` findings and those Jeff accepted, and readies the draft.
 For a fix for a red trunk that Jeff has not scoped, the description says so
 first, in the words `wf status ITEM` heads the item with.
 
-**Merge** is Jeff's on every trunk `config.yaml` does not give `merge: loop`,
-in the entries' `after` order. `wf merge` records the merge commits GitHub
+**Merge** is Jeff's on every trunk `config.yaml` gives no one else ("Program
+items"), in the entries' `after` order. `wf merge` records the merge commits GitHub
 reports and closes the item: its files move to `items/done/`.
 
 ## The note
@@ -376,7 +377,8 @@ Each agent adds its lines in the step that made the decision.
 
 ## Workers, runs and leases
 
-A worker is `jeff`, `cloud/<session>` or `host:<host>/<machine>.<run>`. A
+A worker is `jeff`, `cloud/<session>`, `host:<host>/<machine>.<run>` or, for
+a machine's wrapper and its merges alone, `machine:<machine>/<machine>.<run>`. A
 worker takes only what `wf next` offers it, claims it with `wf claim` before
 any work, and ends by a mark or by `wf release` with the reason. A lease that
 runs out is free for the next worker. A run that ends releases what it holds,
@@ -435,7 +437,7 @@ it, and its review applies the **process test**:
    that only adds is a `note` finding saying so.
 
 Budgets, held by `make test`: this file 480 lines, each agent and skill file
-160, `docs/` 160, `wf` 6,000 lines of Go outside its tests. A limit is a
+160, `docs/` 160, `wf` 6,100 lines of Go outside its tests. A limit is a
 brake, not a target: guidance is never cut to fit one, and new process raises
 it in the same change, which says so.
 
@@ -445,9 +447,14 @@ A program item is an ordinary item whose work entries name a program trunk.
 Every rule above applies unchanged: there is no program kind or step, no
 umbrella test, and no record of what GitHub or git already holds.
 
-- `config.yaml` says per trunk who merges: `jeff` (the default) or `loop`.
-- On a `merge: loop` trunk, a cloud worker that `wf next` offered the merge and
-  that claimed it runs `wf merge`. It merges only when the item is PR ready,
+- `config.yaml` says per trunk who merges: `jeff` (the default), `loop` (a
+  cloud worker) or the name of a machine, which is never `jeff` or `loop`. A
+  machine's merge that does not happen is tried again each run and named in
+  the machine's status. A machine's merge is its wrapper
+  script's, at the start of each scheduled run, under that machine's GitHub
+  login; no session, cloud or native, takes it.
+- Whoever of those `wf next` offered the merge claims it and runs `wf
+  merge`. It merges only when the item is PR ready,
   GitHub reports the PR mergeable, the trunk's ruleset requires at least one
   check, and the merge is pinned to the head that was checked; entries go in
   their `after` order. An open `fix` finding blocks there as anywhere.

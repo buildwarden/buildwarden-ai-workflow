@@ -54,7 +54,8 @@ func HostOf(step string) (host string, ok bool) {
 }
 
 // Kind is the part of a worker that says who may take which step: "jeff",
-// "cloud", or "host:<host>" for "host:<host>/<machine>.<run>".
+// "cloud", "host:<host>" for "host:<host>/<machine>.<run>", or
+// "machine:<machine>" for a machine's wrapper.
 func Kind(worker string) string {
 	kind, _, _ := strings.Cut(worker, "/")
 	return kind

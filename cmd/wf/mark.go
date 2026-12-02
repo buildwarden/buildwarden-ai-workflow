@@ -402,9 +402,10 @@ func (m *marking) gates(k item.Work) (failed []string, err error) {
 }
 
 // cmdMerge records the merges GitHub reports and closes the item once
-// every pull request has merged. Before that, a cloud worker's wf merge
-// merges each pull request that is ready on a trunk config.yaml gives
-// merge: loop, in the entries' after order.
+// every pull request has merged. Before that, the wf merge of a cloud
+// worker or of a machine's wrapper merges each pull request that is ready
+// on a trunk config.yaml gives it (merge: loop, merge: <machine>), in the
+// entries' after order.
 func cmdMerge(e *env, o *opts, words []string) error {
 	if err := need("worker", o.worker); err != nil {
 		return err
@@ -470,9 +471,10 @@ func unmerged(it *item.Item, w *world) (next *item.Work, commits item.Heads, err
 }
 
 // mergeNext merges the entry's pull request, pinned to its head, when the
-// item is PR ready, the trunk is the loop's to merge, the worker is a cloud
-// worker that holds the merge's lease (so wf next offered it: not paused,
-// its after items merged), GitHub reports it mergeable and the trunk's
+// item is PR ready, config.yaml gives the trunk's merge to the worker's kind
+// (merge: loop to a cloud worker, merge: <machine> to that machine's
+// wrapper), the worker holds the merge's lease (so wf next offered it: not
+// paused, its after items merged), GitHub reports it mergeable and the trunk's
 // ruleset requires a check. Otherwise it says what the merge waits for.
 func (e *env) mergeNext(it *item.Item, v *derive.View, k item.Work, worker string,
 	w *world,
@@ -486,7 +488,7 @@ func (e *env) mergeNext(it *item.Item, v *derive.View, k item.Work, worker strin
 		e.say("%s is not PR ready, so nothing merges: %s", it.Name,
 			strings.Join(v.Missing, "; "))
 		return errNothing
-	case who != derive.Cloud || item.Kind(worker) != derive.Cloud:
+	case who == derive.Jeff || item.Kind(worker) != who:
 		e.say("%s into %s waits for the merge, which is %s's", prKey(k), k.Trunk, who)
 		return errNothing
 	}
