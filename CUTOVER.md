@@ -41,7 +41,9 @@ rebuilt loop running. Each step is **done**, **Jeff's**, or a **product PR** to 
    problem. `wf-state-migration-step` is left out: the rebuilt `wf` has no migrate step.
 7. **Jeff.** Reinstall the two native machines (the table below): on each a dedicated clone of
    this repository, the product clones `wf native -machine M -clones` lists under
-   `.dev/checkouts/`, then its installer.
+   `.dev/checkouts/`, then its installer. Build a product clone before the installer's check
+   (`make build` in it): a host's check may read what the build makes, as `macos-vz` reads the
+   signature of `dist/warden`, and a fresh clone has none. Done on both machines, 2026-12-02.
 8. **Jeff.** The two cloud scheduled tasks, from `docs/schedules.md`: create the daily tick's
    task, on the model the old loop's tick used, `claude-opus-5-5`, so that rounds stay
    comparable; and re-point the morning summary by replacing its prompt.
