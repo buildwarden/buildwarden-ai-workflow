@@ -27,7 +27,7 @@ brief:                                # Jeff's scoping writes it; an item with n
   approach: ...                       # the approach chosen
   alternatives: [...]                 # each one turned down, with why
 # red_main: {code: 8, tests: 30}      # a fix for a red trunk: its estimate, and no kind or brief
-#   over: <what wf mark counted>      # set once, when the fix as built is over the limit; wf scope clears it
+#   over: <what wf mark counted>      # set once, when the fix as built is over its limit
 work:                                 # one entry per repository
   - repository: buildwarden/buildwarden-specs
     trunk: main                       # a trunk config.yaml lists for the repository
@@ -301,11 +301,16 @@ program cuts (`LOOP.md`, "Program items"). He has not confirmed these, each one 
 - Chosen after review: a failed design review reopening build; a host run again after a build
   pass at the same head; the brief rule of 2.3; one empty delta review after Jeff accepts all.
 - Chosen with the amendments of 2026-12-01: an item with no brief is an idea, scoped by `wf scope`,
-  which leaves an item that is scoped to Jeff's edit of its file; `blocks` holds the item it names as `after` would; the red check is the trunk head's
-  CI at filing; the fix is measured before the gates of its build mark, so a pass the gates refuse
-  is measured again when it is marked again, and an over result is final; a binary file is over; the
-  fix is filed at priority 1, ties by name, and `limits.in_progress` never holds it, scoped or not; `wf commit` takes no item file from a worker
+  which leaves an item that is scoped to Jeff's edit of its file; `blocks` holds the item it names
+  as `after` would, and an idea that blocks no item in flight is saved, not urgent; the red check is
+  the trunk head's CI at filing; the fix is filed at priority 1, ties by name, and
+  `limits.in_progress` never holds it, scoped or not; `wf commit` takes no item file from a worker
   other than `jeff`, whatever the edit; a hold is listed with the saved ideas.
+- Chosen with the red-trunk fix's one check: it is made before the gates of the build mark, so a
+  pass the gates refuse is measured again when it is marked again, and an over result is final; a
+  fix that passed once is never measured again, whatever it gains; a binary file is over; `wf scope`
+  keeps `red_main` and clears `over`; that a fix bypassed scoping is `wf status`'s line, which
+  publish copies, and not the note's.
 - `-worker jeff` is taken on trust, as `human` was: unattended agents are told never to use it.
 
 ## Not carried over
