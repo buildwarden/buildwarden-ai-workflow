@@ -13,15 +13,15 @@ import (
 // Change one here and where LOOP.md, DESIGN.md and AGENTS.md state it.
 const (
 	goLines = 6000 // every non-test .go file of the module, summed
-	oneFile = 140  // each agent and each skill file
+	oneFile = 160  // each agent and each skill file
 )
 
 // texts are the documents with a budget of their own; a name that ends in a
 // slash is a directory, every file under it summed. One that does not exist
 // yet is reported and passes.
 var texts = map[string]int{
-	"LOOP.md":    450,
-	"DESIGN.md":  340,
+	"LOOP.md":    480,
+	"DESIGN.md":  360,
 	"API.md":     240,
 	"CUTOVER.md": 160, // deleted, with tools/convert, after cut-over
 	"docs/":      160, // the scheduled tasks' prompts

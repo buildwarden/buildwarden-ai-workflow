@@ -47,9 +47,10 @@ readings of it decide most cases:
   merged by Jeff (`LOOP.md`, "Changing the loop"). A rule has one home, in
   `LOOP.md`; an agent or skill file is procedure and states none.
 - Before pushing: `make test` and `make lint`. `make test` includes the size
-  budgets (`budget/`): `LOOP.md` 450 lines, each agent or skill file 140, `wf`
-  6,000 lines of Go outside its tests. A limit is a brake, not a target: new
-  process may raise it in the same change when the lines are guidance.
+  budgets (`budget/`): `LOOP.md` 480 lines, each agent or skill file 160,
+  `docs/` 160, `wf` 6,000 lines of Go outside its tests. A limit is a brake,
+  not a target: never cut guidance to fit one; new process raises it in the
+  same change, which says so.
 - Never push `main` or a program trunk, force-push, or delete a remote
   branch. `main` and `program/componentization` move only by merged pull
   requests. The `queue` branch is pushed only by `wf`.

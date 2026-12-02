@@ -74,7 +74,8 @@ owed or recorded on it (no mark, question or finding) and no worker is offered
 it.
 
 - **Jeff, bringing something, chooses**: scope it now, or save it as an idea
-  for later. The sitting first names any open or done item that covers it.
+  for later. No agent and no classifier decides it for him, nor the `kind`.
+  The sitting first names any open or done item that covers it.
 - **An agent that finds a problem outside its item captures it** as an idea,
   with `blocks: <item>` when it blocks one: that item is then offered to no one
   until the idea's item merges, and `wf status` shows its steps as waiting for
@@ -84,7 +85,8 @@ it.
   the problem and the work, and takes them from `jeff` alone, as `wf commit`
   does every hand edit of an item's file, the rest of a brief included.
   For a fix it is the short end of the same conversation: a quick check-in on
-  the shape of the fix, kept as the brief's `problem`, and then build.
+  the shape of the fix, kept as the brief's `problem`, and then build. A fix
+  that needs a decision of his reaches him by "What goes to Jeff".
 
 **The one exception is a fix for a red trunk**, one whose CI is failing. An
 agent files it with its estimate of the lines it changes (`wf new -redmain`),
@@ -106,11 +108,16 @@ answers from. The agent says what it understood, proposes and compares ("is
 this what you're envisioning? here are the pros and cons against two other
 ideas") until the problem, the use cases and the approaches are clear to both.
 
-Its one durable output is the **brief**, in the item file: the `problem` (what
-is wrong or missing, and for whom), the `use_cases` (what someone will do with
-it), what is `out_of_scope`, the `approach` chosen and the `alternatives`, each
-turned down with why. The brief is Jeff's: the design, the build and the review
-are held to it, and changing it is his edit, never an agent's.
+Its one durable output is the **brief**, in the item file. Its five parts:
+
+- `problem`: what is wrong or missing, and for whom;
+- `use_cases`: what someone will do with it once it exists;
+- `out_of_scope`: what this item will not do;
+- `approach`: the approach chosen;
+- `alternatives`: each one turned down, with why.
+
+The brief is Jeff's. The design is held to it, and so are the build and the
+review. Changing it later is his edit, never an agent's.
 
 ## Design
 
@@ -134,7 +141,9 @@ the specification's repository, which each dependent entry names in `after`.
 
 `wf mark ITEM design pass` is recorded when the brief has all five parts, the
 design text exists, and no question that blocks it is open or unapplied.
-Whoever marks it raises each trigger it knows of in the same command.
+Whoever marks it raises each trigger it knows of ("The final design review")
+in the same command. There is no plan step and no revision round: build
+follows the design, and an answer is folded in ("Questions").
 
 ## Questions
 
@@ -147,7 +156,8 @@ and the agent does not pick an option to keep going. The agent finishes only
 what does not depend on the answer, commits it, and returns "waiting on q<N>".
 
 **A question that changes nothing later** (a name, a wording, a detail one
-section owns) is asked once, at the step's end, and still blocks its mark.
+section owns) is collected and asked once, at the end of the step. It blocks
+the step's mark all the same.
 
 **A stopped item notifies Jeff** at once: a push notification naming the item,
 the question and its options, and the item's line in `QUEUE.md`. It resumes on
@@ -365,7 +375,8 @@ runs out is free for the next worker. A run that ends releases what it holds,
 and is not offered again a step it gave back.
 
 - **Every session starts** in this repository's checkout at `origin/main` and
-  builds `wf` there (`make build`); at another commit it stops and reports.
+  builds `wf` there (`make build`, which writes `dist/wf`); at another commit
+  it stops and reports.
 - **State** is the branch `queue`, in a worktree at `.dev/queue`. Every `wf`
   command that changes it commits and pushes; files `wf` does not write (the
   note, the design, evidence, `QUEUE.md`) go through `wf commit`, an item's
@@ -420,9 +431,10 @@ it, and its review applies the **process test**:
    interaction with Jeff that decided nothing, a repeated step, text? A change
    that only adds is a `note` finding saying so.
 
-Budgets, held by `make test`: this file 450 lines, each agent and skill file
-140, `docs/` 160, `wf` 6,000 lines of Go outside its tests. A limit is a brake, not a
-target: new process may raise it in the same change when the lines are guidance.
+Budgets, held by `make test`: this file 480 lines, each agent and skill file
+160, `docs/` 160, `wf` 6,000 lines of Go outside its tests. A limit is a
+brake, not a target: guidance is never cut to fit one, and new process raises
+it in the same change, which says so.
 
 ## Program items
 

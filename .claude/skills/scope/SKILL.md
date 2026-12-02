@@ -18,7 +18,8 @@ Set up as the `tick` skill's "Set up" does; the worker is `jeff`, since he is
 here. Then look before you ask: `dist/wf status`, the briefs and designs under
 `.dev/queue/items/` and `items/done/`, and the code the request touches, in
 the clones under `.dev/checkouts/`. Tell him what bears on it: an open item or
-a saved idea that overlaps, a finished one that decided something.
+a saved idea that overlaps, a finished one that decided something, where this
+lives in the code.
 
 ## 1. Scope it now, or save it?
 
@@ -27,7 +28,8 @@ fix as for a feature, and when he has already made it, do not ask: "someday",
 "note this down" or "park it" is save it; "let's do this", or an idea he
 picked from his agenda or from the saved ones, is scope it now. Only when
 what he said leaves it open, ask him: **"scope it now, or save it for
-later?"**
+later?"** The `kind` is his word too: do not suggest `fix` or `scoped` because
+the change looks small or large.
 
 - **Save it.** Agree a title, one sentence or a phrase, and file the idea:
   `dist/wf new <item> -title "<title>" -worker jeff`, with `-blocks <item>`
@@ -53,8 +55,8 @@ It keeps the idea's title, its `blocks` and, unless he gives one, its
 priority; a fix for a red trunk has its work already and takes no
 `-repository`. Never write an idea's `kind`, `brief` or `work` into its file
 by hand. For a scoped item the claim, the rest of the brief and the note then
-follow as in step 3; where a note exists already, rewrite its "What and why"
-from the brief.
+follow as in step 3. Where the item has a note already (a fix's attempt wrote
+one), rewrite its "What and why" from the brief and commit it.
 
 ## 2. The scoping conversation
 
@@ -73,7 +75,8 @@ Work through these with him, in whatever order the talk takes.
   later, what it touches (a seam, a security boundary, a user-facing surface,
   a second repository, a native host). Say which you would pick and why, then:
   **"is this what you're envisioning? Here is how it compares with the other
-  two."** Work a fourth idea of his through the same way, honestly.
+  two."** If he has a fourth idea, work it through the same way, honestly,
+  including where it beats yours.
 
 Disagree when you see a reason to, once, with the reason; then it is his
 call. Say each decision back in one line, so the brief records what he meant.
@@ -91,7 +94,8 @@ Ask "is this the brief?" and change it until he says yes. Then file:
     dist/wf claim <item> design -worker jeff
 
 Propose the name; ask him the priority and what it must wait for. Claim at
-once, and again each hour: the sitting holds the design until he leaves. Then
+once, and again every hour or so (a lease lasts two): the sitting holds the
+design until he leaves. Then
 add the rest of the brief to the item's file, start the note `items/<item>.md`
 ("What and why", then "Decided by Jeff"), and commit both: `dist/wf commit
 -worker jeff -m "<item>: brief" items/<item>.yaml items/<item>.md`.
@@ -103,15 +107,26 @@ write `items/<item>.design.md` in the parts the `design` agent's file gives.
 
 Design out loud: one part at a time, proposed, with his reaction before the
 next. While he is here, **every question is asked at once, in the
-conversation**, with no `wf ask`. Put each answer into the design and into the
-note under "Decided by Jeff". Hold the design to the brief: where it wants to
-leave it, say so, and let him change one or the other.
+conversation**: no `wf ask`, no collecting for later. Put each answer into the
+design where it belongs and into the note under "Decided by Jeff". An answer
+changes the text where it stands; it is not a new version, and there is no
+plan step and no revision round to wait for. Hold the design to the brief: if
+it wants to leave it, say so plainly ("this goes past what we said was out of
+scope") and let him change the brief or the design.
 
 **If you finish together**, read him the triggers the design raises, by
-`LOOP.md`'s table. Commit both, then `dist/wf mark <item> design pass -worker
+`LOOP.md`'s table:
+
+- `seam`: it changes a seam or a common specification;
+- `security`: it changes a security boundary;
+- `surface`: it changes what a user sees (CLI, configuration, output, guide);
+- `departure`: it differs from the brief, or from an answer he gave.
+
+Commit the design and the note, then `dist/wf mark <item> design pass -worker
 jeff [-trigger KIND="<why>"]...`. With a trigger his final review is owed: he
-has just seen it, so ask whether this was it, and on his yes `dist/wf mark
-<item> design-review pass -worker jeff`. With none, say there is no review.
+has just seen the design, so ask whether this was it, and on his yes `dist/wf
+mark <item> design-review pass -worker jeff`. With none, say there is no
+review.
 
 ## 5. Handing off
 
@@ -121,10 +136,12 @@ Handing off is Jeff leaving, whenever that is. Before he goes:
    and the design as far as it stands, with a line where it stopped.
 2. If the design is unmarked and you hold it, give it back: `dist/wf release
    <item> design -worker jeff -why "handed off"`. The `design` agent continues.
-3. Tell him what happens next: a question whose answer changes what follows
-   **stops** the design and notifies him, the rest come once at its end; his
-   answers are folded in with no new round; he reviews the finished design
-   only on a trigger, else reads what was decided without him in the PR.
+3. Tell him what happens without him:
+   - a question whose answer changes what follows **stops** the design and
+     notifies him: nothing is built on a guess. The rest come once, at its end;
+   - his answers are folded in where the design stands, with no new round;
+   - he reviews the finished design only if it raised a trigger; otherwise
+     what was decided without him is in the PR description, for his merge.
 4. Run the `tick` skill for this item, so the loop starts on it now (while
    the loop is paused it is offered nothing: tell him).
 

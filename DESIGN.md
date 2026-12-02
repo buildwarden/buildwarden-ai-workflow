@@ -172,21 +172,31 @@ retries the build or tells a builder to trim, and no limit binds a fix Jeff has 
 fix was built without his scoping is not kept in the note: `wf status ITEM` heads the item with it
 while it has no kind, and publish copies that line.
 
-**Scoping and pair design** are one attended sitting by default, a live back-and-forth and not
-pick-an-answer. Its one durable output is the **brief**, which the design is held to. Handing off is
-Jeff leaving: the unmarked design is then owed to the `design` agent, which a question whose answer
-changes what follows **stops** there; the others are asked once at the end. A stopped item notifies
-Jeff, and resumes on his answer in the sitting that takes it, not at the next daily run.
+**Scoping** is a live back-and-forth, not pick-an-answer: "is this what you're envisioning? here are
+pros and cons versus a few other ideas". Its one durable output is the **brief**: problem, use
+cases, out of scope, approach chosen, alternatives turned down. The design is held to it.
+
+**Pair design.** Scoping and design are one attended sitting by default, like working with a junior
+colleague: while Jeff is present a question is asked at once, in the conversation. Handing off to
+the loop is Jeff leaving: the unmarked design is then owed to the `design` agent. Unattended, a
+question whose answer changes what follows **stops** the design at that point: it is asked early and
+nothing is built on an assumption. Questions that do not affect later sections are collected and
+asked once at the end. A stopped item notifies Jeff, and resumes on his answer in the sitting that
+takes it, not at the next daily run.
 
 **Answers** are folded in where the work stands; the question records where (`applied`: `design`, or
-the commit that carries it). They are not revisions: no step repeats, and nothing is re-reviewed.
+the commit that carries it). They are not revisions: no step repeats, and nothing is re-reviewed
+because of one. There is no plan step and no revision round.
 
-**The final design review** is Jeff's, and required only on a trigger: `seam`, `security`, `surface`
-or `departure`. Whoever marks the design raises one; `wf mark build` raises one when the branch
-changes a path the profile lists for a kind, which also catches a `fix` item (a kind with no paths
-listed is reported by `wf status` and in the build mark: only an agent's word raises it); after that
-a departure reaches Jeff as a question or a `fix` finding. A reviewed kind stays reviewed. With no
-trigger, every decision taken without him is in the note, so in the PR description.
+**The final design review** is Jeff's, and required only on a fixed trigger: a change to a seam or
+common specification (`seam`), to a security boundary (`security`), to a user-facing surface
+(`surface`), or a departure from the brief or from an answer he gave (`departure`). Whoever marks
+the design raises one; `wf mark build` raises one when the branch changes a path the profile lists
+for a kind, which also catches a `fix` item (a kind with no paths listed is reported by `wf status`
+and in the build mark: only an agent's word raises it); after that a departure reaches Jeff as a
+question or a `fix` finding. A reviewed kind stays reviewed. With no trigger the review is skipped,
+and every decision taken without him is in the note, so in the PR description: the merge is his
+backstop.
 
 ## Configuration
 
@@ -236,7 +246,8 @@ accepted and ignored until cut-over removes them; any other unknown key is refus
 ## Where things live, and how a session starts
 
 - **This repository, `main`:** `wf` (`cmd/wf` and its packages), `LOOP.md` (every loop rule), the
-  agents `design`, `build` and `review`, the skills `scope`, `tick`, `human` and `native`, the
+  agents `design`, `build` and `review`, the skills `scope` (intake, scoping and pair design),
+  `tick`, `human` and `native`, the
   native scripts, the scheduled tasks' prompts (`docs/schedules.md`), and this repository's own
   `loop-profile.yaml`. `wf` imports nothing from a product repository and nothing of `tools/tier1`;
   the product keeps its product-code checks.
@@ -272,9 +283,9 @@ program cuts (`LOOP.md`, "Program items"). He has not confirmed these, each one 
   `note` on every pass. The review fixes nothing, not even text. The note's parts.
 - The process test is a section of the `review` agent, applied when a diff touches the paths
   this repository's profile lists under `triggers.security` (its authority paths).
-- One `LOOP.md`. Budgets, held by `budget/`'s test, which logs the counts: `LOOP.md` 450 lines, this
-  file 340, `API.md` 240, each agent or skill file 140, `docs/` 160 in all, non-test Go 6,000
-  (about 5,980).
+- One `LOOP.md`. Budgets, held by `budget/`'s test, which logs the counts: `LOOP.md` 480 lines, this
+  file 360, `API.md` 240, each agent or skill file 160, `docs/` 160 in all, non-test Go 6,000
+  (about 5,980). A limit is a brake, not a target: guidance is not cut to fit one.
 - Chosen in the design where it was silent: the three item files side by side in `items/`;
   review and hosts both owed as soon as build passes; a fail mark going stale on any change;
   `publish` as a step with no mark; red CI reopening build; `paused` in place of

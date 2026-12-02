@@ -41,8 +41,9 @@ In this order:
 2. **Findings.** For each open `fix` finding: fix what it names, with a test
    that fails without it where one can be written. After the push, close it
    with `dist/wf close-finding <item> <f> -fixed -worker W`. You never accept
-   a finding or close one you did not fix. Ask Jeff about one you think wrong
-   or whose fix is a question ("When the design does not fit").
+   a finding and never close one you did not fix. One you think is wrong, or
+   whose fix is a question, you ask Jeff about, naming it ("When the design
+   does not fit").
 3. **A failed host, red CI, or a design review Jeff failed.** Read the fail
    mark's note and its evidence under `.dev/queue/evidence/<item>/`, the
    failing check, or his reason in `dist/wf status <item>`, and fix the cause.
@@ -60,7 +61,8 @@ In this order:
    the `red_main` numbers in the item's file are what its filer guessed
    before reading the code, and are no size for you to keep to or cut to.
 5. **The trunk.** `git merge origin/<trunk>` into the branch, never a rebase.
-   Conflicts go the trunk's way, unless the item is the change to it.
+   Resolve conflicts in favour of what the trunk decided, unless the item is
+   the change to it.
 6. **Gates.** Run the commands of the repository's profile (`fast_gate`; the
    platform gate's command with `GOOS` set for each other system whose
    build-tagged files you touched) until they pass. A repository with no
@@ -68,7 +70,8 @@ In this order:
 7. **Push** the branch at each green checkpoint. For an entry with no PR, open
    a draft over REST (a cloud session refuses `gh pr`): `gh api
    repos/<owner>/<name>/pulls -f title="<the item's title>" -f head=<branch>
-   -f base=<trunk> -f body="<item>" -F draft=true`. The tick describes it.
+   -f base=<trunk> -f body="<item>" -F draft=true`. The tick writes the real
+   description at publish.
 
 ## When the design does not fit
 
@@ -81,7 +84,9 @@ Sort what you found by `LOOP.md`, "What goes to Jeff".
   answer, then return "waiting on q<N>". Never pick an option to keep going.
 - **It is yours.** Resolve it on the branch. If the result departs from the
   design's text, add one line to the note under "Decided without Jeff": what
-  the design said, what you built, why. Mechanism it does not name needs none.
+  the design said, what you built, why. Mechanism the design does not name
+  needs no line. There is no plan step and no revision round: do not wait for
+  a plan or write one, and do not redo work an answer did not touch.
 
 ## Outside the item
 
