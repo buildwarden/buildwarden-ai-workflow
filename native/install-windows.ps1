@@ -45,7 +45,10 @@ function Find-Bash {
 }
 
 # Runs a command in Git Bash with the PATH native-tick.sh uses; returns its output, $null on failure.
+# Continue, not the script's Stop: Windows PowerShell 5.1 turns a native
+# command's stderr line into a terminating error under Stop, even redirected.
 function In-Bash($bash, $cmd) {
+    $ErrorActionPreference = 'Continue'
     $out = & $bash -lc "export PATH=`"`$HOME/.local/bin:`$PATH`"; $cmd" 2>$null
     if ($LASTEXITCODE -ne 0) { return $null }
     return ($out -join "`n")
@@ -58,6 +61,7 @@ function In-Bash($bash, $cmd) {
 # the machine serves pass. A missing clone is reported with the command for
 # the owner; nothing is cloned.
 function Check-Machine($bash) {
+    $ErrorActionPreference = 'Continue'  # as in In-Bash: make build writes to stderr
     $r = $script:UnixRepo
     # No double quotes inside: Windows PowerShell passes them to bash.exe
     # unreliably, and mktemp's path has no spaces.
