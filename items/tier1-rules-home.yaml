@@ -1,0 +1,10 @@
+item: tier1-rules-home
+title: Give the rules tier 1 cites (LINT-01, LINT-02, LINT-05) a home in the product
+kind: fix
+priority: 1
+brief:
+  problem: 'Tier 1''s own findings cite LINT-01, LINT-02 and LINT-05, which live in docs/development/behavioral-linter.md, a document about the old loop''s review agent that the cut-over deletes. Fix: move those three rules, with their IDs, into a new short product document docs/development/tier1.md; leave LINT-03, -04, -06, -07 and -08 in behavioral-linter.md so the final cut-over PR can delete it whole; update the rule index in docs/development/README.md and tier 1''s rule map (tools/tier1/rules.yaml) to point at the new file. Leave alone: tier 1''s code and checks. Text and references only. No native host. Shape agreed with Jeff in a check-in, 2026-12-02.'
+work:
+  - repository: buildwarden/buildwarden
+    trunk: main
+    branch: feat/tier1-rules-home
