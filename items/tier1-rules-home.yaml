@@ -8,3 +8,7 @@ work:
   - repository: buildwarden/buildwarden
     trunk: main
     branch: feat/tier1-rules-home
+leases:
+  - step: build
+    by: cloud/20261202T042622Z
+    until: 2026-12-02T06:26:42Z
