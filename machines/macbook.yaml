@@ -1,0 +1,6 @@
+# Written by native/native-tick.sh. One line of reason, no logs.
+machine: macbook
+last_run: 2026-12-02T12:52:14Z
+outcome: idle
+reason: "idle: nothing is owed to macbook's hosts (macos-vz, macos-qemu, macos-finch, qemu-any, container-any, macos-any)"
+since: 2026-12-02T12:52:14Z
