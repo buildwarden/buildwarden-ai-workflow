@@ -28,6 +28,8 @@ leases:
   - step: publish
     by: cloud/20261202T042622Z
     until: 2026-12-02T06:41:31Z
+    released: 2026-12-02T04:42:48Z
+    why: run ended
   - step: merge
     by: cloud/20261202T042622Z
     until: 2026-12-02T06:41:56Z
