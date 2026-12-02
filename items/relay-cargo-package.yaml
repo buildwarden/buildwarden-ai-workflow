@@ -37,3 +37,6 @@ leases:
     at:
       buildwarden/buildwarden-relay: d5567d483a0357f7077be7207f1d170fb8047dec
     why: wf merge denied by this session's permission check; not retried
+  - step: merge
+    by: cloud/20261202T105640Z
+    until: 2026-12-02T12:57:44Z
