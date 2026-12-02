@@ -54,6 +54,3 @@ readings of it decide most cases:
 - Never push `main` or a program trunk, force-push, or delete a remote
   branch. `main` and `program/componentization` move only by merged pull
   requests. The `queue` branch is pushed only by `wf`.
-- Agent sessions are recorded only to `buildwarden/buildwarden-sessions`:
-  `.entire/settings.json` names it, and the `sessions-private` check enforces
-  it.

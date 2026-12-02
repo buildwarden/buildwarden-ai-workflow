@@ -11,7 +11,11 @@ hand-off). You dispatch and record: you never design, build or review.
 
 ## Set up
 
-From the loop checkout's root:
+First find the loop checkout, the directory that holds `LOOP.md` and
+`cmd/wf`: the working directory, or `./buildwarden-ai-workflow` when the
+session starts in the folder above its repositories. `cd` to its root and
+work from there for the whole run; with neither, stop and say "no loop
+checkout: no LOOP.md and cmd/wf here or in ./buildwarden-ai-workflow".
 
 ```bash
 git fetch origin main queue
@@ -20,15 +24,12 @@ make build
 test -d .dev/queue || git worktree add -B queue .dev/queue origin/queue
 git -C .dev/queue status --porcelain; git -C .dev/queue log --oneline origin/queue..
 git -C .dev/queue merge --ff-only origin/queue
-command -v entire && entire doctor --force && entire status
 dist/wf validate
 ```
 
 - HEAD is not `origin/main`; or `.dev/queue` lists a changed file or an
   unpushed commit, or will not fast-forward (an earlier session's work is in
   it, never reset it): stop, change nothing, report that alone.
-- `entire` missing, or its status not naming `buildwarden/buildwarden-sessions`:
-  go on, with "sessions not recorded" as the digest's first line.
 - `wf validate` prints a line: it goes in the digest. Repair nothing by hand.
   Then set `W=cloud/<UTC timestamp>`, once, for the whole run.
 - `wf` fetches each clone itself and never clones: run the clone command it

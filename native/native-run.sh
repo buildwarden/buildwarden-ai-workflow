@@ -74,7 +74,7 @@ top=$(git rev-parse --show-toplevel 2>/dev/null) || refuse "not in a git checkou
 
 # First pass: check the assignments up to "--" and pick out the command's
 # first words. Nothing is exported until every check has passed. Secret-looking
-# names are refused because the command line is in the transcript (FLOW-18).
+# names are refused because the command line is in the transcript.
 nassign=0
 dashdash=
 cmd=

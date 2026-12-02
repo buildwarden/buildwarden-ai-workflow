@@ -16,8 +16,8 @@ You test and report. A failure is a result to record, not one to work around.
 ## Set up
 
 The scheduled wrapper has done this already and started you only because `wf
-gate` found work. Attended, do the `tick` skill's "Set up" yourself, stopping
-where it says to, then, from the loop checkout's root:
+gate` found work. Attended, do the `tick` skill's "Set up" yourself, finding
+the loop checkout first and stopping where it says to, then, from its root:
 
 ```bash
 dist/wf gate -machine <machine>

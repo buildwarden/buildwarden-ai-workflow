@@ -34,7 +34,6 @@
       "Bash(make:*)",
       "Bash(go:*)",
       "Bash(mise:*)",
-      "Bash(entire:*)",
       "Bash(codesign:*)",
       "Bash(sw_vers:*)",
       "Bash(uname:*)",

@@ -330,7 +330,7 @@ program cuts (`LOOP.md`, "Program items"). He has not confirmed these, each one 
   and a machine runs when a step is owed to it. The old backlog's 20 gaps not done and its 20
   observations not queued are Jeff's to file (`CUTOVER.md`).
 - A host's `attended` flag; a native session's led steps; legacy commit statuses in CI; the
-  installers' per-host checks and Entire-hooks check (`wf native -check` runs the profile's).
+  installers' per-host checks (`wf native -check` runs the profile's).
 - A reader for the old `workflow` branch, which stays frozen with its 73 done items.
   `tools/convert`, test code, turns its open items into held items with no mark, once, at
   cut-over; `wf-state-migration-step` is left out. `native-push.sh` and `native-tag.sh`.

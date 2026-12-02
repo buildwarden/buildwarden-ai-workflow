@@ -348,10 +348,8 @@ exit "${CLAUDE_EXIT:-0}"
 func tickCheckout(t *testing.T) (loop, tmp string) {
 	t.Helper()
 	needGit(t)
-	for _, tool := range []string{"make", "jq"} {
-		if _, err := exec.LookPath(tool); err != nil {
-			t.Skipf("%s not found", tool)
-		}
+	if _, err := exec.LookPath("make"); err != nil {
+		t.Skip("make not found")
 	}
 	root := t.TempDir()
 	origin, seed := filepath.Join(root, "origin.git"), filepath.Join(root, "seed")
@@ -367,8 +365,6 @@ func tickCheckout(t *testing.T) (loop, tmp string) {
 	writeFile(t, 0o755, fakeWF, seed, "fake-wf.sh")
 	writeFile(t, 0o644, "build:\n\tmkdir -p dist && cp fake-wf.sh dist/wf\n", seed, "Makefile")
 	writeFile(t, 0o644, ".dev/\n.scratch/\ndist/\n", seed, ".gitignore")
-	writeFile(t, 0o644, `{"strategy_options": {"checkpoint_remote": {"provider": "github",`+
-		` "repo": "buildwarden/buildwarden-sessions"}}}`+"\n", seed, ".entire", "settings.json")
 	git(t, seed, "add", ".")
 	git(t, seed, "commit", "-q", "-m", "loop")
 	git(t, seed, "push", "-q", origin, "HEAD:refs/heads/main")
@@ -492,46 +488,29 @@ func TestTick(t *testing.T) {
 	}
 }
 
-// TestTickRefusals: the wrapper stops before it changes anything when the
-// dedicated checkout has local changes, and before it starts an agent when
-// the checkout would record sessions anywhere but the private repository.
-func TestTickRefusals(t *testing.T) {
+// TestTickRefusal: the wrapper stops before it changes anything, and starts
+// no agent, when the dedicated checkout has local changes.
+func TestTickRefusal(t *testing.T) {
 	bash := posixBash(t)
-	for _, c := range []struct {
-		name, want string
-		break_     func(t *testing.T, loop string)
-	}{
-		{"local changes", "stop: the dedicated checkout has local changes",
-			func(t *testing.T, loop string) { writeFile(t, 0o644, "x\n", loop, "Makefile") }},
-		{"sessions recorded elsewhere", "stop: .entire/settings.json names 'github:o/public'",
-			func(t *testing.T, loop string) {
-				writeFile(t, 0o644, `{"strategy_options": {"checkpoint_remote": {"provider":`+
-					` "github", "repo": "o/public"}}}`+"\n", loop, ".entire", "settings.json")
-				git(t, loop, "commit", "-q", "-am", "public")
-				git(t, loop, "push", "-q", "origin", "main")
-			}},
-	} {
-		t.Run(c.name, func(t *testing.T) {
-			loop, tmp := tickCheckout(t)
-			c.break_(t, loop)
-			cmd := exec.Command(bash, filepath.Join(loop, "native", "native-tick.sh"), "m")
-			cmd.Env = gitEnv("HOME="+tmp, "BW_STATE_DIR="+filepath.Join(tmp, "state"),
-				"BW_MIN_FREE_GB=0", "WF_LOG="+filepath.Join(tmp, "wf.log"), "WF_GATE=0",
-				"ANTHROPIC_API_KEY="+testKey,
-				"CLAUDE_LOG="+filepath.Join(tmp, "claude.log"),
-				"PATH="+filepath.Join(tmp, "bin")+string(os.PathListSeparator)+os.Getenv("PATH"))
-			out, code := runCode(t, cmd)
-			logs, _ := filepath.Glob(filepath.Join(tmp, "state", "logs", "*.log"))
-			if code != 1 || len(logs) != 1 {
-				t.Fatalf("exit %d, logs %v: %s", code, logs, out)
-			}
-			log, _ := os.ReadFile(logs[0])
-			if !strings.Contains(string(log), c.want) {
-				t.Errorf("the log lacks %q:\n%s", c.want, log)
-			}
-			if _, err := os.Stat(filepath.Join(tmp, "claude.log")); err == nil {
-				t.Error("claude was started")
-			}
-		})
+	want := "stop: the dedicated checkout has local changes"
+	loop, tmp := tickCheckout(t)
+	writeFile(t, 0o644, "x\n", loop, "Makefile")
+	cmd := exec.Command(bash, filepath.Join(loop, "native", "native-tick.sh"), "m")
+	cmd.Env = gitEnv("HOME="+tmp, "BW_STATE_DIR="+filepath.Join(tmp, "state"),
+		"BW_MIN_FREE_GB=0", "WF_LOG="+filepath.Join(tmp, "wf.log"), "WF_GATE=0",
+		"ANTHROPIC_API_KEY="+testKey,
+		"CLAUDE_LOG="+filepath.Join(tmp, "claude.log"),
+		"PATH="+filepath.Join(tmp, "bin")+string(os.PathListSeparator)+os.Getenv("PATH"))
+	out, code := runCode(t, cmd)
+	logs, _ := filepath.Glob(filepath.Join(tmp, "state", "logs", "*.log"))
+	if code != 1 || len(logs) != 1 {
+		t.Fatalf("exit %d, logs %v: %s", code, logs, out)
+	}
+	log, _ := os.ReadFile(logs[0])
+	if !strings.Contains(string(log), want) {
+		t.Errorf("the log lacks %q:\n%s", want, log)
+	}
+	if _, err := os.Stat(filepath.Join(tmp, "claude.log")); err == nil {
+		t.Error("claude was started")
 	}
 }

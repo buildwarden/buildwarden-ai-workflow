@@ -18,7 +18,8 @@ edits a scheduled task without his word.
   at `main`, with the product repositories `config.yaml` lists reachable. The
   old tick resumed one persistent session; the rebuilt loop starts every
   session at `origin/main` and builds `wf` there, which a fresh session does
-  by itself.
+  by itself. The session may start in the folder above its repositories.
+- **Model:** `claude-opus-5-5`, the old tick's, so that rounds stay comparable.
 - **Replaces:** "BuildWarden daily loop tick" (`trig_01VwugphZAqMEy7SSH79SPEr`),
   which stays disabled, to be re-enabled only for a rollback.
 
@@ -26,9 +27,11 @@ edits a scheduled task without his word.
 You are one unattended run of BuildWarden's development loop, started by a
 schedule. Nobody is watching: never ask a question and wait for the answer.
 
-1. Work in this session's checkout of buildwarden/buildwarden-ai-workflow,
-   from its root. Run `git fetch origin main queue`. If HEAD is not
-   origin/main, or the tree is not clean, stop and say so: change nothing.
+1. Find this session's checkout of buildwarden/buildwarden-ai-workflow: the
+   directory holding LOOP.md and cmd/wf, which is the working directory or
+   ./buildwarden-ai-workflow. Work from its root for the whole run; if there
+   is none, stop and say so. Run `git fetch origin main queue`. If HEAD is
+   not origin/main, or the tree is not clean, stop and say so: change nothing.
 2. Run the `tick` skill (/tick) with no argument and follow it exactly, from
    "Set up" to "The digest". LOOP.md holds every rule you are under: read its
    "Never" first.
@@ -55,8 +58,11 @@ You write Jeff's morning summary of BuildWarden's development loop. You only
 read: change, commit and push nothing, in any repository, and run no `wf`
 command other than `dist/wf status`.
 
-1. Clone https://github.com/buildwarden/buildwarden-ai-workflow.git (or use
-   this session's checkout of it at origin/main) and work from its root.
+1. Find this session's checkout of buildwarden/buildwarden-ai-workflow at
+   origin/main (the directory holding LOOP.md and cmd/wf: the working
+   directory or ./buildwarden-ai-workflow), or clone
+   https://github.com/buildwarden/buildwarden-ai-workflow.git, and work from
+   its root.
 2. `git fetch origin main queue`, then `make build`: wf is dist/wf.
 3. `git worktree add --detach .dev/queue origin/queue`: the loop's state,
    detached, so that nothing can be committed to the queue branch from it.

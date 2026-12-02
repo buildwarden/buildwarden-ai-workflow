@@ -395,11 +395,6 @@ and is not offered again a step it gave back.
   (each idea, each fix for a red trunk), then what is blocked and why. A
   default taken for something not configured is reported, never silent.
 - **A sitting ends** by running the tick on what it unblocked.
-- **Sessions are recorded** with the Entire CLI (the hooks in
-  `.claude/settings.json`), only to the private repository
-  `buildwarden/buildwarden-sessions`, which `.entire/settings.json` names; no
-  `entire/` ref is pushed to a public repository. A session that cannot record
-  says so as the first line of its report.
 
 ## Pushing, branches and cleanup
 
