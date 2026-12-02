@@ -93,7 +93,7 @@ if ! mkdir "$lock" 2>/dev/null; then
 fi
 echo $$ >"$lock/pid"
 
-outcome="" reason="" stage="setup" session_started="" finish_checked=""
+outcome="" reason="" unmerged="" stage="setup" session_started="" finish_checked=""
 leftover="" dirty_worktree="" clones="" unfinished_why=""
 # skip and stop end the run with a fixed one-line reason, so an unchanged
 # situation writes an unchanged status file.
@@ -384,6 +384,7 @@ on_exit() {
 		outcome=failed reason="the wrapper was stopped during the session (exit $rc)"
 	fi
 	[ -n "$reason" ] || { outcome=failed reason="exit $rc during $stage"; }
+	[ -z "$unmerged" ] || reason="$reason; not merged: $unmerged"
 	if [ -n "$leftover" ]; then
 		reason="$reason; $leftover"
 		[ -z "$dirty_worktree" ] || outcome=failed
@@ -440,7 +441,8 @@ stage="release"
 wf_release -stale -machine "$machine" -session "$session" || stop "wf release -stale failed"
 # The merges config.yaml gives this machine (a trunk's merge: <machine>) are
 # the wrapper's, not the session's: wf merge holds each to its conditions. One
-# that does not merge is released with the reason and waits for the next run.
+# that does not merge waits for the next run: its lease goes back by session,
+# which is no give-back of the step, and the status file's reason names it.
 stage="merge"
 merger="machine:$machine/$session"
 rc=0
@@ -452,15 +454,16 @@ esac
 [ $rc -eq 0 ] || owed=""
 while IFS="$(printf '\t')" read -r name step _; do
 	[ "$step" = merge ] || continue
-	if ! out=$(dist/wf claim "$name" merge -worker "$merger" 2>&1 &&
-		dist/wf merge "$name" -worker "$merger" 2>&1); then
-		why=$(printf '%s\n' "$out" | tail -n 1)
-		wf_release "$name" merge -worker "$merger" -why "not merged: $why" >/dev/null || true
+	if out=$(dist/wf claim "$name" merge -worker "$merger" 2>&1); then
+		out=$(dist/wf merge "$name" -worker "$merger" 2>&1) ||
+			unmerged="${unmerged:+$unmerged, }$name ($(printf '%s\n' "$out" | tail -n 1))"
 	fi
 	printf 'merge: %s\n%s\n' "$name" "$out"
 done <<EOF
 $owed
 EOF
+wf_release -session "$session" -why "not merged; the next run tries again" ||
+	stop "wf release of the machine's merges failed"
 stage="gate"
 if [ "${BW_FORCE:-}" = 1 ]; then
 	echo "gate: skipped (BW_FORCE=1)"

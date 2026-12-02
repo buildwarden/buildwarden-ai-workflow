@@ -471,9 +471,10 @@ func unmerged(it *item.Item, w *world) (next *item.Work, commits item.Heads, err
 }
 
 // mergeNext merges the entry's pull request, pinned to its head, when the
-// item is PR ready, the trunk is the loop's to merge, the worker is a cloud
-// worker that holds the merge's lease (so wf next offered it: not paused,
-// its after items merged), GitHub reports it mergeable and the trunk's
+// item is PR ready, config.yaml gives the trunk's merge to the worker's kind
+// (merge: loop to a cloud worker, merge: <machine> to that machine's
+// wrapper), the worker holds the merge's lease (so wf next offered it: not
+// paused, its after items merged), GitHub reports it mergeable and the trunk's
 // ruleset requires a check. Otherwise it says what the merge waits for.
 func (e *env) mergeNext(it *item.Item, v *derive.View, k item.Work, worker string,
 	w *world,

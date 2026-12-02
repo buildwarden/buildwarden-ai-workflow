@@ -276,6 +276,7 @@ func TestValidateConfig(t *testing.T) {
     trunks: [{name: main}]
 machines:
   - {name: macbook, hosts: [qemu], repositories: [o/else]}
+  - {name: loop, hosts: [qemu-any]}
 limits: {run_steps: -1}
 red_main: {estimate_code: 3, estimate_tests: 9, diff_code: -2, diff_tests: 40}
 `)
@@ -287,7 +288,7 @@ red_main: {estimate_code: 3, estimate_tests: 9, diff_code: -2, diff_tests: 40}
 	for _, want := range []string{`"product" is not <owner>/<name>`, "product has no trunks",
 		`merge is jeff, loop or a machine of machines, not "anyone"`, "lists trunk main twice",
 		"o/specs is listed twice", `host "qemu" is not shaped`,
-		"machine macbook lists o/else", "limits.run_steps is -1", "red_main.diff_code is -2"} {
+		"machine macbook lists o/else", "machine loop: jeff and loop are who", "limits.run_steps is -1", "red_main.diff_code is -2"} {
 		if !strings.Contains(text, want) {
 			t.Errorf("Validate lacks %q in:\n%s", want, text)
 		}

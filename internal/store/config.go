@@ -135,6 +135,27 @@ func (c *Config) MergeBy(w item.Work) (string, error) {
 		"repository's trunks", w.Trunk, w.Repository)
 }
 
+// validateMachines returns what is wrong with the machines beside their
+// own shape: a name a trunk's merge reads otherwise, a repository not listed.
+func (c *Config) validateMachines() []error {
+	var out []error
+	bad := func(format string, args ...any) {
+		out = append(out, fmt.Errorf("config.yaml: machine "+format, args...))
+	}
+	for _, m := range c.Machines {
+		if m.Name == "jeff" || m.Name == "loop" {
+			bad("%s: jeff and loop are who a trunk's merge names: give the machine "+
+				"another name", m.Name)
+		}
+		for _, r := range m.Repositories {
+			if _, err := c.Repository(r); err != nil {
+				bad("%s lists %s, which repositories does not", m.Name, r)
+			}
+		}
+	}
+	return out
+}
+
 // merger reports whether a trunk's merge names one who merges.
 func (c *Config) merger(merge string) bool {
 	_, err := hosts.Find(c.Machines, merge)
@@ -163,7 +184,8 @@ func isHost(worker string) bool { return strings.HasPrefix(worker, "host:") }
 const MachinePrefix = "machine:"
 
 // Steps is how many steps one session of the worker's kind may take:
-// native_steps on a machine, run_steps otherwise.
+// native_steps in a native session (a host worker), run_steps otherwise, a
+// machine's wrapper included.
 func (c *Config) Steps(worker string) int {
 	if isHost(worker) {
 		return or(c.Limits.NativeSteps, defaultNativeSteps)
@@ -172,7 +194,7 @@ func (c *Config) Steps(worker string) int {
 }
 
 // Lease is how long a claim by the worker lasts: 120 minutes, or 1200 for
-// a machine's, unless config.yaml sets it.
+// a native session's (a host worker's), unless config.yaml sets it.
 func (c *Config) Lease(worker string) time.Duration {
 	minutes := or(c.LeaseMinutes, defaultLease)
 	if isHost(worker) {
@@ -220,13 +242,7 @@ func (c *Config) validate() []error {
 		}
 	}
 	out = append(out, hosts.Validate(c.Machines)...)
-	for _, m := range c.Machines {
-		for _, r := range m.Repositories {
-			if _, err := c.Repository(r); err != nil {
-				bad("machine %s lists %s, which repositories does not", m.Name, r)
-			}
-		}
-	}
+	out = append(out, c.validateMachines()...)
 	for name, n := range map[string]int{"limits.in_progress": c.Limits.InProgress,
 		"limits.failed_in_a_row":  c.Limits.FailedInARow,
 		"limits.run_steps":        c.Limits.RunSteps,

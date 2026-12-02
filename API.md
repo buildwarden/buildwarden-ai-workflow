@@ -6,7 +6,7 @@ its derivation rules are D1 to D7. Module `github.com/buildwarden/buildwarden-ai
 is the size test. Several fields or functions share a line here to save lines; the code has them one a line.
 
 YAML is decoded with `KnownFields(true)` and written with 2-space indent and LF. Times are UTC, RFC 3339 to the
-second. An error says what to do next. A worker is `jeff`, `cloud/<session>` or `host:<host>/<machine>.<run>`. Each
+second. An error says what to do next. A worker is `jeff`, `cloud/<session>`, `host:<host>/<machine>.<run>` or `machine:<machine>/<machine>.<run>` (a machine's wrapper, for merge). Each
 package ships its tests and fakes what it does not own; no test reads a product repository or the network.
 
 ## item (imports nothing)

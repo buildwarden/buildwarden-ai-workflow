@@ -377,7 +377,8 @@ Each agent adds its lines in the step that made the decision.
 
 ## Workers, runs and leases
 
-A worker is `jeff`, `cloud/<session>` or `host:<host>/<machine>.<run>`. A
+A worker is `jeff`, `cloud/<session>`, `host:<host>/<machine>.<run>` or, for
+a machine's wrapper and its merges alone, `machine:<machine>/<machine>.<run>`. A
 worker takes only what `wf next` offers it, claims it with `wf claim` before
 any work, and ends by a mark or by `wf release` with the reason. A lease that
 runs out is free for the next worker. A run that ends releases what it holds,
@@ -447,7 +448,9 @@ Every rule above applies unchanged: there is no program kind or step, no
 umbrella test, and no record of what GitHub or git already holds.
 
 - `config.yaml` says per trunk who merges: `jeff` (the default), `loop` (a
-  cloud worker) or the name of a machine. A machine's merge is its wrapper
+  cloud worker) or the name of a machine, which is never `jeff` or `loop`. A
+  machine's merge that does not happen is tried again each run and named in
+  the machine's status. A machine's merge is its wrapper
   script's, at the start of each scheduled run, under that machine's GitHub
   login; no session, cloud or native, takes it.
 - Whoever of those `wf next` offered the merge claims it and runs `wf

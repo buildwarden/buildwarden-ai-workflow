@@ -70,7 +70,7 @@ marks:                                # append-only
   - step: build
     result: pass                      # pass | fail
     at: {buildwarden/buildwarden-specs: 77a01c2, buildwarden/buildwarden: 4be1c0d}
-    by: cloud/s2                      # jeff | cloud/<session> | host:<host>/<machine>.<run>
+    by: cloud/s2                      # jeff | cloud/<session> | host:<host>/<machine>.<run> | machine:<machine>/<machine>.<run>
     when: 2026-12-03T02:10:00Z
     note: gates green                 # a host names its evidence here
 leases:                               # a live claim; a release stays until the step's next mark
@@ -146,7 +146,7 @@ is the paths the branch itself changed since; trunk's changes arriving by a merg
    anyone but `jeff`, a queued item that is no fix for a red trunk while `limits.in_progress` items
    are started and neither merged nor held; a host step to a machine that
    does not list every repository of the item; a step to the session that gave it back; anything
-   once the session has taken `limits.run_steps` (`native_steps` on a machine).
+   once the session has taken `limits.run_steps` (`native_steps` in a native session).
 
 ## Human gates
 
@@ -214,8 +214,8 @@ machines:                     # native machines: the hosts each serves, the repo
   - {name: macbook, hosts: [macos-vz, qemu-any], repositories: [buildwarden/buildwarden]}
 limits: {in_progress: 5, failed_in_a_row: 3, run_steps: 24, native_steps: 8}   # the defaults
 red_main: {estimate_code: 10, estimate_tests: 50, diff_code: 20, diff_tests: 100}   # the defaults
-lease_minutes: 120            # a cloud or attended claim; the default
-host_lease_minutes: 1200      # a machine's claim; the default
+lease_minutes: 120            # any claim but a native session's; the default
+host_lease_minutes: 1200      # a native session's claim (a host: worker); the default
 ```
 
 The profile, a file in each product repository, read at the entry's trunk:
@@ -279,7 +279,7 @@ Jeff settled on 2026-12-01 the smallest rewrite, the state on a fresh `queue` br
 program cuts (`LOOP.md`, "Program items"). He has not confirmed these, each one setting or one rule.
 
 - Concurrency is `limits.in_progress` plus `after:`. A program item is an ordinary item; `merge:
-  jeff | loop` per trunk. An open `fix` finding blocks until fixed or accepted by Jeff; `fix` or
+  jeff | loop | <machine>` per trunk. An open `fix` finding blocks until fixed or accepted by Jeff; `fix` or
   `note` on every pass. The review fixes nothing, not even text. The note's parts.
 - The process test is a section of the `review` agent, applied when a diff touches the paths
   this repository's profile lists under `triggers.security` (its authority paths).

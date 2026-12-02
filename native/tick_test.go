@@ -319,11 +319,12 @@ case "$1 $2" in
 "next -all")
 	[ -n "$WF_MERGE" ] || exit 3
 	printf 'p\tmerge\to/r#1 into program/x\n' ;;
-"claim p") echo "claimed" ;;
+"claim p")
+	echo "claim: ${WF_CLAIM:-0}"
+	exit "${WF_CLAIM:-0}" ;;
 "merge p")
 	[ "$WF_MERGE" = 0 ] || echo "GitHub does not report o/r#1 mergeable"
 	exit "$WF_MERGE" ;;
-"release p") ;;
 "release -session")
 	[ -n "$WF_LEFT" ] || exit 3
 	printf 'released\titem\tvalidate/qemu-any\n' ;;
@@ -419,8 +420,9 @@ func TestTick(t *testing.T) {
 		{"a merge", []string{"WF_GATE=3", "WF_MERGE=0"}, 0, "idle", "idle: nothing is owed", false,
 			[]string{"wf claim p merge -worker machine:m/m.", "wf merge p -worker machine:m/m."}},
 		{"a merge refused", []string{"WF_GATE=3", "WF_MERGE=1"}, 0, "idle", "idle: nothing is owed", false,
-			[]string{"wf merge p -worker machine:m/m.", "wf release p merge -worker machine:m/m.",
-				"-why not merged: GitHub does not report o/r#1 mergeable"}},
+			[]string{"wf merge p -worker machine:m/m.", "wf release -session m."}},
+		{"a merge not claimed", []string{"WF_GATE=3", "WF_MERGE=1", "WF_CLAIM=1"}, 0, "idle",
+			"idle: nothing is owed", false, nil},
 		{"worked", []string{"WF_GATE=0"}, 0, "worked", "claude exited 0", true, nil},
 		{"forced", []string{"WF_GATE=3", "BW_FORCE=1"}, 0, "worked", "claude exited 0", true, nil},
 		{"gate failed", []string{"WF_GATE=1"}, 1, "failed", "stop: wf gate failed", false, nil},
@@ -475,6 +477,13 @@ func TestTick(t *testing.T) {
 				}
 			}
 			calls, _ := os.ReadFile(wfLog)
+			notMerged := "not merged: p (GitHub does not report o/r#1 mergeable)"
+			if got := strings.Contains(status, notMerged); got != (c.name == "a merge refused") {
+				t.Errorf("the status names the merge that did not happen: %v\n%s", got, status)
+			}
+			if c.name == "a merge not claimed" && strings.Contains(string(calls), "wf merge p") {
+				t.Errorf("wf merge ran without the claim:\n%s", calls)
+			}
 			for _, want := range append([]string{"wf native -machine m -clones",
 				"wf release -stale -machine m -session m." + session,
 				"wf next -all -worker machine:m/m." + session,
