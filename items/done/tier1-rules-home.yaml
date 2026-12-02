@@ -33,12 +33,16 @@ marks:
     by: cloud/20261202T042622Z
     when: 2026-12-02T04:37:29Z
     note: full pass at cd4adac; one note f1 (LINT owner inconsistent between loop-contract.md and README)
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: cd4adacf3e602589453a93410258cb08bcf796de
+    by: cloud/20261202T105640Z
+    when: 2026-12-02T10:57:28Z
+    note: merged as buildwarden/buildwarden 3fa555b13c00de6e786e094953e04436299560ae
 leases:
   - step: publish
     by: cloud/20261202T042622Z
     until: 2026-12-02T06:42:24Z
     released: 2026-12-02T04:42:48Z
     why: run ended
-  - step: merge
-    by: cloud/20261202T105640Z
-    until: 2026-12-02T12:57:15Z
