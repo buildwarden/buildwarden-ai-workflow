@@ -6,9 +6,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 | Item | Priority | State | Owed |
 |---|---|---|---|
-| tier1-rules-home | 1 | pr-ready | merge (jeff) |
 | program-land | 2 | held |  |
-| relay-cargo-package | 2 | pr-ready | merge (cloud) |
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | relay-collector-failure-fails-open | 5 | held |  |
@@ -17,11 +15,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | runtime-former-values-removal | 8 | held |  |
 | relay-exit-code-unreadable | 9 | held |  |
 
-0 items have merged (`items/done/`).
-
-## Needs Jeff, 1: only he can finish these
-
-- tier1-rules-home: merge: buildwarden/buildwarden#173 into main
+2 items have merged (`items/done/`).
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
@@ -46,5 +40,4 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 ## Notes
 
-- config.yaml names no profile for buildwarden/buildwarden-relay, so no gate runs there and no changed path raises a design review
 - config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
