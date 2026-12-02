@@ -22,8 +22,12 @@ a saved idea that overlaps, a finished one that decided something.
 
 ## 1. Scope it now, or save it?
 
-Say in two sentences what you understood, then ask him: **"scope it now, or
-save it for later?"** It is his call every time, for a fix as for a feature.
+Say in two sentences what you understood. It is his call every time, for a
+fix as for a feature, and when he has already made it, do not ask: "someday",
+"note this down" or "park it" is save it; "let's do this", or an idea he
+picked from his agenda or from the saved ones, is scope it now. Only when
+what he said leaves it open, ask him: **"scope it now, or save it for
+later?"**
 
 - **Save it.** Agree a title, one sentence or a phrase, and file the idea:
   `dist/wf new <item> -title "<title>" -worker jeff`, with `-blocks <item>`

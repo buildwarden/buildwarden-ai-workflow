@@ -29,6 +29,9 @@ type World interface {
 	PR(w item.Work) (PR, error)
 	// MergeBy is who merges into the entry's trunk: "jeff" or "cloud".
 	MergeBy(w item.Work) (string, error)
+	// InFlight reports whether the item of that name is open and past
+	// Jeff's scoping: work that an idea which blocks it holds up.
+	InFlight(name string) bool
 }
 
 // PR is a pull request as GitHub reports it. CI is green, red or pending.
@@ -170,8 +173,9 @@ func Derive(it *item.Item, w World) (*View, error) {
 // idea is rule 2.2: it reports whether the item awaits Jeff's scoping, having
 // no brief and being no fix for a red trunk, or one that wf mark found over
 // its limit. That was recorded once, on the item: nothing here measures a
-// branch. Nothing is owed on an idea. It is Jeff's: urgent when it blocks an
-// item or is such a fix, otherwise saved for when he chooses. An item whose
+// branch. Nothing is owed on an idea. It is Jeff's: urgent when it is such a
+// fix or blocks an item in flight, otherwise saved for when he chooses, as
+// one that blocks another idea is: no work waits on it yet. An item whose
 // every pull request has merged is past scoping, whatever it lacks.
 func (d *deriving) idea() bool {
 	switch it := d.it; {
@@ -179,8 +183,11 @@ func (d *deriving) idea() bool {
 		return false
 	case it.RedMain != nil:
 		d.need(Urgent, "a fix for a red trunk, over its limit, to scope: "+it.RedMain.Over)
-	case it.Blocks != "":
+	case d.w.InFlight(it.Blocks):
 		d.need(Urgent, "an idea that blocks "+it.Blocks+", to scope: "+oneLine(it.Title))
+	case it.Blocks != "":
+		d.need(Saved, "an idea to scope, which blocks "+it.Blocks+", itself not in "+
+			"flight: "+oneLine(it.Title))
 	default:
 		d.need(Saved, "an idea to scope: "+oneLine(it.Title))
 	}

@@ -133,8 +133,8 @@ is the paths the branch itself changed since; trunk's changes arriving by a merg
    `needs-host` (only host steps are); `needs-jeff` (no step is, and something is Jeff's). `wf
    status` lists what is Jeff's, whatever the state, by the groups of a sitting's agenda
    (`LOOP.md`): PRs awaiting his merge; open questions, unreviewed triggers and designs that are
-   his; ideas that block an item or are a fix over `red_main`'s limit; then the other ideas and the
-   holds.
+   his; ideas that block an item in flight (open and scoped) or are a fix over `red_main`'s limit;
+   then the other ideas, one that blocks another idea among them, and the holds.
 5. **Three fails.** When the last `limits.failed_in_a_row` marks of one step are fails, `wf mark`
    asks Jeff a question that blocks `all`.
 6. **Stall.** A release without a mark records the heads. A second in a row of the same step at the
@@ -273,7 +273,8 @@ program cuts (`LOOP.md`, "Program items"). He has not confirmed these, each one 
 - The process test is a section of the `review` agent, applied when a diff touches the paths
   this repository's profile lists under `triggers.security` (its authority paths).
 - One `LOOP.md`. Budgets, held by `budget/`'s test, which logs the counts: `LOOP.md` 450 lines, this
-  file 340, `API.md` 240, each agent or skill file 140, non-test Go 6,000 (about 5,800).
+  file 340, `API.md` 240, each agent or skill file 140, `docs/` 160 in all, non-test Go 6,000
+  (about 5,980).
 - Chosen in the design where it was silent: the three item files side by side in `items/`;
   review and hosts both owed as soon as build passes; a fail mark going stale on any change;
   `publish` as a step with no mark; red CI reopening build; `paused` in place of

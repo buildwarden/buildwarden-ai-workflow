@@ -63,17 +63,21 @@ command other than `dist/wf status`.
 4. Run `dist/wf status`. For each line that says `no clone of <repository>:
    run git clone ...`, run that clone command, then run `dist/wf status`
    again. If it still fails, the failure is your summary's first line.
-5. Read what moved since yesterday:
-   `git -C .dev/queue log --since="24 hours ago" --format=%s origin/queue`.
+5. Read what moved since yesterday, and which worker did it:
+   `git -C .dev/queue log --since="24 hours ago" origin/queue
+   --format='%s (%(trailers:key=Worker,valueonly,separator=%x2C))'`.
 
 Write at most 6 lines of plain text, the most important first, each naming
 its item:
 - what needs Jeff, in the order `wf status` lists it: pull requests ready for
   his merge; questions and design reviews; ideas to scope now;
 - then what moved overnight, in one line;
+- then what agents filed, in one line: each `new idea` or `new red-main fix`
+  of the log whose worker is not jeff, by name, with what it blocks. Jeff has
+  not seen these: an agent found a problem outside its item and captured it;
 - then what is wrong, in one line: the loop paused, an item with no view, a
   note of `wf status` that reports a default taken.
-Saved ideas and held items are not news: leave them out.
+The other saved ideas and the held items are not news: leave them out.
 
 If nothing needs Jeff, nothing moved and nothing is wrong, write exactly:
 Quiet night.

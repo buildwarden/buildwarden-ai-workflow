@@ -25,6 +25,13 @@ func TestCapture(t *testing.T) {
 	if got := read(t, f.state(), "items", "relay-log.yaml"); got != want {
 		t.Fatalf("the idea's file is %q, want %q", got, want)
 	}
+	// The commit says what was filed and by whom: a run's digest and the
+	// morning summary list the ideas agents filed from it.
+	if log := git(t, f.state(), "log", "-1", "origin/queue",
+		"--format=%s (%(trailers:key=Worker,valueonly,separator=%x2C))"); log !=
+		"relay-log: new idea ("+cloud1+")" {
+		t.Fatalf("the commit that files an idea is %q", log)
+	}
 	if out := f.ok("validate"); out != "" {
 		t.Fatalf("wf validate with an idea: %s", out)
 	}
@@ -415,6 +422,8 @@ func TestAgenda(t *testing.T) {
 	f.file("parked", "-title", "T", "-kind", "fix", "-problem", "P", "-repository", "o/r")
 	f.ok("hold", "parked", "-why", "the release comes first", "-resumes", "after v1.2",
 		"-worker", "jeff")
+	f.ok("new", "chained", "-title", "Found while reading saved", "-blocks", "saved", "-worker",
+		cloud1)
 
 	out := f.ok("status")
 	at := 0
@@ -428,7 +437,9 @@ func TestAgenda(t *testing.T) {
 		"## Needs Jeff, 3: to scope now, to unblock work\n\n" +
 			"- urgent: an idea that blocks asks, to scope: A found problem\n",
 		"## As Jeff chooses, 4: saved for scoping\n\n- saved: an idea to scope: A saved idea\n" +
-			"- parked: q1 (a hold, resumes after v1.2): the release comes first\n",
+			"- parked: q1 (a hold, resumes after v1.2): the release comes first\n" +
+			"- chained: an idea to scope, which blocks saved, itself not in flight: Found " +
+			"while reading saved\n",
 	} {
 		i := strings.Index(out[at:], want)
 		if i < 0 {
@@ -438,6 +449,15 @@ func TestAgenda(t *testing.T) {
 	}
 	if strings.Count(out, "## Needs Jeff") != 3 || strings.Count(out, "## As Jeff chooses") != 1 {
 		t.Fatalf("wf status has other agenda headings:\n%s", out)
+	}
+	// An idea that blocks another idea holds no work up, so it is saved with
+	// it. Once Jeff scopes the idea it blocks, it is one to scope now.
+	f.ok("scope", "saved", "-kind", "fix", "-problem", "P", "-repository", "o/r", "-worker", "jeff")
+	if out := f.ok("status"); !strings.Contains(out, "- urgent: an idea that blocks asks, to "+
+		"scope: A found problem\n- chained: an idea that blocks saved, to scope: Found while "+
+		"reading saved\n") || !strings.Contains(out, "| saved | 4 | queued | build (cloud, "+
+		"waits for chained) |") {
+		t.Fatalf("wf status after the blocked idea is scoped:\n%s", out)
 	}
 	// With nothing in a group, its heading is not printed.
 	f.ok("answer", "asks", "q1", "-text", "keep it", "-worker", "jeff")

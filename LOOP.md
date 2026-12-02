@@ -196,8 +196,9 @@ the merge on a trunk he merges; the brief, `kind`, priority and `config.yaml`.
 1. do what only he can to finish work in flight: merge the PRs that are ready;
 2. follow up work past scoping that met what its design did not foresee: an
    open question, a design review owed or failed, a brief that is not whole;
-3. scope the ideas that hold work up: one that blocks an item, and a fix for a
-   red trunk that came out over its limit (below).
+3. scope the ideas that hold work up: one that blocks an item in flight, and
+   a fix for a red trunk that came out over its limit (below). An idea that
+   blocks another idea holds nothing up yet: it is saved with it.
 
 As he chooses: 4, scope and design an idea or a held item; 5, bring a new one.
 
@@ -377,8 +378,9 @@ and is not offered again a step it gave back.
   While `paused` is true every worker but `jeff` is offered nothing and says
   so, the tick a sitting ends with and a native session with him included.
 - **A run reports** by writing `QUEUE.md` (`wf status -o`) and by its last
-  message: what Jeff must do first, then what moved, then what is blocked and
-  why. A default taken for something not configured is reported, never silent.
+  message: what Jeff must do first, then what moved, what its agents filed
+  (each idea, each fix for a red trunk), then what is blocked and why. A
+  default taken for something not configured is reported, never silent.
 - **A sitting ends** by running the tick on what it unblocked.
 - **Sessions are recorded** with the Entire CLI (the hooks in
   `.claude/settings.json`), only to the private repository
@@ -419,7 +421,7 @@ it, and its review applies the **process test**:
    that only adds is a `note` finding saying so.
 
 Budgets, held by `make test`: this file 450 lines, each agent and skill file
-140, `wf` 6,000 lines of Go outside its tests. A limit is a brake, not a
+140, `docs/` 160, `wf` 6,000 lines of Go outside its tests. A limit is a brake, not a
 target: new process may raise it in the same change when the lines are guidance.
 
 ## Program items

@@ -229,6 +229,9 @@ func (w *world) MergeBy(k item.Work) (string, error) {
 	return derive.Jeff, nil
 }
 
+// InFlight: the replayed items are alone in their queue.
+func (w *world) InFlight(string) bool { return false }
+
 // answer is one recorded answer of a World.
 type answer struct {
 	paths  []string
@@ -292,6 +295,12 @@ func (r *recording) MergeBy(k item.Work) (string, error) {
 		s, _ := r.live.MergeBy(k)
 		return answer{text: s}
 	}).text, nil
+}
+
+func (r *recording) InFlight(name string) bool {
+	return r.ask("InFlight "+name, func() answer {
+		return answer{mapped: r.live.InFlight(name)}
+	}).mapped
 }
 
 // derivePure derives the item's view and checks the property the design

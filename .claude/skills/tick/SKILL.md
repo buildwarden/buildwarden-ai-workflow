@@ -123,5 +123,9 @@ with nothing in it left out (with none, one line says so):
 1. **Needs you**, in `wf status`'s order: each PR to merge, question with its
    options, design review and idea to scope now, one line each.
 2. **Moved**: each item and the marks this run recorded.
-3. **Blocked**: each step given back, refused or waiting on a host, and why.
-4. **Notes**: `wf validate` lines, defaults `wf status` reported, `paused`.
+3. **Filed**: each idea, and each fix for a red trunk, that an agent filed in
+   this run, with its title and the item it blocks. Their returns name them;
+   so does `git -C .dev/queue log --format=%s --grep "Worker: $W"
+   origin/queue`, as `<item>: new idea` or `new red-main fix`.
+4. **Blocked**: each step given back, refused or waiting on a host, and why.
+5. **Notes**: `wf validate` lines, defaults `wf status` reported, `paused`.

@@ -21,6 +21,8 @@ type fake struct {
 	prs     map[string]derive.PR
 	failing string
 	asked   int
+	// inFlight is the other item that is open and scoped, if any.
+	inFlight string
 }
 
 var errWorld = errors.New("the remote is unreachable")
@@ -46,6 +48,9 @@ func (f *fake) Reaches(_ item.Work, _ string, paths []string) ([]string, bool, e
 func (f *fake) PR(k item.Work) (derive.PR, error) { return f.prs[k.Repository], f.err("PR") }
 
 func (f *fake) MergeBy(item.Work) (string, error) { return derive.Jeff, f.err("MergeBy") }
+
+// InFlight: the one other item of the fake's queue that is, when it has any.
+func (f *fake) InFlight(name string) bool { return name != "" && name == f.inFlight }
 
 var when = time.Date(2026, 12, 1, 12, 0, 0, 0, time.UTC)
 
@@ -212,9 +217,15 @@ func TestIdeas(t *testing.T) {
 			false},
 		{"an idea that blocks an item", func(it *item.Item, f *fake) {
 			idea(it, f)
-			it.Blocks = "other"
+			it.Blocks, f.inFlight = "other", "other"
 		}, derive.Idea, "", derive.Need{Group: derive.Urgent,
 			Text: "an idea that blocks other, to scope: The relay truncates its log"}, false},
+		// No work waits on an idea that blocks another idea, or a merged item.
+		{"an idea that blocks an idea", func(it *item.Item, f *fake) {
+			idea(it, f)
+			it.Blocks = "other"
+		}, derive.Idea, "", derive.Need{Group: derive.Saved, Text: "an idea to scope, which " +
+			"blocks other, itself not in flight: The relay truncates its log"}, false},
 		// A hold on an idea changes nothing: it waits for scoping as it did.
 		{"an idea on hold", func(it *item.Item, f *fake) {
 			idea(it, f)

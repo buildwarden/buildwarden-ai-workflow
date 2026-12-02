@@ -16,13 +16,15 @@ const (
 	oneFile = 140  // each agent and each skill file
 )
 
-// texts are the documents with a budget of their own. One that does not
-// exist yet is reported and passes.
+// texts are the documents with a budget of their own; a name that ends in a
+// slash is a directory, every file under it summed. One that does not exist
+// yet is reported and passes.
 var texts = map[string]int{
 	"LOOP.md":    450,
 	"DESIGN.md":  340,
 	"API.md":     240,
 	"CUTOVER.md": 160, // deleted, with tools/convert, after cut-over
+	"docs/":      160, // the scheduled tasks' prompts
 }
 
 // skipped are the directories of the module that are not its source: local
@@ -43,6 +45,22 @@ func lines(t *testing.T, path string) int {
 	return n
 }
 
+// under is the lines of every file under the directory, summed.
+func under(t *testing.T, dir string) int {
+	t.Helper()
+	total := 0
+	err := filepath.WalkDir(dir, func(path string, d fs.DirEntry, err error) error {
+		if err == nil && !d.IsDir() {
+			total += lines(t, path)
+		}
+		return err
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return total
+}
+
 // TestTexts: each budgeted document is within its budget.
 func TestTexts(t *testing.T) {
 	for name, budget := range texts {
@@ -51,10 +69,17 @@ func TestTexts(t *testing.T) {
 			t.Logf("%s does not exist yet: nothing to count", name)
 			continue
 		}
-		n := lines(t, path)
+		n := 0
+		if strings.HasSuffix(name, "/") {
+			n = under(t, path)
+		} else {
+			n = lines(t, path)
+		}
 		t.Logf("%d lines of %d: %s", n, budget, name)
 		if n > budget {
-			t.Errorf("%s has %d lines; its budget is %d: cut before adding", name, n, budget)
+			t.Errorf("%s has %d lines; its budget is %d: a limit is a brake, so cut what "+
+				"is not guidance, or raise it here and where it is stated, saying why",
+				name, n, budget)
 		}
 	}
 }

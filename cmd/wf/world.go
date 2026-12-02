@@ -23,6 +23,7 @@ import (
 type world struct {
 	e        *env
 	cfg      *store.Config
+	items    []*item.Item
 	fetched  map[string]error
 	profiles map[string]*profile.Profile
 	prs      map[string]derive.PR
@@ -34,8 +35,15 @@ func (e *env) worldOf(s *store.State) *world {
 		e.world = &world{e: e, fetched: map[string]error{},
 			profiles: map[string]*profile.Profile{}, prs: map[string]derive.PR{}}
 	}
-	e.world.cfg = &s.Config
+	e.world.cfg, e.world.items = &s.Config, s.Items
 	return e.world
+}
+
+// InFlight reports whether the item named is open and scoped.
+func (w *world) InFlight(name string) bool {
+	return slices.ContainsFunc(w.items, func(it *item.Item) bool {
+		return it.Name == name && !it.Unscoped()
+	})
 }
 
 // clone is the repository's clone, fetched.

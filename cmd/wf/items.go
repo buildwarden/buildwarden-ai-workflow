@@ -65,7 +65,7 @@ func cmdNew(e *env, o *opts, words []string) error {
 	if err != nil {
 		return err
 	}
-	return e.change(o.worker, flags.Name+": new item", func(s *store.State, w *world) error {
+	return e.change(o.worker, flags.Name+": new "+what, func(s *store.State, w *world) error {
 		it := *flags // a change applied again starts from the flags again
 		if err := o.fill(s, &it); err != nil {
 			return err
