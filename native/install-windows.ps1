@@ -82,8 +82,7 @@ function Check {
     $script:Bash = $bash
     $script:UnixRepo = In-Bash $bash "cygpath -u '$Repo'"
     $r = $script:UnixRepo
-    # jq: the wrapper's check that sessions are recorded privately (FLOW-18).
-    foreach ($t in 'git', 'go', 'make', 'jq', 'claude') {
+    foreach ($t in 'git', 'go', 'make', 'claude') {
         $p = In-Bash $bash "command -v $t"
         if ($p) { Ok "${t}: $p" } else { Bad "$t not on PATH in Git Bash" }
     }
@@ -91,8 +90,6 @@ function Check {
     if ($auth -match '"loggedIn":\s*true') { Ok 'claude is logged in' }
     elseif ($auth) { Bad "claude is not logged in: run 'claude' once and sign in" }
     else { Warn "could not read 'claude auth status': make sure claude is logged in" }
-    if (In-Bash $bash 'command -v entire') { Ok 'entire: sessions will be recorded (FLOW-18)' }
-    else { Warn 'entire not installed: sessions will not be recorded (FLOW-18)' }
 
     $url = In-Bash $bash "git -C '$r' remote get-url origin"
     if ($url -match 'buildwarden/buildwarden-ai-workflow(\.git)?$') { Ok "origin is $url" }

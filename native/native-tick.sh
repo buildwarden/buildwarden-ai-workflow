@@ -277,15 +277,6 @@ $clones
 LIST
 }
 
-# sessions_private stops the run unless this checkout records sessions only
-# to the private sessions repository (FLOW-18), as the flow18 check does.
-sessions_private() {
-	local want=github:buildwarden/buildwarden-sessions got
-	got=$(jq -r '.strategy_options.checkpoint_remote | "\(.provider):\(.repo)"' \
-		.entire/settings.json 2>/dev/null) || got=""
-	[ "$got" = "$want" ] || stop ".entire/settings.json names '$got', not $want (FLOW-18)"
-}
-
 # sweep sends TERM to each process still carrying BW_NATIVE_SESSION=$1 after
 # the session exits, and prints how many it signalled, or "skipped" where ps
 # shows no environment (Git Bash). The process list is read whole first, so
@@ -356,7 +347,7 @@ check_finished() {
 }
 
 # api_key sets key to the API key claude gets, or to nothing off macOS, and
-# logs where it came from, never the value (FLOW-18). security reads no
+# logs where it came from, never the value. security reads no
 # terminal and its stderr is dropped: the stop reason names the item and the
 # exit code instead.
 api_key() {
@@ -436,8 +427,6 @@ else
 fi
 stage="build wf"
 make build
-stage="sessions"
-sessions_private
 stage="clones"
 clones=$(dist/wf native -machine "$machine" -clones) || stop "wf native -clones failed"
 reset_clones cleanup

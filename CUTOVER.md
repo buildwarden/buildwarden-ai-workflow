@@ -1,51 +1,29 @@
 # CUTOVER.md
 
-From today (the old loop paused in `buildwarden/buildwarden`, stage 3 on a branch here) to the
+From today (the old loop paused in `buildwarden/buildwarden`, the rebuilt loop merged here) to the
 rebuilt loop running. Each step is **done**, **Jeff's**, or a **product PR** to that repository.
 
 ## Steps
 
-1. **Done.** The stage 3 branch, with the converter's output in `tools/convert/testdata/new`.
+1. **Done.** Stage 3 is merged into `main`, with the converter's output in
+   `tools/convert/testdata/new`.
 2. **Done, 2026-12-01.** The old loop's schedules are off (the table below): `priority_confirmed:
    false` alone only pauses them. Nothing is in flight: every open item is held.
-3. **Jeff.** Review and merge the stage 3 pull request into `main`, with "Jeff's to decide" below.
-4. **Jeff, dry run** in a cloud session started in this repository at `main`: clone
-   `buildwarden/buildwarden` and `buildwarden/buildwarden-relay` under `.dev/checkouts/`, push a
-   throwaway branch to each, open and close a draft PR with `gh api`. Then check that the session,
-   and a commit it made inside a clone, are in `buildwarden/buildwarden-sessions` and nowhere
-   public. A push or a recording that fails stops the cut-over: where sessions start is re-decided.
-5. **Product PR 1: tier 1 stands alone.** The product's fast gate is `make lint`, which runs
-   `tools/tier1`, and `wf mark build` runs that gate. The old loop still builds after it.
-   - `tools/tier1/go.mod`: drop the `replace` and the `require` of `tools/workflow`; move into
-     `tools/tier1` what `rules/rules.go`, `coupling/coupling.go`, `coupling/frontmatter.go` and
-     `diff/diff.go` import from `tools/workflow/check` (the profile parser, the trailers).
-   - Remove each check that needs a design in the product's diff, with its `rules.yaml` entry: the
-     second finding of `BootstrapSurface` (BOOT-07, `coupling/checks.go:155-159`), `DriversClaim`
-     (ORCH-01, `coupling/checks.go:107`), `FrontMatter` (FLOW-02, `coupling/frontmatter.go`). The
-     new loop adds no design to a product tree, so an item that changes
-     `docs/development/bootstrap.md`, as PR #115 did, could otherwise never pass build.
-6. **Product PR 2: the profile and the pointer.**
-   - `docs/development/loop-profile.yaml` gains two keys (the lists are proposals to settle there):
-
-     ```yaml
-     native:
-       unaffected:            # per host, the paths that cannot reach it
-         windows-hyperv: [driver/qemu/, driver/vz/, driver/firecracker/, driver/container/, docs/]
-     triggers:                # the paths whose change requires Jeff's final design review
-       seam: [specs/, conformance/, tools/conformance/, docs/book/src/concepts/seams.md]
-       security: [relay/, collector/, ledger/, .github/workflows/, SECURITY.md]
-       surface: [cmd/warden/, docs/book/src/guide/]
-     ```
-
-   - `tools/workflow/check/profile.go`, in the same PR: `Unaffected map[string][]string` tagged
-     `yaml:"unaffected"` in the `Native` struct, and `Triggers map[string][]string` tagged
-     `yaml:"triggers"` after it; the same in tier 1's copy from PR 1. Both parsers are strict:
-     without this the old loop cannot be rolled back to, and tier 1 fails on every pull request.
-   - `AGENTS.md`, "Where things are": one new row, "How work is designed, queued, reviewed and
-     merged: `LOOP.md` in `buildwarden/buildwarden-ai-workflow`". The old rows stay until PR 3.
-   Without the two keys nothing is refused: every host re-runs on every change and only an agent's
-   word raises a design review, which `wf status` reports.
-7. **Jeff, in a sitting**, from a checkout of this repository at `main`, creates the `queue` branch
+3. **Done, 2026-12-02: the dry run.** A cloud session started in this repository clones
+   `buildwarden/buildwarden` and `buildwarden/buildwarden-relay`, pushes a branch to each, and
+   opens and closes a draft PR. Session recording with the Entire CLI was dropped the same day,
+   on Jeff's word: a cloud session recorded only when it held this repository alone, never
+   linked a commit made in a product clone, and its push to `buildwarden/buildwarden-sessions`
+   was refused (HTTP 403). Nothing was ever recorded publicly.
+4. **Merged: product PR 1, tier 1 stands alone** (`buildwarden/buildwarden#170`). The product's
+   fast gate is `make lint`, which runs `tools/tier1`, and `wf mark build` runs that gate. Tier 1
+   no longer imports `tools/workflow` or reads the profile, and has no check that needs a design
+   in the product's diff. The old loop still builds after it.
+5. **Merged: product PR 2, the profile and the pointer** (`buildwarden/buildwarden#172`).
+   `docs/development/loop-profile.yaml` has `triggers` and `native.unaffected`, the old loop's
+   strict parser in `tools/workflow/check/profile.go` accepts both, so it can be rolled back to,
+   and `AGENTS.md` points to `LOOP.md` here. The old rows stay until the final product PR.
+6. **Jeff, in a sitting**, from a checkout of this repository at `main`, creates the `queue` branch
    (rehearsed on a scratch remote on 2026-12-01; `-in` and `-out` are absolute paths):
 
    ```bash
@@ -61,22 +39,32 @@ rebuilt loop running. Each step is **done**, **Jeff's**, or a **product PR** to 
 
    Eight items arrive, each held by its old hold, with no mark and a brief that has only its
    problem. `wf-state-migration-step` is left out: the rebuilt `wf` has no migrate step.
-8. **Jeff.** Reinstate what the table below lists: on each native machine a dedicated clone of this
-   repository, the product clones `wf native -machine M -clones` lists under `.dev/checkouts/`, then
-   its installer; then the two cloud scheduled tasks, from `docs/schedules.md`.
-9. **Jeff.** Unpause, after steps 5 to 8: `paused: false` in `.dev/queue/config.yaml`, then
+7. **Jeff.** Reinstall the two native machines (the table below): on each a dedicated clone of
+   this repository, the product clones `wf native -machine M -clones` lists under
+   `.dev/checkouts/`, then its installer.
+8. **Jeff.** The two cloud scheduled tasks, from `docs/schedules.md`: create the daily tick's
+   task, on the model the old loop's tick used, `claude-opus-5-5`, so that rounds stay
+   comparable; and re-point the morning summary by replacing its prompt.
+9. **Jeff.** Unpause, after steps 6 to 8: `paused: false` in `.dev/queue/config.yaml`, then
    `dist/wf commit -worker jeff -m "unpause" config.yaml`. `wf` takes that change from him alone.
-10. **Acceptance** (below).
+10. **Acceptance** (below): two items.
 11. **Jeff.** File what the conversion does not carry, each as an idea or not at all: the 9 open and
     11 deferred entries of the old `backlog/native-gaps.yaml`, and the 20 observations in the five
     groups of `backlog/observations.yaml` that are not queued. The old branch keeps both files.
-12. **Product PR 3**, after acceptance: delete `tools/workflow`, `.claude/agents` and the
-    `workflow-*` skills, `docs/development/process.md`, `loop-contract.md`, `loop-profile.md`,
-    `program.md` and `loop-overhaul.md` (which moves here), the FLOW and LINT entries of
-    `tools/tier1/rules.yaml` and the `tools/workflow` lines of `Makefile` and
-    `.github/workflows/main.yml`; drop the seven old keys from the profile; make `AGENTS.md` name
-    this repository only. Here: delete this file and `tools/convert`, and the old keys from
-    `internal/profile`. Archived designs (`docs/design/`) move to this repository in their own PR.
+12. **The final product PR**, after acceptance, deletes the old loop from `buildwarden/buildwarden`:
+    - `tools/workflow`, `.claude/agents` and the `workflow-*` skills,
+      `docs/development/process.md`, `loop-contract.md`, `loop-profile.md`, `program.md` and
+      `loop-overhaul.md` (which moves here), the FLOW and LINT entries of `tools/tier1/rules.yaml`
+      and the `tools/workflow` lines of `Makefile` and `.github/workflows/main.yml`; the seven old
+      keys of the profile; `AGENTS.md` names this repository only.
+    - Its Entire set-up: `.entire/`, the Entire hooks in `.claude/settings.json`,
+      `.github/workflows/flow18.yml` and `tools/workflow/flow18-check.sh`. The other product
+      repositories lose the same files as each is next touched.
+    - LINT-01, LINT-02 and LINT-05, which tier 1's own findings cite, get a home in the product
+      when the loop rules of `behavioral-linter.md` leave.
+
+    Here: delete this file and `tools/convert`, and the old keys from `internal/profile`.
+    Archived designs (`docs/design/`) move to this repository in their own PR.
 
 ## Disabled on 2026-12-01, and what replaces it
 
@@ -94,7 +82,6 @@ P1's done-when: one item in `buildwarden/buildwarden` and one in `buildwarden/bu
 complete from the new queue: fixes scoped with the `scope` skill, built, reviewed and published by
 scheduled ticks, merged by Jeff, closed by `wf merge`. Seen once on the way:
 
-- a session started here is recorded in `buildwarden/buildwarden-sessions`;
 - the product item names a native host: its machine's scheduled run validates it and commits
   evidence, and a fix under one driver's directory re-owes only the hosts it can reach;
 - the relay has no profile: the build mark and `wf status` say that no gate ran;
@@ -104,17 +91,20 @@ scheduled ticks, merged by Jeff, closed by `wf merge`. Seen once on the way:
 
 ## Rollback
 
-- Before step 9 nothing runs and there is nothing to undo. From then until product PR 3: set
-  `paused: true` (`wf commit -worker jeff`), disable the new schedules, re-enable the old ones and
-  set `priority_confirmed: true` on the `workflow` branch, which the converter only read: its
+- Before step 9 nothing runs and there is nothing to undo. From then until the final product PR:
+  set `paused: true` (`wf commit -worker jeff`), disable the new schedules, re-enable the old ones
+  and set `priority_confirmed: true` on the `workflow` branch, which the converter only read: its
   state is that of 2026-12-01, and what the new loop did since is on `feat/<item>` branches and in
   `queue` here. Product PRs 1 and 2 stay: the old loop builds and reads the profile with them.
-- After product PR 3: revert it, then as above.
+- After the final product PR: revert it, then as above.
 
-## Jeff's to decide
+## Jeff's
 
-Before step 3, what `DESIGN.md` lists under "Provisional": among them the finding classes, the
-in-progress cap in place of the collision machinery, program items as ordinary items (`merge: loop`
-on each product repository's `program/componentization`, `merge: jeff` on this repository's, the
-ten-point merge gate as one bullet of `LOOP.md`), the review triggers, and the choices of the
-2026-12-01 amendments. At their steps: step 6's two lists, and who merges on each trunk in step 7.
+- To decide, in step 6's sitting: who merges on each trunk, and the machines, in `config.yaml`.
+  What `DESIGN.md` lists under "Provisional" stays his to revisit.
+- When convenient, in the `bw-loop` cloud environment: remove `curl -fsSL
+  https://entire.com/install.sh | bash` from its setup script and the entire.com hosts from its
+  network list.
+- Delete the leftover throwaway branches: `claude/quirky-ride-6lcaz9` in `buildwarden/buildwarden`
+  and `buildwarden/buildwarden-relay`; `diag/recording-2026-12-02` in
+  `buildwarden/buildwarden-ai-workflow` and `buildwarden/buildwarden-relay`.

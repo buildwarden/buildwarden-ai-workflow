@@ -92,8 +92,7 @@ check() {
 	echo "Checking $repo for machine $machine"
 	[ "$(uname -s)/$(uname -m)" = Darwin/arm64 ] && ok "macOS arm64 ($(sw_vers -productVersion))" ||
 		bad "not macOS arm64: $(uname -s)/$(uname -m)"
-	# jq: the wrapper's check that sessions are recorded privately (FLOW-18).
-	for t in git go make jq claude; do
+	for t in git go make claude; do
 		command -v "$t" >/dev/null && ok "$t: $(command -v "$t")" || bad "$t not on PATH"
 	done
 	if command -v claude >/dev/null; then
@@ -110,9 +109,6 @@ check() {
 		fi
 	fi
 	api_key_check
-	command -v entire >/dev/null &&
-		ok "entire: sessions will be recorded (FLOW-18); $(entire --version 2>/dev/null | sed -n 1p)" ||
-		warn "entire not installed: sessions will not be recorded (FLOW-18)"
 	url=$(git -C "$repo" remote get-url origin 2>/dev/null)
 	case "$url" in
 	*buildwarden/buildwarden-ai-workflow.git | *buildwarden/buildwarden-ai-workflow) ok "origin is $url" ;;

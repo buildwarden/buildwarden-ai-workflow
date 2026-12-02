@@ -479,7 +479,7 @@ func TestOwnProfile(t *testing.T) {
 	}
 	authority := []string{"LOOP.md", "cmd/wf/main.go", "native/x.sh", "internal/item/item.go",
 		".claude/agents/build.md", ".claude/settings.json", ".github/workflows/ci.yml",
-		"Makefile", "budget/budget_test.go", ".golangci.yml", ".entire/settings.json",
+		"Makefile", "budget/budget_test.go", ".golangci.yml",
 		"tools/convert/convert_test.go", "go.mod", "loop-profile.yaml", "docs/schedules.md"}
 	got := p.Triggered(append([]string{"README.md", "LICENSE"}, authority...))
 	if len(got) != 1 || len(got["security"]) != len(authority) {

@@ -22,7 +22,6 @@ triggers:
     - loop-profile.yaml
     - .golangci.yml
     - .claude/
-    - .entire/
     - .github/
     - budget/
     - cmd/
