@@ -33,3 +33,7 @@ marks:
     by: cloud/20261202T042622Z
     when: 2026-12-02T04:37:29Z
     note: full pass at cd4adac; one note f1 (LINT owner inconsistent between loop-contract.md and README)
+leases:
+  - step: publish
+    by: cloud/20261202T042622Z
+    until: 2026-12-02T06:42:24Z
