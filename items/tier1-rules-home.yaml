@@ -26,7 +26,10 @@ marks:
     by: cloud/20261202T042622Z
     when: 2026-12-02T04:33:41Z
     note: 'LINT-01/02/05 moved to docs/development/tier1.md; README index, loop-contract and rules.yaml refs updated; draft PR #173'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: cd4adacf3e602589453a93410258cb08bcf796de
     by: cloud/20261202T042622Z
-    until: 2026-12-02T06:35:55Z
+    when: 2026-12-02T04:37:29Z
+    note: full pass at cd4adac; one note f1 (LINT owner inconsistent between loop-contract.md and README)
