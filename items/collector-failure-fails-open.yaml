@@ -1,0 +1,3 @@
+item: collector-failure-fails-open
+title: A collector failure on build-script, bootstrap or cwd reaches the build as 404, so a bootstrap config that failed to load reads as no config and exclusive trust silently becomes append (fails open)
+priority: 5
