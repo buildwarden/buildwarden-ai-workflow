@@ -30,7 +30,7 @@ schedule. Nobody is watching: never ask a question and wait for the answer.
 1. Find this session's checkout of buildwarden/buildwarden-ai-workflow: the
    directory holding LOOP.md and cmd/wf, which is the working directory or
    ./buildwarden-ai-workflow. Work from its root for the whole run; if there
-   is none, stop and say so. Run `git fetch origin main queue`. If HEAD is
+   is none, stop and say so. Run `git fetch origin main '+refs/heads/queue:refs/remotes/origin/queue'`. If HEAD is
    not origin/main, or the tree is not clean, stop and say so: change nothing.
 2. Run the `tick` skill (/tick) with no argument and follow it exactly, from
    "Set up" to "The digest". LOOP.md holds every rule you are under: read its
@@ -63,7 +63,7 @@ command other than `dist/wf status`.
    directory or ./buildwarden-ai-workflow), or clone
    https://github.com/buildwarden/buildwarden-ai-workflow.git, and work from
    its root.
-2. `git fetch origin main queue`, then `make build`: wf is dist/wf.
+2. `git fetch origin main '+refs/heads/queue:refs/remotes/origin/queue'`, then `make build`: wf is dist/wf.
 3. `git worktree add --detach .dev/queue origin/queue`: the loop's state,
    detached, so that nothing can be committed to the queue branch from it.
 4. Run `dist/wf status`. For each line that says `no clone of <repository>:

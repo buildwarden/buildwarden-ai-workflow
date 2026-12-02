@@ -18,7 +18,7 @@ work from there for the whole run; with neither, stop and say "no loop
 checkout: no LOOP.md and cmd/wf here or in ./buildwarden-ai-workflow".
 
 ```bash
-git fetch origin main queue
+git fetch origin main '+refs/heads/queue:refs/remotes/origin/queue'
 test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
 make build
 test -d .dev/queue || git worktree add -B queue .dev/queue origin/queue

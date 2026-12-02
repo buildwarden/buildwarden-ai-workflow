@@ -114,8 +114,12 @@ func (g stateGit) push() (rejected bool, err error) {
 	return false, err
 }
 
+// fetch brings origin's queue to origin/queue. It names the refspec: a clone
+// made for one branch (a cloud session's, or --depth's) maps no other, and a
+// bare "fetch origin queue" would leave origin/queue where it was, or absent.
 func (g stateGit) fetch() error {
-	_, err := g.run("fetch", "-q", "origin", Branch)
+	_, err := g.run("fetch", "-q", "origin",
+		"+refs/heads/"+Branch+":refs/remotes/origin/"+Branch)
 	return err
 }
 
