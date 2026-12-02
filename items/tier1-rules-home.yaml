@@ -9,6 +9,15 @@ work:
     trunk: main
     branch: feat/tier1-rules-home
     pr: 173
+findings:
+  - id: f1
+    class: note
+    rule: brief
+    where: buildwarden/buildwarden:docs/development/loop-contract.md:16
+    text: 'The branch now says two things about whether LINT-01, LINT-02 and LINT-05 belong to the Loop Contract. loop-contract.md:14-19 names tier1.md as part of the contract''s detail, and so as loop rules (''A component''s own standards ... are not part of the contract''). But README.md:54 gives tier1.md''s LINT- row the owner buildwarden/buildwarden, the brief calls it ''a product document'', and loop-profile.md:29 counts every row with that owner among this repository''s own project prefixes. So a reader who asks whether these three rules bind every component (as LOOP-08 step 3, ''LINT-01''s format'', implies) or only this repository gets a different answer from each file. The note''s ''Decided without Jeff'' line records the loop-contract edit but does not resolve the ownership. Suggestion: pick one. Either loop-contract.md stops naming tier1.md and the README row stays a project row, or the README row''s owner reads ''the loop''. Leave the long-term home to the cut-over that deletes behavioral-linter.md.'
+    by: cloud/20261202T042622Z
+    found_at:
+      buildwarden/buildwarden: cd4adacf3e602589453a93410258cb08bcf796de
 marks:
   - step: build
     result: pass
