@@ -1,0 +1,19 @@
+item: relay-exit-code-unreadable
+title: 'Relay: an exit code it cannot read is recorded as 0, success'
+kind: scoped
+priority: 9
+brief:
+  problem: 'seam-specs r2, divergence N21 (docs/design/seam-specs.md, table ''Found during Implement: N1 to N33 (r2)'', branch feat/seam-specs at c6078b7; relay-guest-api GUEST-22, GUEST-54 (D13)). relay/relay.go:505-508 and relay/controlplane.go:56-60 read the completion''s code with Sscanf("%d") and ignore its error: an unreadable or out-of-range value is 0, success; ''7x'' is 7, ''+5'' is 5 (GLOBAL-10: a failure recorded as success). Jeff, 2026-11-16, seam-specs r2 design review: filed now and held by the FLOW-20 freeze (not a program item, not a regression on main, not a security fix).'
+work:
+  - repository: buildwarden/buildwarden
+    trunk: main
+    branch: feat/relay-exit-code-unreadable
+questions:
+  - id: q1
+    text: 'FLOW-20 freeze: not a program item and not exempt (not a fix for a regression on main under FLOW-09, nor a security fix). Resume when Jeff says, or when the freeze ends. Recommended: resume it'
+    options:
+      - resume it
+    blocks: all
+    resumes: program-end
+    by: cloud/20261112T230554Z
+    asked_at: 2026-11-16T17:02:25Z

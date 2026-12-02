@@ -1,0 +1,89 @@
+item: relay-collector-failure-fails-open
+title: 'Relay: a collector failure on build-script, bootstrap or cwd is served as 404, so exclusive trust becomes append (fails open)'
+kind: scoped
+priority: 5
+brief:
+  problem: 'seam-specs r2, divergence N24 (docs/design/seam-specs.md, table ''Found during Implement: N1 to N33 (r2)'', branch feat/seam-specs at c6078b7; relay-guest-api GUEST-25, GUEST-34 and the paragraph after GUEST-26; bootstrap-config BOOTCFG-3, BOOTCFG-10). relay/relay.go:719-738 (comment :728-731) and :751-752 serve any collector failure (error or non-200) on build-script, bootstrap and cwd to the build as 404; the executor reads a bootstrap 404 as the empty config, so a bootstrap config the collector failed to serve reads as ''no config'' and a producer''s trust mode exclusive becomes append (GLOBAL-10: the default tried when the provided value fails). Run in seam-specs stage 8e against relay-host, relay-vm and relay-container (a collector''s 500 gives the build 404). Jeff, 2026-11-16, seam-specs r2 design review: filed now as a security fix, exempt from the FLOW-20 freeze; not marked urgent (wf urgent is Jeff''s).'
+work:
+  - repository: buildwarden/buildwarden
+    trunk: main
+    branch: feat/relay-collector-failure-fails-open
+  - repository: buildwarden/buildwarden-specs
+    trunk: main
+    branch: feat/relay-collector-failure-fails-open
+triggers:
+  - kind: seam
+    why: 'the old loop required a design review (design_review: required)'
+    by: cloud/20261117T105743Z
+    raised_at: 2026-11-17T13:51:43Z
+questions:
+  - id: q1
+    text: 'Hold (Jeff, 2026-11-21): a follow-up of the relay''s component separation (the componentization program''s relay split, M1 onward), not before. The componentization program (FLOW-20) is the north star until it completes (Jeff, 2026-11-21): work not part of the component split waits; there is no release before the program ends and usage is low, so this item is cheaper done on the post-split structure. On resume the design is redone against the separated relay (its repository, its guest API and the collector seam as they stand then) and reviewed again. Recommended: resume: the relay separation has completed (name its item and merge); the item goes back to Design against the separated relay'
+    options:
+      - 'resume: the relay separation has completed (name its item and merge); the item goes back to Design against the separated relay'
+      - resume earlier on Jeffs word, naming why
+    blocks: all
+    resumes: the relay's separation (M1 onward) has merged
+    by: jeff
+    asked_at: 2026-11-21T19:20:00Z
+  - id: q2
+    text: '(a1 in the old loop) The status the relay answers when the collector fails to serve build-script, bootstrap or a cwd path (a non-200, non-404 reply, a failed request, or a 200 body cut short). Design, Decision 1 and Questions a1. Recommended: (a): the relay is the gateway to the collector for these inputs, as it is to the upstream in GUEST-46; 503 invites a retry this item does not add'
+    options:
+      - (a) 502 for all three, with a fixed body naming the input and the reason; nothing recorded
+      - (b) 500, as GUEST-29's storage error
+      - (c) 503
+      - (d) the collector's own status passed through, 502 for unreachable
+    blocks: design
+    by: cloud/20261117T105743Z
+    asked_at: 2026-11-17T13:51:43Z
+  - id: q3
+    text: '(a2 in the old loop) What counts as not there on cwd. Today any non-200 from the collector is 404, as GUEST-34 states. Design, Decision 2 and Questions a2. Recommended: (a): one meaning per status; the relay refuses an unsafe path itself (GUEST-33), so a collector 403 is a disagreement, not an absence; (c) leaves a build script''s own cwd reads failing open'
+    options:
+      - (a) only the collector's 404 is 404; any other non-200, its 403 included, is 502
+      - (b) the collector's 403 passed through as 403, every other failure 502
+      - (c) cwd left as is; only build-script and bootstrap fixed
+    blocks: design
+    by: cloud/20261117T105743Z
+    asked_at: 2026-11-17T13:51:43Z
+  - id: q4
+    text: '(a3 in the old loop) alters_relationships: false. FLOW-02 lists a versioned seam among what alters relationships; here the seam''s requirements change but no role or interaction does (one reply for one failure). relay-leaf-crl changed the same seam under false. Design, Questions a3. Recommended: (a)'
+    options:
+      - (a) false
+      - (b) true, conservatively, taking an alters_relationships slot at Plan's claim (limit 3)
+    blocks: design
+    by: cloud/20261117T105743Z
+    asked_at: 2026-11-17T13:51:43Z
+  - id: q5
+    text: '(a4 in the old loop) The release numbers of the two changed specifications in buildwarden-specs. Design, Decision 7 and Questions a4. Recommended: (a): a requirement a v0.1.0 relay meets (BOOTCFG-3) is now failed, an incompatible change; (c) holds a security fix for an unscheduled release. No other specification or the harness is released'
+    options:
+      - (a) relay-guest-api/v0.2.0 and bootstrap-config/v0.2.0
+      - (b) v0.1.1 for both, as a defect fix
+      - (c) fold into the next release another item makes
+    blocks: design
+    by: cloud/20261117T105743Z
+    asked_at: 2026-11-17T13:51:43Z
+  - id: q6
+    text: '(a5 in the old loop) No executor code change: tests only under cmd/warden-io, since BOOTCFG-11 already stops the executor on a 502 and initialize.go and main.go are in the executor-initialize seam''s code list. Design, Decision 5 and Questions a5. Recommended: (a)'
+    options:
+      - (a) tests only; the executor-initialize pin does not move
+      - (b) also print the relay's reply body in the executor's error, which needs an executor-initialize release with no spec change, or a Tier1-Allow trailer
+    blocks: design
+    by: cloud/20261117T105743Z
+    asked_at: 2026-11-17T13:51:43Z
+  - id: q7
+    text: '(a6 in the old loop) The order with driver-contract (K1: undeclared areas, so it collides with this item; its r3 amends TEST-05 and PROFILE-01 to one pin module tools/conformance/go.mod) and workdir-in-context (near: driver-core reaches relay and executor). Design, Questions a6. Recommended: (a): small, ahead of K1 (78 against 72), a security fix; the PR slot keeps related PRs apart, and near is already covered'
+    options:
+      - (a) no order beyond FLOW-05's; whichever of this item and K1 merges second reconciles the pin in its refresh
+      - (b) wait for K1
+      - (c) ask Jeff to name a collides_with with workdir-in-context
+    blocks: design
+    by: cloud/20261117T105743Z
+    asked_at: 2026-11-17T13:51:43Z
+  - id: q8
+    text: '(a7 in the old loop) tools/tier1/rules.yaml''s relay-guest-api code list lacks relay/relay.go, which holds every artifacts and cwd handler, so the seam-contract check does not see this change. Design, Questions a7. Recommended: (a): it is an enforcement change, and would make every later relay.go edit move a pin; this item moves the pin anyway'
+    options:
+      - (a) leave the list; Jeff files adding relay/relay.go as its own item if wanted
+      - (b) a GLOBAL-08 rule_changes entry here on tools/tier1/rules.yaml, adding the tier1-config area
+    blocks: design
+    by: cloud/20261117T105743Z
+    asked_at: 2026-11-17T13:51:43Z
