@@ -24,19 +24,16 @@ marks:
     by: cloud/20261202T042622Z
     when: 2026-12-02T04:41:18Z
     note: full pass at d5567d4; no findings
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: d5567d483a0357f7077be7207f1d170fb8047dec
+    by: cloud/20261202T105640Z
+    when: 2026-12-02T10:57:47Z
+    note: merged as buildwarden/buildwarden-relay fb7ac5f12c41c74e88515b89b48a47cebde872f7
 leases:
   - step: publish
     by: cloud/20261202T042622Z
     until: 2026-12-02T06:41:31Z
     released: 2026-12-02T04:42:48Z
     why: run ended
-  - step: merge
-    by: cloud/20261202T042622Z
-    until: 2026-12-02T06:41:56Z
-    released: 2026-12-02T04:42:12Z
-    at:
-      buildwarden/buildwarden-relay: d5567d483a0357f7077be7207f1d170fb8047dec
-    why: wf merge denied by this session's permission check; not retried
-  - step: merge
-    by: cloud/20261202T105640Z
-    until: 2026-12-02T12:57:44Z
