@@ -5,7 +5,7 @@
 # loop's own repository is his to merge on both trunks (LOOP.md, "Changing
 # the loop"). Not carried over: the limits alters_relationships and
 # waiting_on_human, and each machine's note.
-paused: true
+paused: false
 repositories:
   - name: buildwarden/buildwarden
     profile: docs/development/loop-profile.yaml
