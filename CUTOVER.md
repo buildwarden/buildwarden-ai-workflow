@@ -44,19 +44,24 @@ rebuilt loop running. Each step is **done**, **Jeff's**, or a **product PR** to 
    `.dev/checkouts/`, then its installer. Build a product clone before the installer's check
    (`make build` in it): a host's check may read what the build makes, as `macos-vz` reads the
    signature of `dist/warden`, and a fresh clone has none. Done on both machines, 2026-12-02.
-8. **Jeff.** The two cloud scheduled tasks, from `docs/schedules.md`: create the daily tick's
-   task, on the model the old loop's tick used, `claude-opus-5-5`, so that rounds stay
-   comparable; and re-point the morning summary by replacing its prompt.
+8. **Done, 2026-12-02.** The two cloud scheduled tasks, from `docs/schedules.md`: the daily
+   tick's task, on the model the old loop's tick used, `claude-opus-5-5`, so that rounds stay
+   comparable, with the organization's repositories as its sources; and the morning summary,
+   re-pointed by replacing its prompt, and re-enabled.
 9. **Jeff.** Unpause, after steps 6 to 8: `paused: false` in `.dev/queue/config.yaml`, then
    `dist/wf commit -worker jeff -m "unpause" config.yaml`. `wf` takes that change from him alone.
-10. **Acceptance** (below): two items.
+   Done, 2026-12-02.
+10. **Done, 2026-12-02: acceptance** (below). Two items, both merged that day, each in one build
+    and one review with no return: `tier1-rules-home` (`buildwarden/buildwarden#173`) and
+    `relay-cargo-package` (`buildwarden/buildwarden-relay#6`).
 11. **Jeff.** File what the conversion does not carry, each as an idea or not at all: the 9 open and
     11 deferred entries of the old `backlog/native-gaps.yaml`, and the 20 observations in the five
     groups of `backlog/observations.yaml` that are not queued. The old branch keeps both files.
-12. **The final product PR**, after acceptance, deletes the old loop from `buildwarden/buildwarden`:
+12. **The final product PR**, after acceptance, deletes the old loop from `buildwarden/buildwarden`.
+    It is open and waits for Jeff's merge; what is listed under "Here" waits for that merge.
     - `tools/workflow`, `.claude/agents` and the `workflow-*` skills,
       `docs/development/process.md`, `loop-contract.md`, `loop-profile.md`, `program.md` and
-      `loop-overhaul.md` (which moves here), the FLOW and LINT entries of `tools/tier1/rules.yaml`
+      `loop-overhaul.md` (moved here, to `docs/history/`), the FLOW and LINT entries of `tools/tier1/rules.yaml`
       and the `tools/workflow` lines of `Makefile` and `.github/workflows/main.yml`; the seven old
       keys of the profile; `AGENTS.md` names this repository only.
     - Its Entire set-up: `.entire/`, the Entire hooks in `.claude/settings.json`,
@@ -65,7 +70,8 @@ rebuilt loop running. Each step is **done**, **Jeff's**, or a **product PR** to 
     - LINT-01, LINT-02 and LINT-05, which tier 1's own findings cite, get a home in the product
       when the loop rules of `behavioral-linter.md` leave.
 
-    Here: delete this file and `tools/convert`, and the old keys from `internal/profile`.
+    Here, once it is merged: delete this file and `tools/convert`, and the old keys from
+    `internal/profile`.
     Archived designs (`docs/design/`) move to this repository in their own PR.
 
 ## Disabled on 2026-12-01, and what replaces it
@@ -73,8 +79,8 @@ rebuilt loop running. Each step is **done**, **Jeff's**, or a **product PR** to 
 | Disabled | By | It was | Replaced by |
 |---|---|---|---|
 | the old loop: `priority_confirmed: false` on the `workflow` branch of `buildwarden/buildwarden` | not recorded | running | nothing: that branch stays frozen |
-| cloud task "BuildWarden daily loop tick", `trig_01VwugphZAqMEy7SSH79SPEr` | Claude, in Jeff's session | 2:55am America/Los_Angeles, a persistent session | a new task based in this repository, with the tick prompt of `docs/schedules.md`; the old one is re-enabled only to roll back |
-| cloud task "BuildWarden morning summary", `trig_019JtGP4CX7YN4GqvLJQMaSt` | Jeff | 7:40am America/Los_Angeles, a fresh session, `claude-sonnet-5-5`, read-only, at most 6 lines or "Quiet night." | the same task, its prompt replaced by the summary prompt of `docs/schedules.md` (a draft). Jeff edits and enables it: it was made over the API, and no agent can update it |
+| cloud task "BuildWarden daily loop tick", `trig_01VwugphZAqMEy7SSH79SPEr` | Claude, in Jeff's session | 2:55am America/Los_Angeles, a persistent session | the task "BuildWarden loop tick", with the tick prompt of `docs/schedules.md` and the organization's repositories as its sources; the old one is re-enabled only to roll back |
+| cloud task "BuildWarden morning summary", `trig_019JtGP4CX7YN4GqvLJQMaSt` | Jeff | 7:40am America/Los_Angeles, a fresh session, `claude-sonnet-5-5`, read-only, at most 6 lines or "Quiet night." | the same task, its prompt replaced by the summary prompt of `docs/schedules.md` and re-enabled by Jeff, 2026-12-02: it was made over the API, and no agent can update it |
 | macOS `macbook`: the launch agent `com.buildwarden.native-tick` | Jeff, who uninstalled it | 04:40 | `native/install-macos.sh install`, from this repository's clone there |
 | Windows desktop: the scheduled task "BuildWarden native tick" | Jeff | 04:10, then every 6 hours | `native\install-windows.ps1 install`, from this repository's clone there, the old task removed |
 
@@ -103,10 +109,12 @@ scheduled ticks, merged by Jeff, closed by `wf merge`. Seen once on the way:
 ## Jeff's
 
 - To decide, in step 6's sitting: who merges on each trunk, and the machines, in `config.yaml`.
-  What `DESIGN.md` lists under "Provisional" stays his to revisit.
+  Since 2026-12-02 a trunk's `merge` may name a machine
+  (`buildwarden/buildwarden-ai-workflow#8`), and `config.yaml` gives the program trunks to
+  `windows-desktop`. What `DESIGN.md` lists under "Provisional" stays his to revisit.
 - When convenient, in the `bw-loop` cloud environment: remove `curl -fsSL
   https://entire.com/install.sh | bash` from its setup script and the entire.com hosts from its
   network list.
-- Delete the leftover throwaway branches: `claude/quirky-ride-6lcaz9` in `buildwarden/buildwarden`
-  and `buildwarden/buildwarden-relay`; `diag/recording-2026-12-02` in
-  `buildwarden/buildwarden-ai-workflow` and `buildwarden/buildwarden-relay`.
+- Delete the leftover throwaway branch `claude/quirky-ride-6lcaz9` in `buildwarden/buildwarden`.
+  Those in `buildwarden/buildwarden-ai-workflow` and `buildwarden/buildwarden-relay`
+  (`diag/recording-2026-12-02`, and the relay's `claude/quirky-ride-6lcaz9`) are already gone.

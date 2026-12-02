@@ -17,15 +17,20 @@ const (
 )
 
 // texts are the documents with a budget of their own; a name that ends in a
-// slash is a directory, every file under it summed. One that does not exist
-// yet is reported and passes.
+// slash is a directory, every file under it summed but those of records. One
+// that does not exist yet is reported and passes.
 var texts = map[string]int{
 	"LOOP.md":    480,
 	"DESIGN.md":  360,
 	"API.md":     240,
 	"CUTOVER.md": 160, // deleted, with tools/convert, after cut-over
-	"docs/":      160, // the scheduled tasks' prompts
+	"docs/":      160, // the scheduled tasks' prompts; docs/history is a record
 }
+
+// records are the directories no budget counts: what they hold is history,
+// kept whole, and not guidance anyone works from, so a limit on it would
+// only cut the record.
+var records = []string{filepath.Join("docs", "history")}
 
 // skipped are the directories of the module that are not its source: local
 // state, build output and a session's own worktrees (.gitignore).
@@ -45,15 +50,25 @@ func lines(t *testing.T, path string) int {
 	return n
 }
 
-// under is the lines of every file under the directory, summed.
+// under is the lines of every file under the directory, summed, the records
+// left out.
 func under(t *testing.T, dir string) int {
 	t.Helper()
 	total := 0
 	err := filepath.WalkDir(dir, func(path string, d fs.DirEntry, err error) error {
-		if err == nil && !d.IsDir() {
-			total += lines(t, path)
+		if err != nil {
+			return err
 		}
-		return err
+		if d.IsDir() {
+			for _, r := range records {
+				if path == filepath.Join("..", r) {
+					return filepath.SkipDir
+				}
+			}
+			return nil
+		}
+		total += lines(t, path)
+		return nil
 	})
 	if err != nil {
 		t.Fatal(err)
