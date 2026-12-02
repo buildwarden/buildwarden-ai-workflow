@@ -219,10 +219,10 @@ finishes without him is decided once, by `wf`, when the fix is put in place:
 at `wf mark ITEM build pass`, before the gates run, `wf` counts the lines its
 branches change against their trunks.
 
-- **At most 20 lines outside tests and 100 of tests**: the mark goes on as for
-  any item, and from there the fix is an ordinary one. It is not measured
-  again, whatever a finding's fix adds later.
-- **More, or a binary file**: no pass is recorded. `wf` writes what it counted
+- **Within the limit**, one count of lines outside tests and one of tests:
+  the mark goes on as for any item, and from there the fix is an ordinary
+  one. It is not measured again, whatever a finding's fix adds later.
+- **Over either count, or a binary file**: no pass is recorded. `wf` writes what it counted
   on the item (`red_main.over`) and gives the step back, and the item is an
   idea that needs scoping now: Jeff's, with its branch named in his agenda. It
   stays there whatever happens to the branch afterwards: nothing retries the
@@ -234,7 +234,9 @@ branches change against their trunks.
 keep a fix small, or sent back to cut one down: a fix that comes out larger is
 not a failed build, it is a fix that deserves his scoping, and it reaches him
 early. A test's path has `_test.` in its file name, or a directory `test`,
-`tests` or `testdata`. `config.yaml`'s `red_main` holds the four numbers.
+`tests` or `testdata`. The numbers, of the estimate and of this limit, are
+`config.yaml`'s `red_main` and its defaults DESIGN.md's: they are stated
+nowhere in this file, which every builder reads.
 
 ## The final design review
 
