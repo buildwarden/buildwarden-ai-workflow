@@ -1,0 +1,10 @@
+item: relay-cargo-package
+title: Start buildwarden-relay as an empty Cargo package
+kind: fix
+priority: 2
+brief:
+  problem: 'buildwarden-relay has no Cargo package on any branch: main and program/componentization hold only licence files, a placeholder README and spike/. Fix: one binary package named buildwarden-relay at the repository root (Cargo.toml, a minimal src/main.rs, target/ in .gitignore); a rust-toolchain.toml pinned to the same channel hermit-rs pins (read its rust-toolchain.toml and use that channel and its components as far as an empty binary needs); CI builds and tests the package. Leave alone: spike/ and the placeholder README. Lands on program/componentization. No native host. Shape agreed with Jeff in a check-in, 2026-12-02: binary not library, pinned to hermit-rs''s toolchain.'
+work:
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/relay-cargo-package
