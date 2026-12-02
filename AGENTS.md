@@ -48,7 +48,7 @@ readings of it decide most cases:
   `LOOP.md`; an agent or skill file is procedure and states none.
 - Before pushing: `make test` and `make lint`. `make test` includes the size
   budgets (`budget/`): `LOOP.md` 480 lines, each agent or skill file 160,
-  `docs/` 160, `wf` 6,100 lines of Go outside its tests. A limit is a brake,
+  `docs/` 160 (not `docs/history/`, a record), `wf` 6,100 lines of Go outside its tests. A limit is a brake,
   not a target: never cut guidance to fit one; new process raises it in the
   same change, which says so.
 - Never push `main` or a program trunk, force-push, or delete a remote
