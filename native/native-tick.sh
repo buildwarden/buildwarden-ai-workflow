@@ -158,7 +158,7 @@ record_status() {
 	local f="machines/$machine.yaml" prev_outcome prev_reason prev_since prev_last since
 	cd "$repo" || return
 	[ -x dist/wf ] && [ -d "$queue" ] || { echo "status: no wf or no $queue; not recorded"; return; }
-	fetch origin queue || { echo "status: cannot fetch the queue branch"; return; }
+	fetch origin '+refs/heads/queue:refs/remotes/origin/queue' || { echo "status: cannot fetch the queue branch"; return; }
 	if ! reset_queue; then
 		outcome=failed reason="a session left changes in $queue, saved in the state directory"
 	fi
@@ -329,7 +329,7 @@ check_finished() {
 	0) ;;
 	*) why="killed $swept background processes the session left" ;;
 	esac
-	if ! fetch origin queue; then
+	if ! fetch origin '+refs/heads/queue:refs/remotes/origin/queue'; then
 		why="${why:+$why; }cannot fetch the queue branch"
 	elif ! reset_queue; then
 		why="${why:+$why; }left changes in $queue, saved in the state directory"
