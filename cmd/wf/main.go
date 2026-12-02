@@ -116,6 +116,9 @@ var commands = []command{
 		"[-host H]... [-priority N] [-after ITEM]... [-blocks ITEM] -worker jeff",
 		"title blocks redmain kind problem repository host priority after worker", 1,
 		cmdNew},
+	{"scope", "ITEM -kind fix|scoped -problem T [-repository R[@TRUNK]]... [-host H]... " +
+		"[-priority N] [-after ITEM]... -worker jeff",
+		"kind problem repository host priority after worker", 1, cmdScope},
 	{"hold", "ITEM -why T -resumes WHEN -worker jeff", "why resumes worker", 1, cmdHold},
 	{"commit", "-worker W -m MSG PATH...", "worker m", -1, cmdCommit},
 	{"rounds", "[-top N]", "top", 0, cmdRounds},

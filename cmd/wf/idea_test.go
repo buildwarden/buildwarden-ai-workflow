@@ -3,6 +3,7 @@ package main
 import (
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -88,19 +89,93 @@ func TestCapture(t *testing.T) {
 		t.Fatalf("wf status x does not say what x waits for:\n%s", out)
 	}
 
-	// Jeff scopes it, in a sitting: the kind, the brief and the work, by hand
-	// and wf commit. It is then an item like any other, and still blocks x.
-	found := f.item("found")
-	found.Kind, found.Brief.Problem = item.Fix, "The gate reads the profile of the branch"
-	found.Work = []item.Work{{Repository: "o/r", Trunk: "main", Branch: "feat/found"}}
-	if err := found.Save(filepath.Join(f.state(), "items", "found.yaml")); err != nil {
-		t.Fatal(err)
-	}
-	f.exits(1, "items/found.yaml is Jeff's: wf commit takes a hand edit of config.yaml or of "+
-		"an item's file", "commit", "-worker", cloud1, "-m", "found: scoped", "items/found.yaml")
-	f.ok("commit", "-worker", "jeff", "-m", "found: scoped", "items/found.yaml")
+	// Jeff scopes it, in a sitting: wf scope records the kind, the problem
+	// and the work. It is then an item like any other, and still blocks x.
+	f.ok("scope", "found", "-kind", "fix", "-problem", "The gate reads the profile of the branch",
+		"-repository", "o/r", "-worker", "jeff")
 	f.wantState("found", "queued")
 	f.wantNext(cloud1, "found build")
+}
+
+// TestScope: wf scope is Jeff's scoping of an idea already filed: it writes
+// what wf new takes for an item scoped at filing, refuses what wf validate
+// would, and leaves alone an item that is scoped. A hand edit of an item's
+// file stays Jeff's too.
+func TestScope(t *testing.T) {
+	f := newFixture(t)
+	f.file("x", "-title", "T", "-kind", "fix", "-problem", "P", "-repository", "o/r")
+	f.ok("new", "relay-log", "-title", "The relay truncates its log", "-blocks", "x", "-worker",
+		cloud1)
+	scope := func(more ...string) []string {
+		return append([]string{"scope", "relay-log", "-kind", "fix", "-problem",
+			"The log is cut at 64 KiB"}, more...)
+	}
+	f.exits(2, "-kind is required", "scope", "relay-log", "-problem", "P", "-worker", "jeff")
+	f.exits(2, "-problem is required", "scope", "relay-log", "-kind", "fix", "-worker", "jeff")
+	f.exits(2, "-priority -1 is below 1", scope("-priority", "-1", "-worker", "jeff")...)
+	f.exits(2, "flag provided but not defined: -title", scope("-title", "T", "-worker", "jeff")...)
+	f.exits(1, "scoping an item (-kind, -problem, -host, -priority, -after) is Jeff's",
+		scope("-repository", "o/r", "-worker", cloud1)...)
+	f.exits(1, `no item "nowhere"`, "scope", "nowhere", "-kind", "fix", "-problem", "P",
+		"-worker", "jeff")
+	for _, c := range []struct {
+		want string
+		args []string
+	}{
+		{"it has no work entry", nil},
+		{"kind is \"big\"", []string{"-kind", "big", "-repository", "o/r"}},
+		{"lists no repository", []string{"-repository", "o/x"}},
+		{"lists no trunk", []string{"-repository", "o/r@dev"}},
+		{"no machine in config.yaml serves host macos-vz", []string{"-repository", "o/r",
+			"-host", "macos-vz"}},
+		{"after names b, which is no item", []string{"-repository", "o/r", "-after", "b"}},
+	} {
+		f.exits(1, c.want, scope(append(c.args, "-worker", "jeff")...)...)
+	}
+	if it := f.item("relay-log"); it.Kind != "" || len(it.Work) != 0 {
+		t.Fatalf("a refused scoping changed the idea: %+v", it)
+	}
+
+	out := f.ok(scope("-repository", "o/r@program/x", "-host", "qemu-any", "-priority", "1",
+		"-after", "x", "-worker", "jeff")...)
+	if out != "scoped\trelay-log\tfix\tpriority 1\n" {
+		t.Fatalf("wf scope printed %q", out)
+	}
+	want := item.Item{Name: "relay-log", Title: "The relay truncates its log", Kind: item.Fix,
+		Priority: 1, After: []string{"x"}, Blocks: "x",
+		Brief: item.Brief{Problem: "The log is cut at 64 KiB"}, Hosts: []string{"qemu-any"},
+		Work:  []item.Work{{Repository: "o/r", Trunk: "program/x", Branch: "feat/relay-log"}}}
+	if got := f.item("relay-log"); !reflect.DeepEqual(*got, want) {
+		t.Fatalf("the scoped item is %+v, want %+v", *got, want)
+	}
+	if log := git(t, f.state(), "log", "-1", "--format=%s %b", "origin/queue"); !strings.Contains(
+		log, "relay-log: scoped") || !strings.Contains(log, "Worker: jeff") {
+		t.Fatalf("the scoping's commit is %q", log)
+	}
+	f.exits(1, "relay-log is scoped already, as a fix item: what changes its kind, brief or "+
+		"work now is Jeff's edit of items/relay-log.yaml", scope("-repository", "o/r", "-worker",
+		"jeff")...)
+
+	// Without -priority the idea keeps its place; a scoped item has its design
+	// owed to the sitting, the brief not being whole.
+	f.ok("new", "later", "-title", "A saved idea", "-worker", "jeff")
+	f.ok("scope", "later", "-kind", "scoped", "-problem", "P", "-repository", "o/r", "-worker",
+		"jeff")
+	if it := f.item("later"); it.Priority != 2 || it.Kind != item.Scoped {
+		t.Fatalf("the scoped idea is %+v", it)
+	}
+	f.wantNext("jeff", "later design")
+
+	// The rest of a brief is Jeff's edit of the file, which wf commit takes
+	// from him alone.
+	later := f.item("later")
+	later.Brief.UseCases = []string{"an operator reads the whole log"}
+	if err := later.Save(filepath.Join(f.state(), "items", "later.yaml")); err != nil {
+		t.Fatal(err)
+	}
+	f.exits(1, "items/later.yaml is Jeff's: wf commit takes a hand edit of config.yaml or of "+
+		"an item's file", "commit", "-worker", cloud1, "-m", "later: brief", "items/later.yaml")
+	f.ok("commit", "-worker", "jeff", "-m", "later: brief", "items/later.yaml")
 }
 
 // lines adds files of the given numbers of lines to the item's branch, in

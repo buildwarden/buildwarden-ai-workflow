@@ -151,8 +151,9 @@ is the paths the branch itself changed since; trunk's changes arriving by a merg
 
 **Intake.** Anything enters as an idea: a title, which any worker may file (`wf new`), owed nothing;
 `wf` records no mark, question or finding on one. Jeff scopes it now or saves it for later. Scoping
-records his word for `kind` and writes the brief, a hand edit of the item's file that `wf commit`
-takes from `jeff` alone; for a fix, a quick check-in on its shape, then build. Nothing is built
+records his word for `kind` and writes the brief: `wf scope` (`wf new`, when he scopes at filing)
+writes the kind, the problem and the work, and the rest of a brief is a hand edit of the item's
+file; `wf` takes both from `jeff` alone. For a fix it is a quick check-in on its shape, then build. Nothing is built
 without it, except a fix for a red trunk: an agent files it with an estimate within `red_main`, `wf`
 checks through `gh` that the trunk's CI is red, files it at priority 1, does not hold it to
 `limits.in_progress`, and holds the branch to `red_main`'s limit (rule 2.2). Lines are added plus
@@ -274,8 +275,8 @@ program cuts (`LOOP.md`, "Program items"). He has not confirmed these, each one 
   not `wf`; `QUEUE.md` carries no time; `wf merge` does not wait for GitHub's mergeability.
 - Chosen after review: a failed design review reopening build; a host run again after a build
   pass at the same head; the brief rule of 2.3; one empty delta review after Jeff accepts all.
-- Chosen with the amendments of 2026-12-01: an item with no brief is an idea, scoped by Jeff's edit
-  of its file; `blocks` holds the item it names as `after` would; the red check is the trunk head's
+- Chosen with the amendments of 2026-12-01: an item with no brief is an idea, scoped by `wf scope`,
+  which leaves an item that is scoped to Jeff's edit of its file; `blocks` holds the item it names as `after` would; the red check is the trunk head's
   CI at filing; the limit is derived at every look, so a branch cut back within it is built again,
   and binds no fix Jeff has scoped; a binary file is past it; the fix is filed at priority 1, ties
   by name, and `limits.in_progress` never holds it; `wf commit` takes no item file from a worker

@@ -102,8 +102,10 @@ once every PR has merged.
   Releasing it is answering the hold's question. When `dist/wf status <item>`
   then gives him its design (the brief is not whole, as on every item
   converted from the old loop), go on with the `scope` skill for that item.
-- **Priority, `kind`, `after`, `blocks`, the brief**: edit the item's file with
-  him and `dist/wf commit -worker jeff -m "<item>: <what>" items/<item>.yaml`.
+- **Priority, `kind`, `after`, `blocks`, the brief** of an item that is scoped:
+  edit the item's file with him and `dist/wf commit -worker jeff -m "<item>:
+  <what>" items/<item>.yaml`. An idea is scoped by `dist/wf scope`, in the
+  `scope` skill's sitting, never by an edit of its file.
 - **`config.yaml`** (`paused`, limits, `red_main`, trunks, machines): the same,
   and say what the change will let the loop do before he confirms it.
 

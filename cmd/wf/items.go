@@ -57,9 +57,9 @@ func jeffOnly(what, worker string) error {
 // cmdNew files an item. With a title alone it is an idea, which any worker
 // may capture, with -blocks when it blocks an item. With -redmain it is a
 // fix for a red trunk, the one item built without Jeff's check-in. Anything
-// more scopes the item at filing, in a sitting with Jeff. The branch is
-// feat/<item>; a repository's trunk is its first unless given; without
-// -priority the item goes last, and a fix for a red trunk first.
+// more scopes the item at filing, in a sitting with Jeff, as wf scope does
+// for an idea already filed. Without -priority the item goes last, and a fix
+// for a red trunk first.
 func cmdNew(e *env, o *opts, words []string) error {
 	flags, what, err := o.item(words[0])
 	if err != nil {
@@ -67,17 +67,8 @@ func cmdNew(e *env, o *opts, words []string) error {
 	}
 	return e.change(o.worker, flags.Name+": new item", func(s *store.State, w *world) error {
 		it := *flags // a change applied again starts from the flags again
-		for _, r := range o.repository {
-			repository, trunk, _ := strings.Cut(r, "@")
-			entry, err := s.Config.Repository(repository)
-			if err != nil {
-				return err
-			}
-			if trunk == "" && len(entry.Trunks) > 0 {
-				trunk = entry.Trunks[0].Name
-			}
-			it.Work = append(it.Work, item.Work{Repository: repository, Trunk: trunk,
-				Branch: "feat/" + it.Name})
+		if err := o.fill(s, &it); err != nil {
+			return err
 		}
 		for _, other := range s.Items {
 			if o.priority == 0 && it.RedMain == nil {
@@ -88,33 +79,62 @@ func cmdNew(e *env, o *opts, words []string) error {
 		if err := s.Add(&it); err != nil {
 			return err
 		}
-		if bad := s.Validate(); len(bad) > 0 {
-			return fmt.Errorf("the item is not filed, wf validate would fail: %w",
-				errors.Join(bad...))
+		if err := sound(s, "filed"); err != nil {
+			return err
 		}
 		e.say("filed\t%s\t%s\tpriority %d", it.Name, what, it.Priority)
 		return e.redMain(s, w, &it)
 	})
 }
 
-// item is the item wf new's flags describe, before its work and its place
-// in the queue, and what it is: an idea, a red-main fix, or its kind.
+// cmdScope records Jeff's scoping of an item that awaits it, an idea or a
+// fix for a red trunk: his word for the kind, the problem, and what wf new
+// takes for an item scoped at filing. The rest of a scoped item's brief is
+// his edit of the file.
+func cmdScope(e *env, o *opts, words []string) error {
+	if err := need("kind", o.kind, "problem", o.problem, "worker", o.worker); err != nil {
+		return err
+	}
+	if err := o.jeffs(); err != nil {
+		return err
+	}
+	name := words[0]
+	return e.change(o.worker, name+": scoped", func(s *store.State, _ *world) error {
+		it, err := s.Item(name)
+		if err != nil {
+			return err
+		}
+		if it.Kind+it.Brief.Problem != "" {
+			return fmt.Errorf("%s is scoped already, as a %s item: what changes its "+
+				"kind, brief or work now is Jeff's edit of items/%s.yaml, "+
+				"committed with wf commit -worker jeff", name, it.Kind, name)
+		}
+		if err := o.fill(s, it); err != nil {
+			return err
+		}
+		it.Priority = cmp.Or(o.priority, it.Priority)
+		if err := sound(s, "scoped"); err != nil {
+			return err
+		}
+		e.say("scoped\t%s\t%s\tpriority %d", name, it.Kind, it.Priority)
+		return nil
+	})
+}
+
+// item is the item wf new's flags describe, before what fill writes and its
+// place in the queue, and what it is: an idea, a red-main fix, or its kind.
 func (o *opts) item(name string) (it *item.Item, what string, err error) {
 	if err := need("title", o.title, "worker", o.worker); err != nil {
 		return nil, "", err
 	}
-	it = &item.Item{Name: name, Title: o.title, Kind: o.kind, Priority: o.priority,
-		After: o.after, Blocks: o.blocks, Brief: item.Brief{Problem: o.problem},
-		Hosts: o.host}
+	it = &item.Item{Name: name, Title: o.title, Priority: o.priority, Blocks: o.blocks}
 	what = cmp.Or(o.kind, "idea")
-	switch scoping := what != "idea" || o.problem != "" || o.priority != 0 ||
-		len(o.host)+len(o.after) > 0; {
-	case scoping && o.worker != item.Jeff:
-		return nil, "", jeffOnly("scoping an item (-kind, -problem, -host, -priority, "+
-			"-after)", o.worker)
-	case o.priority < 0:
-		return nil, "", usagef("wf new: -priority %d is below 1, the first", o.priority)
-	case o.redmain == "":
+	scoping := what != "idea" || o.problem != "" || o.priority != 0 ||
+		len(o.host)+len(o.after) > 0
+	if err := o.jeffs(); scoping && err != nil {
+		return nil, "", err
+	}
+	if o.redmain == "" {
 		return it, what, nil
 	}
 	it.RedMain = &item.RedMain{}
@@ -124,6 +144,47 @@ func (o *opts) item(name string) (it *item.Item, what string, err error) {
 			"estimated to change, as 6/30", o.redmain)
 	}
 	return it, "red-main fix", err
+}
+
+// jeffs refuses the flags that scope an item from any worker but Jeff, and a
+// priority that is before the first.
+func (o *opts) jeffs() error {
+	if o.priority < 0 {
+		return usagef("wf: -priority %d is below 1, the first", o.priority)
+	}
+	return jeffOnly("scoping an item (-kind, -problem, -host, -priority, -after)", o.worker)
+}
+
+// fill writes onto the item what the scoping flags give, for wf new and wf
+// scope alike: the kind, the problem, the hosts, the items it is after, and a
+// work entry for each -repository, on the branch feat/<item> and on the
+// repository's first trunk unless one is given.
+func (o *opts) fill(s *store.State, it *item.Item) error {
+	it.Kind, it.Brief.Problem = o.kind, o.problem
+	it.Hosts, it.After = append(it.Hosts, o.host...), append(it.After, o.after...)
+	for _, r := range o.repository {
+		repository, trunk, _ := strings.Cut(r, "@")
+		entry, err := s.Config.Repository(repository)
+		if err != nil {
+			return err
+		}
+		if trunk == "" && len(entry.Trunks) > 0 {
+			trunk = entry.Trunks[0].Name
+		}
+		it.Work = append(it.Work, item.Work{Repository: repository, Trunk: trunk,
+			Branch: "feat/" + it.Name})
+	}
+	return nil
+}
+
+// sound refuses the change when the state would not validate with it: an
+// item is filed, or scoped, only as wf validate accepts it.
+func sound(s *store.State, done string) error {
+	if bad := s.Validate(); len(bad) > 0 {
+		return fmt.Errorf("the item is not %s, wf validate would fail: %w", done,
+			errors.Join(bad...))
+	}
+	return nil
 }
 
 // redMain refuses a fix for a red trunk that may not start without Jeff's

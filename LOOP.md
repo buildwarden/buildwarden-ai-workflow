@@ -80,8 +80,9 @@ it.
   until the idea's item merges, and `wf status` shows its steps as waiting for
   it. An agent never scopes or starts an idea.
 - **Nothing is built without Jeff's check-in.** Scoping records his word for
-  the `kind`, `fix` or `scoped`, and the brief. It is an edit of the item's
-  file, which `wf commit` takes from `jeff` alone, as every later hand edit.
+  the `kind`, `fix` or `scoped`, and the brief: `wf scope` writes the kind,
+  the problem and the work, and takes them from `jeff` alone, as `wf commit`
+  does every hand edit of an item's file, the rest of a brief included.
   For a fix it is the short end of the same conversation: a quick check-in on
   the shape of the fix, kept as the brief's `problem`, and then build.
 

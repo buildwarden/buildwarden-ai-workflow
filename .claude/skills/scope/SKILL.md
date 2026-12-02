@@ -36,10 +36,16 @@ save it for later?"** It is his call every time, for a fix as for a feature.
 
 **An idea already saved**, picked by him or listed to scope now, gets the same
 conversation; a fix for a red trunk that passed its limit has its attempt on
-its branch. In place of `dist/wf new`, write into `items/<item>.yaml` with him
-what scoping settles: `kind`, `brief`, `hosts`, and a `work` entry per
-repository (`repository`, `trunk`, `branch: feat/<item>`); then `dist/wf
-commit -worker jeff -m "<item>: scoped" items/<item>.yaml`.
+its branch. In place of `dist/wf new`, record what scoping settles with:
+
+    dist/wf scope <item> -kind fix|scoped -problem "<problem>" \
+      -repository <owner>/<name>[@<trunk>] [-host <host>]... \
+      [-priority N] [-after <item>]... -worker jeff
+
+It keeps the idea's title, its `blocks` and, unless he gives one, its
+priority. Never write an idea's `kind`, `brief` or `work` into its file by
+hand. For a scoped item the claim, the rest of the brief and the note then
+follow as in step 3.
 
 ## 2. The scoping conversation
 
