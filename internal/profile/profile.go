@@ -34,8 +34,8 @@ type Profile struct {
 	ToolchainCheck []string `yaml:"toolchain_check"`
 	Native         Native   `yaml:"native"`
 	Triggers       Triggers `yaml:"triggers"`
-	// Old holds the old loop's keys, accepted and unread until cut-over
-	// removes them from the product's file.
+	// Old holds the old loop's keys, accepted and unread while a trunk's
+	// copy of the product's file still has them (DESIGN.md, "Provisional").
 	Old Old `yaml:",inline"`
 }
 

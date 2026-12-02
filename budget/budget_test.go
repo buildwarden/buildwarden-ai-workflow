@@ -20,11 +20,10 @@ const (
 // slash is a directory, every file under it summed but those of records. One
 // that does not exist yet is reported and passes.
 var texts = map[string]int{
-	"LOOP.md":    480,
-	"DESIGN.md":  360,
-	"API.md":     240,
-	"CUTOVER.md": 160, // deleted, with tools/convert, after cut-over
-	"docs/":      160, // the scheduled tasks' prompts; docs/history is a record
+	"LOOP.md":   480,
+	"DESIGN.md": 360,
+	"API.md":    240,
+	"docs/":     160, // the scheduled tasks' prompts; docs/history is a record
 }
 
 // records are the directories no budget counts: what they hold is history,

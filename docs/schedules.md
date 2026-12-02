@@ -6,9 +6,9 @@ item (`LOOP.md`, "Changing the loop"), then in the task. A native machine's
 schedule is its installer's (`native/install-macos.sh`,
 `native/install-windows.ps1`) and has no prompt of its own.
 
-Both tasks are in place and enabled since 2026-12-02 (`CUTOVER.md`, step 8),
-and the tick has run from its schedule. No agent creates, enables or edits a
-scheduled task without Jeff's word.
+Both tasks are in place and enabled since 2026-12-02, and the tick has run
+from its schedule. No agent creates, enables or edits a scheduled task
+without Jeff's word.
 
 ## The daily tick
 
@@ -28,8 +28,10 @@ scheduled task without Jeff's word.
 - **Model:** `claude-opus-5-5`, the old tick's, so that rounds stay comparable.
 - **Task:** "BuildWarden loop tick" (`trig_01UVmRTebP5xxGoc6Pd9xjuY`), created on
   Jeff's word, 2026-12-02. It replaces "BuildWarden daily loop tick"
-  (`trig_01VwugphZAqMEy7SSH79SPEr`), which stays disabled, to be re-enabled
-  only for a rollback.
+  (`trig_01VwugphZAqMEy7SSH79SPEr`), the old loop's, disabled and Jeff's to
+  delete: the old loop left the product on 2026-12-02 in
+  `buildwarden/buildwarden#174`, and going back to it means reverting that
+  pull request.
 
 ```text
 You are one unattended run of BuildWarden's development loop, started by a

@@ -48,8 +48,8 @@ func TestParse(t *testing.T) {
 }
 
 // TestParseOldKeys: the old loop's seven keys are accepted, whatever they
-// hold, so the product's file reads before cut-over removes them; any other
-// unknown key is refused.
+// hold, so a trunk's copy of the product's file that still has them reads
+// (DESIGN.md, "Provisional"); any other unknown key is refused.
 func TestParseOldKeys(t *testing.T) {
 	old := "version: 1\ncomponent: buildwarden\nbranch: feat/<slug>\n" +
 		"designs: {dir: docs/design, template: docs/design/TEMPLATE.md}\n" +
