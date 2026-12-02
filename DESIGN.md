@@ -241,7 +241,8 @@ triggers:                     # the paths whose change requires Jeff's final des
 
 A path entry ending in `/` matches everything under it; any other matches that file. The old
 loop's keys (`component`, `branch`, `designs`, `impact`, `reference_docs`, `rules`, `areas`) are
-accepted and ignored until cut-over removes them; any other unknown key is refused.
+accepted and ignored while a trunk's copy still has them ("Provisional"); any other unknown key is
+refused.
 
 ## Where things live, and how a session starts
 
@@ -312,6 +313,10 @@ program cuts (`LOOP.md`, "Program items"). He has not confirmed these, each one 
   keeps `red_main` and clears `over`; that a fix bypassed scoping is `wf status`'s line, which
   publish copies, and not the note's.
 - `-worker jeff` is taken on trust, as `human` was: unattended agents are told never to use it.
+- The old loop's seven profile keys are still accepted. `wf` reads a profile at the item's trunk,
+  and on 2026-12-02 `program/componentization` of `buildwarden/buildwarden` had not received
+  `main`'s profile, so its copy still has them: a parser that refused them would fail every program
+  item there. They go, with `profile.Old`, once that trunk has `main` merged in.
 
 ## Not carried over
 
@@ -328,9 +333,9 @@ program cuts (`LOOP.md`, "Program items"). He has not confirmed these, each one 
   `wf trunk`, `wf rules`, and the `check` package `tools/tier1` imports.
 - The native-gap backlog and the gate's fingerprint and stamp: a gap is an ordinary held item,
   and a machine runs when a step is owed to it. The old backlog's 20 gaps not done and its 20
-  observations not queued are Jeff's to file (`CUTOVER.md`).
+  observations not queued are Jeff's to file; the old `workflow` branch keeps both files.
 - A host's `attended` flag; a native session's led steps; legacy commit statuses in CI; the
   installers' per-host checks (`wf native -check` runs the profile's).
-- A reader for the old `workflow` branch, which stays frozen with its 73 done items.
-  `tools/convert`, test code, turns its open items into held items with no mark, once, at
-  cut-over; `wf-state-migration-step` is left out. `native-push.sh` and `native-tag.sh`.
+- A reader for the old `workflow` branch, which stays frozen with its 73 done items. Its open
+  items were converted once, on 2026-12-02, into held items with no mark, by test code since
+  deleted; `wf-state-migration-step` was left out. `native-push.sh` and `native-tag.sh`.
