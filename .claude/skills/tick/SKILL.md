@@ -56,6 +56,9 @@ build or a review, each entry's worktree is at `.scratch/<owner>/<name>/ITEM`;
 for a review, at the pushed head and clean. Give the agent only:
 
 - the item's name, `W`, and the offer's `WHY`;
+- the loop checkout's root, as an absolute path (`pwd`): a subagent does not
+  start in your directory, and every path below, like `dist/wf`, is relative
+  to that root;
 - the paths it must read: `LOOP.md`; `.dev/queue/items/ITEM.yaml`, `ITEM.md`
   and `ITEM.design.md`; each entry's worktree, and that repository's
   `AGENTS.md` inside it, to be read first;
