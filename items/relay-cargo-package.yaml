@@ -17,7 +17,10 @@ marks:
     by: cloud/20261202T042622Z
     when: 2026-12-02T04:39:58Z
     note: 'binary package buildwarden-relay at root, toolchain nightly-2026-11-04 (hermit-rs''s), CI fmt/build/test; draft PR #6; config.yaml names no profile for buildwarden/buildwarden-relay, so no gate runs there and no changed path raises a design review'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: d5567d483a0357f7077be7207f1d170fb8047dec
     by: cloud/20261202T042622Z
-    until: 2026-12-02T06:40:12Z
+    when: 2026-12-02T04:41:18Z
+    note: full pass at d5567d4; no findings
