@@ -14,7 +14,8 @@
 # What a host needs beyond the tools below (a hypervisor, a container
 # runtime, cached images) is each product repository's to say, as
 # toolchain_check and native.check in its profile; wf native -check runs
-# them.
+# them. A check may read what a product's build makes (macos-vz reads the
+# signature of dist/warden): build a fresh product clone before checking.
 set -uo pipefail
 
 cmd="${1:-check}"
