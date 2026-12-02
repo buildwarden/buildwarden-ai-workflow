@@ -100,10 +100,15 @@ func (g stateGit) commit(worker, message string, paths []string) error {
 // push pushes the checkout's head to the state branch, never forced.
 // rejected reports a push refused because the remote moved, before git sent
 // it or while the remote updated its ref; any other failure is an error.
+// push sends HEAD to origin's queue. On success it sets origin/queue to what
+// it pushed: git moves that ref itself only where the clone maps the branch,
+// and a clone made for one branch does not, which left the next command
+// comparing the checkout with the queue as it was before the push.
 func (g stateGit) push() (rejected bool, err error) {
 	_, err = g.run("push", "-q", "origin", "HEAD:refs/heads/"+Branch)
 	if err == nil {
-		return false, nil
+		_, err = g.run("update-ref", "refs/remotes/origin/"+Branch, "HEAD")
+		return false, err
 	}
 	msg := err.Error()
 	raced := strings.Contains(msg, "cannot lock ref") && strings.Contains(msg, "but expected")

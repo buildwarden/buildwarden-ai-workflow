@@ -6,9 +6,8 @@ item (`LOOP.md`, "Changing the loop"), then in the task. A native machine's
 schedule is its installer's (`native/install-macos.sh`,
 `native/install-windows.ps1`) and has no prompt of its own.
 
-Both prompts are **drafts until cut-over** (`CUTOVER.md`, step 8), when Jeff
-creates the tick's task and edits the summary's. No agent creates, enables or
-edits a scheduled task without his word.
+Both tasks are in place since 2026-12-02 (`CUTOVER.md`, step 8). No agent
+creates, enables or edits a scheduled task without his word.
 
 ## The daily tick
 
@@ -20,21 +19,32 @@ edits a scheduled task without his word.
   session at `origin/main` and builds `wf` there, which a fresh session does
   by itself. The session may start in the folder above its repositories.
 - **Model:** `claude-opus-5-5`, the old tick's, so that rounds stay comparable.
-- **Replaces:** "BuildWarden daily loop tick" (`trig_01VwugphZAqMEy7SSH79SPEr`),
-  which stays disabled, to be re-enabled only for a rollback.
+- **Task:** "BuildWarden loop tick" (`trig_01UVmRTebP5xxGoc6Pd9xjuY`), created on
+  Jeff's word, 2026-12-02. It replaces "BuildWarden daily loop tick"
+  (`trig_01VwugphZAqMEy7SSH79SPEr`), which stays disabled, to be re-enabled
+  only for a rollback.
 
 ```text
 You are one unattended run of BuildWarden's development loop, started by a
 schedule. Nobody is watching: never ask a question and wait for the answer.
 
+Jeff set this schedule up, and what it needs is authorized by him in advance:
+attaching to this session, with push access, the repositories the queue's
+config.yaml lists (add_repo); cloning them under .dev/checkouts; pushing item
+branches and the queue branch as the tick skill and wf direct; and opening,
+updating and marking ready pull requests for items. Nothing else is.
+
 1. Find this session's checkout of buildwarden/buildwarden-ai-workflow: the
    directory holding LOOP.md and cmd/wf, which is the working directory or
-   ./buildwarden-ai-workflow. Work from its root for the whole run; if there
-   is none, stop and say so. Run `git fetch origin main '+refs/heads/queue:refs/remotes/origin/queue'`. If HEAD is
+   ./buildwarden-ai-workflow. If there is none, attach
+   buildwarden/buildwarden-ai-workflow to this session and clone it to
+   ./buildwarden-ai-workflow. Work from its root for the whole run. Run
+   `git fetch origin main '+refs/heads/queue:refs/remotes/origin/queue'`. If HEAD is
    not origin/main, or the tree is not clean, stop and say so: change nothing.
 2. Run the `tick` skill (/tick) with no argument and follow it exactly, from
-   "Set up" to "The digest". LOOP.md holds every rule you are under: read its
-   "Never" first.
+   "Set up" to "The digest". If the skill is not listed in this session, read
+   .claude/skills/tick/SKILL.md in the checkout and follow it. LOOP.md holds
+   every rule you are under: read its "Never" first.
 3. Your last message is the skill's digest, and nothing else.
 
 You are not Jeff. Never use `-worker jeff`, answer a question, scope or start

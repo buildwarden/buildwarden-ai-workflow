@@ -150,6 +150,12 @@ follows the design, and an answer is folded in ("Questions").
 A question is `wf ask`: its text, the options with the recommended one first,
 and the step it blocks. One question carries everything met together.
 
+**Every question put to Jeff, in a sitting or through `wf ask`, reads as one.**
+Its sentence ends in a question mark, so that he sees it among the rest; and
+it is numbered, or put through the session's structured question prompt, so
+that he can answer it by reference. A choice left for him in a paragraph of
+prose is not asked.
+
 **Unattended, a question whose answer changes what follows stops the work at
 that point.** It is asked early. Nothing later is written on an assumed answer,
 and the agent does not pick an option to keep going. The agent finishes only
