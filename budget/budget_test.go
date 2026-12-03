@@ -23,13 +23,15 @@ var texts = map[string]int{
 	"LOOP.md":   480,
 	"DESIGN.md": 360,
 	"API.md":    240,
-	"docs/":     160, // the scheduled tasks' prompts; docs/history is a record
+	"docs/":     160, // the scheduled tasks' prompts; records and docs/program aside
 }
 
-// records are the directories no budget counts: what they hold is history,
-// kept whole, and not guidance anyone works from, so a limit on it would
-// only cut the record.
-var records = []string{filepath.Join("docs", "history")}
+// records are the directories no budget counts: what they hold is kept
+// whole, and is not the loop's guidance, so a limit on it would only cut it.
+// docs/history is history; docs/program is the componentization program's
+// design, a product document kept here while the program runs and moved to
+// docs/history/designs when it ends.
+var records = []string{filepath.Join("docs", "history"), filepath.Join("docs", "program")}
 
 // skipped are the directories of the module that are not its source: local
 // state, build output and a session's own worktrees (.gitignore).
