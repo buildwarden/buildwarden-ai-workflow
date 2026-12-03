@@ -9,6 +9,15 @@ work:
     trunk: program/componentization
     branch: feat/relay-loop-profile
     pr: 7
+findings:
+  - id: f1
+    class: note
+    rule: brief
+    where: buildwarden/buildwarden-relay:loop-profile.yaml:14
+    text: triggers.security follows the brief's list exactly, which leaves out .entire/settings.json, the FLOW-18 setting that sends agent sessions only to buildwarden/buildwarden-sessions. The relay's rulesets require only ci-ok, and ci-ok does not need flow18's sessions-private job, so a branch that changes .entire/settings.json raises no security trigger and is not blocked by a required check. The trunk behaves this way already and this diff does not cause it. Jeff decides whether .entire/ joins the list now or when M1 rewrites the profile.
+    by: cloud/20261203T183256Z
+    found_at:
+      buildwarden/buildwarden-relay: 03cd5541a712a690407fc4f421f9d587f738aa28
 marks:
   - step: build
     result: pass
