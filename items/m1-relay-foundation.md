@@ -1,8 +1,12 @@
-# M1: the relay repository adopts the loop and goes public
+# M1: the relay repository's foundation
 
 ## What and why
 
-Being scoped (2026-12-02), against the new loop. Prior art: the old loop's design,
+The relay's program trunk is an empty package with no enforced invariants and no loop
+profile, so nothing gates relay items. M1 lays the foundation M2's real code needs: a
+workspace (a core crate and entry-point crates), the relay's invariants enforced in the
+build, hardened CI, a loop profile and real public docs. Image tooling waits for the
+first real image. Scoped with Jeff on 2026-12-02. Prior art: the old loop's design,
 `docs/design/m1-foundation.md` on `feat/m1-foundation` of buildwarden/buildwarden-relay
 (last touched 2026-11-15, written against the old Loop Contract, never merged).
 
@@ -20,3 +24,9 @@ Being scoped (2026-12-02), against the new loop. Prior art: the old loop's desig
   for the unikernel. The reason for the nightly pin was never to use features too new
   for Hermit to compile, so the core crate must stay compatible with both, and the
   build proves it on both.
+- 2026-12-02: M1 removes `.entire/` and `flow18.yml` from the relay. Jeff removed the
+  `sessions-private` required check from every program-trunk ruleset the same day.
+- 2026-12-02: the brief, as written in the item file; kind scoped; title brought in line
+  with it (no image tooling, going public done).
+- 2026-12-02: naming the relay's profile in `config.yaml` is to be a step of this item,
+  not left to after the merge.
