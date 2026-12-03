@@ -1,0 +1,186 @@
+package native
+
+import (
+	"os/exec"
+	"path/filepath"
+	"runtime"
+	"strings"
+	"testing"
+)
+
+// stubBody is a script that prints its name and WARDEN_A, and exits with
+// WARDEN_EXIT.
+func stubBody(name string) string {
+	return "#!/bin/sh\necho \"" + name + " WARDEN_A=$WARDEN_A\"\nexit ${WARDEN_EXIT:-0}\n"
+}
+
+// goPkg is a Go test that fails unless WARDEN_A reaches it.
+const goPkg = "package gopkg\n\nimport (\n\t\"os\"\n\t\"testing\"\n)\n\n" +
+	"func TestVar(t *testing.T) {\n\tif os.Getenv(\"WARDEN_A\") == \"\" {\n" +
+	"\t\tt.Fatal(\"WARDEN_A unset\")\n\t}\n}\n"
+
+// newLoopCheckout returns a temporary loop checkout: a repository tracking
+// tools/x.sh and the Go package gopkg, with
+//
+//   - .dev/checkouts/w/r, a product clone tracking tools/x.sh,
+//     tools/workflow/z.sh and gopkg;
+//   - .scratch/w/r/i, that clone's worktree, with an untracked tools/y.sh,
+//     tools/x* (not on Windows) and dist/warden;
+//   - .scratch/w/r/j, a worktree of the loop checkout itself, which tracks
+//     tools/x.sh too, with an untracked dist/warden;
+//   - .scratch/w/r/p, a plain directory with a tools/x.sh;
+//   - .scratch/n/r/i, a worktree of a repository with no clone under
+//     .dev/checkouts, tracking tools/x.sh, with an untracked dist/warden.
+func newLoopCheckout(t *testing.T) string {
+	t.Helper()
+	needGit(t)
+	repo := t.TempDir()
+	clone := filepath.Join(repo, ".dev", "checkouts", "w", "r")
+	wt := func(name ...string) string {
+		return filepath.Join(append([]string{repo, ".scratch"}, name...)...)
+	}
+	git(t, repo, "init", "-q")
+	writeFile(t, 0o755, stubBody("loop-x"), repo, "tools", "x.sh")
+	writeFile(t, 0o644, "module example.test/loop\n\ngo 1.21\n", repo, "go.mod")
+	writeFile(t, 0o644, goPkg, repo, "gopkg", "v_test.go")
+	writeFile(t, 0o644, ".dev/\n.scratch/\n", repo, ".gitignore")
+	git(t, repo, "add", ".")
+	git(t, repo, "commit", "-q", "-m", "loop")
+
+	writeFile(t, 0o755, stubBody("x"), clone, "tools", "x.sh")
+	writeFile(t, 0o755, stubBody("z"), clone, "tools", "workflow", "z.sh")
+	writeFile(t, 0o644, "module example.test/product\n\ngo 1.21\n", clone, "go.mod")
+	writeFile(t, 0o644, goPkg, clone, "gopkg", "v_test.go")
+	git(t, clone, "init", "-q")
+	git(t, clone, "add", ".")
+	git(t, clone, "commit", "-q", "-m", "product")
+	git(t, clone, "worktree", "add", "-q", "--detach", wt("w", "r", "i"))
+	writeFile(t, 0o755, stubBody("y"), wt("w", "r", "i", "tools", "y.sh"))
+	if runtime.GOOS != "windows" {
+		writeFile(t, 0o755, stubBody("glob"), wt("w", "r", "i", "tools", "x*"))
+	}
+	writeFile(t, 0o755, stubBody("warden"), wt("w", "r", "i", "dist", "warden"))
+
+	git(t, repo, "worktree", "add", "-q", "--detach", wt("w", "r", "j"))
+	writeFile(t, 0o755, stubBody("j-warden"), wt("w", "r", "j", "dist", "warden"))
+	writeFile(t, 0o755, stubBody("p"), wt("w", "r", "p", "tools", "x.sh"))
+
+	far := t.TempDir()
+	git(t, far, "init", "-q")
+	writeFile(t, 0o755, stubBody("n-x"), far, "tools", "x.sh")
+	git(t, far, "add", ".")
+	git(t, far, "commit", "-q", "-m", "far")
+	git(t, far, "worktree", "add", "-q", "--detach", wt("n", "r", "i"))
+	writeFile(t, 0o755, stubBody("n-warden"), wt("n", "r", "i", "dist", "warden"))
+	return repo
+}
+
+// TestNativeRun runs native-run.sh in newLoopCheckout's checkout. An empty
+// want is a refusal: exit 2, nothing run, one line on stderr.
+func TestNativeRun(t *testing.T) {
+	repo := newLoopCheckout(t)
+	launcher := script(t, "native-run.sh")
+	const (
+		i = ".scratch/w/r/i"
+		x = i + "/tools/x.sh"
+		w = i + "/dist/warden"
+		a = "WARDEN_A=1"
+	)
+	args := func(a ...string) []string { return a }
+	tests := []struct {
+		name string
+		args []string
+		want string
+		code int
+	}{
+		{"script", args("--", x), "x WARDEN_A=\n", 0},
+		{"script with variable", args("WARDEN_A=a b", "--", x), "x WARDEN_A=a b\n", 0},
+		{"warden with variable", args(a, "--", w), "warden WARDEN_A=1\n", 0},
+		{"exit status", args("WARDEN_EXIT=7", "--", w), "warden WARDEN_A=\n", 7},
+		{"non-WARDEN name", args("PATH=/x", "--", w), "", 2},
+		{"lower-case name", args("WARDEN_a=1", "--", w), "", 2},
+		{"secret name", args("WARDEN_X_PASSWORD=1", "--", w), "", 2},
+		{"token name", args("WARDEN_X_TOKEN=1", "--", x), "", 2},
+		{"word before --", args(a, w), "", 2},
+		{"assignment only", args(a), "", 2},
+		{"no command", args(a, "--"), "", 2},
+		{"other command", args(a, "--", "sh", "-c", "echo bad"), "", 2},
+		{"the loop's own script", args(a, "--", "tools/x.sh"), "", 2},
+		{"go run", args(a, "--", "go", "run", "."), "", 2},
+		{"go -C not .scratch", args(a, "--", "go", "-C", "..", "test"), "", 2},
+		{"go -C two components", args(a, "--", "go", "-C", ".scratch/w/r", "test"), "", 2},
+		{"go -C other repository", args(a, "--", "go", "-C", ".scratch/w/r/j", "test"), "", 2},
+		{"go -C no clone", args(a, "--", "go", "-C", ".scratch/n/r/i", "test"), "", 2},
+		{"dotdot component", args("--", i+"/tools/../tools/x.sh"), "", 2},
+		{"dot component", args("--", i+"/tools/./x.sh"), "", 2},
+		{"empty component", args("--", i+"/tools//x.sh"), "", 2},
+		{"dotdot name", args("--", ".scratch/w/../r/tools/x.sh"), "", 2},
+		{"dotdot after warden", args(a, "--", w+"/../x"), "", 2},
+		{"untracked script", args("--", i+"/tools/y.sh"), "", 2},
+		{"branch tools/workflow", args("--", i+"/tools/workflow/z.sh"), "", 2},
+		{"warden without variable", args("--", w), "", 2},
+		{"script name with space", args("--", i+"/x.sh foo/tools/bar"), "", 2},
+		// Each of the next three passes every check but one: tools/x.sh is
+		// tracked in each, by the loop checkout for the plain directory.
+		{"plain directory", args("--", ".scratch/w/r/p/tools/x.sh"), "", 2},
+		{"other repository", args("--", ".scratch/w/r/j/tools/x.sh"), "", 2},
+		{"no clone", args("--", ".scratch/n/r/i/tools/x.sh"), "", 2},
+		{"warden, other repository", args(a, "--", ".scratch/w/r/j/dist/warden"), "", 2},
+		{"warden, no clone", args(a, "--", ".scratch/n/r/i/dist/warden"), "", 2},
+		{"one component", args("--", ".scratch/w/tools/x.sh"), "", 2},
+		{"two components", args("--", ".scratch/w/r/tools/x.sh"), "", 2},
+		{"four components", args("--", i+"/k/tools/x.sh"), "", 2},
+	}
+	// An untracked file named "x*" matches the tracked x.sh as a glob.
+	// Windows file names cannot hold "*".
+	if runtime.GOOS != "windows" {
+		tests = append(tests, tests[0])
+		tests[len(tests)-1].name, tests[len(tests)-1].args = "glob name", args("--", i+"/tools/x*")
+		tests[len(tests)-1].want, tests[len(tests)-1].code = "", 2
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			if tc.want == "" {
+				refused(t, repo, launcher, "accepted:", tc.args...)
+				return
+			}
+			stdout, stderr, code := run(t, repo, launcher, tc.args...)
+			if code != tc.code || stdout != tc.want {
+				t.Fatalf("exit %d, stdout %q; want exit %d, stdout %q (stderr %q)",
+					code, stdout, tc.code, tc.want, stderr)
+			}
+		})
+	}
+	// The relative paths it checks are the session's only from the root.
+	refused(t, filepath.Join(repo, "tools"), launcher, "checkout root", "--", x)
+}
+
+// TestNativeRunGo runs the go forms on the package gopkg, whose test fails
+// unless WARDEN_A reaches it. go test's output carries a timing, so only its
+// start is compared.
+func TestNativeRunGo(t *testing.T) {
+	if _, err := exec.LookPath("go"); err != nil {
+		t.Skip("go not found")
+	}
+	repo := newLoopCheckout(t)
+	launcher := script(t, "native-run.sh")
+	const a, p = "WARDEN_A=1", "./gopkg"
+	for _, tc := range []struct {
+		name string
+		args []string
+		want string
+		code int
+	}{
+		{"go test", []string{a, "--", "go", "test", p}, "ok", 0},
+		{"go -C test", []string{a, "--", "go", "-C", ".scratch/w/r/i", "test", p}, "ok", 0},
+		{"variable empty", []string{"WARDEN_A=", "--", "go", "test", p}, "--- FAIL", 1},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			stdout, stderr, code := run(t, repo, launcher, tc.args...)
+			if code != tc.code || !strings.HasPrefix(stdout, tc.want) {
+				t.Fatalf("exit %d, stdout %q; want exit %d, stdout from %q (%q)",
+					code, stdout, tc.code, tc.want, stderr)
+			}
+		})
+	}
+}

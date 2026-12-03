@@ -1,0 +1,4 @@
+# Every text file keeps LF endings whatever the host's core.autocrlf: the
+# native scripts run under sh and bash on every host, Git Bash included, and
+# tests read the documents and compare test data byte for byte.
+* text=auto eol=lf
