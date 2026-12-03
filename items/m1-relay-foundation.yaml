@@ -27,6 +27,18 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/m1-relay-foundation
+questions:
+  - id: q1
+    text: 'The design is complete apart from three details; each is marked (asked) in it. 1. The umbrella''s M1 row is in buildwarden-ai-workflow (docs/program/componentization.md, on main), but the item''s work names buildwarden/buildwarden, where I found nothing M1 changes. Will you replace that work entry with buildwarden/buildwarden-ai-workflow (trunk main, branch feat/m1-relay-foundation)? Cost: none beyond the edit; the umbrella PR touches docs/ there, an authority path, so it raises security, which this item raises anyway. 2. wf reads a repository''s profile at its first trunk in config.yaml for native sessions and checks the profile''s trunk equals it; the relay''s main will not have the profile until the program lands, so naming it with main first fails every native session on both machines (both list the relay). After the relay PR merges, will you list program/componentization first for the relay and add profile: loop-profile.yaml, with the profile saying trunk: program/componentization? Cost: new relay items default to the program trunk, where relay work goes anyway; both flip back when the program lands. 3. Which code of conduct should CODE_OF_CONDUCT.md be? Recommended: the Contributor Covenant 2.1, reports to the address SECURITY.md gives (cost: one more document to keep). Other: keep the Amazon Open Source Code of Conduct, in line with NOTICE, which stays Amazon''s as in buildwarden (cost: none, but it is the template text the brief calls not real).'
+    options:
+      - '1a, 2a, 3a (recommended): the umbrella''s entry in buildwarden-ai-workflow on main in place of buildwarden/buildwarden; program/componentization first for the relay in config.yaml; Contributor Covenant 2.1'
+      - '1b: keep buildwarden/buildwarden and add buildwarden-ai-workflow; say what M1 changes in buildwarden'
+      - '1c: drop the umbrella amendment from M1'
+      - '2b: keep main first; you merge the relay''s program trunk into main after M1 merges, then name the profile (trunk: main)'
+      - '3b: keep the Amazon Open Source Code of Conduct'
+    blocks: design
+    by: cloud/20261203T105623Z
+    asked_at: 2026-12-03T11:03:22Z
 leases:
   - step: design
     by: cloud/20261203T105623Z
