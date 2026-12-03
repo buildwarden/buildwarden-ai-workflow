@@ -1,0 +1,3 @@
+item: build-link-hyperv
+title: The hyperv driver enforces and proves the build-link guarantee S3 defines, in its own native validation
+priority: 3
