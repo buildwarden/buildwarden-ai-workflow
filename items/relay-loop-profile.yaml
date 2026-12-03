@@ -17,3 +17,7 @@ marks:
     by: cloud/20261203T183256Z
     when: 2026-12-03T18:34:36Z
     note: loop-profile.yaml added with today's gate; parses with wf's reader; its three commands pass at the head; config.yaml names no profile for buildwarden/buildwarden-relay, so no gate runs there and no changed path raises a design review
+leases:
+  - step: review
+    by: cloud/20261203T183256Z
+    until: 2026-12-03T20:34:49Z
