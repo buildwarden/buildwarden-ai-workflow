@@ -28,8 +28,12 @@ first real image. Scoped with Jeff on 2026-12-02. Prior art: the old loop's desi
   `sessions-private` required check from every program-trunk ruleset the same day.
 - 2026-12-02: the brief, as written in the item file; kind scoped; title brought in line
   with it (no image tooling, going public done).
-- 2026-12-02: naming the relay's profile in `config.yaml` is to be a step of this item,
-  not left to after the merge.
+- 2026-12-03: the profile is named ahead of M1, not by it: the fix `relay-loop-profile`
+  lands `loop-profile.yaml` with today's gate on the relay's program trunk, Jeff then
+  names it in `config.yaml`, and M1 is `after` it, so M1 is gated. M1 rewrites that file
+  for its workspace; wf reads the trunk's copy, so `config.yaml` is not touched again.
+  (`config.yaml` cannot name a profile its trunk does not have yet, and is Jeff's edit
+  alone, so it cannot be a step of this item.)
 
 ## Decided without Jeff
 
