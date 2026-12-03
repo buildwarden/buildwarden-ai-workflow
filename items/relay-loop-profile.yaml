@@ -8,7 +8,12 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/relay-loop-profile
-leases:
+    pr: 7
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 03cd5541a712a690407fc4f421f9d587f738aa28
     by: cloud/20261203T183256Z
-    until: 2026-12-03T20:32:58Z
+    when: 2026-12-03T18:34:36Z
+    note: loop-profile.yaml added with today's gate; parses with wf's reader; its three commands pass at the head; config.yaml names no profile for buildwarden/buildwarden-relay, so no gate runs there and no changed path raises a design review
