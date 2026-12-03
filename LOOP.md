@@ -437,7 +437,7 @@ it, and its review applies the **process test**:
    that only adds is a `note` finding saying so.
 
 Budgets, held by `make test`: this file 480 lines, each agent and skill file
-160, `docs/` 160 (`docs/history/`, a record, is not counted), `wf` 6,100
+160, `docs/` 160 (not `docs/history/` or `docs/program/`), `wf` 6,100
 lines of Go outside its tests. A limit is a brake, not a target: guidance is
 never cut to fit one, and new process raises it in the same change, which
 says so.
@@ -446,7 +446,10 @@ says so.
 
 A program item is an ordinary item whose work entries name a program trunk.
 Every rule above applies unchanged: there is no program kind or step, no
-umbrella test, and no record of what GitHub or git already holds.
+umbrella test, and no record of what GitHub or git already holds. The
+program's design, where it ends and in what order, is
+`docs/program/componentization.md` here while the program runs; an item that
+amends it names this repository.
 
 - `config.yaml` says per trunk who merges: `jeff` (the default), `loop` (a
   cloud worker) or the name of a machine, which is never `jeff` or `loop`. A

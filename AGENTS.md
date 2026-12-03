@@ -19,6 +19,8 @@ does, and no product repository's code or checks are imported here.
 | A session's procedure | [`.claude/skills/`](.claude/skills/): `scope` and `human` (sittings with Jeff), `tick` (an unattended run), `native` (a native machine) |
 | The prompts of the scheduled tasks that start a run | [`docs/schedules.md`](docs/schedules.md) |
 | The queue: items, notes, designs, evidence, `config.yaml`, `QUEUE.md` | the orphan branch `queue`, checked out at `.dev/queue` |
+| The componentization program's design: where it ends, the seams, the phases and their order | [`docs/program/componentization.md`](docs/program/componentization.md), while the program runs |
+| Designs of past work, as records | [`docs/history/designs/`](docs/history/designs/) |
 | A product repository's own standards | that repository's `AGENTS.md`, in its clone under `.dev/checkouts/<owner>/<name>` |
 
 ## Principles
@@ -48,7 +50,7 @@ readings of it decide most cases:
   `LOOP.md`; an agent or skill file is procedure and states none.
 - Before pushing: `make test` and `make lint`. `make test` includes the size
   budgets (`budget/`): `LOOP.md` 480 lines, each agent or skill file 160,
-  `docs/` 160 (not `docs/history/`, a record), `wf` 6,100 lines of Go outside its tests. A limit is a brake,
+  `docs/` 160 (not `docs/history/`, a record, or `docs/program/`), `wf` 6,100 lines of Go outside its tests. A limit is a brake,
   not a target: never cut guidance to fit one; new process raises it in the
   same change, which says so.
 - Never push `main` or a program trunk, force-push, or delete a remote

@@ -38,6 +38,7 @@ itself changes a path its step covers.
 | `native/` | the scripts a native machine's schedule runs |
 | [`docs/schedules.md`](docs/schedules.md) | the prompts of the cloud scheduled tasks |
 | [`docs/history/`](docs/history/) | records, not guidance: `loop-overhaul.md`, the overhaul of the old loop that preceded this one, and `designs/`, the designs `buildwarden/buildwarden` archived: the record of the work the old loop designed, moved here on 2026-12-02 |
+| [`docs/program/`](docs/program/) | the componentization program's design, `componentization.md`: where the program ends, its seams, its phases and their order. A product document, kept here while the program runs; it moves to `docs/history/designs/` when the program ends |
 | [`loop-profile.yaml`](loop-profile.yaml) | this repository's own profile: its gates and the loop's authority paths |
 | `budget/` | the size budgets, as a test that `make test` runs and that logs the counts (`go test -v ./budget`) |
 | branch `queue` | `config.yaml`, `items/`, `evidence/`, `QUEUE.md` |
