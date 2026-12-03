@@ -1,0 +1,10 @@
+item: relay-loop-profile
+title: The relay gets a loop profile with today's gate, so config.yaml can name it before M1
+kind: fix
+priority: 1
+brief:
+  problem: 'buildwarden-relay has no loop profile, so wf runs no gate on relay items and config.yaml cannot name one yet. Add one file, loop-profile.yaml, at the root of the relay''s program/componentization: version 1; trunk main (the first trunk config.yaml lists for the relay); fast_gate today''s CI, [cargo, fmt, --check], [cargo, build, --locked] and [cargo, test, --locked]; triggers.security src/, Cargo.toml, Cargo.lock, rust-toolchain.toml, .github/ and loop-profile.yaml. Nothing else changes. After the merge Jeff names it in config.yaml; M1 (m1-relay-foundation) then rewrites it for its workspace.'
+work:
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/relay-loop-profile
