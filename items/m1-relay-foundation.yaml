@@ -1,3 +1,13 @@
 item: m1-relay-foundation
 title: 'M1: the relay repository adopts the loop (LOOP.md, a profile, CI, lints, reproducible image tooling) and goes public'
+kind: scoped
 priority: 1
+brief:
+  problem: 'buildwarden-relay''s program trunk is an empty single package on one nightly, with CI that runs fmt, build and test. Nothing enforces the relay''s invariants: no unsafe, no filesystem or process access, pinned and allowed dependencies only, nothing newer than Hermit can compile. It has no profile, so the loop runs no gate on relay items. Its README, CONTRIBUTING and CODE_OF_CONDUCT are still the template, and the dropped session recording''s files remain. M2 writes the first real relay code and needs all of this in place first.'
+work:
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/m1-relay-foundation
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/m1-relay-foundation
