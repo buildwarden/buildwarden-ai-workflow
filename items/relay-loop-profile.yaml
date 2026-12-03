@@ -8,3 +8,7 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/relay-loop-profile
+leases:
+  - step: build
+    by: cloud/20261203T183256Z
+    until: 2026-12-03T20:32:58Z
