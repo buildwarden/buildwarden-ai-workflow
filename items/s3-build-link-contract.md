@@ -21,3 +21,28 @@ tests are its own scoped item.
   with its own design choices; a hole one finds is that driver's to fix.
 - 2026-12-03: the umbrella's edit is S3's own work entry in buildwarden-ai-workflow.
 - 2026-12-03: the brief, as written in the item file; kind scoped.
+
+## Decided without Jeff
+
+- The requirements are one new section of the contract, "The build-link guarantee", numbered
+  from DRV-79: seam 7 is the driver's to keep, and the suite's coverage test sees each one.
+- "The build environment", never "the build VM", in every requirement: that is how the
+  wording covers the container driver, which the umbrella left to S3.
+- The guarantee covers every path the environment has, not only the network, and names
+  the three things that are not answering paths (the executor's delivery, console output
+  the driver only reads, `attach` in shell mode): Decision 10 says "only the relay
+  answers", and naming today's exceptions keeps none silent.
+- A class belongs to a configuration, not a driver, and is declared in the driver's own
+  documentation, not in `describe`: Decision 10 says it is documented with the driver, and
+  `describe` is one object for every configuration (DRV-36), so it cannot carry Hyper-V's
+  two strategies.
+- The contract stays version 1 with no schema, suite, kit or driver change: version 1 is
+  unstable and gains requirements without a new version.
+- The umbrella is amended in place with a dated entry under "Amendments" that quotes the
+  wording replaced, and the sentences that name the build-link suite or what S3 settles
+  are brought in line too; the Consolidation entries stay as reviewed.
+
+## Merge order
+
+1. buildwarden/buildwarden (the driver contract).
+2. buildwarden/buildwarden-ai-workflow (the umbrella, which cites the new requirements).
