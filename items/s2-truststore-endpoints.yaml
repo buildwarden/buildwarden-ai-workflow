@@ -1,3 +1,0 @@
-item: s2-truststore-endpoints
-title: 'S2: truststore endpoints, the specification first, then the Go relay serves JKS and the executor fetches it'
-priority: 2
