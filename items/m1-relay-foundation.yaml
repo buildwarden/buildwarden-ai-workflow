@@ -26,8 +26,8 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/m1-relay-foundation
-  - repository: buildwarden/buildwarden
-    trunk: program/componentization
+  - repository: buildwarden/buildwarden-ai-workflow
+    trunk: main
     branch: feat/m1-relay-foundation
 questions:
   - id: q1

@@ -53,3 +53,11 @@ first real image. Scoped with Jeff on 2026-12-02. Prior art: the old loop's desi
   `v0.1.0`, in Go pin modules shaped like buildwarden's `tools/conformance/`.
 - LICENSE and NOTICE stay as they are: the brief does not name them, and buildwarden's
   NOTICE is the same.
+- 2026-12-03, q1 (asked by the tick's design): 1a, the umbrella's M1 row is in
+  `docs/program/componentization.md` of buildwarden-ai-workflow, so that repository on
+  `main` replaces buildwarden/buildwarden in the work; 2a, the relay's profile says
+  `trunk: program/componentization` and `config.yaml` lists that trunk first for the relay
+  when the profile is named (`relay-loop-profile` corrected to match); 3c, no
+  CODE_OF_CONDUCT file, as in buildwarden, mirroring whatever the main repository decides
+  later. Also agreed: the Hermit nightly is the carried fork's `nightly-2026-02-01`
+  (tag `hermit-0.13.2-bw.1`), `rust-version` 1.94.
