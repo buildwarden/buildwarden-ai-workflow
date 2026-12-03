@@ -61,3 +61,8 @@ first real image. Scoped with Jeff on 2026-12-02. Prior art: the old loop's desi
   CODE_OF_CONDUCT file, as in buildwarden, mirroring whatever the main repository decides
   later. Also agreed: the Hermit nightly is the carried fork's `nightly-2026-02-01`
   (tag `hermit-0.13.2-bw.1`), `rust-version` 1.94.
+- 2026-12-03: M1's umbrella edit also carries the program changes of 2026-12-03 (the
+  principle that a component-model change may ride the refactor when its design shows it
+  does not meaningfully alter a security boundary; S2 folded into M5; `jks.go` removed
+  at the Go relay's retirement; the Gains line on recording the truststore removed). The
+  brief's approach says so; see `m5-truststore-endpoints.md` for the decisions themselves.
