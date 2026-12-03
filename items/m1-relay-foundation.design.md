@@ -1,0 +1,234 @@
+# M1: the relay repository's foundation, design
+
+## Decisions
+
+1. **The brief's approach, unchanged.** A workspace replaces the root package:
+   relay-core (a library holding the relay's logic), relay-native (the relay
+   binary, on stable), relay-hermit (the unikernel entry, on Hermit's pinned
+   nightly) and xtask. Lints and the no-filesystem/no-process ban are enforced
+   by clippy configuration, a source scan and cargo-deny; pins.toml holds the
+   toolchains and fork commits, with a check. relay-core stays
+   Hermit-compatible: rust-version at the nightly's version with
+   incompatible_msrv, no feature gates in the core, and CI builds the core on
+   stable and for both Hermit targets on the nightly. CI is hardened, with
+   ci-ok the one required check. A loop profile (fast gate, triggers),
+   AGENTS.md, and a conformance hook inactive until M2 has a target. README,
+   CONTRIBUTING, SECURITY and CODE_OF_CONDUCT made real; .entire/ and
+   flow18.yml removed; the umbrella's M1 row amended to match.
+2. **Hermit's pinned nightly is the one the carried fork pins.** The unikernel
+   builds against `buildwarden/hermit-rs` at tag `hermit-0.13.2-bw.1` (commit
+   `d73a481110ed6b3e8d233654fabf4cb77266eade`, branch `bw/hermit-0.13.2`),
+   whose `rust-toolchain.toml` pins `nightly-2026-02-01` (rustc
+   1.95.0-nightly). The trunk's `nightly-2026-11-04` is the fork's `main`,
+   which mirrors upstream and carries none of BuildWarden's commits. Why: the
+   relay links against the carried fork, so its compiler is the one that
+   bounds relay-core.
+3. **`rust-version = "1.94"`**, in `[workspace.package]`, inherited by every
+   member: everything stable in 1.94 is stable in that nightly. It moves only
+   when pins.toml's Hermit channel moves. Why: it is what `incompatible_msrv`
+   checks against.
+4. **The host toolchain is one exact stable release** (the newest when built),
+   named in `rust-toolchain.toml` at the root and in pins.toml. Every command
+   run at the root uses it; only xtask runs the Hermit nightly, by the channel
+   pins.toml names, never a channel written anywhere else.
+5. **Layout.** `crates/relay-core`, `crates/relay-native` (binary `relay`),
+   `crates/relay-hermit`, `xtask/`, and a lint-fixtures member (below).
+   Resolver 3, edition 2024, one `Cargo.lock`, `publish = false` and
+   `[lints] workspace = true` in every member. `spike/` stays where it is,
+   excluded from the workspace, unchanged. Why: one lock file so every form
+   ships the same dependency versions; `spike/` is cited by path from the
+   umbrella and the forks' `CARRIED.md`.
+6. **The crates hold no behaviour.** relay-core is an empty library with its
+   crate attributes; relay-native's and relay-hermit's `main` return at once,
+   printing nothing. relay-hermit has no `hermit` dependency in M1: linking the
+   kernel fork is image work, which the brief leaves to the first image. Why:
+   "any relay behaviour" is out of scope.
+7. **Workspace lints**, in the root `Cargo.toml`: `unsafe_code = "forbid"`
+   (and `#![forbid(unsafe_code)]` at each relay crate's root); clippy `all`
+   and `pedantic` warn; `incompatible_msrv`, `disallowed_types`,
+   `disallowed_methods`, `unwrap_used`, `expect_used`, `panic`, `todo`,
+   `unimplemented` and `dbg_macro` deny, tests allowed the panicking ones
+   through `clippy.toml`. Clippy runs with `-D warnings`. A pedantic lint
+   that proves noise is turned off by name in a PR that says why. Why:
+   GLOBAL-03 and the brief's "no unsafe".
+8. **No filesystem, no spawned process, three ways.** (a) `clippy.toml` lists
+   `std::fs`'s types and free functions, the filesystem methods of
+   `std::path::Path`, `std::env::{temp_dir,set_current_dir}`, and
+   `std::process::{Command,Child,Stdio}`, each with a reason citing RELAY-07
+   or the no-process rule; xtask has its own `clippy.toml` without them. (b)
+   `cargo xtask lint-sources` scans every `.rs` under `crates/*/src/`
+   syntactically, so every `cfg` branch, and fails on a path or `use` of
+   `std::fs`, `std::process::{Command,Child,Stdio}`, `std::os::*::{fs,process}`,
+   `tokio::{fs,process}`, `async_std::fs`, `async_process`,
+   `smol::{fs,process}`, on the keyword `unsafe`, and on `#![feature` in
+   relay-core. `std::process::{exit,abort,id}` are allowed. (c) `deny.toml`
+   bans `tokio`'s `fs`, `process` and `full` features. There is no
+   suppression mechanism: an exception is a design change.
+9. **Dependencies are locked and admitted.** `Cargo.lock` committed; every
+   cargo command passes `--locked`. `deny.toml` checks advisories (yanked
+   denied), licences (Apache-2.0, MIT, BSD-2-Clause, BSD-3-Clause, ISC, 0BSD,
+   Zlib, Unicode-3.0), bans (`multiple-versions` and `wildcards` denied, path
+   wildcards of unpublished crates allowed; `openssl`, `openssl-sys`,
+   `native-tls`, `cmake`, `bindgen`, `pkg-config` and `cc` denied) and
+   sources (crates.io only; no git source is allowed in M1). Its graph covers
+   the two musl Linux targets, both Hermit targets, `aarch64-apple-darwin` and
+   `x86_64-pc-windows-msvc`. Why: the kickoff's pure-Rust rule as a check;
+   the first image's design adds the fork's git source and `cc` under
+   `hermit`.
+10. **pins.toml** holds: the host channel; the Hermit channel; the three forks
+    (`hermit-rs`, `hermit-kernel`, `hermit-loader`) by repository, tag and
+    full commit (today `hermit-0.13.2-bw.1` `d73a4811…`, `v0.13.2-bw.1`
+    `497bce24…`, `v0.5.7-bw.1` `47c70ab7…`); and the cargo-deny version.
+    `cargo xtask check-pins` fails, naming the file and the fix, when
+    `rust-toolchain.toml` differs from the host channel, when a workflow names
+    a toolchain or tool version pins.toml does not, or when a member lacks
+    `[lints] workspace = true` or `publish.workspace = true`. With `--online`
+    it also checks each tag still points at its commit and that the hermit-rs
+    commit's `rust-toolchain.toml` names the Hermit channel.
+11. **The lints are tested.** A workspace member (the builder names it) that
+    inherits the same lint tables and `clippy.toml` holds one case per
+    forbidden thing behind one cargo feature each, and compiles to nothing
+    with none, so workspace-wide commands pass over it. Each case must fail
+    with its own lint named. Why: a lint that stops firing after a toolchain
+    bump becomes a failure, not a silence.
+12. **One gate, `cargo xtask gate`**, runs in order: `check-pins`,
+    `cargo fmt --all --check`, clippy on the workspace, `lint-sources`, the
+    lint fixtures, `cargo deny check`, `cargo test --workspace`, and on the
+    Hermit channel: relay-core built and relay-hermit checked for
+    `x86_64-unknown-hermit` and `aarch64-unknown-hermit` (`-Zbuild-std`), and
+    relay-core's tests on the host. It stops at the first failure and says
+    which step failed. A missing tool (the Hermit channel or its `rust-src`,
+    cargo-deny at its pinned version) is a failure that names the install
+    command, never a skip. Why: the profile's fast gate and CI run the same
+    checks.
+13. **The profile is `loop-profile.yaml` at the relay's root**:
+    ```yaml
+    version: 1
+    trunk: program/componentization   # (asked, q1.2)
+    fast_gate:
+      - [cargo, xtask, gate]
+    toolchain_check: [cargo, --version]
+    triggers:
+      seam: [conformance/]
+      security: [crates/, xtask/, Cargo.toml, Cargo.lock, rust-toolchain.toml,
+                 pins.toml, clippy.toml, deny.toml, .github/workflows/, SECURITY.md]
+    ```
+    No platform gate (it is Go's), no native hosts, no surface paths. Why:
+    the brief's crates → security and conformance → seam; the rest of the
+    security list is what enforces the invariants, so relaxing it is a
+    posture change.
+14. **config.yaml names the profile as this item's last step, Jeff's** (his
+    edit, since config.yaml is his alone): right after the relay PR merges,
+    `profile: loop-profile.yaml` on the `buildwarden/buildwarden-relay` entry,
+    with its trunks ordered so the profile's `trunk` is the first (asked, q1.2).
+    The PR description says so first. Why: `wf` reads the profile at the
+    trunk, so naming it before the merge fails every relay item and every
+    native session whose machine lists the relay.
+15. **The conformance hook mirrors buildwarden's.** `conformance/<directory>/go.mod`
+    per pinned suite, requiring that specification's module and naming its
+    `bw-conformance-<directory>` command in a `tool` directive, written from
+    nothing at a release; `conformance/targets/` for target files in S1's
+    format (none in M1). M1 pins the five suites buildwarden runs against its
+    relay: `relay-claim`, `relay-guest-api`, `collector-outputs`,
+    `collector-inputs` and `bootstrap-config`, each at `v0.1.0`. `cargo xtask
+    conformance` builds each pinned command with `GOWORK=off`, then runs every
+    suite against each target file; with none it says so and exits 0. It
+    fails on a pin that names a commit or carries a `replace` line. Go is
+    needed only for this hook, which is not in the gate.
+16. **CI** (`ci.yml`, workflow `ci`), on pull requests and pushes to `main`
+    and `program/**`, weekly and on demand: jobs `gate` (Linux: `cargo xtask
+    gate`), `test` (`cargo test --workspace --locked` on ubuntu x86_64,
+    ubuntu arm64, macOS and Windows), `conformance` (the hook), the weekly
+    `check-pins --online`, and `ci-ok`, which needs all of them and passes
+    when each succeeded or was skipped. Hardening: workflow-level
+    `permissions: contents: read` and no job adds any; every action pinned by
+    full commit SHA, its version in a comment; no `pull_request_target`; no
+    secret used; `persist-credentials: false` on every checkout; caches
+    written only by pushes to a trunk, restored by pull requests; a timeout
+    on every job; concurrency cancelling superseded PR runs. `flow18.yml` and
+    `.entire/` are removed; no ruleset changes (ci-ok is already the one
+    required check).
+17. **Public documents.** README: what the relay is, that it holds no relay
+    behaviour yet, how to build and run the gate, links to BuildWarden and
+    the umbrella. CONTRIBUTING: setup (rustup, the pins, Go for the hook),
+    `cargo xtask gate`, the invariants, the PR flow on `program/componentization`,
+    licensing under Apache-2.0. SECURITY.md: buildwarden's reporting route and
+    timeline, scoped to the relay. CODE_OF_CONDUCT (asked, q1.3). AGENTS.md: a
+    map in the form of the other repositories' — where the standards are
+    (buildwarden's `docs/development/`, GLOBAL- and RELAY- rules, until M6
+    moves them), `docs/invariants.md`, the profile, the loop's LOOP.md — and
+    CLAUDE.md importing it. `docs/invariants.md`: each relay invariant and the
+    check that enforces it. LICENSE and NOTICE unchanged.
+18. **The umbrella's M1 row** (`docs/program/componentization.md`, Track R)
+    becomes: "Workspace (relay-core, relay-native, relay-hermit, xtask), the
+    relay's invariants enforced, hardened CI, a loop profile and a conformance
+    hook. Reproducible image tooling moves to the milestone that first builds
+    a real image, following seam 8. The repository went public on
+    2026-12-02." The file is in `buildwarden/buildwarden-ai-workflow`, which
+    the item does not name (asked, q1.1).
+
+## How it works
+
+**buildwarden-relay**, branch `feat/m1-relay-foundation` to
+`program/componentization`: the workspace and its crates, the lint and deny
+configuration, pins.toml, xtask (`gate`, `check-pins`, `lint-sources`,
+`conformance`), the lint fixtures, the conformance pins, `ci.yml`, the profile,
+the documents; `.entire/`, `flow18.yml`, the root `src/` and package removed.
+
+A contributor or the loop runs `cargo xtask gate` at the root; CI runs the same
+gate plus the other platforms' tests and the hook; `ci-ok` sums it.
+
+**The umbrella** (asked, q1.1): the one-row change of decision 18.
+
+**Merge order**: the relay PR first, then the umbrella's; then Jeff's
+config.yaml edit (decision 14).
+
+## What a user sees
+
+None. The relay binaries are stubs with no flags and no output; xtask and the
+profile are contributor tooling.
+
+## Defaults and fallbacks
+
+- `cargo xtask conformance` with no target file: prints that there is no
+  target in `conformance/targets/` and exits 0. This is the hook's inactive
+  state until M2 adds a target.
+- The gate's missing tool: no fallback; it fails naming the install command.
+- The root `rust-toolchain.toml` selects the host stable for every cargo
+  command at the root; the Hermit channel is used only through xtask.
+- The profile lists no surface paths and no platform gate: `wf` reports that
+  only an agent's word raises `surface` for the relay.
+
+## Security
+
+The item puts the relay's invariants into the build: no `unsafe`, no
+filesystem or process API in relay code, dependencies only from crates.io,
+locked, licence- and ban-checked. Nothing is relaxed; with no relay code there
+is nothing to exempt. CI runs untrusted PR code with a read-only token, no
+secret, no persisted credential and actions pinned by commit; a PR cannot
+write a cache a trunk run restores. Removing `flow18.yml` follows Jeff's
+decision, with its required check already removed from the rulesets. The
+profile makes the crates and everything that enforces the invariants raise
+`security`, so a later relaxation reaches Jeff.
+
+## Tests
+
+- **Use case 1, the gate catches each invariant**: one lint-fixture case per
+  forbidden thing, each run in CI and required to fail with its own lint:
+  `unsafe`; a `std::fs` read; `std::process::Command`; a `tokio::fs` path
+  (source scan); `unwrap`; `#![feature]` in relay-core; a std API stabilized
+  after 1.94 (`incompatible_msrv`); syntax stabilized after 1.94 (the Hermit
+  channel build); a banned crate, a git source and a disallowed licence
+  (`cargo deny` on a fixture manifest with the real `deny.toml`); a
+  `rust-toolchain.toml` that disagrees with pins.toml (`check-pins`). The
+  clean workspace passes `cargo xtask gate`.
+- **Use case 2, the loop runs it**: the profile parses with `wf`'s profile
+  reader and its trunk check, and its fast gate exits 0 at the branch head;
+  the builder records both in the note. After Jeff's config.yaml edit, the
+  next relay item's build mark is the live proof.
+- **Use case 3, the hook**: `cargo xtask conformance` builds all five pinned
+  commands and reports no target; a pin module given a pseudo-version or a
+  `replace` line fails it.
+- **Use case 4, the documents**: review reads them; no template text, AWS
+  address or broken relative link remains.
+- No host is named; there is no native case.

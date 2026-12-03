@@ -30,3 +30,22 @@ first real image. Scoped with Jeff on 2026-12-02. Prior art: the old loop's desi
   with it (no image tooling, going public done).
 - 2026-12-02: naming the relay's profile in `config.yaml` is to be a step of this item,
   not left to after the merge.
+
+## Decided without Jeff
+
+- Hermit's pinned nightly is `nightly-2026-02-01`, the one `hermit-rs`'s carried tag
+  `hermit-0.13.2-bw.1` pins, so `rust-version` is 1.94: the trunk's `nightly-2026-11-04`
+  came from the fork's `main`, which mirrors upstream and carries nothing of ours.
+- relay-hermit gets no `hermit` dependency in M1: linking the kernel fork is image work,
+  left to the first image by the brief; M1 checks it for both Hermit targets.
+- The crates are empty stubs with no output, so "What a user sees" is none; xtask and the
+  profile are contributor tooling, not a user surface.
+- One gate, `cargo xtask gate`, is both the profile's fast gate and CI's; a missing tool
+  fails it with the install command rather than skipping a step.
+- The profile sits at the relay's root as `loop-profile.yaml`; its security trigger covers,
+  beside `crates/`, everything that enforces the invariants (xtask, manifests, lock file,
+  pins, clippy and deny configuration, workflows, SECURITY.md), so relaxing one reaches Jeff.
+- The conformance hook pins the five suites buildwarden runs against its relay, at
+  `v0.1.0`, in Go pin modules shaped like buildwarden's `tools/conformance/`.
+- LICENSE and NOTICE stay as they are: the brief does not name them, and buildwarden's
+  NOTICE is the same.
