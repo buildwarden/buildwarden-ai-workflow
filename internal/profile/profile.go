@@ -34,9 +34,6 @@ type Profile struct {
 	ToolchainCheck []string `yaml:"toolchain_check"`
 	Native         Native   `yaml:"native"`
 	Triggers       Triggers `yaml:"triggers"`
-	// Old holds the old loop's keys, accepted and unread while a trunk's
-	// copy of the product's file still has them (DESIGN.md, "Provisional").
-	Old Old `yaml:",inline"`
 }
 
 // PlatformGate is the profile's platform_gate key: Command is run once more
@@ -70,17 +67,6 @@ type Triggers struct {
 func (t Triggers) Paths() map[string][]string {
 	return map[string][]string{"seam": t.Seam, "security": t.Security,
 		"surface": t.Surface}
-}
-
-// Old is the old loop's seven profile keys. Nothing reads them.
-type Old struct {
-	Component     any `yaml:"component"`
-	Branch        any `yaml:"branch"`
-	Designs       any `yaml:"designs"`
-	Impact        any `yaml:"impact"`
-	ReferenceDocs any `yaml:"reference_docs"`
-	Rules         any `yaml:"rules"`
-	Areas         any `yaml:"areas"`
 }
 
 // Parse reads a profile file. name is what an error names: the file's path
