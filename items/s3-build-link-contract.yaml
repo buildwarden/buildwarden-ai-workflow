@@ -1,3 +1,13 @@
 item: s3-build-link-contract
 title: 'S3: the build-link contract and its suite, with each driver declaring its class'
+kind: scoped
 priority: 3
+brief:
+  problem: 'The build-link guarantee (Decision 10: from the build only the relay answers; the host, other builds and the internet do not; nothing from an earlier build is visible) is BuildWarden''s core isolation boundary, and no contract states it: the driver contract lists it as seam 7, not yet written, and DRV-46 defers isolation to a suite that does not exist. Each driver''s isolation rests on unwritten assumptions. Before drivers are extracted and released on their own (K3, K4), the boundary every driver must keep, and what each must prove about it, has to be defined.'
+work:
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/s3-build-link-contract
+  - repository: buildwarden/buildwarden-ai-workflow
+    trunk: main
+    branch: feat/s3-build-link-contract
