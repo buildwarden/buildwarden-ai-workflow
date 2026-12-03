@@ -6,7 +6,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 | Item | Priority | State | Owed |
 |---|---|---|---|
-| m1-relay-foundation | 1 | needs-jeff | design (cloud, waits for q1) |
+| m1-relay-foundation | 1 | unknown | see Notes |
+| relay-loop-profile | 1 | queued | build (cloud) |
 | program-land | 2 | held |  |
 | s2-truststore-endpoints | 2 | idea |  |
 | prebuilt-artifacts | 3 | held |  |
@@ -20,10 +21,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-exit-code-unreadable | 9 | held |  |
 
 2 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- m1-relay-foundation: q1 (blocks design): The design is complete apart from three details; each is marked (asked) in it. 1. The umbrella's M1 row is in buildwarden-ai-workflow (docs/program/componentization.md, on main), but the item's work names buildwarden/buildwarden, where I found nothing M1 changes. Will you replace that work entry with buildwarden/buildwarden-ai-workflow (trunk main, branch feat/m1-relay-foundation)? Cost: none beyond the edit; the umbrella PR touches docs/ there, an authority path, so it raises security, which this item raises anyway. 2. wf reads a repository's profile at its first trunk in config.yaml for native sessions and checks the profile's trunk equals it; the relay's main will not have the profile until the program lands, so naming it with main first fails every native session on both machines (both list the relay). After the relay PR merges, will you list program/componentization first for the relay and add profile: loop-profile.yaml, with the profile saying trunk: program/componentization? Cost: new relay items default to the program trunk, where relay work goes anyway; both flip back when the program lands. 3. Which code of conduct should CODE_OF_CONDUCT.md be? Recommended: the Contributor Covenant 2.1, reports to the address SECURITY.md gives (cost: one more document to keep). Other: keep the Amazon Open Source Code of Conduct, in line with NOTICE, which stays Amazon's as in buildwarden (cost: none, but it is the template text the brief calls not real).
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -42,3 +39,4 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 ## Notes
 
 - config.yaml names no profile for buildwarden/buildwarden-relay, so no gate runs there and no changed path raises a design review
+- item m1-relay-foundation: no clone of buildwarden/buildwarden-ai-workflow: run git clone https://github.com/buildwarden/buildwarden-ai-workflow.git .dev/checkouts/buildwarden/buildwarden-ai-workflow
