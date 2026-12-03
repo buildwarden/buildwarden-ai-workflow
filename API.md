@@ -133,10 +133,10 @@ type Released struct { Item, Step, By string }; type CommitError struct { Code i
 
 ```go
 package profile // imports nothing
-type Profile struct { // Version must be 1. Old declares the seven old keys DESIGN.md names, so accepted, and unread
+type Profile struct { // Version must be 1; an unknown key is refused
 	Version int `yaml:"version"`; Trunk string `yaml:"trunk"`; FastGate [][]string `yaml:"fast_gate"`
 	PlatformGate PlatformGate `yaml:"platform_gate"`; ToolchainCheck []string `yaml:"toolchain_check"`
-	Native Native `yaml:"native"`; Triggers Triggers `yaml:"triggers"`; Old Old `yaml:",inline"` }
+	Native Native `yaml:"native"`; Triggers Triggers `yaml:"triggers"` }
 type Native struct { Prepare, Check map[string][][]string; Unaffected map[string][]string } // yaml: prepare, check, unaffected
 type Triggers struct { Seam, Security, Surface []string }; type PlatformGate struct { GOOS, Command []string } // yaml: lower case
 func Parse(name string, data []byte) (*Profile, error); func (p *Profile) CheckTrunk(name, firstTrunk string) error

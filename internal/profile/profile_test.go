@@ -47,21 +47,15 @@ func TestParse(t *testing.T) {
 	}
 }
 
-// TestParseOldKeys: the old loop's seven keys are accepted, whatever they
-// hold, so a trunk's copy of the product's file that still has them reads
-// (DESIGN.md, "Provisional"); any other unknown key is refused.
-func TestParseOldKeys(t *testing.T) {
-	old := "version: 1\ncomponent: buildwarden\nbranch: feat/<slug>\n" +
-		"designs: {dir: docs/design, template: docs/design/TEMPLATE.md}\n" +
-		"impact: {keys: [a], values: {a: [b]}}\nreference_docs: {implement: [x]}\n" +
-		"rules: {dir: docs/development, rule_jobs: lint}\nareas: {edges: [x]}\n"
-	p := parse(t, old)
-	if p.FastGate != nil || p.Native.Unaffected != nil {
-		t.Errorf("an old key was read into a new one: %+v", p)
-	}
-	_, err := Parse("p.yaml", []byte("version: 1\nfast_gates: []\n"))
-	if err == nil || !strings.Contains(err.Error(), "fast_gates") {
-		t.Errorf("an unknown key: %v, want it refused by name", err)
+// TestParseUnknownKeys: a key this format does not have is refused by name,
+// the old loop's seven among them.
+func TestParseUnknownKeys(t *testing.T) {
+	for _, key := range []string{"fast_gates", "component", "branch", "designs",
+		"impact", "reference_docs", "rules", "areas"} {
+		_, err := Parse("p.yaml", []byte("version: 1\n"+key+": x\n"))
+		if err == nil || !strings.Contains(err.Error(), key) {
+			t.Errorf("%s: %v, want it refused by name", key, err)
+		}
 	}
 }
 

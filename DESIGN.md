@@ -239,10 +239,8 @@ triggers:                     # the paths whose change requires Jeff's final des
   surface: [cmd/warden/, docs/book/src/guide/]
 ```
 
-A path entry ending in `/` matches everything under it; any other matches that file. The old
-loop's keys (`component`, `branch`, `designs`, `impact`, `reference_docs`, `rules`, `areas`) are
-accepted and ignored while a trunk's copy still has them ("Provisional"); any other unknown key is
-refused.
+A path entry ending in `/` matches everything under it; any other matches that file. An unknown
+key is refused.
 
 ## Where things live, and how a session starts
 
@@ -313,10 +311,6 @@ program cuts (`LOOP.md`, "Program items"). He has not confirmed these, each one 
   keeps `red_main` and clears `over`; that a fix bypassed scoping is `wf status`'s line, which
   publish copies, and not the note's.
 - `-worker jeff` is taken on trust, as `human` was: unattended agents are told never to use it.
-- The old loop's seven profile keys are still accepted. `wf` reads a profile at the item's trunk,
-  and on 2026-12-02 `program/componentization` of `buildwarden/buildwarden` had not received
-  `main`'s profile, so its copy still has them: a parser that refused them would fail every program
-  item there. They go, with `profile.Old`, once that trunk has `main` merged in.
 
 ## Not carried over
 
