@@ -11,3 +11,7 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/m1-relay-foundation
+leases:
+  - step: design
+    by: jeff
+    until: 2026-12-03T03:31:26Z
