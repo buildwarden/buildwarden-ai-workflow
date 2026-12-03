@@ -1,0 +1,3 @@
+item: m5-truststore-endpoints
+title: 'M5: truststore endpoints, JKS and PKCS12, specified in buildwarden-specs first and served by the Rust relay from relay-core, unrecorded, with keytool integration tests (absorbs S2)'
+priority: 6
