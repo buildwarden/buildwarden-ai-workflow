@@ -5,16 +5,16 @@ priority: 1
 brief:
   problem: 'buildwarden-relay''s program trunk is an empty single package on one nightly, with CI that runs fmt, build and test. Nothing enforces the relay''s invariants: no unsafe, no filesystem or process access, pinned and allowed dependencies only, nothing newer than Hermit can compile. It has no profile, so the loop runs no gate on relay items. Its README, CONTRIBUTING and CODE_OF_CONDUCT are still the template, and the dropped session recording''s files remain. M2 writes the first real relay code and needs all of this in place first.'
   use_cases:
-    - 'An agent building an M2 item runs the relay''s fast gate, which fails on unsafe, filesystem or process use, an unpinned or banned dependency, or an API too new for Hermit, before review.'
-    - 'wf mark build runs that gate on every relay item; paths in the relay''s crates raise a security trigger, and conformance pins or targets a seam trigger.'
-    - 'M2 points the conformance hook at a target and runs S1''s released per-seam suites against it.'
-    - 'A visitor to the public repository reads a real README, CONTRIBUTING, SECURITY and AGENTS.md.'
+    - An agent building an M2 item runs the relay's fast gate, which fails on unsafe, filesystem or process use, an unpinned or banned dependency, or an API too new for Hermit, before review.
+    - wf mark build runs that gate on every relay item; paths in the relay's crates raise a security trigger, and conformance pins or targets a seam trigger.
+    - M2 points the conformance hook at a target and runs S1's released per-seam suites against it.
+    - A visitor to the public repository reads a real README, CONTRIBUTING, SECURITY and AGENTS.md.
   out_of_scope:
     - 'The builder container, the hermit-kernel fork commit, reproducible image builds, a stub release and VZ boots: the milestone that first builds a real image (M2 or M3) does them, following seam 8.'
-    - 'Any relay behaviour.'
-    - 'cargo vet.'
+    - Any relay behaviour.
+    - cargo vet.
     - 'Going public: done (Jeff, 2026-12-02).'
-    - 'The Entire leftovers in other repositories.'
+    - The Entire leftovers in other repositories.
   approach: 'A workspace replaces the root package: relay-core (a library holding the relay''s logic), relay-native (the relay binary, on stable), relay-hermit (the unikernel entry, on Hermit''s pinned nightly) and xtask. Lints and the no-filesystem/no-process ban are enforced by clippy configuration, a source scan and cargo-deny; pins.toml holds the toolchains and fork commits, with a check. relay-core stays Hermit-compatible: rust-version at the nightly''s version with incompatible_msrv, no feature gates in the core, and CI builds the core on stable and for both Hermit targets on the nightly. CI is hardened, with ci-ok the one required check. A loop profile (fast gate, triggers), AGENTS.md, and a conformance hook inactive until M2 has a target. README, CONTRIBUTING, SECURITY and CODE_OF_CONDUCT made real; .entire/ and flow18.yml removed; the umbrella''s M1 row amended to match.'
   alternatives:
     - 'The old M1 in full: it builds image tooling before there is an image, and seam 8 has since made shapes optional additions.'
@@ -29,5 +29,5 @@ work:
     branch: feat/m1-relay-foundation
 leases:
   - step: design
-    by: jeff
-    until: 2026-12-03T03:31:26Z
+    by: cloud/20261203T105623Z
+    until: 2026-12-03T12:56:36Z
