@@ -1,9 +1,24 @@
 item: s3-build-link-contract
-title: 'S3: the build-link contract and its suite, with each driver declaring its class'
+title: 'S3: the build-link guarantee defined in the driver contract, the boundary every driver keeps and proves'
 kind: scoped
 priority: 3
 brief:
   problem: 'The build-link guarantee (Decision 10: from the build only the relay answers; the host, other builds and the internet do not; nothing from an earlier build is visible) is BuildWarden''s core isolation boundary, and no contract states it: the driver contract lists it as seam 7, not yet written, and DRV-46 defers isolation to a suite that does not exist. Each driver''s isolation rests on unwritten assumptions. Before drivers are extracted and released on their own (K3, K4), the boundary every driver must keep, and what each must prove about it, has to be defined.'
+  use_cases:
+    - 'A driver author reads in the driver contract exactly what isolation their driver must give the build, how to declare its class, and what its own validation must prove.'
+    - 'Each driver''s own item (one per driver, scoped separately) has a definition to enforce and test against, in parallel, with that driver''s own design choices.'
+    - 'An operator or reviewer can tell from the contract what a by-construction and a by-configuration driver each promise.'
+    - 'K3 and K4 extract a driver against a contract that states the boundary it carries.'
+  out_of_scope:
+    - 'Each driver''s isolation tests and any change to how it enforces the boundary: one scoped item per driver, since each may need its own designed element; a hole one finds is that driver''s to fix.'
+    - 'A separate seam 7 specification, a central suite, or a shared probe in the kit.'
+    - 'Recording a driver''s class in the ledger.'
+    - 'Making the VM drivers binaries (K2).'
+  approach: 'The driver contract (specs/driver-contract/v1.md) gains DRV requirements: the guarantee; the two classes and how a driver declares its class; what a by-configuration driver checks before each build; and what each driver''s own native validation must prove, stated in terms of the guarantee, not of any driver''s primitives. Its seam 7 row and DRV-46''s note point to them. The umbrella (docs/program/componentization.md in buildwarden-ai-workflow) has its seam 7 row, S3 row and Decision 10 amended to match.'
+  alternatives:
+    - 'A separate seam 7 specification with a central suite orchestrating drivers over the driver contract: each driver enforces the guarantee with its own system''s primitives.'
+    - 'A shared probe in the kit: what "the host" and "another build" mean differs per driver, so a shared probe would encode one driver''s idea.'
+    - 'S3 also writing every driver''s tests: one item open until five hosts pass, when each driver''s enforcement may need its own design, in parallel.'
 work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
