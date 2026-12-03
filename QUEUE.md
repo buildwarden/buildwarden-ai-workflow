@@ -6,8 +6,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 | Item | Priority | State | Owed |
 |---|---|---|---|
-| m1-relay-foundation | 1 | unknown | see Notes |
-| relay-loop-profile | 1 | queued | build (cloud) |
+| m1-relay-foundation | 1 | working | design (cloud, waits for relay-loop-profile) |
+| relay-loop-profile | 1 | pr-ready | merge (machine:windows-desktop) |
 | program-land | 2 | held |  |
 | s2-truststore-endpoints | 2 | idea |  |
 | prebuilt-artifacts | 3 | held |  |
@@ -39,4 +39,4 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 ## Notes
 
 - config.yaml names no profile for buildwarden/buildwarden-relay, so no gate runs there and no changed path raises a design review
-- item m1-relay-foundation: no clone of buildwarden/buildwarden-ai-workflow: run git clone https://github.com/buildwarden/buildwarden-ai-workflow.git .dev/checkouts/buildwarden/buildwarden-ai-workflow
+- the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
