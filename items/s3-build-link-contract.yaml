@@ -26,6 +26,20 @@ work:
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
     branch: feat/s3-build-link-contract
+questions:
+  - id: q1
+    text: |-
+      Two questions; the rest of the design is written (decisions 7 and 12 hold the recommendations, marked asked).
+      1. The per-build check (DRV-82, decision 7): must a by-configuration driver check, at every build and with the build's own privileges, every part the guarantee rests on, and refuse the build when it cannot check one? Found: the umbrella leaves 'what firecracker's unprivileged preflight can check' to S3; today its doctor checks the host rules as root only. Depends on it: DRV-82's text, and what build-link-firecracker must build.
+      2. Outside the contract: does S3 also make the one-sentence edits the umbrella assigns it, namely BOOT-01 (bootstrap.md) points to the guarantee and to each driver's declared class, GLOBAL-08's driver-contract bullet names it, and the book's seams page says seam 7 is in the driver contract? The brief's approach names only the contract and the umbrella. Each driver's mapping row gets its class from that driver's own item either way.
+    options:
+      - '1a (recommended): yes, a part that cannot be checked refuses the build. Costs: firecracker may need a new way to check its host rules before it conforms.'
+      - '1b: no, the driver checks what it can at each build and documents what it does not and how the operator checks it (doctor as root). Costs: the guarantee then rests partly on the operator, and drift after setup goes unseen until a build leaks.'
+      - '2a (recommended): yes, the three sentences, in the buildwarden PR. Costs: two rule edits for your review in this item.'
+      - '2b: no, contract and umbrella only; the umbrella''s BOOT-01 comparison row is amended to name no item. Costs: BOOT-01 and the seams page say nothing of seam 7 until someone takes it up.'
+    blocks: design
+    by: cloud/20261203T190817Z
+    asked_at: 2026-12-03T19:14:41Z
 leases:
   - step: design
     by: cloud/20261203T190817Z
