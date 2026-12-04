@@ -14,7 +14,17 @@
    ci-ok the one required check. A loop profile (fast gate, triggers),
    AGENTS.md, and a conformance hook inactive until M2 has a target. README,
    CONTRIBUTING, SECURITY and CODE_OF_CONDUCT made real; .entire/ and
-   flow18.yml removed; the umbrella's M1 row amended to match.
+   flow18.yml removed; the umbrella's M1 row amended to match. The same
+   umbrella edit (docs/program/componentization.md in buildwarden-ai-workflow)
+   also carries the program changes decided on 2026-12-03: the principle that
+   a change to the component model may ride the refactor without a parity
+   step in the Go code, provided its design shows plainly that it does not
+   meaningfully alter a security boundary; S2 folded into M5 (the truststore
+   specified first, then served by the Rust relay from relay-core,
+   unrecorded, with keytool integration tests; the Go relay never serves it),
+   with the S2 and M5 rows, the wave table and Decision 9 to match; the
+   executor's jks.go removed with the Go relay's retirement at the end of M6;
+   and the Gains line that said the truststore bytes are recorded removed.
 2. **Hermit's pinned nightly is the one the carried fork pins.** The unikernel
    builds against `buildwarden/hermit-rs` at tag `hermit-0.13.2-bw.1` (commit
    `d73a481110ed6b3e8d233654fabf4cb77266eade`, branch `bw/hermit-0.13.2`),
@@ -104,26 +114,26 @@
 13. **The profile is `loop-profile.yaml` at the relay's root**:
     ```yaml
     version: 1
-    trunk: program/componentization   # (asked, q1.2)
+    trunk: program/componentization
     fast_gate:
       - [cargo, xtask, gate]
     toolchain_check: [cargo, --version]
     triggers:
       seam: [conformance/]
       security: [crates/, xtask/, Cargo.toml, Cargo.lock, rust-toolchain.toml,
-                 pins.toml, clippy.toml, deny.toml, .github/workflows/, SECURITY.md]
+                 pins.toml, clippy.toml, deny.toml, .github/, SECURITY.md,
+                 loop-profile.yaml]
     ```
+    It replaces the file `relay-loop-profile` put there; the trunk stays
+    `program/componentization` until the program lands (Jeff, q1).
     No platform gate (it is Go's), no native hosts, no surface paths. Why:
     the brief's crates → security and conformance → seam; the rest of the
     security list is what enforces the invariants, so relaxing it is a
     posture change.
-14. **config.yaml names the profile as this item's last step, Jeff's** (his
-    edit, since config.yaml is his alone): right after the relay PR merges,
-    `profile: loop-profile.yaml` on the `buildwarden/buildwarden-relay` entry,
-    with its trunks ordered so the profile's `trunk` is the first (asked, q1.2).
-    The PR description says so first. Why: `wf` reads the profile at the
-    trunk, so naming it before the merge fails every relay item and every
-    native session whose machine lists the relay.
+14. **M1 does not touch config.yaml.** Naming the profile is Jeff's edit
+    after `relay-loop-profile`, with `program/componentization` listed first
+    for the relay; `wf` then reads the trunk's copy, which M1's merge
+    replaces. Why: Jeff's decision of 2026-12-03 and q1's 2a.
 15. **The conformance hook mirrors buildwarden's.** `conformance/<directory>/go.mod`
     per pinned suite, requiring that specification's module and naming its
     `bw-conformance-<directory>` command in a `tool` directive, written from
@@ -153,19 +163,47 @@
     the umbrella. CONTRIBUTING: setup (rustup, the pins, Go for the hook),
     `cargo xtask gate`, the invariants, the PR flow on `program/componentization`,
     licensing under Apache-2.0. SECURITY.md: buildwarden's reporting route and
-    timeline, scoped to the relay. CODE_OF_CONDUCT (asked, q1.3). AGENTS.md: a
+    timeline, scoped to the relay. CODE_OF_CONDUCT.md is removed, as
+    buildwarden has none; the relay follows whatever buildwarden decides
+    later (Jeff, q1). AGENTS.md: a
     map in the form of the other repositories' — where the standards are
     (buildwarden's `docs/development/`, GLOBAL- and RELAY- rules, until M6
     moves them), `docs/invariants.md`, the profile, the loop's LOOP.md — and
     CLAUDE.md importing it. `docs/invariants.md`: each relay invariant and the
     check that enforces it. LICENSE and NOTICE unchanged.
-18. **The umbrella's M1 row** (`docs/program/componentization.md`, Track R)
-    becomes: "Workspace (relay-core, relay-native, relay-hermit, xtask), the
-    relay's invariants enforced, hardened CI, a loop profile and a conformance
-    hook. Reproducible image tooling moves to the milestone that first builds
-    a real image, following seam 8. The repository went public on
-    2026-12-02." The file is in `buildwarden/buildwarden-ai-workflow`, which
-    the item does not name (asked, q1.1).
+18. **The umbrella's M1 row** (`docs/program/componentization.md` in
+    `buildwarden/buildwarden-ai-workflow`, Track R) becomes: "Workspace
+    (relay-core, relay-native, relay-hermit, xtask), the relay's invariants
+    enforced, hardened CI, a loop profile and a conformance hook.
+    Reproducible image tooling moves to the milestone that first builds a
+    real image, following seam 8. The repository went public on
+    2026-12-02."
+19. **The umbrella carries the program changes of 2026-12-03**, in place, in
+    the style of its earlier amendments:
+    - a Decision 20, introduced as Jeff's of 2026-12-03: a change to the
+      component model may ride the refactor without a parity step in the Go
+      code, provided its design shows plainly that it does not meaningfully
+      alter a security boundary;
+    - Decision 9: the relay serves JKS and PKCS12 from relay-core, unrecorded
+      like `/ca.pem`; the Go relay never serves them; the executor writes
+      `certs.jks` until the Go relay is retired at the end of M6; marked
+      *Amended 2026-12-03 (`m1-relay-foundation`)* with Jeff's reason;
+    - the S2 row says it is folded into M5; the M5 row: the truststore
+      endpoints (JKS and PKCS12) specified first in buildwarden-specs, then
+      served by relay-core, unrecorded, with keytool integration tests; the
+      M6 row adds that `cmd/warden-io/jks.go` goes with the Go relay;
+    - the wave table: S2 leaves wave 2;
+    - the Gains bullet saying the truststore bytes are recorded goes, and so
+      do what follows from it: the Costs bullet "The record gains the
+      truststore bytes", and in the Security note's TEST-08 paragraph the
+      ledger recording them (it checks they are not recorded);
+    - S2 named as the item elsewhere (the GLOBAL-08 and BOOT-05 rows of the
+      rule-change table, the BOOT-05 row of the Bootstrap comparison, the
+      Security note's truststore bullet) becomes M5;
+    - an **Amendments** entry, "2026-12-03, by `m1-relay-foundation`",
+      listing what was amended in place, the prior wording being in git
+      history. The Archive summary is a record and is not amended.
+    Why: the brief; the decisions are in `m5-truststore-endpoints.md`.
 
 ## How it works
 
@@ -178,10 +216,11 @@ the documents; `.entire/`, `flow18.yml`, the root `src/` and package removed.
 A contributor or the loop runs `cargo xtask gate` at the root; CI runs the same
 gate plus the other platforms' tests and the hook; `ci-ok` sums it.
 
-**The umbrella** (asked, q1.1): the one-row change of decision 18.
+**buildwarden-ai-workflow**, branch `feat/m1-relay-foundation` to `main`:
+`docs/program/componentization.md` only, by decisions 18 and 19.
 
-**Merge order**: the relay PR first, then the umbrella's; then Jeff's
-config.yaml edit (decision 14).
+**Merge order**: the relay PR first, then the umbrella's, so the umbrella
+never describes an M1 that has not landed.
 
 ## What a user sees
 
@@ -211,6 +250,11 @@ decision, with its required check already removed from the rulesets. The
 profile makes the crates and everything that enforces the invariants raise
 `security`, so a later relaxation reaches Jeff.
 
+The umbrella edit changes no code. It records Jeff's truststore decisions:
+the keystores are public data derived only from the CA certificate the relay
+already serves unrecorded, so serving them unrecorded from relay-core alters
+no boundary; the Go relay's and executor's posture is unchanged until M6.
+
 ## Tests
 
 - **Use case 1, the gate catches each invariant**: one lint-fixture case per
@@ -231,4 +275,8 @@ profile makes the crates and everything that enforces the invariants raise
   `replace` line fails it.
 - **Use case 4, the documents**: review reads them; no template text, AWS
   address or broken relative link remains.
+- **The umbrella**: buildwarden-ai-workflow's fast gate (`make test`,
+  `make lint`) passes; review checks each place of decision 19 against
+  `m5-truststore-endpoints.md` and that no sentence still says the
+  truststore is recorded or served by the Go relay, or names S2 as live.
 - No host is named; there is no native case.

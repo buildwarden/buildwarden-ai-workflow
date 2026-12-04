@@ -34,6 +34,19 @@ first real image. Scoped with Jeff on 2026-12-02. Prior art: the old loop's desi
   for its workspace; wf reads the trunk's copy, so `config.yaml` is not touched again.
   (`config.yaml` cannot name a profile its trunk does not have yet, and is Jeff's edit
   alone, so it cannot be a step of this item.)
+- 2026-12-03, q1 (asked by the tick's design): 1a, the umbrella's M1 row is in
+  `docs/program/componentization.md` of buildwarden-ai-workflow, so that repository on
+  `main` replaces buildwarden/buildwarden in the work; 2a, the relay's profile says
+  `trunk: program/componentization` and `config.yaml` lists that trunk first for the relay
+  when the profile is named (`relay-loop-profile` corrected to match); 3c, no
+  CODE_OF_CONDUCT file, as in buildwarden, mirroring whatever the main repository decides
+  later. Also agreed: the Hermit nightly is the carried fork's `nightly-2026-02-01`
+  (tag `hermit-0.13.2-bw.1`), `rust-version` 1.94.
+- 2026-12-03: M1's umbrella edit also carries the program changes of 2026-12-03 (the
+  principle that a component-model change may ride the refactor when its design shows it
+  does not meaningfully alter a security boundary; S2 folded into M5; `jks.go` removed
+  at the Go relay's retirement; the Gains line on recording the truststore removed). The
+  brief's approach says so; see `m5-truststore-endpoints.md` for the decisions themselves.
 
 ## Decided without Jeff
 
@@ -53,16 +66,14 @@ first real image. Scoped with Jeff on 2026-12-02. Prior art: the old loop's desi
   `v0.1.0`, in Go pin modules shaped like buildwarden's `tools/conformance/`.
 - LICENSE and NOTICE stay as they are: the brief does not name them, and buildwarden's
   NOTICE is the same.
-- 2026-12-03, q1 (asked by the tick's design): 1a, the umbrella's M1 row is in
-  `docs/program/componentization.md` of buildwarden-ai-workflow, so that repository on
-  `main` replaces buildwarden/buildwarden in the work; 2a, the relay's profile says
-  `trunk: program/componentization` and `config.yaml` lists that trunk first for the relay
-  when the profile is named (`relay-loop-profile` corrected to match); 3c, no
-  CODE_OF_CONDUCT file, as in buildwarden, mirroring whatever the main repository decides
-  later. Also agreed: the Hermit nightly is the carried fork's `nightly-2026-02-01`
-  (tag `hermit-0.13.2-bw.1`), `rust-version` 1.94.
-- 2026-12-03: M1's umbrella edit also carries the program changes of 2026-12-03 (the
-  principle that a component-model change may ride the refactor when its design shows it
-  does not meaningfully alter a security boundary; S2 folded into M5; `jks.go` removed
-  at the Go relay's retirement; the Gains line on recording the truststore removed). The
-  brief's approach says so; see `m5-truststore-endpoints.md` for the decisions themselves.
+- The umbrella's follow-on edits: where the 2026-12-03 changes make another sentence
+  untrue (the Costs line on recording the truststore, the TEST-08 paragraph, S2 named as
+  the item in the rule-change, Bootstrap and Security tables), it is amended too, as
+  earlier amendments did; the Archive summary, a record, is not.
+- The relay's profile keeps `loop-profile.yaml` and the whole of `.github/` under
+  `security`, as `relay-loop-profile` had them, so relaxing the profile reaches Jeff.
+
+## Merge order
+
+1. buildwarden/buildwarden-relay, `feat/m1-relay-foundation` into `program/componentization`.
+2. buildwarden/buildwarden-ai-workflow, `feat/m1-relay-foundation` into `main` (the umbrella).
