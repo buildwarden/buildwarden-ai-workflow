@@ -43,6 +43,7 @@ questions:
     asked_at: 2026-12-03T11:03:22Z
     answer: '1a, 2a, 3c (Jeff, 2026-12-03: ''I agree with those findings''). 1a: the umbrella''s entry is buildwarden/buildwarden-ai-workflow on main, in place of buildwarden/buildwarden. 2a: when the profile is named, program/componentization goes first in the relay''s trunks in config.yaml and the profile says trunk: program/componentization; both flip back when the program lands. 3c: no CODE_OF_CONDUCT file, as in buildwarden itself; the relay mirrors whatever the main repository decides later. Also agreed: decision 2, the Hermit nightly is the carried fork''s nightly-2026-02-01, rust-version 1.94.'
     answered_at: 2026-12-03T18:29:39Z
+    applied: design
 leases:
   - step: design
     by: cloud/20261203T105623Z
