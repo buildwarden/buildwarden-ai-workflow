@@ -33,3 +33,7 @@ marks:
     by: cloud/20261203T183256Z
     when: 2026-12-03T18:36:13Z
     note: 'full pass at 03cd554: matches the brief; one note finding (f1)'
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261204T001003Z
+    until: 2026-12-04T02:10:26Z
