@@ -33,7 +33,10 @@ marks:
     by: cloud/20261203T183256Z
     when: 2026-12-03T18:36:13Z
     note: 'full pass at 03cd554: matches the brief; one note finding (f1)'
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 03cd5541a712a690407fc4f421f9d587f738aa28
     by: machine:windows-desktop/windows-desktop.20261204T001003Z
-    until: 2026-12-04T02:10:26Z
+    when: 2026-12-04T00:10:34Z
+    note: merged as buildwarden/buildwarden-relay b951680fbb0178400786da090a45466b5cbc3977
