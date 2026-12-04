@@ -29,6 +29,19 @@ work:
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
     branch: feat/m1-relay-foundation
+triggers:
+  - kind: security
+    why: relay crates, invariant enforcement, CI workflows, SECURITY.md change; umbrella security note and truststore posture amended under docs/
+    by: cloud/20261204T105709Z
+    raised_at: 2026-12-04T10:59:43Z
+  - kind: seam
+    why: relay gets conformance/ pinning five seam suites at v0.1.0; umbrella moves where the truststore seam is specified (S2 folded into M5)
+    by: cloud/20261204T105709Z
+    raised_at: 2026-12-04T10:59:43Z
+  - kind: departure
+    why: Decision 17 removes CODE_OF_CONDUCT.md though the brief says made real (per q1 3c); Decision 19 edits umbrella text the brief does not name
+    by: cloud/20261204T105709Z
+    raised_at: 2026-12-04T10:59:43Z
 questions:
   - id: q1
     text: 'The design is complete apart from three details; each is marked (asked) in it. 1. The umbrella''s M1 row is in buildwarden-ai-workflow (docs/program/componentization.md, on main), but the item''s work names buildwarden/buildwarden, where I found nothing M1 changes. Will you replace that work entry with buildwarden/buildwarden-ai-workflow (trunk main, branch feat/m1-relay-foundation)? Cost: none beyond the edit; the umbrella PR touches docs/ there, an authority path, so it raises security, which this item raises anyway. 2. wf reads a repository''s profile at its first trunk in config.yaml for native sessions and checks the profile''s trunk equals it; the relay''s main will not have the profile until the program lands, so naming it with main first fails every native session on both machines (both list the relay). After the relay PR merges, will you list program/componentization first for the relay and add profile: loop-profile.yaml, with the profile saying trunk: program/componentization? Cost: new relay items default to the program trunk, where relay work goes anyway; both flip back when the program lands. 3. Which code of conduct should CODE_OF_CONDUCT.md be? Recommended: the Contributor Covenant 2.1, reports to the address SECURITY.md gives (cost: one more document to keep). Other: keep the Amazon Open Source Code of Conduct, in line with NOTICE, which stays Amazon''s as in buildwarden (cost: none, but it is the template text the brief calls not real).'
@@ -44,12 +57,9 @@ questions:
     answer: '1a, 2a, 3c (Jeff, 2026-12-03: ''I agree with those findings''). 1a: the umbrella''s entry is buildwarden/buildwarden-ai-workflow on main, in place of buildwarden/buildwarden. 2a: when the profile is named, program/componentization goes first in the relay''s trunks in config.yaml and the profile says trunk: program/componentization; both flip back when the program lands. 3c: no CODE_OF_CONDUCT file, as in buildwarden itself; the relay mirrors whatever the main repository decides later. Also agreed: decision 2, the Hermit nightly is the carried fork''s nightly-2026-02-01, rust-version 1.94.'
     answered_at: 2026-12-03T18:29:39Z
     applied: design
-leases:
+marks:
   - step: design
-    by: cloud/20261203T105623Z
-    until: 2026-12-03T12:56:36Z
-    released: 2026-12-03T11:03:44Z
-    why: waiting on q1
-  - step: design
+    result: pass
     by: cloud/20261204T105709Z
-    until: 2026-12-04T12:57:26Z
+    when: 2026-12-04T10:59:43Z
+    note: design continued; q1 folded in; umbrella edits listed (Decision 19)
