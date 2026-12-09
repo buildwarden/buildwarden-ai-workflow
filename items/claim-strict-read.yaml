@@ -1,0 +1,3 @@
+item: claim-strict-read
+title: 'relay-claim''s CLAIM-18 and CLAIM-28 let a relay read a claim body leniently: narrow them to a MUST refuse, with suite cases, once the Go relay is retired'
+priority: 19
