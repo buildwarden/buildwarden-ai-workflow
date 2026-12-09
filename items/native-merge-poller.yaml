@@ -121,3 +121,7 @@ marks:
     by: jeff
     when: 2026-12-09T19:01:25Z
     note: 'Jeff, attended sitting 2026-12-09, at acbce15c: the derivation change narrows only when a merge is offered; f6 and f7 stay notes'
+leases:
+  - step: validate/windows-any
+    by: host:windows-any/windows-desktop.attended-20261209T180224Z
+    until: 2026-12-10T15:02:15Z
