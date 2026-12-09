@@ -351,3 +351,7 @@ marks:
     by: cloud/20261209T190322Z
     when: 2026-12-09T19:29:13Z
     note: 'delta at 85b8d68 / 1c27c0b: f3, f5, f6, f7 closed; f1, f2, f4 only partly closed: f15 (r#allow, macro meta, build.rs allow), f16 (CLIPPY_CONF_DIR via build.rs, rustc-wrapper), f17 (lock path packages matched by name); 5 notes'
+leases:
+  - step: build
+    by: cloud/20261209T190322Z
+    until: 2026-12-09T21:29:26Z
