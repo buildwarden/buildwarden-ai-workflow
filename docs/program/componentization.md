@@ -164,7 +164,13 @@ alternatives are the ones weighed in those sessions.
     nowhere). The class is documented with each driver and is not recorded in
     the ledger: a driver may move from one class to the other as its
     environment's features or its implementation change, and the ledger's
-    metadata should not have to change when it does.
+    metadata should not have to change when it does. *Amended 2026-12-09
+    (`s3-build-link-contract`):* the guarantee and its classes are
+    requirements of the driver contract (DRV-79 to DRV-83); each driver
+    proves them in its own native validation, in its own item
+    (`build-link-<driver>`), and there is no build-link suite or shared probe;
+    each such item names the privilege its native tests need, provisioned
+    once on the native machine.
 11. **The relay ships native binaries usable at host level on every supported
     operating system and architecture, as well as unikernel images.** More
     release forms, such as cloud images, may follow. Host mode is built during
@@ -304,7 +310,7 @@ specification and a black-box conformance suite in the specs repository; seam
 | 4 | Ledger format and schemas (`ledger-format`) | Relay and every reader | Yes, `specs/` | Moves to the specs repository at M6, with RELAY-01 to RELAY-08. |
 | 5 | `initialize` contract (`executor-initialize`) | Driver and executor | No | Written down. |
 | 6 | Bootstrap config | `warden`'s session and executor, through the collector and the relay; the driver reports the guest OS | Code only (`bootstrap/`) | Written down. |
-| 7 | Build-link contract | Driver and the isolation guarantee | No | New (Decision 10). One shared suite proves the guarantee on every driver. |
+| 7 | Build-link contract | Driver and the isolation guarantee | No | New (Decision 10): requirements of the driver contract (seam 9); each driver proves them in its own native validation. |
 | 8 | Relay release forms | Relay releases and drivers | No | New: a descriptive release manifest (files, platforms, roles, and digests as information); the native binary per platform, always released, with its launch interface; and what the relay requires of any environment. Prebuilt shapes (an OCI image, VM images, a unikernel) are each a versioned addition once the relay's release outputs them; a driver may instead build the relay's environment around the relay binary, a binary entry the operator lists like a shape. Where a driver's relay comes from and what is checked are the operator's configuration, nothing by default. The list of shapes is open-ended. |
 | 9 | Driver contract | `warden` and a driver binary | The four-method `driver.Driver` | New command contract: how `warden` finds a driver binary, and the required and optional commands it runs on it (describe, the build, cleanup after a dead driver, doctor, setup, images, clean, shell, a driver's own), with driver-owned configuration and the claim endpoint. A Go kit implements it; the relay source is the kit's. |
 | 10 | Loop Contract | The loop and every repository it works in | Draft, outside any repository | Finished against the running loop. |
@@ -327,7 +333,7 @@ no M4.
 |---|---|---|
 | S1 | Create the specs repository. Write seams 1, 2, 3, 5 and 6. Build the conformance harness so it runs against any relay binary or image, and against any collector. Link the book and the specs both ways. Fill `seams` in `tools/tier1/rules.yaml`. | The suites pass against the Go relay and the disk collector. |
 | S2 | Truststore endpoints: the specification, then the Go relay serves JKS and the executor fetches it. | `cmd/warden-io/jks.go` is gone and the keytool comparison runs against the relay. |
-| S3 | The build-link contract and its suite. Each driver declares its class. | The suite passes on every driver. |
+| S3 | The build-link guarantee in the driver contract: the guarantee; the two classes and how a driver declares its class; what a by-configuration driver checks before each build; and what each driver's own native validation must prove. Each driver's own item (`build-link-<driver>`) applies them. | The driver contract states them. |
 | S4 | Mostly absorbed into K1, which settles that `warden` claims at an endpoint the driver reports. What remains: the claim specification's transport section, and a claim endpoint that is not TCP. | A relay reachable only over a non-TCP endpoint is claimed without a driver-side forward. |
 
 **Track K, kit and drivers**
@@ -455,8 +461,9 @@ approved in the design of the item shown (Decision 18).
 - **Host mode on Windows** has no precedent and no driver that would use it
   (a3).
 - **What firecracker's unprivileged per-build preflight can check** of its
-  slot configuration is not yet known; `doctor` checks the rules as root. S3
-  has to settle it for the by-configuration class.
+  slot configuration is settled by DRV-82: the preflight checks what the
+  build can see, and `doctor` as root checks the rest. S3 defines the rule;
+  `build-link-firecracker` applies it.
 - **P1 pauses the loop** while the queue moves.
 - **One person merges in every repository.**
 - **A command contract** has to be kept usable for integrators, and is a second
@@ -484,7 +491,7 @@ Rust relay (M6). What differs by driver:
 
 | Driver | Build-link class | Relay shape a driver may adopt after M6 | Other |
 |---|---|---|---|
-| container | By configuration (a host-owned bridge; S3 decides how the contract's "build VM" wording covers it) | OCI image | |
+| container | By configuration (a host-owned bridge; the driver contract's requirements say "the build environment", which covers it) | OCI image | |
 | qemu | By construction, once it inherits a socket pair in place of the named `vlan.sock` | Unikernel or appliance | Uses `linuxguest` and `winguest` |
 | vz | By construction (socket pair) | Unikernel, in a second VM; host mode stays available | The relay moves from a host process to a VM |
 | hyperv | By construction (a private switch per build) | Appliance | The pilot extraction; uses `winguest` |
@@ -645,19 +652,21 @@ item's own PR changes rules and documentation only.
 - **The unikernel runs on carried forks of Hermit** (Decision 15), including
   an entropy source that refuses to boot without a hardware random device.
 - **The build-link contract** (S3) touches the host-to-environment boundary
-  too. It weakens nothing: it states today's guarantee as behaviour, tests it
-  on every driver, and names which drivers rest on host configuration.
+  too. It weakens nothing: S3 states today's guarantee as requirements of the
+  driver contract (DRV-79 to DRV-83), and each driver's own item proves it in
+  native validation and states which of its configurations rest on host
+  configuration.
 - **Drivers from outside the project** (K1 onward) run with the host user's
   privileges like any driver. `warden` runs whichever binary of that name it
   finds, and records it; it cannot make an integrator's driver safe. The
-  build-link suite and the driver suite are what an integrator runs to show
-  theirs is.
+  driver suite, and the driver's own validation of the build-link guarantee
+  (DRV-83), are what an integrator runs to show theirs is.
 
 **What the TEST-08 suite should exercise:** for S2, that the served keystores
 contain exactly the relay's CA and that the ledger records their bytes; for
-S3, the contract's cases from inside the build on every driver (the relay
-answers; the host, another build and the internet do not; nothing persists
-between builds); for M6, the existing relay cases against each release form.
+S3, the cases the driver contract defines (DRV-83), which each driver's own
+item runs from inside the build (the relay answers; the host, another build
+and the internet do not; nothing persists between builds); for M6, the existing relay cases against each release form.
 
 ## Validation plan
 
@@ -667,7 +676,8 @@ validation and no tier-2 gap.
 
 The program: each seam's conformance suite is the validation of that seam,
 run against the Go relay first and against each Rust release form as it
-appears. The driver suite and the build-link suite validate each driver. Every
+appears. The driver suite, and each driver's own native validation of the
+build-link guarantee (DRV-83), validate each driver. Every
 program item's design states its own tiers and native hosts (FLOW-09); the
 gates in the order table are the points at which a wave's validation must be
 complete.
@@ -742,6 +752,36 @@ Seam 8's row, the M6 row, the Cross-driver table's relay column, and the
 sentences that follow from them were reworded. The wording each had is in
 [`relay-release-forms-spec`](relay-release-forms-spec.md), under **Amendments
 to the umbrella design**.
+
+**2026-12-09, by `s3-build-link-contract` (S3)**, approved in its design
+review. The build-link guarantee became requirements of the driver contract
+(DRV-79 to DRV-83), which each driver proves in its own item, with no
+build-link suite or shared probe. Decision 10 gained a closing sentence and
+lost nothing. Amended in place, with the wording each had:
+
+- Seam 7's row of **The seams**, its change: "New (Decision 10). One shared
+  suite proves the guarantee on every driver."
+- The S3 row: "The build-link contract and its suite. Each driver declares
+  its class.", done when "The suite passes on every driver."
+- The risk on firecracker's preflight: "... of its slot configuration is not
+  yet known; `doctor` checks the rules as root. S3 has to settle it for the
+  by-configuration class."
+- The Cross-driver container row's class: "By configuration (a host-owned
+  bridge; S3 decides how the contract's "build VM" wording covers it)".
+- The **Security note**'s build-link bullet: "It weakens nothing: it states
+  today's guarantee as behaviour, tests it on every driver, and names which
+  drivers rest on host configuration."; its last sentence on drivers from
+  outside the project: "The build-link suite and the driver suite are what an
+  integrator runs to show theirs is."; and the TEST-08 paragraph's S3 part:
+  "for S3, the contract's cases from inside the build on every driver".
+- **Validation plan**: "The driver suite and the build-link suite validate
+  each driver."
+- The **Archive summary**'s bullet on the build-link class: "S3 settles the
+  classes, including Hyper-V's durable slots (**Consolidation**), how the
+  contract's wording covers the container driver, and what firecracker's
+  unprivileged preflight can check."
+
+The **Consolidation** entries stay as reviewed.
 
 ## Consolidation
 
@@ -895,10 +935,13 @@ Implemented and published the same day as a process item (FLOW-03).
     `main` is the specification; S1 writes them as `main` has them at that
     point (see **Consolidation** for what #115 added to the claim).
   - A driver's build-link class is documented with the driver and never
-    recorded in the ledger. S3 settles the classes, including Hyper-V's
-    durable slots (**Consolidation**), how the contract's wording covers the
-    container driver, and what firecracker's unprivileged preflight can
-    check.
+    recorded in the ledger. S3 defines the classes and the checks in the
+    driver contract (DRV-79 to DRV-83), whose wording, "the build
+    environment", covers the container driver; firecracker's unprivileged
+    preflight checks what the build can see, and `doctor` as root checks the
+    rest (DRV-82). Each driver's own item (`build-link-<driver>`) applies
+    them and states its class, Hyper-V's durable slots included
+    (**Consolidation**).
   - There is one queue for work in every repository, on this repository's
     `workflow` branch until P1's last item moves it to the loop repository,
     and an item names the repositories it works in (the Loop Contract,
