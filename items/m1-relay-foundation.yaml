@@ -70,3 +70,7 @@ marks:
     result: pass
     by: jeff
     when: 2026-12-09T17:25:54Z
+leases:
+  - step: build
+    by: cloud/20261209T172755Z
+    until: 2026-12-09T19:27:58Z
