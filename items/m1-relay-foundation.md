@@ -110,8 +110,8 @@ first real image. Scoped with Jeff on 2026-12-02. Prior art: the old loop's desi
   `r#allow` and macro input.
 - Build, f15: the scan also fails on a `cfg`/`cfg_attr` naming `clippy` (not in decision
   8b): such code is compiled into every build but never seen by clippy.
-- Build, f16: `.cargo/config.toml` may hold the `xtask` alias alone (an allowlist, not
-  decision 8's list of keys); any other key can change what rustc or clippy enforces.
+- Build, f16: `.cargo/config.toml` may hold the `xtask` alias alone (an allowlist, where
+  the earlier check named two kinds of key); any other key can change what rustc or clippy enforces.
 - Build, f17: Cargo.lock's path packages are matched to members by name and version,
   which cargo makes unique among path packages.
 
