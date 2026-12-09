@@ -128,6 +128,15 @@ findings:
     found_at:
       buildwarden/buildwarden-ai-workflow: 9c2ee75d6ee3010c5217bed62259102897b7eea6
       buildwarden/buildwarden-relay: 70765eeea2c9311c5604076630f69d850145f0d0
+  - id: f8
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-relay:xtask/src/sources.rs:81
+    text: 'The source scan, built to decision 8b''s scope, misses relay code reached by #[path = "../x.rs"] to a file outside src/, include!() of a non-.rs file, ''extern crate std as s;'' (only use binds names), and paths assembled from macro fragments (std::os::unix::$m::symlink); clippy.toml has no std::os::*::fs entries as a backstop. The panel reproduced each passing. Each is a deliberate evasion that lands under crates/ and raises security. Cheap hardening: reject #[path, include! and extern crate in the scan, and add the std::os::*::fs items to clippy.toml.'
+    by: cloud/20261209T172755Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 9c2ee75d6ee3010c5217bed62259102897b7eea6
+      buildwarden/buildwarden-relay: 70765eeea2c9311c5604076630f69d850145f0d0
 marks:
   - step: design
     result: pass
