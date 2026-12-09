@@ -64,6 +64,14 @@ questions:
     answer: '1a, 2a, 3c (Jeff, 2026-12-03: ''I agree with those findings''). 1a: the umbrella''s entry is buildwarden/buildwarden-ai-workflow on main, in place of buildwarden/buildwarden. 2a: when the profile is named, program/componentization goes first in the relay''s trunks in config.yaml and the profile says trunk: program/componentization; both flip back when the program lands. 3c: no CODE_OF_CONDUCT file, as in buildwarden itself; the relay mirrors whatever the main repository decides later. Also agreed: decision 2, the Hermit nightly is the carried fork''s nightly-2026-02-01, rust-version 1.94.'
     answered_at: 2026-12-03T18:29:39Z
     applied: design
+  - id: q2
+    text: 'f3 (open fix finding): design decision 12 runs clippy on the host only; on the Hermit channel the gate builds relay-core and checks relay-hermit, without clippy. So relay code under cfg(target_os = "hermit"), where M2 puts unikernel code, escapes every clippy ban: Path''s filesystem methods, std::env::{temp_dir,set_current_dir}, unwrap/expect/panic. The source scan does not cover those (decision 8a leaves them to clippy), and clippy.toml''s comment that the scan covers every cfg branch for them is untrue. The reviewer''s fix adds a gate step decision 12 does not list: clippy with -D warnings on the Hermit channel for relay-core and relay-hermit, for both Hermit targets, which also makes clippy a required component of that channel (the gate''s missing-tool failure names `rustup component add clippy --toolchain nightly-2026-02-01`; CONTRIBUTING and ci.yml install it). Will you have that step added to decision 12? What depends on the answer: the gate''s Hermit step and its tool check, ci.yml, CONTRIBUTING, docs/invariants.md and clippy.toml''s comment. f1, f2, f4, f5, f6 and f7 do not, and are fixed meanwhile.'
+    options:
+      - 'Add it (recommended): on the Hermit channel, for each Hermit target, relay-core is built and then `cargo clippy --locked -p relay-core -p relay-hermit -Zbuild-std=std,panic_abort -- -D warnings` runs (clippy type-checks, so it replaces relay-hermit''s check); clippy becomes a required component of the Hermit channel; decision 12 is amended to list the step'
+      - 'Keep decision 12 as it is: clippy.toml and docs/invariants.md are corrected to say Hermit-only code gets the source scan alone until M2, and you accept f3 (wf close-finding -accepted)'
+    blocks: build
+    by: cloud/20261209T172755Z
+    asked_at: 2026-12-09T18:26:19Z
 findings:
   - id: f1
     class: fix
