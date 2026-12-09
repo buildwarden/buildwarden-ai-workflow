@@ -344,6 +344,15 @@ findings:
     found_at:
       buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
       buildwarden/buildwarden-relay: f76d8d4225dc03222a977b47c029d21360e391ce
+  - id: f24
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-relay:Cargo.toml:43
+    text: 'The cost of the forbid departure (Decided without Jeff, Build f15) is not recorded: forbid makes E0453 of any allow a dependency proc macro emits for a group that holds one of the nine lints, so common derives no longer compile under clippy. Reproduced at f76d8d4 in a scratch copy: clap 4.6.10 with derive in relay-native and #[derive(Parser)] on a struct fails cargo clippy -p relay-native -- -D warnings with E0453 allow(clippy::restriction) and allow(clippy::style) incompatible with previous forbid (clap_derive emits both); the pre-review saw the same for #[tokio::test]/#[tokio::main] (allow(clippy::expect_used) from tokio-macros). No code in this change uses either, so nothing fails today, and deny would reopen the macro-generated-allow route; but relay-native is the CLI binary and M2 will choose its dependencies under this constraint. Record the cost under Decided without Jeff (no clap derive, no tokio attribute macros; builder APIs or a hand-built runtime instead) so Jeff sees it at merge.'
+    by: cloud/20261209T212423Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
+      buildwarden/buildwarden-relay: f76d8d4225dc03222a977b47c029d21360e391ce
 marks:
   - step: design
     result: pass
