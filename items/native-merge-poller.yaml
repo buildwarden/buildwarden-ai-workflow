@@ -8,9 +8,19 @@ work:
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
     branch: feat/native-merge-poller
+    pr: 20
 hosts:
   - windows-any
-leases:
+triggers:
+  - kind: security
+    why: the branch changes DESIGN.md, docs/schedules.md, native/install-windows.ps1, native/native-tick.sh, native/native_test.go, native/tick_test.go
+    by: wf
+    raised_at: 2026-12-09T18:16:07Z
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: 2c6598b2adb40fc954e5154008d93f6708982c04
     by: cloud/20261209T180224Z
-    until: 2026-12-09T20:02:43Z
+    when: 2026-12-09T18:16:07Z
+    note: 'native-tick.sh merge mode, install-merge/uninstall-merge, tests; PR #20 at 2c6598b2; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
