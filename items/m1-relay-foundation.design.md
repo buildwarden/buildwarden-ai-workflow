@@ -104,13 +104,18 @@
 12. **One gate, `cargo xtask gate`**, runs in order: `check-pins`,
     `cargo fmt --all --check`, clippy on the workspace, `lint-sources`, the
     lint fixtures, `cargo deny check`, `cargo test --workspace`, and on the
-    Hermit channel: relay-core built and relay-hermit checked for
-    `x86_64-unknown-hermit` and `aarch64-unknown-hermit` (`-Zbuild-std`), and
-    relay-core's tests on the host. It stops at the first failure and says
-    which step failed. A missing tool (the Hermit channel or its `rust-src`,
-    cargo-deny at its pinned version) is a failure that names the install
-    command, never a skip. Why: the profile's fast gate and CI run the same
-    checks.
+    Hermit channel: for each of `x86_64-unknown-hermit` and
+    `aarch64-unknown-hermit`, relay-core built (`-Zbuild-std`) and then
+    `cargo clippy --locked -p relay-core -p relay-hermit
+    -Zbuild-std=std,panic_abort -- -D warnings` for that target, in place of
+    relay-hermit's check (Jeff, q2); and relay-core's tests on the host. It
+    stops at the first failure and says which step failed. A missing tool
+    (the Hermit channel or its `rust-src` or clippy, cargo-deny at its pinned
+    version) is a failure that names the install command (for clippy,
+    `rustup component add clippy --toolchain nightly-2026-02-01`), never a
+    skip. Why: the profile's fast gate and CI run the same checks; clippy on
+    the Hermit channel holds code compiled only for Hermit, where M2 puts
+    unikernel code, to the bans the host's clippy cannot see (q2).
 13. **The profile is `loop-profile.yaml` at the relay's root**:
     ```yaml
     version: 1
