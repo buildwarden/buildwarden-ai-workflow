@@ -33,6 +33,14 @@ findings:
     by: cloud/20261209T180224Z
     found_at:
       buildwarden/buildwarden-ai-workflow: 2c6598b2adb40fc954e5154008d93f6708982c04
+  - id: f3
+    class: note
+    rule: Changing the loop
+    where: buildwarden/buildwarden-ai-workflow:native/native-tick.sh:531
+    text: 'A poll that was offered a merge and could not make it (PR not mergeable, e.g. a conflict with a program trunk) is retried every 5 minutes, and each retry pushes a wf claim and a wf release to queue: about 576 queue commits a day for as long as it stays unmergeable. The brief asks for the retry; the cost is worth stating in the note or bounding (e.g. not claiming when GitHub reports the PR unmergeable).'
+    by: cloud/20261209T180224Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 2c6598b2adb40fc954e5154008d93f6708982c04
 marks:
   - step: build
     result: pass
