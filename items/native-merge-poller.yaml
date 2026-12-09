@@ -73,6 +73,14 @@ findings:
     by: cloud/20261209T180224Z
     found_at:
       buildwarden/buildwarden-ai-workflow: acbce15c998ce45424b4e1e67ea749b58fbe7308
+  - id: f7
+    class: note
+    rule: LOOP.md, Program items
+    where: buildwarden/buildwarden-ai-workflow:LOOP.md:456
+    text: LOOP.md still says a machine's merge that does not happen 'is tried again each run'; native-tick.sh now skips the claim of a merge that failed after its claim for an hour ($state/failed/<item>, in session mode too), so a poll within that hour does not try it. The backoff is the builder's bounded retry and in the note, so no authority finding, but the rule's text no longer matches; the backoff is also keyed on the item name alone, so a rebuilt head that becomes ready within the hour waits out the rest of it.
+    by: cloud/20261209T180224Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: acbce15c998ce45424b4e1e67ea749b58fbe7308
 marks:
   - step: build
     result: pass
