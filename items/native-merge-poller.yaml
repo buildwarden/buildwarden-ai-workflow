@@ -65,6 +65,14 @@ findings:
     by: cloud/20261209T180224Z
     found_at:
       buildwarden/buildwarden-ai-workflow: 2c6598b2adb40fc954e5154008d93f6708982c04
+  - id: f6
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-ai-workflow:internal/derive/derive.go:576
+    text: 'mergeWaits sets the merge that waits for CI on an item whose PR is still a draft: a draft is no Missing line, so an item with its review passed, CI pending and its PR not yet published gets MergeWaits, and its merger is told ''p merge: it waits for CI on ...'' though publish comes first. Trigger: the ordinary flow, review marked on the draft PR while CI runs. The poller then reports ''waiting: p waits for CI'' and polls non-quietly through CI; no wrong merge results (publish moves queue anyway). Suggested: no MergeWaits while an unsettled entry''s PR is a draft, with a replay case.'
+    by: cloud/20261209T180224Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: acbce15c998ce45424b4e1e67ea749b58fbe7308
 marks:
   - step: build
     result: pass
