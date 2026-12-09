@@ -1,0 +1,12 @@
+item: native-merge-poller
+title: A Windows merge-only task that merges this machine's ready PRs within minutes
+kind: fix
+priority: 1
+brief:
+  problem: 'windows-desktop holds the program/componentization merges in eight repositories, but they run only at the start of native-tick.sh, every 6 hours, so a PR ready just after a run waits up to 6 hours and holds up attended sessions and the items after it. The fix: a merge-only mode of native-tick.sh (or a sibling native-merge.sh sharing its functions), run from its own dedicated checkout with its own state directory and lock, by a second Task Scheduler task every 5 minutes (install-windows.ps1 install-merge / uninstall-merge). Each poll: git ls-remote origin queue and main; exit, writing nothing, if both are unchanged and the last poll left nothing unmerged (a merge held for pending CI is retried); otherwise fetch, reset, make build only if main moved, fast-forward the queue, then the existing merge stage (wf next -all, wf claim merge, wf merge) and the release; the status file is pushed only when the outcome changes. Left alone: wf merge''s conditions, native-tick.sh''s own merge stage (kept as a backstop), every main and this repository''s program trunk (merge: jeff), tags, macOS, GitHub auto-merge and a readiness status. Native case on windows-any: install the task here, see it merge a ready PR within a poll, and stay silent (no queue write) when nothing is ready.'
+work:
+  - repository: buildwarden/buildwarden-ai-workflow
+    trunk: main
+    branch: feat/native-merge-poller
+hosts:
+  - windows-any
