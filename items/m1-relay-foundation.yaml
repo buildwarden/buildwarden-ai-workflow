@@ -291,6 +291,15 @@ findings:
     found_at:
       buildwarden/buildwarden-ai-workflow: 1c27c0b6a731d61ab3a606c00928abe14b39f1d9
       buildwarden/buildwarden-relay: 85b8d682ac4cfddb4ce9c9d631f3982b821aaa5d
+  - id: f21
+    class: note
+    rule: Review
+    where: buildwarden/buildwarden-relay:docs/invariants.md:4
+    text: 'invariants.md:4-7 now says each check has a lint fixture ''unless its section names it as having none'', but three listed checks have none and their sections do not say so: ''#![forbid(unsafe_code)] at each relay crate''s root'' (nothing checks it stays), the workflow toolchain/tool-version check (only unit tests of workflow_problems), and ''check-pins --online''. Wording, or fixtures/a check: f6''s substance is closed.'
+    by: cloud/20261209T190322Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 1c27c0b6a731d61ab3a606c00928abe14b39f1d9
+      buildwarden/buildwarden-relay: 85b8d682ac4cfddb4ce9c9d631f3982b821aaa5d
 marks:
   - step: design
     result: pass
