@@ -29,6 +29,7 @@ work:
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
     branch: feat/m1-relay-foundation
+    after: [buildwarden/buildwarden-relay]
 triggers:
   - kind: security
     why: relay crates, invariant enforcement, CI workflows, SECURITY.md change; umbrella security note and truststore posture amended under docs/
