@@ -100,6 +100,11 @@ questions:
     asked_at: 2026-12-09T22:19:12Z
     answer: 'Yes (Jeff, 2026-12-09: ''Yes. Let''s try that first''): fix f27 (check-pins requires each of the nine clippy bans to be at least deny in [workspace.lints.clippy], with a pins fixture) and f28 (find relay-core by package name, not directory), then review again.'
     answered_at: 2026-12-09T22:41:36Z
+  - id: q6
+    text: 'review failed 5 times in a row; the last time: delta at 944888f: f27 closed, f28 closed in check-pins; f29 fix (lint-sources still finds relay-core by directory, so a moved core escapes the feature-gate ban); notes f30 (unsafe_code forbid unheld in the rust table), f31. What changes before it is tried again?'
+    blocks: all
+    by: wf
+    asked_at: 2026-12-09T23:08:26Z
 findings:
   - id: f1
     class: fix
@@ -527,7 +532,11 @@ marks:
     by: cloud/20261209T212423Z
     when: 2026-12-09T22:54:42Z
     note: 'q5: f27 fixed (check-pins holds the nine at least deny in the workspace table; fixtures compile under it again), f28 fixed (relay-core by package name); gate passes, reviewer scenario fails it; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
+      buildwarden/buildwarden-relay: 944888f31677b682c54a929d6f35d73209b5fe3a
     by: cloud/20261209T212423Z
-    until: 2026-12-10T00:55:36Z
+    when: 2026-12-09T23:08:26Z
+    note: 'delta at 944888f: f27 closed, f28 closed in check-pins; f29 fix (lint-sources still finds relay-core by directory, so a moved core escapes the feature-gate ban); notes f30 (unsafe_code forbid unheld in the rust table), f31'
