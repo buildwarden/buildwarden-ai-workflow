@@ -436,6 +436,15 @@ findings:
     found_at:
       buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
       buildwarden/buildwarden-relay: 944888f31677b682c54a929d6f35d73209b5fe3a
+  - id: f31
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-relay:xtask/src/fixtures.rs:304
+    text: lints_text writes the workspace's [lints] out by hand and refuses any entry other than a level or { level, priority }, so a legitimate workspace lint config such as unexpected_cfgs = { level = "warn", check-cfg = [...] } passes check-pins (relay-core's table carries it) but makes lint-fixtures fail with 'which the allow-forbidden case cannot write out', and the fix is then an xtask change. It refuses loudly, as the principles ask, and nothing uses such an entry today. Serialising the table with the toml crate (toml::to_string of { lints = core_lints(..) }) would drop the special case.
+    by: cloud/20261209T212423Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
+      buildwarden/buildwarden-relay: 944888f31677b682c54a929d6f35d73209b5fe3a
 marks:
   - step: design
     result: pass
