@@ -255,6 +255,15 @@ findings:
     found_at:
       buildwarden/buildwarden-ai-workflow: 1c27c0b6a731d61ab3a606c00928abe14b39f1d9
       buildwarden/buildwarden-relay: 85b8d682ac4cfddb4ce9c9d631f3982b821aaa5d
+  - id: f17
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden-relay:xtask/src/pins.rs:279
+    text: 'f4 is not fully closed: path_packages() accepts a source-less package in Cargo.lock when any member has the same name, so a crate outside the workspace that takes a member''s package name passes. docs/invariants.md:14-16 says no path dependency that is not a member may exist, ''so no code the relay links escapes the checks''. Trigger (reproduced at 85b8d68 in a scratch copy): spike/helper/Cargo.toml with package name ''xtask'', version 0.1.0, [lib] name ''helper'', and a lib.rs using std::fs::read, .unwrap(), std::process::Command::new and an unsafe block; relay-core depending on it as ''helper = { package = "xtask", path = "../../spike/helper" }'' and calling it; ''cargo update -w''. Cargo.lock then has xtask 0.0.0 and xtask 0.1.0, both without a source; check-pins, lint-sources and host clippy -D warnings all pass, and ''cargo deny --locked check'' prints ''advisories ok, bans ok, licenses ok, sources ok''. Suggested fix: identify path packages by identity, not name: compare the package ids (or manifest paths) from ''cargo metadata --format-version 1'' against workspace_members, or match name and version and the member''s directory; add a pins fixture with an out-of-workspace path package named like a member.'
+    by: cloud/20261209T190322Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 1c27c0b6a731d61ab3a606c00928abe14b39f1d9
+      buildwarden/buildwarden-relay: 85b8d682ac4cfddb4ce9c9d631f3982b821aaa5d
 marks:
   - step: design
     result: pass
