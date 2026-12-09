@@ -351,6 +351,11 @@ findings:
     found_at:
       buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
       buildwarden/buildwarden-relay: f76d8d4225dc03222a977b47c029d21360e391ce
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
+      buildwarden/buildwarden-relay: 57115f6d41bb69cc63917d014a59cf1bf4b5cf2f
+    closed_by: cloud/20261209T212423Z
   - id: f24
     class: note
     rule: design
