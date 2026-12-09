@@ -58,6 +58,16 @@ questions:
     answer: '1: neither 1a nor 1b as asked (Jeff, 2026-12-03 to 12-09). Some parts can only be diagnosed with privileges, and requiring a driver to find an unprivileged way is unrealistic and invites fragile, over-creative solutions. So: at every build, unprivileged, the driver checks every part it can see with the build''s privileges and refuses the build (fixable, naming the part and the fix) on any it sees broken. Its documentation lists each part it cannot check unprivileged, and a privileged doctor (doctor with build-link, run as an administrator at the owner''s discretion, before an unprivileged build) checks every part the guarantee rests on and reports each by name; that closes the documented gap. A setup or doctor result never stands in for the per-build check of what the build can see. The build does not print a line about its unchecked parts (option b): the documentation states the gap. Nothing tracks whether or when doctor ran; drift after it is the owner''s. Validation (DRV-83): a driver''s native cases include the privileged doctor catching each broken part the build cannot see; each build-link-<driver> item names the privilege its tests need, provisioned once on the native machine. 2: yes (2a), S3 makes the three one-sentence edits (BOOT-01, GLOBAL-08, the book''s seams page). Also: the buildwarden-ai-workflow entry is after buildwarden/buildwarden, so the umbrella never cites requirements its trunk lacks.'
     answered_at: 2026-12-09T17:23:05Z
     applied: design
+findings:
+  - id: f1
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-ai-workflow:docs/program/componentization.md:488
+    text: 'After the amendment the umbrella still gives S3 the per-driver class work in two places: Cross-driver impact says each driver ''declares its build-link class (S3)'' (line 488), and the Bootstrap comparison''s BOOT-01 row (line 549, Item S3) says ''each mapping row names its class''. The amended Decision 10, S3 row and archive bullet, and design decision 12, give the class and the mapping row to each driver''s own build-link-<driver> item. Design decision 13''s list of sentences to bring in line does not name these two, so the branch follows the design; line 549 is in the comparison Jeff accepted (a12). A later scoping of a build-link-<driver> item or K3 reading line 488 may take S3 as having declared the classes. Suggest rewording line 488 to name the driver''s own item, and leaving 549 to Jeff.'
+    by: cloud/20261209T172755Z
+    found_at:
+      buildwarden/buildwarden: c91e26611bd7fc8900244021afc7e2076171852b
+      buildwarden/buildwarden-ai-workflow: c72d184b4266c2445985af662af855144f4c71b9
 marks:
   - step: design
     result: pass
