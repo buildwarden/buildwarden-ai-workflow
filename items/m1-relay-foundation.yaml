@@ -246,6 +246,15 @@ findings:
     found_at:
       buildwarden/buildwarden-ai-workflow: 1c27c0b6a731d61ab3a606c00928abe14b39f1d9
       buildwarden/buildwarden-relay: 85b8d682ac4cfddb4ce9c9d631f3982b821aaa5d
+  - id: f16
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden-relay:xtask/src/pins.rs:329
+    text: 'f2 is not fully closed: docs/invariants.md ''No suppression'' says nothing in the repository may lower a lint for some code, and check-pins now prints that ''the clippy and cargo configuration are as docs/invariants.md requires'', but it checks only clippy.toml files and two key families of .cargo/config.toml (rustflags, env.CLIPPY_*). Two other routes replace or lower the bans for one crate, and no fixture can see them because the fixtures sit at the root. Triggers (reproduced at 85b8d68 in a scratch copy, each with a relay-core fn calling std::env::temp_dir() and Path::exists, which fails clippy without the route): (1) crates/relay-core/build.rs printing ''cargo::rustc-env=CLIPPY_CONF_DIR={CARGO_MANIFEST_DIR}/../../xtask'': check-pins passes and ''cargo clippy --workspace --all-targets --locked -- -D warnings'' exits 0, since xtask/clippy.toml has no bans; (2) ''[build] rustc-wrapper = ".cargo/rustc.sh"'' in .cargo/config.toml, the script appending ''-A clippy::disallowed_methods -A clippy::disallowed_types'' when the arguments name relay_core: check-pins passes and clippy exits 0 (forbid does not stop a command-line -A applied this way? it lowers what the workspace sets for that crate). Suggested fix: check-pins rejects a build script in a relay member (a build.rs beside its Cargo.toml or package.build), which the design admits none of; and treats .cargo/config.toml as an allowlist (only the [alias] xtask entry), not a denylist; with a pins fixture for each.'
+    by: cloud/20261209T190322Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 1c27c0b6a731d61ab3a606c00928abe14b39f1d9
+      buildwarden/buildwarden-relay: 85b8d682ac4cfddb4ce9c9d631f3982b821aaa5d
 marks:
   - step: design
     result: pass
