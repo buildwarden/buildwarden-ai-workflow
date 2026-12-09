@@ -26,7 +26,8 @@ work:
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
     branch: feat/s3-build-link-contract
-    after: [buildwarden/buildwarden]
+    after:
+      - buildwarden/buildwarden
 questions:
   - id: q1
     text: |-
@@ -49,3 +50,6 @@ leases:
     until: 2026-12-03T21:08:23Z
     released: 2026-12-03T19:15:09Z
     why: waiting on q1
+  - step: design
+    by: cloud/20261209T172322Z
+    until: 2026-12-09T19:23:23Z
