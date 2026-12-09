@@ -1,0 +1,3 @@
+item: firecracker-firewalld-refused
+title: Firecracker setup and doctor refuse on any host running firewalld, even after the upstream TAPs are in the trusted zone the fix names
+priority: 13
