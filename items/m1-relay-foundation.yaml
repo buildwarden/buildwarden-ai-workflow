@@ -155,6 +155,15 @@ findings:
     found_at:
       buildwarden/buildwarden-ai-workflow: 9c2ee75d6ee3010c5217bed62259102897b7eea6
       buildwarden/buildwarden-relay: 70765eeea2c9311c5604076630f69d850145f0d0
+  - id: f11
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-relay:pins.toml:9
+    text: pins.toml:8-9 and docs/invariants.md:72 call 1.94 the Hermit nightly's 'last stable release', but when nightly-2026-02-01 (1.95.0-nightly) was cut, 1.93 was stable and 1.94 beta. The value matches decision 3 ('everything stable in 1.94 is stable in that nightly'); the stated rule does not. Wording only.
+    by: cloud/20261209T172755Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 9c2ee75d6ee3010c5217bed62259102897b7eea6
+      buildwarden/buildwarden-relay: 70765eeea2c9311c5604076630f69d850145f0d0
 marks:
   - step: design
     result: pass
