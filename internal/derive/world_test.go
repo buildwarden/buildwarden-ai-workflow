@@ -485,7 +485,8 @@ func (s *scenario) record(step, result, by string, v *derive.View) {
 			if s.it.Work[i].PR == 0 {
 				s.pr++
 				s.it.Work[i].PR = s.pr
-				s.w.prs[s.it.Work[i].Repository] = &derive.PR{Draft: true, CI: derive.Green}
+				s.w.prs[s.it.Work[i].Repository] = &derive.PR{Draft: true, CI: derive.Green,
+					Mergeable: true}
 			}
 		}
 	case result == item.Fail && s.it.FailsInARow(step) >= failedInARow:

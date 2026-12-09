@@ -5,8 +5,11 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
+	"strconv"
 	"strings"
 	"testing"
+	"time"
 )
 
 // testKey stands in for the API key: nothing may print it.
@@ -315,8 +318,14 @@ case "$1 $2" in
 	-clones) printf 'o/r\tmain\tprogram/x\n' ;;
 	-prepare) printf 'prepared\tqemu-any\tok\n%s' "$WF_STALE" ;;
 	esac ;;
-"release -stale") exit 3 ;;
+"release -stale")
+	echo "merge lock held by $(cat "$BW_STATE_DIR/merge/lock/pid" 2>/dev/null)" >>"$WF_LOG"
+	exit 3 ;;
 "next -all")
+	if [ -n "$WF_WAITS" ]; then
+		printf 'q: working, with no step for machine:m\np merge: it waits for %s\n' "$WF_WAITS"
+		exit 3
+	fi
 	[ -n "$WF_MERGE" ] || exit 3
 	printf 'p\tmerge\to/r#1 into program/x\n' ;;
 "claim p")
@@ -545,19 +554,25 @@ func TestTickRefusal(t *testing.T) {
 // (no clone reset, no stale release, no gate, no agent) and records its
 // outcome in machines/<machine>.merge.yaml, pushed only when it changes; a
 // poll that finds main and queue as the last one saw them, and that one
-// offered no merge, writes nothing; a merge offered, made or not, is looked
-// at again; and wf is built again only when main moves.
+// offered no merge and was told of none that waits, writes nothing; a merge
+// offered, made or not, or one that waits for CI is looked at again, but a
+// merge that failed after its claim is not claimed again for an hour; a
+// failed git ls-remote is not quiet; and wf is built again only when main
+// moves.
 func TestTickMerge(t *testing.T) {
 	bash := posixBash(t)
 	for _, c := range []struct {
 		name, merge     string // WF_MERGE; empty: no merge is owed
+		waits           string // WF_WAITS: what wf next says a merge waits for
 		outcome, reason string
 		quiet           bool // the third poll writes nothing
 	}{
-		{"nothing owed", "", "idle", `reason: "idle: no merge owed"`, true},
-		{"merged", "0", "merged", `reason: "merged: p"`, false},
-		{"held", "1", "waiting", `reason: "waiting: a merge was offered and not made; ` +
+		{"nothing owed", "", "", "idle", `reason: "idle: no merge owed"`, true},
+		{"merged", "0", "", "merged", `reason: "merged: p"`, false},
+		{"held", "1", "", "waiting", `reason: "waiting: a merge was offered and not made; ` +
 			`not merged: p (GitHub does not report o/r#1 mergeable)"`, false},
+		{"waits for CI", "", "CI on o/r#1", "waiting", `reason: "waiting: p waits for CI on o/r#1"`,
+			false},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			loop, tmp := tickCheckout(t)
@@ -582,7 +597,7 @@ func TestTickMerge(t *testing.T) {
 				calls, queue, before := read(wfLog), git(t, origin, "rev-parse", "queue"), logs()
 				cmd := exec.Command(bash, filepath.Join(loop, "native", "native-tick.sh"), "m", "merge")
 				cmd.Env = gitEnv("HOME="+tmp, "BW_STATE_DIR="+state, "WF_LOG="+wfLog,
-					"BUILD_LOG="+buildLog, "WF_MERGE="+c.merge, "WF_GATE=0",
+					"BUILD_LOG="+buildLog, "WF_MERGE="+c.merge, "WF_WAITS="+c.waits, "WF_GATE=0",
 					"CLAUDE_LOG="+filepath.Join(tmp, "claude.log"),
 					"PATH="+filepath.Join(tmp, "bin")+string(os.PathListSeparator)+os.Getenv("PATH"))
 				out, code := runCode(t, cmd)
@@ -628,15 +643,48 @@ func TestTickMerge(t *testing.T) {
 			}
 
 			// Its own status push moved the queue: the next poll looks, and
-			// pushes nothing, the outcome being the same.
-			if calls, pushed := poll(2); calls == "" || pushed {
+			// pushes nothing, the outcome being the same. A merge that failed
+			// after its claim is not claimed again within the hour.
+			reclaimed := func(calls string) bool {
+				return c.name == "held" && strings.Contains(calls, "wf claim")
+			}
+			if calls, pushed := poll(2); calls == "" || pushed || reclaimed(calls) {
 				t.Errorf("poll 2 called wf %q, pushed %v; want calls and no push", calls, pushed)
 			}
 			before := logs()
 			calls, pushed = poll(3)
-			if quiet := calls == "" && logs() == before; quiet != c.quiet || pushed {
+			if quiet := calls == "" && logs() == before; quiet != c.quiet || pushed ||
+				reclaimed(calls) {
 				t.Errorf("poll 3 quiet %v, want %v; pushed %v; it called wf:\n%s", quiet, c.quiet,
 					pushed, calls)
+			}
+			if failed := filepath.Join(state, "merge", "failed", "p"); c.name == "held" {
+				old := time.Now().Add(-61 * time.Minute)
+				if err := os.Chtimes(failed, old, old); err != nil {
+					t.Fatal(err)
+				}
+				if calls, _ := poll(30); !strings.Contains(calls, "wf claim p merge") {
+					t.Errorf("an hour on, the failed merge is not claimed again:\n%s", calls)
+				}
+			}
+			if c.quiet {
+				// A failed ls-remote is not quiet: the poll goes on, and
+				// says so in its log.
+				moved := origin + ".away"
+				if err := os.Rename(origin, moved); err != nil {
+					t.Fatal(err)
+				}
+				cmd := exec.Command(bash, filepath.Join(loop, "native", "native-tick.sh"), "m", "merge")
+				cmd.Env = gitEnv("HOME="+tmp, "BW_STATE_DIR="+state, "WF_LOG="+wfLog)
+				before := logs()
+				if _, code := runCode(t, cmd); code == 0 ||
+					!strings.Contains(logs()[len(before):], "git ls-remote origin failed") {
+					t.Errorf("a poll whose ls-remote failed: exit %d, log:\n%s", code,
+						logs()[len(before):])
+				}
+				if err := os.Rename(moved, origin); err != nil {
+					t.Fatal(err)
+				}
 			}
 			if n := builds(); n != 1 {
 				t.Errorf("wf built %d times by three polls on one main, want 1", n)
@@ -647,6 +695,48 @@ func TestTickMerge(t *testing.T) {
 				t.Errorf("after main moved: wf called %q, built %d times, want 2", calls, builds())
 			}
 		})
+	}
+}
+
+// TestTickWaitsForAPoll: a scheduled session takes the merge poller's lock
+// before it releases what earlier sessions of its machine left, so a live
+// poll's merge lease is never released under it; it waits for the poll to
+// end, then holds the lock through its merges and gives it up.
+func TestTickWaitsForAPoll(t *testing.T) {
+	bash := posixBash(t)
+	loop, tmp := tickCheckout(t)
+	state, wfLog := filepath.Join(tmp, "state"), filepath.Join(tmp, "wf.log")
+	poll := exec.Command("sleep", "3")
+	if err := poll.Start(); err != nil {
+		t.Fatal(err)
+	}
+	// Reaped as it ends, so that no zombie answers kill -0.
+	ended := make(chan struct{})
+	go func() { _ = poll.Wait(); close(ended) }()
+	t.Cleanup(func() { <-ended })
+	pid := strconv.Itoa(poll.Process.Pid)
+	writeFile(t, 0o644, pid+"\n", state, "merge", "lock", "pid")
+	cmd := exec.Command(bash, filepath.Join(loop, "native", "native-tick.sh"), "m")
+	cmd.Env = gitEnv("HOME="+tmp, "BW_STATE_DIR="+state, "BW_MIN_FREE_GB=0", "WF_LOG="+wfLog,
+		"WF_GATE=3", "ANTHROPIC_API_KEY="+testKey,
+		"PATH="+filepath.Join(tmp, "bin")+string(os.PathListSeparator)+os.Getenv("PATH"))
+	out, code := runCode(t, cmd)
+	logs, _ := filepath.Glob(filepath.Join(state, "logs", "*.log"))
+	var log []byte
+	if len(logs) == 1 {
+		log, _ = os.ReadFile(logs[0])
+	}
+	if code != 0 || !strings.Contains(string(log), "waiting for the merge poller") {
+		t.Fatalf("exit %d, want 0 and a wait for the poll\n%s\n%s", code, out, log)
+	}
+	calls, _ := os.ReadFile(wfLog)
+	held := regexp.MustCompile(`merge lock held by (\d*)`).FindStringSubmatch(string(calls))
+	if held == nil || held[1] == "" || held[1] == pid {
+		t.Errorf("the stale release ran with the poller's lock held by %q, want the session's "+
+			"(the poll was %s):\n%s", held, pid, calls)
+	}
+	if _, err := os.Stat(filepath.Join(state, "merge", "lock")); err == nil {
+		t.Error("the session left the poller's lock")
 	}
 }
 

@@ -38,14 +38,18 @@
 # ready just after a scheduled run does not wait hours for the next. Its
 # state directory is $BW_STATE_DIR/merge, with its own lock and logs. A poll
 # first reads origin's main and queue with git ls-remote. When both are as
-# the last poll saw them and that poll was offered no merge, it exits
-# writing nothing at all, no log included; a poll offered a merge (merged,
-# held for pending CI or refused) leaves the next one to look again. Any
-# other poll does steps 1 and 2 (make build only when main moved since the
-# last build), then step 5 alone: no clone reset, no lease release but its
-# own, no gate, no agent. Its status file is machines/<machine>.merge.yaml,
-# pushed only when the outcome or the reason changes: merged, idle (no merge
-# owed), waiting (a merge offered and not made, with why) or failed.
+# the last poll saw them and that poll was offered no merge and told of none
+# that waits (for CI, or for GitHub to report it mergeable), it exits
+# writing nothing at all, no log included; any other leaves the next poll
+# to look again. Any other poll does steps 1 and 2 (make build only when
+# main moved since the last build), then step 5 alone: no clone reset, no
+# lease release but its own, no gate, no agent. A merge that failed after
+# its claim is claimed again an hour later, not at every poll. Its status
+# file is machines/<machine>.merge.yaml, pushed only when the outcome or the
+# reason changes: merged, idle (no merge owed), waiting (a merge offered and
+# not made, or one that waits, with why) or failed. A scheduled session
+# holds the poller's lock from step 4 through step 5, waiting for a poll
+# that runs, so it never releases a live poll's merge lease as stale.
 #
 # Every exit after the lock is taken records the run in machines/<machine>.yaml
 # on the queue branch, through wf commit: outcome worked, idle, skipped or
@@ -119,19 +123,25 @@ exec >>"$state/logs/$run.log" 2>&1
 echo "native-tick $machine $mode $run in $repo"
 [ "$mode" = session ] || [ -n "$heads" ] || echo "git ls-remote origin failed"
 
-# One session per machine at a time; a stale lock (no live pid) is taken over.
-lock="$state/lock"
-if ! mkdir "$lock" 2>/dev/null; then
-	if kill -0 "$(cat "$lock/pid" 2>/dev/null)" 2>/dev/null; then
-		echo "skip: another native session holds $lock"
-		exit 0
+# take_lock takes the lock directory $1 for this run. It fails while a live
+# process holds it, and takes over a stale one (no live pid).
+take_lock() {
+	if ! mkdir "$1" 2>/dev/null; then
+		kill -0 "$(cat "$1/pid" 2>/dev/null)" 2>/dev/null && return 1
+		echo "taking over a stale lock $1"
 	fi
-	echo "taking over a stale lock"
+	echo $$ >"$1/pid"
+}
+
+# One session per machine at a time, and one poll.
+lock="$state/lock"
+if ! take_lock "$lock"; then
+	echo "skip: another native session holds $lock"
+	exit 0
 fi
-echo $$ >"$lock/pid"
 
 outcome="" reason="" unmerged="" stage="setup" session_started="" finish_checked=""
-leftover="" dirty_worktree="" clones="" unfinished_why=""
+leftover="" dirty_worktree="" clones="" unfinished_why="" merge_lock=""
 # skip and stop end the run with a fixed one-line reason, so an unchanged
 # situation writes an unchanged status file.
 skip() { outcome=skipped reason="skip: $1"; echo "$reason"; exit 0; }
@@ -428,6 +438,7 @@ on_exit() {
 	fi
 	reason=$(printf '%s' "$reason" | tr -d '"\134' | tr '\n' ' ' | cut -c1-200)
 	record_status
+	[ -z "$merge_lock" ] || rm -rf "$merge_lock"
 	rm -rf "$lock"
 	exit "$rc"
 }
@@ -484,6 +495,19 @@ if [ "$mode" = session ]; then
 	clones=$(dist/wf native -machine "$machine" -clones) || stop "wf native -clones failed"
 	reset_clones cleanup
 	[ -z "$leftover" ] || echo "cleanup: $leftover"
+	# The poller's lock is held through the stale release and the merges: a
+	# live poll's merge lease, its worker a session of this machine too, is
+	# then never released as stale, and a dead poll's still is.
+	stage="merge lock"
+	mkdir -p "$state/merge"
+	n=0
+	until take_lock "$state/merge/lock"; do
+		[ $n -lt 300 ] || stop "the merge poller has held $state/merge/lock for 10 minutes (its logs: $state/merge/logs)"
+		[ $n -gt 0 ] || echo "waiting for the merge poller ($state/merge/lock)"
+		n=$((n + 1))
+		sleep 2
+	done
+	merge_lock="$state/merge/lock"
 	# The gate does not offer a step another worker leases, so the leases an
 	# earlier scheduled session of this machine left are released first.
 	stage="release"
@@ -493,6 +517,9 @@ fi
 # the wrapper's, not the session's: wf merge holds each to its conditions. One
 # that does not merge waits for the next run: its lease goes back by session,
 # which is no give-back of the step, and the status file's reason names it.
+# wf next offers no merge that waits for CI or for GitHub to report its pull
+# request mergeable; offered nothing, it names each in an idle line,
+# "<item> merge: it waits for ...", which waits keeps.
 stage="merge"
 merger="machine:$machine/$session"
 rc=0
@@ -501,16 +528,33 @@ case $rc in
 0 | 3) ;;
 *) stop "wf next for the machine's merges failed" ;;
 esac
-[ $rc -eq 0 ] || owed=""
+waits=""
+if [ $rc -eq 3 ]; then
+	waits=$(printf '%s\n' "$owed" | awk '/^[^ ]+ merge: it waits for / {
+		sub(/ merge: it/, ""); printf "%s%s", sep, $0; sep = ", " }')
+	owed=""
+fi
+# A merge that failed after its claim is claimed again an hour later, not at
+# every poll: each claim and release is a push to the queue branch.
+mkdir -p "$state/failed"
+find "$state/failed" -type f -mmin +60 -delete 2>/dev/null || true
 offered="" merged=""
 while IFS="$(printf '\t')" read -r name step _; do
 	[ "$step" = merge ] || continue
 	offered=1
+	failed="$state/failed/$name"
+	if [ -f "$failed" ]; then
+		unmerged="${unmerged:+$unmerged, }$name ($(cat "$failed"))"
+		echo "merge: $name failed less than an hour ago; not claimed"
+		continue
+	fi
 	if out=$(dist/wf claim "$name" merge -worker "$merger" 2>&1); then
 		if out=$(dist/wf merge "$name" -worker "$merger" 2>&1); then
 			merged="${merged:+$merged, }$name"
+			rm -f "$failed"
 		else
-			unmerged="${unmerged:+$unmerged, }$name ($(printf '%s\n' "$out" | tail -n 1))"
+			printf '%s\n' "$out" | tail -n 1 >"$failed"
+			unmerged="${unmerged:+$unmerged, }$name ($(cat "$failed"))"
 		fi
 	fi
 	printf 'merge: %s\n%s\n' "$name" "$out"
@@ -519,16 +563,21 @@ $owed
 EOF
 wf_release -session "$session" -why "not merged; the next run tries again" ||
 	stop "wf release of the machine's merges failed"
+[ -z "$merge_lock" ] || rm -rf "$merge_lock"
+merge_lock=""
 if [ "$mode" = merge ]; then
 	if [ -n "$merged" ]; then
 		outcome=merged reason="merged: $merged"
 	elif [ -n "$offered" ]; then
 		outcome=waiting reason="waiting: a merge was offered and not made"
+	elif [ -n "$waits" ]; then
+		outcome=waiting reason="waiting: $waits"
 	else
 		outcome=idle reason="idle: no merge owed"
 	fi
-	# Only a poll offered no merge lets the next one skip unchanged heads.
-	[ -n "$offered" ] || [ -z "$heads" ] || printf '%s\n' "$heads" >"$state/seen"
+	# Only a poll offered no merge, and told of none that waits, lets the
+	# next one skip unchanged heads.
+	[ -n "$offered$waits" ] || [ -z "$heads" ] || printf '%s\n' "$heads" >"$state/seen"
 	echo "$reason"
 	exit 0
 fi

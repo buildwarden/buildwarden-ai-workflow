@@ -52,6 +52,10 @@ func Next(items []*item.Item, views map[string]*View, lim Limits, worker string,
 		v := views[it.Name]
 		full := lim.InProgress > 0 && started >= lim.InProgress
 		waits := Waiting(it, items, merged)
+		if v != nil && v.MergeWaits != nil && does(kind, *v.MergeWaits) {
+			idle = append(idle, it.Name+" merge: it waits for "+v.MergeWaits.Blocked)
+			continue
+		}
 		if why := passedOver(it, v, kind, full, waits, takes); why != "" {
 			idle = append(idle, it.Name+": "+why)
 			continue

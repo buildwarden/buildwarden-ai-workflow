@@ -455,8 +455,9 @@ amends it names this repository.
   cloud worker) or the name of a machine, which is never `jeff` or `loop`. A
   machine's merge that does not happen is tried again each run and named in
   the machine's status. A machine's merge is its wrapper
-  script's, at the start of each scheduled run, under that machine's GitHub
-  login; no session, cloud or native, takes it.
+  script's, at the start of each scheduled run and, where the machine runs
+  one, every few minutes from its merge-only poller, under that machine's
+  GitHub login; no session, cloud or native, takes it.
 - Whoever of those `wf next` offered the merge claims it and runs `wf
   merge`. It merges only when the item is PR ready,
   GitHub reports the PR mergeable, the trunk's ruleset requires at least one
