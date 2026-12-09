@@ -83,6 +83,8 @@ questions:
     blocks: build
     by: cloud/20261209T190322Z
     asked_at: 2026-12-09T19:41:47Z
+    answer: '1 (Jeff, 2026-12-09): no build scripts in relay crates; check-pins fails on a build.rs beside a crate''s Cargo.toml or a package.build key under crates/, with a pins fixture. In general, a build.rs is a security-sensitive option: propose one only when it is clearly the correct best-practice way to accomplish the feature, with prior art and reasoning attached.'
+    answered_at: 2026-12-09T21:23:54Z
 findings:
   - id: f1
     class: fix
