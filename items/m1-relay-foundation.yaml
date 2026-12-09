@@ -500,3 +500,7 @@ marks:
     by: cloud/20261209T212423Z
     when: 2026-12-09T22:54:42Z
     note: 'q5: f27 fixed (check-pins holds the nine at least deny in the workspace table; fixtures compile under it again), f28 fixed (relay-core by package name); gate passes, reviewer scenario fails it; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261209T212423Z
+    until: 2026-12-10T00:55:36Z
