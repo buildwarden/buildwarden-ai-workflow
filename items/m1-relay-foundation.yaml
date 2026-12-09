@@ -83,6 +83,15 @@ findings:
     found_at:
       buildwarden/buildwarden-ai-workflow: 9c2ee75d6ee3010c5217bed62259102897b7eea6
       buildwarden/buildwarden-relay: 70765eeea2c9311c5604076630f69d850145f0d0
+  - id: f3
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden-relay:xtask/src/gate.rs:61
+    text: 'Code compiled only for Hermit (cfg(target_os = "hermit"), where M2 puts unikernel code) is never seen by clippy: the clippy step runs on the host, the Hermit step only builds/checks without clippy and without -D warnings, and lint-sources does not cover Path''s filesystem methods, std::env::{temp_dir,set_current_dir} or unwrap/expect/panic (they are clippy-only by decision 8a). Trigger (reproduced at 70765ee): adding to relay-core ''#[cfg(target_os = "hermit")] #[must_use] pub fn on_hermit(o: Option<u8>) -> bool { let _ = o.unwrap(); std::env::temp_dir(); std::path::Path::new("/x").exists() }'' and running cargo fmt: ''cargo xtask gate'' exits 0 (the Hermit build only warns about the unused temp_dir). clippy.toml:10-12 says the scan covers ''every cfg branch'' for these, which is untrue. RELAY-07 and GLOBAL-03 are thus unenforced on the target the relay actually runs on. Suggested fix: run clippy with -D warnings on the Hermit channel for both Hermit targets (relay-core and relay-hermit), installing clippy with that channel in the gate''s missing-tool check, CONTRIBUTING and ci.yml. That adds to decision 12''s gate steps: if you judge that a departure, ask Jeff rather than build it.'
+    by: cloud/20261209T172755Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 9c2ee75d6ee3010c5217bed62259102897b7eea6
+      buildwarden/buildwarden-relay: 70765eeea2c9311c5604076630f69d850145f0d0
 marks:
   - step: design
     result: pass
