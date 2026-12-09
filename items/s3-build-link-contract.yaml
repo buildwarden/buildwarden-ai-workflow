@@ -95,7 +95,11 @@ marks:
     by: cloud/20261209T172755Z
     when: 2026-12-09T17:39:47Z
     note: 'DRV-79 to DRV-83 and the three edits; umbrella amended; make test and make lint pass in both repositories; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: c91e26611bd7fc8900244021afc7e2076171852b
+      buildwarden/buildwarden-ai-workflow: c72d184b4266c2445985af662af855144f4c71b9
     by: cloud/20261209T172755Z
-    until: 2026-12-09T19:41:26Z
+    when: 2026-12-09T17:48:05Z
+    note: 'full pass at c91e266 / c72d184: two note findings (f1, f2), no fix; tests, lint, tier1 green'
