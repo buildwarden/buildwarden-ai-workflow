@@ -427,6 +427,15 @@ findings:
     found_at:
       buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
       buildwarden/buildwarden-relay: 944888f31677b682c54a929d6f35d73209b5fe3a
+  - id: f30
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-relay:xtask/src/pins.rs:473
+    text: 'Not caused by this delta (the gap is at f76d8d4 and 57115f6 too), but next to it: workspace_lints holds only the nine clippy lints, and core_lints copies [workspace.lints.rust] as it is, so nothing holds unsafe_code at forbid, as docs/invariants.md''s row ''unsafe_code = "forbid" for every member'' implies. Lowering it to deny in Cargo.toml and relay-core''s table, deleting relay-core''s #![forbid(unsafe_code)] and reaching a file outside src/ by #[path] (f8) with #[allow(unsafe_code)] and an unsafe block passes check-pins, lint-sources, clippy -D warnings and lint-fixtures (pre-review reproduction at 944888f). It needs f8''s accepted route plus a visible lowering in two manifests, so a note. Cheap hardening: workspace_lints also requires unsafe_code = "forbid" in [workspace.lints.rust], or the forbid fixture adds an allow(unsafe_code) that must be E0453.'
+    by: cloud/20261209T212423Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
+      buildwarden/buildwarden-relay: 944888f31677b682c54a929d6f35d73209b5fe3a
 marks:
   - step: design
     result: pass
