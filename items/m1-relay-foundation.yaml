@@ -146,6 +146,15 @@ findings:
     found_at:
       buildwarden/buildwarden-ai-workflow: 9c2ee75d6ee3010c5217bed62259102897b7eea6
       buildwarden/buildwarden-relay: 70765eeea2c9311c5604076630f69d850145f0d0
+  - id: f10
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-relay:.github/workflows/ci.yml:52
+    text: 'Behaviour the trunk has, not caused by this diff: main has no branch protection or ruleset, and ci.yml saves caches on push to main, so a direct push to main could write a gate- cache (it holds ~/.cargo/bin/cargo-deny and target/) that PR and program-trunk runs restore through the broad restore-keys prefix. Anyone who can push main can already run workflows, so this adds little; for Jeff to decide whether main gets a ruleset.'
+    by: cloud/20261209T172755Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 9c2ee75d6ee3010c5217bed62259102897b7eea6
+      buildwarden/buildwarden-relay: 70765eeea2c9311c5604076630f69d850145f0d0
 marks:
   - step: design
     result: pass
