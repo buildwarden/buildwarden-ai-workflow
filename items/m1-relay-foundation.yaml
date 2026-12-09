@@ -74,6 +74,15 @@ findings:
     found_at:
       buildwarden/buildwarden-ai-workflow: 9c2ee75d6ee3010c5217bed62259102897b7eea6
       buildwarden/buildwarden-relay: 70765eeea2c9311c5604076630f69d850145f0d0
+  - id: f2
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden-relay:clippy.toml:1
+    text: 'A clippy.toml nearer a crate replaces the root one for that crate, dropping every disallowed-types/disallowed-methods ban, and nothing checks for one (check-pins, lint-sources); the lint fixtures sit at the root and keep the root config, so decision 11''s guard does not trip. Trigger (reproduced at 70765ee): crates/relay-core/clippy.toml holding only ''allow-unwrap-in-tests = true'', plus relay-core code calling std::path::Path::new("/x").exists(): the clippy step passes; with the file removed it fails with ''use of a disallowed method std::path::Path::exists''. xtask/clippy.toml is a ready precedent to copy for a harmless-looking threshold tweak. This is a suppression mechanism decision 8 says does not exist. Fix: make check-pins (or lint-sources) fail on any clippy.toml/.clippy.toml other than the root''s and xtask''s (and on CLIPPY_CONF_DIR set in .cargo/config.toml), with a fixture.'
+    by: cloud/20261209T172755Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 9c2ee75d6ee3010c5217bed62259102897b7eea6
+      buildwarden/buildwarden-relay: 70765eeea2c9311c5604076630f69d850145f0d0
 marks:
   - step: design
     result: pass
