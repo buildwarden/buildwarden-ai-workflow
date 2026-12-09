@@ -441,7 +441,11 @@ marks:
     by: cloud/20261209T212423Z
     when: 2026-12-09T21:47:58Z
     note: 'delta at f76d8d4 / ab4e3c6: f15, f16, f17 closed; f23 fix (a relay crate can depend on the xtask member, which the bans do not hold); notes f24 (forbid breaks clap derive and tokio::test), f25, f26'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
+      buildwarden/buildwarden-relay: 57115f6d41bb69cc63917d014a59cf1bf4b5cf2f
     by: cloud/20261209T212423Z
-    until: 2026-12-09T23:57:14Z
+    when: 2026-12-09T22:06:51Z
+    note: 'q4 applied: bans forbid in relay-core only, deny in entry crates with the scan, check-pins holds relay-core forbid; f23 fixed (no crates/ dependency on xtask or lint-fixtures); f25, f26 taken; gate passes; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
