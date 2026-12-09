@@ -43,8 +43,10 @@
    pins.toml names, never a channel written anywhere else.
 5. **Layout.** `crates/relay-core`, `crates/relay-native` (binary `relay`),
    `crates/relay-hermit`, `xtask/`, and a lint-fixtures member (below).
-   Resolver 3, edition 2024, one `Cargo.lock`, `publish = false` and
-   `[lints] workspace = true` in every member. `spike/` stays where it is,
+   Resolver 3, edition 2024, one `Cargo.lock`, `publish = false` in every
+   member, and `[lints] workspace = true` in every member but relay-core and
+   the lint fixtures, which write the workspace's table out with decision
+   7's nine at forbid. `spike/` stays where it is,
    excluded from the workspace, unchanged. Why: one lock file so every form
    ships the same dependency versions; `spike/` is cited by path from the
    umbrella and the forks' `CARRIED.md`.
@@ -58,9 +60,20 @@
    and `pedantic` warn; `incompatible_msrv`, `disallowed_types`,
    `disallowed_methods`, `unwrap_used`, `expect_used`, `panic`, `todo`,
    `unimplemented` and `dbg_macro` deny, tests allowed the panicking ones
-   through `clippy.toml`. Clippy runs with `-D warnings`. A pedantic lint
-   that proves noise is turned off by name in a PR that says why. Why:
-   GLOBAL-03 and the brief's "no unsafe".
+   through `clippy.toml`. In relay-core those nine are `forbid` (Jeff, q4):
+   an `allow` or `expect` of one there, however it is written or generated,
+   is error E0453. Cargo cannot raise a workspace lint for one member, so
+   relay-core's `[lints]` is the workspace's written out with the nine at
+   `forbid`, and `check-pins` holds it to that. The entry crates
+   (relay-native, relay-hermit) keep them at `deny`, so that a dependency's
+   macro may allow one in its own expansion (clap's derive, tokio's
+   attribute macros); there the source scan fails on an `allow` or `expect`
+   of a clippy lint, `unsafe_code` or `warnings` written in the source, in
+   an attribute, inside `cfg_attr` or in a macro's input. Clippy runs with
+   `-D warnings`. A pedantic lint that proves noise is turned off by name in
+   a PR that says why. Why: GLOBAL-03 and the brief's "no unsafe"; `forbid`
+   where the relay's logic lives, `deny` where the entry points need common
+   derives.
 8. **No filesystem, no spawned process, three ways.** (a) `clippy.toml` lists
    `std::fs`'s types and free functions, the filesystem methods of
    `std::path::Path`, `std::env::{temp_dir,set_current_dir}`, and
@@ -98,12 +111,15 @@
     `497bce24…`, `v0.5.7-bw.1` `47c70ab7…`); and the cargo-deny version.
     `cargo xtask check-pins` fails, naming the file and the fix, when
     `rust-toolchain.toml` differs from the host channel, when a workflow names
-    a toolchain or tool version pins.toml does not, or when a member lacks
-    `[lints] workspace = true` or `publish.workspace = true`. With `--online`
+    a toolchain or tool version pins.toml does not, when a member lacks
+    `[lints] workspace = true` (relay-core and the lint fixtures: the table
+    decision 7 gives) or `publish.workspace = true`, or when a crate under
+    `crates/` depends on `xtask` or the lint fixtures, read from Cargo.lock's
+    dependency lists by name and version (Jeff, q4). With `--online`
     it also checks each tag still points at its commit and that the hermit-rs
     commit's `rust-toolchain.toml` names the Hermit channel.
 11. **The lints are tested.** A workspace member (the builder names it) that
-    inherits the same lint tables and `clippy.toml` holds one case per
+    has relay-core's lint table and `clippy.toml` holds one case per
     forbidden thing behind one cargo feature each, and compiles to nothing
     with none, so workspace-wide commands pass over it. Each case must fail
     with its own lint named. Why: a lint that stops firing after a toolchain
@@ -276,8 +292,10 @@ no boundary; the Go relay's and executor's posture is unchanged until M6.
   after 1.94 (`incompatible_msrv`); syntax stabilized after 1.94 (the Hermit
   channel build); a banned crate, a git source and a disallowed licence
   (`cargo deny` on a fixture manifest with the real `deny.toml`); a
-  `rust-toolchain.toml` that disagrees with pins.toml, and a build script
-  in a relay crate, by `build.rs` and by `package.build` (`check-pins`). The
+  `rust-toolchain.toml` that disagrees with pins.toml, a build script
+  in a relay crate, by `build.rs` and by `package.build`, relay-core
+  without the nine at forbid, and a relay crate that depends on `xtask` or
+  the lint fixtures (`check-pins`). The
   clean workspace passes `cargo xtask gate`.
 - **Use case 2, the loop runs it**: the profile parses with `wf`'s profile
   reader and its trunk check, and its fast gate exits 0 at the branch head;
