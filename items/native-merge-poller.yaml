@@ -16,6 +16,7 @@ triggers:
     why: the branch changes DESIGN.md, docs/schedules.md, native/install-windows.ps1, native/native-tick.sh, native/native_test.go, native/tick_test.go
     by: wf
     raised_at: 2026-12-09T18:16:07Z
+    reviewed_at: 2026-12-09T19:01:25Z
 findings:
   - id: f1
     class: fix
@@ -115,3 +116,8 @@ marks:
     by: cloud/20261209T180224Z
     when: 2026-12-09T19:00:46Z
     note: 'delta from 2c6598b2 at acbce15c: f1 f2 really fixed, f3 f4 carried; f6 f7 notes'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-09T19:01:25Z
+    note: 'Jeff, attended sitting 2026-12-09, at acbce15c: the derivation change narrows only when a merge is offered; f6 and f7 stay notes'
