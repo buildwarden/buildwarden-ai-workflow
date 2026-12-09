@@ -47,6 +47,10 @@ first real image. Scoped with Jeff on 2026-12-02. Prior art: the old loop's desi
   does not meaningfully alter a security boundary; S2 folded into M5; `jks.go` removed
   at the Go relay's retirement; the Gains line on recording the truststore removed). The
   brief's approach says so; see `m5-truststore-endpoints.md` for the decisions themselves.
+- 2026-12-09, q2 (f3): add the Hermit clippy step. On the Hermit channel, for each Hermit
+  target, the gate builds relay-core and then runs clippy with `-D warnings` on relay-core and
+  relay-hermit, in place of relay-hermit's check; clippy becomes a required component of
+  that channel, and decision 12 is amended to list the step.
 
 ## Decided without Jeff
 
