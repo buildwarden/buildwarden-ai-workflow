@@ -1,0 +1,3 @@
+item: disk-collector-refusal-ends-session
+title: The disk collector refuses a capture before reading its body, so its trailer ends the relay's tunnel and the whole session
+priority: 18
