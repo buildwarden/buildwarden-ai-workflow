@@ -1,0 +1,3 @@
+item: qemu-build-vm-exit-watch
+title: The qemu driver does not watch the build VM, so a guest that powers off without completing waits for --timeout instead of failing at once
+priority: 11
