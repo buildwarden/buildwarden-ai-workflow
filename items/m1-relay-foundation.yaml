@@ -217,3 +217,7 @@ marks:
     by: cloud/20261209T172755Z
     when: 2026-12-09T18:24:48Z
     note: 'full pass at 70765ee / 9c2ee75: 7 fix (lint suppression and config bypasses f1-f5, untested decisions f6, umbrella conflict with S3 f7), 7 note'
+leases:
+  - step: build
+    by: cloud/20261209T172755Z
+    until: 2026-12-09T20:25:02Z
