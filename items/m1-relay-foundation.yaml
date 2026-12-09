@@ -75,6 +75,14 @@ questions:
     answer: 'Add it (Jeff, 2026-12-09: ''Add the Hermit clippy step for q2''): on the Hermit channel, for each Hermit target, relay-core is built and then cargo clippy --locked -p relay-core -p relay-hermit -Zbuild-std=std,panic_abort -- -D warnings runs, replacing relay-hermit''s check; clippy becomes a required component of the Hermit channel; decision 12 is amended to list the step.'
     answered_at: 2026-12-09T19:02:43Z
     applied: 85b8d682ac4cfddb4ce9c9d631f3982b821aaa5d
+  - id: q3
+    text: 'f16 (open fix finding), its build-script route: design decision 8 says there is no suppression mechanism, but a build script in a relay crate can print `cargo::rustc-env=CLIPPY_CONF_DIR=<dir>` and so point clippy, for that crate alone, at a clippy.toml without the bans. Reproduced at 334f24d in a scratch copy: crates/relay-core/build.rs doing that, and relay-core calling std::env::temp_dir().exists(); check-pins, lint-sources and clippy -D warnings all pass. The design names no rule on build scripts, and no relay crate has one. With the nine held clippy lints now forbid (f15), a build script can no longer allow its way to std::fs or std::process (E0453); what it can still do is print cargo directives, rustc-env among them. Closing this needs a check on relay crates that the design does not name, so it is yours. 1 (recommended): check-pins fails when a crate under crates/ has a build script (a build.rs beside its Cargo.toml, or a package.build key), with a pins fixture; a build script the first image needs is then a design change, as decision 8 says an exception is. Cost: none today. 2: build scripts stay allowed, and the gate fails when a relay crate''s build script sets any compiler environment variable, read from cargo''s JSON output of the clippy step. Cost: a more involved clippy step; what else a build script prints (rustc-cfg, link arguments) stays unchecked. What depends on the answer: check-pins or the gate''s clippy step, a fixture, and the "Not checked" line of docs/invariants.md''s No suppression section. Done meanwhile and pushed: f15 and f17 fixed, and f16''s other route closed (.cargo/config.toml may hold the xtask alias alone, so a rustc-wrapper fails check-pins). Which of the two do you want?'
+    options:
+      - '1 (recommended): no build script in a relay crate; check-pins fails on a build.rs beside a crate''s Cargo.toml or a package.build key under crates/, with a pins fixture'
+      - '2: build scripts allowed; the gate fails when a relay crate''s build script sets a compiler environment variable (cargo::rustc-env), read from cargo''s JSON output'
+    blocks: build
+    by: cloud/20261209T190322Z
+    asked_at: 2026-12-09T19:41:47Z
 findings:
   - id: f1
     class: fix
