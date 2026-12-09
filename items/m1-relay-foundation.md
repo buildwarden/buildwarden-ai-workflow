@@ -87,6 +87,10 @@ first real image. Scoped with Jeff on 2026-12-02. Prior art: the old loop's desi
   `check-pins --online` starts when the program lands; until then it runs on demand.
 - Build: `cargo xtask conformance` fails when target files exist but none declares this
   host's OS, as buildwarden's hook does; with no target file it passes, as designed.
+- Build, f7: S3's Amendments entry amended a bullet of the Archive summary, so this
+  item's entry says "This entry does not amend the Archive summary" in place of decision
+  19's "The Archive summary is a record and is not amended", which the two entries
+  together would contradict.
 - Build, use case 2: `loop-profile.yaml` parses with wf's `profile.Parse` and passes
   `CheckTrunk` for `program/componentization`, and `cargo xtask gate` exits 0 at the
   branch head.
