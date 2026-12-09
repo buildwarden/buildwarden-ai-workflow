@@ -51,6 +51,11 @@ first real image. Scoped with Jeff on 2026-12-02. Prior art: the old loop's desi
   target, the gate builds relay-core and then runs clippy with `-D warnings` on relay-core and
   relay-hermit, in place of relay-hermit's check; clippy becomes a required component of
   that channel, and decision 12 is amended to list the step.
+- 2026-12-09, q3 (f16): no build scripts in relay crates; check-pins fails on a `build.rs`
+  beside a crate's Cargo.toml or a `package.build` key under `crates/`, with a pins fixture.
+  In general a `build.rs` is a security-sensitive option: propose one only when it is
+  clearly the correct best-practice way to accomplish the feature, with prior art and
+  reasoning attached.
 
 ## Decided without Jeff
 
