@@ -28,10 +28,10 @@ without Jeff's word.
 - **Model:** `claude-opus-5-5`, the old tick's, so that rounds stay comparable.
 - **Task:** "BuildWarden loop tick" (`trig_01UVmRTebP5xxGoc6Pd9xjuY`), created on
   Jeff's word, 2026-12-02. It replaces "BuildWarden daily loop tick"
-  (`trig_01VwugphZAqMEy7SSH79SPEr`), the old loop's, disabled and Jeff's to
-  delete: the old loop left the product on 2026-12-02 in
+  (`trig_01VwugphZAqMEy7SSH79SPEr`), the old loop's, deleted on 2026-12-09:
+  the old loop left the product on 2026-12-02 in
   `buildwarden/buildwarden#174`, and going back to it means reverting that
-  pull request.
+  pull request and recreating the task.
 
 ```text
 You are one unattended run of BuildWarden's development loop, started by a
