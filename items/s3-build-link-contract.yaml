@@ -14,7 +14,7 @@ brief:
     - A separate seam 7 specification, a central suite, or a shared probe in the kit.
     - Recording a driver's class in the ledger.
     - Making the VM drivers binaries (K2).
-  approach: 'The driver contract (specs/driver-contract/v1.md) gains DRV requirements: the guarantee; the two classes and how a driver declares its class; what a by-configuration driver checks before each build; and what each driver''s own native validation must prove, stated in terms of the guarantee, not of any driver''s primitives. Its seam 7 row and DRV-46''s note point to them. The umbrella (docs/program/componentization.md in buildwarden-ai-workflow) has its seam 7 row, S3 row and Decision 10 amended to match.'
+  approach: 'The driver contract (specs/driver-contract/v1.md) gains DRV requirements: the guarantee; the two classes and how a driver declares its class; what a by-configuration driver checks before each build; and what each driver''s own native validation must prove, stated in terms of the guarantee, not of any driver''s primitives. Its seam 7 row and DRV-46''s note point to them; BOOT-01, GLOBAL-08''s driver-contract bullet and the book''s seams page each gain one sentence pointing to them. The umbrella (docs/program/componentization.md in buildwarden-ai-workflow) has its seam 7 row, S3 row and Decision 10 amended to match.'
   alternatives:
     - 'A separate seam 7 specification with a central suite orchestrating drivers over the driver contract: each driver enforces the guarantee with its own system''s primitives.'
     - 'A shared probe in the kit: what "the host" and "another build" mean differs per driver, so a shared probe would encode one driver''s idea.'
@@ -26,6 +26,7 @@ work:
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
     branch: feat/s3-build-link-contract
+    after: [buildwarden/buildwarden]
 questions:
   - id: q1
     text: |-

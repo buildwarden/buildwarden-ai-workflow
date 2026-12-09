@@ -46,3 +46,16 @@ tests are its own scoped item.
 
 1. buildwarden/buildwarden (the driver contract).
 2. buildwarden/buildwarden-ai-workflow (the umbrella, which cites the new requirements).
+- q1, answered 2026-12-09 (discussed 2026-12-03): the per-build check is unprivileged and
+  checks what the build can see, refusing on what it sees broken; each part it cannot see
+  is documented, and a privileged `doctor` with `build-link`, run by an administrator at
+  the owner's discretion before an unprivileged build, checks every part and closes the
+  gap. Drivers are not to invent unprivileged workarounds for what only privilege can
+  diagnose (fragile, hackery). The build prints nothing about unchecked parts (b). Nothing
+  tracks when `doctor` ran. Native validation includes the privileged `doctor` catching
+  each part the build cannot see; each `build-link-<driver>` item names the privilege its
+  tests need, provisioned once on the machine.
+- q1.2 (2a): S3 also makes the one-sentence edits to BOOT-01, GLOBAL-08 and the book's
+  seams page; the brief's approach now says so.
+- The `buildwarden-ai-workflow` entry is `after` `buildwarden/buildwarden`: the umbrella
+  merges only once the contract has the requirements it cites.
