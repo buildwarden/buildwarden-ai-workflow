@@ -98,6 +98,12 @@ first real image. Scoped with Jeff on 2026-12-02. Prior art: the old loop's desi
 - Build, use case 2: `loop-profile.yaml` parses with wf's `profile.Parse` and passes
   `CheckTrunk` for `program/componentization`, and `cargo xtask gate` exits 0 at the
   branch head.
+- Build, q2: two lint fixtures, `hermit-unwrap` and `hermit-path-exists`, put their
+  code under `cfg(target_os = "hermit")` and must fail clippy on the Hermit channel for
+  both targets, so a nightly clippy that stopped reading clippy.toml would fail the gate.
+- Build, q2: docs/invariants.md now says what is left: what clippy alone bans (`Path`'s
+  filesystem methods, `std::env`'s, the panicking calls) is not checked in a cfg branch
+  for a system the gate does not compile (`cfg(windows)`, `cfg(target_os = "macos")`).
 
 ## Merge order
 
