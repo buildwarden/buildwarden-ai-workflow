@@ -273,6 +273,15 @@ findings:
     found_at:
       buildwarden/buildwarden-ai-workflow: 1c27c0b6a731d61ab3a606c00928abe14b39f1d9
       buildwarden/buildwarden-relay: 85b8d682ac4cfddb4ce9c9d631f3982b821aaa5d
+  - id: f19
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-relay:deny.toml:9
+    text: deny.toml's [graph] targets follow decision 9 (two musl, both Hermit, aarch64-apple-darwin, x86_64-pc-windows-msvc) and leave out the gnu hosts the gate and CI compile on, so a banned crate behind cfg(target_env = "gnu") (e.g. cc in relay-native's [target.'cfg(target_env = "gnu")'.dependencies]) passes 'cargo deny --locked check' while it is built in every gate run (pre-review reproduction at 85b8d68). The shipped forms stay pure Rust, so this follows the design; whether the ban should also cover the gate's own host builds is Jeff's call (adding x86_64/aarch64-unknown-linux-gnu to the list would).
+    by: cloud/20261209T190322Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 1c27c0b6a731d61ab3a606c00928abe14b39f1d9
+      buildwarden/buildwarden-relay: 85b8d682ac4cfddb4ce9c9d631f3982b821aaa5d
 marks:
   - step: design
     result: pass
