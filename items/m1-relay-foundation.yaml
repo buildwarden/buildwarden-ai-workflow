@@ -343,7 +343,11 @@ marks:
     by: cloud/20261209T190322Z
     when: 2026-12-09T19:11:03Z
     note: 'f1, f2, f4-f7 fixed; q2 applied: Hermit-channel clippy -D warnings in the gate, decision 12 amended, f3 closed; gate passes, f3 reproduction now fails it; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden-ai-workflow: 1c27c0b6a731d61ab3a606c00928abe14b39f1d9
+      buildwarden/buildwarden-relay: 85b8d682ac4cfddb4ce9c9d631f3982b821aaa5d
     by: cloud/20261209T190322Z
-    until: 2026-12-09T21:12:02Z
+    when: 2026-12-09T19:29:13Z
+    note: 'delta at 85b8d68 / 1c27c0b: f3, f5, f6, f7 closed; f1, f2, f4 only partly closed: f15 (r#allow, macro meta, build.rs allow), f16 (CLIPPY_CONF_DIR via build.rs, rustc-wrapper), f17 (lock path packages matched by name); 5 notes'
