@@ -61,6 +61,14 @@ tests are its own scoped item.
   build that would break DRV-79 is one that cannot run.
 - `doctor` run without the privilege names each part it could not check and never
   reports one as sound, like `reap` (DRV-24): nothing passes silently as checked.
+- The not-machine-checked row for DRV-79 to DRV-83 says the suite plays the orchestrator and
+  never sees what answers from inside the build environment, where the design said it "starts no
+  build environment": the suite runs real drivers, which do start one.
+- The contract cites no BuildWarden rule (the design's "BOOT-02, seam 5" is "seam 5,
+  `executor-initialize`"): it cites none elsewhere, and it is to move to the specs repository.
+- The buildwarden commit carries `Tier1-Allow: RELAY-05 specs/driver-contract/v1.md`: tier 1
+  against `program/componentization` requires the schema to change with the document, and
+  decision 11 changes no schema; the trailer gives that reason.
 
 ## Merge order
 
