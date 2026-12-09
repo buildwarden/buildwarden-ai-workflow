@@ -25,6 +25,14 @@ findings:
     by: cloud/20261209T180224Z
     found_at:
       buildwarden/buildwarden-ai-workflow: 2c6598b2adb40fc954e5154008d93f6708982c04
+  - id: f2
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden-ai-workflow:native/native-tick.sh:490
+    text: 'The scheduled session''s wf release -stale -machine M frees the poller''s live merge lease: the poller''s worker is machine:M/M.<run>, the same shape as an earlier session''s, and store.ReleaseStale releases every machine:/host: lease of session M.* other than the current one. The note says the poll never uses -stale so it cannot free a running session''s leases, but the reverse is unguarded. Trigger: a scheduled session starts while a poll holds a merge lease (claimed, wf merge in flight); the session releases it, wf next offers it the same merge, and two wf merge runs for one item race (a spurious ''not merged'' in the session''s status, or a mark recorded twice). Suggested fix: give the poller''s sessions a name -stale does not match (e.g. M-merge.<run>, or skip leases while the merge lock''s pid is alive), keeping a dead poll''s lease releasable, with a test that the session''s -stale leaves a live poll''s lease.'
+    by: cloud/20261209T180224Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 2c6598b2adb40fc954e5154008d93f6708982c04
 marks:
   - step: build
     result: pass
