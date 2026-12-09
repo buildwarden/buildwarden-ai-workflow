@@ -21,6 +21,19 @@ tests are its own scoped item.
   with its own design choices; a hole one finds is that driver's to fix.
 - 2026-12-03: the umbrella's edit is S3's own work entry in buildwarden-ai-workflow.
 - 2026-12-03: the brief, as written in the item file; kind scoped.
+- 2026-12-09, q1.1 (discussed from 2026-12-03): the per-build check is unprivileged and
+  checks what the build can see, refusing on what it sees broken; each part it cannot see
+  is documented, and a privileged `doctor` with `build-link`, run by an administrator at
+  the owner's discretion before an unprivileged build, checks every part and closes the
+  gap. Drivers are not to invent unprivileged workarounds for what only privilege can
+  diagnose (fragile, hackery). The build prints nothing about unchecked parts (b). Nothing
+  tracks when `doctor` ran. Native validation includes the privileged `doctor` catching
+  each part the build cannot see; each `build-link-<driver>` item names the privilege its
+  tests need, provisioned once on the machine.
+- 2026-12-09, q1.2 (2a): S3 also makes the one-sentence edits to BOOT-01, GLOBAL-08 and the book's
+  seams page; the brief's approach now says so.
+- 2026-12-09: the `buildwarden-ai-workflow` entry is `after` `buildwarden/buildwarden`: the umbrella
+  merges only once the contract has the requirements it cites.
 
 ## Decided without Jeff
 
@@ -41,21 +54,15 @@ tests are its own scoped item.
 - The umbrella is amended in place with a dated entry under "Amendments" that quotes the
   wording replaced, and the sentences that name the build-link suite or what S3 settles
   are brought in line too; the Consolidation entries stay as reviewed.
+- With q1.1 folded in, a driver with a by-configuration configuration implements
+  `doctor` (optional otherwise), and its documentation names the privilege `doctor`
+  needs: the privileged `doctor` closes the gap only if it exists and is findable.
+- A broken part the privileged `doctor` finds makes its result `blocked`: by DRV-25 a
+  build that would break DRV-79 is one that cannot run.
+- `doctor` run without the privilege names each part it could not check and never
+  reports one as sound, like `reap` (DRV-24): nothing passes silently as checked.
 
 ## Merge order
 
 1. buildwarden/buildwarden (the driver contract).
 2. buildwarden/buildwarden-ai-workflow (the umbrella, which cites the new requirements).
-- q1, answered 2026-12-09 (discussed 2026-12-03): the per-build check is unprivileged and
-  checks what the build can see, refusing on what it sees broken; each part it cannot see
-  is documented, and a privileged `doctor` with `build-link`, run by an administrator at
-  the owner's discretion before an unprivileged build, checks every part and closes the
-  gap. Drivers are not to invent unprivileged workarounds for what only privilege can
-  diagnose (fragile, hackery). The build prints nothing about unchecked parts (b). Nothing
-  tracks when `doctor` ran. Native validation includes the privileged `doctor` catching
-  each part the build cannot see; each `build-link-<driver>` item names the privilege its
-  tests need, provisioned once on the machine.
-- q1.2 (2a): S3 also makes the one-sentence edits to BOOT-01, GLOBAL-08 and the book's
-  seams page; the brief's approach now says so.
-- The `buildwarden-ai-workflow` entry is `after` `buildwarden/buildwarden`: the umbrella
-  merges only once the contract has the requirements it cites.
