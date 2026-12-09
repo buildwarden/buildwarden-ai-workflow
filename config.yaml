@@ -17,9 +17,10 @@ repositories:
       - {name: main, merge: jeff}
       - {name: program/componentization, merge: windows-desktop}
   - name: buildwarden/buildwarden-relay
+    profile: loop-profile.yaml
     trunks:
-      - {name: main, merge: jeff}
       - {name: program/componentization, merge: windows-desktop}
+      - {name: main, merge: jeff}
   - name: buildwarden/buildwarden-ai-workflow
     profile: loop-profile.yaml
     trunks:
