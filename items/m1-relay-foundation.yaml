@@ -91,6 +91,8 @@ questions:
     blocks: all
     by: wf
     asked_at: 2026-12-09T21:47:58Z
+    answer: 'Option 2 (Jeff, 2026-12-09): fix f23 (check-pins fails when a crate under crates/ depends on xtask or lint-fixtures, with a pins fixture), and use forbid only in relay-core: the nine clippy bans go back to deny in the entry crates (relay-native, relay-hermit), where the source scan checks their allow forms, so M2 can use clap''s derive and the tokio macros there; relay-core keeps forbid. Decision 7 is amended to say so.'
+    answered_at: 2026-12-09T21:57:05Z
 findings:
   - id: f1
     class: fix
