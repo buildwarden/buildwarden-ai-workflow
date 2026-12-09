@@ -93,6 +93,11 @@ questions:
     asked_at: 2026-12-09T21:47:58Z
     answer: 'Option 2 (Jeff, 2026-12-09): fix f23 (check-pins fails when a crate under crates/ depends on xtask or lint-fixtures, with a pins fixture), and use forbid only in relay-core: the nine clippy bans go back to deny in the entry crates (relay-native, relay-hermit), where the source scan checks their allow forms, so M2 can use clap''s derive and the tokio macros there; relay-core keeps forbid. Decision 7 is amended to say so.'
     answered_at: 2026-12-09T21:57:05Z
+  - id: q5
+    text: 'review failed 4 times in a row; the last time: delta at 57115f6: f23 closed, q4 applied, f25, f26 taken; f27 fix (regression: nothing holds the nine at deny in the workspace table the entry crates inherit); f28 note. What changes before it is tried again?'
+    blocks: all
+    by: wf
+    asked_at: 2026-12-09T22:19:12Z
 findings:
   - id: f1
     class: fix
@@ -467,7 +472,11 @@ marks:
     by: cloud/20261209T212423Z
     when: 2026-12-09T22:06:51Z
     note: 'q4 applied: bans forbid in relay-core only, deny in entry crates with the scan, check-pins holds relay-core forbid; f23 fixed (no crates/ dependency on xtask or lint-fixtures); f25, f26 taken; gate passes; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
+      buildwarden/buildwarden-relay: 57115f6d41bb69cc63917d014a59cf1bf4b5cf2f
     by: cloud/20261209T212423Z
-    until: 2026-12-10T00:07:56Z
+    when: 2026-12-09T22:19:12Z
+    note: 'delta at 57115f6: f23 closed, q4 applied, f25, f26 taken; f27 fix (regression: nothing holds the nine at deny in the workspace table the entry crates inherit); f28 note'
