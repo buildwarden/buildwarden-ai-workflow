@@ -362,6 +362,15 @@ findings:
     found_at:
       buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
       buildwarden/buildwarden-relay: f76d8d4225dc03222a977b47c029d21360e391ce
+  - id: f26
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-relay:docs/invariants.md:29
+    text: 'Three wording errors in the delta: (1) invariants.md:28-30 says clippy is "the one cfg that is set in every build but clippy''s"; it is set in clippy''s build alone (the sentence describes not(clippy)). (2) Lines 7-9 ("and the one it does not yet") and the single Not checked line at 99 say a proc macro is the only unchecked way to lower a warn lint, but an allow in a file outside crates/*/src reached by #[path] (open note f8) or a lib path outside src (f18) also passes: reproduced at f76d8d4 in a scratch copy by the pre-review (#[path = "../extra.rs"] mod extra; with #[allow(clippy::pedantic, warnings)] in it: check-pins, lint-sources and clippy -D warnings pass). Name those routes there too. (3) clippy.toml:5 says "The panicking lints the workspace denies"; Cargo.toml now forbids them.'
+    by: cloud/20261209T212423Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
+      buildwarden/buildwarden-relay: f76d8d4225dc03222a977b47c029d21360e391ce
 marks:
   - step: design
     result: pass
