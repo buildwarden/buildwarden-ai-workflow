@@ -392,6 +392,15 @@ findings:
     found_at:
       buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
       buildwarden/buildwarden-relay: 57115f6d41bb69cc63917d014a59cf1bf4b5cf2f
+  - id: f28
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-relay:xtask/src/pins.rs:75
+    text: 'FORBIDDING names relay-core by directory ("crates/relay-core"), not by package name. Moving the crate (e.g. to crates/core, package name unchanged) makes check-pins print only "lacks `[lints] workspace = true`: add it", and following that advice drops relay-core''s forbid table (Jeff, q4) with the gate green (reproduced by the pre-review in a fresh copy). A reviewer would see the forbid table with its (Jeff, q4) comment replaced, so it is a note; keying FORBIDDING on the package name closes it. Relatedly, every other crate under crates/ is forced to `workspace = true` (deny), so a crate M2 splits out of relay-core cannot keep forbid without a check-pins change: that split''s design should name its level.'
+    by: cloud/20261209T212423Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
+      buildwarden/buildwarden-relay: 57115f6d41bb69cc63917d014a59cf1bf4b5cf2f
 marks:
   - step: design
     result: pass
