@@ -10,3 +10,7 @@ work:
     branch: feat/native-merge-poller
 hosts:
   - windows-any
+leases:
+  - step: build
+    by: cloud/20261209T180224Z
+    until: 2026-12-09T20:02:43Z
