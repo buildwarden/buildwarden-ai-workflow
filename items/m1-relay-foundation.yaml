@@ -98,6 +98,8 @@ questions:
     blocks: all
     by: wf
     asked_at: 2026-12-09T22:19:12Z
+    answer: 'Yes (Jeff, 2026-12-09: ''Yes. Let''s try that first''): fix f27 (check-pins requires each of the nine clippy bans to be at least deny in [workspace.lints.clippy], with a pins fixture) and f28 (find relay-core by package name, not directory), then review again.'
+    answered_at: 2026-12-09T22:41:36Z
 findings:
   - id: f1
     class: fix
