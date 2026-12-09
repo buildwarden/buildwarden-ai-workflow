@@ -413,6 +413,11 @@ findings:
     found_at:
       buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
       buildwarden/buildwarden-relay: 57115f6d41bb69cc63917d014a59cf1bf4b5cf2f
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
+      buildwarden/buildwarden-relay: 944888f31677b682c54a929d6f35d73209b5fe3a
+    closed_by: cloud/20261209T212423Z
 marks:
   - step: design
     result: pass
