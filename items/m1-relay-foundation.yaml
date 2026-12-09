@@ -237,6 +237,15 @@ findings:
     found_at:
       buildwarden/buildwarden-ai-workflow: 9c2ee75d6ee3010c5217bed62259102897b7eea6
       buildwarden/buildwarden-relay: 70765eeea2c9311c5604076630f69d850145f0d0
+  - id: f15
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden-relay:xtask/src/sources.rs:372
+    text: 'f1 is not fully closed: decision 8 and docs/invariants.md (''No suppression''; lines 6-8 now say ''the gate fails on each way of making one'') say relay code cannot lower a held lint, but lint-sources matches only a literal allow/expect ident in an attribute under crates/*/src, and the clippy bans stay at deny (Cargo.toml:35-43), which any attribute it misses overrides. Triggers (reproduced at 85b8d68 in a scratch copy): (1) ''#[r#allow(clippy::disallowed_methods, clippy::unwrap_used, clippy::missing_panics_doc)]'' on a relay-core fn calling x.unwrap() and Path::exists: lint-sources says ''nothing forbidden'' and ''cargo clippy --workspace --all-targets --locked -- -D warnings'' exits 0 (suppresses() compares the Ident to "allow", which a raw ident never equals); (2) ''macro_rules! lvl { ($a:meta) => { #[$a] ... } } lvl!(allow(clippy::disallowed_methods, ...));'' passes both the same way; (3) crates/relay-core/build.rs with ''#[allow(clippy::disallowed_types, clippy::disallowed_methods)] fn main() { let _ = std::process::Command::new("true").status(); }'': check-pins, lint-sources and clippy all pass (the scan never reads build.rs; without the allow clippy fails on it), so a build script can spawn a compiler despite decision 9''s pure-Rust ban. Suggested fix, which f1 offered: set the nine denied clippy lints in [workspace.lints.clippy] to forbid, keeping the scan as a second layer; with that, all three fail with E0453 ''allow(...) incompatible with previous forbid'' (I checked (2) and (3); the pre-review checked (1) and that clippy, lint-fixtures and cargo test stay green with the clippy.toml test allowances). Add a fixture for an allow the scan cannot see (e.g. r#allow) that must fail with E0453.'
+    by: cloud/20261209T190322Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 1c27c0b6a731d61ab3a606c00928abe14b39f1d9
+      buildwarden/buildwarden-relay: 85b8d682ac4cfddb4ce9c9d631f3982b821aaa5d
 marks:
   - step: design
     result: pass
