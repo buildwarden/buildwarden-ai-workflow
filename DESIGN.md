@@ -252,11 +252,11 @@ key is refused.
   the product keeps its product-code checks.
 - **Branch `queue`** (an orphan branch here, a worktree at `.dev/queue`): `config.yaml`;
   `items/<item>.yaml`, `.md` and `.design.md`, all moved to `items/done/` at the merge;
-  `evidence/<item>/` for what a host saw; `machines/<machine>.yaml`, a native wrapper's last run;
-  `QUEUE.md`, written by `wf status -o`. Every `wf` command that changes an item makes one commit
-  and pushes it; on a rejected push it reapplies the change to the state that won; other files go by
-  `wf commit`. `git push` is the one compare-and-swap all worker kinds share; `wf` never
-  force-pushes.
+  `evidence/<item>/` for what a host saw; `machines/<machine>.yaml`, a native wrapper's last run,
+  and `machines/<machine>.merge.yaml`, its merge poller's; `QUEUE.md`, written by `wf status -o`.
+  Every `wf` command that changes an item makes one commit and pushes it; on a rejected push it
+  reapplies the change to the state that won; other files go by `wf commit`. `git push` is the one
+  compare-and-swap all worker kinds share; `wf` never force-pushes.
 - **Each product repository:** its profile file and one pointer in `AGENTS.md`. Nothing is added
   to its tree per item: the design and the note stay with the item. Archived designs move here.
 

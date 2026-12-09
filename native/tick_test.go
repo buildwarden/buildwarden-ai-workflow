@@ -372,7 +372,8 @@ func tickCheckout(t *testing.T) (loop, tmp string) {
 	writeFile(t, 0o755, string(tick), seed, "native", "native-tick.sh")
 	writeFile(t, 0o644, "{}\n", seed, "native", "settings.native.json")
 	writeFile(t, 0o755, fakeWF, seed, "fake-wf.sh")
-	writeFile(t, 0o644, "build:\n\tmkdir -p dist && cp fake-wf.sh dist/wf\n", seed, "Makefile")
+	writeFile(t, 0o644, "build:\n\tmkdir -p dist && cp fake-wf.sh dist/wf && "+
+		"echo built >>\"$${BUILD_LOG:-/dev/null}\"\n", seed, "Makefile")
 	writeFile(t, 0o644, ".dev/\n.scratch/\ndist/\n", seed, ".gitignore")
 	git(t, seed, "add", ".")
 	git(t, seed, "commit", "-q", "-m", "loop")
@@ -536,5 +537,130 @@ func TestTickRefusal(t *testing.T) {
 	}
 	if _, err := os.Stat(filepath.Join(tmp, "claude.log")); err == nil {
 		t.Error("claude was started")
+	}
+}
+
+// TestTickMerge runs native-tick.sh in merge mode, as the merge poller does,
+// poll after poll against the fake wf: a poll runs wf's merge stage alone
+// (no clone reset, no stale release, no gate, no agent) and records its
+// outcome in machines/<machine>.merge.yaml, pushed only when it changes; a
+// poll that finds main and queue as the last one saw them, and that one
+// offered no merge, writes nothing; a merge offered, made or not, is looked
+// at again; and wf is built again only when main moves.
+func TestTickMerge(t *testing.T) {
+	bash := posixBash(t)
+	for _, c := range []struct {
+		name, merge     string // WF_MERGE; empty: no merge is owed
+		outcome, reason string
+		quiet           bool // the third poll writes nothing
+	}{
+		{"nothing owed", "", "idle", `reason: "idle: no merge owed"`, true},
+		{"merged", "0", "merged", `reason: "merged: p"`, false},
+		{"held", "1", "waiting", `reason: "waiting: a merge was offered and not made; ` +
+			`not merged: p (GitHub does not report o/r#1 mergeable)"`, false},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			loop, tmp := tickCheckout(t)
+			state := filepath.Join(tmp, "state")
+			wfLog, buildLog := filepath.Join(tmp, "wf.log"), filepath.Join(tmp, "build.log")
+			origin := filepath.Join(filepath.Dir(loop), "origin.git")
+			read := func(path string) string {
+				raw, _ := os.ReadFile(path)
+				return string(raw)
+			}
+			logs := func() string {
+				files, _ := filepath.Glob(filepath.Join(state, "merge", "logs", "*.log"))
+				all := ""
+				for _, f := range files {
+					all += read(f)
+				}
+				return all
+			}
+			// poll runs one poll and returns the wf calls it made and
+			// whether it pushed the queue branch.
+			poll := func(n int) (string, bool) {
+				calls, queue, before := read(wfLog), git(t, origin, "rev-parse", "queue"), logs()
+				cmd := exec.Command(bash, filepath.Join(loop, "native", "native-tick.sh"), "m", "merge")
+				cmd.Env = gitEnv("HOME="+tmp, "BW_STATE_DIR="+state, "WF_LOG="+wfLog,
+					"BUILD_LOG="+buildLog, "WF_MERGE="+c.merge, "WF_GATE=0",
+					"CLAUDE_LOG="+filepath.Join(tmp, "claude.log"),
+					"PATH="+filepath.Join(tmp, "bin")+string(os.PathListSeparator)+os.Getenv("PATH"))
+				out, code := runCode(t, cmd)
+				if code != 0 {
+					t.Fatalf("poll %d: exit %d: %s\n%s", n, code, out, logs()[len(before):])
+				}
+				t.Logf("poll %d's log:\n%s", n, logs()[len(before):])
+				return read(wfLog)[len(calls):], git(t, origin, "rev-parse", "queue") != queue
+			}
+			builds := func() int { return strings.Count(read(buildLog), "built\n") }
+
+			calls, pushed := poll(1)
+			for _, want := range []string{"wf next -all -worker machine:m/m.", "wf release -session m.",
+				"wf commit -worker host:native-tick/m."} {
+				if !strings.Contains(calls, want) {
+					t.Errorf("wf was not called with %q:\n%s", want, calls)
+				}
+			}
+			for _, not := range []string{"wf native", "wf gate", "wf release -stale"} {
+				if strings.Contains(calls, not) {
+					t.Errorf("the poll ran %q:\n%s", not, calls)
+				}
+			}
+			status := git(t, loop, "show", "origin/queue:machines/m.merge.yaml")
+			if !pushed || !strings.Contains(status, "\noutcome: "+c.outcome+"\n") ||
+				!strings.Contains(status, c.reason) {
+				t.Errorf("pushed %v, status file:\n%s\nwant outcome %s and %s", pushed, status,
+					c.outcome, c.reason)
+			}
+			if err := exec.Command("git", "-C", loop, "cat-file", "-e",
+				"origin/queue:machines/m.yaml").Run(); err == nil {
+				t.Error("the poll wrote the scheduled session's status file")
+			}
+			clone := filepath.Join(loop, ".dev", "checkouts", "o", "r")
+			if b := git(t, clone, "rev-parse", "--abbrev-ref", "HEAD"); b != "feat/left" {
+				t.Errorf("the poll moved the clone to %s", b)
+			}
+			if _, err := os.Stat(filepath.Join(tmp, "claude.log")); err == nil {
+				t.Error("the poll started claude")
+			}
+			if _, err := os.Stat(filepath.Join(state, "merge", "lock")); err == nil {
+				t.Error("the lock is left")
+			}
+
+			// Its own status push moved the queue: the next poll looks, and
+			// pushes nothing, the outcome being the same.
+			if calls, pushed := poll(2); calls == "" || pushed {
+				t.Errorf("poll 2 called wf %q, pushed %v; want calls and no push", calls, pushed)
+			}
+			before := logs()
+			calls, pushed = poll(3)
+			if quiet := calls == "" && logs() == before; quiet != c.quiet || pushed {
+				t.Errorf("poll 3 quiet %v, want %v; pushed %v; it called wf:\n%s", quiet, c.quiet,
+					pushed, calls)
+			}
+			if n := builds(); n != 1 {
+				t.Errorf("wf built %d times by three polls on one main, want 1", n)
+			}
+			git(t, loop, "commit", "-q", "--allow-empty", "-m", "main moves")
+			git(t, loop, "push", "-q", "origin", "HEAD:main")
+			if calls, _ := poll(4); calls == "" || builds() != 2 {
+				t.Errorf("after main moved: wf called %q, built %d times, want 2", calls, builds())
+			}
+		})
+	}
+}
+
+// TestTickMode: a mode other than merge is refused before anything runs.
+func TestTickMode(t *testing.T) {
+	bash := posixBash(t)
+	tmp := t.TempDir()
+	cmd := exec.Command(bash, script(t, "native-tick.sh"), "m", "sesion")
+	cmd.Env = gitEnv("HOME="+tmp, "BW_STATE_DIR="+filepath.Join(tmp, "state"))
+	out, code := runCode(t, cmd)
+	if code != 2 || strings.TrimSpace(out) != "usage: native-tick.sh <machine> [merge]" {
+		t.Errorf("exit %d, printed %q", code, out)
+	}
+	if _, err := os.Stat(filepath.Join(tmp, "state")); err == nil {
+		t.Error("the refused run made its state directory")
 	}
 }

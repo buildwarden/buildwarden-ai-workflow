@@ -4,7 +4,9 @@ The prompts of the cloud scheduled tasks that run BuildWarden's development
 loop. A task's prompt is a copy of the text here: change it here first, as an
 item (`LOOP.md`, "Changing the loop"), then in the task. A native machine's
 schedule is its installer's (`native/install-macos.sh`,
-`native/install-windows.ps1`) and has no prompt of its own.
+`native/install-windows.ps1`) and has no prompt of its own; on Windows it
+also installs the merge poller, a second task that runs only the wrapper's
+merges, every few minutes (`install-merge`).
 
 Both tasks are in place and enabled since 2026-12-02, and the tick has run
 from its schedule. No agent creates, enables or edits a scheduled task

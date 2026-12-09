@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Scheduled native session for one machine, macOS or Linux (Git Bash on Windows).
 #
-#   native/native-tick.sh <machine>      # e.g. macbook
+#   native/native-tick.sh <machine>        # e.g. macbook
+#   native/native-tick.sh <machine> merge  # the merge poller (below)
 #
 # Run by launchd (install-macos.sh) or Task Scheduler (install-windows.ps1)
 # from a dedicated checkout of the loop's repository that nobody edits by
@@ -31,6 +32,20 @@
 # those it finds; skipped under Git Bash, whose ps shows no environment), no
 # lease (a step it took is marked or given back) and no change in .dev/queue.
 # Any other run is failed, with why.
+#
+# The merge poller is this script in merge mode, run every few minutes from a
+# second dedicated checkout (install-windows.ps1 install-merge), so a merge
+# ready just after a scheduled run does not wait hours for the next. Its
+# state directory is $BW_STATE_DIR/merge, with its own lock and logs. A poll
+# first reads origin's main and queue with git ls-remote. When both are as
+# the last poll saw them and that poll was offered no merge, it exits
+# writing nothing at all, no log included; a poll offered a merge (merged,
+# held for pending CI or refused) leaves the next one to look again. Any
+# other poll does steps 1 and 2 (make build only when main moved since the
+# last build), then step 5 alone: no clone reset, no lease release but its
+# own, no gate, no agent. Its status file is machines/<machine>.merge.yaml,
+# pushed only when the outcome or the reason changes: merged, idle (no merge
+# owed), waiting (a merge offered and not made, with why) or failed.
 #
 # Every exit after the lock is taken records the run in machines/<machine>.yaml
 # on the queue branch, through wf commit: outcome worked, idle, skipped or
@@ -63,24 +78,46 @@
 # argument; this script never runs with xtrace.
 set -euo pipefail
 
-machine="${1:?usage: native-tick.sh <machine>}"
+machine="${1:?usage: native-tick.sh <machine> [merge]}"
+mode="${2:-session}"
+case $mode in
+session | merge) ;;
+*)
+	echo "usage: native-tick.sh <machine> [merge]" >&2
+	exit 2
+	;;
+esac
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 if [ "$(uname -s)" = Darwin ]; then
 	state="${BW_STATE_DIR:-$HOME/Library/Application Support/buildwarden-native}"
 else
 	state="${BW_STATE_DIR:-$HOME/.local/state/buildwarden-native}"
 fi
+[ "$mode" = session ] || state="$state/merge"
 mkdir -p "$state/logs"
 run="$(date -u +%Y%m%dT%H%M%SZ)"
 now="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 session="$machine.$run"
 queue=.dev/queue
-exec >>"$state/logs/$run.log" 2>&1
-echo "native-tick $machine $run in $repo"
+status_file="machines/$machine.yaml"
+[ "$mode" = session ] || status_file="machines/$machine.merge.yaml"
 
 # launchd starts with a bare PATH; pick up ~/.local/bin (the owner's own
 # overrides), rustup's proxies, then mise and Homebrew.
 export PATH="$HOME/.local/bin:/opt/homebrew/opt/rustup/bin:$HOME/.cargo/bin:$HOME/.local/share/mise/shims:/opt/homebrew/bin:/usr/local/bin:$PATH"
+
+# A merge poll with nothing new exits here, before its log or lock exists. A
+# failed ls-remote leaves heads empty: the poll goes on and logs the fetch.
+heads=""
+if [ "$mode" = merge ]; then
+	heads=$(git -C "$repo" ls-remote origin refs/heads/main refs/heads/queue 2>/dev/null) || heads=""
+	if [ -n "$heads" ] && [ "$heads" = "$(cat "$state/seen" 2>/dev/null)" ]; then
+		exit 0
+	fi
+fi
+exec >>"$state/logs/$run.log" 2>&1
+echo "native-tick $machine $mode $run in $repo"
+[ "$mode" = session ] || [ -n "$heads" ] || echo "git ls-remote origin failed"
 
 # One session per machine at a time; a stale lock (no live pid) is taken over.
 lock="$state/lock"
@@ -158,7 +195,7 @@ wf_release() {
 # (see the top).
 # shellcheck disable=SC2329 # called from the EXIT trap
 record_status() {
-	local f="machines/$machine.yaml" prev_outcome prev_reason prev_since prev_last since
+	local f="$status_file" prev_outcome prev_reason prev_since prev_last since
 	cd "$repo" || return
 	[ -x dist/wf ] && [ -d "$queue" ] || { echo "status: no wf or no $queue; not recorded"; return; }
 	fetch origin '+refs/heads/queue:refs/remotes/origin/queue' || { echo "status: cannot fetch the queue branch"; return; }
@@ -170,7 +207,7 @@ record_status() {
 	prev_since=$(sed -n 's/^since: //p' "$queue/$f" 2>/dev/null)
 	prev_last=$(sed -n 's/^last_run: //p' "$queue/$f" 2>/dev/null)
 	if [ "$prev_outcome" = "$outcome" ] && [ "$prev_reason" = "$reason" ] &&
-		[ $(($(date -u +%s) - $(epoch "$prev_last"))) -lt 86400 ]; then
+		{ [ "$mode" = merge ] || [ $(($(date -u +%s) - $(epoch "$prev_last"))) -lt 86400 ]; }; then
 		echo "status: $outcome, unchanged since $prev_since; not pushed"
 		return
 	fi
@@ -178,14 +215,14 @@ record_status() {
 	[ "$prev_outcome" = "$outcome" ] && [ -n "$prev_since" ] && since="$prev_since"
 	mkdir -p "$queue/machines"
 	cat >"$queue/$f" <<-EOF
-		# Written by native/native-tick.sh. One line of reason, no logs.
+		# Written by native/native-tick.sh ($mode). One line of reason, no logs.
 		machine: $machine
 		last_run: $now
 		outcome: $outcome
 		reason: "$reason"
 		since: $since
 	EOF
-	if dist/wf commit -worker "host:native-tick/$session" -m "$machine: status $outcome" "$f"; then
+	if dist/wf commit -worker "host:native-tick/$session" -m "$machine: $mode status $outcome" "$f"; then
 		echo "status: pushed $outcome ($reason)"
 	else
 		echo "status: wf commit failed; not pushed"
@@ -400,8 +437,9 @@ trap on_exit EXIT
 find "$state/logs" -name '*.log' -mtime +30 -delete 2>/dev/null || true
 
 # pmset's output is captured first: under pipefail, grep -q exiting on the
-# first match makes pmset's next write SIGPIPE and the pipeline 141.
-if [ "${BW_FORCE:-}" != 1 ] && [ "$(uname -s)" = Darwin ]; then
+# first match makes pmset's next write SIGPIPE and the pipeline 141. A merge
+# needs neither power nor disk.
+if [ "$mode" = session ] && [ "${BW_FORCE:-}" != 1 ] && [ "$(uname -s)" = Darwin ]; then
 	batt=$(pmset -g batt 2>/dev/null || true)
 	case $batt in
 	*"AC Power"*) ;;
@@ -409,7 +447,7 @@ if [ "${BW_FORCE:-}" != 1 ] && [ "$(uname -s)" = Darwin ]; then
 	esac
 fi
 free_gb=$(df -Pk "$repo" | awk 'NR==2 {print int($4/1024/1024)}')
-if [ "$free_gb" -lt "${BW_MIN_FREE_GB:-40}" ]; then
+if [ "$mode" = session ] && [ "$free_gb" -lt "${BW_MIN_FREE_GB:-40}" ]; then
 	echo "${free_gb}G free, need ${BW_MIN_FREE_GB:-40}G (VM images and test caches)"
 	skip "low disk"
 fi
@@ -420,6 +458,8 @@ if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
 	stop "the dedicated checkout has local changes"
 fi
 stage="sync"
+# A poll that fails before it writes seen again is not skipped by the next.
+rm -f "$state/seen"
 fetch --prune origin
 git switch -q main
 git reset -q --hard origin/main
@@ -430,15 +470,25 @@ else
 	git worktree add -q -B queue "$queue" origin/queue
 fi
 stage="build wf"
-make build
-stage="clones"
-clones=$(dist/wf native -machine "$machine" -clones) || stop "wf native -clones failed"
-reset_clones cleanup
-[ -z "$leftover" ] || echo "cleanup: $leftover"
-# The gate does not offer a step another worker leases, so the leases an
-# earlier scheduled session of this machine left are released first.
-stage="release"
-wf_release -stale -machine "$machine" -session "$session" || stop "wf release -stale failed"
+main=$(git rev-parse HEAD)
+if [ "$mode" = merge ] && [ -x dist/wf ] && [ "$main" = "$(cat "$state/built" 2>/dev/null)" ]; then
+	echo "wf: built at $main already"
+else
+	make build
+	echo "$main" >"$state/built"
+fi
+# The poller leaves the clones to wf, which fetches what it reads, and
+# releases no earlier lease: a scheduled session may be running beside it.
+if [ "$mode" = session ]; then
+	stage="clones"
+	clones=$(dist/wf native -machine "$machine" -clones) || stop "wf native -clones failed"
+	reset_clones cleanup
+	[ -z "$leftover" ] || echo "cleanup: $leftover"
+	# The gate does not offer a step another worker leases, so the leases an
+	# earlier scheduled session of this machine left are released first.
+	stage="release"
+	wf_release -stale -machine "$machine" -session "$session" || stop "wf release -stale failed"
+fi
 # The merges config.yaml gives this machine (a trunk's merge: <machine>) are
 # the wrapper's, not the session's: wf merge holds each to its conditions. One
 # that does not merge waits for the next run: its lease goes back by session,
@@ -452,11 +502,16 @@ case $rc in
 *) stop "wf next for the machine's merges failed" ;;
 esac
 [ $rc -eq 0 ] || owed=""
+offered="" merged=""
 while IFS="$(printf '\t')" read -r name step _; do
 	[ "$step" = merge ] || continue
+	offered=1
 	if out=$(dist/wf claim "$name" merge -worker "$merger" 2>&1); then
-		out=$(dist/wf merge "$name" -worker "$merger" 2>&1) ||
+		if out=$(dist/wf merge "$name" -worker "$merger" 2>&1); then
+			merged="${merged:+$merged, }$name"
+		else
 			unmerged="${unmerged:+$unmerged, }$name ($(printf '%s\n' "$out" | tail -n 1))"
+		fi
 	fi
 	printf 'merge: %s\n%s\n' "$name" "$out"
 done <<EOF
@@ -464,6 +519,19 @@ $owed
 EOF
 wf_release -session "$session" -why "not merged; the next run tries again" ||
 	stop "wf release of the machine's merges failed"
+if [ "$mode" = merge ]; then
+	if [ -n "$merged" ]; then
+		outcome=merged reason="merged: $merged"
+	elif [ -n "$offered" ]; then
+		outcome=waiting reason="waiting: a merge was offered and not made"
+	else
+		outcome=idle reason="idle: no merge owed"
+	fi
+	# Only a poll offered no merge lets the next one skip unchanged heads.
+	[ -n "$offered" ] || [ -z "$heads" ] || printf '%s\n' "$heads" >"$state/seen"
+	echo "$reason"
+	exit 0
+fi
 stage="gate"
 if [ "${BW_FORCE:-}" = 1 ]; then
 	echo "gate: skipped (BW_FORCE=1)"
