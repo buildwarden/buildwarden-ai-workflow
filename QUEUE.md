@@ -6,7 +6,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 | Item | Priority | State | Owed |
 |---|---|---|---|
-| m1-relay-foundation | 1 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
+| m1-relay-foundation | 1 | working | build (cloud) |
+| native-merge-poller | 1 | working | validate/windows-any (host:windows-any, leased to host:windows-any/windows-desktop.attended-20261209T180224Z) |
 | program-land | 2 | held |  |
 | build-link-container | 3 | idea |  |
 | build-link-firecracker | 3 | idea |  |
@@ -14,7 +15,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | build-link-qemu | 3 | idea |  |
 | build-link-vz | 3 | idea |  |
 | prebuilt-artifacts | 3 | held |  |
-| s3-build-link-contract | 3 | needs-jeff | design (cloud, waits for q1) |
 | m2-relay-core | 4 | idea |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
@@ -23,13 +23,19 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | configuration-bugfixes | 7 | held |  |
 | runtime-former-values-removal | 8 | held |  |
 | relay-exit-code-unreadable | 9 | held |  |
+| ci-macos-runner-unassigned | 10 | idea |  |
+| qemu-build-vm-exit-watch | 11 | idea |  |
+| qemu-windows-guests | 12 | idea |  |
+| firecracker-firewalld-refused | 13 | idea |  |
+| proxy-bypasses-relay | 14 | idea |  |
+| relay-no-collector-redirects | 15 | idea |  |
+| executor-initialize-conformance | 16 | idea |  |
+| disk-collector-lenient-completion | 17 | idea |  |
+| disk-collector-refusal-ends-session | 18 | idea |  |
+| claim-strict-read | 19 | idea |  |
+| ledgerfirst-handler-order | 20 | idea |  |
 
-3 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- m1-relay-foundation: design-review: the final design review, for security (relay crates, invariant enforcement, CI workflows, SECURITY.md change; umbrella security note and truststore posture amended under docs/), seam (relay gets conformance/ pinning five seam suites at v0.1.0; umbrella moves where the truststore seam is specified (S2 folded into M5)), departure (Decision 17 removes CODE_OF_CONDUCT.md though the brief says made real (per q1 3c); Decision 19 edits umbrella text the brief does not name)
-- s3-build-link-contract: q1 (blocks design): Two questions; the rest of the design is written (decisions 7 and 12 hold the recommendations, marked asked). 1. The per-build check (DRV-82, decision 7): must a by-configuration driver check, at every build and with the build's own privileges, every part the guarantee rests on, and refuse the build when it cannot check one? Found: the umbrella leaves 'what firecracker's unprivileged preflight can check' to S3; today its doctor checks the host rules as root only. Depends on it: DRV-82's text, and what build-link-firecracker must build. 2. Outside the contract: does S3 also make the one-sentence edits the umbrella assigns it, namely BOOT-01 (bootstrap.md) points to the guarantee and to each driver's declared class, GLOBAL-08's driver-contract bullet names it, and the book's seams page says seam 7 is in the driver contract? The brief's approach names only the contract and the umbrella. Each driver's mapping row gets its class from that driver's own item either way.
+4 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -48,8 +54,20 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - configuration-bugfixes: q1 (a hold, resumes program-end): FLOW-20 freeze: not a program item and not exempt. Resume when Jeff says, or when the freeze ends. Recommended: resume it
 - runtime-former-values-removal: q1 (a hold, resumes the change that prepares 1.0): Held until 1.0 (runtime-cli-project-path a4 (d), Jeff, 2026-11-15): resume in the change that prepares 1.0, and not before runtime-cli-project-path's PR has merged. Not a program item and not exempt from the FLOW-20 freeze. Recommended: resume it
 - relay-exit-code-unreadable: q1 (a hold, resumes program-end): FLOW-20 freeze: not a program item and not exempt (not a fix for a regression on main under FLOW-09, nor a security fix). Resume when Jeff says, or when the freeze ends. Recommended: resume it
+- ci-macos-runner-unassigned: an idea to scope: GitHub-hosted macOS arm64 jobs are intermittently never given a runner and cancelled at 15 minutes (relay#8 run 48365518025; ai-workflow main runs on 2026-12-03 and 2026-12-09), turning ci-ok red with no code at fault
+- qemu-build-vm-exit-watch: an idea to scope: The qemu driver does not watch the build VM, so a guest that powers off without completing waits for --timeout instead of failing at once
+- qemu-windows-guests: an idea to scope: The qemu driver supports Windows guests
+- firecracker-firewalld-refused: an idea to scope: Firecracker setup and doctor refuse on any host running firewalld, even after the upstream TAPs are in the trusted zone the fix names
+- proxy-bypasses-relay: an idea to scope: The executor and the reference claimant honour HTTP_PROXY and NO_PROXY, so a build's requests, and the claim with its tokens, can reach a proxy in place of the relay
+- relay-no-collector-redirects: an idea to scope: The relay follows no redirect from the collector on inputs, signals or outputs
+- executor-initialize-conformance: an idea to scope: At M6's last step, the executor's initialize and bootstrap.Parse meet executor-initialize and bootstrap-config, vz stops passing --ip, and the executor gets its conformance suite
+- disk-collector-lenient-completion: an idea to scope: The disk collector reads the completion leniently, and a completion with no exit_code is recorded as success
+- disk-collector-refusal-ends-session: an idea to scope: The disk collector refuses a capture before reading its body, so its trailer ends the relay's tunnel and the whole session
+- claim-strict-read: an idea to scope: relay-claim's CLAIM-18 and CLAIM-28 let a relay read a claim body leniently: narrow them to a MUST refuse, with suite cases, once the Go relay is retired
+- ledgerfirst-handler-order: an idea to scope, which blocks m2-relay-core, itself not in flight: collector-outputs' ledgerFirst reads handler-entry order as send order, so it fails now and then on a relay that meets COLLOUT-26 over the claim tunnel
 
 ## Notes
 
-- config.yaml names no profile for buildwarden/buildwarden-relay, so no gate runs there and no changed path raises a design review
+- the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
 - the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
+- native-merge-poller: validate/windows-any: buildwarden/buildwarden-ai-workflow lists no native.unaffected.windows-any, so every change of its branch re-runs the host
