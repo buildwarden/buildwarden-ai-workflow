@@ -92,6 +92,15 @@ findings:
     found_at:
       buildwarden/buildwarden-ai-workflow: 9c2ee75d6ee3010c5217bed62259102897b7eea6
       buildwarden/buildwarden-relay: 70765eeea2c9311c5604076630f69d850145f0d0
+  - id: f4
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden-relay:xtask/src/pins.rs:176
+    text: 'check-pins checks [lints] workspace = true and publish.workspace only for the members listed in Cargo.toml, but a path dependency inside the workspace root is an implicit member, and lint-sources reads only crates/*/src. Trigger (reproduced at 70765ee): helpers/evil/Cargo.toml with no [lints], its lib.rs ''pub fn f(o: Option<u8>) -> u8 { let x = o.unwrap(); unsafe { core::ptr::read(&raw const x) } }'', and relay-core depending on it by path: cargo metadata lists evil as a workspace member, check-pins says ''the members agree'', and ''cargo clippy --workspace --all-targets --locked -- -D warnings'' exits 0 with only cargo''s manifest warnings. So unsafe_code = forbid and the restriction denies do not hold for code relay-core links, contrary to decision 7/10 and docs/invariants.md:18,104 (''every member''). Fix: take the members from ''cargo metadata --no-deps'' workspace_members (and fail on any path dependency outside crates/, or scan it too), with a test or fixture.'
+    by: cloud/20261209T172755Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 9c2ee75d6ee3010c5217bed62259102897b7eea6
+      buildwarden/buildwarden-relay: 70765eeea2c9311c5604076630f69d850145f0d0
 marks:
   - step: design
     result: pass
