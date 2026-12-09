@@ -72,6 +72,24 @@ first real image. Scoped with Jeff on 2026-12-02. Prior art: the old loop's desi
   earlier amendments did; the Archive summary, a record, is not.
 - The relay's profile keeps `loop-profile.yaml` and the whole of `.github/` under
   `security`, as `relay-loop-profile` had them, so relaxing the profile reaches Jeff.
+- Build: the profile's `security` list also has `.cargo/` (decision 13 did not list it):
+  `.cargo/config.toml` holds the alias that says what `cargo xtask gate` runs.
+- Build: relay-native and relay-hermit do not depend on relay-core yet: cargo's
+  `unused_dependencies` lint warns on a dependency nothing uses; M2 adds it with code.
+- Build: the host toolchain is 1.100.1 and cargo-deny 0.22.3, the newest releases;
+  the fixtures for "newer than 1.94" are `u32::bit_width` (1.97) and `if let` guards.
+- Build: the lint fixtures are a root member, `lint-fixtures/`, outside `crates/` so
+  the source scan does not read them; beyond the design's cases they cover each other
+  denied lint and the scan's `use` aliases, globs, cfg branches and macro input.
+- Build: deny.toml sets `unused-allowed-license = "allow"`: the licence list is the
+  policy, and a licence no crate uses yet is not a warning.
+- Build: GitHub runs a schedule only from the default branch, `main`, so the weekly
+  `check-pins --online` starts when the program lands; until then it runs on demand.
+- Build: `cargo xtask conformance` fails when target files exist but none declares this
+  host's OS, as buildwarden's hook does; with no target file it passes, as designed.
+- Build, use case 2: `loop-profile.yaml` parses with wf's `profile.Parse` and passes
+  `CheckTrunk` for `program/componentization`, and `cargo xtask gate` exits 0 at the
+  branch head.
 
 ## Merge order
 
