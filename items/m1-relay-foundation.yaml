@@ -182,6 +182,15 @@ findings:
     found_at:
       buildwarden/buildwarden-ai-workflow: 9c2ee75d6ee3010c5217bed62259102897b7eea6
       buildwarden/buildwarden-relay: 70765eeea2c9311c5604076630f69d850145f0d0
+  - id: f14
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-ai-workflow:docs/program/componentization.md:365
+    text: 'Folding S2 into M5 dropped S2''s executor half (''the executor fetches it''): no phase row now says when the executor or initialize starts fetching the truststores, while BOOT-05''s ''fetched from the relay'' (line 559) is assigned to M5, which changes only specs and the relay. Decision 19 prescribes these exact edits and Decision 18 leaves each rule change to its item''s design, so this is not a departure; the M6 row could name the fetch and the BOOT-05 rows read ''M5; M6''.'
+    by: cloud/20261209T172755Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 9c2ee75d6ee3010c5217bed62259102897b7eea6
+      buildwarden/buildwarden-relay: 70765eeea2c9311c5604076630f69d850145f0d0
 marks:
   - step: design
     result: pass
