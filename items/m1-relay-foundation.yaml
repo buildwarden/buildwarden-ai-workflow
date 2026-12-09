@@ -492,7 +492,11 @@ marks:
     by: cloud/20261209T212423Z
     when: 2026-12-09T22:19:12Z
     note: 'delta at 57115f6: f23 closed, q4 applied, f25, f26 taken; f27 fix (regression: nothing holds the nine at deny in the workspace table the entry crates inherit); f28 note'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
+      buildwarden/buildwarden-relay: 944888f31677b682c54a929d6f35d73209b5fe3a
     by: cloud/20261209T212423Z
-    until: 2026-12-10T00:41:45Z
+    when: 2026-12-09T22:54:42Z
+    note: 'q5: f27 fixed (check-pins holds the nine at least deny in the workspace table; fixtures compile under it again), f28 fixed (relay-core by package name); gate passes, reviewer scenario fails it; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
