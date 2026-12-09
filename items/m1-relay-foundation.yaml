@@ -119,6 +119,11 @@ findings:
     found_at:
       buildwarden/buildwarden-ai-workflow: 9c2ee75d6ee3010c5217bed62259102897b7eea6
       buildwarden/buildwarden-relay: 70765eeea2c9311c5604076630f69d850145f0d0
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden-ai-workflow: 1c27c0b6a731d61ab3a606c00928abe14b39f1d9
+      buildwarden/buildwarden-relay: 7271329b4425f9058220b7cef05af0883ac21724
+    closed_by: cloud/20261209T172755Z
   - id: f5
     class: fix
     rule: design
