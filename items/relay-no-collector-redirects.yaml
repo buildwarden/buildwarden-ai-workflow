@@ -1,0 +1,3 @@
+item: relay-no-collector-redirects
+title: The relay follows no redirect from the collector on inputs, signals or outputs
+priority: 15
