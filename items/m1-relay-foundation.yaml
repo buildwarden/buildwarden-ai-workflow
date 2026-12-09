@@ -383,6 +383,15 @@ findings:
     found_at:
       buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
       buildwarden/buildwarden-relay: f76d8d4225dc03222a977b47c029d21360e391ce
+  - id: f27
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden-relay:xtask/src/pins.rs:239
+    text: 'Regression in the q4 delta: nothing holds the nine clippy lints at deny in Cargo.toml''s [workspace.lints.clippy], the only table that bans them in relay-native, relay-hermit and xtask (decision 7: the entry crates keep them at deny). forbidding_lints() (pins.rs:239-259) copies [workspace.lints] and then inserts all nine at forbid, so a lint deleted from or lowered in the workspace table never shows as a difference for relay-core or lint-fixtures; members() checks only `workspace = true` for the others; and lint-fixtures now writes relay-core''s forbid table out instead of `[lints] workspace = true`, so the clippy cases (unwrap, path-exists, fs-read, process-command, hermit-unwrap, ...) and allow-forbidden exercise that copy, never the workspace table. Trigger (reproduced at 57115f6 in a fresh git-archive copy, since removed): delete `unwrap_used = "deny"` and set `disallowed_methods = "allow"` in the root Cargo.toml, and make relay-native''s main call std::path::Path::new("/x").exists() and std::env::args().next().unwrap(): check-pins prints its all-clear, cargo clippy --workspace --all-targets --locked -- -D warnings finishes clean, lint-sources reports nothing forbidden, and lint-fixtures reports all 58 cases fail with their own lint. At f76d8d4 the same edit failed lint-fixtures (its table was the workspace''s). docs/invariants.md:78 and :94 name [workspace.lints.clippy] as where the entry crates'' deny is held, and the design''s Tests require a fixture that fails without each check. Suggested fix: check-pins requires each lint of FORBIDDEN to be "deny" (or forbid) in [workspace.lints.clippy], with a pins fixture (e.g. the workspace with one of the nine missing and one at allow); or run at least one clippy case under `[lints] workspace = true`.'
+    by: cloud/20261209T212423Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
+      buildwarden/buildwarden-relay: 57115f6d41bb69cc63917d014a59cf1bf4b5cf2f
 marks:
   - step: design
     result: pass
