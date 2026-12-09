@@ -385,3 +385,7 @@ marks:
     by: cloud/20261209T212423Z
     when: 2026-12-09T21:31:53Z
     note: 'f15, f17 fixed (clippy bans forbid; lock path packages by name+version); f16 closed (config allowlist; q3: no build scripts in relay crates); gate passes, every bypass reproduced before and failing after; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261209T212423Z
+    until: 2026-12-09T23:32:53Z
