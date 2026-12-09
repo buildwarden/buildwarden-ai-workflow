@@ -264,6 +264,15 @@ findings:
     found_at:
       buildwarden/buildwarden-ai-workflow: 1c27c0b6a731d61ab3a606c00928abe14b39f1d9
       buildwarden/buildwarden-relay: 85b8d682ac4cfddb4ce9c9d631f3982b821aaa5d
+  - id: f18
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-relay:xtask/src/sources.rs:91
+    text: 'lint-sources reads only crates/*/src, so a relay crate whose manifest sets ''[lib] path = "core/lib.rs"'' (or a [[bin]] path outside src/) moves that code out of the scan and its scan-only bans (std::os::*::fs/process, the async runtimes'' paths, the keyword unsafe, suppression attributes) no longer apply to it; clippy still lints it. The pre-review reproduced it at 85b8d68. Same class as f8''s #[path]; a deliberate edit under crates/ that raises security. Cheap hardening beside f8''s: check-pins requires every relay member target''s src_path (cargo metadata) to sit under crates/<name>/src/.'
+    by: cloud/20261209T190322Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 1c27c0b6a731d61ab3a606c00928abe14b39f1d9
+      buildwarden/buildwarden-relay: 85b8d682ac4cfddb4ce9c9d631f3982b821aaa5d
 marks:
   - step: design
     result: pass
