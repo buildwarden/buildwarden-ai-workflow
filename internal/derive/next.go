@@ -52,16 +52,12 @@ func Next(items []*item.Item, views map[string]*View, lim Limits, worker string,
 		v := views[it.Name]
 		full := lim.InProgress > 0 && started >= lim.InProgress
 		waits := Waiting(it, items, merged)
-		if v != nil && v.MergeWaits != nil && does(kind, *v.MergeWaits) {
-			idle = append(idle, it.Name+" merge: it waits for "+v.MergeWaits.Blocked)
-			continue
-		}
 		if why := passedOver(it, v, kind, full, waits, takes); why != "" {
 			idle = append(idle, it.Name+": "+why)
 			continue
 		}
 		before := len(offers)
-		for _, s := range v.Owed {
+		for _, s := range v.steps() {
 			why := ""
 			switch {
 			case !does(kind, s):
@@ -83,6 +79,15 @@ func Next(items []*item.Item, views map[string]*View, lim Limits, worker string,
 		}
 	}
 	return offers, idle
+}
+
+// steps is the owed steps and, after them, the merge that waits for CI: its
+// merger is told of it as of a blocked step, so it knows to look again.
+func (v *View) steps() []Step {
+	if v.MergeWaits == nil {
+		return v.Owed
+	}
+	return append(slices.Clone(v.Owed), *v.MergeWaits)
 }
 
 // does reports whether a worker of the kind does the step: the steps that
@@ -116,7 +121,7 @@ func passedOver(it *item.Item, v *View, kind string, full bool, waits []string,
 		return "it has no view, so nothing of it is offered"
 	}
 	mine := false
-	for _, s := range v.Owed {
+	for _, s := range v.steps() {
 		mine = mine || does(kind, s)
 	}
 	if !mine {
