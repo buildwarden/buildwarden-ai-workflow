@@ -41,6 +41,14 @@ findings:
     by: cloud/20261209T180224Z
     found_at:
       buildwarden/buildwarden-ai-workflow: 2c6598b2adb40fc954e5154008d93f6708982c04
+  - id: f4
+    class: note
+    rule: LOOP.md, Program items
+    where: buildwarden/buildwarden-ai-workflow:LOOP.md:458
+    text: LOOP.md, the rule's home, still says a machine's merge is its wrapper script's 'at the start of each scheduled run'; the diff adds the merge poller as a second runner of that merge every few minutes. Jeff's brief names it, so this is no authority finding, but the rule's text does not name the poller.
+    by: cloud/20261209T180224Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 2c6598b2adb40fc954e5154008d93f6708982c04
 marks:
   - step: build
     result: pass
