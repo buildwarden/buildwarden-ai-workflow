@@ -271,3 +271,7 @@ marks:
     by: cloud/20261209T190322Z
     when: 2026-12-09T19:11:03Z
     note: 'f1, f2, f4-f7 fixed; q2 applied: Hermit-channel clippy -D warnings in the gate, decision 12 amended, f3 closed; gate passes, f3 reproduction now fails it; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261209T190322Z
+    until: 2026-12-09T21:12:02Z
