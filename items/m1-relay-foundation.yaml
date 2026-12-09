@@ -436,3 +436,7 @@ marks:
     by: cloud/20261209T212423Z
     when: 2026-12-09T21:47:58Z
     note: 'delta at f76d8d4 / ab4e3c6: f15, f16, f17 closed; f23 fix (a relay crate can depend on the xtask member, which the bans do not hold); notes f24 (forbid breaks clap derive and tokio::test), f25, f26'
+leases:
+  - step: build
+    by: cloud/20261209T212423Z
+    until: 2026-12-09T23:57:14Z
