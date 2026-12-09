@@ -482,3 +482,7 @@ marks:
     by: cloud/20261209T212423Z
     when: 2026-12-09T22:19:12Z
     note: 'delta at 57115f6: f23 closed, q4 applied, f25, f26 taken; f27 fix (regression: nothing holds the nine at deny in the workspace table the entry crates inherit); f28 note'
+leases:
+  - step: build
+    by: cloud/20261209T212423Z
+    until: 2026-12-10T00:41:45Z
