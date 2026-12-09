@@ -120,7 +120,8 @@ is the paths the branch itself changed since; trunk's changes arriving by a merg
    5. each on its own: `validate/<host>` for every host that does not pass, and `review` when it
       does not pass: a full pass when the item has no review mark, afterwards the delta from
       the last review's commits, with full judgment;
-   6. when the item is PR ready (rule 3): `publish` while a PR is a draft, then `merge`.
+   6. when the item is PR ready (rule 3): `publish` while a PR is a draft, then `merge`, which
+      waits for GitHub to report the PR mergeable when its merger is not Jeff.
 
    A trigger with no `reviewed_at` owes `design-review` to Jeff beside these, and build and
    publish wait for it; after a fail of his it is owed again once a `design` or `build` pass
@@ -146,7 +147,10 @@ is the paths the branch itself changed since; trunk's changes arriving by a merg
    anyone but `jeff`, a queued item that is no fix for a red trunk while `limits.in_progress` items
    are started and neither merged nor held; a host step to a machine that
    does not list every repository of the item; a step to the session that gave it back; anything
-   once the session has taken `limits.run_steps` (`native_steps` in a native session).
+   once the session has taken `limits.run_steps` (`native_steps` in a native session). The worker
+   that will merge an item which lacks only pending CI is told so in an idle line,
+   `<item> merge: it waits for CI on <PRs>`, as it is of a merge that waits for GitHub: a merge
+   poller looks again at the next poll.
 
 ## Human gates
 
@@ -252,11 +256,11 @@ key is refused.
   the product keeps its product-code checks.
 - **Branch `queue`** (an orphan branch here, a worktree at `.dev/queue`): `config.yaml`;
   `items/<item>.yaml`, `.md` and `.design.md`, all moved to `items/done/` at the merge;
-  `evidence/<item>/` for what a host saw; `machines/<machine>.yaml`, a native wrapper's last run;
-  `QUEUE.md`, written by `wf status -o`. Every `wf` command that changes an item makes one commit
-  and pushes it; on a rejected push it reapplies the change to the state that won; other files go by
-  `wf commit`. `git push` is the one compare-and-swap all worker kinds share; `wf` never
-  force-pushes.
+  `evidence/<item>/` for what a host saw; `machines/<machine>.yaml`, a native wrapper's last run,
+  and `machines/<machine>.merge.yaml`, its merge poller's; `QUEUE.md`, written by `wf status -o`.
+  Every `wf` command that changes an item makes one commit and pushes it; on a rejected push it
+  reapplies the change to the state that won; other files go by `wf commit`. `git push` is the one
+  compare-and-swap all worker kinds share; `wf` never force-pushes.
 - **Each product repository:** its profile file and one pointer in `AGENTS.md`. Nothing is added
   to its tree per item: the design and the note stay with the item. Archived designs move here.
 

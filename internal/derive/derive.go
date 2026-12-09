@@ -115,6 +115,10 @@ type View struct {
 	// Ready is rule 3; Missing is each thing lacking, one line each.
 	Ready   bool
 	Missing []string
+	// MergeWaits is the merge an item that lacks nothing but pending CI
+	// waits for, Blocked naming the pull requests; nil otherwise. It is owed
+	// to no one, so wf next tells its merger to look again (Next).
+	MergeWaits *Step
 	// Jeff is each thing that is Jeff's; Notes, each default taken.
 	Jeff  []Need
 	Notes []string
@@ -517,7 +521,9 @@ func (d *deriving) owed() ([]Step, error) {
 		steps = append(steps, d.review())
 	}
 	if !d.view.Ready {
-		return steps, nil
+		w, err := d.mergeWaits()
+		d.view.MergeWaits = w
+		return steps, err
 	}
 	last, err := d.publishOrMerge()
 	if err != nil {
@@ -557,7 +563,36 @@ func (d *deriving) publishOrMerge() (Step, error) {
 	if err != nil {
 		return Step{}, err
 	}
-	return d.step(item.Merge, who, next.name()+" into "+next.work.Trunk), nil
+	s := d.step(item.Merge, who, next.name()+" into "+next.work.Trunk)
+	if s.Blocked == "" && who != Jeff && !next.pr.Mergeable {
+		// wf merge would refuse it: no worker claims and releases it in vain.
+		s.Blocked = "GitHub to report " + next.name() + " mergeable"
+	}
+	return s, nil
+}
+
+// mergeWaits is the merge of an item that lacks only CI that is pending,
+// one line of Missing for each such entry; nil for any other item.
+func (d *deriving) mergeWaits() (*Step, error) {
+	var pending []string
+	for _, e := range d.entries {
+		if !e.settled && e.work.PR != 0 && e.ci() == Pending {
+			pending = append(pending, e.name())
+		}
+	}
+	if len(pending) == 0 || len(pending) != len(d.view.Missing) {
+		return nil, nil
+	}
+	next, err := d.nextToMerge()
+	if err != nil {
+		return nil, err
+	}
+	who, err := d.w.MergeBy(next.work)
+	if err != nil {
+		return nil, err
+	}
+	return &Step{Name: item.Merge, Who: who, Why: next.name() + " into " + next.work.Trunk,
+		Blocked: "CI on " + strings.Join(pending, ", ")}, nil
 }
 
 // nextToMerge is the first entry not merged whose after entries all are.

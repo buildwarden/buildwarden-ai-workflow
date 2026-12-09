@@ -1,7 +1,7 @@
 // Package native holds only tests: the files it checks are the scheduled
 // native session's permissions (settings.native.json), its wrapper
-// (native-tick.sh), the three scripts a session reaches a branch, a push and
-// a tag through, and the macOS installer.
+// (native-tick.sh, the merge poller too), the three scripts a session
+// reaches a branch, a push and a tag through, and the macOS installer.
 package native
 
 import (
@@ -325,6 +325,7 @@ func TestPushAndCloneRules(t *testing.T) {
 		{`git -C .scratch/o/r/x commit -m "a push fix"`, true, true},
 		{"git -C .scratch/o/r/x commit -F ../x.msg", true, false},
 		{"native/native-tick.sh macbook", false, false},
+		{"native/native-tick.sh macbook merge", false, false},
 		{"native/install-macos.sh install", false, false},
 		{"gh pr merge 12", false, true},
 	} {

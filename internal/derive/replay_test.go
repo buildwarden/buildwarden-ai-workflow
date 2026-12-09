@@ -219,13 +219,20 @@ func TestReplayConfigLookupTestSymlinkedTmp(t *testing.T) {
 	s.expect(derive.Working, "build")
 	s.commit("cmd/warden/config_test.go")
 	s.mark(item.Build, item.Pass, builder)
-	s.expect(derive.Working, "review:full")
+	w.prs[product].CI = derive.Pending
+	if v = s.expect(derive.Working, "review:full"); v.MergeWaits != nil {
+		t.Errorf("an item that lacks its review too waits for its merge: %+v", v.MergeWaits)
+	}
 	s.mark(item.Review, item.Pass, reviewer)
 
 	// CI has not finished: nothing is owed, and the item is still working.
-	w.prs[product].CI = derive.Pending
+	// Its merge, Jeff's here, waits for CI alone.
 	v = s.expect(derive.Working, "")
 	has(t, "what is missing", v.Missing, "CI is pending on buildwarden/buildwarden#131")
+	if m := v.MergeWaits; m == nil || m.Who != derive.Jeff ||
+		m.Blocked != "CI on buildwarden/buildwarden#131" {
+		t.Errorf("the merge that waits for CI: %+v", m)
+	}
 	w.prs[product].CI = derive.Green
 
 	s.expect(derive.PRReady, "publish")
@@ -625,11 +632,15 @@ func TestTwoRepositories(t *testing.T) {
 	s.mark(item.Review, item.Pass, reviewer)
 	w.prs[specs].Draft, w.prs[product].Draft = false, false
 
-	// The specs entry merges first, and main there is Jeff's.
+	// The specs entry merges first, and main there is Jeff's: GitHub's word
+	// on whether it is mergeable is his to read.
+	w.prs[specs].Mergeable = false
 	v = s.expect(derive.PRReady, "merge")
-	if v.Owed[0].Who != derive.Jeff || v.Owed[0].Why != specs+"#131 into main" {
+	if v.Owed[0].Who != derive.Jeff || v.Owed[0].Why != specs+"#131 into main" ||
+		v.Owed[0].Blocked != "" {
 		t.Errorf("the first merge: %+v", v.Owed[0])
 	}
+	w.prs[specs].Mergeable = true
 	// A change in one repository makes the item's marks stale: one head each.
 	w.repos[specs].commit(branch, "specs/claim/v1.md")
 	s.expect(derive.Working, "build")
@@ -649,6 +660,9 @@ func TestTwoRepositories(t *testing.T) {
 	if v.Heads[specs] != w.prs[specs].Head {
 		t.Errorf("a merged entry's head is %q, want its pull request's", v.Heads[specs])
 	}
+	// The loop's merge waits while GitHub does not report it mergeable.
+	w.prs[product].Mergeable = false
+	s.expect(derive.PRReady, "merge!GitHub to report "+product+"#132 mergeable")
 	w.prs[product].Merged, w.prs[product].Head = true, w.repos[product].head(branch)
 	s.expect(derive.Working, "merge")
 	s.mark(item.Merge, item.Pass, tick)

@@ -1,6 +1,7 @@
 <#
 .SYNOPSIS
-Installs, checks or removes the scheduled native session on a Windows host.
+Installs, checks or removes the scheduled native session, and the merge
+poller, on a Windows host.
 
 .DESCRIPTION
 The session itself is native-tick.sh, run under Git Bash (which Claude Code on
@@ -12,6 +13,17 @@ resets that checkout to origin/main.
   .\native\install-windows.ps1 check
   .\native\install-windows.ps1 install [-Machine windows-desktop] [-At 04:10] [-EveryHours 6]
   .\native\install-windows.ps1 uninstall
+  .\native\install-windows.ps1 install-merge [-Machine windows-desktop] [-EveryMinutes 5]
+  .\native\install-windows.ps1 uninstall-merge
+
+install-merge registers a second task, the merge poller: native-tick.sh in
+merge mode, every few minutes, so a pull request config.yaml gives this
+machine to merge is merged within minutes of being ready, not at the next
+scheduled session. Run it from a second dedicated checkout, never the
+session's: each poll resets its checkout and may rebuild dist/wf, and the
+install refuses the checkout the other task runs from. A poll that finds
+nothing new writes nothing; its logs are in
+~/.local/state/buildwarden-native/merge/logs/.
 
 check reports only: it builds dist/wf and changes nothing else. What a host
 needs beyond the tools below (Hyper-V, a container runtime, cached images) is
@@ -23,13 +35,17 @@ does not run elevated: Hyper-V work needs your account in the local
 "Hyper-V Administrators" group instead of admin rights.
 #>
 param(
-    [Parameter(Position = 0)][ValidateSet('check', 'install', 'uninstall')][string]$Command = 'check',
+    [Parameter(Position = 0)][ValidateSet('check', 'install', 'uninstall', 'install-merge', 'uninstall-merge')]
+    [string]$Command = 'check',
     [string]$Machine = 'windows-desktop',
     [string]$At = '04:10',
-    [int]$EveryHours = 6
+    [int]$EveryHours = 6,
+    [ValidateRange(1, 60)][int]$EveryMinutes = 5
 )
 $ErrorActionPreference = 'Stop'
 $TaskName = 'BuildWarden native tick'
+$MergeTaskName = 'BuildWarden native merge'
+$Merge = $Command -like '*-merge'
 $Repo = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $script:Problems = 0
 function Ok($m) { Write-Host "  ok    $m" }
@@ -75,6 +91,17 @@ function Check-Machine($bash) {
     if ($ok) { Ok 'machine, clones and profiles (wf native -check)' } else { Bad 'make build or wf native -check: see above' }
 }
 
+# Check-OwnCheckout fails when the other task runs from this checkout: the
+# session and the poller each reset theirs, so they never share one.
+function Check-OwnCheckout($other) {
+    $task = Get-ScheduledTask -TaskName $other -ErrorAction SilentlyContinue
+    if (-not $task) { return }
+    $dir = $task.Actions[0].WorkingDirectory
+    if ($dir -and (Test-Path $dir) -and (Resolve-Path $dir).Path.TrimEnd('\') -eq $Repo.TrimEnd('\')) {
+        Bad "task '$other' runs from this checkout; use a dedicated checkout for each task"
+    } else { Ok "task '$other' runs from another checkout" }
+}
+
 function Check {
     Write-Host "Checking $Repo for machine $Machine"
     # Check with the PATH a scheduled task gets (the registry's), not this
@@ -86,14 +113,18 @@ function Check {
     $script:Bash = $bash
     $script:UnixRepo = In-Bash $bash "cygpath -u '$Repo'"
     $r = $script:UnixRepo
-    foreach ($t in 'git', 'go', 'make', 'claude') {
+    # The merge poller starts no agent: it needs no claude.
+    $tools = if ($Merge) { 'git', 'go', 'make' } else { 'git', 'go', 'make', 'claude' }
+    foreach ($t in $tools) {
         $p = In-Bash $bash "command -v $t"
         if ($p) { Ok "${t}: $p" } else { Bad "$t not on PATH in Git Bash" }
     }
-    $auth = In-Bash $bash 'claude auth status'
-    if ($auth -match '"loggedIn":\s*true') { Ok 'claude is logged in' }
-    elseif ($auth) { Bad "claude is not logged in: run 'claude' once and sign in" }
-    else { Warn "could not read 'claude auth status': make sure claude is logged in" }
+    if (-not $Merge) {
+        $auth = In-Bash $bash 'claude auth status'
+        if ($auth -match '"loggedIn":\s*true') { Ok 'claude is logged in' }
+        elseif ($auth) { Bad "claude is not logged in: run 'claude' once and sign in" }
+        else { Warn "could not read 'claude auth status': make sure claude is logged in" }
+    }
 
     $url = In-Bash $bash "git -C '$r' remote get-url origin"
     if ($url -match 'buildwarden/buildwarden-ai-workflow(\.git)?$') { Ok "origin is $url" }
@@ -111,10 +142,14 @@ function Check {
 
     Check-Machine $bash
 
-    $drive = (Get-Item $Repo).PSDrive
-    $freeGb = [int]($drive.Free / 1GB)
-    if ($freeGb -ge 40) { Ok "${freeGb}G free on $($drive.Name):" } else { Warn "${freeGb}G free; runs skip below 40G (BW_MIN_FREE_GB)" }
-    if (Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue) { Ok "installed: task '$TaskName'" } else { Warn 'not installed yet' }
+    $own, $other = if ($Merge) { $MergeTaskName, $TaskName } else { $TaskName, $MergeTaskName }
+    Check-OwnCheckout $other
+    if (-not $Merge) {
+        $drive = (Get-Item $Repo).PSDrive
+        $freeGb = [int]($drive.Free / 1GB)
+        if ($freeGb -ge 40) { Ok "${freeGb}G free on $($drive.Name):" } else { Warn "${freeGb}G free; runs skip below 40G (BW_MIN_FREE_GB)" }
+    }
+    if (Get-ScheduledTask -TaskName $own -ErrorAction SilentlyContinue) { Ok "installed: task '$own'" } else { Warn 'not installed yet' }
     if ($script:Problems -eq 0) { Write-Host 'Ready.' } else { Write-Host "$($script:Problems) problem(s)." }
 }
 
@@ -140,5 +175,26 @@ switch ($Command) {
     'uninstall' {
         Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false -ErrorAction SilentlyContinue
         Write-Host "Removed '$TaskName'. Logs and saved leftovers stay in ~/.local/state/buildwarden-native."
+    }
+    'install-merge' {
+        Check
+        if ($script:Problems) { Write-Host 'Fix the problems above first.'; exit 1 }
+        $arg = "-lc `"'$($script:UnixRepo)/native/native-tick.sh' $Machine merge`""
+        $action = New-ScheduledTaskAction -Execute $script:Bash -Argument $arg -WorkingDirectory $Repo
+        $trigger = New-ScheduledTaskTrigger -Daily -At '00:00'
+        $rep = New-ScheduledTaskTrigger -Once -At '00:00' -RepetitionInterval (New-TimeSpan -Minutes $EveryMinutes) -RepetitionDuration (New-TimeSpan -Days 1)
+        $trigger.Repetition = $rep.Repetition
+        $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
+            -ExecutionTimeLimit (New-TimeSpan -Hours 1) -MultipleInstances IgnoreNew
+        $principal = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive -RunLevel Limited
+        Register-ScheduledTask -TaskName $MergeTaskName -Action $action -Trigger $trigger -Settings $settings `
+            -Principal $principal -Description 'BuildWarden merge poller (native/native-tick.sh merge)' -Force | Out-Null
+        Write-Host "Installed '$MergeTaskName': every $EveryMinutes min for machine $Machine. A poll with nothing new writes nothing."
+        Write-Host 'Logs: ~/.local/state/buildwarden-native/merge/logs/ (in Git Bash)'
+        Write-Host "Try one poll now: Start-ScheduledTask -TaskName '$MergeTaskName'"
+    }
+    'uninstall-merge' {
+        Unregister-ScheduledTask -TaskName $MergeTaskName -Confirm:$false -ErrorAction SilentlyContinue
+        Write-Host "Removed '$MergeTaskName'. Its logs stay in ~/.local/state/buildwarden-native/merge."
     }
 }
