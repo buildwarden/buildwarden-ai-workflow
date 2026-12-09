@@ -335,6 +335,15 @@ findings:
     found_at:
       buildwarden/buildwarden-ai-workflow: 1c27c0b6a731d61ab3a606c00928abe14b39f1d9
       buildwarden/buildwarden-relay: 85b8d682ac4cfddb4ce9c9d631f3982b821aaa5d
+  - id: f23
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden-relay:xtask/src/pins.rs:318
+    text: 'f4/f17 not fully closed by a real member: docs/invariants.md:13-17 says no path dependency but a member may exist "so no code the relay links escapes the checks", yet path_packages() accepts any member as a dependency of a relay crate, including xtask, which is held to the lints but not to the filesystem and process bans (xtask/clippy.toml has no disallowed-types/methods; lint-sources reads only crates/*/src). Trigger (reproduced at f76d8d4 in a git-archive copy): xtask/src/lib.rs with pub fns calling std::fs::read and std::process::Command::new(..).status(); crates/relay-core/Cargo.toml gains [dependencies] xtask = { path = "../../xtask" }; relay-core calls both; cargo update -w. check-pins prints its all-clear, lint-sources says nothing forbidden, and cargo clippy --workspace --all-targets --locked -- -D warnings finishes clean (the pre-review also saw cargo xtask gate exit 0). One plausible-looking dependency line (a helper moved into xtask for reuse) puts filesystem and process code into the relay. Suggested fix: check-pins fails when a member under crates/ has xtask or lint-fixtures among its dependencies in Cargo.lock (or, more generally, when a crates/ member depends on a path package outside crates/), with a pins fixture.'
+    by: cloud/20261209T212423Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
+      buildwarden/buildwarden-relay: f76d8d4225dc03222a977b47c029d21360e391ce
 marks:
   - step: design
     result: pass
