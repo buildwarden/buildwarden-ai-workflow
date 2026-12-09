@@ -61,6 +61,8 @@ first real image. Scoped with Jeff on 2026-12-02. Prior art: the old loop's desi
   `forbid` in relay-core only; in the entry crates (relay-native, relay-hermit) they go back
   to `deny`, with the source scan checking their `allow` forms, so M2 can use clap's derive
   and the tokio macros there. Decision 7 is amended to say so.
+- 2026-12-09, q5 (after four failed reviews): fix f27 (each of the nine held at least `deny`
+  in the workspace table) and f28 (relay-core found by package name), then review again.
 
 ## Decided without Jeff
 
