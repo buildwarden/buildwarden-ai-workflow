@@ -449,3 +449,7 @@ marks:
     by: cloud/20261209T212423Z
     when: 2026-12-09T22:06:51Z
     note: 'q4 applied: bans forbid in relay-core only, deny in entry crates with the scan, check-pins holds relay-core forbid; f23 fixed (no crates/ dependency on xtask or lint-fixtures); f25, f26 taken; gate passes; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261209T212423Z
+    until: 2026-12-10T00:07:56Z
