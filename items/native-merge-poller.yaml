@@ -85,7 +85,10 @@ marks:
     by: jeff
     when: 2026-12-09T18:27:28Z
     note: 'Jeff, in the attended sitting 2026-12-09: besides f1 and f2, also fix f3 (a retry that cannot merge must not push a claim and a release to queue every poll) and f4 (LOOP.md''s Program items line must say a machine''s merges also run from its merge-only poller, not only at the start of each scheduled run)'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: acbce15c998ce45424b4e1e67ea749b58fbe7308
     by: cloud/20261209T180224Z
-    until: 2026-12-09T20:27:35Z
+    when: 2026-12-09T18:52:22Z
+    note: 'f1 f2 fixed; Jeff''s f3 f4 done; PR #20 at acbce15c; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
