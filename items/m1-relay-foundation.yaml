@@ -300,6 +300,15 @@ findings:
     found_at:
       buildwarden/buildwarden-ai-workflow: 1c27c0b6a731d61ab3a606c00928abe14b39f1d9
       buildwarden/buildwarden-relay: 85b8d682ac4cfddb4ce9c9d631f3982b821aaa5d
+  - id: f22
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-relay:.github/workflows/ci.yml:92
+    text: 'The gap the note records under ''Decided without Jeff'' (Build, q2): what only clippy bans (Path''s filesystem methods, std::env''s, the panicking calls) is unchecked in cfg(windows) and cfg(target_os = "macos") branches, though deny.toml lists aarch64-apple-darwin and x86_64-pc-windows-msvc as relay targets. CI''s test job already runs on macos-15 and windows-2025; running ''cargo clippy --workspace --all-targets --locked -- -D warnings'' there as well would close it cheaply. Not a departure: decision 12 and q2 name only the host and Hermit.'
+    by: cloud/20261209T190322Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 1c27c0b6a731d61ab3a606c00928abe14b39f1d9
+      buildwarden/buildwarden-relay: 85b8d682ac4cfddb4ce9c9d631f3982b821aaa5d
 marks:
   - step: design
     result: pass
