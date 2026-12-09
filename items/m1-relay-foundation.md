@@ -104,6 +104,16 @@ first real image. Scoped with Jeff on 2026-12-02. Prior art: the old loop's desi
 - Build, q2: docs/invariants.md now says what is left: what clippy alone bans (`Path`'s
   filesystem methods, `std::env`'s, the panicking calls) is not checked in a cfg branch
   for a system the gate does not compile (`cfg(windows)`, `cfg(target_os = "macos")`).
+- Build, f15: the nine clippy lints decision 7 denies are `forbid` instead, so an
+  `allow` of one in any form (raw identifier, macro, build script) is E0453; the scan
+  stays as the second layer for clippy's groups and `warnings`, now also reading
+  `r#allow` and macro input.
+- Build, f15: the scan also fails on a `cfg`/`cfg_attr` naming `clippy` (not in decision
+  8b): such code is compiled into every build but never seen by clippy.
+- Build, f16: `.cargo/config.toml` may hold the `xtask` alias alone (an allowlist, not
+  decision 8's list of keys); any other key can change what rustc or clippy enforces.
+- Build, f17: Cargo.lock's path packages are matched to members by name and version,
+  which cargo makes unique among path packages.
 
 ## Merge order
 
