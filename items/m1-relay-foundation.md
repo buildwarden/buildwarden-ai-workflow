@@ -119,6 +119,9 @@ first real image. Scoped with Jeff on 2026-12-02. Prior art: the old loop's desi
   the earlier check named two kinds of key); any other key can change what rustc or clippy enforces.
 - Build, f17: Cargo.lock's path packages are matched to members by name and version,
   which cargo makes unique among path packages.
+- Build, q3: the build-script check reads the members under `crates/`: a directory there
+  that is no member is never built, and a path dependency on one already fails check-pins.
+  The general rule is a section of its own in docs/invariants.md, "No build scripts".
 
 ## Merge order
 

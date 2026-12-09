@@ -73,7 +73,14 @@
    `smol::{fs,process}`, on the keyword `unsafe`, and on `#![feature` in
    relay-core. `std::process::{exit,abort,id}` are allowed. (c) `deny.toml`
    bans `tokio`'s `fs`, `process` and `full` features. There is no
-   suppression mechanism: an exception is a design change.
+   suppression mechanism: an exception is a design change. No relay crate
+   has a build script, which could point clippy at another configuration
+   for its crate (`cargo::rustc-env=CLIPPY_CONF_DIR=...`): `check-pins`
+   fails on a `build.rs` beside a crate's `Cargo.toml` or a `package.build`
+   key under `crates/` (Jeff, q3). A build script is security-sensitive: one
+   is proposed only where it is clearly the correct, best-practice way to
+   build a feature, with prior art and reasoning attached, and adding one is
+   a design change. `docs/invariants.md` states the rule.
 9. **Dependencies are locked and admitted.** `Cargo.lock` committed; every
    cargo command passes `--locked`. `deny.toml` checks advisories (yanked
    denied), licences (Apache-2.0, MIT, BSD-2-Clause, BSD-3-Clause, ISC, 0BSD,
@@ -269,7 +276,8 @@ no boundary; the Go relay's and executor's posture is unchanged until M6.
   after 1.94 (`incompatible_msrv`); syntax stabilized after 1.94 (the Hermit
   channel build); a banned crate, a git source and a disallowed licence
   (`cargo deny` on a fixture manifest with the real `deny.toml`); a
-  `rust-toolchain.toml` that disagrees with pins.toml (`check-pins`). The
+  `rust-toolchain.toml` that disagrees with pins.toml, and a build script
+  in a relay crate, by `build.rs` and by `package.build` (`check-pins`). The
   clean workspace passes `cargo xtask gate`.
 - **Use case 2, the loop runs it**: the profile parses with `wf`'s profile
   reader and its trunk check, and its fast gate exits 0 at the branch head;
