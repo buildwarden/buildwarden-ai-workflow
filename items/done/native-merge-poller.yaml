@@ -128,7 +128,10 @@ marks:
     by: host:windows-any/windows-desktop.attended-20261209T180224Z
     when: 2026-12-09T19:22:49Z
     note: 'merge mode under Git Bash at acbce15c: quiet poll writes nothing, wakes on a queue move, logs an unreachable remote, skips a held lock, status pushed only on change; installer parses and refuses under PS 5.1. A real merge and the installed task are proven after merge, by Jeff''s call in the sitting; evidence/native-merge-poller/windows-any-acbce15c998c.md'
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: acbce15c998ce45424b4e1e67ea749b58fbe7308
     by: cloud/20261209T212438Z
-    until: 2026-12-09T23:24:45Z
+    when: 2026-12-09T21:24:47Z
+    note: merged as buildwarden/buildwarden-ai-workflow 7fcaf031bb67c43375e4e44b0c748e2c8de8a2d0
