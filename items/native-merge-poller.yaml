@@ -49,6 +49,14 @@ findings:
     by: cloud/20261209T180224Z
     found_at:
       buildwarden/buildwarden-ai-workflow: 2c6598b2adb40fc954e5154008d93f6708982c04
+  - id: f5
+    class: note
+    rule: completeness
+    where: buildwarden/buildwarden-ai-workflow:native/tick_test.go:550
+    text: 'The decision that a failed git ls-remote is not quiet (the poll goes on and logs it) has no test: TestTickMerge never makes ls-remote fail with an unchanged seen file.'
+    by: cloud/20261209T180224Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 2c6598b2adb40fc954e5154008d93f6708982c04
 marks:
   - step: build
     result: pass
