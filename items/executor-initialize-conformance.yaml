@@ -1,0 +1,3 @@
+item: executor-initialize-conformance
+title: At M6's last step, the executor's initialize and bootstrap.Parse meet executor-initialize and bootstrap-config, vz stops passing --ip, and the executor gets its conformance suite
+priority: 16
