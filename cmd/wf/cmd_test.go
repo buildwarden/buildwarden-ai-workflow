@@ -266,12 +266,20 @@ func TestMachineMerge(t *testing.T) {
 	write(t, strings.Replace(read(t, f.state(), "config.yaml"), "merge: loop", "merge: mac", 1),
 		f.state(), "config.yaml")
 	f.ok("commit", "-worker", "jeff", "-m", "mac merges program/x", "config.yaml")
-	f.built("p", "program/x", "README.md")
+	head := f.built("p", "program/x", "README.md")
 	f.take("cloud/r", "p", "review")
 	f.ok("mark", "p", "review", "pass", "-worker", "cloud/r")
 	pr := f.github.prs["1"]
 	pr.Draft = false
 	const mac = "machine:mac/mac.r1"
+	// A merge that waits for CI, or for GitHub to report the pull request
+	// mergeable, is not offered: wf next tells the machine it waits.
+	f.github.ci[head] = "ci-ok	in_progress	"
+	f.exits(3, "p merge: it waits for CI on o/r#1", "next", "-all", "-worker", mac)
+	delete(f.github.ci, head)
+	pr.Mergeable = "dirty"
+	f.exits(3, "p merge: it waits for GitHub to report o/r#1 mergeable", "next", "-worker", mac)
+	pr.Mergeable = "clean"
 	f.wantNext(mac, "p merge")
 	for _, other := range []string{"cloud/m", "machine:win/win.r1", "host:qemu-any/mac.r1"} {
 		f.wantNext(other)

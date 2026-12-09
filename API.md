@@ -71,11 +71,12 @@ type World interface { // every git, GitHub, profile and config question derive 
 	InFlight(name string) bool }                             // the item named is open and scoped: an idea that blocks it is urgent
 type PR struct { Head, MergeCommit, CI string; Draft, Merged, Mergeable bool } // CI: Green | Red | Pending
 type Step struct { Name, Who, Why string; From item.Heads // Who: Jeff | Cloud | "host:<host>" | "machine:<machine>" (merge); From, review only: the
-	Blocked string } // commits a delta pass starts from, nil for a full pass. Blocked: the question's id or "design-review"; "" can start
+	Blocked string } // commits a delta pass starts from, nil for a full pass. Blocked: the question's id, "design-review" or, on a merge not Jeff's, "GitHub to report <PR> mergeable"; "" can start
 type State string; type Need struct { Group int; Text string } // Merged | Idea | Held | Queued | PRReady | Working | NeedsHost | NeedsJeff: "merged", "idea", ..., "needs-jeff"; Group, the agenda's (LOOP.md): Finish | FollowUp | Urgent | Saved, 1 to 4
 type View struct { State State; Heads item.Heads
 	Owed   []Step; Passes map[string]bool // D2 in lane order, blocked steps included; D1 for each step that has a mark
 	Ready  bool; Missing []string         // D3; when not ready, each thing lacking, one line
+	MergeWaits *Step                      // when CI pending is all it lacks, the merge that waits, Blocked "CI on <PRs>"; Next names it to its merger
 	Jeff []Need; Notes []string } // D4, each thing that is Jeff's; defaults taken and reported (a host with no unaffected entry)
 func Derive(it *item.Item, w World) (*View, error) // pure; its tests replay two recorded items on a real git repository
 type Limits struct { Paused bool; InProgress, Steps int }; type Offer struct { Item *item.Item; Step Step } // 0: no limit
@@ -186,7 +187,7 @@ go in any order. Exit: 0 done; 1 refused or failed; 2 usage, as an unknown flag 
 |---|---|
 | `validate` | prints `State.Validate`'s lines; exit 1 with any |
 | `status [ITEM] [-o FILE]` | every item's state and owed steps (`waits for` a question, `design-review`, or the item it is after), what is Jeff's under a heading for each group of the agenda that has any, and each default taken (a profile with no paths for a trigger kind), or one item's `View`, headed by its title and kind: `no kind yet` for an idea, `a fix for a red trunk, not scoped by Jeff: estimated at ...` for one with `red_main` and no kind, which publish copies; `-o` writes it to FILE, as `QUEUE.md` is written |
-| `next -worker W [-all]` | prints `ITEM<tab>STEP<tab>WHY` for the first offer, or all; exit 3 with the idle lines |
+| `next -worker W [-all]` | prints `ITEM<tab>STEP<tab>WHY` for the first offer, or all; exit 3 with the idle lines, among them `ITEM merge: it waits for ...` for a merge of W's that waits for CI or for GitHub |
 | `claim ITEM STEP -worker W` | leases a step `next` would offer W, or says why it is not offered and what the item is owed. `next`, `claim` and `gate` refuse while `ConfigPushed` does |
 | `release ITEM STEP -worker W -why T` | also `release -session S -why T` and `release -stale -machine M -session S`: these print `released<tab>ITEM<tab>STEP<tab>WORKER` a lease, exit 3 with none |
 | `mark ITEM STEP pass\|fail -worker W [-note T] [-trigger KIND=WHY]...` | refused on an idea, as `ask`, `hold`, `answer`, `apply`, `find` and `close-finding` are. W holds the step's lease (`design-review` is Jeff's and needs none); a fail, and any host mark, needs `-note`. Checks the step's row of DESIGN.md's table; a build, validate or review mark is at the remote heads with each worktree clean at its head. `build pass`: no open `fix` finding, answers applied, each entry's open PR recorded, the gates run in the worktrees, a trigger raised for each kind the changed paths touch. Before any of that, on an item with `red_main`, no brief and no build pass yet, `repo.Lines` of each entry are summed once: over `red_main`'s `diff_code` or `diff_tests`, or with a binary file, nothing of the mark is kept, a second commit (`ITEM: over the limit of a fix for a red trunk, to Jeff`) sets `red_main.over` and drops the build's leases, and the exit is 1 with what was counted. `review`: pass with no open `fix` finding, fail with one. `-trigger` goes with `design pass`. Applies D5. `publish` and `merge` are refused |

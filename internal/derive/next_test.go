@@ -133,6 +133,23 @@ func TestNextWaitsForAfter(t *testing.T) {
 	}
 }
 
+// TestNextTellsAMergerItsMergeWaits: the worker that will merge an item
+// that lacks only pending CI is told so, by an idle line its merge poller
+// reads; any other worker sees the item as one with no step for it.
+func TestNextTellsAMergerItsMergeWaits(t *testing.T) {
+	q := newQueue()
+	q.add("a", derive.Working)
+	q.views["a"].MergeWaits = &derive.Step{Name: item.Merge, Who: "machine:win",
+		Why: "o/r#1 into program/x", Blocked: "CI on o/r#1"}
+	got, idle := q.next(derive.Limits{}, "machine:win/win.r1")
+	if got != "" {
+		t.Errorf("offered [%s] of a merge that waits for CI", got)
+	}
+	has(t, "the machine's idle lines", idle, "a merge: it waits for CI on o/r#1")
+	_, idle = q.next(derive.Limits{}, "cloud/s1")
+	has(t, "a cloud worker's idle lines", idle, "a: working, with no step for cloud")
+}
+
 // TestNextOffersNobodyAnIdea: an idea is owed nothing, so no worker is
 // offered it, Jeff included: scoping is a sitting, not a step.
 func TestNextOffersNobodyAnIdea(t *testing.T) {
