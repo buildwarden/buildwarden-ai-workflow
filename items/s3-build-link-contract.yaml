@@ -23,9 +23,11 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/s3-build-link-contract
+    pr: 179
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
     branch: feat/s3-build-link-contract
+    pr: 17
     after:
       - buildwarden/buildwarden
 triggers:
@@ -66,7 +68,11 @@ marks:
     result: pass
     by: jeff
     when: 2026-12-09T17:27:52Z
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: c91e26611bd7fc8900244021afc7e2076171852b
+      buildwarden/buildwarden-ai-workflow: c72d184b4266c2445985af662af855144f4c71b9
     by: cloud/20261209T172755Z
-    until: 2026-12-09T19:30:07Z
+    when: 2026-12-09T17:39:47Z
+    note: 'DRV-79 to DRV-83 and the three edits; umbrella amended; make test and make lint pass in both repositories; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
