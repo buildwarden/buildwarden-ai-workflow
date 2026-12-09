@@ -134,6 +134,12 @@ first real image. Scoped with Jeff on 2026-12-02. Prior art: the old loop's desi
   reached by `#[path]`, `include!` or a manifest target path) lowers the nine too.
 - Build, f25: check-pins fails on a legacy `rust-toolchain` file, which rustup reads
   in place of `rust-toolchain.toml`, and the profile's `security` list has it.
+- Build, f27: lint-fixtures inherits the workspace's lints again, so its clippy cases
+  test the table the entry crates use; the `allow-forbidden` case moved to
+  `lint-fixtures/forbid`, a workspace of its own that xtask compiles under the table
+  check-pins holds relay-core to.
+- Build, f28: check-pins also fails when no member is named `relay-core`, so keying
+  relay-core's forbid table on the package name cannot be dropped by a rename.
 
 ## Merge order
 

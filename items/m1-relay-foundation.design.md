@@ -294,9 +294,13 @@ no boundary; the Go relay's and executor's posture is unchanged until M6.
   (`cargo deny` on a fixture manifest with the real `deny.toml`); a
   `rust-toolchain.toml` that disagrees with pins.toml, a build script
   in a relay crate, by `build.rs` and by `package.build`, relay-core
-  without the nine at forbid, and a relay crate that depends on `xtask` or
-  the lint fixtures (`check-pins`). The
-  clean workspace passes `cargo xtask gate`.
+  (found by its package name) without the nine at forbid, no member named
+  relay-core, the workspace's `[workspace.lints.clippy]` with one of the
+  nine missing or below deny, and a relay crate that depends on `xtask` or
+  the lint fixtures (`check-pins`). The clippy cases compile under the
+  workspace's lints, the table the entry crates inherit; an `allow` of each
+  of the nine must be E0453 under the table `check-pins` holds relay-core
+  to. The clean workspace passes `cargo xtask gate`.
 - **Use case 2, the loop runs it**: the profile parses with `wf`'s profile
   reader and its trunk check, and its fast gate exits 0 at the branch head;
   the builder records both in the note. After Jeff's config.yaml edit, the
