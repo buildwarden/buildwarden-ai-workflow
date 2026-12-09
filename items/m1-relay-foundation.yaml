@@ -74,6 +74,7 @@ questions:
     asked_at: 2026-12-09T18:26:19Z
     answer: 'Add it (Jeff, 2026-12-09: ''Add the Hermit clippy step for q2''): on the Hermit channel, for each Hermit target, relay-core is built and then cargo clippy --locked -p relay-core -p relay-hermit -Zbuild-std=std,panic_abort -- -D warnings runs, replacing relay-hermit''s check; clippy becomes a required component of the Hermit channel; decision 12 is amended to list the step.'
     answered_at: 2026-12-09T19:02:43Z
+    applied: 85b8d682ac4cfddb4ce9c9d631f3982b821aaa5d
 findings:
   - id: f1
     class: fix
