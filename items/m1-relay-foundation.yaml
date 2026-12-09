@@ -418,6 +418,15 @@ findings:
       buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
       buildwarden/buildwarden-relay: 944888f31677b682c54a929d6f35d73209b5fe3a
     closed_by: cloud/20261209T212423Z
+  - id: f29
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden-relay:xtask/src/sources.rs:100
+    text: 'f28/q5 not fully applied: check-pins now finds relay-core by package name ''wherever it sits'' (docs/invariants.md:93), but lint-sources still marks relay-core''s files by directory name (entry.file_name() == "relay-core"), so the feature-gate ban of decision 8b (docs/invariants.md:146, the brief''s ''no feature gates in the core'', the design''s Tests ''#![feature] in relay-core'') holds only while the directory keeps its name. Trigger (reproduced at 944888f in a fresh git-archive copy, since removed): mv crates/relay-core crates/core, change the members entry to "crates/core" (package name and forbid table unchanged), append ''#![cfg_attr(target_os = "hermit", feature(never_type))]'' to its lib.rs: check-pins prints its all-clear and lint-sources prints ''3 file(s) under crates/*/src, nothing forbidden''; with the directory named relay-core, lint-sources fails on that line. Before this delta the move failed check-pins; now it is an ordinary rename that the docs call valid, and a later Hermit-only feature gate passes the gate (the hermit step selects relay-core by package name and the nightly accepts it). Suggested fix: mark core files by the member whose package name is pins::CORE (from its Cargo.toml, as check-pins does), not by directory name, with a sources fixture or unit test that has relay-core outside crates/relay-core.'
+    by: cloud/20261209T212423Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
+      buildwarden/buildwarden-relay: 944888f31677b682c54a929d6f35d73209b5fe3a
 marks:
   - step: design
     result: pass
