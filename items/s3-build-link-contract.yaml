@@ -33,10 +33,12 @@ triggers:
     why: adds DRV-79 to DRV-83 to the driver contract, where seam 7 is now stated; rewrites the seam 7 rows of the contract and the umbrella; BOOT-01, GLOBAL-08 and the book's seams page
     by: cloud/20261209T172322Z
     raised_at: 2026-12-09T17:26:04Z
+    reviewed_at: 2026-12-09T17:27:52Z
   - kind: security
     why: 'states the build environment''s boundary with the host and other builds (GLOBAL-06): the unprivileged per-build check, documented gaps closed by a privileged doctor the owner runs, nothing records that doctor ran'
     by: cloud/20261209T172322Z
     raised_at: 2026-12-09T17:26:04Z
+    reviewed_at: 2026-12-09T17:27:52Z
 questions:
   - id: q1
     text: |-
@@ -60,3 +62,7 @@ marks:
     by: cloud/20261209T172322Z
     when: 2026-12-09T17:26:04Z
     note: q1 folded in; DRV-79 to DRV-83 complete
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-09T17:27:52Z
