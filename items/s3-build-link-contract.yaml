@@ -68,6 +68,15 @@ findings:
     found_at:
       buildwarden/buildwarden: c91e26611bd7fc8900244021afc7e2076171852b
       buildwarden/buildwarden-ai-workflow: c72d184b4266c2445985af662af855144f4c71b9
+  - id: f2
+    class: note
+    rule: design
+    where: buildwarden/buildwarden:docs/book/src/concepts/seams.md:5
+    text: The page opens by saying each seam is specified in its own document and comes with a conformance suite. The new sentence in seam 9's row says seam 7 is stated in the driver contract, and DRV-79 to DRV-83 have no suite (they are in the contract's not-machine-checked table; each driver's own validation holds them, DRV-83). A reader of the page now gets two statements that disagree about seam 7. The design asked for only one sentence here, so this is a note. Suggest the opening say that seam 7 is stated in the driver contract and proven by each driver's own validation, not by a suite.
+    by: cloud/20261209T172755Z
+    found_at:
+      buildwarden/buildwarden: c91e26611bd7fc8900244021afc7e2076171852b
+      buildwarden/buildwarden-ai-workflow: c72d184b4266c2445985af662af855144f4c71b9
 marks:
   - step: design
     result: pass
