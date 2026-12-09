@@ -1,0 +1,4 @@
+item: ledgerfirst-handler-order
+title: collector-outputs' ledgerFirst reads handler-entry order as send order, so it fails now and then on a relay that meets COLLOUT-26 over the claim tunnel
+priority: 20
+blocks: m2-relay-core
