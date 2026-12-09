@@ -64,6 +64,16 @@ questions:
     answer: '1a, 2a, 3c (Jeff, 2026-12-03: ''I agree with those findings''). 1a: the umbrella''s entry is buildwarden/buildwarden-ai-workflow on main, in place of buildwarden/buildwarden. 2a: when the profile is named, program/componentization goes first in the relay''s trunks in config.yaml and the profile says trunk: program/componentization; both flip back when the program lands. 3c: no CODE_OF_CONDUCT file, as in buildwarden itself; the relay mirrors whatever the main repository decides later. Also agreed: decision 2, the Hermit nightly is the carried fork''s nightly-2026-02-01, rust-version 1.94.'
     answered_at: 2026-12-03T18:29:39Z
     applied: design
+findings:
+  - id: f1
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden-relay:Cargo.toml:36
+    text: 'Decision 8 and docs/invariants.md:6-7 say there is no suppression mechanism (''no allow''), but every clippy ban is at deny, which an item attribute overrides, and lint-sources never looks at attributes. Trigger (reproduced at 70765ee): appending to crates/relay-core/src/lib.rs ''#[allow(clippy::disallowed_methods, clippy::unwrap_used, clippy::missing_panics_doc)] pub fn m(x: Option<u8>) -> bool { let _ = x.unwrap(); std::path::Path::new("/x").exists() }'' leaves the clippy step at exit 0 and lint-sources at ''nothing forbidden''. An #[allow] is the usual way an agent quiets a lint, so this is the likeliest way RELAY-07 and GLOBAL-03 are switched off. Fix: make lint-sources fail on allow/expect/cfg_attr(..., allow/expect) attributes in relay code that name a denied lint (or any clippy::/unsafe_code lint), or set those lints to forbid if that works with the test allowances; add a source-scan fixture for it.'
+    by: cloud/20261209T172755Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 9c2ee75d6ee3010c5217bed62259102897b7eea6
+      buildwarden/buildwarden-relay: 70765eeea2c9311c5604076630f69d850145f0d0
 marks:
   - step: design
     result: pass
