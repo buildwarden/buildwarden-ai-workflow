@@ -86,6 +86,11 @@ questions:
     answer: '1 (Jeff, 2026-12-09): no build scripts in relay crates; check-pins fails on a build.rs beside a crate''s Cargo.toml or a package.build key under crates/, with a pins fixture. In general, a build.rs is a security-sensitive option: propose one only when it is clearly the correct best-practice way to accomplish the feature, with prior art and reasoning attached.'
     answered_at: 2026-12-09T21:23:54Z
     applied: f76d8d4225dc03222a977b47c029d21360e391ce
+  - id: q4
+    text: 'review failed 3 times in a row; the last time: delta at f76d8d4 / ab4e3c6: f15, f16, f17 closed; f23 fix (a relay crate can depend on the xtask member, which the bans do not hold); notes f24 (forbid breaks clap derive and tokio::test), f25, f26. What changes before it is tried again?'
+    blocks: all
+    by: wf
+    asked_at: 2026-12-09T21:47:58Z
 findings:
   - id: f1
     class: fix
@@ -421,7 +426,11 @@ marks:
     by: cloud/20261209T212423Z
     when: 2026-12-09T21:31:53Z
     note: 'f15, f17 fixed (clippy bans forbid; lock path packages by name+version); f16 closed (config allowlist; q3: no build scripts in relay crates); gate passes, every bypass reproduced before and failing after; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
+      buildwarden/buildwarden-relay: f76d8d4225dc03222a977b47c029d21360e391ce
     by: cloud/20261209T212423Z
-    until: 2026-12-09T23:32:53Z
+    when: 2026-12-09T21:47:58Z
+    note: 'delta at f76d8d4 / ab4e3c6: f15, f16, f17 closed; f23 fix (a relay crate can depend on the xtask member, which the bans do not hold); notes f24 (forbid breaks clap derive and tokio::test), f25, f26'
