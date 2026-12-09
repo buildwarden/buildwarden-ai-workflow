@@ -353,6 +353,15 @@ findings:
     found_at:
       buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
       buildwarden/buildwarden-relay: f76d8d4225dc03222a977b47c029d21360e391ce
+  - id: f25
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-relay:xtask/src/pins.rs:141
+    text: 'check-pins reads only rust-toolchain.toml, but rustup prefers a legacy rust-toolchain file when both exist, so the host toolchain can leave pins.toml while check-pins prints that rust-toolchain.toml agrees with it (pre-review reproduction at f76d8d4: a root rust-toolchain naming nightly-2026-02-01 made cargo --version print 1.95.0-nightly, and check-pins passed). The delta already refuses the legacy .cargo/config for the same reason; loop-profile.yaml lists rust-toolchain.toml but not rust-toolchain under security. Cheap hardening: check-pins refuses a rust-toolchain file, with a pins fixture, and the profile lists it.'
+    by: cloud/20261209T212423Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
+      buildwarden/buildwarden-relay: f76d8d4225dc03222a977b47c029d21360e391ce
 marks:
   - step: design
     result: pass
