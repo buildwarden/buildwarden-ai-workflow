@@ -92,3 +92,7 @@ marks:
     by: cloud/20261209T180224Z
     when: 2026-12-09T18:52:22Z
     note: 'f1 f2 fixed; Jeff''s f3 f4 done; PR #20 at acbce15c; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261209T180224Z
+    until: 2026-12-09T20:54:12Z
