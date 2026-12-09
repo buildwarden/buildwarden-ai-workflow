@@ -16,6 +16,15 @@ triggers:
     why: the branch changes DESIGN.md, docs/schedules.md, native/install-windows.ps1, native/native-tick.sh, native/native_test.go, native/tick_test.go
     by: wf
     raised_at: 2026-12-09T18:16:07Z
+findings:
+  - id: f1
+    class: fix
+    rule: brief
+    where: buildwarden/buildwarden-ai-workflow:native/native-tick.sh:531
+    text: 'The brief says a merge held for pending CI is retried, but wf next never offers a merge while CI is pending: derive.missing() puts ''CI is pending'' in Missing, so the item is not Ready and owed() returns no merge step. The poll then has offered empty, writes seen, and every later poll exits quiet until main or queue moves. Trigger: an item becomes PR ready except for CI still pending at the last queue push (e.g. review or publish marked while CI runs); CI turns green, nothing pushes queue; the poller stays silent and the merge waits for the next 6-hourly session, the very delay the brief removes. TestTickMerge has no such case. Suggested fix: do not write seen while an item whose merge is this machine''s is held only by pending CI (e.g. a wf next/status signal for it), and add a test where the fake wf reports such an item and the next poll with unchanged heads still looks.'
+    by: cloud/20261209T180224Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 2c6598b2adb40fc954e5154008d93f6708982c04
 marks:
   - step: build
     result: pass
