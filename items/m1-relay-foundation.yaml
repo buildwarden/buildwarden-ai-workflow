@@ -26,10 +26,13 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/m1-relay-foundation
+    pr: 8
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
     branch: feat/m1-relay-foundation
-    after: [buildwarden/buildwarden-relay]
+    pr: 18
+    after:
+      - buildwarden/buildwarden-relay
 triggers:
   - kind: security
     why: relay crates, invariant enforcement, CI workflows, SECURITY.md change; umbrella security note and truststore posture amended under docs/
@@ -71,7 +74,11 @@ marks:
     result: pass
     by: jeff
     when: 2026-12-09T17:25:54Z
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: 9c2ee75d6ee3010c5217bed62259102897b7eea6
+      buildwarden/buildwarden-relay: 70765eeea2c9311c5604076630f69d850145f0d0
     by: cloud/20261209T172755Z
-    until: 2026-12-09T19:27:58Z
+    when: 2026-12-09T18:03:20Z
+    note: 'workspace relay-core/native/hermit + xtask gate, profile, hardened CI, conformance hook, docs; umbrella amended; gate and make test/lint pass; macOS CI job unassigned by GitHub (no runner), re-run requested; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
