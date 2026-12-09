@@ -72,3 +72,8 @@ marks:
     by: cloud/20261209T180224Z
     when: 2026-12-09T18:21:24Z
     note: 'full pass at 2c6598b2: f1 (pending-CI merge never retried) and f2 (release -stale frees the poller''s live lease) open as fix; f3-f5 notes'
+  - step: design-review
+    result: fail
+    by: jeff
+    when: 2026-12-09T18:27:28Z
+    note: 'Jeff, in the attended sitting 2026-12-09: besides f1 and f2, also fix f3 (a retry that cannot merge must not push a claim and a release to queue every poll) and f4 (LOOP.md''s Program items line must say a machine''s merges also run from its merge-only poller, not only at the start of each scheduled run)'
