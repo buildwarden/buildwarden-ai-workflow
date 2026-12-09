@@ -26,3 +26,12 @@ Rust rewrite, not as a separate change to the Go relay.
   it does not meaningfully alter a security boundary. Here: the truststore is public
   data derived only from the CA certificate the relay already serves, and unrecorded
   like it.
+
+## From the old loop's observations (2026-12-09)
+
+The fold of S2 into M5 did not carry S2's executor half: observations N1, N3, N4 and N28 to
+N30, the divergences D12 to D14 and the executor-initialize suite (a11). They are
+`executor-initialize-conformance`, at the end of M6 (Jeff, 2026-12-09); N2, the executor's proxy
+transport, is `proxy-bypasses-relay`, after the program. buildwarden-specs
+`executor-initialize/not-machine-checked.txt` still names S2's item, and
+`executor-initialize-conformance` repoints it.

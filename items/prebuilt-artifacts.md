@@ -71,3 +71,17 @@ Blocking native validation (design Validation plan; FLOW-09), on the branch afte
 - 2026-11-17T20:47:40Z human/jeff: priority 70 -> 7 (renumbered to the item's 1-indexed queue position (Jeff, 2026-11-17; queue-positions))
 - 2026-11-21T19:20:00Z human/jeff: hold widened on Jeff's word (2026-11-21): q1 now holds the item until the componentization program completes, not only until K1 merges
 - 2026-11-22T23:38:51Z human/jeff: hold q1 resumes: program-end (FLOW-20; program-north-star x4-state, on Jeff's word)
+
+## From the old loop's native gaps (2026-12-09)
+
+- `prebuilt-artifacts-windows` (open): on the Windows desktop with a real container
+  runtime, `go test ./driver/... ./cmd/warden`, `make build` and `make images CTR=<runtime>`
+  under Git Bash, the relay's exec bit from a Windows context, and a Windows container
+  build's `host-files.json`. The item's hosts (macos-finch, macos-vz, windows-hyperv,
+  qemu-any) do not include windows-any or container-any, and the new loop owes validation
+  only on the hosts named. At re-scope Jeff chooses: add one, which makes the case blocking,
+  or fold it into the windows-hyperv validation, or drop it. After K4 the container half
+  belongs to buildwarden/buildwarden-driver-container.
+- `prebuilt-artifacts-qemu-windows` (deferred): a qemu Windows build staging
+  `warden-io-windows-arm64.exe` found by the lookup. macos-qemu stays out (Jeff,
+  2026-11-23) unless `qemu-windows-guests` lands and he reopens it.

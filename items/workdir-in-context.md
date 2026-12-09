@@ -44,3 +44,13 @@ Its trigger's kind, surface, is the converter's guess from the old file.
 - 2026-11-17T20:47:40Z human/jeff: priority 71 -> 8 (renumbered to the item's 1-indexed queue position (Jeff, 2026-11-17; queue-positions))
 - 2026-11-21T19:20:00Z human/jeff: hold widened on Jeff's word (2026-11-21): q1 now holds the item until the componentization program completes, not only until K1 merges
 - 2026-11-22T23:38:51Z human/jeff: hold q1 resumes: program-end (FLOW-20; program-north-star x4-state, on Jeff's word)
+
+## From the old loop's native gaps (2026-12-09)
+
+`workdir-in-context-windows` and `workdir-in-context-macos` (open): `--tmpdir .\tmp .`, and
+`--tmpdir` with the context's path in another letter case, each refused before an output
+directory is made, on the Windows desktop (TEMP default; case-insensitive file identity)
+and on the Mac with finch (TMPDIR default; `FROM --platform`). The item names no hosts, so
+on resume it gets no native validation. At re-scope Jeff chooses: hosts windows-any (or
+container-any) and macos-finch, which make these cases blocking, or none, as the design's
+"none blocking" implies.
