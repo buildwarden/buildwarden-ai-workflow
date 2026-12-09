@@ -282,6 +282,15 @@ findings:
     found_at:
       buildwarden/buildwarden-ai-workflow: 1c27c0b6a731d61ab3a606c00928abe14b39f1d9
       buildwarden/buildwarden-relay: 85b8d682ac4cfddb4ce9c9d631f3982b821aaa5d
+  - id: f20
+    class: note
+    rule: Review
+    where: buildwarden/buildwarden-relay:lint-fixtures/deny/tokio-feature/Cargo.toml:13
+    text: 'Completeness: the tokio-feature fixture enables only ''fs'', yet docs/invariants.md names it as the fixture for the process and full bans too (''No spawned process'', ''No filesystem''). Cutting ''process'' or ''full'' from deny.toml''s [[bans.features]] leaves this case failing and the gate green. One fixture case per banned feature (or one enabling only ''process'' and one only ''full'') would make decision 8c''s ban tested as invariants.md says.'
+    by: cloud/20261209T190322Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 1c27c0b6a731d61ab3a606c00928abe14b39f1d9
+      buildwarden/buildwarden-relay: 85b8d682ac4cfddb4ce9c9d631f3982b821aaa5d
 marks:
   - step: design
     result: pass
