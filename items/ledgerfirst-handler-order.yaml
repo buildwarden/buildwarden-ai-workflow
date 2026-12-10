@@ -31,3 +31,7 @@ marks:
     by: cloud/20261210T180039Z
     when: 2026-12-10T18:05:12Z
     note: 'COLLOUT-26 narrowed, ledgerFirst compares the build''s outputs only, collector-outputs v0.2.0 on conformance v0.3.0-dev.2; q1 applied; PROGRAM=1 make check passes; no trigger could be raised: buildwarden-specs has no profile; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
+leases:
+  - step: review
+    by: cloud/20261210T180039Z
+    until: 2026-12-10T20:05:21Z
