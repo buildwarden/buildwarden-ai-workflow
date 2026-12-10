@@ -62,3 +62,7 @@ marks:
     by: cloud/20261210T201501Z
     when: 2026-12-10T20:36:35Z
     note: 'pushed 15dc3b85, draft PR #181; make lint (linux, darwin, windows) and make test pass; darwin-only tests and all native cases not run here'
+leases:
+  - step: review
+    by: cloud/20261210T201501Z
+    until: 2026-12-10T22:37:49Z
