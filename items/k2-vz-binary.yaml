@@ -71,6 +71,14 @@ findings:
     by: cloud/20261210T201501Z
     found_at:
       buildwarden/buildwarden: 15dc3b8549b5099335195195040c552063c3659b
+  - id: f4
+    class: fix
+    rule: 'design (What a user sees: the installation pages; decision 13)'
+    where: buildwarden/buildwarden:docs/book/src/getting-started/installation.md:72
+    text: 'Two sentences still describe what this branch removes. installation.md:72 says of the release ''It is built without cgo, so it has no vz driver: for vz, build warden from source'', while the same page (lines 91-94, 105-108) now says warden is built without cgo on every host and vz is the separate program warden-driver-vz. CONTRIBUTING.md:214 says ''A released macOS arm64 warden therefore has no vz driver, and says so'': after this branch it does not say so, it reports ''driver "vz" not found''. Trigger: a reader of either page after the merge, on a released macOS warden. Suggested fix: reword both as the rest of the diff does (a release ships no warden-driver-vz; --driver vz is not found there).'
+    by: cloud/20261210T201501Z
+    found_at:
+      buildwarden/buildwarden: 15dc3b8549b5099335195195040c552063c3659b
 marks:
   - step: design
     result: pass
