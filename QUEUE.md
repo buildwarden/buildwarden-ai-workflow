@@ -6,7 +6,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 | Item | Priority | State | Owed |
 |---|---|---|---|
-| m1-relay-foundation | 1 | pr-ready | merge (machine:windows-desktop) |
 | program-land | 2 | held |  |
 | build-link-container | 3 | idea |  |
 | build-link-firecracker | 3 | idea |  |
@@ -35,7 +34,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | ledgerfirst-handler-order | 20 | idea |  |
 | relay-gate-hardening | 21 | idea |  |
 
-5 items have merged (`items/done/`).
+6 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -66,8 +65,3 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - claim-strict-read: an idea to scope: relay-claim's CLAIM-18 and CLAIM-28 let a relay read a claim body leniently: narrow them to a MUST refuse, with suite cases, once the Go relay is retired
 - ledgerfirst-handler-order: an idea to scope, which blocks m2-relay-core, itself not in flight: collector-outputs' ledgerFirst reads handler-entry order as send order, so it fails now and then on a relay that meets COLLOUT-26 over the claim tunnel
 - relay-gate-hardening: an idea to scope: Relay gate hardening: the open notes of M1's reviews (f8, f18, f22, f30 if not done, f31, and what later reviews file as notes)
-
-## Notes
-
-- the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
-- the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
