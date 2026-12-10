@@ -1,6 +1,6 @@
 # Written by native/native-tick.sh (merge). One line of reason, no logs.
 machine: windows-desktop
-last_run: 2026-12-09T21:25:54Z
-outcome: idle
-reason: "idle: no merge owed"
-since: 2026-12-09T21:25:54Z
+last_run: 2026-12-10T16:35:02Z
+outcome: waiting
+reason: "waiting: m1-relay-foundation waits for CI on buildwarden/buildwarden-relay#8"
+since: 2026-12-10T16:35:02Z
