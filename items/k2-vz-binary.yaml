@@ -10,3 +10,7 @@ work:
     branch: feat/k2-vz-binary
 hosts:
   - macos-vz
+leases:
+  - step: design
+    by: jeff
+    until: 2026-12-10T20:52:00Z
