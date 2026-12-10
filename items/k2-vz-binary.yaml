@@ -56,6 +56,8 @@ questions:
     blocks: build
     by: cloud/20261210T201501Z
     asked_at: 2026-12-10T20:44:13Z
+    answer: 'Option 1: run the case as ''warden clean --driver qemu'', still expecting exit 0.'
+    answered_at: 2026-12-10T21:51:14Z
 findings:
   - id: f1
     class: fix
