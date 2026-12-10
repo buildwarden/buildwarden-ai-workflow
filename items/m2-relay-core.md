@@ -115,6 +115,9 @@ All 2026-12-10, in scoping.
   - Q12: OCI reproducibility is a nice-to-have, not a requirement.
   - Q15: GUEST-46 as written in M2; refusing loopback and the relay's own addresses
     in every mode is an idea (`relay-refuses-self-dial`).
+  - Q14: HTTP trailers are forwarded unchanged in both directions and the trailer
+    block is recorded as one more header checkpoint before the close, so every
+    byte the build receives stays in the ledger.
 - The program design gains a line in the M3 row (read `relay-tls-aws-lc-rs`) and in the
   M6 row (`driver-forwards-upstream-ca`), and its M2 row is split in two.
 

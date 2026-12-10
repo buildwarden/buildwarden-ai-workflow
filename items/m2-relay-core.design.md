@@ -150,6 +150,7 @@ changes before M6, apart from those Decisions 3 and 7 add.
 | O4 | Sends CONNECT upstream as an ordinary request, and passes on a 101. | `400 not proxied: CONNECT and Upgrade`, recorded as an exchange with no upstream. | RELAY-02, GUEST-41 |
 | O5 | Proxies an `https:` absolute-form target on port 80 over HTTPS. | The same, under the claim's roots. With `null`, 502 and no connection opened. | GUEST-41, GUEST-43 |
 | O7 | The transport drops interim 100 and 103 responses. | The same: neither forwarded nor recorded. | RELAY-02 |
+| O6 | Forwards HTTP trailers and records them nowhere. | Forwards them unchanged, in both directions, and records the trailer block as one more `http-headers` checkpoint before the close, hashed and captured as a `HeaderBlock`. | RELAY-02, GUEST-44 |
 | O8 | Signs a leaf for an empty SNI, then sends 502 (proxy.go:318-341). | Refuses a handshake with no SNI (an alert), and logs it. | GUEST-42 |
 | O9 | Records an upstream status outside 100–599, which breaks `http-body`'s schema. | Answers 502 and records the 502. | metadata-http-body |
 | O10 | Hashes `DumpRequest`'s re-serialisation, and adds a `User-Agent` upstream (relay.go:550). | Hashes the received bytes. Forwards the head unchanged except the target, which goes in origin form. Adds no header. | Decision 10 |
@@ -635,6 +636,7 @@ everything else. The posture holds for these reasons:
   - fail-closed: after a reset of the ledger stream, a proxied request, an input and an artifact each get 503 `ledger unavailable`, and `complete.error` names the failure;
   - N12, N14 (no cut), N15, N19 (dates, and refusal past not-after under a fake clock), N21 (the grammar table), N25, N33 (by Content-Length, and by streaming against an injected small limit with the constant asserted), D11, D18, O4, O8 and O9;
   - `HeaderBlock`: captured bytes equal hashed bytes, for requests, responses and the relay's 502.
+  - trailers (O6): a chunked response and a chunked request with trailers; the trailer block reaches the other side unchanged and is recorded as a header checkpoint before the close.
 - In specs, `make check` runs every case under the in-process configurations, `container-without-resolver-config` included.
 
 **UC4: schema validity and the differential against Go.** CI's `parity` job runs on ubuntu-24.04 as root. It drives one vm-mode claim into each relay: capture_mode `all`, the harness resolver, `upstream_ca_certs` holding the harness CA, and a typed environment. It then scripts these exchanges, some concurrently:
