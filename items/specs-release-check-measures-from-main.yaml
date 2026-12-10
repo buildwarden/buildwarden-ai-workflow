@@ -18,3 +18,7 @@ marks:
     by: cloud/20261210T172026Z
     when: 2026-12-10T17:53:53Z
     note: the harness counts as changed only against its newest pre-release tag; make check PROGRAM=1 passes as ci runs it; relay-claim, relay-release-forms and go.work move to conformance v0.3.0-dev.2, which is not tagged yet; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
+leases:
+  - step: review
+    by: cloud/20261210T172026Z
+    until: 2026-12-10T19:54:07Z
