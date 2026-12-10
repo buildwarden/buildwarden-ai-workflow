@@ -552,7 +552,11 @@ marks:
     by: cloud/20261209T212423Z
     when: 2026-12-09T23:08:26Z
     note: 'delta at 944888f: f27 closed, f28 closed in check-pins; f29 fix (lint-sources still finds relay-core by directory, so a moved core escapes the feature-gate ban); notes f30 (unsafe_code forbid unheld in the rust table), f31'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
+      buildwarden/buildwarden-relay: 151b57a77f2cd65eb0fe2f10e92d882584d924d5
     by: cloud/20261209T212423Z
-    until: 2026-12-10T18:14:52Z
+    when: 2026-12-10T16:24:13Z
+    note: 'q6: f29 fixed (lint-sources finds relay-core by package name; every identification checked), f30 fixed (unsafe_code held at forbid); gate passes, 62 fixture cases, all 59 earlier still run; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
