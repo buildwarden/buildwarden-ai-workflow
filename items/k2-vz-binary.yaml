@@ -168,3 +168,7 @@ marks:
     by: host:macos-vz/macbook.attended-20261210T221846Z
     when: 2026-12-10T23:02:20Z
     note: 'at 829dcf93: entitlement in the driver child holds (build, inspect, sudo IPSW restore and build from it); no VM outlived its driver in any kill step (c/d also run as c''/d'': a stopped driver gets the orphaned-group SIGHUP when warden dies); conformance both tiers exit 0; only driver list differs from trunk; evidence/k2-vz-binary/macos-vz-829dcf93cd26.md'
+leases:
+  - step: publish
+    by: cloud/20261210T231840Z
+    until: 2026-12-11T01:18:53Z
