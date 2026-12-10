@@ -46,6 +46,16 @@ triggers:
     by: jeff
     raised_at: 2026-12-10T20:13:07Z
     reviewed_at: 2026-12-10T20:14:59Z
+questions:
+  - id: q1
+    text: 'Finding f3: test-integration.sh:135 runs ''warden clean --driver vz'' on Linux beside a warden.toml with [runtime] cli = "./rt" and expects exit 0 with the program not run (Behaviour 13 of runtime-cli-project-path). The design makes vz a driver binary that is not built off darwin/arm64, so on Linux that command is now ''driver "vz" not found'', exit 1 (the program is still not run), and the design''s Tests section says an existing test whose expectation would have to change is yours. The script is unchanged on the branch and CI''s integration job fails on this one case (66 passed, 1 failed). Which should the case become?'
+    options:
+      - 'Run it as ''warden clean --driver qemu'', expecting exit 0 as now: qemu is still linked on every system, so the case keeps holding that --driver naming a non-container driver does not read or run the project''s program (checked here: exit 0, program not run)'
+      - 'Drop the case: ''clean beside driver = "qemu"'' (line 143) and ''clean --driver hyperv'' (line 178) already hold the behaviour'
+      - Keep '--driver vz' and expect exit 1 with 'driver "vz" not found', the program not run
+    blocks: build
+    by: cloud/20261210T201501Z
+    asked_at: 2026-12-10T20:44:13Z
 findings:
   - id: f1
     class: fix
