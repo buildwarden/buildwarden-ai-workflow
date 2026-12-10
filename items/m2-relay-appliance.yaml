@@ -1,0 +1,15 @@
+item: m2-relay-appliance
+title: 'M2: the Linux appliance under qemu, with the VM-image launcher'
+kind: scoped
+priority: 5
+after:
+  - m2-relay-core
+brief:
+  problem: relay-core on the Linux appliance is untested until an appliance boots. The Go appliance is built from an unpinned download, and seam 8 (FORM-32/35) contradicts how the Go init addresses the build interface. M2's appliance builds a reproducible qemu image around relay-native and boots it under the conformance harness through a new VM-image launcher, so the pinned relay suites run against it.
+work:
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/m2-relay-appliance
+  - repository: buildwarden/buildwarden-specs
+    trunk: program/componentization
+    branch: feat/m2-relay-appliance
