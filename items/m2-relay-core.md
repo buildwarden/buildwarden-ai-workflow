@@ -213,6 +213,9 @@ All 2026-12-10, in scoping.
   counts only those that leave by another interface. CLAIM-37 also brings the interface
   up. CLAIM-38 refuses an interface with several IPv4 addresses, as CLAIM-54 does, rather
   than pick one; the kept address's network is the build link that CLAIM-41 refuses.
+- Conformance: `cargo xtask conformance` alone still builds and runs; the image's
+  Dockerfile is `image/Dockerfile`, built from `target/conformance`; `run` reads the
+  host's OS from Rust (as GOOS spells it), so it runs no `go` at all.
 
 ## Merge order
 
