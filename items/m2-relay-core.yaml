@@ -85,3 +85,6 @@ leases:
       buildwarden/buildwarden-relay: eccd0a702e0f0c1ca45a04dac3da2da0aa2c84b3
       buildwarden/buildwarden-specs: a1b7a9bcb14f22a46d6db986744aaa45f2159305
     why: 'not done: relay at eccd0a7 has the claim read, guest, http, ledger, dns/dhcp and header metadata with no I/O; the runtime, TLS, proxy, native modes, image, targets, CI and parity remain'
+  - step: build
+    by: cloud/20261210T224426Z
+    until: 2026-12-11T00:44:29Z
