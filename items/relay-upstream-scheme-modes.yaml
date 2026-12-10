@@ -1,0 +1,3 @@
+item: relay-upstream-scheme-modes
+title: 'Relay upstream scheme modes: an upstream_tls claim field (as-requested, the configure-less default and today''s behaviour; always, upgrading http to https; never, downgrading to http) with the upstream proxy field it needs, and an operator relay log of the received configuration, its interpretation and the scheme used upstream (not the ledger, whose metadata records the build''s intent). After M2.'
+priority: 25
