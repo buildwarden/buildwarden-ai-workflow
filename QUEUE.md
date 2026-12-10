@@ -12,12 +12,12 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | build-link-hyperv | 3 | idea |  |
 | build-link-qemu | 3 | idea |  |
 | build-link-vz | 3 | idea |  |
-| ledgerfirst-handler-order | 3 | working | build (cloud) |
-| ledgerfirst-pins | 3 | queued | build (cloud, waits for ledgerfirst-handler-order) |
+| k2-vz-binary | 3 | working | build (cloud) |
 | prebuilt-artifacts | 3 | held |  |
-| m2-relay-core | 4 | idea |  |
+| m2-relay-core | 4 | unknown | see Notes |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
+| m2-relay-appliance | 5 | queued | design (cloud, waits for m2-relay-core) |
 | m5-truststore-endpoints | 6 | idea |  |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
@@ -36,8 +36,19 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-gate-hardening | 21 | idea |  |
 | conformance-build-connection-refused-under-load | 23 | idea |  |
 | ledger-first-wording-leftovers | 24 | idea |  |
+| relay-upstream-scheme-modes | 25 | idea |  |
+| driver-forwards-upstream-ca | 26 | idea |  |
+| collector-reconnect-resume | 27 | idea |  |
+| specs-no-profile-no-seam-review | 28 | idea |  |
+| relay-upstream-http2 | 29 | idea |  |
+| relay-tls-aws-lc-rs | 30 | idea |  |
+| ledger-pq-signature | 31 | idea |  |
+| prepared-image-metadata-file | 32 | idea |  |
+| clean-doc-stale-containers | 33 | idea |  |
+| relay-collector-roots | 34 | idea |  |
+| relay-refuses-self-dial | 35 | idea |  |
 
-7 items have merged (`items/done/`).
+9 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -48,7 +59,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - build-link-qemu: an idea to scope: The qemu driver enforces and proves the build-link guarantee S3 defines, in its own native validation
 - build-link-vz: an idea to scope: The vz driver enforces and proves the build-link guarantee S3 defines, in its own native validation
 - prebuilt-artifacts: q10 (a hold, resumes program-end): (q1 in the old loop) Hold (Jeff, 2026-11-21), replacing the K1 hold: until the componentization program (FLOW-20) completes. The componentization program (FLOW-20) is the north star until it completes (Jeff, 2026-11-21): work not part of the component split waits; there is no release before the program ends and usage is low, so this item is cheaper done on the post-split structure. On resume the item returns to Design once for the delta the program's structure brings (K1's and later phases': the lookup beside the driver, relaysource, what a driver binary reports for host-files.json, BOOT-02), and that delta is reviewed (FLOW-06, FLOW-19). Recommended: resume: the componentization program has completed (name the process item that retired FLOW-20); the item goes back to Design for the delta
-- m2-relay-core: an idea to scope: M2: relay-core on the Linux appliance and the OCI image, over the kernel path, with UDP and DNS on the build link
 - workdir-in-context: q1 (a hold, resumes program-end): Hold (Jeff, 2026-11-21), replacing the K1 hold: until the componentization program (FLOW-20) completes. The componentization program (FLOW-20) is the north star until it completes (Jeff, 2026-11-21): work not part of the component split waits; there is no release before the program ends and usage is low, so this item is cheaper done on the post-split structure. On resume the item returns to Design once for the delta the program's structure brings (K1's and later phases': newRequest's refusal, the kit's work-directory backstop, the FROM check under the base image, start.base_image), and that delta is reviewed (FLOW-06, FLOW-19). Recommended: resume: the componentization program has completed (name the process item that retired FLOW-20); the item goes back to Design for the delta
 - collector-failure-fails-open: an idea to scope: A collector failure on build-script, bootstrap or cwd reaches the build as 404, so a bootstrap config that failed to load reads as no config and exclusive trust silently becomes append (fails open)
 - m5-truststore-endpoints: an idea to scope: M5: truststore endpoints, JKS and PKCS12, specified in buildwarden-specs first and served by the Rust relay from relay-core, unrecorded, with keytool integration tests (absorbs S2)
@@ -69,8 +79,20 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - relay-gate-hardening: an idea to scope: Relay gate hardening: the open notes of M1's reviews (f8, f18, f22, f30 if not done, f31, and what later reviews file as notes)
 - conformance-build-connection-refused-under-load: an idea to scope: Under four busy-loop processes the build's first request to the Go relay is now and then refused at port 80 just after the claim (2 of 30 runs of collector-outputs against relay-vm and relay-container; evidence/ledgerfirst-handler-order/load-rerun.md), failing whichever case made it: is it the relay answering its claim before it accepts, or the harness's sandbox?
 - ledger-first-wording-leftovers: an idea to scope: After COLLOUT-26 was narrowed (collector-outputs v0.2.0), collector-inputs' Ordering prose ("the ledger request is opened first") and the comment on the harness relay's openLedger ("the session's first request (COLLOUT-26)") still state the old order
+- relay-upstream-scheme-modes: an idea to scope: Relay upstream scheme modes: an upstream_tls claim field (as-requested, the configure-less default and today's behaviour; always, upgrading http to https; never, downgrading to http) with the upstream proxy field it needs, and an operator relay log of the received configuration, its interpretation and the scheme used upstream (not the ledger, whose metadata records the build's intent). After M2.
+- driver-forwards-upstream-ca: an idea to scope: Drivers send upstream_ca_certs in the claim: explicitly configured, or by default the host's own CA certs forwarded at initialization; null only when HTTP-only is intended. The Rust relay has no built-in roots, so compromised keys can be revoked by the operator, not the relay release. Lands at M6.
+- collector-reconnect-resume: an idea to scope: Relay reconnects to the collector after a ledger-stream failure and resumes recording, without affecting the build inside. Until then M2 fails closed: once the stream fails, the relay refuses further proxying and reports the failure at completion.
+- specs-no-profile-no-seam-review: an idea to scope: buildwarden-specs has no loop profile, so a change to a seam specification there raises no design review and reaches the program trunk unseen by Jeff (COLLOUT-26 in ledgerfirst-handler-order): give it a profile whose triggers.seam covers its specification documents
+- relay-upstream-http2: an idea to scope: Relay upstream over HTTP/2: the recorder renders the decoded HPACK fields into the plain-text, uncompressed HTTP/1.1-form header block that is both captured and hashed (order, names as received, repeated fields and cookie crumbs as separate lines, pseudo-headers onto the start line, the missing reason phrase), with the rendering rule written into the metadata spec. Additive: M2 stays HTTP/1.1 upstream, as Go does.
+- relay-tls-aws-lc-rs: an idea to scope: Relay TLS on aws-lc-rs: a FIPS-validated provider that opens government infrastructure, with every hybrid group and ML-DSA, as a named exception to the pure-Rust rule (cc, cmake). Switch early if rustls-graviola blocks the Hermit build of the relay (M3).
+- ledger-pq-signature: an idea to scope: Post-quantum ledger signing: a new ledger v1 scheme (composite ML-DSA-65 + Ed25519 per record, or periodic ML-DSA seal records), the claim member for the PQ key, scheme dispatch in every reader (Go kit, warden inspect, both suites), and out-of-band pinning of the PQ key. Runs alongside M2, which signs ed25519-sha512 through a scheme-generic signer.
+- prepared-image-metadata-file: an idea to scope: A prepared image may carry an optional metadata file that names the image's hash, so that it is not confused with another image's when found apart from it, and is used as the image's metadata; prepared_by is then that metadata, not signed content of the vm-disk-chain payload (GLOBAL-12), and an image prepared once and shared between hosts (uploaded to S3, say) has a defined provenance
+- clean-doc-stale-containers: an idea to scope: The CLI and drivers guides still say warden clean removes leftover containers and checks the runtime setting under qemu and vz, which configuration.md and clean.go say it no longer does
+- relay-collector-roots: an idea to scope: Roots for an https collector_url: the Rust relay has no built-in roots, so M2 refuses an https direct collector at start (500); give the claim a way to name the collector's roots, kept apart from upstream_ca_certs (the build's trust).
+- relay-refuses-self-dial: an idea to scope: The relay refuses to dial loopback and its own addresses in every mode, so http://127.0.0.1/ or the relay's address cannot loop back into its own ports (GUEST-46 refuses nothing in container mode); amend GUEST-46.
 
 ## Notes
 
-- config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
 - the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
+- config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
+- item m2-relay-core: no clone of buildwarden/buildwarden-ai-workflow: run git clone https://github.com/buildwarden/buildwarden-ai-workflow.git .dev/checkouts/buildwarden/buildwarden-ai-workflow
