@@ -41,3 +41,14 @@ teardown when `warden` dies (K1's Decision 14).
   found; the installation and guide pages are reworded. This reverses the specific
   platform and no-cgo messages he confirmed in vz-nocgo-build's design review. Known with
   it: until the vz driver is released, a released macOS `warden` cannot run vz.
+- 2026-12-10: `reap` kills a surviving `run` process of the build. `run` records its own
+  process ID, start time and executable before it creates anything; `reap` kills a
+  surviving process only if all three still match, then the relay, then the work
+  directory. The brief's "the relay child and the disk clones" is widened by this: without
+  it `reap` would report success over a live VM, which DRV-24 forbids.
+- 2026-12-10: use case 2, "do not outlive it", means gone after a later `warden clean` at
+  worst. If the driver tears down on its own, nothing is left; if it hangs, the next clean
+  or build-time reap removes it. No deadline inside the driver and no contract change for
+  it, unless the Mac shows the VM survives a killed driver.
+- 2026-12-10: `image list` and `image verify` with no `--driver` keep the one lookup rule,
+  `PATH` included, as merged code does (the point K1 left to K2).
