@@ -43,7 +43,11 @@ marks:
     result: pass
     by: jeff
     when: 2026-12-10T18:51:18Z
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: 216d030ebda54b92a6e583a32a0685a4c5569a93
+      buildwarden/buildwarden-relay: 5392bb86ad3984976955deb345f12b8dc228bc63
     by: machine:windows-desktop/windows-desktop.20261210T185502Z
-    until: 2026-12-10T20:55:14Z
+    when: 2026-12-10T18:55:27Z
+    note: merged as buildwarden/buildwarden 480069a287922c760d3c7f17e5a5018a4edf2841, buildwarden/buildwarden-relay 62bfabb3942a9d190d01774d6c42233a91952769
