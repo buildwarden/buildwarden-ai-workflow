@@ -1,6 +1,6 @@
 # Written by native/native-tick.sh. One line of reason, no logs.
 machine: windows-desktop
-last_run: 2026-12-09T18:10:02Z
+last_run: 2026-12-10T00:10:02Z
 outcome: idle
-reason: "idle: nothing is owed to windows-desktop's hosts (windows-hyperv, container-any, linux-kvm, windows-any); not merged: s3-build-link-contract (buildwarden/buildwarden-ai-workflow#17 into main waits for"
+reason: "idle: nothing is owed to windows-desktop's hosts (windows-hyperv, container-any, linux-kvm, windows-any)"
 since: 2026-12-02T06:10:01Z
