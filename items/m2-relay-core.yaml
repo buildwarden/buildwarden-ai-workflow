@@ -76,3 +76,6 @@ leases:
       buildwarden/buildwarden-relay: cbcc71bd5e907cb6569cd740bed2b9386e186c39
       buildwarden/buildwarden-specs: a1b7a9bcb14f22a46d6db986744aaa45f2159305
     why: 'not done: specs (a1b7a9b) and wf (a7bf7b7) entries done and pushed; relay (cbcc71b) has only the launch parser, relay-core has no behaviour yet'
+  - step: build
+    by: cloud/20261210T222343Z
+    until: 2026-12-11T00:23:50Z
