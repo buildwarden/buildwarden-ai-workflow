@@ -9,3 +9,7 @@ work:
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
     branch: feat/specs-release-check-measures-from-main
+leases:
+  - step: build
+    by: cloud/20261210T172026Z
+    until: 2026-12-10T19:39:14Z
