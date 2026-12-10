@@ -193,6 +193,21 @@ All 2026-12-10, in scoping.
 - DNS: a message with QR set is dropped; another opcode gets NOTIMP; a query that is not
   one well-formed question gets FORMERR, as the Go relay's DNS library does.
 - HTTP: a chunk-size line is at most 4 KiB and a chunk size at most 16 hex digits.
+- TLS: the build-facing CA and leaves are signed through graviola's ECDSA P-256 with the
+  certificates' DER written by relay-core; a leaf's CN is its host; the CA's not-after is
+  capped at 9999-12-31; an IP literal in SNI is treated as no SNI and refused.
+- The collector client opens one HTTP/1.1 exchange per request through the tunnel; the
+  claim endpoint takes one request per connection.
+- Proxy: CONNECT's URL is recorded as written; a reserved-host request whose path cannot
+  be decoded gets 404; an input is streamed when the collector gives a Content-Length,
+  else buffered within the 2 GiB limit; `/health` and `/ca.pem` answer any method;
+  `/v1/output` is refused (503) once the ledger has failed.
+- Start: the environment's PUT follows the ledger's opening; container mode binds every
+  build-facing port before the claim's 200, so a port that cannot be bound fails the start.
+- relay-native: the design names rustix for `RLIMIT_CORE` and tokio's `signal`; both go
+  through nix (`resource`, `signal`), SIGTERM and SIGINT waited for on a thread of their
+  own, because tokio's `signal` brings a second windows-sys and deny.toml refuses
+  duplicates. vm mode answers "not served yet" until its netlink and DHCP socket land.
 
 ## Merge order
 
