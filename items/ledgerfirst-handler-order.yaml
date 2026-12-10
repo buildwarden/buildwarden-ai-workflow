@@ -38,3 +38,7 @@ marks:
     by: cloud/20261210T180039Z
     when: 2026-12-10T18:06:42Z
     note: 'full pass at abe62fc: no finding; PROGRAM=1 make check passes from the trunk'
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261210T182003Z
+    until: 2026-12-10T20:20:10Z
