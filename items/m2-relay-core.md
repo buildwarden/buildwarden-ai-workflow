@@ -177,6 +177,16 @@ All 2026-12-10, in scoping.
 - relay-native: `--<name>` without `=` reads "is not an argument: write
   --<name>=<value>", as `-<name>` does; an argument that is not UTF-8 is refused by name.
   Until the claim endpoint exists, well-formed values exit 1 saying nothing is served.
+- The interim pins (Jeff's answer): the specifications at buildwarden-specs#15's head
+  require harness `v0.3.0-dev.3`, which has no tag, so a pseudo-version alone cannot
+  resolve. Each pin module also maps that version by one `replace` line to the harness at
+  the same commit; `cargo xtask conformance` accepts such a line (a specifications module
+  at a version, to the same module at a pseudo-version) when every pseudo-version names
+  one commit, and still refuses every other `replace`. The pins' last move drops it.
+- The claim reader: relay-core decodes JSON, base64 and CBOR with its own strict readers,
+  no dependency. The environment's payload is read as strictly as the claim (a repeated
+  member is unusable, 500). A PEM entry's blocks must be base64 and one DER sequence;
+  that each is a certificate the TLS library accepts is checked when the roots are built.
 
 ## Merge order
 
