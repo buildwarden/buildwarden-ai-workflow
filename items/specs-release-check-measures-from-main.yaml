@@ -53,3 +53,7 @@ marks:
     by: cloud/20261210T172026Z
     when: 2026-12-10T17:58:07Z
     note: 'delta from 60089ee: empty; f1 accepted by Jeff, f2 a note'
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261210T180003Z
+    until: 2026-12-10T20:00:10Z
