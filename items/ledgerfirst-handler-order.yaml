@@ -1,4 +1,17 @@
 item: ledgerfirst-handler-order
 title: collector-outputs' ledgerFirst reads handler-entry order as send order, so it fails now and then on a relay that meets COLLOUT-26 over the claim tunnel
-priority: 20
+kind: fix
+priority: 3
 blocks: m2-relay-core
+brief:
+  problem: 'COLLOUT-26 requires PUT /v1/ledger before every other output, the environment included, which the relay sends at the same moment; ledgerFirst reads handler-start order as send order, so it fails a conforming relay now and then on that pair. The fix narrows the requirement: the ledger is open before any output of the build (an artifact, a capture, the console); the environment is left to COLLOUT-27. ledgerFirst compares the ledger against those outputs only. Released as a collector-outputs pre-release on the program trunk, with no harness change; then the pins of buildwarden (make pin-specs) and buildwarden-relay move to it. One rerun under load for the connection-refused sighting (COLLOUT-25, -27): a finding only if it recurs. Left alone: COLLOUT-27 and -29, the harness''s collector and the other readers of Begin, the disk collector and both relays.'
+work:
+  - repository: buildwarden/buildwarden-specs
+    trunk: program/componentization
+    branch: feat/ledgerfirst-handler-order
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/ledgerfirst-handler-order
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/ledgerfirst-handler-order
