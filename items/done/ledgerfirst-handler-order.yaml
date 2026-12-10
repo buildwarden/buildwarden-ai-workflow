@@ -38,7 +38,10 @@ marks:
     by: cloud/20261210T180039Z
     when: 2026-12-10T18:06:42Z
     note: 'full pass at abe62fc: no finding; PROGRAM=1 make check passes from the trunk'
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-specs: abe62fc999ac5fc41aa2b0324023e88c30c94c7e
     by: machine:windows-desktop/windows-desktop.20261210T182003Z
-    until: 2026-12-10T20:20:10Z
+    when: 2026-12-10T18:20:17Z
+    note: merged as buildwarden/buildwarden-specs 674a92f9a43b4d9b6d82fdc9d08b06d5d2281146
