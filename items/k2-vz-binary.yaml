@@ -55,6 +55,14 @@ findings:
     by: cloud/20261210T201501Z
     found_at:
       buildwarden/buildwarden: 15dc3b8549b5099335195195040c552063c3659b
+  - id: f2
+    class: fix
+    rule: GLOBAL-07 (make test on the CI matrix)
+    where: buildwarden/buildwarden:cmd/warden/vz_binary_test.go:134
+    text: 'TestE2EImageVerifyOrder fails on Windows (CI ''test (windows-latest)'' at 15dc3b85: image verify reported qemu and firecracker, no vz line). Trigger: ''make test'' on Windows. The vz driver''s cache is os.UserHomeDir()/.cache/warden/images (vz.DefaultCacheDir), which on Windows is %USERPROFILE%, not HOME; the test records the vz layer under the HOME it sets, and newE2E (e2e_test.go:110-124) passes the real USERPROFILE through to warden and so to warden-driver-vz. The same gap makes TestE2EVZBinary''s ''image list'' and ''image verify --driver vz'' read the real profile''s cache on Windows. Suggested fix: have newE2E replace USERPROFILE with the test''s home as it does HOME (and the t.Setenv in this test likewise), so the driver binary''s cache is isolated on every system.'
+    by: cloud/20261210T201501Z
+    found_at:
+      buildwarden/buildwarden: 15dc3b8549b5099335195195040c552063c3659b
 marks:
   - step: design
     result: pass
