@@ -12,6 +12,10 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/ledgerfirst-handler-order
+    after:
+      - buildwarden/buildwarden-specs
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/ledgerfirst-handler-order
+    after:
+      - buildwarden/buildwarden-specs
