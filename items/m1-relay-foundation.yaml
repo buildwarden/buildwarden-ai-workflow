@@ -471,6 +471,15 @@ findings:
     found_at:
       buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
       buildwarden/buildwarden-relay: 151b57a77f2cd65eb0fe2f10e92d882584d924d5
+  - id: f33
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-relay:xtask/src/pins.rs:289
+    text: 'For relay-gate-hardening; fixture hygiene, no case passes vacuously today. The new [workspace.lints.rust] unsafe_code check fires on each of the 13 pin fixtures other than workspace-lints, because none has a [workspace.lints.rust] table, so each reports an extra Cargo.toml problem unrelated to its case. pinned() (fixtures.rs:550-556) accepts any problem matching the file and a substring, so a future PINS case on Cargo.toml whose expected text overlaps this message could pass without its own check firing. None of the 21 current substrings overlaps it (lint-fixtures: all 62 cases fail with their own lint), and legacy-toolchain and toolchain-mismatch already carried an extra clippy-table problem at 944888f. Adding [workspace.lints.rust] unsafe_code = "forbid" to each pin fixture, or making pinned() require that the case''s problem be the only one on that file, would remove it.'
+    by: cloud/20261209T212423Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
+      buildwarden/buildwarden-relay: 151b57a77f2cd65eb0fe2f10e92d882584d924d5
 marks:
   - step: design
     result: pass
