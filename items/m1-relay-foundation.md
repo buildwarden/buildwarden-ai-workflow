@@ -63,6 +63,11 @@ first real image. Scoped with Jeff on 2026-12-02. Prior art: the old loop's desi
   and the tokio macros there. Decision 7 is amended to say so.
 - 2026-12-09, q5 (after four failed reviews): fix f27 (each of the nine held at least `deny`
   in the workspace table) and f28 (relay-core found by package name), then review again.
+- 2026-12-10, q6 (after five failed reviews): fix f29 (lint-sources finds relay-core by
+  package name; every place that identifies relay-core) and f30 (`unsafe_code` held at
+  `forbid`). The next review fails only on f29 or f30 not closed, or on a regression this
+  change introduces; a new route around the gate is a note. The open notes go to the idea
+  `relay-gate-hardening`, to scope after M2 starts.
 
 ## Decided without Jeff
 
