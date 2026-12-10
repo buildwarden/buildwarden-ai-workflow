@@ -27,6 +27,9 @@ Left alone: `main`'s rules, the tag check (`speccheck tag`), and who pushes a ta
 - 2026-12-10: the shape above (the harness is compared with its newest pre-release tag),
   not the smaller one of having CI measure a pull request from the trunk, which leaves a
   push to the trunk itself measured from `main`.
+- 2026-12-10 (f1, accepted as built): a harness head with no pre-release tag is still
+  measured from the merge base with `main`. Everything the trunk did to the harness is
+  then unreleased, so it counts as changed and a specification names its first `-dev` tag.
 
 ## Decided without Jeff
 
