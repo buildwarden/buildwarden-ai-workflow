@@ -122,6 +122,11 @@ All 2026-12-10, in scoping.
     sees (launch, refusals, exit statuses, log, replies, image), Defaults (the
     timeouts and limits in its table), Security and Tests parts, and the
     divergences-fixed table. Final design review passed in the sitting.
+- Build, 2026-12-10: until the specs tags exist, the relay's conformance pin modules
+  point at Go pseudo-versions of buildwarden-specs#15's head commit, so the new suites
+  run in the relay's CI during build and review; the relay's pin check accepts such a
+  pseudo-version until then. At merge, once specs#15 has merged and Jeff has pushed the
+  tags, one last relay commit moves the pins to the tags and CI runs again.
 - The program design gains a line in the M3 row (read `relay-tls-aws-lc-rs`) and in the
   M6 row (`driver-forwards-upstream-ca`), and its M2 row is split in two.
 
