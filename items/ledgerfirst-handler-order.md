@@ -51,6 +51,9 @@ relays, which need no code change.
 - 2026-12-10: released as a pre-release on the program trunk, not from `main`, so that M2
   does not wait on a `main` merge; the real release follows when the trunk lands.
 - 2026-12-10: priority 3.
+- 2026-12-10 (q1): split it. This item keeps buildwarden-specs only; the pin moves of
+  buildwarden and buildwarden-relay (step 3 above) are the item `ledgerfirst-pins`, after
+  this one, built once Jeff has pushed `collector-outputs/v0.2.0-dev.1` on the program trunk.
 
 ## Decided without Jeff
 

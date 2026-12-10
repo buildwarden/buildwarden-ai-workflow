@@ -9,16 +9,6 @@ work:
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
     branch: feat/ledgerfirst-handler-order
-  - repository: buildwarden/buildwarden
-    trunk: program/componentization
-    branch: feat/ledgerfirst-handler-order
-    after:
-      - buildwarden/buildwarden-specs
-  - repository: buildwarden/buildwarden-relay
-    trunk: program/componentization
-    branch: feat/ledgerfirst-handler-order
-    after:
-      - buildwarden/buildwarden-specs
 questions:
   - id: q1
     text: 'The brief moves the pins of buildwarden and buildwarden-relay to the pre-release collector-outputs/v0.2.0-dev.1, which you tag on the program trunk after the buildwarden-specs PR (#13, pushed, draft) has merged. But the item is PR ready, and so mergeable, only when all three entries have a PR at a green head, and neither pin can be written before the tag exists: buildwarden-relay''s pins never name a commit, and buildwarden''s check-pins holds a trunk to tagged versions. So the specs PR waits for the two pin PRs, which wait for its tag. Nothing is built in buildwarden or buildwarden-relay until you say. (Separately, #13''s check is red for a reason the trunk shares, filed as specs-release-check-measures-from-main, which blocks this item.) How should the pins move?'
