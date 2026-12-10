@@ -19,3 +19,7 @@ work:
     branch: feat/ledgerfirst-handler-order
     after:
       - buildwarden/buildwarden-specs
+leases:
+  - step: build
+    by: cloud/20261210T172026Z
+    until: 2026-12-10T19:20:46Z
