@@ -1,6 +1,6 @@
 # Written by native/native-tick.sh (merge). One line of reason, no logs.
 machine: windows-desktop
-last_run: 2026-12-10T18:55:02Z
-outcome: merged
-reason: "merged: ledgerfirst-pins"
-since: 2026-12-10T18:55:02Z
+last_run: 2026-12-10T19:00:02Z
+outcome: idle
+reason: "idle: no merge owed"
+since: 2026-12-10T19:00:02Z
