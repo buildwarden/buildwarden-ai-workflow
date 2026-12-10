@@ -1,0 +1,16 @@
+item: ledgerfirst-pins
+title: The pins of buildwarden and buildwarden-relay move to collector-outputs v0.2.0-dev.1, where COLLOUT-26 is narrowed
+kind: fix
+priority: 3
+after:
+  - ledgerfirst-handler-order
+blocks: m2-relay-core
+brief:
+  problem: 'buildwarden (tools/conformance/collector-outputs) and buildwarden-relay (conformance/collector-outputs) pin collector-outputs v0.1.0, whose ledgerFirst fails a conforming relay now and then. Once ledgerfirst-handler-order has merged and Jeff has pushed collector-outputs/v0.2.0-dev.1 on buildwarden-specs'' program trunk, move both pins to it: buildwarden by make pin-specs, buildwarden-relay by its conformance module. Nothing else changes; the pre-release requires the harness at conformance v0.3.0-dev.1, which comes with it.'
+work:
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/ledgerfirst-pins
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/ledgerfirst-pins
