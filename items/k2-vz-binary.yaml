@@ -46,6 +46,15 @@ triggers:
     by: jeff
     raised_at: 2026-12-10T20:13:07Z
     reviewed_at: 2026-12-10T20:14:59Z
+findings:
+  - id: f1
+    class: fix
+    rule: GLOBAL-08 (tier 1 seam-contract)
+    where: buildwarden/buildwarden:driver/drivercmd/goroutine_test.go:1
+    text: 'CI''s tier1 job on PR #181 fails with a MUST: ''driver/drivercmd/goroutine_test.go is on the driver-contract seam and its contract specs/driver-contract/v1.md is not in the diff'' (tools/tier1/rules.yaml lists driver/drivercmd/ as the seam''s code). Trigger: tier 1 run with the PR''s base, the program trunk (CI: tier1 480069a2...); ''make lint'' passes locally only because TIER1_BASE defaults to origin/main, whose diff to HEAD still holds K1''s edit of the specification. The design (decisions 2 and 3) wants both the test and an unedited contract. Suggested fix: hold the property by a test outside the seam''s code paths (for instance in cmd/warden-driver-vz or driver/vz, which also answers tier 1''s GLOBAL-04 hint that cmd/warden-driver-vz has no test), or, if the test must stay in drivercmd, a Tier1-Allow with its reason (docs/development/tier1.md); do not edit the specification for it. Check with ''make tier1 TIER1_BASE=origin/program/componentization''.'
+    by: cloud/20261210T201501Z
+    found_at:
+      buildwarden/buildwarden: 15dc3b8549b5099335195195040c552063c3659b
 marks:
   - step: design
     result: pass
