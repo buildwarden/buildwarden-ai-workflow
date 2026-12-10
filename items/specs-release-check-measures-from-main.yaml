@@ -19,6 +19,14 @@ findings:
     by: cloud/20261210T172026Z
     found_at:
       buildwarden/buildwarden-specs: 60089ee388de20066b628d330bfe52a922cdf0c1
+  - id: f2
+    class: note
+    rule: 'Review: duplication'
+    where: buildwarden/buildwarden-specs:conformance/internal/speccheck/main.go:153
+    text: harnessFrom reads conformance/CHANGELOG.md and takes its head version itself, which check.harnessVersion (conformance/internal/check/modules.go) already does, unexported, and check.Release does again a few lines later on the same run. Exporting that helper and calling it would leave one reader of the harness's head. No defect follows from it.
+    by: cloud/20261210T172026Z
+    found_at:
+      buildwarden/buildwarden-specs: 60089ee388de20066b628d330bfe52a922cdf0c1
 marks:
   - step: build
     result: pass
