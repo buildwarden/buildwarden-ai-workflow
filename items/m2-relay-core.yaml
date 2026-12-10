@@ -1,3 +1,18 @@
 item: m2-relay-core
 title: 'M2: relay-core on the Linux appliance and the OCI image, over the kernel path, with UDP and DNS on the build link'
+kind: scoped
 priority: 4
+after:
+  - ledgerfirst-pins
+brief:
+  problem: After M1, relay-core has no behaviour and the Go relay is the only working relay. M2's core ports what it does (the claim, HTTP and HTTPS proxying with TLS interception, the signed ledger and the collector client, DNS on the build link and the DHCP lease in vm mode) to relay-core, with relay-native as the Linux kernel-path binary and the OCI image built from it, following the pinned seam specs and the decisions Jeff made in scoping, and not copying the Go relay's known defects.
+work:
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/m2-relay-core
+  - repository: buildwarden/buildwarden-specs
+    trunk: program/componentization
+    branch: feat/m2-relay-core
+  - repository: buildwarden/buildwarden-ai-workflow
+    trunk: main
+    branch: feat/m2-relay-core
