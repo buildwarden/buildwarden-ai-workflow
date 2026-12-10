@@ -5,19 +5,19 @@ priority: 3
 brief:
   problem: 'warden is itself the vz driver''s process: it is built with cgo, signed with the virtualization entitlement and locks its main thread for vz, and vz''s doctor, image prepare, image list and verify are warden''s own code in cmd/warden. K1 made warden run a driver as a separate binary but proved it only for the container driver; whether a VM driver works behind that boundary (the entitlement in a child process, teardown when warden dies) is unproven. Until vz is a binary, warden links a driver, and K3, K4 and M6 cannot start for it.'
   use_cases:
-  - Someone on a Mac runs a vz build with a warden that is a plain, unsigned binary built without cgo, and sees what they saw before.
-  - 'warden is killed mid-build: the VM, the relay process and the disk clones do not outlive it, and reap clears what a crash left.'
-  - An operator runs doctor, image prepare, image list and image verify for vz, and warden passes each to the driver binary.
-  - A driver author reads the vz driver as the worked example of a VM driver behind the contract.
+    - Someone on a Mac runs a vz build with a warden that is a plain, unsigned binary built without cgo, and sees what they saw before.
+    - 'warden is killed mid-build: the VM, the relay process and the disk clones do not outlive it, and reap clears what a crash left.'
+    - An operator runs doctor, image prepare, image list and image verify for vz, and warden passes each to the driver binary.
+    - A driver author reads the vz driver as the worked example of a VM driver behind the contract.
   out_of_scope:
-  - 'Releasing warden-driver-vz from CI (cgo, a macOS runner, signing): done is shown on a source build on the macos-vz host.'
-  - 'The shared VM settings (cpus, memory, build_link, dns): they stay warden''s, in start.vm.'
-  - The build-link proof (build-link-vz), the split into Go modules with its tier-1 check, and the contract's move to buildwarden-specs.
-  - The other three VM drivers, and removing the linked transport, which goes with the last of them.
+    - 'Releasing warden-driver-vz from CI (cgo, a macOS runner, signing): done is shown on a source build on the macos-vz host.'
+    - 'The shared VM settings (cpus, memory, build_link, dns): they stay warden''s, in start.vm.'
+    - The build-link proof (build-link-vz), the split into Go modules with its tier-1 check, and the contract's move to buildwarden-specs.
+    - The other three VM drivers, and removing the linked transport, which goes with the last of them.
   approach: 'One whole conversion. cmd/warden-driver-vz is the entitled process: cgo on darwin/arm64, signed, main thread locked; make build signs it in place of warden, and the macos-vz native check reads its entitlement. vz''s doctor, macOS image prepare, image list and verify move behind the driver''s commands; vz''s row leaves linked.go, and warden drops cgo, the signing and the main-thread lock. reap is written for vz: the relay child and the disk clones in the work directory. vz takes its relay from the kit''s relay source and verifies it. The driver stamps prepared layers with its own name and version. The kit boundary is written down: a driver may import exactly the packages the five import today, ledger and relaycfg included; no code moves for it. The design names the two unknowns (the entitlement in a child process, teardown when warden dies) as the first things native validation must show; if either fails, contract v1 changes in this item.'
   alternatives:
-  - 'Run and reap first, the other commands later: once a binary exists warden sends it every command, so it would need a mixed mode.'
-  - 'A spike on the Mac before the design: a native round before anything merges; the design carries the unknowns to validation instead.'
+    - 'Run and reap first, the other commands later: once a binary exists warden sends it every command, so it would need a mixed mode.'
+    - 'A spike on the Mac before the design: a native round before anything merges; the design carries the unknowns to validation instead.'
 work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
@@ -27,4 +27,4 @@ hosts:
 leases:
   - step: design
     by: jeff
-    until: 2026-12-10T20:52:00Z
+    until: 2026-12-10T21:28:41Z
