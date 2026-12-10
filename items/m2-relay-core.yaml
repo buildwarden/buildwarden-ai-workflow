@@ -31,12 +31,16 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/m2-relay-core
+    after:
+      - buildwarden/buildwarden-specs
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
     branch: feat/m2-relay-core
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
     branch: feat/m2-relay-core
+    after:
+      - buildwarden/buildwarden-relay
 leases:
   - step: design
     by: jeff
