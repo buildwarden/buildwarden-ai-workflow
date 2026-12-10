@@ -21,6 +21,7 @@ triggers:
     why: the branch changes docs/book/src/concepts/seams.md, tools/conformance/collector-outputs/go.mod, tools/conformance/collector-outputs/go.sum
     by: wf
     raised_at: 2026-12-10T18:39:20Z
+    reviewed_at: 2026-12-10T18:51:18Z
 marks:
   - step: build
     result: pass
@@ -38,3 +39,7 @@ marks:
     by: cloud/20261210T183117Z
     when: 2026-12-10T18:41:55Z
     note: 'full pass at 216d030 / 5392bb8: no finding; each diff is the pin move only, reproduced by make pin-specs and by the relay''s README procedure'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-10T18:51:18Z
