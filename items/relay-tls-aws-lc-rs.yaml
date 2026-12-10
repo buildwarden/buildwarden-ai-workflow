@@ -1,0 +1,3 @@
+item: relay-tls-aws-lc-rs
+title: 'Relay TLS on aws-lc-rs: a FIPS-validated provider that opens government infrastructure, with every hybrid group and ML-DSA, as a named exception to the pure-Rust rule (cc, cmake). Switch early if rustls-graviola blocks the Hermit build of the relay (M3).'
+priority: 30
