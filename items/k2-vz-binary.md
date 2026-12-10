@@ -77,3 +77,7 @@ teardown when `warden` dies (K1's Decision 14).
   `run` always writes the root, so such a file is not one the driver wrote.
 - The driver's `image-prepare` refuses an `os` other than `macos` itself as well; `warden`
   refuses it first for a bundled driver, by the design's rule.
+- The design has the test that the kit calls a command's function on `Main`'s goroutine as
+  one of the kit's. It is in `cmd/warden-driver-vz` instead, over the real `drivercmd.Main` in
+  a process: `driver/drivercmd/` is the driver-contract seam's code, and tier 1 refuses a new
+  file there without an edit of the specification, which decision 2 leaves alone.
