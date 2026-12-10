@@ -1,0 +1,12 @@
+item: k2-vz-binary
+title: 'K2, vz: the vz driver becomes the binary warden-driver-vz, and warden needs neither cgo nor signing'
+kind: scoped
+priority: 3
+brief:
+  problem: 'warden is itself the vz driver''s process: it is built with cgo, signed with the virtualization entitlement and locks its main thread for vz, and vz''s doctor, image prepare, image list and verify are warden''s own code in cmd/warden. K1 made warden run a driver as a separate binary but proved it only for the container driver; whether a VM driver works behind that boundary (the entitlement in a child process, teardown when warden dies) is unproven. Until vz is a binary, warden links a driver, and K3, K4 and M6 cannot start for it.'
+work:
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/k2-vz-binary
+hosts:
+  - macos-vz
