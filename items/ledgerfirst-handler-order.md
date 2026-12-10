@@ -27,7 +27,7 @@ The fix narrows the requirement instead of measuring the order more precisely:
 2. Jeff pushes the pre-release tag on the program trunk once that PR has merged
    (`collector-outputs/<version>-dev.1`): `LOOP.md` gives a development tag to him alone.
 3. buildwarden (`make pin-specs`) and buildwarden-relay (`conformance/collector-outputs`)
-   move their pins to it; both entries are after buildwarden-specs.
+   move their pins to it: since q1, in the item `ledgerfirst-pins`, not here.
 
 In the same change, rerun under load once: a "connection refused" from the build
 environment was seen once each under four busy-loop processes (COLLOUT-25, -27), never in
@@ -60,10 +60,12 @@ relays, which need no code change.
 - The version is `v0.2.0`, not `v0.1.1`: the repository's rule gives a program trunk's
   change the next minor after the directory's newest release (`make check-release
   PROGRAM=1` refuses any other), so the pre-release is `collector-outputs/v0.2.0-dev.1`.
-- `collector-outputs/go.mod` now requires the harness at `conformance v0.3.0-dev.1`, not
-  `v0.1.0`: the same check asks it of a specification changed on the program trunk. The
-  harness itself is not changed and needs no new tag, but the pins that move to this
-  pre-release run the suite on that harness.
+- `collector-outputs/go.mod` now requires the harness at `conformance v0.3.0-dev.2`, not
+  `v0.1.0`: the same check asks it of a specification changed on the program trunk, and
+  the trunk's own harness change (buildwarden-specs#14) moved it on from `-dev.1`. This
+  item does not change the harness, but the pins that move to this pre-release run the
+  suite on that one, so `conformance/v0.3.0-dev.2` has to be tagged on the trunk too
+  (it was not yet on 2026-12-10).
 - The README's index names the version as "`v0.2.0` is next" beside the `v0.1.0` link:
   the column is the newest release, and `v0.2.0` has none yet.
 - The order comparison is a function of its own, `beforeLedger`, with a unit test: the
@@ -75,8 +77,3 @@ relays, which need no code change.
   `collector-inputs`' Ordering prose and a comment in the harness's relay, which still
   say the ledger request comes first (the brief: `collector-outputs` only, no harness
   change).
-
-## Merge order
-
-1. buildwarden-specs #13; then Jeff's tag `collector-outputs/v0.2.0-dev.1` on the trunk.
-2. buildwarden and buildwarden-relay, in either order: their pins name that tag.
