@@ -154,3 +154,7 @@ marks:
     by: cloud/20261210T215131Z
     when: 2026-12-10T21:55:00Z
     note: pushed 829dcf93; q1 applied, f3 fixed; make lint, tier1 from the program trunk and make test pass; integration not run locally (no Docker), native cases not run
+leases:
+  - step: review
+    by: cloud/20261210T215131Z
+    until: 2026-12-10T23:56:26Z
