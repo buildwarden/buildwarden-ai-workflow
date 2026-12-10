@@ -35,7 +35,10 @@ marks:
     by: cloud/20261210T172026Z
     when: 2026-12-10T17:53:53Z
     note: the harness counts as changed only against its newest pre-release tag; make check PROGRAM=1 passes as ci runs it; relay-claim, relay-release-forms and go.work move to conformance v0.3.0-dev.2, which is not tagged yet; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden-specs: 60089ee388de20066b628d330bfe52a922cdf0c1
     by: cloud/20261210T172026Z
-    until: 2026-12-10T19:54:07Z
+    when: 2026-12-10T17:55:55Z
+    note: 'full pass at 60089ee: f1 (fix), the fallback to the merge base with main for a harness head with no pre-release tag is Jeff''s; f2 (note); tests, vet and the release check pass'
