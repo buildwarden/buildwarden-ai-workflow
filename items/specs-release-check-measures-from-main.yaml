@@ -1,0 +1,4 @@
+item: specs-release-check-measures-from-main
+title: buildwarden-specs' ci runs check-release from origin/main on a pull request into program/componentization, so the trunk's own harness change counts as the pull request's and, now that conformance/v0.3.0-dev.1 is tagged, every pull request into the trunk fails it (it asks relay-claim, relay-release-forms and any changed specification for conformance v0.3.0-dev.2); measured from the trunk (make check PROGRAM=1 BASE=origin/program/componentization) the same tree passes
+priority: 22
+blocks: ledgerfirst-handler-order
