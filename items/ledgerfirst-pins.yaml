@@ -14,3 +14,7 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/ledgerfirst-pins
+leases:
+  - step: build
+    by: cloud/20261210T183117Z
+    until: 2026-12-10T20:31:21Z
