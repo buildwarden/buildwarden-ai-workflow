@@ -60,6 +60,9 @@ teardown when `warden` dies (K1's Decision 14).
   stays `linux`; the entitlement check still passes when the process cannot find its own
   executable path, as today; a `--keep-vms` build's kept directory is still never removed
   by `warden clean`; a later native round that owes the sudo case needs him at the Mac.
+- 2026-12-10 (q1): the integration script's case `warden clean --driver vz`, which on
+  Linux is now "driver not found", runs as `warden clean --driver qemu`, still expecting
+  exit 0 and the project's program not run.
 
 ## Decided without Jeff
 
