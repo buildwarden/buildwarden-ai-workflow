@@ -36,3 +36,8 @@ teardown when `warden` dies (K1's Decision 14).
   out. His reason: `prepared_by` is a metadata record, not the image's recorded fingerprint
   for the environment, and cannot be kept consistent build to build; where it belongs is
   the idea `prepared-image-metadata-file`.
+- 2026-12-10: `warden-driver-vz` is built and signed only on darwin/arm64. Elsewhere
+  `--driver vz` gives the generic "driver not found", and `driver list` shows it as not
+  found; the installation and guide pages are reworded. This reverses the specific
+  platform and no-cgo messages he confirmed in vz-nocgo-build's design review. Known with
+  it: until the vz driver is released, a released macOS `warden` cannot run vz.
