@@ -19,6 +19,10 @@ findings:
     by: cloud/20261210T172026Z
     found_at:
       buildwarden/buildwarden-specs: 60089ee388de20066b628d330bfe52a922cdf0c1
+    closed: accepted
+    closed_at:
+      buildwarden/buildwarden-specs: 60089ee388de20066b628d330bfe52a922cdf0c1
+    closed_by: jeff
   - id: f2
     class: note
     rule: 'Review: duplication'
