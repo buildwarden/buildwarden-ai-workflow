@@ -10,6 +10,15 @@ work:
     trunk: program/componentization
     branch: feat/specs-release-check-measures-from-main
     pr: 14
+findings:
+  - id: f1
+    class: fix
+    rule: What goes to Jeff
+    where: buildwarden/buildwarden-specs:conformance/internal/speccheck/main.go:163
+    text: 'harnessFrom falls back to the merge base with main when the harness''s head has no pre-release tag (if newest == "" { return mb, nil }). The brief gives one rule for a program trunk (the harness counts as changed only when the tree''s conformance/ differs from its newest pre-release tag of the head version) and names no fallback for a head with none; the note lists it under ''Decided without Jeff'', but a fallback the brief does not name is Jeff''s (item 3), kept or added. Trigger: speccheck release -program on a tree whose conformance/CHANGELOG.md head has no -dev/-rc tag (the trunk has just raised the harness''s head, or the tag was not pushed yet): the harness is then measured from main, the very measure the brief replaces, and the README, the Makefile and the CHANGELOG now document that as the rule. Suggested fix: ask Jeff, giving the options (measure from the merge base as before, which this branch does and tests; count the harness as changed whenever no pre-release of its head is tagged; refuse), and carry his answer; the code may well stay as it is.'
+    by: cloud/20261210T172026Z
+    found_at:
+      buildwarden/buildwarden-specs: 60089ee388de20066b628d330bfe52a922cdf0c1
 marks:
   - step: build
     result: pass
