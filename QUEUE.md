@@ -12,7 +12,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | build-link-hyperv | 3 | idea |  |
 | build-link-qemu | 3 | idea |  |
 | build-link-vz | 3 | idea |  |
-| k2-vz-binary | 3 | working | validate/macos-vz (host:macos-vz, leased to host:macos-vz/macbook.attended-20261210T221846Z) |
+| k2-vz-binary | 3 | working | build (cloud) |
 | prebuilt-artifacts | 3 | held |  |
 | m2-relay-core | 4 | working | build (cloud) |
 | workdir-in-context | 4 | held |  |
