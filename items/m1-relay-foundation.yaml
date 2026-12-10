@@ -586,3 +586,7 @@ marks:
     by: cloud/20261209T212423Z
     when: 2026-12-10T16:34:33Z
     note: 'delta at 151b57a within q6: f29, f30 closed, no regression; notes f32, f33 for relay-gate-hardening'
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261210T164502Z
+    until: 2026-12-10T18:45:14Z
