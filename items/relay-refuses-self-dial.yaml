@@ -1,0 +1,3 @@
+item: relay-refuses-self-dial
+title: The relay refuses to dial loopback and its own addresses in every mode, so http://127.0.0.1/ or the relay's address cannot loop back into its own ports (GUEST-46 refuses nothing in container mode); amend GUEST-46.
+priority: 35
