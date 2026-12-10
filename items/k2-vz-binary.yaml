@@ -111,7 +111,10 @@ marks:
     by: cloud/20261210T201501Z
     when: 2026-12-10T20:36:35Z
     note: 'pushed 15dc3b85, draft PR #181; make lint (linux, darwin, windows) and make test pass; darwin-only tests and all native cases not run here'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden: 15dc3b8549b5099335195195040c552063c3659b
     by: cloud/20261210T201501Z
-    until: 2026-12-10T22:37:49Z
+    when: 2026-12-10T20:43:12Z
+    note: 'full pass at 15dc3b85: four fix findings (f1 tier1 seam-contract, f2 Windows test, f3 integration script expects clean --driver vz exit 0 on Linux, f4 stale docs), two notes'
