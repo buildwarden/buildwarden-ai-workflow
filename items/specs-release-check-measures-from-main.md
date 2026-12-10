@@ -27,3 +27,15 @@ Left alone: `main`'s rules, the tag check (`speccheck tag`), and who pushes a ta
 - 2026-12-10: the shape above (the harness is compared with its newest pre-release tag),
   not the smaller one of having CI measure a pull request from the trunk, which leaves a
   push to the trunk itself measured from `main`.
+
+## Decided without Jeff
+
+- The brief gives the rule for a harness whose head has a pre-release tag. A head with
+  none (the trunk just raised it, or it is released) has nothing tagged to compare with:
+  it is still measured from the merge base with `main`, as before and as every
+  specification is.
+- The check lives under `conformance/`, so this change itself touches the harness: by the
+  rule it keeps ("changed, the next `-dev` tag"), `relay-claim/go.mod`,
+  `relay-release-forms/go.mod` and `go.work`'s replace line move from
+  `conformance v0.3.0-dev.1` to `v0.3.0-dev.2`, the tag `wf tag-next` pushes at this
+  merge. Run on the trunk's own tree (efe65d0), the fixed check passes.
