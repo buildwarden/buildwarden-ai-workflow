@@ -51,3 +51,29 @@ relays, which need no code change.
 - 2026-12-10: released as a pre-release on the program trunk, not from `main`, so that M2
   does not wait on a `main` merge; the real release follows when the trunk lands.
 - 2026-12-10: priority 3.
+
+## Decided without Jeff
+
+- The version is `v0.2.0`, not `v0.1.1`: the repository's rule gives a program trunk's
+  change the next minor after the directory's newest release (`make check-release
+  PROGRAM=1` refuses any other), so the pre-release is `collector-outputs/v0.2.0-dev.1`.
+- `collector-outputs/go.mod` now requires the harness at `conformance v0.3.0-dev.1`, not
+  `v0.1.0`: the same check asks it of a specification changed on the program trunk. The
+  harness itself is not changed and needs no new tag, but the pins that move to this
+  pre-release run the suite on that harness.
+- The README's index names the version as "`v0.2.0` is next" beside the `v0.1.0` link:
+  the column is the newest release, and `v0.2.0` has none yet.
+- The order comparison is a function of its own, `beforeLedger`, with a unit test: the
+  case itself can only be run against relays that do send the ledger first.
+- The rerun under load recurred (2 of 30 runs; `evidence/ledgerfirst-handler-order/`),
+  with no failure on the ledger's order. It is filed as the idea
+  `conformance-build-connection-refused-under-load`, not fixed here.
+- Left as they are, and filed as the idea `ledger-first-wording-leftovers`:
+  `collector-inputs`' Ordering prose and a comment in the harness's relay, which still
+  say the ledger request comes first (the brief: `collector-outputs` only, no harness
+  change).
+
+## Merge order
+
+1. buildwarden-specs #13; then Jeff's tag `collector-outputs/v0.2.0-dev.1` on the trunk.
+2. buildwarden and buildwarden-relay, in either order: their pins name that tag.
