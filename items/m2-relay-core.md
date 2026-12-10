@@ -152,3 +152,30 @@ All 2026-12-10, in scoping.
   (`seam-specs-relay-suite-relay-vm`, closed at M6).
 - M3 (not yet filed) builds the harness's macOS exec launcher (root for loopback aliases on
   53, 80 and 443) and runs the relay suites on macos-vz (`seam-specs-relay-suite-macos-host-mode`).
+
+## Decided without Jeff
+
+- The `upstream_ca_certs` refusals: the design's wordings ("What a user sees") and
+  Decision 3's `upstream_ca_certs: ` prefix disagree, so the cases require only
+  `invalid claim: ` and the field's name; the model relay uses the design's wordings.
+- CLAIM-55 also refuses a `build_timeout_seconds` that is not a positive integer (400);
+  `caLifetime` checks the CA's not-after with and without the field, within a minute.
+- The design's https-collector variant became its own case, `collectorHTTPS`, at an
+  unreachable address (500 before anything is dialled).
+- D5 to D8 are narrowed as MUSTs inside CLAIM-8, 12, 25 and 50; the new observations are
+  N34 to N39 (N38 the CA lifetime, N39 DetectSelfIP).
+- Test origins count ClientHellos, so the `null` case proves no handshake was tried.
+- `token_required` is refused on an external relay (the harness cannot start one without
+  a token); `no_resolver_config` is accepted on every launcher.
+- The sandbox's `Stop` is idempotent: `caLifetime` stops its first relay before the
+  runner does.
+- relay-native: `--<name>` without `=` reads "is not an argument: write
+  --<name>=<value>", as `-<name>` does; an argument that is not UTF-8 is refused by name.
+  Until the claim endpoint exists, well-formed values exit 1 saying nothing is served.
+
+## Merge order
+
+1. buildwarden-specs#15 merges; Jeff pushes the pre-release tags.
+2. buildwarden-relay#10 moves its pins to them and merges when `conformance` (both
+   architectures) and `parity` pass.
+3. buildwarden-ai-workflow#21 merges.
