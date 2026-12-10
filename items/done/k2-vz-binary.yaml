@@ -168,12 +168,16 @@ marks:
     by: host:macos-vz/macbook.attended-20261210T221846Z
     when: 2026-12-10T23:02:20Z
     note: 'at 829dcf93: entitlement in the driver child holds (build, inspect, sudo IPSW restore and build from it); no VM outlived its driver in any kill step (c/d also run as c''/d'': a stopped driver gets the orphaned-group SIGHUP when warden dies); conformance both tiers exit 0; only driver list differs from trunk; evidence/k2-vz-binary/macos-vz-829dcf93cd26.md'
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: 829dcf93cd262813ab300f3ffcd8e55c80e160ef
+    by: machine:windows-desktop/windows-desktop.20261210T232002Z
+    when: 2026-12-10T23:20:18Z
+    note: merged as buildwarden/buildwarden 9bceb33131fa3b34bb508c72204bdd295f5af21d
 leases:
   - step: publish
     by: cloud/20261210T231840Z
     until: 2026-12-11T01:18:53Z
     released: 2026-12-10T23:19:18Z
     why: run ended
-  - step: merge
-    by: machine:windows-desktop/windows-desktop.20261210T232002Z
-    until: 2026-12-11T01:20:11Z
