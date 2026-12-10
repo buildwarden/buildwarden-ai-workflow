@@ -77,6 +77,10 @@ findings:
     by: cloud/20261210T201501Z
     found_at:
       buildwarden/buildwarden: 15dc3b8549b5099335195195040c552063c3659b
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden: d374669b547a80cb41e9df6598c64c9850f00838
+    closed_by: cloud/20261210T201501Z
   - id: f3
     class: fix
     rule: 'What goes to Jeff (6: an existing test of approved behaviour); design, Tests, use case 1'
