@@ -365,10 +365,11 @@ no M4.
 |---|---|
 | M0 | VZ spike. Done: Hermit boots under VZ on the forks; the relay has two NICs, with the build link as a socket pair and the host reached over vsock. |
 | M1 | Workspace (relay-core, relay-native, relay-hermit, xtask), the relay's invariants enforced, hardened CI, a loop profile and a conformance hook. Reproducible image tooling moves to the milestone that first builds a real image, following seam 8. The repository went public on 2026-12-02. |
-| M2 | `relay-core` on the Linux appliance and the OCI image, over the kernel path. UDP and DNS on the build link. |
-| M3 | The Hermit unikernel on firecracker, qemu and vz, over the frame path, with throughput measured. Host mode on Linux first (a3). |
+| M2 core | `m2-relay-core`: `relay-core` and `relay-native` over the kernel path, in vm and container mode, and the OCI image. UDP and DNS on the build link. |
+| M2 appliance | `m2-relay-appliance`: the qemu appliance and the VM-image launcher. |
+| M3 | The Hermit unikernel on firecracker, qemu and vz, over the frame path, with throughput measured. Host mode on Linux first (a3). Read `relay-tls-aws-lc-rs` first, and switch early if graviola blocks Hermit. |
 | M5 | Truststore endpoints, JKS and PKCS12: specified first in buildwarden-specs, then served by relay-core, unrecorded, with integration tests against keytool. It absorbs S2. |
-| M6 | Reconciliation: one "adopt relay version X" item per driver, each an item in the one queue that names that driver's repository, in which the Rust relay's release becomes the driver's default relay source (a default, not a preferred source: GLOBAL-12) and the driver builds its relay's environment from the relay binary, its binary entry. Then the Go relay is retired, and `cmd/warden-io/jks.go` with it: the executor stops writing `certs.jks`. Shapes are adopted driver by driver afterwards. |
+| M6 | Reconciliation: one "adopt relay version X" item per driver, each an item in the one queue that names that driver's repository, in which the Rust relay's release becomes the driver's default relay source (a default, not a preferred source: GLOBAL-12) and the driver builds its relay's environment from the relay binary, its binary entry. Then the Go relay is retired, and `cmd/warden-io/jks.go` with it: the executor stops writing `certs.jks`. Shapes are adopted driver by driver afterwards. With it, `driver-forwards-upstream-ca`: each driver sends `upstream_ca_certs`, and `upstream_dns` for container. |
 
 **Order**
 
