@@ -1,4 +1,11 @@
 item: specs-release-check-measures-from-main
 title: buildwarden-specs' ci runs check-release from origin/main on a pull request into program/componentization, so the trunk's own harness change counts as the pull request's and, now that conformance/v0.3.0-dev.1 is tagged, every pull request into the trunk fails it (it asks relay-claim, relay-release-forms and any changed specification for conformance v0.3.0-dev.2); measured from the trunk (make check PROGRAM=1 BASE=origin/program/componentization) the same tree passes
-priority: 22
+kind: fix
+priority: 3
 blocks: ledgerfirst-handler-order
+brief:
+  problem: 'buildwarden-specs'' release check (speccheck release, make check-release with PROGRAM) measures a program trunk''s change from the merge base with main, so the trunk''s earlier harness work counts as every change''s own. Since conformance/v0.3.0-dev.1 was tagged at the trunk''s head, the check asks each changed specification''s go.mod for the next pre-release, v0.3.0-dev.2, which does not exist: every pull request into the trunk that leaves the harness alone fails, and so does the trunk''s own head. The fix: on a program trunk the harness counts as changed only when the tree''s conformance/ differs from its newest pre-release tag of the head version; unchanged, a specification names that newest pre-release. With the check''s tests for both cases. Left alone: main''s rules, the tag check, and who pushes a tag.'
+work:
+  - repository: buildwarden/buildwarden-specs
+    trunk: program/componentization
+    branch: feat/specs-release-check-measures-from-main
