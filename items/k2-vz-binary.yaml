@@ -165,3 +165,7 @@ leases:
   - step: validate/macos-vz
     by: host:macos-vz/macbook.20261210T221505Z
     until: 2026-12-11T18:16:01Z
+    released: 2026-12-10T22:16:15Z
+    at:
+      buildwarden/buildwarden: 829dcf93cd262813ab300f3ffcd8e55c80e160ef
+    why: 'first macos-vz validation is attended by Jeff''s decision (design Tests; ITEM.md 2026-12-10): case 1 needs sudo and his password for image prepare, which an unattended session cannot give; run /native attended macbook'
