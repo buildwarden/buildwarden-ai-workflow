@@ -22,6 +22,7 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/k2-vz-binary
+    pr: 181
 hosts:
   - macos-vz
 triggers:
@@ -54,7 +55,10 @@ marks:
     result: pass
     by: jeff
     when: 2026-12-10T20:14:59Z
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 15dc3b8549b5099335195195040c552063c3659b
     by: cloud/20261210T201501Z
-    until: 2026-12-10T22:15:09Z
+    when: 2026-12-10T20:36:35Z
+    note: 'pushed 15dc3b85, draft PR #181; make lint (linux, darwin, windows) and make test pass; darwin-only tests and all native cases not run here'
