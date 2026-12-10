@@ -148,9 +148,13 @@ alternatives are the ones weighed in those sessions.
    split out.** Alternative collectors (streaming to cloud storage, other
    non-disk stores) are a goal for later, not for this program.
 9. **Java truststore generation moves from the executor into the relay.** It
-   is generic, it can be tested with the relay, and it should settle early
-   with the ledger specification. The relay serves JKS and PKCS12. The Go
-   relay serves JKS only; PKCS12 arrives with the Rust relay.
+   is generic and it can be tested with the relay. The Rust relay serves JKS
+   and PKCS12 from relay-core, unrecorded like `/ca.pem`; the Go relay never
+   serves them. The executor writes `certs.jks` until the Go relay is retired
+   at the end of M6. *Amended 2026-12-03 (`m1-relay-foundation`):* Jeff's
+   reason: the keystores are public data derived only from the CA
+   certificate the relay already serves unrecorded, so they are ephemeral on
+   purpose and need no parity step in the Go relay (Decision 20).
 10. **The build-link contract has two classes of conformance over one
     behavioural guarantee.** The guarantee: from the build, only the relay
     answers; the host, other builds and the internet do not; nothing from an
@@ -212,6 +216,15 @@ Decisions 18 and 19 are this design's.
     that changes no relationship, seam or boundary and needs no blocking
     native validation, which is what a pure move is. A move that does need
     blocking native validation gets its review.
+
+Decision 20 is Jeff's, taken on 2026-12-03 and added by
+`m1-relay-foundation` (**Amendments**).
+
+20. **A change to the component model may ride the refactor** without a
+    parity step in the Go code, provided its design shows plainly that it
+    does not meaningfully alter a security boundary. The truststore is the
+    first (Decision 9): it is public data derived only from the CA
+    certificate the relay already serves, and unrecorded like it.
 
 ## Questions
 
@@ -332,7 +345,7 @@ no M4.
 | Phase | Work | Done when |
 |---|---|---|
 | S1 | Create the specs repository. Write seams 1, 2, 3, 5 and 6. Build the conformance harness so it runs against any relay binary or image, and against any collector. Link the book and the specs both ways. Fill `seams` in `tools/tier1/rules.yaml`. | The suites pass against the Go relay and the disk collector. |
-| S2 | Truststore endpoints: the specification, then the Go relay serves JKS and the executor fetches it. | `cmd/warden-io/jks.go` is gone and the keytool comparison runs against the relay. |
+| S2 | Folded into M5 (Decision 9). | M5's done-when. |
 | S3 | The build-link guarantee in the driver contract: the guarantee; the two classes and how a driver declares its class; what a by-configuration driver checks before each build; and what each driver's own native validation must prove. Each driver's own item (`build-link-<driver>`) applies them. | The driver contract states them. |
 | S4 | Mostly absorbed into K1, which settles that `warden` claims at an endpoint the driver reports. What remains: the claim specification's transport section, and a claim endpoint that is not TCP. | A relay reachable only over a non-TCP endpoint is claimed without a driver-side forward. |
 
@@ -351,11 +364,11 @@ no M4.
 | Milestone | Work |
 |---|---|
 | M0 | VZ spike. Done: Hermit boots under VZ on the forks; the relay has two NICs, with the build link as a socket pair and the host reached over vsock. |
-| M1 | Workspace, lints, CI, the Loop Contract adopted, reproducible image tooling. The repository goes public. The conformance harness comes from S1. |
+| M1 | Workspace (relay-core, relay-native, relay-hermit, xtask), the relay's invariants enforced, hardened CI, a loop profile and a conformance hook. Reproducible image tooling moves to the milestone that first builds a real image, following seam 8. The repository went public on 2026-12-02. |
 | M2 | `relay-core` on the Linux appliance and the OCI image, over the kernel path. UDP and DNS on the build link. |
 | M3 | The Hermit unikernel on firecracker, qemu and vz, over the frame path, with throughput measured. Host mode on Linux first (a3). |
-| M5 | Truststore endpoints to the S2 specification, PKCS12 included. |
-| M6 | Reconciliation: one "adopt relay version X" item per driver, each an item in the one queue that names that driver's repository, in which the Rust relay's release becomes the driver's default relay source (a default, not a preferred source: GLOBAL-12) and the driver builds its relay's environment from the relay binary, its binary entry. Then the Go relay is retired. Shapes are adopted driver by driver afterwards. |
+| M5 | Truststore endpoints, JKS and PKCS12: specified first in buildwarden-specs, then served by relay-core, unrecorded, with integration tests against keytool. It absorbs S2. |
+| M6 | Reconciliation: one "adopt relay version X" item per driver, each an item in the one queue that names that driver's repository, in which the Rust relay's release becomes the driver's default relay source (a default, not a preferred source: GLOBAL-12) and the driver builds its relay's environment from the relay binary, its binary entry. Then the Go relay is retired, and `cmd/warden-io/jks.go` with it: the executor stops writing `certs.jks`. Shapes are adopted driver by driver afterwards. |
 
 **Order**
 
@@ -363,7 +376,7 @@ no M4.
 |---|---|---|
 | 0 | The queue drain, then P0 | P0 merged; the freeze starts |
 | 1 | P1, S1, M1 | The one queue works across repositories; suites pass on the Go relay |
-| 2 | S2, S3, K1, M2 | `warden` runs a driver binary; the suite passes |
+| 2 | S3, K1, M2 | `warden` runs a driver binary; the suite passes |
 | 3 | K2, M3, S4 | Modules isolated; unikernel and host mode pass the suites |
 | 4 | K3, M5 | Pilot driver released |
 | 5 | M6 per driver, K4 | Go relay retired |
@@ -436,8 +449,8 @@ approved in the design of the item shown (Decision 18).
 
 | Rule | Change | Item |
 |---|---|---|
-| GLOBAL-08 | The driver contract (the commands `warden` runs on a driver binary) becomes a supported seam, unstable before 1.0. The seam list gains the truststore endpoints and the build-link contract. | K1; S2, S3 for their seams |
-| BOOT-02, BOOT-05, the `bootstrap.md` mapping | As in the Bootstrap comparison; BOOT-02 as in K1's own comparison. | K1; S2; S3 |
+| GLOBAL-08 | The driver contract (the commands `warden` runs on a driver binary) becomes a supported seam, unstable before 1.0. The seam list gains the truststore endpoints and the build-link contract. | K1; M5, S3 for their seams |
+| BOOT-02, BOOT-05, the `bootstrap.md` mapping | As in the Bootstrap comparison; BOOT-02 as in K1's own comparison. | K1; M5; S3 |
 | RELAY-04 | Three-mode parity is restated for the Rust relay's native binary in each mode, its shapes, and its two network paths. | M6 |
 | RELAY-01 to RELAY-08 | Move to the relay or specs repository, restated where they describe Go internals. RELAY-05 moves with the ledger format (seam 4). | M6 |
 | TEST-05 | Contract tests for the seams become the specs repository's suites. | S1; K1 for the driver suite |
@@ -550,7 +563,7 @@ column (1), the build-link class of each row.
 | BOOT-02 the executor is the only out-of-band input | "It is delivered per build and matches the orchestrator's version." | It is delivered per build by the driver and matches the version of the driver that delivers it. The relay is versioned separately; the executor and the relay agree through the relay guest API's version. | None in what is delivered. Each driver binary carries its own executor version. D2 (vz) is unchanged. | K1 (its own comparison) |
 | BOOT-03 one start, then hands off | As written | Unchanged | None | |
 | BOOT-04 build inputs come from the relay | CA, script and context fetched by the executor | Unchanged | None | |
-| BOOT-05 setup is the executor's domain | The baseline, the Java truststore included, is "derived from the CA" by `initialize`. "The orchestrator generates no setup material." "The guest runs no setup code it did not ship with." | `initialize` still applies the baseline. The Java truststores are fetched from the relay, which generates them from its CA. The orchestrator still generates no setup material, and the guest still runs no setup code it did not ship with: a truststore is data. | Every driver alike; the change is in the relay and the executor. | S2 |
+| BOOT-05 setup is the executor's domain | The baseline, the Java truststore included, is "derived from the CA" by `initialize`. "The orchestrator generates no setup material." "The guest runs no setup code it did not ship with." | `initialize` still applies the baseline. The Java truststores are fetched from the relay, which generates them from its CA. The orchestrator still generates no setup material, and the guest still runs no setup code it did not ship with: a truststore is data. | Every driver alike; the change is in the relay and the executor. | M5 |
 | BOOT-06 images carry hooks, not content | As written | Unchanged | None | |
 
 The vz row's wording does not change when its relay moves into a VM at M6:
@@ -558,9 +571,6 @@ The vz row's wording does not change when its relay moves into a VM at M6:
 
 ### Gains
 
-- The truststore bytes the build receives are recorded in the ledger like
-  every other byte the relay serves (RELAY-02). Today the executor writes them
-  locally and they are in no record.
 - One implementation of truststore generation, tested with the relay, where
   Java keystore formats are easy to get subtly wrong.
 - The relay can be released on its own schedule without the executor having
@@ -577,7 +587,6 @@ The vz row's wording does not change when its relay moves into a VM at M6:
 - Version skew between a driver's executor and the relay becomes possible,
   where today they are built together. The conformance suites are what keeps
   them honest.
-- The record gains the truststore bytes and loses nothing.
 
 ## Rule changes
 
@@ -640,9 +649,10 @@ item's own PR changes rules and documentation only.
 
 **How the posture changes across the program:**
 
-- **Truststore generation moves into the relay** (S2, M5). The relay builds
+- **Truststore generation moves into the relay** (M5). The Rust relay builds
   JKS and PKCS12 keystores from the CA certificate it already serves at
-  `ca.pem`. They hold a public certificate and no key. The route is
+  `ca.pem`, and serves them unrecorded like it; the Go relay never serves
+  them. They hold a public certificate and no key. The route is
   unauthenticated, as `ca.pem` is, and the keystore password stays the fixed
   public value Java tooling expects.
 - **The relay is rewritten in Rust and gains release forms** (M1 to M6). Every
@@ -662,11 +672,12 @@ item's own PR changes rules and documentation only.
   driver suite, and the driver's own validation of the build-link guarantee
   (DRV-83), are what an integrator runs to show theirs is.
 
-**What the TEST-08 suite should exercise:** for S2, that the served keystores
-contain exactly the relay's CA and that the ledger records their bytes; for
+**What the TEST-08 suite should exercise:** for M5, that the served keystores
+contain exactly the relay's CA and that the ledger does not record them; for
 S3, the cases the driver contract defines (DRV-83), which each driver's own
 item runs from inside the build (the relay answers; the host, another build
-and the internet do not; nothing persists between builds); for M6, the existing relay cases against each release form.
+and the internet do not; nothing persists between builds); for M6, the
+existing relay cases against each release form.
 
 ## Validation plan
 
@@ -752,6 +763,19 @@ Seam 8's row, the M6 row, the Cross-driver table's relay column, and the
 sentences that follow from them were reworded. The wording each had is in
 [`relay-release-forms-spec`](relay-release-forms-spec.md), under **Amendments
 to the umbrella design**.
+
+**2026-12-03, by `m1-relay-foundation`**, approved in its design review.
+Jeff folded S2 into M5: the truststore is specified first, then served by the
+Rust relay from relay-core, unrecorded; the Go relay never serves it, and the
+executor's `jks.go` goes with the Go relay at the end of M6. He also made a
+program-wide principle of it, Decision 20. M1 itself was narrowed to the
+relay repository's foundation, image tooling moving to the first real image.
+Added: Decision 20. Amended in place: Decision 9; the S2, M1, M5 and M6 rows;
+wave 2 of **Order**; the GLOBAL-08 and BOOT-02/BOOT-05 rows of **Rule changes
+the program will make**; the BOOT-05 row of the Bootstrap comparison; the
+first bullet of **Gains** and the last of **Costs**, removed; the truststore
+bullet and the TEST-08 paragraph of the **Security note**. The wording each
+had is in git history. This entry does not amend the **Archive summary**.
 
 **2026-12-09, by `s3-build-link-contract` (S3)**, approved in its design
 review. The build-link guarantee became requirements of the driver contract
