@@ -586,9 +586,11 @@ marks:
     by: cloud/20261209T212423Z
     when: 2026-12-10T16:34:33Z
     note: 'delta at 151b57a within q6: f29, f30 closed, no regression; notes f32, f33 for relay-gate-hardening'
-leases:
   - step: merge
-    by: machine:windows-desktop/windows-desktop.20261210T164502Z
-    until: 2026-12-10T18:45:14Z
-    released: 2026-12-10T16:45:19Z
-    why: not merged; the next run tries again
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
+      buildwarden/buildwarden-relay: 151b57a77f2cd65eb0fe2f10e92d882584d924d5
+    by: cloud/20261210T164918Z
+    when: 2026-12-10T16:49:28Z
+    note: merged as buildwarden/buildwarden-ai-workflow 658292e9d54defc0a9c10164399e03268aacd0c0, buildwarden/buildwarden-relay 40535f08628d0896f8aa3ef7a2a39c1b3f985dc1
