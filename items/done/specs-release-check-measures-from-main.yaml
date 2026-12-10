@@ -53,7 +53,10 @@ marks:
     by: cloud/20261210T172026Z
     when: 2026-12-10T17:58:07Z
     note: 'delta from 60089ee: empty; f1 accepted by Jeff, f2 a note'
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-specs: 60089ee388de20066b628d330bfe52a922cdf0c1
     by: machine:windows-desktop/windows-desktop.20261210T180003Z
-    until: 2026-12-10T20:00:10Z
+    when: 2026-12-10T18:00:19Z
+    note: merged as buildwarden/buildwarden-specs e998fe90cb1d3bed6691cbbeafd2a8757d6e99a5
