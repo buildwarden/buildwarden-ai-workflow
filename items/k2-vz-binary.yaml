@@ -161,14 +161,10 @@ marks:
     by: cloud/20261210T215131Z
     when: 2026-12-10T21:58:02Z
     note: 'delta from 15dc3b85 to 829dcf93: no new findings; f1 to f4 fixed; f5 and f6 stay as notes'
-leases:
   - step: validate/macos-vz
-    by: host:macos-vz/macbook.20261210T221505Z
-    until: 2026-12-11T18:16:01Z
-    released: 2026-12-10T22:16:15Z
+    result: pass
     at:
       buildwarden/buildwarden: 829dcf93cd262813ab300f3ffcd8e55c80e160ef
-    why: 'first macos-vz validation is attended by Jeff''s decision (design Tests; ITEM.md 2026-12-10): case 1 needs sudo and his password for image prepare, which an unattended session cannot give; run /native attended macbook'
-  - step: validate/macos-vz
     by: host:macos-vz/macbook.attended-20261210T221846Z
-    until: 2026-12-11T18:18:53Z
+    when: 2026-12-10T23:02:20Z
+    note: 'at 829dcf93: entitlement in the driver child holds (build, inspect, sudo IPSW restore and build from it); no VM outlived its driver in any kill step (c/d also run as c''/d'': a stopped driver gets the orphaned-group SIGHUP when warden dies); conformance both tiers exit 0; only driver list differs from trunk; evidence/k2-vz-binary/macos-vz-829dcf93cd26.md'
