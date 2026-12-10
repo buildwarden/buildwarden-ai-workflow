@@ -6,8 +6,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 | Item | Priority | State | Owed |
 |---|---|---|---|
-| m1-relay-foundation | 1 | working | build (cloud) |
-| native-merge-poller | 1 | working | merge (cloud) |
+| m1-relay-foundation | 1 | needs-jeff |  |
 | program-land | 2 | held |  |
 | build-link-container | 3 | idea |  |
 | build-link-firecracker | 3 | idea |  |
@@ -35,7 +34,11 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | claim-strict-read | 19 | idea |  |
 | ledgerfirst-handler-order | 20 | idea |  |
 
-4 items have merged (`items/done/`).
+5 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- m1-relay-foundation: q6 (blocks all): review failed 5 times in a row; the last time: delta at 944888f: f27 closed, f28 closed in check-pins; f29 fix (lint-sources still finds relay-core by directory, so a moved core escapes the feature-gate ban); notes f30 (unsafe_code forbid unheld in the rust table), f31. What changes before it is tried again?
 
 ## As Jeff chooses, 4: saved for scoping
 
