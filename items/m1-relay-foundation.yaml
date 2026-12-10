@@ -542,3 +542,7 @@ marks:
     by: cloud/20261209T212423Z
     when: 2026-12-09T23:08:26Z
     note: 'delta at 944888f: f27 closed, f28 closed in check-pins; f29 fix (lint-sources still finds relay-core by directory, so a moved core escapes the feature-gate ban); notes f30 (unsafe_code forbid unheld in the rust table), f31'
+leases:
+  - step: build
+    by: cloud/20261209T212423Z
+    until: 2026-12-10T18:14:52Z
