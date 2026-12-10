@@ -1,6 +1,6 @@
 # Written by native/native-tick.sh (merge). One line of reason, no logs.
 machine: windows-desktop
-last_run: 2026-12-10T16:50:02Z
-outcome: idle
-reason: "idle: no merge owed"
-since: 2026-12-10T16:50:02Z
+last_run: 2026-12-10T18:00:03Z
+outcome: merged
+reason: "merged: specs-release-check-measures-from-main"
+since: 2026-12-10T18:00:03Z
