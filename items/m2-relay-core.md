@@ -207,7 +207,12 @@ All 2026-12-10, in scoping.
 - relay-native: the design names rustix for `RLIMIT_CORE` and tokio's `signal`; both go
   through nix (`resource`, `signal`), SIGTERM and SIGINT waited for on a thread of their
   own, because tokio's `signal` brings a second windows-sys and deny.toml refuses
-  duplicates. vm mode answers "not served yet" until its netlink and DHCP socket land.
+  duplicates.
+- vm mode: route netlink through netlink-packet-route and netlink-sys alone (rtnetlink
+  brings a second nix, syn and thiserror). CLAIM-36 reads routes from every table and
+  counts only those that leave by another interface. CLAIM-37 also brings the interface
+  up. CLAIM-38 refuses an interface with several IPv4 addresses, as CLAIM-54 does, rather
+  than pick one; the kept address's network is the build link that CLAIM-41 refuses.
 
 ## Merge order
 
