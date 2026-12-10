@@ -6,7 +6,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 | Item | Priority | State | Owed |
 |---|---|---|---|
-| m1-relay-foundation | 1 | needs-jeff |  |
+| m1-relay-foundation | 1 | pr-ready | merge (machine:windows-desktop) |
 | program-land | 2 | held |  |
 | build-link-container | 3 | idea |  |
 | build-link-firecracker | 3 | idea |  |
@@ -33,12 +33,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | disk-collector-refusal-ends-session | 18 | idea |  |
 | claim-strict-read | 19 | idea |  |
 | ledgerfirst-handler-order | 20 | idea |  |
+| relay-gate-hardening | 21 | idea |  |
 
 5 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- m1-relay-foundation: q6 (blocks all): review failed 5 times in a row; the last time: delta at 944888f: f27 closed, f28 closed in check-pins; f29 fix (lint-sources still finds relay-core by directory, so a moved core escapes the feature-gate ban); notes f30 (unsafe_code forbid unheld in the rust table), f31. What changes before it is tried again?
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -68,6 +65,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - disk-collector-refusal-ends-session: an idea to scope: The disk collector refuses a capture before reading its body, so its trailer ends the relay's tunnel and the whole session
 - claim-strict-read: an idea to scope: relay-claim's CLAIM-18 and CLAIM-28 let a relay read a claim body leniently: narrow them to a MUST refuse, with suite cases, once the Go relay is retired
 - ledgerfirst-handler-order: an idea to scope, which blocks m2-relay-core, itself not in flight: collector-outputs' ledgerFirst reads handler-entry order as send order, so it fails now and then on a relay that meets COLLOUT-26 over the claim tunnel
+- relay-gate-hardening: an idea to scope: Relay gate hardening: the open notes of M1's reviews (f8, f18, f22, f30 if not done, f31, and what later reviews file as notes)
 
 ## Notes
 
