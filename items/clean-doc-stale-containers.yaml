@@ -1,0 +1,3 @@
+item: clean-doc-stale-containers
+title: The CLI and drivers guides still say warden clean removes leftover containers and checks the runtime setting under qemu and vz, which configuration.md and clean.go say it no longer does
+priority: 33
