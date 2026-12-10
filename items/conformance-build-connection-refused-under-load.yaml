@@ -1,0 +1,3 @@
+item: conformance-build-connection-refused-under-load
+title: 'Under four busy-loop processes the build''s first request to the Go relay is now and then refused at port 80 just after the claim (2 of 30 runs of collector-outputs against relay-vm and relay-container; evidence/ledgerfirst-handler-order/load-rerun.md), failing whichever case made it: is it the relay answering its claim before it accepts, or the harness''s sandbox?'
+priority: 23
