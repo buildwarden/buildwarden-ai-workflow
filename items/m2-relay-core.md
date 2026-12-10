@@ -81,6 +81,26 @@ All 2026-12-10, in scoping.
   compares only what is material to what is produced, with room for implementation
   differences (concurrency, interleaving, chunking, timing, keys); the design names what
   is compared and what is not, and why.
+- Merge order: buildwarden-specs first, buildwarden-relay after it (once Jeff has
+  pushed the pre-release tags), buildwarden-ai-workflow after the relay.
+- Design, 2026-12-10, pair sitting:
+  - Container mode also takes `--build-if`: at the claim the relay takes that
+    interface's one IPv4 address and refuses the claim (400) with none or several
+    (a seam-8 pre-release amending FORM-28/29/35, and a new CLAIM-54). "Refuse to
+    start" becomes "refuse the claim": the harness gives a container relay two
+    interfaces under exec and none at start under oci.
+  - `upstream_system_ca` and CLAIM-27 are removed from relay-claim v1 in this
+    pre-release.
+  - N19: an optional claim field `build_timeout_seconds` (new CLAIM-55); the CA is
+    valid from the claim - 1 h to the claim + max(24 h, timeout) + 1 h, or + 25 h
+    without one.
+  - Fail-closed: every request the relay would record is answered `503 ledger
+    unavailable`, unrecorded, and in-flight exchanges are aborted; heartbeat,
+    `/exit`, the CA endpoints, health and DNS keep working; `complete.error` names
+    the failure; a GUEST-46 clause, no case until M6.
+  - Bodies are hashed with the transfer coding removed and the content coding kept;
+    header blocks as wire bytes.
+  - An unreadable exit code completes with `exit_code` 1 and the reason in `error`.
 - The program design gains a line in the M3 row (read `relay-tls-aws-lc-rs`) and in the
   M6 row (`driver-forwards-upstream-ca`), and its M2 row is split in two.
 
