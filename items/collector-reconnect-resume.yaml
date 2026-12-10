@@ -1,0 +1,3 @@
+item: collector-reconnect-resume
+title: 'Relay reconnects to the collector after a ledger-stream failure and resumes recording, without affecting the build inside. Until then M2 fails closed: once the stream fails, the relay refuses further proxying and reports the failure at completion.'
+priority: 27
