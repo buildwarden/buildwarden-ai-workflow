@@ -1,0 +1,3 @@
+item: specs-no-profile-no-seam-review
+title: 'buildwarden-specs has no loop profile, so a change to a seam specification there raises no design review and reaches the program trunk unseen by Jeff (COLLOUT-26 in ledgerfirst-handler-order): give it a profile whose triggers.seam covers its specification documents'
+priority: 28
