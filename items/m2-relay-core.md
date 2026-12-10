@@ -187,6 +187,12 @@ All 2026-12-10, in scoping.
   no dependency. The environment's payload is read as strictly as the claim (a repeated
   member is unusable, 500). A PEM entry's blocks must be base64 and one DER sequence;
   that each is a certificate the TLS library accepts is checked when the roots are built.
+  `build_timeout_seconds` is plain decimal digits (`1e3` and `1.0` are refused).
+- The exit code (N21): two `code` parameters are unreadable, as "from one `code`" reads.
+- A capture name over 255 bytes cuts its path first, then its host, then its method.
+- DNS: a message with QR set is dropped; another opcode gets NOTIMP; a query that is not
+  one well-formed question gets FORMERR, as the Go relay's DNS library does.
+- HTTP: a chunk-size line is at most 4 KiB and a chunk size at most 16 hex digits.
 
 ## Merge order
 
