@@ -79,6 +79,14 @@ findings:
     by: cloud/20261210T201501Z
     found_at:
       buildwarden/buildwarden: 15dc3b8549b5099335195195040c552063c3659b
+  - id: f5
+    class: note
+    rule: GLOBAL-01 (comments)
+    where: buildwarden/buildwarden:cmd/warden/clean.go:70
+    text: The comment 'qemu and vz have no clean of their own beyond dead builds' is in the linked drivers' path, which vz no longer reaches (runClean returns through cleanBinary for it). A stale comment left by the change; drop 'and vz'.
+    by: cloud/20261210T201501Z
+    found_at:
+      buildwarden/buildwarden: 15dc3b8549b5099335195195040c552063c3659b
 marks:
   - step: design
     result: pass
