@@ -12,6 +12,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | build-link-hyperv | 3 | idea |  |
 | build-link-qemu | 3 | idea |  |
 | build-link-vz | 3 | idea |  |
+| ledgerfirst-handler-order | 3 | working | build (cloud) |
+| ledgerfirst-pins | 3 | queued | build (cloud, waits for ledgerfirst-handler-order) |
 | prebuilt-artifacts | 3 | held |  |
 | m2-relay-core | 4 | idea |  |
 | workdir-in-context | 4 | held |  |
@@ -31,10 +33,11 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | disk-collector-lenient-completion | 17 | idea |  |
 | disk-collector-refusal-ends-session | 18 | idea |  |
 | claim-strict-read | 19 | idea |  |
-| ledgerfirst-handler-order | 20 | idea |  |
 | relay-gate-hardening | 21 | idea |  |
+| conformance-build-connection-refused-under-load | 23 | idea |  |
+| ledger-first-wording-leftovers | 24 | idea |  |
 
-6 items have merged (`items/done/`).
+7 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -63,5 +66,11 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - disk-collector-lenient-completion: an idea to scope: The disk collector reads the completion leniently, and a completion with no exit_code is recorded as success
 - disk-collector-refusal-ends-session: an idea to scope: The disk collector refuses a capture before reading its body, so its trailer ends the relay's tunnel and the whole session
 - claim-strict-read: an idea to scope: relay-claim's CLAIM-18 and CLAIM-28 let a relay read a claim body leniently: narrow them to a MUST refuse, with suite cases, once the Go relay is retired
-- ledgerfirst-handler-order: an idea to scope, which blocks m2-relay-core, itself not in flight: collector-outputs' ledgerFirst reads handler-entry order as send order, so it fails now and then on a relay that meets COLLOUT-26 over the claim tunnel
 - relay-gate-hardening: an idea to scope: Relay gate hardening: the open notes of M1's reviews (f8, f18, f22, f30 if not done, f31, and what later reviews file as notes)
+- conformance-build-connection-refused-under-load: an idea to scope: Under four busy-loop processes the build's first request to the Go relay is now and then refused at port 80 just after the claim (2 of 30 runs of collector-outputs against relay-vm and relay-container; evidence/ledgerfirst-handler-order/load-rerun.md), failing whichever case made it: is it the relay answering its claim before it accepts, or the harness's sandbox?
+- ledger-first-wording-leftovers: an idea to scope: After COLLOUT-26 was narrowed (collector-outputs v0.2.0), collector-inputs' Ordering prose ("the ledger request is opened first") and the comment on the harness relay's openLedger ("the session's first request (COLLOUT-26)") still state the old order
+
+## Notes
+
+- config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
+- the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
