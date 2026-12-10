@@ -84,7 +84,8 @@
    `std::fs`, `std::process::{Command,Child,Stdio}`, `std::os::*::{fs,process}`,
    `tokio::{fs,process}`, `async_std::fs`, `async_process`,
    `smol::{fs,process}`, on the keyword `unsafe`, and on `#![feature` in
-   relay-core. `std::process::{exit,abort,id}` are allowed. (c) `deny.toml`
+   relay-core, the crate whose `Cargo.toml` names that package, whatever its
+   directory is called. `std::process::{exit,abort,id}` are allowed. (c) `deny.toml`
    bans `tokio`'s `fs`, `process` and `full` features. There is no
    suppression mechanism: an exception is a design change. No relay crate
    has a build script, which could point clippy at another configuration
@@ -288,7 +289,8 @@ no boundary; the Go relay's and executor's posture is unchanged until M6.
 - **Use case 1, the gate catches each invariant**: one lint-fixture case per
   forbidden thing, each run in CI and required to fail with its own lint:
   `unsafe`; a `std::fs` read; `std::process::Command`; a `tokio::fs` path
-  (source scan); `unwrap`; `#![feature]` in relay-core; a std API stabilized
+  (source scan); `unwrap`; `#![feature]` in relay-core, and, scanned as a
+  tree, in relay-core moved to `crates/core` (source scan); a std API stabilized
   after 1.94 (`incompatible_msrv`); syntax stabilized after 1.94 (the Hermit
   channel build); a banned crate, a git source and a disallowed licence
   (`cargo deny` on a fixture manifest with the real `deny.toml`); a
@@ -296,8 +298,9 @@ no boundary; the Go relay's and executor's posture is unchanged until M6.
   in a relay crate, by `build.rs` and by `package.build`, relay-core
   (found by its package name) without the nine at forbid, no member named
   relay-core, the workspace's `[workspace.lints.clippy]` with one of the
-  nine missing or below deny, and a relay crate that depends on `xtask` or
-  the lint fixtures (`check-pins`). The clippy cases compile under the
+  nine missing or below deny, `unsafe_code` below forbid in
+  `[workspace.lints.rust]` and in relay-core's table, and a relay crate that
+  depends on `xtask` or the lint fixtures (`check-pins`). The clippy cases compile under the
   workspace's lints, the table the entry crates inherit; an `allow` of each
   of the nine must be E0453 under the table `check-pins` holds relay-core
   to. The clean workspace passes `cargo xtask gate`.

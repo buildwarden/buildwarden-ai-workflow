@@ -145,6 +145,12 @@ first real image. Scoped with Jeff on 2026-12-02. Prior art: the old loop's desi
   check-pins holds relay-core to.
 - Build, f28: check-pins also fails when no member is named `relay-core`, so keying
   relay-core's forbid table on the package name cannot be dropped by a rename.
+- Build, f29: lint-sources marks relay-core's files by the package name in each crate's
+  `Cargo.toml`, as check-pins finds it; a directory under `crates/` with no `Cargo.toml`
+  is no package, and one whose `Cargo.toml` does not parse fails the scan.
+- Build, f30: check-pins fails when `[workspace.lints.rust]` sets `unsafe_code` to
+  anything but `forbid`, and holds relay-core's table to `forbid` whatever the workspace
+  says, as it does the nine.
 
 ## Merge order
 
