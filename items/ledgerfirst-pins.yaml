@@ -30,3 +30,7 @@ marks:
     by: cloud/20261210T183117Z
     when: 2026-12-10T18:39:20Z
     note: 'both pins at collector-outputs v0.2.0-dev.1, on conformance v0.3.0-dev.2 as that pre-release requires; make lint and make test pass in buildwarden, cargo xtask gate in buildwarden-relay; relay targets not run (no docker); the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261210T183117Z
+    until: 2026-12-10T20:40:35Z
