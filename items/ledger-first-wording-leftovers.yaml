@@ -1,0 +1,3 @@
+item: ledger-first-wording-leftovers
+title: After COLLOUT-26 was narrowed (collector-outputs v0.2.0), collector-inputs' Ordering prose ("the ledger request is opened first") and the comment on the harness relay's openLedger ("the session's first request (COLLOUT-26)") still state the old order
+priority: 24
