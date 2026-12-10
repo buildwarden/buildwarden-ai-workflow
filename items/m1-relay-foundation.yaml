@@ -105,6 +105,8 @@ questions:
     blocks: all
     by: wf
     asked_at: 2026-12-09T23:08:26Z
+    answer: 'Yes (Jeff, 2026-12-10): fix f29 (lint-sources finds relay-core''s files by package name, with a fixture where the crate is outside crates/relay-core; the build looks for every place that identifies relay-core, not only the line named) and f30 (check-pins holds unsafe_code at forbid in [workspace.lints.rust] and relay-core''s table). The next review fails only on f29 or f30 not closed, or on a regression this change introduces; any new route around the gate is filed as a note, not a fix. The open notes go to the idea relay-gate-hardening, to scope after M2 starts.'
+    answered_at: 2026-12-10T16:14:37Z
 findings:
   - id: f1
     class: fix
