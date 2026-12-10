@@ -1,0 +1,3 @@
+item: relay-collector-roots
+title: 'Roots for an https collector_url: the Rust relay has no built-in roots, so M2 refuses an https direct collector at start (500); give the claim a way to name the collector''s roots, kept apart from upstream_ca_certs (the build''s trust).'
+priority: 34
