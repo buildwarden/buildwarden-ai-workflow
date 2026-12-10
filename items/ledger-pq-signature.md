@@ -41,3 +41,9 @@ Findings of the post-quantum survey (2026-12-10), for its scoping:
   relay's deny.toml and build for musl and both Hermit targets; fips204 fails
   multiple-versions. RustCrypto's crates say they have never been
   independently audited.
+
+## Decided by Jeff
+
+- 2026-12-10 (scoping `m2-relay-core`): the composite approach, a signature
+  per record with ML-DSA-65 and Ed25519. Once it is available, it is the
+  relay's default scheme whenever the claim does not name one.
