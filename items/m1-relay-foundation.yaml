@@ -462,6 +462,15 @@ findings:
     found_at:
       buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
       buildwarden/buildwarden-relay: 944888f31677b682c54a929d6f35d73209b5fe3a
+  - id: f32
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-relay:xtask/src/pins.rs:331
+    text: 'For relay-gate-hardening. core_lints now writes [workspace.lints.rust].unsafe_code into relay-core''s expected table as the string "forbid" (pins.rs:323-331), where at 944888f it copied the rust table as written. So the equivalent table spelling unsafe_code = { level = "forbid", priority = 0 } in both Cargo.toml and relay-core''s [lints.rust], which passed check-pins at 944888f, now fails it with "differs ... at rust.unsafe_code, rust.unsafe_code.level, rust.unsafe_code.priority" (pre-review reproduction in fresh copies of both commits). Not a fix under q6: the tree spells it as the plain string and passes, the nine clippy lints were already normalised this way at 944888f, the failure is loud and names the fix, and it only makes the gate stricter. Relatedly, docs/invariants.md:38 says check-pins "fails when either sets it to anything but `forbid`", which is too broad, since forbid written as a table also fails. Comparing levels (level()) rather than raw values in the core table, or documenting that relay-core''s table uses the plain string, would remove both.'
+    by: cloud/20261209T212423Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: ab4e3c6c608dcfc87db8f11ff6ba9ba86abdda3e
+      buildwarden/buildwarden-relay: 151b57a77f2cd65eb0fe2f10e92d882584d924d5
 marks:
   - step: design
     result: pass
