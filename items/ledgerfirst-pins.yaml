@@ -30,7 +30,11 @@ marks:
     by: cloud/20261210T183117Z
     when: 2026-12-10T18:39:20Z
     note: 'both pins at collector-outputs v0.2.0-dev.1, on conformance v0.3.0-dev.2 as that pre-release requires; make lint and make test pass in buildwarden, cargo xtask gate in buildwarden-relay; relay targets not run (no docker); the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: 216d030ebda54b92a6e583a32a0685a4c5569a93
+      buildwarden/buildwarden-relay: 5392bb86ad3984976955deb345f12b8dc228bc63
     by: cloud/20261210T183117Z
-    until: 2026-12-10T20:40:35Z
+    when: 2026-12-10T18:41:55Z
+    note: 'full pass at 216d030 / 5392bb8: no finding; each diff is the pin move only, reproduced by make pin-specs and by the relay''s README procedure'
