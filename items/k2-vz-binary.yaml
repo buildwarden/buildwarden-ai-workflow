@@ -63,6 +63,14 @@ findings:
     by: cloud/20261210T201501Z
     found_at:
       buildwarden/buildwarden: 15dc3b8549b5099335195195040c552063c3659b
+  - id: f3
+    class: fix
+    rule: 'What goes to Jeff (6: an existing test of approved behaviour); design, Tests, use case 1'
+    where: buildwarden/buildwarden:test-integration.sh:135
+    text: 'The integration workflow fails at 15dc3b85 (''make integration-test'': 66 passed, 1 failed): ''warden clean --driver vz does not read it and does not run it (exit 1)''. Trigger: test-integration.sh on Linux runs ''warden clean --driver vz'' beside a warden.toml with [runtime] cli and expects exit 0 (Behaviour 13 of runtime-cli-project-path); with vz no longer linked the command is now ''driver "vz" not found'', exit 1, as the design gives it for a host with no warden-driver-vz. The branch left the script unchanged, so an existing test of approved behaviour now expects what the design removed. The design says such a test is a question for Jeff, not the builder''s edit: the fix is the question, for instance whether this case moves to another driver that is not the container driver''s (the script already has ''clean beside driver = "qemu"'' and ''clean --driver hyperv'' cases) or is dropped.'
+    by: cloud/20261210T201501Z
+    found_at:
+      buildwarden/buildwarden: 15dc3b8549b5099335195195040c552063c3659b
 marks:
   - step: design
     result: pass
