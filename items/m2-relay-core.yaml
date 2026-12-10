@@ -46,16 +46,23 @@ triggers:
     why: relay-claim (CLAIM-26 rewritten, CLAIM-27 removed, CLAIM-54/55 added, D5-D8 narrowed), relay-guest-api (GUEST-43, GUEST-46), relay-release-forms (FORM-28/29/35), the harness (build_if, no_resolver_config, token_required), all five suites re-released
     by: jeff
     raised_at: 2026-12-10T21:56:14Z
+    reviewed_at: 2026-12-10T21:56:17Z
   - kind: security
     why: 'the relay is the build''s security boundary: TLS interception, upstream trust, the signed ledger, fail-closed'
     by: jeff
     raised_at: 2026-12-10T21:56:14Z
+    reviewed_at: 2026-12-10T21:56:17Z
   - kind: surface
     why: relay-native's launch, refusals, exit statuses, log and replies, and the OCI image
     by: jeff
     raised_at: 2026-12-10T21:56:14Z
+    reviewed_at: 2026-12-10T21:56:17Z
 marks:
   - step: design
     result: pass
     by: jeff
     when: 2026-12-10T21:56:14Z
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-10T21:56:17Z
