@@ -60,3 +60,20 @@ teardown when `warden` dies (K1's Decision 14).
   stays `linux`; the entitlement check still passes when the process cannot find its own
   executable path, as today; a `--keep-vms` build's kept directory is still never removed
   by `warden clean`; a later native round that owes the sudo case needs him at the Mac.
+
+## Decided without Jeff
+
+- The design moves two doctor report helpers to the kit's package `driver`. A third function
+  moved with them, image verify's report of one layer cache (`LayerCache.Report`, from
+  `cmd/warden`'s `verifyLayerCache`): the driver and `warden` both print those lines, and one
+  copy keeps them the same.
+- The design gives `warden doctor --help`'s vz text as one sentence. It is printed over two
+  lines, as the help's other long entries are, to stay inside the help's width.
+- `reap` compares the recorded start time before the executable, so a process of another
+  user that took the recorded ID, whose executable cannot be read, is left and is no error. A
+  zombie counts as gone. Relay candidates are found by command name and then by their
+  executable's path; a candidate whose path cannot be read is an error, not a pass.
+- A state file that names no temporary root is an error of `reap` with a fix, not `removed 0`:
+  `run` always writes the root, so such a file is not one the driver wrote.
+- The driver's `image-prepare` refuses an `os` other than `macos` itself as well; `warden`
+  refuses it first for a bundled driver, by the design's rule.
