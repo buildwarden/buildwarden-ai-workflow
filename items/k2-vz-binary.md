@@ -21,9 +21,11 @@ teardown when `warden` dies (K1's Decision 14).
 - 2026-12-10: the brief, as filed. In it: done is shown on a source build on the macos-vz
   host, not on a release archive; the shared VM settings stay `warden`'s; a driver may
   import exactly the packages the five import today, `ledger` and `relaycfg` included.
-- 2026-12-10: as root, `warden` uses only the driver binary beside itself, never one on
-  `PATH`, and the contract says so (`sudo warden image prepare` for vz would otherwise run
-  as root whichever `warden-driver-vz` is first on `PATH`).
+- 2026-12-10: no root rule. `warden` finds a driver the same way under sudo as without
+  it, `PATH` included: sudo usage does not deviate from non-sudo usage. (A rule that, as
+  root, `warden` takes no driver from `PATH` was proposed in the sitting and filed in the
+  brief; he withdrew it the same day, and the brief no longer has it.) The lookup, DRV-6
+  and K1's security note stay as they are.
 - 2026-12-10: priority 3; it waits for no other item.
 - 2026-12-10: the first native validation is run attended, on his Mac
   (`/native attended macbook`).
