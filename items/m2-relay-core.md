@@ -118,6 +118,10 @@ All 2026-12-10, in scoping.
   - Q14: HTTP trailers are forwarded unchanged in both directions and the trailer
     block is recorded as one more header checkpoint before the close, so every
     byte the build receives stays in the ledger.
+  - The design as committed, read part by part in the sitting: its What a user
+    sees (launch, refusals, exit statuses, log, replies, image), Defaults (the
+    timeouts and limits in its table), Security and Tests parts, and the
+    divergences-fixed table. Final design review passed in the sitting.
 - The program design gains a line in the M3 row (read `relay-tls-aws-lc-rs`) and in the
   M6 row (`driver-forwards-upstream-ca`), and its M2 row is split in two.
 
