@@ -52,3 +52,11 @@ teardown when `warden` dies (K1's Decision 14).
   it, unless the Mac shows the VM survives a killed driver.
 - 2026-12-10: `image list` and `image verify` with no `--driver` keep the one lookup rule,
   `PATH` included, as merged code does (the point K1 left to K2).
+- 2026-12-10: seven points the design decided, read to him and accepted as written: the two
+  doctor report helpers move from `cmd/warden/host.go` to the kit's package `driver` (not
+  the brief's "no code moves", which is about the kit boundary); `warden setup`'s added
+  clause and `image prepare`'s `--os` refusal are general rules for a driver binary;
+  `reap` sends `SIGKILL` and waits up to 10 seconds per process; `describe`'s `guest_os`
+  stays `linux`; the entitlement check still passes when the process cannot find its own
+  executable path, as today; a `--keep-vms` build's kept directory is still never removed
+  by `warden clean`; a later native round that owes the sudo case needs him at the Mac.
