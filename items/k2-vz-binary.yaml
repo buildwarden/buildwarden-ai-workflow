@@ -87,6 +87,14 @@ findings:
     by: cloud/20261210T201501Z
     found_at:
       buildwarden/buildwarden: 15dc3b8549b5099335195195040c552063c3659b
+  - id: f6
+    class: note
+    rule: 'design (decision 6: reap never reports success for what it could not look at)'
+    where: buildwarden/buildwarden:driver/vz/procs_darwin.go:66
+    text: 'processesNamed keeps every process whose command name equals the first 16 characters of warden-relay-<id> (MAXCOMLEN), that is ''warden-relay-'' and three characters of the build ID, and returns an error when the executable of any of them cannot be read. So reap exits 1 for a build that left nothing unreadable when another build''s relay shares those three characters and is another user''s (not root), or exits between the listing and the read (kern.procargs2 then fails). The note records the choice ''a candidate whose path cannot be read is an error''; this adds that a candidate that is gone by the time it is read is treated the same. No trigger seen on a one-user Mac beyond that race; a later clean succeeds. Not exercised here: the darwin tests have not run in CI yet (macOS jobs queued) and no native round has run.'
+    by: cloud/20261210T201501Z
+    found_at:
+      buildwarden/buildwarden: 15dc3b8549b5099335195195040c552063c3659b
 marks:
   - step: design
     result: pass
