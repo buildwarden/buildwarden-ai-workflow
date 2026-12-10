@@ -1,0 +1,61 @@
+conformance: SPECS_DIR=/home/user/buildwarden-ai-workflow/.scratch/buildwarden/buildwarden-specs/ledgerfirst-handler-order: the suites are built from that checkout, not from the pins in tools/conformance/
+== relay-host: collector-outputs
+collector-outputs v0.2.0, conformance v0.3.0, against tools/conformance/targets/relay-host.toml (relay, exec)
+models written from: relay-claim v0.1.0, collector-outputs v0.1.0, collector-inputs v0.1.0, bootstrap-config v0.1.0, relay-guest-api v0.1.0, relay-release-forms v0.1.0
+pass	collector-outputs v0.2.0	conformance v0.3.0	a relay sends each output with its method, at a clean and percent-encoded path, with the token	COLLOUT-9 COLLOUT-12 COLLOUT-22
+pass	collector-outputs v0.2.0	conformance v0.3.0	a relay sends every request under the path of a base URL, with its trailing / removed	COLLOUT-4
+pass	collector-outputs v0.2.0	conformance v0.3.0	a relay whose claim has no collector token sends no Authorization header	COLLOUT-9
+pass	collector-outputs v0.2.0	conformance v0.3.0	a relay opens the ledger request before any output of the build, sends one, and has it and every output answered before the completion	COLLOUT-26 COLLOUT-29
+pass	collector-outputs v0.2.0	conformance v0.3.0	a relay sends each capture with no length, declaring Warden-Hash, the BLAKE2b-256 of its body	COLLOUT-18
+pass	collector-outputs v0.2.0	conformance v0.3.0	a relay sends the environment payload once, before the ledger states its hash	COLLOUT-27
+pass	collector-outputs v0.2.0	conformance v0.3.0	a relay sends no environment payload over 1 MiB	COLLOUT-31
+pass	collector-outputs v0.2.0	conformance v0.3.0	a relay reads only 200 as an output stored	COLLOUT-25
+collector-outputs v0.2.0, conformance v0.3.0, against tools/conformance/targets/relay-host.toml: 8 passed, 0 failed, 0 not applicable
+
+== relay-host (tools/conformance/targets/relay-host.toml)
+specification        version  harness  passed failed  n/a  result
+collector-outputs    v0.2.0   v0.3.0        8      0    0  ok
+
+== relay-vm: collector-outputs
+collector-outputs v0.2.0, conformance v0.3.0, against tools/conformance/targets/relay-vm.toml (relay, exec)
+models written from: relay-claim v0.1.0, collector-outputs v0.1.0, collector-inputs v0.1.0, bootstrap-config v0.1.0, relay-guest-api v0.1.0, relay-release-forms v0.1.0
+pass	collector-outputs v0.2.0	conformance v0.3.0	a relay sends each output with its method, at a clean and percent-encoded path, with the token	COLLOUT-9 COLLOUT-12 COLLOUT-22
+pass	collector-outputs v0.2.0	conformance v0.3.0	a relay sends every request under the path of a base URL, with its trailing / removed	COLLOUT-4
+pass	collector-outputs v0.2.0	conformance v0.3.0	a relay whose claim has no collector token sends no Authorization header	COLLOUT-9
+pass	collector-outputs v0.2.0	conformance v0.3.0	a relay opens the ledger request before any output of the build, sends one, and has it and every output answered before the completion	COLLOUT-26 COLLOUT-29
+pass	collector-outputs v0.2.0	conformance v0.3.0	a relay sends each capture with no length, declaring Warden-Hash, the BLAKE2b-256 of its body	COLLOUT-18
+pass	collector-outputs v0.2.0	conformance v0.3.0	a relay sends the environment payload once, before the ledger states its hash	COLLOUT-27
+pass	collector-outputs v0.2.0	conformance v0.3.0	a relay sends no environment payload over 1 MiB	COLLOUT-31
+pass	collector-outputs v0.2.0	conformance v0.3.0	a relay reads only 200 as an output stored	COLLOUT-25
+collector-outputs v0.2.0, conformance v0.3.0, against tools/conformance/targets/relay-vm.toml: 8 passed, 0 failed, 0 not applicable
+
+== relay-vm (tools/conformance/targets/relay-vm.toml)
+specification        version  harness  passed failed  n/a  result
+collector-outputs    v0.2.0   v0.3.0        8      0    0  ok
+
+== relay-container: collector-outputs
+collector-outputs v0.2.0, conformance v0.3.0, against tools/conformance/targets/relay-container.toml (relay, exec)
+models written from: relay-claim v0.1.0, collector-outputs v0.1.0, collector-inputs v0.1.0, bootstrap-config v0.1.0, relay-guest-api v0.1.0, relay-release-forms v0.1.0
+pass	collector-outputs v0.2.0	conformance v0.3.0	a relay sends each output with its method, at a clean and percent-encoded path, with the token	COLLOUT-9 COLLOUT-12 COLLOUT-22
+pass	collector-outputs v0.2.0	conformance v0.3.0	a relay sends every request under the path of a base URL, with its trailing / removed	COLLOUT-4
+pass	collector-outputs v0.2.0	conformance v0.3.0	a relay whose claim has no collector token sends no Authorization header	COLLOUT-9
+pass	collector-outputs v0.2.0	conformance v0.3.0	a relay opens the ledger request before any output of the build, sends one, and has it and every output answered before the completion	COLLOUT-26 COLLOUT-29
+fail	collector-outputs v0.2.0	conformance v0.3.0	a relay sends each capture with no length, declaring Warden-Hash, the BLAKE2b-256 of its body	COLLOUT-18
+	the build's POST http://artifacts/out/report.txt: Post "http://artifacts/out/report.txt": dial tcp 10.88.0.2:80: connect: connection refused
+	instance 1 (signal: interrupt), its output:
+	2026/12/10 17:32:55 relay: awaiting claim on 100.64.0.1:8301
+	2026/12/10 17:32:55 relay: upstream resolvers: 203.0.113.10 (claim)
+	2026/12/10 17:32:55 relay: loaded 1 upstream CA bundle(s)
+	2026/12/10 17:32:55 relay: listening on :53/udp :80/tcp :443/tcp :8300/tcp
+	2026/12/10 17:32:55 relay: claimed
+pass	collector-outputs v0.2.0	conformance v0.3.0	a relay sends the environment payload once, before the ledger states its hash	COLLOUT-27
+pass	collector-outputs v0.2.0	conformance v0.3.0	a relay sends no environment payload over 1 MiB	COLLOUT-31
+pass	collector-outputs v0.2.0	conformance v0.3.0	a relay reads only 200 as an output stored	COLLOUT-25
+collector-outputs v0.2.0, conformance v0.3.0, against tools/conformance/targets/relay-container.toml: 7 passed, 1 failed, 0 not applicable
+
+== relay-container (tools/conformance/targets/relay-container.toml)
+specification        version  harness  passed failed  n/a  result
+collector-outputs    v0.2.0   v0.3.0        7      1    0  exit-1
+
+conformance: a suite failed or did not run (the tables above; each report is in dist/conformance/reports/)
+make: *** [Makefile:140: conformance] Error 1
