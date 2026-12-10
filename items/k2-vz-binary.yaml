@@ -24,7 +24,25 @@ work:
     branch: feat/k2-vz-binary
 hosts:
   - macos-vz
-leases:
-  - step: design
+triggers:
+  - kind: seam
+    why: a vz row is added to conformance/driver/static_test.go, under the seam path conformance/; no requirement, suite behaviour or text under specs/ changes, and contract v1 changes only if a native unknown fails
     by: jeff
-    until: 2026-12-10T22:11:13Z
+    raised_at: 2026-12-10T20:13:07Z
+  - kind: security
+    why: the virtualization entitlement moves from warden to a driver file found by the lookup (PATH first, the same under sudo), and reap now kills a process named by a state file in the user's cache directory, bounded by the three-way match, also when warden clean runs as root
+    by: jeff
+    raised_at: 2026-12-10T20:13:07Z
+  - kind: surface
+    why: 'cmd/warden output and the guide change: driver list and driver.json for vz, --driver vz not found off darwin/arm64 and in a released macOS warden, reworded entitlement and no-cgo messages, setup''s added clause and image prepare''s --os refusal, doctor --help, warden clean removing what a killed vz build left'
+    by: jeff
+    raised_at: 2026-12-10T20:13:07Z
+  - kind: departure
+    why: reap is wider than the brief's 'the relay child and the disk clones' (Jeff's decision); two doctor helpers move into the kit's package driver although the brief says no code moves for the kit boundary (accepted by Jeff)
+    by: jeff
+    raised_at: 2026-12-10T20:13:07Z
+marks:
+  - step: design
+    result: pass
+    by: jeff
+    when: 2026-12-10T20:13:07Z
