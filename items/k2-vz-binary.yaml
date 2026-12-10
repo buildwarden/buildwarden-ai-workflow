@@ -154,7 +154,10 @@ marks:
     by: cloud/20261210T215131Z
     when: 2026-12-10T21:55:00Z
     note: pushed 829dcf93; q1 applied, f3 fixed; make lint, tier1 from the program trunk and make test pass; integration not run locally (no Docker), native cases not run
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: 829dcf93cd262813ab300f3ffcd8e55c80e160ef
     by: cloud/20261210T215131Z
-    until: 2026-12-10T23:56:26Z
+    when: 2026-12-10T21:58:02Z
+    note: 'delta from 15dc3b85 to 829dcf93: no new findings; f1 to f4 fixed; f5 and f6 stay as notes'
