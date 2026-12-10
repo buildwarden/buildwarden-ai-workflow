@@ -1,9 +1,88 @@
-# M2: relay-core
+# M2: relay-core and relay-native on the kernel path, with the OCI image
 
 ## What and why
 
-Saved for scoping. Notes for its scoping, from the old loop's `backlog/native-gaps.yaml` and `backlog/observations.yaml`, on the frozen `workflow` branch of buildwarden/buildwarden, attached 2026-12-09 on Jeff's word: what
-relay-core must not repeat from the Go relay (seam-specs r2 gave these observations to M2).
+After M1, relay-core has no behaviour and the Go relay is the only working relay. This
+item ports what the Go relay does (the claim, HTTP and HTTPS proxying with TLS
+interception, the signed ledger and the collector client, DNS on the build link and the
+DHCP lease in vm mode) to relay-core, with relay-native as the Linux kernel-path binary
+and the OCI image built from it. It follows the pinned seam specs and the decisions below,
+and does not copy the Go relay's known defects. M2's done-when is this item plus
+`m2-relay-appliance`, which boots the appliance under qemu against the suites.
+
+Scoped with Jeff on 2026-12-10. The post-quantum survey behind the crypto choices is
+summarised in `ledger-pq-signature`'s and `relay-tls-aws-lc-rs`'s notes.
+
+## Decided by Jeff
+
+All 2026-12-10, in scoping.
+
+- M2 is done when relay-native (musl, amd64 and arm64) passes the pinned relay suites as
+  an exec target in vm and container mode, the OCI image passes them as an oci target,
+  and the appliance boots under qemu against them. No shape documents, no release.
+- M2 is two items: this one, then `m2-relay-appliance` (image tooling, init, firewall,
+  the qemu VM-image launcher, seam 8's FORM-32/35 amendment).
+- Launch: seam 8's interface (FORM-28/29), with no detection or defaults; the harness
+  gains `{build_if}` in a conformance pre-release; container mode takes the only
+  non-loopback IPv4 interface and refuses to start if there are several.
+- Resolver: no platform configuration. A claim with no `upstream_dns` is refused
+  (CLAIM-32's cannot-be-read clause); the harness gains a "no resolver configuration"
+  target declaration; the container driver sends `upstream_dns` at M6.
+- Upstream roots: none built in. Upstream TLS trusts only the claim's `upstream_ca_certs`.
+  Jeff's reason: a compromised key may need urgent revocation (there was a recent leak),
+  so it is better codified that the driver is either explicitly configured or by default
+  forwards its own CA certs to the relay as part of its initialization
+  (`driver-forwards-upstream-ca`).
+- `upstream_ca_certs` is a non-empty list of PEM bundles, or `null`: no upstream roots,
+  so HTTPS from the build is refused (the intranet HTTP-only mode). Absent is refused,
+  and an empty list is refused, because it far more likely means a driver that could not
+  find its certs than a deliberate omission. A relay-claim change states it, and the
+  suite tests both refusals.
+- Upstream scheme modes (`as-requested`, `always`, `never`) and the upstream proxy they
+  need are a later feature (`relay-upstream-scheme-modes`). This item adds neither, and
+  its design records why: `as-requested` is today's behaviour and will be the
+  configure-less default, so the later feature only adds to the spec.
+- Ledger metadata records intent (what the build asked for), so validators can replicate
+  the fetches; it is not signed (build-ledger v1). What the relay did upstream, and how it
+  read its configuration, belong in a relay log for the CI provider, not the ledger.
+- A failed ledger stream to the collector fails closed: further proxying is refused and
+  the failure is reported at completion. Reconnect and resume is
+  `collector-reconnect-resume`.
+- Divergences from Go: where Go diverges or the spec is silent, the strict,
+  spec-intended thing, each listed in the design's divergences-fixed table, with no suite
+  change until M6. N19: the CA's lifetime covers the build (the claim's build timeout plus
+  a margin; leaves carry the CA's expiry; no mid-build rotation; with no timeout, a
+  stated fixed limit and a visible failure past it). N21: an unreadable exit code is a
+  failure with a distinct reason, never 0.
+- TLS: rustls (at least 0.23.46, RUSTSEC-2026-0349) with rustls-graviola, keeping the
+  pure-Rust rule; hybrid X25519MLKEM768 upstream, as Go already negotiates; aarch64 Hermit
+  built with `+aes,+sha2`. aws-lc-rs is attractive for FIPS and government use:
+  `relay-tls-aws-lc-rs`, switched to early if graviola blocks the Hermit build.
+- The build-facing CA and its leaves are ECDSA P-256, the algorithm chosen in one place.
+- Hybrid key exchange is locked in: a SHOULD in the guest API (GUEST-43) and a suite case
+  asserting the negotiated group, in this item's spec pre-release.
+- Post-quantum ledger signing is its own item (`ledger-pq-signature`, composite, the
+  default once available when the claim names no scheme). This item signs
+  `ed25519-sha512` through a signer that dispatches on the scheme name.
+- Runtime: tokio in relay-core without `net`, all logic over generic byte streams and a
+  datagram trait; relay-native owns the sockets, netlink, the DHCP socket and port
+  binding. Hermit's kernel stack is not used: Decision 12 puts the unikernel and host mode
+  on the relay's own stack over frames, and Hermit's stack has one interface, addressed at
+  boot, as a DHCP client.
+- HTTP: the captured and the hashed header bytes are the same byte string, a plain-text,
+  uncompressed HTTP/1.1-form header block. HTTP/1.1 is hashed as the wire bytes. HTTP/2
+  upstream is not ruled out (`relay-upstream-http2`); this item stays HTTP/1.1 upstream,
+  as Go does, with the recorder on a header-block type.
+- No publication: CI builds and tests the artifacts; nothing goes to
+  `ghcr.io/buildwarden/relay`. Pins start from `ledgerfirst-pins`'; this item's spec
+  changes go out as pre-releases on buildwarden-specs' program trunk.
+- Parity beyond the suites: every record's metadata must validate against the schemas in
+  buildwarden/buildwarden's `specs/` (pinned by commit). The differential test against Go
+  compares only what is material to what is produced, with room for implementation
+  differences (concurrency, interleaving, chunking, timing, keys); the design names what
+  is compared and what is not, and why.
+- The program design gains a line in the M3 row (read `relay-tls-aws-lc-rs`) and in the
+  M6 row (`driver-forwards-upstream-ca`), and its M2 row is split in two.
 
 ## From the old loop's observations
 
@@ -28,7 +107,7 @@ relay-core must not repeat from the Go relay (seam-specs r2 gave these observati
   (it blocks this item).
 - The specs harness has no VM-image launcher. Whichever of M2, M3 or seam 8's item first
   has a VM image and a CI that boots it builds it (seam-specs a6) and runs the relay suites
-  against it, qemu first. The Go relay VM image itself need not be validated
+  against it, qemu first: that is `m2-relay-appliance`. The Go relay VM image itself need not be validated
   (`seam-specs-relay-suite-relay-vm`, closed at M6).
 - M3 (not yet filed) builds the harness's macOS exec launcher (root for loopback aliases on
   53, 80 and 443) and runs the relay suites on macos-vz (`seam-specs-relay-suite-macos-host-mode`).

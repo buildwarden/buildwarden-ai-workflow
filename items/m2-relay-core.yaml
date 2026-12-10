@@ -1,11 +1,32 @@
 item: m2-relay-core
-title: 'M2: relay-core on the Linux appliance and the OCI image, over the kernel path, with UDP and DNS on the build link'
+title: "M2: relay-core and relay-native on the kernel path, with the OCI image"
 kind: scoped
 priority: 4
 after:
   - ledgerfirst-pins
 brief:
   problem: After M1, relay-core has no behaviour and the Go relay is the only working relay. M2's core ports what it does (the claim, HTTP and HTTPS proxying with TLS interception, the signed ledger and the collector client, DNS on the build link and the DHCP lease in vm mode) to relay-core, with relay-native as the Linux kernel-path binary and the OCI image built from it, following the pinned seam specs and the decisions Jeff made in scoping, and not copying the Go relay's known defects.
+  use_cases:
+    - "The conformance harness launches relay-native (musl, amd64 and arm64) as an exec target in vm and container mode, and the OCI image as an oci target, and the pinned relay suites pass."
+    - "A build behind the Rust relay fetches over HTTP and HTTPS (hybrid post-quantum key exchange upstream), resolves names through the relay, and takes its build-link lease in vm mode; every byte it receives is recorded and signed ed25519-sha512."
+    - "A claim with no upstream_dns, or with upstream_ca_certs absent or an empty list, is refused; one with upstream_ca_certs null gets HTTP only, and its HTTPS requests are refused."
+    - "Every ledger record's metadata validates against the schemas in buildwarden/buildwarden's specs/, pinned by commit; a differential run against the Go relay shows the same material ledger content."
+  out_of_scope:
+    - "The appliance: m2-relay-appliance."
+    - "Hermit, the frame path, host mode and throughput (M3); truststores (M5); driver adoption, publishing and seam-8 shape documents (M6)."
+    - "The saved ideas relay-upstream-scheme-modes, relay-upstream-http2, ledger-pq-signature, relay-tls-aws-lc-rs, collector-reconnect-resume, driver-forwards-upstream-ca, collector-failure-fails-open and relay-gate-hardening."
+  approach: "Seam 8's launch interface (FORM-28/29: explicit --mode, --claim-addr, --build-if, a required WARDEN_CLAIM_TOKEN, no detection or defaults); the harness gains a {build_if} placeholder; container mode takes the only non-loopback IPv4 interface and refuses to start if there are several. No file reads: a claim with no upstream_dns is refused (CLAIM-32's cannot-be-read clause) and the harness gains a no-resolver-configuration declaration; no built-in roots, with upstream_ca_certs a non-empty list or null, absent and empty refused, stated in a relay-claim change (CLAIM-26/27); the design records why as-requested is today's behaviour, so a later upstream_tls field is purely additive. rustls >= 0.23.46 with rustls-graviola (hybrid X25519MLKEM768, no C; aarch64 Hermit with +aes,+sha2); an ECDSA P-256 CA and leaves with the algorithm chosen in one place, the CA's lifetime covering the build (N19); ledger signing through a signer that dispatches on the scheme name; hybrid key exchange locked in by a SHOULD in the guest API and a suite case. tokio in relay-core without net, all logic over generic byte streams and a datagram trait, relay-native owning sockets, netlink, the DHCP socket and port binding through safe crates; relay-core also tested over in-memory streams. Hand-rolled HTTP/1.1 on httparse, h2 only for the claim tunnel; the captured and the hashed header bytes are the same plain-text HTTP/1.1-form block, through a header-block type. Where Go diverges or the spec is silent, the strict thing, each listed in a divergences-fixed table: N7, N12, N14, N15, N20, N25, N33 and the rest; an unreadable exit code is a failure, never 0 (N21); a failed ledger stream fails closed. No publication: CI builds the binaries and the OCI image and runs the suites; the spec changes go out as pre-releases on buildwarden-specs' program trunk, from the pins ledgerfirst-pins sets. Parity: strict schema validation; a differential test against Go on material content only, naming what it compares and what it leaves out. The program design gains the M3 line (read relay-tls-aws-lc-rs) and the M6 line (driver-forwards-upstream-ca), and its M2 row is split in two."
+  alternatives:
+    - "One M2 item with the appliance: too much for one review, and the appliance waits on a seam-8 fix the core does not need."
+    - "Go's flags (detected mode, defaults, tokenless start): seam 8 forbids detection and defaults, and a new binary has no compatibility cost."
+    - "Reading /etc/resolv.conf or the platform roots: contradicts the no-filesystem invariant and FORM-10/28."
+    - "A compiled-in root store (webpki-roots): Jeff: a compromised key may need urgent revocation, so trust is the operator's, through the driver's explicit configuration or its own CA certs forwarded at initialization."
+    - "An empty upstream_ca_certs list meaning none: more likely a driver that could not find its certs; null is the explicit none."
+    - "aws-lc-rs now: a C build M2 does not need; saved as relay-tls-aws-lc-rs for FIPS and government use."
+    - "An RSA-2048 CA (the Marvin advisory, RUSTSEC-2023-0071) or ML-DSA certificates (no released JDK, Go up to 1.26, OpenSSL 3.0 or GnuTLS verifies them)."
+    - "Hermit's kernel sockets: Decision 12 puts the unikernel and host mode on the relay's own stack over frames; Hermit's stack has one interface addressed at boot and is a DHCP client. Sans-IO state machines: much harder to review on the security boundary."
+    - "hyper: it re-frames messages, so the hashed bytes would not be the bytes sent. Copying Go's re-serialisation: carries N20."
+    - "Copying Go exactly: carries known defects into the relay that becomes authoritative. Log-and-continue on a failed ledger stream: the build goes on unrecorded."
 work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
