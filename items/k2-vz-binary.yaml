@@ -92,6 +92,10 @@ findings:
     by: cloud/20261210T201501Z
     found_at:
       buildwarden/buildwarden: 15dc3b8549b5099335195195040c552063c3659b
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden: 829dcf93cd262813ab300f3ffcd8e55c80e160ef
+    closed_by: cloud/20261210T215131Z
   - id: f4
     class: fix
     rule: 'design (What a user sees: the installation pages; decision 13)'
