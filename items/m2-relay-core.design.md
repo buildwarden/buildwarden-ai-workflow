@@ -97,7 +97,7 @@ The brief's approach, unchanged in substance:
     Why: FORM-28 puts the token in the environment, which the harness never
     counts as required (specs:conformance/target/declared.go:78-101), so the
     CLAIM-9 tokenless case would start relay-native without one.
-17. **Parity:** every record's metadata validates against the schemas in
+17. **Parity:** every record's metadata the relay writes validates against the schemas in
     buildwarden's `specs/`, pinned by commit, and a differential run against
     the Go relay compares material content only (Tests, UC4).
 18. **The program design** splits its M2 row in two and gains an M3 line
@@ -129,7 +129,7 @@ changes before M6, apart from those Decisions 3 and 7 add.
 | N11 | A refused vm claim leaves its address on the interface (vmlink.go:60-66). | Every check that can refuse runs before any interface change. | CLAIM-48 |
 | N12 | Turns `http://cwd//` into `GET /v1/context//`. | Strips one leading and one trailing `/`, as GUEST-33 says, so `//` is the root, fetched as `/v1/context/`. The relay never sends an empty, `.` or `..` segment. | COLLIN-12, GUEST-33 |
 | N13 | Follows collector redirects (collector_client.go:42). | Never follows one: a 3xx counts as not 200. This meets `relay-no-collector-redirects` for the Rust relay; that idea still owns the spec text. | COLLOUT-25, COLLIN-28 |
-| N14 | Cuts an input at 2 GiB and serves it as the collector's 200 (collector_client.go:228). | Never cuts an input (Q9, asked). | COLLIN-28 |
+| N14 | Cuts an input at 2 GiB and serves it as the collector's 200 (collector_client.go:228). | Never cuts an input: inputs stream with no relay limit. | COLLIN-28 |
 | N15 | Capture names are unbounded (relay.go:903-914). | Go's shape, with only `[A-Za-z0-9._-]` (anything else becomes `_`), at most 255 bytes including the suffix (host and path cut first), never empty or only dots. | COLLOUT-16 |
 | N17 | Keeps a connection open after a response that ends when it closes (proxy.go:300-307). | Closes it once the body is sent. | GUEST-47 |
 | N19 | CA and leaves are valid for −1 h to +24 h; leaves count from their own creation (relay.go:337-338, proxy.go:245-246). | The CA runs from the claim −1 h to the limit of Defaults row "CA lifetime" (`build_timeout_seconds`). Leaves carry the CA's dates. Past the limit, new handshakes on 443 are refused, logged once, and reported in `complete.error`. | GUEST-42, GUEST-48 |
@@ -173,7 +173,7 @@ changes before M6, apart from those Decisions 3 and 7 add.
   - It refuses an absent or empty `upstream_ca_certs` with the CLAIM-26 prefix, and accepts `null` for that member only (claim.go:132-133).
   - It drops `upstream_system_ca` and SystemRoots.
   - With `null`, it opens no upstream TLS and answers 502.
-  - A direct collector follows Q5 (asked).
+  - An https direct collector is refused at start, as CLAIM-23 and CLAIM-50 allow.
   - It sets `CurvePreferences` explicitly.
 - The claimant always sends `upstream_ca_certs`: the field loses `omitempty`, and a nil slice means `null`, documented as "no roots" (claimant.go:48-59). It drops `UpstreamSystemCA`.
 - The origin:
@@ -192,11 +192,11 @@ changes before M6, apart from those Decisions 3 and 7 add.
   - The field table says "array of strings, or null | Yes".
   - The example claim gains the member.
   - The Errors-table row for `400 invalid claim` cites CLAIM-26.
-  - An entry that holds no PEM certificate, or one that cannot be parsed, is refused too (Q8, asked).
+  - An entry that holds no PEM certificate, or one that cannot be parsed, is refused too .
 - **CLAIM-27** and `upstream_system_ca` are removed. The identifier is never reused. The row, the schema property, the not-machine-checked entry and the Conformance list go with them.
 - **CLAIM-18**: the leniency paragraph excepts `upstream_ca_certs`, whose `null` is a value of its own.
 - **CLAIM-20**: notes that `upstream_ca_certs` is required, so it is not an optional field.
-- **CLAIM-23**: an `https` `collector_url` follows Q5 (asked).
+- **CLAIM-23**: no text change; the Rust relay refuses an `https` `collector_url` with `500 relay start failed: collector_url: https needs roots this relay does not have` (idea `relay-collector-roots`).
 - **CLAIM-32**, clarity only: "a relay that reads no resolver configuration has none". Add the informative line "a claimant sends `upstream_dns` unless it knows its relay reads one".
 - **CLAIM-55**, new and optional: `build_timeout_seconds`, a positive
   integer; the CA's not-after is the claim + max(24 h, it) + 1 h, and without
@@ -207,19 +207,19 @@ changes before M6, apart from those Decisions 3 and 7 add.
   - Go reads `null` as absent;
   - the Go claimants omit the field (bw:driver/session.go:134-140, cmd/collector/main.go:57-64);
   - Go accepts `upstream_system_ca`;
-  - Go verifies an https collector against system roots (Q5, asked);
+  - Go verifies an https collector against system roots;
   - Go detects its container address (DetectSelfIP).
 
-  D5's `upstream_ca_certs` half is rewritten, and so are D5 to D8 (Q8, asked). The intro's pointer moves from the deleted `docs/design/seam-specs.md` to wf:docs/history/designs/seam-specs.md.
+  D5's `upstream_ca_certs` half is rewritten, and so are D5 to D8 . The intro's pointer moves from the deleted `docs/design/seam-specs.md` to wf:docs/history/designs/seam-specs.md.
 - **The CHANGELOG** says plainly that the change is incompatible: every claimant that omits `upstream_ca_certs` is now refused. It also says the suite needs conformance v0.3.0-dev.3. The README index row gains "`v0.2.0` is next".
 - **Cases**:
   - `base()` (helpers.go:135-141) and `authorizedClaim` (claim.go:33) send the harness CA.
-  - New `upstreamRootsInvalid` (CLAIM-26, CLAIM-48): the member absent, `[]`, and `["not a certificate"]` (Q8, asked).
+  - New `upstreamRootsInvalid` (CLAIM-26, CLAIM-48): the member absent, `[]`, and `["not a certificate"]` .
   - `undecodable` gains "upstream_ca_certs a string".
   - `upstreamRoots` gains a `null` variant: accepted, an HTTP fetch succeeds, and the origin sees no handshake on 443. It drops the `upstream_system_ca` variants.
   - New `noResolverConfig` (CLAIM-32, CLAIM-48, CLAIM-49): it applies under `NoResolverConfig` and expects `400 claim refused:` naming `upstream_dns`, then a 200 to `base()`.
   - `resolverDefault` reports not applicable, with the reason "the target declares that the relay reads no resolver configuration".
-  - `collectorAtURL` gains an https variant (Q5, asked).
+  - `collectorAtURL` gains an https variant expecting the 500.
 
 **relay-guest-api → v0.2.0-dev.1** (new `## v0.2.0`)
 
@@ -259,7 +259,7 @@ changes before M6, apart from those Decisions 3 and 7 add.
 6. bootstrap-config/v0.2.0-dev.1
 7. relay-release-forms/v0.1.0-dev.2
 
-Jeff pushes them (Q7, asked).
+Jeff pushes them.
 
 ### buildwarden-relay (`feat/m2-relay-core`, after the specs tags)
 
@@ -284,7 +284,7 @@ Jeff pushes them (Q7, asked).
 - **Collector client**: one transport trait, with two implementations: the h2 tunnel, or HTTP/1.1 to a direct `collector_url` over the dialer.
   - Chunked uploads with a `Warden-Hash` trailer for captures and for the ledger.
   - Only the statuses the specs name count as success. Nothing is followed on a redirect.
-  - Signals have 15 s. An input's response head has 5 minutes, and its body is streamed (Q9, asked).
+  - Signals have 15 s. An input's response head has 5 minutes, and its body is streamed.
 - **Ledger**: one writer task (RELAY-01).
   - It writes the header, then records that chain type, previous signature, open signature, size and hash block.
   - Hashes are blake2b_256, sha256, sha1 and md5. Schemas are the six `$id`s in Go's order.
@@ -306,7 +306,7 @@ Jeff pushes them (Q7, asked).
   - The rustls server refuses a missing SNI (O8). Its ALPN offers only `http/1.1`.
 - **Upstream TLS**: a rustls client on graviola, with the claim's roots only. With `null` there is no client config at all.
 - **DNS**: GUEST-12 to GUEST-16, with O1. Reserved A answers have TTL 0.
-- **Egress**: GUEST-46 as written. With a build link, every address inside it is refused. In container mode nothing is refused (Q15, asked). A name is refused when any address it resolves to is.
+- **Egress**: GUEST-46 as written. With a build link, every address inside it is refused. In container mode nothing is refused (an idea, `relay-refuses-self-dial`, for every mode). A name is refused when any address it resolves to is.
 - **DHCP**: a pure reply function plus a serve loop over the datagram trait (GUEST-8 to GUEST-11).
 - **Heartbeat**: activity is `/heartbeat` and the start of each proxied request. A beat every 2 s while activity is under 4 s old (GUEST-20).
 - **Captures**: N15. Upload failures are logged only: captures are not the ledger.
@@ -333,7 +333,7 @@ Jeff pushes them (Q7, asked).
 **OCI image**: `FROM scratch`, holding only `/relay`, the static musl binary, mode 0555, owned 0:0.
 - `USER 65532:65532`.
 - `ENTRYPOINT ["/relay"]`, with no `CMD`, `EXPOSE`, `ENV` or `VOLUME`.
-- OCI labels for source, revision, licenses, title and version. There is no `created`, and `SOURCE_DATE_EPOCH` gives the time (Q12, asked).
+- OCI labels for source, revision, licenses, title and version. Reproducibility is a nice-to-have, not a requirement: if `SOURCE_DATE_EPOCH` and no `created` label make the image reproducible with minimal configuration, good; nothing fails when it is not.
 - linux/amd64 and linux/arm64. It is tagged locally as `buildwarden-relay:conformance` and never pushed.
 
 **Conformance**:
@@ -480,7 +480,7 @@ Never logged: either token, `Authorization` or `Cookie` values, or any body.
 400 claim refused: --build-if=<name> holds no IPv4 address | holds more than one IPv4 address  
 ```
 
-The https `collector_url` reply depends on Q5 (asked).
+An `https` `collector_url`: `500 relay start failed: collector_url: https needs roots this relay does not have`.
 
 **Guest replies the relay adds**. Each is text/plain with one line, per GUEST-56:
 
@@ -539,7 +539,7 @@ There is no fallback of any kind for a missing configuration: each one is refuse
 | Artifact | ≤ 2 GiB (2,147,483,648 bytes); one more byte gets 413 | GUEST-29, N33 |
 | Artifact name | ≤ 255 bytes; empty becomes `unnamed` | GUEST-27, GUEST-28 |
 | Console output | 256 MiB per build; the crossing request gets 413 | GUEST-38, D11 |
-| Input | Response head within 5 min; body streamed, no relay limit (Q9, asked) | N14 |
+| Input | Response head within 5 min; body streamed, no relay limit | N14 |
 | Signals | 15 s for a reply; no retry | Go kept, COLLIN-33 |
 | Upstream resolver | 5 s each, in list order; then SERVFAIL | GUEST-15, GUEST-16 |
 | Reserved DNS answers | TTL 0; NOERROR with no answer for other types | GUEST-13, GUEST-14 |
@@ -652,7 +652,8 @@ everything else. The posture holds for these reasons:
 12. `/exit` 0.
 
 - **Schema check**, on both ledgers:
-  - each record's CBOR metadata is decoded, round-tripped to JSON, and validated with santhosh-tekuri/jsonschema v6 against the schema its header index names (index, then `$id`, then file);
+  - each record's CBOR metadata that the relay writes is decoded, round-tripped to JSON, and validated with santhosh-tekuri/jsonschema v6 against the schema its header index names (index, then `$id`, then file);
+  - the environment record's metadata is the claimant's: it is checked only to name a schema, never validated, since its type may come from outside buildwarden-specs;
   - `format` is asserted;
   - a value JSON cannot represent fails;
   - the header is checked against build-ledger v1's table;

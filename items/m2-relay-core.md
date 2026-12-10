@@ -101,6 +101,20 @@ All 2026-12-10, in scoping.
   - Bodies are hashed with the transfer coding removed and the content coding kept;
     header blocks as wire bytes.
   - An unreadable exit code completes with `exit_code` 1 and the reason in `error`.
+  - Q5: an `https` `collector_url` is refused at start (500), as CLAIM-23/50 allow;
+    collector roots are an idea (`relay-collector-roots`).
+  - Q7: Jeff pushes the specs pre-release tags.
+  - Q8: D5 to D8 are narrowed in this relay-claim pre-release; cases only for the
+    refusals Jeff ordered plus "an entry with no certificate".
+  - Q9: inputs stream with no relay limit, hashed as they go, never cut.
+  - Q10: the relay does not check the environment's metadata against a schema; it
+    checks only that it names one, since types outside buildwarden-specs must stay
+    possible. The parity test validates the metadata the relay writes.
+  - Q11: the parity job's Go module pinning buildwarden by commit is accepted as a
+    CI-only test fixture, retired at M6.
+  - Q12: OCI reproducibility is a nice-to-have, not a requirement.
+  - Q15: GUEST-46 as written in M2; refusing loopback and the relay's own addresses
+    in every mode is an idea (`relay-refuses-self-dial`).
 - The program design gains a line in the M3 row (read `relay-tls-aws-lc-rs`) and in the
   M6 row (`driver-forwards-upstream-ca`), and its M2 row is split in two.
 
