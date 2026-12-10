@@ -19,6 +19,16 @@ work:
     branch: feat/ledgerfirst-handler-order
     after:
       - buildwarden/buildwarden-specs
+questions:
+  - id: q1
+    text: 'The brief moves the pins of buildwarden and buildwarden-relay to the pre-release collector-outputs/v0.2.0-dev.1, which you tag on the program trunk after the buildwarden-specs PR (#13, pushed, draft) has merged. But the item is PR ready, and so mergeable, only when all three entries have a PR at a green head, and neither pin can be written before the tag exists: buildwarden-relay''s pins never name a commit, and buildwarden''s check-pins holds a trunk to tagged versions. So the specs PR waits for the two pin PRs, which wait for its tag. Nothing is built in buildwarden or buildwarden-relay until you say. (Separately, #13''s check is red for a reason the trunk shares, filed as specs-release-check-measures-from-main, which blocks this item.) How should the pins move?'
+    options:
+      - 'Split it: this item keeps buildwarden-specs only (you drop the other two entries), and the two pin moves become a new item after it that blocks m2-relay-core, built once you have pushed the tag (recommended)'
+      - 'Keep one item: you push collector-outputs/v0.2.0-dev.1 on the branch''s head 8116f54 before the merge, as an exception to the specs README''s rule that a pre-release''s commit is on the program trunk, and the pins move to it now'
+      - 'Something else: say how the two pin PRs can exist before the tag does'
+    blocks: build
+    by: cloud/20261210T172026Z
+    asked_at: 2026-12-10T17:36:42Z
 leases:
   - step: build
     by: cloud/20261210T172026Z
