@@ -54,6 +54,9 @@ relays, which need no code change.
 - 2026-12-10 (q1): split it. This item keeps buildwarden-specs only; the pin moves of
   buildwarden and buildwarden-relay (step 3 above) are the item `ledgerfirst-pins`, after
   this one, built once Jeff has pushed `collector-outputs/v0.2.0-dev.1` on the program trunk.
+- 2026-12-10: the new wording of COLLOUT-26, its last sentence included ("it may be sent
+  before the ledger request is opened"), is what he meant; shown to him in the sitting,
+  since buildwarden-specs has no profile and the loop raised no design review. Publish it.
 
 ## Decided without Jeff
 
