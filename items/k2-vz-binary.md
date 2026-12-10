@@ -29,3 +29,10 @@ teardown when `warden` dies (K1's Decision 14).
 - 2026-12-10: priority 3; it waits for no other item.
 - 2026-12-10: the first native validation is run attended, on his Mac
   (`/native attended macbook`).
+- 2026-12-10: the layer stamp is left as it is. The vz binary writes `prepared_by` in the
+  form the other VM drivers write, through the kit's existing function, with no
+  specification edit; the driver binary supplies the version, so a source build still reads
+  "warden dev". The brief's line on the driver stamping its own name and version is taken
+  out. His reason: `prepared_by` is a metadata record, not the image's recorded fingerprint
+  for the environment, and cannot be kept consistent build to build; where it belongs is
+  the idea `prepared-image-metadata-file`.
