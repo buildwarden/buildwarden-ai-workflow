@@ -21,6 +21,7 @@ questions:
     asked_at: 2026-12-10T17:36:42Z
     answer: 'Split it (Jeff, 2026-12-10): this item keeps buildwarden-specs only; the entries of buildwarden and buildwarden-relay are dropped. The two pin moves are a new item, ledgerfirst-pins, after this one, which blocks m2-relay-core and is built once Jeff has pushed collector-outputs/v0.2.0-dev.1 on the program trunk.'
     answered_at: 2026-12-10T17:38:37Z
+    applied: abe62fc999ac5fc41aa2b0324023e88c30c94c7e
 leases:
   - step: build
     by: cloud/20261210T172026Z
