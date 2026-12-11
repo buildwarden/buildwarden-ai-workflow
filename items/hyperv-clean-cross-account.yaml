@@ -1,0 +1,3 @@
+item: hyperv-clean-cross-account
+title: hyperv's clean sweeps warden VMs by name and tells a live build by a lock in the current user's directory, so it cannot see another account's live build and can remove it
+priority: 40
