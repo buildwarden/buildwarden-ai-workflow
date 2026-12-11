@@ -10,9 +10,14 @@ The brief's approach, unchanged in substance:
 
 1. **Go's appliance shape on a current Alpine base.** A kernel and one initramfs per
    architecture: a busybox shell `/init` as PID 1, the iptables rules of
-   bw:tools/relay-vm/init:246-262 unchanged, legacy iptables, and relay-native as the
-   init's one child. Why: the shape is proven, and the firewall is the environment's
-   (seam 7), not relay code.
+   bw:tools/relay-vm/init:246-262 unchanged, and relay-native as the init's one child.
+   Why: the shape is proven, and the firewall is the environment's (seam 7), not relay
+   code. The rules run on either of two backends, chosen at boot by what the kernel
+   offers, the newer first (q1): iptables on nf_tables (`iptables-nft`) when the kernel
+   has nf_tables, legacy iptables (`iptables-legacy`) otherwise. The console names the
+   backend chosen, `init: firewall: nf_tables|legacy`; with neither, the init stops with
+   the reason and powers off. CI proves the nf_tables path (Alpine 3.25's kernel has no
+   legacy xtables); the legacy path is unproven until a kernel that has it boots it.
 2. **The relay-release-forms amendment**, while the document is a pre-release:
    - FORM-32: in vm mode the environment gives the build interface up; it MAY leave it
      unaddressed when every claim it makes carries a `build_link` (CLAIM-37 addresses
@@ -48,13 +53,15 @@ Settled in the sitting:
    RFC 6750 b64token characters (the harness's are 32 hex digits; Go's init wants 64).
    The build NIC is the first, the upstream NIC the second, as Go's.
 7. **The artifact.** Per architecture, a kernel and one gzip'd newc initramfs holding the
-   init, busybox, the iptables binaries and libraries, the kernel modules the init loads,
+   init, busybox, both iptables backends' binaries and libraries, the kernel modules the
+   init loads (each backend's as the kernel has them),
    and relay-native: no disk image, no firmware, direct kernel boot. `q35` on x86_64,
    `virt` on aarch64. Each architecture is built on its own runner, from its own static
    musl relay-native.
 8. **Alpine's latest stable, pinned as little as possible.** One Alpine point release
    (version and sha256 of its netboot and minirootfs tarballs: kernel, modules and base)
-   and the iptables packages (version and sha256). Pins exist only so a release known to
+   and the packages of both iptables backends, `iptables` and `iptables-legacy` with
+   their libraries (version and sha256). Pins exist only so a release known to
    carry a critical CVE can be updated surgically. Byte-identical output is a
    nice-to-have: nothing checks it.
 9. **The Alpine update runs in GitHub Actions, and a simple one merges itself.** A
@@ -174,8 +181,8 @@ Settled in the sitting:
   `warden.nat_ip`, `warden.nat_prefix` (1 to 30), `warden.nat_gw`, `warden.claim_token`.
   A missing or malformed key: `init: stopped: <reason>` on the console, then power-off.
   `warden.dns` is refused as in Go.
-- **Console**: `init: <step>` lines, then the relay's own log; last,
-  `init: relay exited (<status>)`.
+- **Console**: `init: <step>` lines, among them `init: firewall: nf_tables|legacy`, then
+  the relay's own log; last, `init: relay exited (<status>)`.
 - **Harness target keys**: `launcher = "qemu"`; `[qemu]` `binary`, `machine`, `kernel`,
   `initrd`, `memory_mib`, `append`, `ready`, each required, with no default;
   `[relay] pre_claim_address` (default true, today's behaviour). Refusals name the key.
@@ -196,7 +203,9 @@ Settled in the sitting:
 
 - **The firewall** (seam 7) is Go's rules, unchanged: FORWARD dropped except established,
   the build side's 80, 443 and 53 redirected to the relay, 8301 and ICMP dropped from the
-  build side, masquerade upstream.
+  build side, masquerade upstream. They run through iptables on nf_tables when the kernel
+  has it, legacy iptables otherwise (q1): the same commands and rules either way. A rule
+  that fails, or a kernel with neither backend, stops the boot: no relay starts.
 - **No respawn**: a relay that exits is not claimable again; the VM powers off.
 - **The claim token** is on the kernel command line, as Go's: visible in the host's
   process list and the guest's /proc/cmdline. BOOT-06 allows it.
