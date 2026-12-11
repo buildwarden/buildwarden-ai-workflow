@@ -11,3 +11,7 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/gate-knows-item-trunk
+leases:
+  - step: build
+    by: cloud/20261211T183936Z
+    until: 2026-12-11T20:39:38Z
