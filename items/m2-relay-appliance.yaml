@@ -53,3 +53,7 @@ marks:
     by: jeff
     when: 2026-12-11T19:01:36Z
     note: Jeff approved the design in the sitting, with auto-merge for simple updates, a GitHub App, and schedules waiting for main
+leases:
+  - step: build
+    by: cloud/20261211T190212Z
+    until: 2026-12-11T21:02:24Z
