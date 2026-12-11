@@ -28,6 +28,15 @@ findings:
     found_at:
       buildwarden/buildwarden: a1b847c923f4075e813a0c8a74e1791a237eed27
       buildwarden/buildwarden-ai-workflow: 5e3b0afea3b275237f0efa24de6caa930cae61e6
+  - id: f2
+    class: note
+    rule: 'Review: the repository''s standards'
+    where: buildwarden/buildwarden-ai-workflow:.claude/agents/build.md:69
+    text: 'A formatting slip: the edited line is 92 characters where the file wraps its prose at 80 (''runs them, until they pass. A repository with no profile has none: say so in your return.''). The file is at 132 of its 160 lines, so wrapping it costs nothing.'
+    by: cloud/20261211T183936Z
+    found_at:
+      buildwarden/buildwarden: a1b847c923f4075e813a0c8a74e1791a237eed27
+      buildwarden/buildwarden-ai-workflow: 5e3b0afea3b275237f0efa24de6caa930cae61e6
 marks:
   - step: build
     result: pass
