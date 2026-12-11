@@ -87,6 +87,10 @@ Answers, 2026-12-11:
   The console names the backend; with neither, the init stops and powers off.
 - q2, the claim-port smoke case: left out of M2's smoke set; the rule and its case are
   the idea `claim-port-unreachable-from-build`.
+- q3, from the review's f2 and f3: the redirect smoke case is deferred as q2 was, and the
+  idea `claim-port-unreachable-from-build` widens to both firewall rules; `conformance run`
+  skips nothing silently: appliance targets run only when named or through `-smoke`, and
+  a named one not built is refused.
 
 ## Decided without Jeff
 
@@ -101,9 +105,10 @@ Answers, 2026-12-11:
 - The relay-claim vm no-`build_link` case's refusal branch also checks the relay stays
   claimable after the 400 (CLAIM-48), and is then claimed with a `build_link`.
 - The target format has no architecture key, so the relay has one target per
-  architecture (`relay-appliance-x86_64.toml`, `-aarch64.toml`); `conformance run`
-  leaves out, with a line, an appliance of another architecture or one not built, and
-  `run -smoke` runs only the appliance.
+  architecture (`relay-appliance-x86_64.toml`, `-aarch64.toml`); `run -smoke` leaves
+  out, with a line, the appliance of another architecture, and runs only the appliance.
+  A `-target` named twice, unknown, of another `os` or of another architecture's
+  appliance is refused, as one not built is (q3).
 - qemu gets `-cpu host` under KVM and `-cpu max` under TCG, `-no-reboot`, and the
   kernel `panic=-1`, so a panic ends the VM.
 - The init's NICs are `eth0` (build) and `eth1` (upstream) by name; `stop` powers the VM
@@ -134,7 +139,3 @@ Answers, 2026-12-11:
 1. buildwarden/buildwarden-specs#16 (the launcher, `-case`, `pre_claim_address`, the
    FORM-32/35 amendment).
 2. buildwarden/buildwarden-relay: the appliance; its conformance modules pin #16's head.
-- q3, from the review's f2 and f3: the redirect smoke case is deferred as q2 was, and the
-  idea `claim-port-unreachable-from-build` widens to both firewall rules; `conformance run`
-  skips nothing silently: appliance targets run only when named or through `-smoke`, and
-  a named one not built is refused.

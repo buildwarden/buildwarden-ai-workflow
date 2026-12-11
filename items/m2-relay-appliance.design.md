@@ -148,8 +148,12 @@ Settled in the sitting:
   warden.nat_ip={upstream_addr} warden.nat_prefix={upstream_prefix}
   warden.nat_gw={upstream_gw} warden.claim_token={token}"`, and `ready` matching the
   relay's start line.
-- **`cargo xtask conformance`** takes the appliance target: `run -smoke` passes the
-  smoke set's `-case` names; the full run passes none.
+- **`cargo xtask conformance run`** runs, by default, every target that needs no
+  appliance. An appliance target runs only when asked for (q3): named with
+  `-target <name>` (repeatable), every suite in full, or through `-smoke`, which passes
+  the smoke set's `-case` names. A named appliance that is not built is refused with
+  `run cargo xtask appliance build first`. The qualification run names its runner's
+  appliance.
 - **CI**: the `appliance` job on ubuntu-24.04 (KVM granted by a udev rule) and
   ubuntu-24.04-arm builds the appliance and runs the smoke tier, inside `ci-ok`. A
   `qualification.yml` runs the full suites on both (Decision 10's triggers), with a
@@ -188,7 +192,7 @@ Settled in the sitting:
   `[relay] pre_claim_address` (default true, today's behaviour). Refusals name the key.
 - **Harness flag**: `run -case <name>`, repeatable.
 - **xtask**: `cargo xtask appliance build`, `update` and `check-update`;
-  `cargo xtask conformance run -smoke`.
+  `cargo xtask conformance run -smoke` and `run -target <name>`.
 - **On GitHub**: update PRs labelled `appliance-update`, simple ones merged by the App,
   others labelled `needs-review`; a `qualify` label starts a qualification run.
 
@@ -197,6 +201,8 @@ Settled in the sitting:
 - `pre_claim_address` defaults to true, so every existing target is unchanged.
 - The `qemu` launcher uses KVM when `/dev/kvm` opens and TCG otherwise, and logs which.
 - `warden.net` defaults to `dhcp`, as Go's.
+- `cargo xtask conformance run` with no flag runs the targets that need no appliance,
+  naming each it leaves out; no appliance target is skipped once asked for (q3).
 - No other default: every `[qemu]` key is required.
 
 ## Security
@@ -226,10 +232,12 @@ Settled in the sitting:
   case's two branches against the in-process attachment.
 - **Smoke tier** (relay CI, every PR): x86_64 under KVM runs the cases for a claim with
   `build_link` and its lease (CLAIM-37), the claim without one refused (CLAIM-38), a
-  proxied HTTP and HTTPS request through the redirect, and completion; aarch64 runs one
-  claim to completion. The VM powers off after each. No case checks the claim port
-  unreachable from the build side: no rule says it (q2), and the idea
-  `claim-port-unreachable-from-build` adds the rule and its case.
+  proxied HTTP and HTTPS request to the relay's build address, and completion; aarch64
+  runs one claim to completion. The VM powers off after each. No case checks the
+  firewall's rules: neither the claim port dropped from the build side (q2) nor the
+  build side's 80, 443 and 53 to any address redirected to the relay (q3), since no rule
+  says them; the idea `claim-port-unreachable-from-build` adds both rules and their
+  cases.
 - **Qualification** (relay CI): the five relay suites in full on both architectures; one
   green run, linked in the PR, is M2's done-when.
 - **The update**: xtask unit tests with fixture release files and pin tables for
