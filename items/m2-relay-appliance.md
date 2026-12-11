@@ -80,6 +80,14 @@ Design, 2026-12-11, pair sitting:
   the program merges there, Alpine moves by hand and a qualification run starts from a
   `qualify` label or a release tag.
 
+Answers, 2026-12-11:
+
+- q1, the firewall backend (Alpine 3.25's kernel has no legacy xtables): support both,
+  chosen at boot by what the kernel offers, preferring nf_tables; the rules are unchanged.
+  The console names the backend; with neither, the init stops and powers off.
+- q2, the claim-port smoke case: left out of M2's smoke set; the rule and its case are
+  the idea `claim-port-unreachable-from-build`.
+
 ## Decided without Jeff
 
 - The design's launcher is ready when a console line matches `ready`; the harness
@@ -104,14 +112,18 @@ Design, 2026-12-11, pair sitting:
   each needs from the kernel's `modules.dep` and writes their load order.
 - The initramfs's cpio is written by xtask (sorted, owned by root, no times); downloads
   are cached under `target/appliance/cache` by sha256 and file name.
+- A firewall rule that fails stops the boot (`init: stopped: firewall: <command>
+  failed`), where Go's init went on without it: a relay must not start behind a partial
+  firewall.
+- `appliance/modules` names each module with its set: `base` (required) and one set per
+  backend. The build keeps a backend set only when the kernel has all of its modules,
+  says which it left out and why, and fails when it keeps neither; the init loads each
+  kept set, skipping a module another set loaded.
+- `check-pins` requires the `[appliance]` tables, now that they exist: `appliance update`
+  rewrites them and cannot start from none.
 
 ## Merge order
 
 1. buildwarden/buildwarden-specs#16 (the launcher, `-case`, `pre_claim_address`, the
    FORM-32/35 amendment).
 2. buildwarden/buildwarden-relay: the appliance; its conformance modules pin #16's head.
-- q1, the firewall backend (Alpine 3.25's kernel has no legacy xtables): support both,
-  chosen at boot by what the kernel offers, preferring nf_tables; the rules are unchanged.
-  The console names the backend; with neither, the init stops and powers off.
-- q2, the claim-port smoke case: left out of M2's smoke set; the rule and its case are
-  the idea `claim-port-unreachable-from-build`.
