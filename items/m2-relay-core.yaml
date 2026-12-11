@@ -101,6 +101,16 @@ findings:
       buildwarden/buildwarden-ai-workflow: a7bf7b75cd87cbcc1d43a4ec8c89f890fd87866a
       buildwarden/buildwarden-relay: 264626f499a58f85dec84375d4cc42576e6d0e87
       buildwarden/buildwarden-specs: a1b7a9bcb14f22a46d6db986744aaa45f2159305
+  - id: f5
+    class: fix
+    rule: CLAIM-47
+    where: buildwarden/buildwarden-relay:crates/relay-native/src/linux.rs:113
+    text: 'After Ended::Claimed, run() awaits std::future::pending() while ''listener'' (the claim endpoint''s TcpListener) is still in scope. The socket stays bound and listening, so the kernel goes on completing handshakes into its backlog. CLAIM-47 says the relay MUST stop accepting connections on the claim endpoint, and the design''s Ports section says the endpoint exists ''from start until the 200''. The suite passes only because notAnswering counts a 2 s timeout as not answering. Trigger: a claimant, or anyone on the claim network, connects to --claim-addr after the 200. The TCP connection is accepted and then hangs with no reply, instead of being refused. Suggested fix: drop the listener (drop(listener)) before awaiting pending. A test, or the xtask smoke test, can check that a connection after the 200 is refused.'
+    by: cloud/20261211T000610Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: a7bf7b75cd87cbcc1d43a4ec8c89f890fd87866a
+      buildwarden/buildwarden-relay: 264626f499a58f85dec84375d4cc42576e6d0e87
+      buildwarden/buildwarden-specs: a1b7a9bcb14f22a46d6db986744aaa45f2159305
 marks:
   - step: design
     result: pass
