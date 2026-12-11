@@ -94,3 +94,6 @@ leases:
       buildwarden/buildwarden-relay: 05c32d62b337ec06dc149bab40ea2ed33546bd0c
       buildwarden/buildwarden-specs: a1b7a9bcb14f22a46d6db986744aaa45f2159305
     why: 'not done: parity modules and CI job, rest of the operator log, xtask launch-refusal smoke test remain'
+  - step: build
+    by: cloud/20261211T000610Z
+    until: 2026-12-11T02:06:12Z
