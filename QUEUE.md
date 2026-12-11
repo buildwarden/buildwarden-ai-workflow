@@ -13,7 +13,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | build-link-qemu | 3 | idea |  |
 | build-link-vz | 3 | idea |  |
 | prebuilt-artifacts | 3 | held |  |
-| m2-relay-core | 4 | working | build (cloud) |
+| m2-relay-core | 4 | pr-ready | merge (machine:windows-desktop) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
 | m2-relay-appliance | 5 | queued | design (cloud, waits for m2-relay-core) |
