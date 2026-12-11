@@ -1,6 +1,6 @@
-# Written by native/native-tick.sh. One line of reason, no logs.
+# Written by native/native-tick.sh (session). One line of reason, no logs.
 machine: macbook
-last_run: 2026-12-10T22:15:05Z
-outcome: worked
-reason: "claude exited 0"
-since: 2026-12-10T22:15:05Z
+last_run: 2026-12-11T12:40:05Z
+outcome: idle
+reason: "idle: nothing is owed to macbook's hosts (macos-vz, macos-qemu, macos-finch, qemu-any, container-any, macos-any)"
+since: 2026-12-11T12:40:05Z
