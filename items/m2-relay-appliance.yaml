@@ -23,9 +23,11 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/m2-relay-appliance
+    pr: 11
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
     branch: feat/m2-relay-appliance
+    pr: 16
 triggers:
   - kind: seam
     why: FORM-32/35 amended and G3 deleted; the harness gains a qemu launcher, target keys and run -case; the CLAIM-38 case splits on pre_claim_address
@@ -77,12 +79,11 @@ marks:
     by: jeff
     when: 2026-12-11T19:01:36Z
     note: Jeff approved the design in the sitting, with auto-merge for simple updates, a GitHub App, and schedules waiting for main
-leases:
   - step: build
-    by: cloud/20261211T190212Z
-    until: 2026-12-11T21:02:24Z
-    released: 2026-12-11T20:14:30Z
-    why: waiting on q1 and q2
-  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: e8728df042236c69c8924c8b844315711b38220e
+      buildwarden/buildwarden-specs: 7e189d1eefab04e6d0df77bf488a9c6d117ae4df
     by: cloud/20261211T202504Z
-    until: 2026-12-11T22:25:10Z
+    when: 2026-12-11T20:55:40Z
+    note: 'q1 (both firewall backends) and q2 applied; relay CI green at e8728df incl. both appliance jobs; full suites pass locally on x86_64; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
