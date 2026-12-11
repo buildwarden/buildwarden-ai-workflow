@@ -113,3 +113,5 @@ Design, 2026-12-11, pair sitting:
 - q1, the firewall backend (Alpine 3.25's kernel has no legacy xtables): support both,
   chosen at boot by what the kernel offers, preferring nf_tables; the rules are unchanged.
   The console names the backend; with neither, the init stops and powers off.
+- q2, the claim-port smoke case: left out of M2's smoke set; the rule and its case are
+  the idea `claim-port-unreachable-from-build`.
