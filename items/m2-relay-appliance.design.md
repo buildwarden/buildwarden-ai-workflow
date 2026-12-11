@@ -217,9 +217,10 @@ Settled in the sitting:
   case's two branches against the in-process attachment.
 - **Smoke tier** (relay CI, every PR): x86_64 under KVM runs the cases for a claim with
   `build_link` and its lease (CLAIM-37), the claim without one refused (CLAIM-38), a
-  proxied HTTP and HTTPS request through the redirect, the claim port unreachable from
-  the build side, and completion; aarch64 runs one claim to completion. The VM powers off
-  after each.
+  proxied HTTP and HTTPS request through the redirect, and completion; aarch64 runs one
+  claim to completion. The VM powers off after each. No case checks the claim port
+  unreachable from the build side: no rule says it (q2), and the idea
+  `claim-port-unreachable-from-build` adds the rule and its case.
 - **Qualification** (relay CI): the five relay suites in full on both architectures; one
   green run, linked in the PR, is M2's done-when.
 - **The update**: xtask unit tests with fixture release files and pin tables for
