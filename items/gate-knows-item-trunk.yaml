@@ -1,0 +1,13 @@
+item: gate-knows-item-trunk
+title: A gate command is told the trunk its item targets, and buildwarden's tier 1 measures from it
+kind: fix
+priority: 36
+brief:
+  problem: 'The build mark runs the profile''s gate commands with only GOOS added to their environment, so a gate cannot know which trunk the item targets. buildwarden''s make lint then measures tier 1 from its default, origin/main, while CI measures from the pull request''s base. For an item on a program trunk the two differ: from main the diff already holds the trunk''s own contract edits, so a seam-contract finding (GLOBAL-08) cannot fire locally. On k2-vz-binary this let a build pass be recorded that CI''s tier1 refused, and cost a review and a build round; every remaining K2 item touches the same seam paths. The fix Jeff agreed (2026-12-11), in two parts: the loop adds the item''s trunk for that work entry to the environment of every gate command it runs, as it adds GOOS, saying only which trunk and nothing about any product; and buildwarden''s Makefile takes that as tier 1''s default base when it is set, origin/main otherwise, so a gate run by the loop sees what CI sees on any trunk. Each part is harmless without the other. Checked at scoping: buildwarden-specs'' Makefile has the same default (BASE ?= origin/main, with PROGRAM) but no profile, so the loop runs no gate there; it is not part of this fix.'
+work:
+  - repository: buildwarden/buildwarden-ai-workflow
+    trunk: main
+    branch: feat/gate-knows-item-trunk
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/gate-knows-item-trunk
