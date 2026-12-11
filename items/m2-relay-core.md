@@ -127,6 +127,11 @@ All 2026-12-10, in scoping.
   run in the relay's CI during build and review; the relay's pin check accepts such a
   pseudo-version until then. At merge, once specs#15 has merged and Jeff has pushed the
   tags, one last relay commit moves the pins to the tags and CI runs again.
+- Pins, 2026-12-11, after merging specs#15 and relay#10 before the pin move: relaxed
+  pinning stays (the relay pins buildwarden-specs by commit, through `INTERIM`) until
+  most of the functionality has landed, and the specs are tagged as few times as keeps
+  everything moving without complex orchestration. The pin move to tags, and the
+  removal of `INTERIM` with the strict check's return, wait for that.
 - The program design gains a line in the M3 row (read `relay-tls-aws-lc-rs`) and in the
   M6 row (`driver-forwards-upstream-ca`), and its M2 row is split in two.
 
@@ -243,9 +248,8 @@ All 2026-12-10, in scoping.
 
 ## Merge order
 
-1. buildwarden-specs#15 merges; Jeff pushes the pre-release tags.
-2. buildwarden-relay#10 moves its pins to them, and in the same commit deletes `INTERIM`
-   and the pseudo-version and `replace` allowance from `xtask/src/conformance.rs`,
-   restoring the trunk's refusal and its tests; it merges when `conformance` (both
-   architectures) and `parity` pass.
+1. buildwarden-specs#15 merged (9c2b093); no tags pushed.
+2. buildwarden-relay#10 merged (e252e4d) with its pins at buildwarden-specs#15's head
+   commit and the `INTERIM` allowance in `xtask/src/conformance.rs`, by Jeff's decision
+   of 2026-12-11 (above).
 3. buildwarden-ai-workflow#21 merges.
