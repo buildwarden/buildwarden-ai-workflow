@@ -150,8 +150,9 @@ func Find(ms []Machine, name string) (*Machine, error); func (m *Machine) Missin
 func Takers(ms []Machine, host string, repositories []string) (ok, serving []string); func Validate(ms []Machine) []error
 package gate // imports profile
 type Result struct { Name string; OK bool; Output string } // Output: the last 2,000 bytes
-func Fast(dir string, p *profile.Profile) []Result         // each fast_gate command, run in dir
-func Platform(dir string, g profile.PlatformGate, changed []string) ([]Result, error) // g.Command with GOOS=<os> for each listed system, the host's apart, that a changed .go file is tagged for
+const TrunkEnv = "WF_TRUNK"                                // set to trunk for every gate command
+func Fast(dir, trunk string, p *profile.Profile) []Result  // each fast_gate command, run in dir
+func Platform(dir, trunk string, g profile.PlatformGate, changed []string) ([]Result, error) // g.Command with GOOS=<os> for each listed system, the host's apart, that a changed .go file is tagged for
 package gh // imports nothing. REST only, through gh api: gh pr is refused in a cloud session
 type Client struct { Command func(name string, args ...string) *exec.Cmd } // nil runs the real gh; tests set it; type PR struct { Number int; Base, Head, Branch, Mergeable, MergeCommit string; Draft, Merged bool }
 func (c Client) PR(repository string, number int) (PR, error); func (c Client) Open(repository, branch string) (number int, err error)
