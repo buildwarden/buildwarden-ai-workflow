@@ -240,7 +240,12 @@ marks:
     by: cloud/20261211T000610Z
     when: 2026-12-11T00:50:17Z
     note: 'full pass at relay 264626f, specs a1b7a9b, wf a7bf7b7: 7 fix findings on relay (f1-f7), 4 notes (f8-f11)'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: a7bf7b75cd87cbcc1d43a4ec8c89f890fd87866a
+      buildwarden/buildwarden-relay: 00fe87dae5463c5ed5adaf4e9c9fca2c6b9e5df2
+      buildwarden/buildwarden-specs: a1b7a9bcb14f22a46d6db986744aaa45f2159305
     by: cloud/20261211T000610Z
-    until: 2026-12-11T02:50:39Z
+    when: 2026-12-11T01:17:52Z
+    note: 'relay 00fe87d: f1-f7 fixed (in-flight fail-closed, cwd non-GET 404, stale kept upstream, listener failure exit, claim listener closed, one_address tests, INTERIM-only pin allowance); the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
