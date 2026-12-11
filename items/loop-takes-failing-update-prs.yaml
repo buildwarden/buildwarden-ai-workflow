@@ -1,0 +1,3 @@
+item: loop-takes-failing-update-prs
+title: 'The loop takes over a failing automated update PR: wf notices an open PR with the update label whose CI failed and builds on its branch, as a fix for a red trunk'
+priority: 39
