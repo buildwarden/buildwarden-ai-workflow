@@ -15,7 +15,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| m2-relay-appliance | 5 | queued | design (cloud) |
+| m2-relay-appliance | 5 | working | build (cloud, leased to cloud/20261211T190212Z) |
 | m5-truststore-endpoints | 6 | idea |  |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
@@ -45,8 +45,12 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | clean-doc-stale-containers | 33 | idea |  |
 | relay-collector-roots | 34 | idea |  |
 | relay-refuses-self-dial | 35 | idea |  |
+| driver-sighup-skips-teardown | 37 | idea |  |
+| vz-reap-other-builds-relay | 38 | idea |  |
+| loop-takes-failing-update-prs | 39 | idea |  |
+| hyperv-clean-cross-account | 40 | idea |  |
 
-11 items have merged (`items/done/`).
+12 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -88,6 +92,10 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - clean-doc-stale-containers: an idea to scope: The CLI and drivers guides still say warden clean removes leftover containers and checks the runtime setting under qemu and vz, which configuration.md and clean.go say it no longer does
 - relay-collector-roots: an idea to scope: Roots for an https collector_url: the Rust relay has no built-in roots, so M2 refuses an https direct collector at start (500); give the claim a way to name the collector's roots, kept apart from upstream_ca_certs (the build's trust).
 - relay-refuses-self-dial: an idea to scope: The relay refuses to dial loopback and its own addresses in every mode, so http://127.0.0.1/ or the relay's address cannot loop back into its own ports (GUEST-46 refuses nothing in container mode); amend GUEST-46.
+- driver-sighup-skips-teardown: an idea to scope: A driver binary that receives SIGHUP ends without teardown: seen on vz when warden died while the driver was stopped (orphaned process group); nothing was left there, but qemu's VMs are child processes that could outlive it
+- vz-reap-other-builds-relay: an idea to scope: vz reap exits 1 for a build that left nothing when another build's relay shares the 16-character command name and its executable cannot be read (f6 of k2-vz-binary, driver/vz/procs_darwin.go)
+- loop-takes-failing-update-prs: an idea to scope: The loop takes over a failing automated update PR: wf notices an open PR with the update label whose CI failed and builds on its branch, as a fix for a red trunk
+- hyperv-clean-cross-account: an idea to scope: hyperv's clean sweeps warden VMs by name and tells a live build by a lock in the current user's directory, so it cannot see another account's live build and can remove it
 
 ## Notes
 
