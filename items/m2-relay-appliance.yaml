@@ -104,6 +104,11 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: e8728df042236c69c8924c8b844315711b38220e
       buildwarden/buildwarden-specs: 7e189d1eefab04e6d0df77bf488a9c6d117ae4df
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden-relay: 0f0048dd3093b053bdd558f047e4f82ef5a1eaf4
+      buildwarden/buildwarden-specs: 7e189d1eefab04e6d0df77bf488a9c6d117ae4df
+    closed_by: cloud/20261211T214814Z
   - id: f3
     class: fix
     rule: 'What goes to Jeff: 3 (a fallback the design does not name)'
