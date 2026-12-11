@@ -161,6 +161,16 @@ findings:
       buildwarden/buildwarden-ai-workflow: a7bf7b75cd87cbcc1d43a4ec8c89f890fd87866a
       buildwarden/buildwarden-relay: 264626f499a58f85dec84375d4cc42576e6d0e87
       buildwarden/buildwarden-specs: a1b7a9bcb14f22a46d6db986744aaa45f2159305
+  - id: f11
+    class: note
+    rule: Changing the loop
+    where: buildwarden/buildwarden-ai-workflow:docs/program/componentization.md:368
+    text: 'Process test. docs/ is an authority path of this repository. Authority: the change only splits the M2 row and adds lines to the M3 and M6 rows of the program design, as the brief orders. It reaches no step, gate, check, limit or permission. Payoff: the note does not say what the change removes or saves. It only adds program text, which the brief asked for.'
+    by: cloud/20261211T000610Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: a7bf7b75cd87cbcc1d43a4ec8c89f890fd87866a
+      buildwarden/buildwarden-relay: 264626f499a58f85dec84375d4cc42576e6d0e87
+      buildwarden/buildwarden-specs: a1b7a9bcb14f22a46d6db986744aaa45f2159305
 marks:
   - step: design
     result: pass
