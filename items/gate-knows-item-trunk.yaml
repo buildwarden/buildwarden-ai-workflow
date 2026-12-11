@@ -18,6 +18,16 @@ triggers:
     why: the branch changes .claude/agents/build.md, DESIGN.md, LOOP.md, cmd/wf/cmd_test.go, cmd/wf/mark.go, internal/gate/gate.go, internal/gate/gate_test.go
     by: wf
     raised_at: 2026-12-11T18:45:07Z
+findings:
+  - id: f1
+    class: note
+    rule: 'Review: consolidation, completeness'
+    where: buildwarden/buildwarden:Makefile:83
+    text: 'The brief''s second part, tier 1''s default base being origin/$(WF_TRUNK) when WF_TRUNK is set, has no test that would fail without it: the repository has no test of its Makefile, and the loop''s tests cover only that wf sets the variable. Checked by hand at a1b847c9 with make -n tier1: unset or empty gives origin/main, WF_TRUNK=program/componentization gives origin/program/componentization, and an explicit TIER1_BASE (environment or argument) wins. No trigger reaches a defect in this diff, so a note: a later edit of that line would bring back the silent difference from CI that this item removes.'
+    by: cloud/20261211T183936Z
+    found_at:
+      buildwarden/buildwarden: a1b847c923f4075e813a0c8a74e1791a237eed27
+      buildwarden/buildwarden-ai-workflow: 5e3b0afea3b275237f0efa24de6caa930cae61e6
 marks:
   - step: build
     result: pass
