@@ -14,6 +14,7 @@ triggers:
     why: the branch changes docs/program/componentization.md
     by: wf
     raised_at: 2026-12-11T20:02:12Z
+    reviewed_at: 2026-12-11T20:13:46Z
 findings:
   - id: f1
     class: note
@@ -46,3 +47,7 @@ marks:
     by: cloud/20261211T195925Z
     when: 2026-12-11T20:04:56Z
     note: 'full pass at 6c7d5098: no fix finding; two notes (f1 the wave table still puts K2 before K3 and wave 4''s gate and a4 no longer match K3''s done-when; f2 the Amendments entry omits two added sentences)'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-11T20:13:46Z
