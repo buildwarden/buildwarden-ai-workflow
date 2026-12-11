@@ -216,6 +216,11 @@ All 2026-12-10, in scoping.
 - Conformance: `cargo xtask conformance` alone still builds and runs; the image's
   Dockerfile is `image/Dockerfile`, built from `target/conformance`; `run` reads the
   host's OS from Rust (as GOOS spells it), so it runs no `go` at all.
+- Log: relay-core writes through a `Log` the platform gives. Each upstream root is logged
+  by its SHA-256 fingerprint without its subject, which would need a certificate parser.
+  The per-connection, resolver-timeout and collector-failure events are not written yet.
+- A stop exits 1 with its reason when no completion was delivered with the ledger
+  finished and acknowledged, and 0 after one, as the exit-status table says.
 
 ## Merge order
 
