@@ -1,6 +1,6 @@
 # Written by native/native-tick.sh (merge). One line of reason, no logs.
 machine: windows-desktop
-last_run: 2026-12-11T01:35:03Z
-outcome: waiting
-reason: "waiting: a merge was offered and not made; not merged: m2-relay-core (buildwarden/buildwarden-ai-workflow#21 into main waits for the merge, which is jeff's)"
-since: 2026-12-11T01:35:03Z
+last_run: 2026-12-11T01:40:03Z
+outcome: idle
+reason: "idle: no merge owed"
+since: 2026-12-11T01:40:03Z
