@@ -96,6 +96,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: e8728df042236c69c8924c8b844315711b38220e
       buildwarden/buildwarden-specs: 7e189d1eefab04e6d0df77bf488a9c6d117ae4df
+  - id: f4
+    class: fix
+    rule: UX-01 (reference docs match the output)
+    where: buildwarden/buildwarden-relay:docs/running.md:144
+    text: 'The NICs table gives the appliance''s refusal of a claim without a build_link as ''400 claim refused: --build-if=eth0 holds no IPv4 address''. relay-native''s vm-mode refusal (crates/relay-native/src/linux/vm.rs:94) words it ''--build-if=eth0 holds no IPv4 address and the claim has no build_link''. Trigger: a claim without build_link to the appliance, as the smoke tier''s CLAIM-38 case sends: the body is ''claim refused: --build-if=eth0 holds no IPv4 address and the claim has no build_link'', not the documented one. Fix: quote the relay''s wording (and, if wanted, add the vm-mode variant to the ''Claim replies the relay words'' block, which trunk lacks).'
+    by: cloud/20261211T202504Z
+    found_at:
+      buildwarden/buildwarden-relay: e8728df042236c69c8924c8b844315711b38220e
+      buildwarden/buildwarden-specs: 7e189d1eefab04e6d0df77bf488a9c6d117ae4df
 marks:
   - step: design
     result: pass
