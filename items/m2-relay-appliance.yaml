@@ -64,6 +64,7 @@ questions:
     asked_at: 2026-12-11T19:26:18Z
     answer: Leave the claim-port case out of the M2 smoke set; file an idea for a specification rule (the claim port unreachable from the build side) with its conformance case.
     answered_at: 2026-12-11T20:24:53Z
+    applied: bd52833d02b3afc2e0fc87574c92bae1330fbd5f
 marks:
   - step: design
     result: pass
