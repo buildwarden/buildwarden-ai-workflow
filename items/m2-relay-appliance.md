@@ -121,6 +121,8 @@ Answers, 2026-12-11:
   kept set, skipping a module another set loaded.
 - `check-pins` requires the `[appliance]` tables, now that they exist: `appliance update`
   rewrites them and cannot start from none.
+- The qemu launcher gives each virtio NIC `romfile=`: a kernel booted directly needs no
+  option ROM, and the arm runner's qemu has none, so the NIC was refused.
 
 ## Merge order
 
