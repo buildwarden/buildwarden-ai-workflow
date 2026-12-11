@@ -59,10 +59,15 @@ marks:
     result: pass
     by: jeff
     when: 2026-12-11T18:52:05Z
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: a1b847c923f4075e813a0c8a74e1791a237eed27
+      buildwarden/buildwarden-ai-workflow: 5e3b0afea3b275237f0efa24de6caa930cae61e6
+    by: machine:windows-desktop/windows-desktop.20261211T191502Z
+    when: 2026-12-11T19:15:20Z
+    note: merged as buildwarden/buildwarden a3af4695962549867b0e8e82318399208d7f7696, buildwarden/buildwarden-ai-workflow 3fc20b07323b3b53d504eaf9259002d28bc4d767
 leases:
   - step: publish
     by: cloud/20261211T183936Z
     until: 2026-12-11T21:08:22Z
-  - step: merge
-    by: machine:windows-desktop/windows-desktop.20261211T191502Z
-    until: 2026-12-11T21:15:12Z
