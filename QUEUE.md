@@ -12,9 +12,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | build-link-hyperv | 3 | idea |  |
 | build-link-qemu | 3 | idea |  |
 | build-link-vz | 3 | idea |  |
-| k2-vz-binary | 3 | pr-ready | merge (machine:windows-desktop) |
 | prebuilt-artifacts | 3 | held |  |
-| m2-relay-core | 4 | unknown | see Notes |
+| m2-relay-core | 4 | working | build (cloud) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
 | m2-relay-appliance | 5 | queued | design (cloud, waits for m2-relay-core) |
@@ -48,7 +47,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-collector-roots | 34 | idea |  |
 | relay-refuses-self-dial | 35 | idea |  |
 
-9 items have merged (`items/done/`).
+10 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -95,4 +94,4 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 - the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
 - config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
-- item m2-relay-core: no clone of buildwarden/buildwarden-ai-workflow: run git clone https://github.com/buildwarden/buildwarden-ai-workflow.git .dev/checkouts/buildwarden/buildwarden-ai-workflow
+- the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
