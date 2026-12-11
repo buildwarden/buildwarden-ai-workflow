@@ -180,9 +180,9 @@ All 2026-12-10, in scoping.
 - The interim pins (Jeff's answer): the specifications at buildwarden-specs#15's head
   require harness `v0.3.0-dev.3`, which has no tag, so a pseudo-version alone cannot
   resolve. Each pin module also maps that version by one `replace` line to the harness at
-  the same commit; `cargo xtask conformance` accepts such a line (a specifications module
-  at a version, to the same module at a pseudo-version) when every pseudo-version names
-  one commit, and still refuses every other `replace`. The pins' last move drops it.
+  the same commit. `cargo xtask conformance` accepts such a line, and a pseudo-version,
+  only of that one commit (`INTERIM` in xtask), and refuses every other commit and
+  `replace` as the trunk does; a test holds the repository's own pins to the check.
 - The claim reader: relay-core decodes JSON, base64 and CBOR with its own strict readers,
   no dependency. The environment's payload is read as strictly as the claim (a repeated
   member is unusable, 500). A PEM entry's blocks must be base64 and one DER sequence;
@@ -200,10 +200,18 @@ All 2026-12-10, in scoping.
   claim endpoint takes one request per connection.
 - Proxy: CONNECT's URL is recorded as written; a reserved-host request whose path cannot
   be decoded gets 404; an input is streamed when the collector gives a Content-Length,
-  else buffered within the 2 GiB limit; `/health` and `/ca.pem` answer any method;
-  `/v1/output` is refused (503) once the ledger has failed.
-- Start: the environment's PUT follows the ledger's opening; container mode binds every
-  build-facing port before the claim's 200, so a port that cannot be bound fails the start.
+  else read whole to give its length, with no relay limit (Q9); `/health` and `/ca.pem`
+  answer any method; `/v1/output` is refused (503) once the ledger has failed. A
+  proxied exchange, an input or an artifact in flight when the ledger fails is dropped
+  where it stands and its build connection ends. A kept upstream connection is reused
+  only while nothing waits to be read on it.
+- Start: the design binds the ports (its step 3) before the ledger is opened (step 5);
+  the relay opens the ledger and sends the environment's PUT first, then binds every
+  build-facing port before `ready` and the claim's 200. A port that cannot be bound still
+  fails the start (500, D19), leaving the collector a ledger of its header alone.
+- A build-facing listener's accept or receive that fails for the moment (out of
+  descriptors or memory, or an error a peer brought, as accept(2) lists) is logged and
+  tried again after 100 ms; any other error ends the relay with status 1.
 - relay-native: the design names rustix for `RLIMIT_CORE` and tokio's `signal`; both go
   through nix (`resource`, `signal`), SIGTERM and SIGINT waited for on a thread of their
   own, because tokio's `signal` brings a second windows-sys and deny.toml refuses
@@ -236,6 +244,8 @@ All 2026-12-10, in scoping.
 ## Merge order
 
 1. buildwarden-specs#15 merges; Jeff pushes the pre-release tags.
-2. buildwarden-relay#10 moves its pins to them and merges when `conformance` (both
+2. buildwarden-relay#10 moves its pins to them, and in the same commit deletes `INTERIM`
+   and the pseudo-version and `replace` allowance from `xtask/src/conformance.rs`,
+   restoring the trunk's refusal and its tests; it merges when `conformance` (both
    architectures) and `parity` pass.
 3. buildwarden-ai-workflow#21 merges.
