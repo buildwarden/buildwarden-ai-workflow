@@ -121,6 +121,16 @@ findings:
       buildwarden/buildwarden-ai-workflow: a7bf7b75cd87cbcc1d43a4ec8c89f890fd87866a
       buildwarden/buildwarden-relay: 264626f499a58f85dec84375d4cc42576e6d0e87
       buildwarden/buildwarden-specs: a1b7a9bcb14f22a46d6db986744aaa45f2159305
+  - id: f7
+    class: fix
+    rule: brief
+    where: buildwarden/buildwarden-relay:xtask/src/conformance.rs:176
+    text: 'Jeff''s answer, recorded in the note under Build, 2026-12-10, says the relay''s pin check accepts a pseudo-version of buildwarden-specs#15''s head ''until'' the specs tags exist. The branch makes this a standing rule instead. pin_problem now accepts any specifications module at a pseudo-version, and a replace line to one, whenever every pseudo-version names one commit. Its doc comment generalises this to any item (''Until the specifications'' pre-release tags of an item exist''), and the merge order says only that the pins move to the tags, not that the check is restored. The tests now assert that a commit pin passes. Trigger: after #10 merges with its pins on tags, a later branch pins a suite at a commit of buildwarden-specs. cargo xtask conformance, and CI''s conformance job, accept it, where on the trunk today they refuse it (''pin a release''). That relaxes a check on a path under triggers.security (xtask/), beyond what Jeff''s answer gave. Suggested fix: have the last pin move restore the refusal, both the pseudo-version and the replace line, with its tests, and add that to the note''s merge order. If the allowance should stay, that is a question for Jeff.'
+    by: cloud/20261211T000610Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: a7bf7b75cd87cbcc1d43a4ec8c89f890fd87866a
+      buildwarden/buildwarden-relay: 264626f499a58f85dec84375d4cc42576e6d0e87
+      buildwarden/buildwarden-specs: a1b7a9bcb14f22a46d6db986744aaa45f2159305
 marks:
   - step: design
     result: pass
