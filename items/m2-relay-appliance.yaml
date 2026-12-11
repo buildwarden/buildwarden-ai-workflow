@@ -31,17 +31,25 @@ triggers:
     why: FORM-32/35 amended and G3 deleted; the harness gains a qemu launcher, target keys and run -case; the CLAIM-38 case splits on pre_claim_address
     by: jeff
     raised_at: 2026-12-11T19:01:33Z
+    reviewed_at: 2026-12-11T19:01:36Z
   - kind: security
     why: the appliance's firewall and init; pinned downloads; CI, and update PRs a GitHub App merges when a check calls them simple
     by: jeff
     raised_at: 2026-12-11T19:01:33Z
+    reviewed_at: 2026-12-11T19:01:36Z
   - kind: surface
     why: boot keys and console lines; harness flag and target keys; xtask appliance and conformance -smoke commands; labels; docs
     by: jeff
     raised_at: 2026-12-11T19:01:33Z
+    reviewed_at: 2026-12-11T19:01:36Z
 marks:
   - step: design
     result: pass
     by: jeff
     when: 2026-12-11T19:01:33Z
     note: pair design in the sitting
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-11T19:01:36Z
+    note: Jeff approved the design in the sitting, with auto-merge for simple updates, a GitHub App, and schedules waiting for main
