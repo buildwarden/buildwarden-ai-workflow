@@ -81,6 +81,16 @@ findings:
       buildwarden/buildwarden-ai-workflow: a7bf7b75cd87cbcc1d43a4ec8c89f890fd87866a
       buildwarden/buildwarden-relay: 264626f499a58f85dec84375d4cc42576e6d0e87
       buildwarden/buildwarden-specs: a1b7a9bcb14f22a46d6db986744aaa45f2159305
+  - id: f3
+    class: fix
+    rule: GUEST-41
+    where: buildwarden/buildwarden-relay:crates/relay-core/src/proxy.rs:796
+    text: 'upstream_for reuses the upstream connection it kept from the previous exchange on the same build connection. It falls back to a fresh dial only when write_all of the new head fails. A connection the origin closed while idle still takes the write, since the FIN is already queued, and the next read returns EOF. respond then answers a recorded ''502 upstream unreachable'' (''the upstream sent no response'') for an upstream that is reachable. Trigger: a build client keeps its connection to the relay''s port 80 or 443 alive and sends a second request to the same host after the origin''s keep-alive timeout (for example Node''s 5 s default, or a CDN''s idle timeout). The request gets a spurious 502, and the build likely fails. Suggested fix: before reusing a kept stream, check it has not reached EOF (a non-blocking read that returns 0 means discard it). Or, when a reused connection ends before any byte of the response and the request had no body (Framing::Empty), dial once more and resend the head. Add a test with an upstream that closes its idle connection between two requests.'
+    by: cloud/20261211T000610Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: a7bf7b75cd87cbcc1d43a4ec8c89f890fd87866a
+      buildwarden/buildwarden-relay: 264626f499a58f85dec84375d4cc42576e6d0e87
+      buildwarden/buildwarden-specs: a1b7a9bcb14f22a46d6db986744aaa45f2159305
 marks:
   - step: design
     result: pass
