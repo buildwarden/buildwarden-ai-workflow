@@ -87,6 +87,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: e8728df042236c69c8924c8b844315711b38220e
       buildwarden/buildwarden-specs: 7e189d1eefab04e6d0df77bf488a9c6d117ae4df
+  - id: f3
+    class: fix
+    rule: 'What goes to Jeff: 3 (a fallback the design does not name)'
+    where: buildwarden/buildwarden-relay:xtask/src/conformance.rs:177
+    text: 'conformance run leaves out, with a line, a qemu target whose target/appliance/<arch>/{vmlinuz,initramfs} is not built, and still ends ''every suite passed against every target that ran'' with status 0. The design''s Defaults and fallbacks names none for this (''No other default''), and its How it works says only that conformance takes the appliance target; the note lists it under Decided without Jeff, but a fallback is Jeff''s (What goes to Jeff, 3) and was not asked. Trigger: CI''s existing conformance job (every PR) and any contributor''s ''sudo xtask conformance run'' without ''cargo xtask appliance build'' first: both appliance targets are skipped and the run passes, so the full run''s verdict no longer says whether the appliance was tested. (The architecture filter beside it follows from one target per architecture and is not this finding.) Fix: ask Jeff, e.g. (a) fail when an appliance target of the host''s architecture is not built, and have CI''s conformance job either build it or name the targets it runs explicitly; (b) keep the skip as a documented fallback.'
+    by: cloud/20261211T202504Z
+    found_at:
+      buildwarden/buildwarden-relay: e8728df042236c69c8924c8b844315711b38220e
+      buildwarden/buildwarden-specs: 7e189d1eefab04e6d0df77bf488a9c6d117ae4df
 marks:
   - step: design
     result: pass
