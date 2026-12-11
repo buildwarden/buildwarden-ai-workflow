@@ -68,3 +68,5 @@ Design, 2026-12-11, pair sitting:
 - The Alpine update runs wholly in GitHub Actions: a scheduled job finds a newer stable
   point release or branch, rewrites the pins and opens the update PR. The loop engages
   only when that PR fails: then it takes over to assess and fix.
+- The loop's side is its own change: `loop-takes-failing-update-prs`, an idea in the
+  queue at the lowest priority.
