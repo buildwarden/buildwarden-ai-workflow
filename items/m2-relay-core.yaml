@@ -151,6 +151,16 @@ findings:
       buildwarden/buildwarden-ai-workflow: a7bf7b75cd87cbcc1d43a4ec8c89f890fd87866a
       buildwarden/buildwarden-relay: 264626f499a58f85dec84375d4cc42576e6d0e87
       buildwarden/buildwarden-specs: a1b7a9bcb14f22a46d6db986744aaa45f2159305
+  - id: f10
+    class: note
+    rule: security
+    where: buildwarden/buildwarden-relay:crates/relay-core/src/dns/resolver.rs:151
+    text: 'The relay''s own lookups of upstream hosts use sequential DNS IDs (ids.fetch_add from one random start), and a UDP answer is matched by its ID alone on a connected ephemeral socket. RFC 5452 asks for an unpredictable ID per query. An off-path spoofer who learns one ID learns the next, which weakens the defence against forged answers that would redirect the build''s plain HTTP. No concrete trigger from inside this diff, since the IDs reach only the claim''s resolvers, so a note. Suggested: draw each ID from graviola::random.'
+    by: cloud/20261211T000610Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: a7bf7b75cd87cbcc1d43a4ec8c89f890fd87866a
+      buildwarden/buildwarden-relay: 264626f499a58f85dec84375d4cc42576e6d0e87
+      buildwarden/buildwarden-specs: a1b7a9bcb14f22a46d6db986744aaa45f2159305
 marks:
   - step: design
     result: pass
