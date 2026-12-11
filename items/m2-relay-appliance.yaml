@@ -190,7 +190,11 @@ marks:
     by: cloud/20261211T214814Z
     when: 2026-12-11T21:53:53Z
     note: 'q3 applied: f2 (docs say no case checks the firewall rules; idea widened) and f3 (appliance targets run only when named or -smoke; unbuilt refused) fixed; smoke 5/5 locally; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 0f0048dd3093b053bdd558f047e4f82ef5a1eaf4
+      buildwarden/buildwarden-specs: 7e189d1eefab04e6d0df77bf488a9c6d117ae4df
     by: cloud/20261211T214814Z
-    until: 2026-12-11T23:54:14Z
+    when: 2026-12-11T21:55:50Z
+    note: 'delta pass: f1-f4 checked fixed; no new findings'
