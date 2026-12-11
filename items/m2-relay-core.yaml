@@ -78,3 +78,7 @@ marks:
     by: cloud/20261211T000610Z
     when: 2026-12-11T00:40:43Z
     note: 'relay 264626f: claim to completion on kernel path, OCI image, all pinned suites x86_64+arm64, parity vs Go relay, operator log, launch refusals; specs a1b7a9b; wf a7bf7b7; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261211T000610Z
+    until: 2026-12-11T02:41:51Z
