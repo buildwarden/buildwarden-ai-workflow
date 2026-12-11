@@ -39,7 +39,10 @@ marks:
     by: cloud/20261211T195925Z
     when: 2026-12-11T20:02:12Z
     note: 'pushed 6c7d5098 (PR #23): docs/program/componentization.md only; make test and make lint pass (golangci-lint 2.16.0 from /root/go/bin; the machine''s default 2.5.0 refuses the go 1.26 target); the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: 6c7d50980363914acd6d9b09760fa47cef44fcfb
     by: cloud/20261211T195925Z
-    until: 2026-12-11T22:03:16Z
+    when: 2026-12-11T20:04:56Z
+    note: 'full pass at 6c7d5098: no fix finding; two notes (f1 the wave table still puts K2 before K3 and wave 4''s gate and a4 no longer match K3''s done-when; f2 the Amendments entry omits two added sentences)'
