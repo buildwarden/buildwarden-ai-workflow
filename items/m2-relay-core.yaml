@@ -131,6 +131,16 @@ findings:
       buildwarden/buildwarden-ai-workflow: a7bf7b75cd87cbcc1d43a4ec8c89f890fd87866a
       buildwarden/buildwarden-relay: 264626f499a58f85dec84375d4cc42576e6d0e87
       buildwarden/buildwarden-specs: a1b7a9bcb14f22a46d6db986744aaa45f2159305
+  - id: f8
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-relay:crates/relay-core/src/proxy/reserved.rs:254
+    text: 'The note says (Decided without Jeff, Proxy) that an input is ''streamed when the collector gives a Content-Length, else buffered within the 2 GiB limit''. The code has no limit: an input without a Content-Length is collected into one Vec, however large, before the reply is sent. With the trusted collector this is a memory risk, not a boundary one. Either bound it, or stream it to the build chunked, and correct the note''s line.'
+    by: cloud/20261211T000610Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: a7bf7b75cd87cbcc1d43a4ec8c89f890fd87866a
+      buildwarden/buildwarden-relay: 264626f499a58f85dec84375d4cc42576e6d0e87
+      buildwarden/buildwarden-specs: a1b7a9bcb14f22a46d6db986744aaa45f2159305
 marks:
   - step: design
     result: pass
