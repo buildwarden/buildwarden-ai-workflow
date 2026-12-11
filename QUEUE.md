@@ -13,7 +13,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | build-link-qemu | 3 | idea |  |
 | build-link-vz | 3 | idea |  |
 | prebuilt-artifacts | 3 | held |  |
-| m2-relay-core | 4 | pr-ready | merge (machine:windows-desktop) |
+| m2-relay-core | 4 | pr-ready | merge (jeff) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
 | m2-relay-appliance | 5 | queued | design (cloud, waits for m2-relay-core) |
@@ -48,6 +48,10 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-refuses-self-dial | 35 | idea |  |
 
 10 items have merged (`items/done/`).
+
+## Needs Jeff, 1: only he can finish these
+
+- m2-relay-core: merge: buildwarden/buildwarden-ai-workflow#21 into main
 
 ## As Jeff chooses, 4: saved for scoping
 
