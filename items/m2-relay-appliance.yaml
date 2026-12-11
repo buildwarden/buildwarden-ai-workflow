@@ -198,3 +198,7 @@ marks:
     by: cloud/20261211T214814Z
     when: 2026-12-11T21:55:50Z
     note: 'delta pass: f1-f4 checked fixed; no new findings'
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261211T220502Z
+    until: 2026-12-12T00:05:17Z
