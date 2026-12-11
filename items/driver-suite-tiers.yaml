@@ -6,7 +6,7 @@ brief:
   problem: 'The driver conformance suite has one size and one guest: it sends only the first guest OS a driver lists, its build script is POSIX sh so it cannot run a Windows guest at all, it cannot tell which guest actually ran, and nothing makes a driver prove every guest it lists before a release. Jeff wants the relay''s two tiers for drivers (2026-12-11): cheap smoke tests on pull requests, limited to the driver''s most common guest with only a rudimentary check that each other listed guest is in the right shape, and an exhaustive qualification run before a release that tests the driver against every guest OS it states it supports.'
   use_cases:
     - A pull request in a driver's repository runs the smoke tier, a short named set of lifecycle cases for the driver's most common guest, plus a check, without booting anything, that each other listed guest is handled in the right shape.
-    - 'Before a release, the qualification tier runs the full lifecycle once for every guest the driver lists. A guest the host cannot run is reported "not run", neither a pass nor a fail; a release needs a pass for every listed guest, combined across hosts.'
+    - Before a release, the qualification tier runs the full lifecycle once for every guest the driver lists. A guest the host cannot run is reported "not run", neither a pass nor a fail; a release needs a pass for every listed guest, combined across hosts.
     - The suite can test a Windows-guest driver, which hyperv needs before it can pass anything.
   out_of_scope:
     - Correcting hyperv's guest list, which its conversion does in buildwarden/buildwarden-driver-hyperv.
@@ -27,4 +27,4 @@ hosts:
 leases:
   - step: design
     by: jeff
-    until: 2026-12-11T22:47:54Z
+    until: 2026-12-12T01:23:13Z
