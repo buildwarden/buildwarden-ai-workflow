@@ -110,3 +110,6 @@ Design, 2026-12-11, pair sitting:
 1. buildwarden/buildwarden-specs#16 (the launcher, `-case`, `pre_claim_address`, the
    FORM-32/35 amendment).
 2. buildwarden/buildwarden-relay: the appliance; its conformance modules pin #16's head.
+- q1, the firewall backend (Alpine 3.25's kernel has no legacy xtables): support both,
+  chosen at boot by what the kernel offers, preferring nf_tables; the rules are unchanged.
+  The console names the backend; with neither, the init stops and powers off.
