@@ -52,6 +52,8 @@ questions:
     blocks: build
     by: cloud/20261211T190212Z
     asked_at: 2026-12-11T19:19:48Z
+    answer: 'Support both firewall backends, chosen at boot by what the kernel offers, preferring the newer: the init uses iptables on nf_tables when the kernel has nf_tables, and legacy iptables otherwise, with the Go init''s rules unchanged either way. Pin both Alpine packages (iptables, iptables-legacy) and load both module sets as available. Not silent: the console names the backend chosen (init: firewall: nf_tables|legacy), and with neither the init stops with the reason and powers off. CI proves the nf_tables path; the legacy path is unproven until a kernel with legacy xtables boots it.'
+    answered_at: 2026-12-11T20:23:44Z
   - id: q2
     text: 'The design''s smoke tier (Tests) runs, among others, a case for ''the claim port unreachable from the build side''. No suite has such a case, and no specification rule says it: relay-claim and relay-release-forms require only that the claim address be reachable from the claimant (FORM-35); the appliance''s init drops port 8301 from the build side with the Go init''s INPUT rule, but nothing machine-checks it. A case needs a rule to cite, so adding one is a specification change the design does not name. What depends on the answer: the smoke set''s -case list and whether the specs PR (#16) gains a rule and a case; the appliance, the launcher and the other smoke cases are built without it.'
     options:
