@@ -31,3 +31,25 @@ All 2026-12-11.
   pilot.
 - The shape of the rewording as the brief states it, including wave 3's exit
   becoming "VM drivers run as binaries".
+
+## What changed
+
+One file, `docs/program/componentization.md`: Decision 4, the K2 and K3 rows,
+a new K3b row (the removal from `buildwarden/buildwarden`), wave 3's gate, the
+closing paragraph of **Order**, **Cross-driver impact** and its hyperv row,
+and an **Amendments** entry that keeps the wording each had.
+
+## Decided without Jeff
+
+- The removal step is named K3b and given no wave: the brief asks for a
+  distinct step and says it is scoped once the standalone binary passes
+  native validation, so it has no place in the wave table yet.
+- K2's done-when now names vz, qemu and firecracker, and the tier-1 check
+  only for drivers still in-tree. K3b's is "`warden` links no Hyper-V driver,
+  and the standalone one is installed as that design says".
+- **Order** now says K3 does not wait for K2. The wave table still puts K2
+  (wave 3) before K3 (wave 4), though the path for qemu and firecracker is
+  decided after the pilot: the waves were left as the brief gave them.
+- Wave 4's gate, "Pilot driver released", and the **Archive summary** are
+  not reworded: the brief names neither, and the summary records Decision 4
+  as approved. The amendment entry says so of the summary.
