@@ -150,3 +150,7 @@ marks:
     by: cloud/20261211T202504Z
     when: 2026-12-11T21:03:03Z
     note: 'full pass: 4 fix findings (App key reachable by any branch''s workflow; smoke cases miss the redirect; unbuilt appliance skipped; refusal text in running.md), 2 notes'
+leases:
+  - step: build
+    by: cloud/20261211T202504Z
+    until: 2026-12-11T23:03:16Z
