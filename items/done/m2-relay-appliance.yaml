@@ -198,7 +198,11 @@ marks:
     by: cloud/20261211T214814Z
     when: 2026-12-11T21:55:50Z
     note: 'delta pass: f1-f4 checked fixed; no new findings'
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 0f0048dd3093b053bdd558f047e4f82ef5a1eaf4
+      buildwarden/buildwarden-specs: 7e189d1eefab04e6d0df77bf488a9c6d117ae4df
     by: machine:windows-desktop/windows-desktop.20261211T220502Z
-    until: 2026-12-12T00:05:17Z
+    when: 2026-12-11T22:05:31Z
+    note: merged as buildwarden/buildwarden-relay fd8c5630891f47f8561e81b96934e75beaafee00, buildwarden/buildwarden-specs 8cdfb219c45783889e80991b34787a846385e409
