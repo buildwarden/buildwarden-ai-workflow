@@ -278,3 +278,7 @@ marks:
     by: cloud/20261211T000610Z
     when: 2026-12-11T01:23:21Z
     note: 'delta from relay 264626f: f1-f7 verified fixed; new fix f12 (HEAD 404 carries a body on a kept connection), note f13'
+leases:
+  - step: build
+    by: cloud/20261211T000610Z
+    until: 2026-12-11T03:23:34Z
