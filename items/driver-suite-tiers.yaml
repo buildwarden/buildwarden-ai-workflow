@@ -4,6 +4,20 @@ kind: scoped
 priority: 43
 brief:
   problem: 'The driver conformance suite has one size and one guest: it sends only the first guest OS a driver lists, its build script is POSIX sh so it cannot run a Windows guest at all, it cannot tell which guest actually ran, and nothing makes a driver prove every guest it lists before a release. Jeff wants the relay''s two tiers for drivers (2026-12-11): cheap smoke tests on pull requests, limited to the driver''s most common guest with only a rudimentary check that each other listed guest is in the right shape, and an exhaustive qualification run before a release that tests the driver against every guest OS it states it supports.'
+  use_cases:
+    - A pull request in a driver's repository runs the smoke tier, a short named set of lifecycle cases for the driver's most common guest, plus a check, without booting anything, that each other listed guest is handled in the right shape.
+    - 'Before a release, the qualification tier runs the full lifecycle once for every guest the driver lists. A guest the host cannot run is reported "not run", neither a pass nor a fail; a release needs a pass for every listed guest, combined across hosts.'
+    - The suite can test a Windows-guest driver, which hyperv needs before it can pass anything.
+  out_of_scope:
+    - Correcting hyperv's guest list, which its conversion does in buildwarden/buildwarden-driver-hyperv.
+    - The suite's move to the specs repository.
+    - The CI workflows and release gates in each driver's repository that call the tiers.
+    - Running image preparation for every image OS in qualification, which takes hours per guest.
+    - The relay's tiers.
+  approach: 'The suite gains a guest option and a smoke option; the full run stays the default. It carries a built-in script per guest family: shell for linux and darwin, PowerShell for windows. The driver contract gains two requirements the suite then checks: a driver asked to check a build for a listed guest either accepts it or refuses with a fixable error before creating anything, and an unlisted guest is refused; and the guest a driver reports running equals the guest it was asked for (today it MAY differ). In the same change vz''s guest list becomes darwin, the guest it runs and already reports, so the new check and the list land together. The tiers are named smoke and qualification, as the relay''s are. All of it is tested against the fake driver, the container driver and vz, the only driver binaries that exist; it binds hyperv once it is a binary.'
+  alternatives:
+    - 'Keep each list and exempt guests by name in the qualification run: Jeff chose that each driver lists only the guests it runs, so the suite needs no exemptions.'
+    - 'The vz list correction as its own fix ahead of this item: Jeff wants them filed as one piece, so the sequencing is controlled in one change and does not rely on the queue.'
 work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
