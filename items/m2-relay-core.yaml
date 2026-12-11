@@ -213,6 +213,16 @@ findings:
       buildwarden/buildwarden-ai-workflow: a7bf7b75cd87cbcc1d43a4ec8c89f890fd87866a
       buildwarden/buildwarden-relay: 264626f499a58f85dec84375d4cc42576e6d0e87
       buildwarden/buildwarden-specs: a1b7a9bcb14f22a46d6db986744aaa45f2159305
+  - id: f12
+    class: fix
+    rule: GUEST-47
+    where: buildwarden/buildwarden-relay:crates/relay-core/src/proxy/reserved.rs:129
+    text: 'The delta''s new answer to a cwd request that is not a GET sends reply(404, "not found", !keep), which carries its 10-byte body "not found\n", also to a HEAD, and keeps the connection open. A response to HEAD has no content (RFC 9112, section 6.3), so a conforming client reads the head alone and takes the body''s bytes as the start of the next response. The delta''s own test (a_request_for_cwd_that_is_not_a_get_gets_404_and_is_never_proxied) asserts the body after ''HEAD /x'' with Host CWD. Trigger: the build sends ''HEAD http://cwd/x HTTP/1.1'' (or HEAD with Host: cwd) on a kept-alive connection, then a second request on it; the client fails to parse the second response (''not found'' where a status line should be). The fixed paths'' 404 for a HEAD (D9, e.g. ''HEAD /heartbeat'' to artifacts) and the relay''s other own replies on a kept connection have the same shape. Suggested fix: for a HEAD, send the relay''s own reply''s head (Content-Length kept) without its body, or close the connection after it; correct the test to expect that, and cover a HEAD to an artifacts fixed path too.'
+    by: cloud/20261211T000610Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: a7bf7b75cd87cbcc1d43a4ec8c89f890fd87866a
+      buildwarden/buildwarden-relay: 00fe87dae5463c5ed5adaf4e9c9fca2c6b9e5df2
+      buildwarden/buildwarden-specs: a1b7a9bcb14f22a46d6db986744aaa45f2159305
 marks:
   - step: design
     result: pass
