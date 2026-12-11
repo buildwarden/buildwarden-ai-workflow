@@ -23,6 +23,14 @@ findings:
     by: cloud/20261211T195925Z
     found_at:
       buildwarden/buildwarden-ai-workflow: 6c7d50980363914acd6d9b09760fa47cef44fcfb
+  - id: f2
+    class: note
+    rule: 'Consolidation: completeness'
+    where: buildwarden/buildwarden-ai-workflow:docs/program/componentization.md:838
+    text: 'The Amendments entry lists what was added as ''the K3b row'' and Decision 4''s two additions, but not the sentences the diff adds elsewhere: in Order''s closing paragraph (''K3 does not wait for K2 ... K3b has no wave: it is scoped when K3 is done.'') and in Cross-driver impact (''No driver becomes an importable Go module (Decision 4).''). The earlier wording it quotes is accurate. Suggest naming these under ''Added''.'
+    by: cloud/20261211T195925Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 6c7d50980363914acd6d9b09760fa47cef44fcfb
 marks:
   - step: build
     result: pass
