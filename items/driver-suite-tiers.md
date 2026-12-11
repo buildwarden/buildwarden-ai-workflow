@@ -31,3 +31,57 @@ All 2026-12-11.
 - The vz list correction is part of this item, not a separate fix, so the
   sequencing is controlled in one change.
 - The brief, including the two contract requirements and the `macos-vz` host.
+- In the design sitting, each as the design gives it:
+  - DRV-84 as drafted, with three things past the brief's sentence: it binds
+    a build as well as a probe, an unlisted guest is refused before any check
+    of the host, and the error names the value; a fixable error.
+  - `warden` checks `--guest-os` by one rule for every driver, its own list;
+    the fixed rule for the bundled drivers goes. "For now": once the drivers
+    are fully split out, the check is delegated to the drivers.
+  - Every fixable refusal of a guest's probe is "not run", shown with the
+    driver's message; the built command exits 3 when nothing failed and a
+    selected guest was not run.
+  - Only the suite checks that the reported guest is the one asked for;
+    `warden` keeps trusting the driver's report, as today.
+  - `--guest` (repeatable) and `--smoke`; smoke takes the first listed guest,
+    a full run every listed guest; a partial full run is "full", a guest left
+    out "not selected".
+  - The smoke set: probe, sequence, success, stop, kill.
+  - The static `guests` check accepts success or a fixable refusal for a
+    listed guest, on any host.
+  - A listed guest that is not linux, darwin or windows has its lifecycle
+    refused by name, exit 2.
+  - No built-in `exited` script for a windows guest; hyperv's conversion
+    brings the one it proves.
+  - `integration.yml` gains a smoke step for the container driver before the
+    full run; the builder reports both steps' times.
+  - `--tier static|lifecycle|all` keeps its name; smoke and qualification
+    are the two tiers of a run.
+
+## Decided without Jeff
+
+- The contract change is an edit of v1 in place, not a version 2: v1 declares
+  itself unstable and GLOBAL-08 lets the specification and suite change
+  together.
+- DRV-44's exact sentence, and the reworded `capabilities.guest_os` and
+  not-machine-checked rows that follow from it.
+- The kit makes DRV-84's list check once for every driver that runs through
+  it, with the message `guest_os "<value>" is not one this driver runs
+  (<list>)`; an empty `guest_os` is refused like any unlisted value.
+- The suite refuses, exit 2: `--smoke` or `--guest` with `--tier static`;
+  `--image`, `--base-image` or `--exit-script` with more than one guest.
+  `--config-file` and `--driver-arg` apply to every guest.
+- A `--tier lifecycle` run is labelled `lifecycle only` (or `lifecycle only,
+  smoke set`): the two tier names need the static tier to have run.
+- The refusal for a listed guest with no script is of the whole run, and only
+  when the lifecycle tier runs; such a driver is run with `--guest` naming
+  the others.
+- The `--guest-os` usage text; it was shown to Jeff with the one-rule answer
+  and not asked alone.
+- The output format (the `run:` line, `lifecycle[<guest>]` lines, one verdict
+  line per listed guest), and that the static tier has no smoke subset.
+- The fake driver lists a second guest only under a variable and gains faults
+  for the new checks, so they have tier-0 tests.
+- TEST-05's paragraph in `docs/development/testing.md` is edited to name the
+  two tiers of a run.
+- The `macos-vz` cases are unattended, with no `sudo`.
