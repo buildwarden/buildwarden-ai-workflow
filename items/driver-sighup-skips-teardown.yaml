@@ -1,0 +1,3 @@
+item: driver-sighup-skips-teardown
+title: 'A driver binary that receives SIGHUP ends without teardown: seen on vz when warden died while the driver was stopped (orphaned process group); nothing was left there, but qemu''s VMs are child processes that could outlive it'
+priority: 37
