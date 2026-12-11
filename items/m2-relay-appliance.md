@@ -123,6 +123,11 @@ Answers, 2026-12-11:
   rewrites them and cannot start from none.
 - The qemu launcher gives each virtio NIC `romfile=`: a kernel booted directly needs no
   option ROM, and the arm runner's qemu has none, so the NIC was refused.
+- The design puts the App's id and key in the relay's Actions secrets; they are
+  secrets of an environment, `appliance-update`, whose deployment branches are the
+  default branch alone, which both update jobs declare: repository secrets reach any
+  pushed branch's workflow, and the security note says only the two update workflows
+  reach the key (review f1).
 
 ## Merge order
 
