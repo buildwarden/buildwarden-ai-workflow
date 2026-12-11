@@ -60,6 +60,17 @@ triggers:
     by: jeff
     raised_at: 2026-12-10T21:56:14Z
     reviewed_at: 2026-12-10T21:56:17Z
+findings:
+  - id: f1
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden-relay:crates/relay-core/src/proxy.rs:489
+    text: 'Decision 12 says that when the ledger stream fails, exchanges in flight are aborted, and the Tests (UC3) list a fail-closed test. Nothing aborts them. FailClosed is only read when a request starts (Gates::refusal) and when a record is written. move_body, and the streamed input loop in proxy/reserved.rs, never check it. Trigger: the build is receiving a large proxied response, or a streamed cwd input, when the collector resets or answers PUT /v1/ledger early. The writer sets FailClosed, but the relay keeps forwarding the rest of the body to the build, of any size and unrecorded, and only the final close record fails. Also, no test resets the ledger stream and then drives a proxied request, an input and an artifact to 503 ledger unavailable: the proxy test only checks Gates::refusal() on a Gates value, and the input and artifact 503s are tested only after completion. Suggested fix: make the fail-closed state awaitable (a watch or Notify set in FailClosed::fail). Select on it in move_body and in the input and artifact streaming, and end the build connection when it fires. Add a test that resets the ledger mid-body and asserts the build connection ends, plus the three 503s after a real reset.'
+    by: cloud/20261211T000610Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: a7bf7b75cd87cbcc1d43a4ec8c89f890fd87866a
+      buildwarden/buildwarden-relay: 264626f499a58f85dec84375d4cc42576e6d0e87
+      buildwarden/buildwarden-specs: a1b7a9bcb14f22a46d6db986744aaa45f2159305
 marks:
   - step: design
     result: pass
