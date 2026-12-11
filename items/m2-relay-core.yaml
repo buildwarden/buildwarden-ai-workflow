@@ -223,6 +223,16 @@ findings:
       buildwarden/buildwarden-ai-workflow: a7bf7b75cd87cbcc1d43a4ec8c89f890fd87866a
       buildwarden/buildwarden-relay: 00fe87dae5463c5ed5adaf4e9c9fca2c6b9e5df2
       buildwarden/buildwarden-specs: a1b7a9bcb14f22a46d6db986744aaa45f2159305
+  - id: f13
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-relay:crates/relay-core/src/claim/endpoint.rs:251
+    text: 'The delta makes each build-facing listener retry what crates/relay-native/src/linux/net.rs''s transient() names (EMFILE, ENFILE, ECONNABORTED, a peer''s errors), but the claim endpoint, whose serve the delta changed, still ends on any accept error (''let stream = stream?''), and relay-native then exits 1 before the claim. Not caused by the delta, and Linux rarely reports a peer''s abort through accept, so a note: consider running the claim listener''s accept through the same retrying, so one claimant''s aborted connection or a moment out of descriptors does not spend the relay.'
+    by: cloud/20261211T000610Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: a7bf7b75cd87cbcc1d43a4ec8c89f890fd87866a
+      buildwarden/buildwarden-relay: 00fe87dae5463c5ed5adaf4e9c9fca2c6b9e5df2
+      buildwarden/buildwarden-specs: a1b7a9bcb14f22a46d6db986744aaa45f2159305
 marks:
   - step: design
     result: pass
