@@ -22,3 +22,7 @@ marks:
     by: cloud/20261211T195925Z
     when: 2026-12-11T20:02:12Z
     note: 'pushed 6c7d5098 (PR #23): docs/program/componentization.md only; make test and make lint pass (golangci-lint 2.16.0 from /root/go/bin; the machine''s default 2.5.0 refuses the go 1.26 target); the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261211T195925Z
+    until: 2026-12-11T22:03:16Z
