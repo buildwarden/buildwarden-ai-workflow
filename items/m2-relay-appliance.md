@@ -22,3 +22,39 @@ All 2026-12-10, while scoping `m2-relay-core`.
   udhcpc runs on the upstream NIC). This item carries the amendment, since only its init
   needs it.
 - No publication and no shape documents.
+
+Design, 2026-12-11, pair sitting:
+
+- The harness gains a `qemu` launcher beside `exec`, `oci` and `external`: qemu runs in
+  the relay's network namespace the sandbox already builds, with a tap per link bridged
+  to the build and upstream veths. The target gives the qemu binary, machine, kernel,
+  initramfs, memory and a kernel command-line template over the harness's placeholders,
+  so the appliance's boot keys live in its target, not in the harness. Readiness is the
+  relay's own start line on the serial console.
+- Upstream addressing: the init keeps Go's two modes, `warden.net=dhcp` (the default,
+  for the qemu driver at M6) and `warden.net=static`; the launcher's target uses static
+  with the sandbox's /30. No DHCP server in the harness.
+- CLAIM-38's refusal becomes machine-checked: a target declares that its build interface
+  holds no address before the claim, and the vm-mode no-`build_link` case then expects
+  `400 claim refused: `. CLAIM-38's text does not change.
+- Reproducibility is a nice-to-have, never a requirement: inputs are pinned, only so a
+  release known to carry a critical CVE can be updated surgically. No byte-identical
+  check.
+- Alpine's latest stable branch, not Go's 3.21; regular moves to newer stable releases
+  are part of the process, with as little manual friction as possible. Pin as little as
+  possible, given how fast CVEs are found.
+- The init keeps Go's shape: a busybox shell `/init` as PID 1, no inittab and no respawn
+  (a respawned relay would be claimable again with the same token). When the relay exits,
+  the init logs its status and powers the VM off. It passes `--claim-addr=<upstream
+  address>:8301` and `--build-if=eth0` (FORM-29), brings the build interface up
+  unaddressed, and accepts any token the relay accepts.
+- The artifact, per architecture: a kernel and one initramfs with relay-native, the init,
+  busybox and iptables baked in; direct kernel boot, no disk or firmware; `q35` on
+  x86_64, `virt` on aarch64; each architecture built on its own runner.
+- The amendment: FORM-32 and FORM-35's vm sentence allow an up, unaddressed build
+  interface when the claimant always sends `build_link`, without the "gateway"; the
+  release's conformance paragraph stops counting FORM-32 as the binary's; G3 is deleted,
+  since the Go init then conforms.
+- Pins: per the 2026-12-11 relaxed pinning, this item moves the relay's `INTERIM` to its
+  specs PR's head; no tags. Specs merge first, then the relay. No native host: CI is the
+  proof.
