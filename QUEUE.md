@@ -15,7 +15,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| m2-relay-appliance | 5 | working | build (cloud, leased to cloud/20261211T190212Z) |
+| m2-relay-appliance | 5 | needs-jeff | build (cloud, waits for q1, leased to cloud/20261211T190212Z) |
 | m5-truststore-endpoints | 6 | idea |  |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
@@ -49,8 +49,18 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | vz-reap-other-builds-relay | 38 | idea |  |
 | loop-takes-failing-update-prs | 39 | idea |  |
 | hyperv-clean-cross-account | 40 | idea |  |
+| program-doc-hyperv-pilot | 41 | pr-ready | merge (jeff) |
 
 12 items have merged (`items/done/`).
+
+## Needs Jeff, 1: only he can finish these
+
+- program-doc-hyperv-pilot: merge: buildwarden/buildwarden-ai-workflow#23 into main
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- m2-relay-appliance: q1 (blocks build): The design (Decision 1) says the appliance runs the Go init's iptables rules unchanged with legacy iptables, on Alpine's latest stable (Decision 8). Alpine's latest stable is 3.25.0, whose linux-virt kernel 7.3.7 is built without CONFIG_NETFILTER_XTABLES_LEGACY: its modloop has no ip_tables, iptable_filter or iptable_nat, so legacy iptables cannot load a single rule on it; it has nf_tables, nft_compat, nft_chain_nat and the xt_* matches and targets the rules use. What depends on the answer: the iptables packages pinned in pins.toml [appliance], the kernel modules the init loads, and which iptables binary the init calls; the init's rule text, the harness and everything else are built without it. Which way should the appliance's firewall go?
+- m2-relay-appliance: q2 (blocks build): The design's smoke tier (Tests) runs, among others, a case for 'the claim port unreachable from the build side'. No suite has such a case, and no specification rule says it: relay-claim and relay-release-forms require only that the claim address be reachable from the claimant (FORM-35); the appliance's init drops port 8301 from the build side with the Go init's INPUT rule, but nothing machine-checks it. A case needs a rule to cite, so adding one is a specification change the design does not name. What depends on the answer: the smoke set's -case list and whether the specs PR (#16) gains a rule and a case; the appliance, the launcher and the other smoke cases are built without it.
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -101,3 +111,4 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 - the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
 - config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
+- the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
