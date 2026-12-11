@@ -14,6 +14,15 @@ triggers:
     why: the branch changes docs/program/componentization.md
     by: wf
     raised_at: 2026-12-11T20:02:12Z
+findings:
+  - id: f1
+    class: note
+    rule: brief
+    where: buildwarden/buildwarden-ai-workflow:docs/program/componentization.md:396
+    text: 'The wave table now contradicts the text beside it. Wave 3 (K2, gate ''VM drivers run as binaries'') still precedes wave 4 (K3), while the K2 row and the closing paragraph of Order say K2''s path for qemu and firecracker is decided after the pilot and that K3 does not wait for K2: wave 3''s gate cannot pass before wave 4''s work. Wave 4''s gate ''Pilot driver released'', and a4 (the freeze ends no earlier than the pilot driver''s release, wave 4), also no longer match K3''s done-when, which the brief reduced to native validation. The note discloses both the wave order and wave 4''s gate as left as the brief gave them, and Jeff''s decisions imply the new order, so this is no departure; Jeff may want the K2/K3 wave placement and the ''released'' gate settled in a follow-up.'
+    by: cloud/20261211T195925Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 6c7d50980363914acd6d9b09760fa47cef44fcfb
 marks:
   - step: build
     result: pass
