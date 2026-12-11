@@ -1,0 +1,3 @@
+item: vz-reap-other-builds-relay
+title: vz reap exits 1 for a build that left nothing when another build's relay shares the 16-character command name and its executable cannot be read (f6 of k2-vz-binary, driver/vz/procs_darwin.go)
+priority: 38
