@@ -8,3 +8,7 @@ work:
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
     branch: feat/program-doc-hyperv-pilot
+leases:
+  - step: build
+    by: cloud/20261211T195925Z
+    until: 2026-12-11T21:59:28Z
