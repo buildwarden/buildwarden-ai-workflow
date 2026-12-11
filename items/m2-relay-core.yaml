@@ -31,14 +31,17 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/m2-relay-core
+    pr: 10
     after:
       - buildwarden/buildwarden-specs
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
     branch: feat/m2-relay-core
+    pr: 15
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
     branch: feat/m2-relay-core
+    pr: 21
     after:
       - buildwarden/buildwarden-relay
 triggers:
@@ -66,34 +69,12 @@ marks:
     result: pass
     by: jeff
     when: 2026-12-10T21:56:17Z
-leases:
   - step: build
-    by: cloud/20261210T215628Z
-    until: 2026-12-10T23:56:38Z
-    released: 2026-12-10T22:23:31Z
+    result: pass
     at:
       buildwarden/buildwarden-ai-workflow: a7bf7b75cd87cbcc1d43a4ec8c89f890fd87866a
-      buildwarden/buildwarden-relay: cbcc71bd5e907cb6569cd740bed2b9386e186c39
+      buildwarden/buildwarden-relay: 264626f499a58f85dec84375d4cc42576e6d0e87
       buildwarden/buildwarden-specs: a1b7a9bcb14f22a46d6db986744aaa45f2159305
-    why: 'not done: specs (a1b7a9b) and wf (a7bf7b7) entries done and pushed; relay (cbcc71b) has only the launch parser, relay-core has no behaviour yet'
-  - step: build
-    by: cloud/20261210T222343Z
-    until: 2026-12-11T00:23:50Z
-    released: 2026-12-10T22:44:18Z
-    at:
-      buildwarden/buildwarden-ai-workflow: a7bf7b75cd87cbcc1d43a4ec8c89f890fd87866a
-      buildwarden/buildwarden-relay: eccd0a702e0f0c1ca45a04dac3da2da0aa2c84b3
-      buildwarden/buildwarden-specs: a1b7a9bcb14f22a46d6db986744aaa45f2159305
-    why: 'not done: relay at eccd0a7 has the claim read, guest, http, ledger, dns/dhcp and header metadata with no I/O; the runtime, TLS, proxy, native modes, image, targets, CI and parity remain'
-  - step: build
-    by: cloud/20261210T224426Z
-    until: 2026-12-11T00:44:29Z
-    released: 2026-12-11T00:05:59Z
-    at:
-      buildwarden/buildwarden-ai-workflow: a7bf7b75cd87cbcc1d43a4ec8c89f890fd87866a
-      buildwarden/buildwarden-relay: 05c32d62b337ec06dc149bab40ea2ed33546bd0c
-      buildwarden/buildwarden-specs: a1b7a9bcb14f22a46d6db986744aaa45f2159305
-    why: 'not done: parity modules and CI job, rest of the operator log, xtask launch-refusal smoke test remain'
-  - step: build
     by: cloud/20261211T000610Z
-    until: 2026-12-11T02:06:12Z
+    when: 2026-12-11T00:40:43Z
+    note: 'relay 264626f: claim to completion on kernel path, OCI image, all pinned suites x86_64+arm64, parity vs Go relay, operator log, launch refusals; specs a1b7a9b; wf a7bf7b7; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
