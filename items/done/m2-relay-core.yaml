@@ -312,17 +312,18 @@ marks:
     by: cloud/20261211T000610Z
     when: 2026-12-11T01:30:52Z
     note: 'delta from relay 00fe87d: f12 fixed; note f14 filed'
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: a7bf7b75cd87cbcc1d43a4ec8c89f890fd87866a
+      buildwarden/buildwarden-relay: 5818040efc6cbdd5bd7209f13d03ad29cd518bfb
+      buildwarden/buildwarden-specs: a1b7a9bcb14f22a46d6db986744aaa45f2159305
+    by: cloud/20261211T143659Z
+    when: 2026-12-11T14:37:26Z
+    note: merged as buildwarden/buildwarden-ai-workflow 320a98afd55b90ab8a80b3c76da37af71884ef27, buildwarden/buildwarden-relay e252e4d844060884cf916a258add4911c5763056, buildwarden/buildwarden-specs 9c2b0932df50a5d994d5d7b533d13777a69318ae
 leases:
   - step: publish
     by: cloud/20261211T000610Z
     until: 2026-12-11T03:34:54Z
     released: 2026-12-11T01:35:31Z
     why: run ended
-  - step: merge
-    by: machine:windows-desktop/windows-desktop.20261211T013503Z
-    until: 2026-12-11T03:35:15Z
-    released: 2026-12-11T01:35:34Z
-    why: not merged; the next run tries again
-  - step: merge
-    by: cloud/20261211T143659Z
-    until: 2026-12-11T16:37:22Z
