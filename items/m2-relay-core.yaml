@@ -249,3 +249,7 @@ marks:
     by: cloud/20261211T000610Z
     when: 2026-12-11T01:17:52Z
     note: 'relay 00fe87d: f1-f7 fixed (in-flight fail-closed, cwd non-GET 404, stale kept upstream, listener failure exit, claim listener closed, one_address tests, INTERIM-only pin allowance); the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261211T000610Z
+    until: 2026-12-11T03:19:23Z
