@@ -134,3 +134,7 @@ Answers, 2026-12-11:
 1. buildwarden/buildwarden-specs#16 (the launcher, `-case`, `pre_claim_address`, the
    FORM-32/35 amendment).
 2. buildwarden/buildwarden-relay: the appliance; its conformance modules pin #16's head.
+- q3, from the review's f2 and f3: the redirect smoke case is deferred as q2 was, and the
+  idea `claim-port-unreachable-from-build` widens to both firewall rules; `conformance run`
+  skips nothing silently: appliance targets run only when named or through `-smoke`, and
+  a named one not built is refused.

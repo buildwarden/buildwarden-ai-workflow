@@ -1,3 +1,3 @@
 item: claim-port-unreachable-from-build
-title: 'A specification rule and conformance case: the relay''s claim port is unreachable from the build side (vm and container modes), so the appliance''s firewall drop of 8301 is machine-checked'
+title: 'Specification rules and conformance cases for the environment''s firewall in vm and container modes, so the appliance''s rules are machine-checked: the claim port unreachable from the build side, and the build side''s TCP 80 and 443 and DNS on 53, to any address, brought onto the relay'
 priority: 42
