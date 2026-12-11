@@ -70,3 +70,6 @@ Design, 2026-12-11, pair sitting:
   only when that PR fails: then it takes over to assess and fix.
 - The loop's side is its own change: `loop-takes-failing-update-prs`, an idea in the
   queue at the lowest priority.
+- Simple updates merge automatically. A check script compares the update PR's pins with
+  the trunk's: a simple version increase to the pins merges once CI is green; anything
+  else is flagged for Jeff's review and merge. (Design approved in the sitting with this.)
