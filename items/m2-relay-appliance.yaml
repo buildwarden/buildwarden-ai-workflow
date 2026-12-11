@@ -114,6 +114,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: e8728df042236c69c8924c8b844315711b38220e
       buildwarden/buildwarden-specs: 7e189d1eefab04e6d0df77bf488a9c6d117ae4df
+  - id: f6
+    class: note
+    rule: 'Review: standards (typo)'
+    where: buildwarden/buildwarden-specs:conformance/CHANGELOG.md:106
+    text: The new entries leave two blank lines before the next version heading in conformance/CHANGELOG.md (lines 106-107, before '## v0.2.1') and relay-claim/CHANGELOG.md (lines 66-67, before '## v0.1.0'); the files otherwise use one.
+    by: cloud/20261211T202504Z
+    found_at:
+      buildwarden/buildwarden-relay: e8728df042236c69c8924c8b844315711b38220e
+      buildwarden/buildwarden-specs: 7e189d1eefab04e6d0df77bf488a9c6d117ae4df
 marks:
   - step: design
     result: pass
