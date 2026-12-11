@@ -18,6 +18,7 @@ triggers:
     why: the branch changes .claude/agents/build.md, DESIGN.md, LOOP.md, cmd/wf/cmd_test.go, cmd/wf/mark.go, internal/gate/gate.go, internal/gate/gate_test.go
     by: wf
     raised_at: 2026-12-11T18:45:07Z
+    reviewed_at: 2026-12-11T18:52:05Z
 findings:
   - id: f1
     class: note
@@ -54,3 +55,7 @@ marks:
     by: cloud/20261211T183936Z
     when: 2026-12-11T18:49:40Z
     note: 'full pass at loop 5e3b0afe and buildwarden a1b847c9: no fix finding; two notes (f1 the Makefile half has no test, f2 one long line in build.md)'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-11T18:52:05Z
