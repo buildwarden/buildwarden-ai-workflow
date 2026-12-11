@@ -15,7 +15,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| m2-relay-appliance | 5 | needs-jeff | build (cloud, waits for q1, leased to cloud/20261211T190212Z) |
+| m2-relay-appliance | 5 | needs-jeff | build (cloud, waits for q1) |
 | m5-truststore-endpoints | 6 | idea |  |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
