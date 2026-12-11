@@ -52,6 +52,14 @@ questions:
     blocks: build
     by: cloud/20261211T190212Z
     asked_at: 2026-12-11T19:19:48Z
+  - id: q2
+    text: 'The design''s smoke tier (Tests) runs, among others, a case for ''the claim port unreachable from the build side''. No suite has such a case, and no specification rule says it: relay-claim and relay-release-forms require only that the claim address be reachable from the claimant (FORM-35); the appliance''s init drops port 8301 from the build side with the Go init''s INPUT rule, but nothing machine-checks it. A case needs a rule to cite, so adding one is a specification change the design does not name. What depends on the answer: the smoke set''s -case list and whether the specs PR (#16) gains a rule and a case; the appliance, the launcher and the other smoke cases are built without it.'
+    options:
+      - Leave it out of the smoke set for M2; file an idea for a relay-release-forms rule (the claim address is not reachable from the build link) with its case, for a later item
+      - Add the rule to relay-release-forms in this item's specs PR, with a relay-guest-api or relay-claim case citing it, and put that case in the smoke set
+    blocks: build
+    by: cloud/20261211T190212Z
+    asked_at: 2026-12-11T19:26:18Z
 marks:
   - step: design
     result: pass
