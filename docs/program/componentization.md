@@ -118,7 +118,9 @@ alternatives are the ones weighed in those sessions.
    it stands). It lost because a Rust relay cannot share them. The
    `buildwarden` book and the specs repository link to each other.
 4. **Drivers become separate binaries that `warden` runs through a written
-   command contract, then separate modules, then separate repositories.** A
+   command contract, then move to their own repositories.** A driver is a
+   standalone binary, not an importable Go module, built only for the
+   operating systems it can run on (the Hyper-V driver: Windows only). A
    public Go kit implements the contract for a driver that wants it; a driver
    may be written without it, in any language. Alternatives: only complete the
    in-tree contract (does not let an integrator ship a driver); a Go API that
@@ -126,7 +128,19 @@ alternatives are the ones weighed in those sessions.
    being rebuilt); drivers as long-lived RPC plugin processes behind a plugin
    framework (commands, JSON and the standard streams are enough). The command
    contract is a second protocol to version, and that cost is accepted. Hyper-V
-   is extracted first as the pilot.
+   is the pilot. *Amended 2026-12-11 (`program-doc-hyperv-pilot`), for the
+   pilot:* the Hyper-V driver is converted to a binary in
+   `buildwarden/buildwarden-driver-hyperv`, converting and moving in one step.
+   Its privileged Windows service is a package and its own binary in that
+   repository, versioned and released apart from the driver. Driver behaviour
+   changes only in driver repositories; `buildwarden/buildwarden` records at
+   most the migration instructions for existing consumption. Removing the
+   linked Hyper-V driver from `buildwarden/buildwarden` is a distinct, later
+   step (K3b): the linked driver stays frozen until the standalone binary
+   passes native validation, and its removal depends on the driver-management
+   design (at least a documented install step, at most the driver index of
+   Decision 17). The path for qemu and firecracker, and what becomes of the
+   in-tree vz binary, is decided after the pilot.
 5. **`warden` finds a driver binary the way git finds a subcommand, and stays
    the orchestrator.** It keeps the session, the collector and the reporting,
    and calls the driver's commands for primitives: start the relay, create the
@@ -354,8 +368,9 @@ no M4.
 | Phase | Work | Done when |
 |---|---|---|
 | K1 | The driver command contract, its conformance suite and the kit, including the relay source. `warden` runs a driver binary; the container driver is one, and every driver's build runs through `warden`'s build sequence. | An unmodified `warden` runs a driver it was not built with, and the suite passes against the container driver. |
-| K2 | Each VM driver becomes a binary and adopts the relay source; then every driver becomes its own Go module in-tree. `warden` links no driver. The driver specification and suite move to the specs repository. A tier-1 check limits each driver to the kit's public packages. | The check and the suite pass for all five, and `warden` runs each driver as a separate binary. |
-| K3 | Extract the Hyper-V driver as the pilot. | It releases from its own repository and passes native validation there. |
+| K2 | The VM drivers other than Hyper-V (K3) run as binaries on the relay source. vz stays the in-tree binary it now is. For qemu and firecracker the path, a binary in `buildwarden/buildwarden` first or converted and moved in one step as Hyper-V is, is decided after the pilot, and so is vz's future. The driver specification and suite move to the specs repository. A tier-1 check limits each driver to the kit's public packages; it cannot apply in-tree to a driver that has left. | The suite passes for vz, qemu and firecracker, the check passes for each driver still in-tree, and `warden` runs each of the three as a separate binary. |
+| K3 | The pilot: convert the Hyper-V driver to a binary in `buildwarden/buildwarden-driver-hyperv`, converting and moving in one step, with its privileged service a separately versioned binary in that repository. The driver linked into `warden` stays, frozen. | It passes native validation from its own repository. |
+| K3b | Remove the linked Hyper-V driver from `buildwarden/buildwarden`. A distinct step, scoped once K3 is done, with the driver-management design it depends on: at least a documented install step, at most the driver index (K5). | `warden` links no Hyper-V driver, and the standalone one is installed as that design says. |
 | K4 | Extract the remaining drivers. | This repository holds the kit, the collector, the executor, `warden` and the book. |
 | K5 | The driver index. | `warden` can report and fetch a newer release of one driver binary. |
 
@@ -378,7 +393,7 @@ no M4.
 | 0 | The queue drain, then P0 | P0 merged; the freeze starts |
 | 1 | P1, S1, M1 | The one queue works across repositories; suites pass on the Go relay |
 | 2 | S3, K1, M2 | `warden` runs a driver binary; the suite passes |
-| 3 | K2, M3, S4 | Modules isolated; unikernel and host mode pass the suites |
+| 3 | K2, M3, S4 | VM drivers run as binaries; unikernel and host mode pass the suites |
 | 4 | K3, M5 | Pilot driver released |
 | 5 | M6 per driver, K4 | Go relay retired |
 | 6 | K5 | Driver index live |
@@ -388,8 +403,11 @@ written target until then. P1 comes before K3, because a second repository
 needs a loop that spans repositories. K1 does not depend on the relay and can
 start as soon as P0 merges. Its specification and suite start in this
 repository and move to the specs repository in K2. M6 needs the relay source,
-not repository extraction: K1's for the container driver, and K2's adoption of
-it for the four VM drivers.
+not repository extraction: K1's for the container driver, and its adoption by
+each VM driver as it becomes a binary (K2; K3 for Hyper-V). K3 does not wait
+for K2: the Hyper-V driver is converted in its own repository, and what K2
+does for qemu and firecracker is decided after it. K3b has no wave: it is
+scoped when K3 is done.
 
 **Later, not scheduled.** The program's job is to leave each of these easy:
 alternative collectors and a collector repository (seam 2; the collector's
@@ -498,17 +516,19 @@ and where a driver's own configuration lives (K1).
 
 This item's PR changes no driver. Across the program every driver is touched
 the same way: its build runs through `warden`'s build sequence (K1), it becomes
-a binary that speaks the driver contract (K1 for container, K2 for the rest) and
-a module (K2), declares its build-link class (S3), reports its claim endpoint
+a binary that speaks the driver contract (K1 for container; K3 for hyperv, in
+its own repository; K2 for the rest, by a path decided after the pilot),
+declares its build-link class (S3), reports its claim endpoint
 (K1), moves to its own repository (K3, K4) and adopts the
-Rust relay (M6). What differs by driver:
+Rust relay (M6). No driver becomes an importable Go module (Decision 4). What
+differs by driver:
 
 | Driver | Build-link class | Relay shape a driver may adopt after M6 | Other |
 |---|---|---|---|
 | container | By configuration (a host-owned bridge; the driver contract's requirements say "the build environment", which covers it) | OCI image | |
 | qemu | By construction, once it inherits a socket pair in place of the named `vlan.sock` | Unikernel or appliance | Uses `linuxguest` and `winguest` |
 | vz | By construction (socket pair) | Unikernel, in a second VM; host mode stays available | The relay moves from a host process to a VM |
-| hyperv | By construction (a private switch per build) | Appliance | The pilot extraction; uses `winguest` |
+| hyperv | By construction (a private switch per build) | Appliance | The pilot: converted to a binary in its own repository (K3), built for Windows only, and removed from `buildwarden/buildwarden` in a later step (K3b); uses `winguest` |
 | firecracker | By configuration (durable bridge and TAP slots) | Unikernel or appliance | Uses `linuxguest` |
 
 At M6 every driver builds its relay's environment from the relay binary, its
@@ -807,6 +827,37 @@ lost nothing. Amended in place, with the wording each had:
   unprivileged preflight can check."
 
 The **Consolidation** entries stay as reviewed.
+
+**2026-12-11, by `program-doc-hyperv-pilot`**, on decisions Jeff took that
+day. Drivers are standalone binaries, not importable Go modules, built only
+for the systems they can run on. The Hyper-V driver is the pilot: it is
+converted in `buildwarden/buildwarden-driver-hyperv`, converting and moving in
+one step, and its removal from `buildwarden/buildwarden` is a distinct, later
+step. The document is reworded for Hyper-V only; the path for qemu and
+firecracker, and vz's future, is decided after the pilot. Added: the K3b row.
+Decision 4 gained its second sentence and its closing amendment. Amended in
+place, with the wording each had:
+
+- Decision 4's heading: "... through a written command contract, then
+  separate modules, then separate repositories."; and its last sentence:
+  "Hyper-V is extracted first as the pilot."
+- The K2 row: "Each VM driver becomes a binary and adopts the relay source;
+  then every driver becomes its own Go module in-tree. `warden` links no
+  driver. The driver specification and suite move to the specs repository. A
+  tier-1 check limits each driver to the kit's public packages.", done when
+  "The check and the suite pass for all five, and `warden` runs each driver as
+  a separate binary."
+- The K3 row: "Extract the Hyper-V driver as the pilot.", done when "It
+  releases from its own repository and passes native validation there."
+- Wave 3's gate: "Modules isolated; unikernel and host mode pass the suites".
+- The last sentence of **Order**'s closing paragraph: "... K1's for the
+  container driver, and K2's adoption of it for the four VM drivers."
+- **Cross-driver impact**: "(K1 for container, K2 for the rest) and a module
+  (K2)"; and the hyperv row's last column: "The pilot extraction; uses
+  `winguest`".
+
+This entry does not amend the **Archive summary**, which records Decision 4
+as it was approved.
 
 ## Consolidation
 
