@@ -49,10 +49,10 @@ func Fast(dir, trunk string, p *profile.Profile) []Result {
 }
 
 // Platform runs the platform gate's command in dir with TrunkEnv set to
-// trunk and GOOS=<os>, for each listed system, the host's apart, that a changed Go file is build-tagged
-// for. changed are paths from dir's root; one that dir no longer has was
-// deleted and counts for nothing. A system no changed file is tagged for
-// adds no result.
+// trunk and GOOS=<os>, for each listed system, the host's apart, that a
+// changed Go file is build-tagged for. changed are paths from dir's root;
+// one that dir no longer has was deleted and counts for nothing. A system
+// no changed file is tagged for adds no result.
 func Platform(dir, trunk string, g profile.PlatformGate, changed []string) ([]Result, error) {
 	if len(g.GOOS) == 0 || len(g.Command) == 0 {
 		return nil, nil
@@ -76,7 +76,8 @@ func Platform(dir, trunk string, g profile.PlatformGate, changed []string) ([]Re
 	var out []Result
 	for _, goos := range g.GOOS {
 		if touched[goos] && goos != runtime.GOOS {
-			out = append(out, command(dir, g.Command, TrunkEnv+"="+trunk, "GOOS="+goos))
+			out = append(out, command(dir, g.Command, TrunkEnv+"="+trunk,
+				"GOOS="+goos))
 		}
 	}
 	return out, nil
