@@ -91,6 +91,16 @@ findings:
       buildwarden/buildwarden-ai-workflow: a7bf7b75cd87cbcc1d43a4ec8c89f890fd87866a
       buildwarden/buildwarden-relay: 264626f499a58f85dec84375d4cc42576e6d0e87
       buildwarden/buildwarden-specs: a1b7a9bcb14f22a46d6db986744aaa45f2159305
+  - id: f4
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden-relay:crates/relay-native/src/linux/platform.rs:113
+    text: 'The design''s exit-status table, which docs/running.md repeats, gives exit 1 for ''a listener that dies''. Each build-facing accept loop (80, 443, 8300, 53/tcp, and serve_udp''s recv) is ''while let Ok(stream) = ....accept().await''. On an error the loop just ends: nothing is logged, the port is no longer served, and the process keeps running in std::future::pending() in linux.rs. Trigger: the build opens enough connections to reach the relay''s file-descriptor limit, so accept returns EMFILE. Port 80 stops being served for good, silently, and the relay never exits 1. Suggested fix: log each accept error. Retry the ones that are transient (EMFILE, ENFILE, ECONNABORTED), and on any other error exit 1 with the reason, as the table says. Add a test over a Listener that fails.'
+    by: cloud/20261211T000610Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: a7bf7b75cd87cbcc1d43a4ec8c89f890fd87866a
+      buildwarden/buildwarden-relay: 264626f499a58f85dec84375d4cc42576e6d0e87
+      buildwarden/buildwarden-specs: a1b7a9bcb14f22a46d6db986744aaa45f2159305
 marks:
   - step: design
     result: pass
