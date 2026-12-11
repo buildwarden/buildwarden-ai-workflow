@@ -87,3 +87,7 @@ marks:
     by: cloud/20261211T202504Z
     when: 2026-12-11T20:55:40Z
     note: 'q1 (both firewall backends) and q2 applied; relay CI green at e8728df incl. both appliance jobs; full suites pass locally on x86_64; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
+leases:
+  - step: review
+    by: cloud/20261211T202504Z
+    until: 2026-12-11T22:56:03Z
