@@ -13,10 +13,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | build-link-qemu | 3 | idea |  |
 | build-link-vz | 3 | idea |  |
 | prebuilt-artifacts | 3 | held |  |
-| m2-relay-core | 4 | pr-ready | merge (jeff) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| m2-relay-appliance | 5 | queued | design (cloud, waits for m2-relay-core) |
+| m2-relay-appliance | 5 | queued | design (cloud) |
 | m5-truststore-endpoints | 6 | idea |  |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
@@ -47,11 +46,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-collector-roots | 34 | idea |  |
 | relay-refuses-self-dial | 35 | idea |  |
 
-10 items have merged (`items/done/`).
-
-## Needs Jeff, 1: only he can finish these
-
-- m2-relay-core: merge: buildwarden/buildwarden-ai-workflow#21 into main
+11 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -98,4 +93,3 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 - the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
 - config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
-- the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
