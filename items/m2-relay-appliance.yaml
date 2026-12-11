@@ -105,6 +105,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: e8728df042236c69c8924c8b844315711b38220e
       buildwarden/buildwarden-specs: 7e189d1eefab04e6d0df77bf488a9c6d117ae4df
+  - id: f5
+    class: note
+    rule: 'Review: consolidation, duplication'
+    where: buildwarden/buildwarden-specs:conformance/launch/qemu.go:208
+    text: 'qemu.go re-implements what the launch package already has: waitAccepting is release.go startLoopback''s dial-until-accepted loop; qemuInstance''s wait, Exit, Claim/Log and token generation are relayInstance''s (relay.go) line for line; and stopProcess factors the signal-then-kill-after-StopGrace sequence that relay.go stop and exec.go process.Stop still each inline. Sharing one helper for each would leave one copy. No defect follows from it.'
+    by: cloud/20261211T202504Z
+    found_at:
+      buildwarden/buildwarden-relay: e8728df042236c69c8924c8b844315711b38220e
+      buildwarden/buildwarden-specs: 7e189d1eefab04e6d0df77bf488a9c6d117ae4df
 marks:
   - step: design
     result: pass
