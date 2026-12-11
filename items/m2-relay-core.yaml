@@ -141,6 +141,16 @@ findings:
       buildwarden/buildwarden-ai-workflow: a7bf7b75cd87cbcc1d43a4ec8c89f890fd87866a
       buildwarden/buildwarden-relay: 264626f499a58f85dec84375d4cc42576e6d0e87
       buildwarden/buildwarden-specs: a1b7a9bcb14f22a46d6db986744aaa45f2159305
+  - id: f9
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-relay:crates/relay-core/src/start.rs:303
+    text: The design's start order (How it works, Start) binds every port at step 3, before the CA and before PUT /v1/ledger (step 5). The code opens the ledger and lands the environment first, and binds in platform.listen afterwards. A failed bind is still a 500 before ready and the 200 (D19), but the collector is then left with a ledger stream that holds only its header. The note's line ('container mode binds every build-facing port before the claim's 200') does not say that the order moved. Not one of the 'What goes to Jeff' categories, so a note.
+    by: cloud/20261211T000610Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: a7bf7b75cd87cbcc1d43a4ec8c89f890fd87866a
+      buildwarden/buildwarden-relay: 264626f499a58f85dec84375d4cc42576e6d0e87
+      buildwarden/buildwarden-specs: a1b7a9bcb14f22a46d6db986744aaa45f2159305
 marks:
   - step: design
     result: pass
