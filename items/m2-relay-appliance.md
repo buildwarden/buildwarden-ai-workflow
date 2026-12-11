@@ -79,3 +79,34 @@ Design, 2026-12-11, pair sitting:
   schedules only from the default branch, and the relay's default stays `main`. Until
   the program merges there, Alpine moves by hand and a qualification run starts from a
   `qualify` label or a release tag.
+
+## Decided without Jeff
+
+- The design's launcher is ready when a console line matches `ready`; the harness
+  also waits, within the same start limit, until the claim endpoint accepts a
+  connection, as the release launcher does: relay-native logs its start line before
+  it binds, and under TCG three relay-claim cases dialled a refused endpoint.
+- The design's harness checks name `[qemu]` keys; a `qemu` target must also declare
+  `pre_claim_address = false` and `no_resolver_config = true`, since the guest's init
+  owns the build interface and the harness gives a guest no resolver configuration.
+  The qemu launcher needs root, as `oci` does.
+- The relay-claim vm no-`build_link` case's refusal branch also checks the relay stays
+  claimable after the 400 (CLAIM-48), and is then claimed with a `build_link`.
+- The target format has no architecture key, so the relay has one target per
+  architecture (`relay-appliance-x86_64.toml`, `-aarch64.toml`); `conformance run`
+  leaves out, with a line, an appliance of another architecture or one not built, and
+  `run -smoke` runs only the appliance.
+- qemu gets `-cpu host` under KVM and `-cpu max` under TCG, `-no-reboot`, and the
+  kernel `panic=-1`, so a panic ends the VM.
+- The init's NICs are `eth0` (build) and `eth1` (upstream) by name; `stop` powers the VM
+  off, as the relay's exit does.
+- The modules the init loads are listed in `appliance/modules`; the build adds what
+  each needs from the kernel's `modules.dep` and writes their load order.
+- The initramfs's cpio is written by xtask (sorted, owned by root, no times); downloads
+  are cached under `target/appliance/cache` by sha256 and file name.
+
+## Merge order
+
+1. buildwarden/buildwarden-specs#16 (the launcher, `-case`, `pre_claim_address`, the
+   FORM-32/35 amendment).
+2. buildwarden/buildwarden-relay: the appliance; its conformance modules pin #16's head.
