@@ -58,3 +58,13 @@ Design, 2026-12-11, pair sitting:
 - Pins: per the 2026-12-11 relaxed pinning, this item moves the relay's `INTERIM` to its
   specs PR's head; no tags. Specs merge first, then the relay. No native host: CI is the
   proof.
+- Test tiers: every PR and trunk push builds both architectures' appliances; x86_64,
+  under KVM, runs a smoke set of cases (boot, claim with `build_link`, lease, HTTP and
+  HTTPS through the redirect, the claim port dropped from the build side, completion,
+  power-off) and aarch64 boots and runs one claim to completion. The full suites on both
+  architectures are a qualification run: on demand, weekly, and on a relay pre-release
+  or release tag, outside `ci-ok`. M2's done-when is one green qualification run on both,
+  linked in the PR. The harness gains `run -case <name>` (repeatable) for the smoke set.
+- The Alpine update runs wholly in GitHub Actions: a scheduled job finds a newer stable
+  point release or branch, rewrites the pins and opens the update PR. The loop engages
+  only when that PR fails: then it takes over to assess and fix.
