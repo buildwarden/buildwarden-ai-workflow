@@ -68,6 +68,16 @@ questions:
     answer: Leave the claim-port case out of the M2 smoke set; file an idea for a specification rule (the claim port unreachable from the build side) with its conformance case.
     answered_at: 2026-12-11T20:24:53Z
     applied: bd52833d02b3afc2e0fc87574c92bae1330fbd5f
+findings:
+  - id: f1
+    class: fix
+    rule: 'Security (design): the App''s key'
+    where: buildwarden/buildwarden-relay:.github/workflows/appliance-merge.yml:52
+    text: 'The design''s security note says the App''s key is reachable only by the two update workflows, which run from the default branch. The diff keeps it in repository-level Actions secrets (CONTRIBUTING.md ''The appliance update'' setup; both workflows read secrets.APPLIANCE_UPDATE_APP_ID/KEY), which GitHub passes to any workflow run on a non-fork event, whatever its ref. Trigger: a branch pushed to buildwarden-relay (the loop pushes feat/* branches there) whose PR to main or program/** carries a workflow, or an edited ci.yml, that references secrets.APPLIANCE_UPDATE_APP_KEY gets the key on its pull_request run; with actions/create-github-app-token it mints a contents/pull-requests write token that can merge any pull request whose required check passes, bypassing Jeff''s merge. The relay''s CI hardening comment (''a read-only token and no secret'') no longer holds repository-wide. Suggested fix: put both secrets in a GitHub Actions environment (e.g. appliance-update) whose deployment branches are the default branch alone, declare environment: on the update and merge jobs, and say so in CONTRIBUTING''s setup and the workflows'' header comments; if that reads as a change to the design''s secret placement, ask Jeff.'
+    by: cloud/20261211T202504Z
+    found_at:
+      buildwarden/buildwarden-relay: e8728df042236c69c8924c8b844315711b38220e
+      buildwarden/buildwarden-specs: 7e189d1eefab04e6d0df77bf488a9c6d117ae4df
 marks:
   - step: design
     result: pass
