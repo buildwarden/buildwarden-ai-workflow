@@ -218,7 +218,18 @@ All 2026-12-10, in scoping.
   host's OS from Rust (as GOOS spells it), so it runs no `go` at all.
 - Log: relay-core writes through a `Log` the platform gives. Each upstream root is logged
   by its SHA-256 fingerprint without its subject, which would need a certificate parser.
-  The per-connection, resolver-timeout and collector-failure events are not written yet.
+  Every refused claim request is logged (an error at 5xx, else a warning); a collector
+  input it answers 404 is absent and not logged; a completion that delivered less than
+  everything is an error line.
+- The launch refusals (FORM-29) are checked by `conformance build` on the staged binary
+  (11 malformed launches, exit 2, nothing on stdout), since relay crates cannot spawn.
+- Parity: the ledger holds no payloads, so each record's hash block is not checked
+  against its chunk; each direction's body is compared by size, and by its hash block
+  when one record holds it. A response's first line is compared by its status (Go writes
+  an HTTP/1.0 status line as 1.1), the relay's own 502 blocks are left out with their
+  fields (N20), and `Date` with `Connection`. The scenario's environment type is
+  `parity/v1`. The pin of the Go relay is `[parity] buildwarden` in pins.toml, checked by
+  `check-pins`, which also holds the driver's harness lines to the conformance pins'.
 - A stop exits 1 with its reason when no completion was delivered with the ledger
   finished and acknowledged, and 0 after one, as the exit-status table says.
 
