@@ -1,6 +1,6 @@
 # Written by native/native-tick.sh (merge). One line of reason, no logs.
 machine: windows-desktop
-last_run: 2026-12-11T19:15:02Z
-outcome: merged
-reason: "merged: gate-knows-item-trunk"
-since: 2026-12-11T19:15:02Z
+last_run: 2026-12-11T19:20:02Z
+outcome: idle
+reason: "idle: no merge owed"
+since: 2026-12-11T19:20:02Z
