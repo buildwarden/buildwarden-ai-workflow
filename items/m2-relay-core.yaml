@@ -198,3 +198,7 @@ marks:
     by: cloud/20261211T000610Z
     when: 2026-12-11T00:50:17Z
     note: 'full pass at relay 264626f, specs a1b7a9b, wf a7bf7b7: 7 fix findings on relay (f1-f7), 4 notes (f8-f11)'
+leases:
+  - step: build
+    by: cloud/20261211T000610Z
+    until: 2026-12-11T02:50:39Z
