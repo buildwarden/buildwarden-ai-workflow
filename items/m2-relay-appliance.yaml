@@ -78,6 +78,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: e8728df042236c69c8924c8b844315711b38220e
       buildwarden/buildwarden-specs: 7e189d1eefab04e6d0df77bf488a9c6d117ae4df
+  - id: f2
+    class: fix
+    rule: 'design: Tests, smoke tier (Decided by Jeff)'
+    where: buildwarden/buildwarden-relay:xtask/src/conformance.rs:97
+    text: 'Jeff''s smoke set (note, Decided by Jeff; design Tests) has ''a proxied HTTP and HTTPS request through the redirect''. The two relay-guest-api cases chosen (proxiedHTTP, the TLS case) send from the build side to the relay''s own build address (relay-guest-api/cases/web.go conn: relayAddr():80/443), which the relay serves directly, so no request is delivered by the init''s PREROUTING REDIRECT rules. Trigger: delete the ''iptables -t nat -A PREROUTING ... -j REDIRECT'' loop from appliance/init (lines 209-213): the smoke tier and the qualification run stay green. CONTRIBUTING.md ''Test tiers'' (line 96) now says only ''a proxied HTTP and an HTTPS request'', dropping ''through the redirect'', and the note has no line for it. No suite has a case that sends to another address on 80/443, and adding one is a specification change (What goes to Jeff, 1), as q2 was for the claim port. Fix: the question to Jeff, e.g. (a) keep these cases, say the redirect is unproven in the note and docs, and file an idea for a guest-api case that sends to an address other than the relay''s; (b) add such a case to this item''s specs PR and to the smoke set.'
+    by: cloud/20261211T202504Z
+    found_at:
+      buildwarden/buildwarden-relay: e8728df042236c69c8924c8b844315711b38220e
+      buildwarden/buildwarden-specs: 7e189d1eefab04e6d0df77bf488a9c6d117ae4df
 marks:
   - step: design
     result: pass
