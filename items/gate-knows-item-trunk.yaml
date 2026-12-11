@@ -8,10 +8,22 @@ work:
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
     branch: feat/gate-knows-item-trunk
+    pr: 22
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/gate-knows-item-trunk
-leases:
+    pr: 182
+triggers:
+  - kind: security
+    why: the branch changes .claude/agents/build.md, DESIGN.md, LOOP.md, cmd/wf/cmd_test.go, cmd/wf/mark.go, internal/gate/gate.go, internal/gate/gate_test.go
+    by: wf
+    raised_at: 2026-12-11T18:45:07Z
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: a1b847c923f4075e813a0c8a74e1791a237eed27
+      buildwarden/buildwarden-ai-workflow: 5e3b0afea3b275237f0efa24de6caa930cae61e6
     by: cloud/20261211T183936Z
-    until: 2026-12-11T20:39:38Z
+    when: 2026-12-11T18:45:07Z
+    note: 'pushed loop 5e3b0afe (PR #22) and buildwarden a1b847c9 (PR #182); make test and make lint pass in both, buildwarden''s tier 1 from the program trunk; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
