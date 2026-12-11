@@ -73,3 +73,9 @@ Design, 2026-12-11, pair sitting:
 - Simple updates merge automatically. A check script compares the update PR's pins with
   the trunk's: a simple version increase to the pins merges once CI is green; anything
   else is flagged for Jeff's review and merge. (Design approved in the sitting with this.)
+- The update PRs are opened and merged by a GitHub App, so their CI runs unattended and
+  their merges start trunk CI; Jeff creates and installs it.
+- The scheduled update and the weekly qualification wait for `main`: GitHub fires
+  schedules only from the default branch, and the relay's default stays `main`. Until
+  the program merges there, Alpine moves by hand and a qualification run starts from a
+  `qualify` label or a release tag.

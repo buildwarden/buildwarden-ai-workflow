@@ -57,16 +57,29 @@ Settled in the sitting:
    and the iptables packages (version and sha256). Pins exist only so a release known to
    carry a critical CVE can be updated surgically. Byte-identical output is a
    nice-to-have: nothing checks it.
-9. **The Alpine update runs in GitHub Actions.** A scheduled workflow reads Alpine's
-   latest-stable release file; on a newer point release or stable branch it rewrites the
-   pins, pushes a branch, opens a PR labelled `appliance-update` with the default token,
-   and dispatches CI on it (`workflow_dispatch` runs on a token-made branch where a
-   `pull_request` event would not). A green PR waits for Jeff's merge. The loop's
-   take-over of a failed one is `loop-takes-failing-update-prs`.
+9. **The Alpine update runs in GitHub Actions, and a simple one merges itself.** A
+   weekly workflow reads Alpine's latest-stable release file; on a newer point release
+   or stable branch it rewrites the `[appliance]` pins and opens a PR labelled
+   `appliance-update`, as a GitHub App, so the PR's own CI runs unattended and its merge
+   starts trunk CI (the default token's PRs wait for a person to approve their runs, and
+   its merges start nothing). When CI on the PR ends, a second workflow runs
+   `cargo xtask appliance check-update` on the PR's whole diff against the trunk: a
+   simple version increase with CI green is merged by the App at that head; anything
+   else, or CI red, is labelled `needs-review` and waits for Jeff. A simple increase is
+   a diff in `pins.toml`'s `[appliance]` table alone, where Alpine moves to a higher
+   point release of the same stable branch, each package to a higher version, and every
+   URL changes only in those versions. A new stable branch is not simple. Because the
+   check reads the whole diff at merge time, a fix pushed onto an update PR is never
+   merged without Jeff. The loop's take-over of a red one is
+   `loop-takes-failing-update-prs`.
+   GitHub fires scheduled and `workflow_run` workflows only from the default branch, the
+   relay's `main`: both start when the program merges to `main`. Until then the pins
+   move by hand, in a PR like any other.
 10. **Test tiers.** Every PR and trunk push builds both appliances; x86_64 under KVM runs
     the smoke set (Tests), aarch64 boots and runs one claim to completion. The full
-    suites on both architectures are the qualification run, on demand, weekly and on a
-    relay pre-release or release tag, outside `ci-ok`. M2's done-when is one green
+    suites on both architectures are the qualification run, outside `ci-ok`: on a PR
+    labelled `qualify`, on a relay pre-release or release tag, and, once the workflow is
+    on `main`, weekly and on demand. M2's done-when is one green
     qualification run on both, linked in the PR. Why: relay-native already runs every
     suite in vm mode on each PR; the appliance adds the kernel, init, firewall and boot
     channel, and the arm runners emulate.
@@ -132,8 +145,24 @@ Settled in the sitting:
   smoke set's `-case` names; the full run passes none.
 - **CI**: the `appliance` job on ubuntu-24.04 (KVM granted by a udev rule) and
   ubuntu-24.04-arm builds the appliance and runs the smoke tier, inside `ci-ok`. A
-  `qualification.yml` runs the full suites on both, with a timeout sized from a measured
-  run. `appliance-update.yml` is Decision 9.
+  `qualification.yml` runs the full suites on both (Decision 10's triggers), with a
+  timeout sized from a measured run.
+- **The update** (Decision 9): `appliance-update.yml` (schedule, `workflow_dispatch`)
+  takes an App token from `actions/create-github-app-token`, with the App's id and key
+  in the relay's Actions secrets `APPLIANCE_UPDATE_APP_ID` and
+  `APPLIANCE_UPDATE_APP_KEY`. It runs `cargo xtask appliance update` (fetch the release
+  file, rewrite the pins, check each new sha256 by download), then pushes
+  `appliance-update/<version>` from the trunk and opens the PR; an open update PR that
+  is behind the trunk is brought up to date through the REST update-branch call, never
+  a force-push. `appliance-merge.yml` (`workflow_run` on `ci` completing, for
+  `appliance-update/*` heads only) runs `check-update` and either merges with the
+  ruleset's merge method at the checked head SHA or labels `needs-review`. Neither
+  workflow checks out or runs the PR's code with the App token: `check-update` runs
+  from the trunk's checkout and reads the PR's diff through the API.
+- **Jeff's setup, once, when the program reaches `main`**: create the App (contents and
+  pull requests write, on the relay only), install it, add the two secrets and the
+  labels `appliance-update`, `needs-review` and `qualify`. The workflows refuse, naming
+  what is missing, until then.
 - **INTERIM** moves to the specs PR's head; the conformance modules pin it.
 - **Docs**: README and docs/running.md gain "The appliance" (boot keys, NICs, firewall,
   console, exit); CONTRIBUTING the build and the tiers.
@@ -151,7 +180,10 @@ Settled in the sitting:
   `initrd`, `memory_mib`, `append`, `ready`, each required, with no default;
   `[relay] pre_claim_address` (default true, today's behaviour). Refusals name the key.
 - **Harness flag**: `run -case <name>`, repeatable.
-- **xtask**: `cargo xtask appliance build`; `cargo xtask conformance run -smoke`.
+- **xtask**: `cargo xtask appliance build`, `update` and `check-update`;
+  `cargo xtask conformance run -smoke`.
+- **On GitHub**: update PRs labelled `appliance-update`, simple ones merged by the App,
+  others labelled `needs-review`; a `qualify` label starts a qualification run.
 
 ## Defaults and fallbacks
 
@@ -168,8 +200,13 @@ Settled in the sitting:
 - **No respawn**: a relay that exits is not claimable again; the VM powers off.
 - **The claim token** is on the kernel command line, as Go's: visible in the host's
   process list and the guest's /proc/cmdline. BOOT-06 allows it.
-- **Supply chain**: every download is checked against its pinned sha256 before use; the
-  update PR passes CI before Jeff merges it.
+- **Supply chain**: every download is checked against its pinned sha256 before use. An
+  update merges without Jeff only when its whole diff is a version increase within one
+  Alpine stable branch and CI is green; the merge names the head SHA it checked, so a
+  later push cannot ride along.
+- **The App's key** is reachable only by the two update workflows, which run from the
+  default branch and never execute PR code; the App can write to the relay alone.
+  `pins.toml` and `.github/` stay security-trigger paths.
 - **The launcher** needs root for taps and bridges, as oci does, and runs qemu in the
   relay namespace only.
 
@@ -185,5 +222,7 @@ Settled in the sitting:
   after each.
 - **Qualification** (relay CI): the five relay suites in full on both architectures; one
   green run, linked in the PR, is M2's done-when.
-- **Update workflow**: a dry run in CI against a fixed release file, checking the
-  rewritten pins.
+- **The update**: xtask unit tests with fixture release files and pin tables for
+  `update` (rewrites) and `check-update` (a point release passes; a new stable branch, a
+  lower version, a changed host, a changed sha256 with no version change, a second
+  changed file each fail with their reason).
