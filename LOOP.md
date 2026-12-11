@@ -285,7 +285,8 @@ same change, the trunk merged in, and a draft PR to the entry's trunk.
 
 `wf mark ITEM build pass` runs the profile's gates itself at the pushed heads
 (the fast gate, and the platform gate for each other system whose build-tagged
-files changed) and records each PR. A repository with no profile has no gates;
+files changed), each command told the entry's trunk in `WF_TRUNK`, and
+records each PR. A repository with no profile has no gates;
 the mark says so. A builder's report that the gates pass is not a mark.
 
 ## Native validation

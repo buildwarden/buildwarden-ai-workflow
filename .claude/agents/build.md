@@ -65,8 +65,8 @@ In this order:
    the change to it.
 6. **Gates.** Run the commands of the repository's profile (`fast_gate`; the
    platform gate's command with `GOOS` set for each other system whose
-   build-tagged files you touched) until they pass. A repository with no
-   profile has none: say so in your return.
+   build-tagged files you touched), each with `WF_TRUNK=<trunk>` as `wf`
+   runs them, until they pass. A repository with no profile has none: say so in your return.
 7. **Push** the branch at each green checkpoint. For an entry with no PR, open
    a draft over REST (a cloud session refuses `gh pr`): `gh api
    repos/<owner>/<name>/pulls -f title="<the item's title>" -f head=<branch>

@@ -1,6 +1,7 @@
 package gate
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -40,6 +41,18 @@ func TestTaggedFor(t *testing.T) {
 	}
 }
 
+// helperEnv makes this test binary a gate command instead of a test run:
+// TestMain prints the GOOS and the trunk it was started with and exits.
+const helperEnv = "WF_GATE_TEST_HELPER"
+
+func TestMain(m *testing.M) {
+	if os.Getenv(helperEnv) != "" {
+		fmt.Printf("GOOS=%s %s=%s\n", os.Getenv("GOOS"), TrunkEnv, os.Getenv(TrunkEnv))
+		os.Exit(0)
+	}
+	os.Exit(m.Run())
+}
+
 func write(t *testing.T, dir, name, text string) {
 	t.Helper()
 	file := filepath.Join(dir, filepath.FromSlash(name))
@@ -52,18 +65,27 @@ func write(t *testing.T, dir, name, text string) {
 }
 
 // TestFast: each fast_gate command runs in the checkout, in order, all of
-// them whatever fails; a result carries the command's words, whether it
-// exited 0 and its output.
+// them whatever fails, and is told the item's trunk; a result carries the
+// command's words after its environment, whether it exited 0 and its output.
 func TestFast(t *testing.T) {
 	dir := t.TempDir()
 	write(t, dir, "go.mod", "module example.test/m\n\ngo 1.24\n")
 	p := &profile.Profile{FastGate: [][]string{
-		{"go", "list", "-m"}, {"go", "no-such-command"}, {"no-such-binary-wf"}, {}}}
-	got := Fast(dir, p)
-	if len(got) != 4 {
-		t.Fatalf("%d results, want 4: %+v", len(got), got)
+		{"go", "list", "-m"}, {"go", "no-such-command"}, {"no-such-binary-wf"}, {},
+		{os.Args[0]}}}
+	t.Setenv(helperEnv, "1")
+	// A value the caller's environment holds does not reach a gate.
+	t.Setenv(TrunkEnv, "stale")
+	t.Setenv("GOOS", "")
+	got := Fast(dir, "program/x", p)
+	if len(got) != 5 {
+		t.Fatalf("%d results, want 5: %+v", len(got), got)
 	}
-	if !got[0].OK || got[0].Name != "go list -m" || got[0].Output != "example.test/m" {
+	if !got[4].OK || got[4].Name != "WF_TRUNK=program/x "+os.Args[0] ||
+		got[4].Output != "GOOS= WF_TRUNK=program/x" {
+		t.Errorf("a command is told the trunk: %+v", got[4])
+	}
+	if !got[0].OK || got[0].Name != "WF_TRUNK=program/x go list -m" || got[0].Output != "example.test/m" {
 		t.Errorf("a passing command run in dir: %+v", got[0])
 	}
 	if got[1].OK || !strings.Contains(got[1].Output, "no-such-command") {
@@ -75,7 +97,7 @@ func TestFast(t *testing.T) {
 	if got[3].OK || !strings.Contains(got[3].Output, "empty command") {
 		t.Errorf("an empty command: %+v", got[3])
 	}
-	if out := Fast(dir, &profile.Profile{}); out != nil {
+	if out := Fast(dir, "main", &profile.Profile{}); out != nil {
 		t.Errorf("no fast gate: %+v", out)
 	}
 }
@@ -92,21 +114,23 @@ func TestOutputTail(t *testing.T) {
 	}
 }
 
-// TestPlatform: the platform gate's command runs with GOOS set, once for
+// TestPlatform: the platform gate's command runs with GOOS and the item's
+// trunk set, once for
 // each listed system a changed Go file is build-tagged for, and for no
 // other; a changed file that is gone was deleted and counts for nothing.
 func TestPlatform(t *testing.T) {
 	dir := t.TempDir()
 	// Two systems no test host is.
 	g := profile.PlatformGate{GOOS: []string{"plan9", "solaris"},
-		Command: []string{"go", "env", "GOOS"}}
+		Command: []string{os.Args[0]}}
+	t.Setenv(helperEnv, "1")
 	write(t, dir, "pkg/plain.go", "package pkg\n")
 	write(t, dir, "pkg/slots_plan9.go", "package pkg\n")
 	write(t, dir, "pkg/both.go", "//go:build plan9 || solaris\n\npackage pkg\n")
 
 	names := func(changed ...string) []string {
 		t.Helper()
-		rs, err := Platform(dir, g, changed)
+		rs, err := Platform(dir, "program/x", g, changed)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -122,18 +146,20 @@ func TestPlatform(t *testing.T) {
 	if got := names("spec.md", "pkg/plain.go"); got != nil {
 		t.Errorf("no build-tagged file changed: %v", got)
 	}
-	want := []string{"GOOS=plan9 go env GOOS: plan9"}
+	want := []string{"WF_TRUNK=program/x GOOS=plan9 " + os.Args[0] +
+		": GOOS=plan9 WF_TRUNK=program/x"}
 	if got := names("pkg/plain.go", "pkg/slots_plan9.go"); !reflect.DeepEqual(got, want) {
 		t.Errorf("a plan9 file changed: %v, want %v", got, want)
 	}
-	want = append(want, "GOOS=solaris go env GOOS: solaris")
+	want = append(want,
+		"WF_TRUNK=program/x GOOS=solaris "+os.Args[0]+": GOOS=solaris WF_TRUNK=program/x")
 	if got := names("pkg/both.go"); !reflect.DeepEqual(got, want) {
 		t.Errorf("a file tagged for both changed: %v, want %v", got, want)
 	}
 	if got := names("pkg/gone_solaris.go"); got != nil {
 		t.Errorf("a deleted tagged file: %v", got)
 	}
-	if rs, err := Platform(dir, profile.PlatformGate{}, []string{"pkg/both.go"}); rs != nil ||
+	if rs, err := Platform(dir, "main", profile.PlatformGate{}, []string{"pkg/both.go"}); rs != nil ||
 		err != nil {
 		t.Errorf("no platform gate: %v, %v", rs, err)
 	}

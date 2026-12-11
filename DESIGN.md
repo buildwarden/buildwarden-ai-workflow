@@ -244,7 +244,9 @@ triggers:                     # the paths whose change requires Jeff's final des
 ```
 
 A path entry ending in `/` matches everything under it; any other matches that file. An unknown
-key is refused.
+key is refused. Every gate command, fast or platform, runs with `WF_TRUNK` set to the name of the
+trunk its item's work entry targets (`program/componentization`, say), so a gate that measures a
+diff can measure it from the base the pull request has. `wf` says which trunk and nothing more.
 
 ## Where things live, and how a session starts
 

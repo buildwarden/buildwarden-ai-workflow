@@ -381,8 +381,8 @@ func (m *marking) gates(k item.Work) (failed []string, err error) {
 		return nil, err
 	}
 	dir := repo.Worktree(m.e.scratch, k.Repository, m.it.Name)
-	results := gate.Fast(dir, p)
-	platform, err := gate.Platform(dir, p.PlatformGate, changed)
+	results := gate.Fast(dir, k.Trunk, p)
+	platform, err := gate.Platform(dir, k.Trunk, p.PlatformGate, changed)
 	if err != nil {
 		return nil, err
 	}

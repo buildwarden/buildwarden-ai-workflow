@@ -94,6 +94,29 @@ func (f *fixture) built(name, trunk string, paths ...string) string {
 	return head
 }
 
+// TestGateToldTrunk: the build mark runs each gate with the trunk of the
+// item's work entry in WF_TRUNK, and a gate that fails is named with it.
+func TestGateToldTrunk(t *testing.T) {
+	f := newFixture(t)
+	seed := filepath.Join(f.root, "seed")
+	git(t, seed, "checkout", "-q", "-b", "program/x")
+	write(t, strings.Replace(profileText, "[[git, --version]]",
+		"[[git, --version], [git, no-such-command]]", 1), seed, "loop-profile.yaml")
+	git(t, seed, "commit", "-q", "-am", "a gate that fails")
+	git(t, seed, "push", "-q", filepath.Join(f.root, "remote", "o", "r.git"), "program/x")
+
+	f.file("p", "-title", "T", "-kind", "fix", "-problem", "P", "-repository",
+		"o/r@program/x")
+	f.take("cloud/b", "p", "build")
+	f.push("p", "program/x", "README.md")
+	f.github.open("p", "program/x")
+	out := f.exits(1, "o/r: WF_TRUNK=program/x git no-such-command failed:", "mark", "p",
+		"build", "pass", "-worker", "cloud/b")
+	if strings.Contains(out, "git --version failed") {
+		t.Errorf("the gate that passes is reported too:\n%s", out)
+	}
+}
+
 // TestFindings: a fix finding fails the review and reopens build; build
 // passes only once it is closed, at commits pushed since; accepting one is
 // Jeff's.

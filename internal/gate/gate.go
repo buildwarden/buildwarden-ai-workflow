@@ -1,7 +1,8 @@
 // Package gate runs a profile's gates in a checkout: the fast gate's
 // commands, and the platform gate for each other system whose build-tagged
 // Go files a change touches (DESIGN.md, "Configuration"). wf mark build runs
-// them, so a gate is never left to the agent that made the change.
+// them, so a gate is never left to the agent that made the change. Every
+// command is told the trunk its item targets, in TrunkEnv.
 package gate
 
 import (
@@ -20,6 +21,12 @@ import (
 	"github.com/buildwarden/buildwarden-ai-workflow/internal/profile"
 )
 
+// TrunkEnv is the environment variable every gate command is run with: the
+// name of the trunk the item's work entry targets, as config.yaml has it.
+// It says which trunk and nothing else; what a repository's gate does with
+// it (a diff's base, say) is that repository's.
+const TrunkEnv = "WF_TRUNK"
+
 // tail is how much of a command's output a Result keeps.
 const tail = 2000
 
@@ -32,21 +39,21 @@ type Result struct {
 }
 
 // Fast runs each fast_gate command of the profile in dir, in order, all of
-// them whatever fails.
-func Fast(dir string, p *profile.Profile) []Result {
+// them whatever fails, with TrunkEnv set to trunk.
+func Fast(dir, trunk string, p *profile.Profile) []Result {
 	var out []Result
 	for _, argv := range p.FastGate {
-		out = append(out, command(dir, argv))
+		out = append(out, command(dir, argv, TrunkEnv+"="+trunk))
 	}
 	return out
 }
 
-// Platform runs the platform gate's command in dir with GOOS=<os> for each
-// listed system, the host's apart, that a changed Go file is build-tagged
+// Platform runs the platform gate's command in dir with TrunkEnv set to
+// trunk and GOOS=<os>, for each listed system, the host's apart, that a changed Go file is build-tagged
 // for. changed are paths from dir's root; one that dir no longer has was
 // deleted and counts for nothing. A system no changed file is tagged for
 // adds no result.
-func Platform(dir string, g profile.PlatformGate, changed []string) ([]Result, error) {
+func Platform(dir, trunk string, g profile.PlatformGate, changed []string) ([]Result, error) {
 	if len(g.GOOS) == 0 || len(g.Command) == 0 {
 		return nil, nil
 	}
@@ -69,7 +76,7 @@ func Platform(dir string, g profile.PlatformGate, changed []string) ([]Result, e
 	var out []Result
 	for _, goos := range g.GOOS {
 		if touched[goos] && goos != runtime.GOOS {
-			out = append(out, command(dir, g.Command, "GOOS="+goos))
+			out = append(out, command(dir, g.Command, TrunkEnv+"="+trunk, "GOOS="+goos))
 		}
 	}
 	return out, nil
