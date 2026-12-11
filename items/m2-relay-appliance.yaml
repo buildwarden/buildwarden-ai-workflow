@@ -77,6 +77,8 @@ questions:
     blocks: build
     by: cloud/20261211T202504Z
     asked_at: 2026-12-11T21:05:42Z
+    answer: '(1, f2) Defer the redirect case, as q2: the smoke set drops ''through the redirect'' for M2, and the idea claim-port-unreachable-from-build widens to cover both firewall rules (the claim port dropped from the build side, and 80, 443 and 53 to any address brought onto the relay) as specification rules with their cases. (2, f3) No silent skip: conformance run''s default covers only the targets that need no appliance; appliance targets run only when named or through -smoke, and a named target whose appliance is not built is refused with ''run cargo xtask appliance build first''.'
+    answered_at: 2026-12-11T21:47:40Z
 findings:
   - id: f1
     class: fix
