@@ -1,0 +1,12 @@
+item: driver-suite-tiers
+title: The driver suite gains a smoke tier and a qualification tier that tests every guest OS a driver lists
+kind: scoped
+priority: 43
+brief:
+  problem: 'The driver conformance suite has one size and one guest: it sends only the first guest OS a driver lists, its build script is POSIX sh so it cannot run a Windows guest at all, it cannot tell which guest actually ran, and nothing makes a driver prove every guest it lists before a release. Jeff wants the relay''s two tiers for drivers (2026-12-11): cheap smoke tests on pull requests, limited to the driver''s most common guest with only a rudimentary check that each other listed guest is in the right shape, and an exhaustive qualification run before a release that tests the driver against every guest OS it states it supports.'
+work:
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/driver-suite-tiers
+hosts:
+  - macos-vz
