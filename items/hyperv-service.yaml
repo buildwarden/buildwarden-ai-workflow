@@ -24,6 +24,7 @@ work:
   - repository: buildwarden/buildwarden-driver-hyperv
     trunk: program/componentization
     branch: feat/hyperv-service
+    pr: 1
 hosts:
   - windows-hyperv
 triggers:
@@ -51,7 +52,10 @@ marks:
     result: pass
     by: jeff
     when: 2026-12-12T06:05:23Z
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: dbe43ee0a2e786cb1cc7471a94161e3473d27319
     by: cloud/20261212T021125Z
-    until: 2026-12-12T08:06:01Z
+    when: 2026-12-12T06:42:06Z
+    note: 'pushed dbe43ee0 (PR #1): the service, its specification, the repository''s profile, CI and documents; the repository has no profile in config.yaml yet, so wf ran no gate: by hand make lint (also GOOS=windows), make test and make build pass on Linux; CI green at that head including test (windows-2025); the Windows tests ran only in CI and none of the 13 native cases has run; config.yaml names no profile for buildwarden/buildwarden-driver-hyperv, so no gate runs there and no changed path raises a design review'
