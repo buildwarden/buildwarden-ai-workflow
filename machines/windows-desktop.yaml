@@ -1,6 +1,6 @@
 # Written by native/native-tick.sh (session). One line of reason, no logs.
 machine: windows-desktop
-last_run: 2026-12-11T00:10:02Z
+last_run: 2026-12-12T00:10:02Z
 outcome: idle
 reason: "idle: nothing is owed to windows-desktop's hosts (windows-hyperv, container-any, linux-kvm, windows-any)"
 since: 2026-12-02T06:10:01Z
