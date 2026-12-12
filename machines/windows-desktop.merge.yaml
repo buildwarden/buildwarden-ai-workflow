@@ -1,6 +1,6 @@
 # Written by native/native-tick.sh (merge). One line of reason, no logs.
 machine: windows-desktop
-last_run: 2026-12-12T03:35:02Z
-outcome: waiting
-reason: "waiting: firecracker-busybox-pin waits for CI on buildwarden/buildwarden#184"
-since: 2026-12-12T03:35:02Z
+last_run: 2026-12-12T03:40:02Z
+outcome: merged
+reason: "merged: firecracker-busybox-pin"
+since: 2026-12-12T03:40:02Z
