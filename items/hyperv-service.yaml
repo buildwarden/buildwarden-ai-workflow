@@ -150,3 +150,7 @@ marks:
     by: cloud/20261212T021125Z
     when: 2026-12-12T07:01:10Z
     note: 'pushed ca980e14 (PR #1): f1 to f5 fixed and closed, each with a test; f7 left for the native round; no profile in config.yaml yet, so wf ran no gate: by hand make lint (also GOOS=windows), make test, make build pass on Linux; CI green on all six checks at that head; no native case has run; config.yaml names no profile for buildwarden/buildwarden-driver-hyperv, so no gate runs there and no changed path raises a design review'
+leases:
+  - step: review
+    by: cloud/20261212T021125Z
+    until: 2026-12-12T09:01:17Z
