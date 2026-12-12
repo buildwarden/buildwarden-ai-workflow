@@ -55,6 +55,14 @@ findings:
     by: cloud/20261212T021125Z
     found_at:
       buildwarden/buildwarden: 18bd36ff54f46c8ace07cc5049d559d17d109655
+  - id: f2
+    class: note
+    rule: design
+    where: buildwarden/buildwarden:conformance/driver/guests.go:117
+    text: 'The refusal of --exit-script with more than one guest (decision 6) is decided by the file''s content, not by the flag being given: --exit-script naming an empty file with two guests selected is not refused. Nothing wrong follows, since an empty script is treated as none given, on the trunk as here, and each guest then gets the suite''s own exited script or its windows failure; noted only because the design''s sentence is about the flag.'
+    by: cloud/20261212T021125Z
+    found_at:
+      buildwarden/buildwarden: 18bd36ff54f46c8ace07cc5049d559d17d109655
 marks:
   - step: design
     result: pass
