@@ -68,6 +68,14 @@ findings:
     by: cloud/20261212T021125Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: dbe43ee0a2e786cb1cc7471a94161e3473d27319
+  - id: f4
+    class: fix
+    rule: 'What goes to Jeff (2): a flag or an exit code other than as the design gives it'
+    where: buildwarden/buildwarden-driver-hyperv:cmd/warden-hyperv-service/main.go:64
+    text: 'The design (decision 29, ''What a user sees'') gives the commands install, uninstall, run, request, version and --help, ''and exit 2 with the usage for anything else'', and request''s flags as ''--build-id <id>'' and ''--network <name>''. The binary also takes ''help'' and ''-h'' (exit 0, usage on standard output; main.go:64) and the spelling ''--build-id=<id>'' / ''--network=<name>'' (main.go:130). None is in the design, docs/service.md, the usage text, the note or a test. Trigger: ''warden-hyperv-service.exe help'' or ''-h'' exits 0 where the design says exit 2; ''request ensure_network --build-id=k3v9x2ab'' is sent where the design''s form makes it a usage error. Suggested fix: remove the three spellings, or ask Jeff and then document and test them (UX-01).'
+    by: cloud/20261212T021125Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: dbe43ee0a2e786cb1cc7471a94161e3473d27319
 marks:
   - step: design
     result: pass
