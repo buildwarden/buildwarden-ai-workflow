@@ -60,6 +60,14 @@ findings:
     by: cloud/20261212T021125Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: dbe43ee0a2e786cb1cc7471a94161e3473d27319
+  - id: f3
+    class: fix
+    rule: 'security: design decision 30, install step 4; GLOBAL-06'
+    where: buildwarden/buildwarden-driver-hyperv:internal/service/install/system_windows.go:152
+    text: 'install writes its copy before it has read anything back about where it writes: CopySelf uses os.WriteFile, which opens whatever is at <Program Files>\BuildWarden\warden-hyperv-service.exe and truncates it, following a link, and only afterwards does Exposure read the directory and the file. Step 4''s promise is that install refuses a directory or file that someone other than LocalSystem, Administrators or TrustedInstaller can change, or that is a link, having removed only its own copy; here the elevated process has already written the image through the path by then. Trigger: a BuildWarden directory that already exists under Program Files with an entry that lets another principal write (the case step 4 exists to refuse) and holds a link at warden-hyperv-service.exe; install reports ''is a link'' and removes the link, after the link''s target was overwritten with the service''s image. What the code must do: read the directory back (no link, only the three principals can change it) before it writes into it, and create the copy as a new file that does not follow a link (remove what is there, then create-new), then read both back as now. The design gives the order copy, then read back, so if the builder reads this as a change to the design''s security text it is a question for Jeff, with these as the options.'
+    by: cloud/20261212T021125Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: dbe43ee0a2e786cb1cc7471a94161e3473d27319
 marks:
   - step: design
     result: pass
