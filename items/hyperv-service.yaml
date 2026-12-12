@@ -43,6 +43,15 @@ triggers:
     by: jeff
     raised_at: 2026-12-12T06:05:21Z
     reviewed_at: 2026-12-12T06:05:23Z
+findings:
+  - id: f1
+    class: fix
+    rule: 'design: decision 15 (rollback); HVS-24'
+    where: buildwarden/buildwarden-driver-hyperv:internal/service/operations.go:387
+    text: 'When the rollback''s own 30 seconds end part-way, the things it has not yet reached are neither removed nor named: the two later stages are skipped by ''ctx.Err() == nil'' without a call to left(). HVS-24 says the response MUST name in message anything the request created that remains. Trigger: ensure_network on a host with no NAT fails or times out after it created the build switch and the service''s switch, and the rollback''s removal of the service''s switch (or of the NAT) is still running when the rollback''s limit ends; the response then says ''still on the host: the switch buildwarden-hyperv-service-nat'' while warden-<build ID>, which this request created, is also still there and is not named (reproduced against the in-memory host with CreateNAT and RemoveSwitch both blocked; TestOperationTimesOut reaches this state and checks only the message''s prefix). Suggested fix: when the rollback''s time ends, name every thing the request began or created that has not been read as gone, with its removing command, and add a test that checks the whole list.'
+    by: cloud/20261212T021125Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: dbe43ee0a2e786cb1cc7471a94161e3473d27319
 marks:
   - step: design
     result: pass
