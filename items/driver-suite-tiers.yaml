@@ -100,3 +100,7 @@ marks:
     by: host:macos-vz/macbook.attended-20261212T055721Z
     when: 2026-12-12T06:02:17Z
     note: 'all five macos-vz cases pass at 18bd36ff: describe lists darwin; smoke and qualification exit 0, guest darwin: pass; unsigned copy not run, exit 3; vz builds with and without --guest-os darwin verify, linux and windows refused; evidence/driver-suite-tiers/macos-vz-18bd36ff54f4.md'
+leases:
+  - step: publish
+    by: cloud/20261212T021125Z
+    until: 2026-12-12T08:05:45Z
