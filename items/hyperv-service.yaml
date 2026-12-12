@@ -92,6 +92,14 @@ findings:
     by: cloud/20261212T021125Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: dbe43ee0a2e786cb1cc7471a94161e3473d27319
+  - id: f7
+    class: note
+    rule: 'design: decision 18; GLOBAL-11'
+    where: buildwarden/buildwarden-driver-hyperv:internal/service/powershell.go:95
+    text: 'scriptHostAddresses calls Get-NetIPAddress with -ErrorAction SilentlyContinue, the one place a host script sets aside stop-on-error. A failure of that read therefore reads as ''no address'', and the request is refused with nat_unusable and a fix that tells the user to remove or remake the NAT, where a failed read is host_failed elsewhere. It refuses and changes nothing, so it fails closed; no trigger could be shown without a Windows host (the cmdlet''s error for an interface with no IPv4 address is presumably why it is there). For the native round (N4, N13) or the builder: tell ''no address'' from a failed read, or say in a comment why not.'
+    by: cloud/20261212T021125Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: dbe43ee0a2e786cb1cc7471a94161e3473d27319
 marks:
   - step: design
     result: pass
