@@ -93,3 +93,7 @@ marks:
     by: cloud/20261212T021125Z
     when: 2026-12-12T03:48:45Z
     note: 'full pass at 18bd36ff: no fix finding; two notes (f1 an unknown --tier value runs nothing and exits 0, as on the trunk; f2 --exit-script with several guests is refused by the file''s content, not by the flag)'
+leases:
+  - step: validate/macos-vz
+    by: host:macos-vz/macbook.attended-20261212T055721Z
+    until: 2026-12-13T01:57:32Z
