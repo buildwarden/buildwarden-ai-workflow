@@ -1,0 +1,4 @@
+item: firecracker-busybox-pin
+title: 'The tier2 workflow fails building firecracker''s boot assets: Alpine 3.21 no longer has busybox-static-1.37.0-r14.apk, so BUSYBOX_VERSION and BUSYBOX_SHA256 in tools/firecracker-vm/build-initramfs.sh need the current busybox-static (seen on PR 183, run 48919356580)'
+priority: 45
+blocks: driver-suite-tiers
