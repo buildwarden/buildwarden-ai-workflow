@@ -22,6 +22,7 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/driver-suite-tiers
+    pr: 183
 hosts:
   - macos-vz
 triggers:
@@ -54,7 +55,10 @@ marks:
     result: pass
     by: jeff
     when: 2026-12-12T02:11:23Z
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 49f8be366a607fcf60783e78faecef2f7da80a54
     by: cloud/20261212T021125Z
-    until: 2026-12-12T04:11:34Z
+    when: 2026-12-12T02:39:24Z
+    note: 'pushed 49f8be36 (PR #183); make test and make lint pass, lint also with GOOS=linux, darwin and windows (golangci-lint v2.15.0, the version CI pins); CI green except tier2, which fails on the Alpine busybox pin the item does not touch (idea firecracker-busybox-pin, blocks this item); integration job: smoke 1 min 37 s, qualification 3 min 32 s, about 9 of its 45 minutes'
