@@ -43,6 +43,15 @@ triggers:
     by: jeff
     raised_at: 2026-12-12T06:05:21Z
     reviewed_at: 2026-12-12T06:05:23Z
+questions:
+  - id: q1
+    text: 'f10: the second build run changed two texts of the design you reviewed without an answer of yours. (a) HVS-24 (specs/hyperv-service/v3.md, branch commit 4737c18) and decision 15 gained one sentence: when the rollback''s own 30 seconds end first, message names everything the request began or created that the rollback has not read as gone, what it did not reach included (the f1 fix; the design said only that message names anything of it that remains). (b) Decision 30''s install steps 2 to 4 now read: the directory''s owner and DACL are read back before anything is written into it, and a refused directory is left with nothing written; the copy is created as a new file, removing what is at its path first and not following a link; then directory and copy are read back again (the f3 fix; the design gave the order copy, then read back). The code, docs/service.md and the note already carry both. What depends on the answer: whether the spec and design keep these sentences or return to the text you passed, with the departures listed in the note only. Do you accept HVS-24''s new sentence and decision 30''s new install order as now written?'
+    options:
+      - 'Accept both as written: the spec and the design keep the new text (recommended: they describe what the code does, and the new order is the safer one)'
+      - Restore the design's and HVS-24's text as you passed it, and keep both departures as lines in the note under Decided without Jeff
+    blocks: build
+    by: cloud/20261212T105605Z
+    asked_at: 2026-12-12T10:56:55Z
 findings:
   - id: f1
     class: fix
