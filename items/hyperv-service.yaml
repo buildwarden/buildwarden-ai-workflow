@@ -143,7 +143,10 @@ marks:
     by: cloud/20261212T021125Z
     when: 2026-12-12T06:50:58Z
     note: 'full pass at dbe43ee0: five fix findings (f1 rollback timeout leaves and does not name later creations; f2 Serve does not return when Accept fails; f3 install writes its copy before checking the directory; f4 undocumented help spellings and --flag=value; f5 the note''s What and why), two notes (f6 stale note line 168, f7 a silenced address read)'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: ca980e14b60f6f88fcad43eda977bb436ce96d68
     by: cloud/20261212T021125Z
-    until: 2026-12-12T08:51:31Z
+    when: 2026-12-12T07:01:10Z
+    note: 'pushed ca980e14 (PR #1): f1 to f5 fixed and closed, each with a test; f7 left for the native round; no profile in config.yaml yet, so wf ran no gate: by hand make lint (also GOOS=windows), make test, make build pass on Linux; CI green on all six checks at that head; no native case has run; config.yaml names no profile for buildwarden/buildwarden-driver-hyperv, so no gate runs there and no changed path raises a design review'
