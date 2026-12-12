@@ -136,6 +136,14 @@ findings:
     by: cloud/20261212T021125Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: ca980e14b60f6f88fcad43eda977bb436ce96d68
+  - id: f10
+    class: fix
+    rule: What goes to Jeff (1) a file under a specification path, (4) a security bound; Questions (a marked design changes by an answer)
+    where: buildwarden/buildwarden-ai-workflow:items/hyperv-service.design.md:362
+    text: 'The second build run changed three texts without an answer of Jeff''s: one sentence added to HVS-24 in specs/hyperv-service/v3.md:279 (what message names when the rollback''s 30 seconds end first), the matching sentence added to decision 15 of the design, and decision 30''s install steps 2 to 4 rewritten (the directory read back before anything is written, the copy created as a new file after what is at its path is removed, a refused directory left with nothing written). The design is marked and Jeff passed its review on the security and surface triggers; LOOP.md has a marked design''s decision change by an answer, and a builder''s departure listed in the note with the design''s text left as it was. f3 said that if the fix read as a change to the design''s security text it was a question for Jeff; the builder judged that it was not and edited the text. Trigger: queue commit 65eb80d and branch commit 4737c18; the design Jeff reviewed now reads as if he had passed this order and this sentence. The content agrees with the code, docs/service.md and the note''s lines, and nothing in it was found wrong: the fix is the question, not the code. Ask Jeff whether he accepts (a) HVS-24''s new sentence and (b) install''s order as decision 30 now gives it, with the options: accept both as written; or restore the design''s text and keep the departures as note lines only.'
+    by: cloud/20261212T021125Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: ca980e14b60f6f88fcad43eda977bb436ce96d68
 marks:
   - step: design
     result: pass
