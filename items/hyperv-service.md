@@ -260,5 +260,9 @@ design's text:
   messages. Why: the user is told what uninstall will remove.
 - A percent sign in logged text becomes U+FF05. Why: the event log expands
   `%1` and `%%n` sequences in an entry's strings.
-- CI installs golangci-lint v2.16.0 (the relay's older pin does not load a
-  go 1.26.3 module); the release is made with `gh release create`.
+- CI installs golangci-lint v2.16.0, the version the lint was run with
+  before each push; the release is made with `gh release create`.
+- The Windows tests listen with the service's descriptor and one entry more,
+  for the user the test runs as, and `.gitattributes` checks text out with
+  LF. Why: the descriptor lets LocalSystem alone create the pipe's further
+  instances, and the specification's test reads its examples byte for byte.
