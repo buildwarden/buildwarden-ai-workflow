@@ -120,6 +120,14 @@ findings:
     by: cloud/20261212T021125Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: dbe43ee0a2e786cb1cc7471a94161e3473d27319
+  - id: f8
+    class: fix
+    rule: 'design: decision 30, install step 3 (it copies the running image); GLOBAL-11'
+    where: buildwarden/buildwarden-driver-hyperv:internal/service/install/system_windows.go:162
+    text: 'The f3 change makes openFile add FILE_FLAG_OPEN_REPARSE_POINT for every open, and CopySelf now reads the running image through it (readFile(exe)), where before the delta the source was opened without that flag. The flag is what the creation of the copy and the read-back of the copy need; on the source it opens a link itself, whose data is empty. Trigger: install started through a symbolic link to the binary (os.Executable gives the path the process was started by and resolves no link): the image is read as zero bytes, an empty warden-hyperv-service.exe is created under Program Files, the two SHA-256 values are equal (both of nothing), both read-backs pass, the empty file is registered, and install ends at ''did not reach Running'', where the same command worked before this delta. Read from the code and from how Windows opens a link with this flag; not run, there is no Windows host here, and TestCopySelfWritesThroughNoLink does not start the test binary through a link. Suggested fix: open the source as before the delta (without the flag), keeping the flag for the creation and the read-back of the copy, or refuse a running image that is a link by name; add a Windows test that reads a file through a link to it and gets the file''s bytes.'
+    by: cloud/20261212T021125Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: ca980e14b60f6f88fcad43eda977bb436ce96d68
 marks:
   - step: design
     result: pass
