@@ -93,7 +93,10 @@ marks:
     by: cloud/20261212T021125Z
     when: 2026-12-12T03:48:45Z
     note: 'full pass at 18bd36ff: no fix finding; two notes (f1 an unknown --tier value runs nothing and exits 0, as on the trunk; f2 --exit-script with several guests is refused by the file''s content, not by the flag)'
-leases:
   - step: validate/macos-vz
+    result: pass
+    at:
+      buildwarden/buildwarden: 18bd36ff54f46c8ace07cc5049d559d17d109655
     by: host:macos-vz/macbook.attended-20261212T055721Z
-    until: 2026-12-13T01:57:32Z
+    when: 2026-12-12T06:02:17Z
+    note: 'all five macos-vz cases pass at 18bd36ff: describe lists darwin; smoke and qualification exit 0, guest darwin: pass; unsigned copy not run, exit 3; vz builds with and without --guest-os darwin verify, linux and windows refused; evidence/driver-suite-tiers/macos-vz-18bd36ff54f4.md'
