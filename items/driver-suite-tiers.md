@@ -85,3 +85,17 @@ All 2026-12-11.
 - TEST-05's paragraph in `docs/development/testing.md` is edited to name the
   two tiers of a run.
 - The `macos-vz` cases are unattended, with no `sudo`.
+- In the build: a guest not run prints its probe as a `skip` line with the
+  driver's message, and no line for its other cases, so that no check has
+  failed and the exit code can be 3.
+- The verdict of a guest not run joins the driver's message and its fix with
+  "; "; the kit's refusal of an unlisted guest carries a fix line ("ask for a
+  guest the driver lists in capabilities.guest_os") beside the design's
+  message.
+- The run's line says `guest` for a smoke run of one guest and `guests`
+  otherwise, as the design's examples do; `--guest` runs guests in the listed
+  order, each once.
+- The fake's variables are `WARDEN_FAKE_SECOND_GUEST` and
+  `WARDEN_FAKE_CANNOT_RUN`.
+- The tier-1 `schema-doc` finding on `v1.md` is suppressed with a
+  `Tier1-Allow` trailer, as for DRV-79 to DRV-83: the schema does not change.
