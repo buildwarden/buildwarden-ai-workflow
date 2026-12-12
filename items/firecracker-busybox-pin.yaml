@@ -1,4 +1,11 @@
 item: firecracker-busybox-pin
 title: 'The tier2 workflow fails building firecracker''s boot assets: Alpine 3.21 no longer has busybox-static-1.37.0-r14.apk, so BUSYBOX_VERSION and BUSYBOX_SHA256 in tools/firecracker-vm/build-initramfs.sh need the current busybox-static (seen on PR 183, run 48919356580)'
+kind: fix
 priority: 45
 blocks: driver-suite-tiers
+brief:
+  problem: 'The tier2 workflow fails building firecracker''s boot assets on every pull request to the program trunk: tools/firecracker-vm/build-initramfs.sh pins busybox-static-1.37.0-r14 from Alpine 3.21, and Alpine no longer serves that file (404; only 1.37.0-r15 exists, checked 2026-12-12). The fix Jeff agreed (2026-12-12) is the two-line pin bump: BUSYBOX_VERSION becomes 1.37.0-r15 and BUSYBOX_SHA256 the checksum of that file as downloaded from Alpine''s mirror (computed at scoping from dl-cdn.alpinelinux.org: 70b3e33622ef605102f3d0d589ff8bc3aa7f7b10438348f7e78b867225f5f92c; the builder downloads it and checks this itself). It leaves alone the wider problem that an exact pin of an Alpine package goes stale whenever Alpine republishes it.'
+work:
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/firecracker-busybox-pin
