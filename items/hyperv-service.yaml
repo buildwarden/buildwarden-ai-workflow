@@ -212,7 +212,10 @@ marks:
     by: cloud/20261212T160048Z
     when: 2026-12-12T16:01:11Z
     note: 'pushed 483b193a (PR #1): f8 and f9 fixed and closed, each with a test; f10 accepted by Jeff and q1 (keep the text) applied at the head that carries it; no profile in config.yaml yet, so wf ran no gate: by hand make lint (also GOOS=windows), make test, make build pass on Linux; CI green on all six checks at that head; no native case has run; config.yaml names no profile for buildwarden/buildwarden-driver-hyperv, so no gate runs there and no changed path raises a design review'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: 483b193a2a1e9c61ec6b554936cf1f6724a4de64
     by: cloud/20261212T160048Z
-    until: 2026-12-12T18:01:18Z
+    when: 2026-12-12T16:04:41Z
+    note: 'delta pass at 483b193a: f8 and f9 really fixed (the new stop test fails against the unfixed code); no new finding; notes f6 and f7 stay open; nothing ran on Windows outside CI'
