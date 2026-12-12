@@ -212,3 +212,7 @@ marks:
     by: cloud/20261212T160048Z
     when: 2026-12-12T16:01:11Z
     note: 'pushed 483b193a (PR #1): f8 and f9 fixed and closed, each with a test; f10 accepted by Jeff and q1 (keep the text) applied at the head that carries it; no profile in config.yaml yet, so wf ran no gate: by hand make lint (also GOOS=windows), make test, make build pass on Linux; CI green on all six checks at that head; no native case has run; config.yaml names no profile for buildwarden/buildwarden-driver-hyperv, so no gate runs there and no changed path raises a design review'
+leases:
+  - step: review
+    by: cloud/20261212T160048Z
+    until: 2026-12-12T18:01:18Z
