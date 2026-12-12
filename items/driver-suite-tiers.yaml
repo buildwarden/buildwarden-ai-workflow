@@ -46,6 +46,15 @@ triggers:
     by: jeff
     raised_at: 2026-12-12T02:11:20Z
     reviewed_at: 2026-12-12T02:11:23Z
+findings:
+  - id: f1
+    class: note
+    rule: design
+    where: buildwarden/buildwarden:conformance/driver/guests.go:73
+    text: 'A --tier value that is not static, lifecycle or all is not refused: Plan returns an empty plan for it, the command runs no tier, prints nothing and exits 0, and --smoke and --guest given with it are dropped silently, where decision 6 refuses them with --tier static so that no flag is ignored. The trunk has the same behaviour for an unknown --tier (it also ran nothing and exited 0) and the diff does not cause it; the diff only adds two more flags it swallows. Not a finding to fix here: Jeff decides whether an unknown --tier becomes an exit-2 refusal.'
+    by: cloud/20261212T021125Z
+    found_at:
+      buildwarden/buildwarden: 18bd36ff54f46c8ace07cc5049d559d17d109655
 marks:
   - step: design
     result: pass
