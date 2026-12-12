@@ -15,7 +15,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| m2-relay-appliance | 5 | pr-ready | merge (machine:windows-desktop) |
 | m5-truststore-endpoints | 6 | idea |  |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
@@ -49,15 +48,16 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | vz-reap-other-builds-relay | 38 | idea |  |
 | loop-takes-failing-update-prs | 39 | idea |  |
 | hyperv-clean-cross-account | 40 | idea |  |
-| program-doc-hyperv-pilot | 41 | pr-ready | merge (jeff) |
 | claim-port-unreachable-from-build | 42 | idea |  |
-| driver-suite-tiers | 43 | working | design (cloud, leased to jeff) |
+| hyperv-service | 44 | needs-jeff | build (cloud, waits for q1) |
+| loop-attended-host-round | 45 | idea |  |
+| hyperv-service-restricted-identity | 46 | idea |  |
 
-12 items have merged (`items/done/`).
+16 items have merged (`items/done/`).
 
-## Needs Jeff, 1: only he can finish these
+## Needs Jeff, 2: past scoping, and needing a round with him
 
-- program-doc-hyperv-pilot: merge: buildwarden/buildwarden-ai-workflow#23 into main
+- hyperv-service: q1 (blocks build): f10: the second build run changed two texts of the design you reviewed without an answer of yours. (a) HVS-24 (specs/hyperv-service/v3.md, branch commit 4737c18) and decision 15 gained one sentence: when the rollback's own 30 seconds end first, message names everything the request began or created that the rollback has not read as gone, what it did not reach included (the f1 fix; the design said only that message names anything of it that remains). (b) Decision 30's install steps 2 to 4 now read: the directory's owner and DACL are read back before anything is written into it, and a refused directory is left with nothing written; the copy is created as a new file, removing what is at its path first and not following a link; then directory and copy are read back again (the f3 fix; the design gave the order copy, then read back). The code, docs/service.md and the note already carry both. What depends on the answer: whether the spec and design keep these sentences or return to the text you passed, with the departures listed in the note only. Do you accept HVS-24's new sentence and decision 30's new install order as now written?
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -104,9 +104,10 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - loop-takes-failing-update-prs: an idea to scope: The loop takes over a failing automated update PR: wf notices an open PR with the update label whose CI failed and builds on its branch, as a fix for a red trunk
 - hyperv-clean-cross-account: an idea to scope: hyperv's clean sweeps warden VMs by name and tells a live build by a lock in the current user's directory, so it cannot see another account's live build and can remove it
 - claim-port-unreachable-from-build: an idea to scope: Specification rules and conformance cases for the environment's firewall in vm and container modes, so the appliance's rules are machine-checked: the claim port unreachable from the build side, and the build side's TCP 80 and 443 and DNS on 53, to any address, brought onto the relay
+- loop-attended-host-round: an idea to scope: A native host round that needs Jeff at the machine: today an unattended session takes the step, gives it back, and only a second release raises a question
+- hyperv-service-restricted-identity: an idea to scope: The Hyper-V service runs under a restricted service identity with reduced privileges, instead of LocalSystem with all of them
 
 ## Notes
 
-- the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
-- config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
-- the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
+- hyperv-service: validate/windows-hyperv: buildwarden/buildwarden-driver-hyperv lists no native.unaffected.windows-hyperv, so every change of its branch re-runs the host
+- config.yaml names no profile for buildwarden/buildwarden-driver-hyperv, so no gate runs there and no changed path raises a design review
