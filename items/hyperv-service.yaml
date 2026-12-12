@@ -1,0 +1,12 @@
+item: hyperv-service
+title: The Hyper-V privileged service becomes its own binary in the driver's repository, with an interface that takes a build ID and derives every name itself
+kind: scoped
+priority: 44
+brief:
+  problem: 'The Hyper-V driver runs unprivileged and needs a privileged helper to create and remove its per-build network. Today that helper is part of warden.exe, it trusts the names it is sent, and it has no home once the driver leaves buildwarden/buildwarden. Jeff decided (2026-12-11) that the service is its own scope ahead of the driver''s conversion: its own package and its own binary in buildwarden/buildwarden-driver-hyperv, with its interface settled at a new protocol version in which the service takes a validated build ID and derives every name itself, released on its own version line. It is tightly scoped to what the driver cannot do unprivileged, so it should change rarely once the interface is settled.'
+work:
+  - repository: buildwarden/buildwarden-driver-hyperv
+    trunk: program/componentization
+    branch: feat/hyperv-service
+hosts:
+  - windows-hyperv
