@@ -66,6 +66,12 @@ interface that has to be re-examined whenever the driver changes.
   - The ideas `loop-attended-host-round` and
     `hyperv-service-restricted-identity` are saved.
 
+- 2026-12-12: accepted the design and specification text as changed after
+  the first review (f10): decision 30's install order (read the directory,
+  create the copy as a new file that follows no link, read both back) and
+  the sentence in decision 15 and HVS-24 (a rollback out of time names
+  everything not read as gone).
+
 ## Decided without Jeff
 
 Shown to Jeff in the sitting and not objected to: this item makes no release,
