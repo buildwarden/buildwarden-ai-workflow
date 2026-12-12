@@ -26,7 +26,21 @@ work:
     branch: feat/hyperv-service
 hosts:
   - windows-hyperv
-leases:
-  - step: design
+triggers:
+  - kind: security
+    why: 'a new privileged boundary: a LocalSystem service on a named pipe open to Hyper-V Administrators, with its installer, pipe descriptor and release workflow'
     by: jeff
-    until: 2026-12-12T08:05:18Z
+    raised_at: 2026-12-12T06:05:21Z
+  - kind: surface
+    why: a new program with its commands, flags, exit codes, messages, a wire protocol and documents
+    by: jeff
+    raised_at: 2026-12-12T06:05:21Z
+  - kind: departure
+    why: the brief's 'derives every other name from the build ID' became 'derives every per-build name from the build ID, and owns one constant NAT name', by Jeff's answer in the sitting (decisions 1 and 17)
+    by: jeff
+    raised_at: 2026-12-12T06:05:21Z
+marks:
+  - step: design
+    result: pass
+    by: jeff
+    when: 2026-12-12T06:05:21Z
