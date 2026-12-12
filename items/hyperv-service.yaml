@@ -116,7 +116,10 @@ marks:
     by: cloud/20261212T021125Z
     when: 2026-12-12T06:42:06Z
     note: 'pushed dbe43ee0 (PR #1): the service, its specification, the repository''s profile, CI and documents; the repository has no profile in config.yaml yet, so wf ran no gate: by hand make lint (also GOOS=windows), make test and make build pass on Linux; CI green at that head including test (windows-2025); the Windows tests ran only in CI and none of the 13 native cases has run; config.yaml names no profile for buildwarden/buildwarden-driver-hyperv, so no gate runs there and no changed path raises a design review'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden-driver-hyperv: dbe43ee0a2e786cb1cc7471a94161e3473d27319
     by: cloud/20261212T021125Z
-    until: 2026-12-12T08:42:13Z
+    when: 2026-12-12T06:50:58Z
+    note: 'full pass at dbe43ee0: five fix findings (f1 rollback timeout leaves and does not name later creations; f2 Serve does not return when Accept fails; f3 install writes its copy before checking the directory; f4 undocumented help spellings and --flag=value; f5 the note''s What and why), two notes (f6 stale note line 168, f7 a silenced address read)'
