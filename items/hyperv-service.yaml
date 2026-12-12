@@ -191,5 +191,5 @@ marks:
     note: 'delta pass at ca980e14: f1 to f5 really fixed; three new fix findings (f8 install reads the running image without following a link, a regression of f3''s fix; f9 Serve does not see a stop while every connection slot is busy; f10 the design and specification text changed without Jeff''s answer)'
 leases:
   - step: build
-    by: cloud/20261212T021125Z
-    until: 2026-12-12T09:06:51Z
+    by: cloud/20261212T105605Z
+    until: 2026-12-12T12:56:19Z
