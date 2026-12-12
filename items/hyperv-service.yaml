@@ -223,3 +223,7 @@ leases:
   - step: validate/windows-hyperv
     by: host:windows-hyperv/windows-desktop.20261212T181002Z
     until: 2026-12-13T14:11:07Z
+    released: 2026-12-12T18:11:56Z
+    at:
+      buildwarden/buildwarden-driver-hyperv: 483b193a2a1e9c61ec6b554936cf1f6724a4de64
+    why: 'attended: needs Jeff''s elevated shell; run /native attended windows-desktop; unattended, make test and make build passed at 483b193a2a1e, none of the 13 cases ran; evidence/hyperv-service/windows-hyperv-483b193a2a1e.md'
