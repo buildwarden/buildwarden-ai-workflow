@@ -49,15 +49,11 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | loop-takes-failing-update-prs | 39 | idea |  |
 | hyperv-clean-cross-account | 40 | idea |  |
 | claim-port-unreachable-from-build | 42 | idea |  |
-| hyperv-service | 44 | needs-jeff | build (cloud, waits for q1) |
+| hyperv-service | 44 | needs-host | validate/windows-hyperv (host:windows-hyperv) |
 | loop-attended-host-round | 45 | idea |  |
 | hyperv-service-restricted-identity | 46 | idea |  |
 
 16 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- hyperv-service: q1 (blocks build): f10: the second build run changed two texts of the design you reviewed without an answer of yours. (a) HVS-24 (specs/hyperv-service/v3.md, branch commit 4737c18) and decision 15 gained one sentence: when the rollback's own 30 seconds end first, message names everything the request began or created that the rollback has not read as gone, what it did not reach included (the f1 fix; the design said only that message names anything of it that remains). (b) Decision 30's install steps 2 to 4 now read: the directory's owner and DACL are read back before anything is written into it, and a refused directory is left with nothing written; the copy is created as a new file, removing what is at its path first and not following a link; then directory and copy are read back again (the f3 fix; the design gave the order copy, then read back). The code, docs/service.md and the note already carry both. What depends on the answer: whether the spec and design keep these sentences or return to the text you passed, with the departures listed in the note only. Do you accept HVS-24's new sentence and decision 30's new install order as now written?
 
 ## As Jeff chooses, 4: saved for scoping
 
