@@ -136,6 +136,10 @@ findings:
     by: cloud/20261212T021125Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: ca980e14b60f6f88fcad43eda977bb436ce96d68
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden-driver-hyperv: 483b193a2a1e9c61ec6b554936cf1f6724a4de64
+    closed_by: cloud/20261212T021125Z
   - id: f10
     class: fix
     rule: What goes to Jeff (1) a file under a specification path, (4) a security bound; Questions (a marked design changes by an answer)
