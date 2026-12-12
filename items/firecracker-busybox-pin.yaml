@@ -18,3 +18,7 @@ marks:
     by: cloud/20261212T021125Z
     when: 2026-12-12T03:29:49Z
     note: 'pushed 784a1350 (PR #184): busybox-static 1.37.0-r15 in tools/firecracker-vm (x86_64) and, beyond the brief''s two lines, tools/build-vm (aarch64), which a test requires to be the same version; make test and make lint pass (golangci-lint 2.16.0); the x86_64 script was run and builds, the aarch64 file was only downloaded and checked'
+leases:
+  - step: review
+    by: cloud/20261212T021125Z
+    until: 2026-12-12T05:30:53Z
