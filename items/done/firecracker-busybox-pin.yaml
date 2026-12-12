@@ -25,10 +25,14 @@ marks:
     by: cloud/20261212T021125Z
     when: 2026-12-12T03:31:42Z
     note: 'full pass at 784a1350: no finding; both r15 files downloaded and their checksums match the diff; r14 is 404 for both architectures'
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: 784a1350f5051848f001febbb54d22666ccbe6b5
+    by: machine:windows-desktop/windows-desktop.20261212T034002Z
+    when: 2026-12-12T03:40:20Z
+    note: merged as buildwarden/buildwarden 0ccfa4f61098455a07955efd9cf1a6e2e0a35e3b
 leases:
   - step: publish
     by: cloud/20261212T021125Z
     until: 2026-12-12T05:38:24Z
-  - step: merge
-    by: machine:windows-desktop/windows-desktop.20261212T034002Z
-    until: 2026-12-12T05:40:13Z
