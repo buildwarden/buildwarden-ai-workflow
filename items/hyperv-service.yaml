@@ -174,7 +174,10 @@ marks:
     by: cloud/20261212T021125Z
     when: 2026-12-12T07:01:10Z
     note: 'pushed ca980e14 (PR #1): f1 to f5 fixed and closed, each with a test; f7 left for the native round; no profile in config.yaml yet, so wf ran no gate: by hand make lint (also GOOS=windows), make test, make build pass on Linux; CI green on all six checks at that head; no native case has run; config.yaml names no profile for buildwarden/buildwarden-driver-hyperv, so no gate runs there and no changed path raises a design review'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden-driver-hyperv: ca980e14b60f6f88fcad43eda977bb436ce96d68
     by: cloud/20261212T021125Z
-    until: 2026-12-12T09:01:17Z
+    when: 2026-12-12T07:06:43Z
+    note: 'delta pass at ca980e14: f1 to f5 really fixed; three new fix findings (f8 install reads the running image without following a link, a regression of f3''s fix; f9 Serve does not see a stop while every connection slot is busy; f10 the design and specification text changed without Jeff''s answer)'
