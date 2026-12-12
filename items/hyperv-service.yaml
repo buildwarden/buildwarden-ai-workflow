@@ -10,3 +10,7 @@ work:
     branch: feat/hyperv-service
 hosts:
   - windows-hyperv
+leases:
+  - step: design
+    by: jeff
+    until: 2026-12-12T04:13:19Z
