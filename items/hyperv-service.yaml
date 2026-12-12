@@ -59,3 +59,7 @@ marks:
     by: cloud/20261212T021125Z
     when: 2026-12-12T06:42:06Z
     note: 'pushed dbe43ee0 (PR #1): the service, its specification, the repository''s profile, CI and documents; the repository has no profile in config.yaml yet, so wf ran no gate: by hand make lint (also GOOS=windows), make test and make build pass on Linux; CI green at that head including test (windows-2025); the Windows tests ran only in CI and none of the 13 native cases has run; config.yaml names no profile for buildwarden/buildwarden-driver-hyperv, so no gate runs there and no changed path raises a design review'
+leases:
+  - step: review
+    by: cloud/20261212T021125Z
+    until: 2026-12-12T08:42:13Z
