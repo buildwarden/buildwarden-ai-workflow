@@ -62,7 +62,10 @@ marks:
     by: cloud/20261212T021125Z
     when: 2026-12-12T02:39:24Z
     note: 'pushed 49f8be36 (PR #183); make test and make lint pass, lint also with GOOS=linux, darwin and windows (golangci-lint v2.15.0, the version CI pins); CI green except tier2, which fails on the Alpine busybox pin the item does not touch (idea firecracker-busybox-pin, blocks this item); integration job: smoke 1 min 37 s, qualification 3 min 32 s, about 9 of its 45 minutes'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 18bd36ff54f46c8ace07cc5049d559d17d109655
     by: cloud/20261212T021125Z
-    until: 2026-12-12T05:40:44Z
+    when: 2026-12-12T03:43:33Z
+    note: 'pushed 18bd36ff (PR #183): the trunk merged in, bringing only the busybox pin; no item code changed; make test and make lint pass, lint also with GOOS=windows and GOOS=darwin (golangci-lint 2.16.0)'
