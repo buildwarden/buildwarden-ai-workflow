@@ -9,3 +9,7 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/firecracker-busybox-pin
+leases:
+  - step: build
+    by: cloud/20261212T021125Z
+    until: 2026-12-12T05:26:25Z
