@@ -128,6 +128,14 @@ findings:
     by: cloud/20261212T021125Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: ca980e14b60f6f88fcad43eda977bb436ce96d68
+  - id: f9
+    class: fix
+    rule: 'design: decision 28 (stop and shutdown: 30 seconds, then the operation is ended with no rollback)'
+    where: buildwarden/buildwarden-driver-hyperv:internal/service/server.go:91
+    text: 'Serve does not see a stop while every connection slot is busy: it is then waiting in ''slots <- struct{}{}'', not in Accept, so closing the listener wakes nothing, finish() is not reached and the stop''s wait does not begin until a connection ends by itself. The delta rewrote Serve''s ending and its comment (''it then accepts no more, waits up to the stop limit for the requests in progress, and ends what still runs'') and left this; the loop''s order is from the first build, so the delta did not cause it, but the branch does not carry decision 28 in this state. Trigger: 16 connections in progress (one operation in a host command, the others waiting for the lock) when the service control manager sends stop or shutdown. Reproduced against the in-memory host with Connections 1, Stop 60 ms, Ensure 3 s and CreateNAT blocked: Serve returned 4.98 s after the stop, the operation ran to its own limit and then ran its rollback (two removals), where decision 28 ends it at the stop limit with no rollback, one event and no response. With the real limits that is up to 120 s and a rollback''s 30 s before the stop''s own 30 s start. Suggested fix: wait for a slot in a select that also takes the end of serving, so a stop leaves the loop at once; add the test (every slot busy, then stop: Serve returns within the stop limit, no removal, one EventEnded).'
+    by: cloud/20261212T021125Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: ca980e14b60f6f88fcad43eda977bb436ce96d68
 marks:
   - step: design
     result: pass
