@@ -29,20 +29,28 @@ triggers:
     why: specs/driver-contract/v1.md is edited in place (new DRV-84; DRV-44 from MAY differ to MUST equal; the capabilities.guest_os row), conformance/driver gains the guests check, the per-guest lifecycle and exit code 3, and the kit (driver/drivercmd) enforces DRV-84 for every driver that runs through it
     by: jeff
     raised_at: 2026-12-12T02:11:20Z
+    reviewed_at: 2026-12-12T02:11:23Z
   - kind: security
     why: relay-started.guest_os selects the bootstrap config, the guest's trust mode; its contract rule changes while warden still trusts the driver's report (decision 5); and .github/workflows/integration.yml gains a step
     by: jeff
     raised_at: 2026-12-12T02:11:20Z
+    reviewed_at: 2026-12-12T02:11:23Z
   - kind: surface
     why: driver-conformance gains --guest and --smoke, exit code 3, the run and verdict lines and new refusals; warden's --guest-os rule, messages and usage change; vz lists darwin, refuses linux; kit drivers refuse an unlisted guest with a new message; the guide and help goldens change
     by: jeff
     raised_at: 2026-12-12T02:11:20Z
+    reviewed_at: 2026-12-12T02:11:23Z
   - kind: departure
     why: 'two things go past the brief, both accepted by Jeff in the sitting: DRV-84 binds a build as well as a probe, refuses an unlisted guest before any host check and names the value; and warden''s fixed --guest-os rule for the bundled drivers becomes one rule by each driver''s list'
     by: jeff
     raised_at: 2026-12-12T02:11:20Z
+    reviewed_at: 2026-12-12T02:11:23Z
 marks:
   - step: design
     result: pass
     by: jeff
     when: 2026-12-12T02:11:20Z
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-12T02:11:23Z
