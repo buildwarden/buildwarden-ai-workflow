@@ -219,3 +219,7 @@ marks:
     by: cloud/20261212T160048Z
     when: 2026-12-12T16:04:41Z
     note: 'delta pass at 483b193a: f8 and f9 really fixed (the new stop test fails against the unfixed code); no new finding; notes f6 and f7 stay open; nothing ran on Windows outside CI'
+leases:
+  - step: validate/windows-hyperv
+    by: host:windows-hyperv/windows-desktop.20261212T181002Z
+    until: 2026-12-13T14:11:07Z
