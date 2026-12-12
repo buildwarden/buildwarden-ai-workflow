@@ -52,6 +52,14 @@ findings:
     by: cloud/20261212T021125Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: dbe43ee0a2e786cb1cc7471a94161e3473d27319
+  - id: f2
+    class: fix
+    rule: 'GLOBAL-11; design: decision 31 (a failure to listen)'
+    where: buildwarden/buildwarden-driver-hyperv:internal/service/server.go:102
+    text: 'Serve does not return when Accept fails while the service runs: after the loop breaks it waits on ''<-stopTick'', and the tick goroutine ends only when ctx ends, which is the stop. So handler.Execute''s ''case <-served: return false, 1'' (service_windows.go) is never reached for a listen failure, and the service stays Running in the service control manager with no listener until someone stops it; clients then get ''the service does not answer'' while Get-Service says Running. Trigger: Accept returns an error other than at a stop (go-winio hands the error of making the next pipe instance to Accept); reproduced with a listener whose Accept returns an error: Serve had not returned after 3 s. Suggested fix: end the tick when the accept loop ends (a context Serve cancels itself), so Serve returns the error and the service stops with exit code 1 after its event 3; add the test.'
+    by: cloud/20261212T021125Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: dbe43ee0a2e786cb1cc7471a94161e3473d27319
 marks:
   - step: design
     result: pass
