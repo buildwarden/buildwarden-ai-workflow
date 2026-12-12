@@ -13,3 +13,11 @@ firecracker boot image is built from a pinned Alpine package,
 - 2026-12-12: the fix is the two-line pin bump, scoped now. The wider problem,
   that an exact Alpine pin goes stale when Alpine republishes, is not part of
   it.
+
+## Decided without Jeff
+
+- The brief names the two lines in `tools/firecracker-vm/build-initramfs.sh`;
+  the build also moves the same pin in `tools/build-vm/build-initramfs.sh`
+  (aarch64, checksum `47e3f057…51b76` of the file as downloaded). An existing
+  test, `TestDirectBootBusyboxPins`, holds the two scripts' `BUSYBOX_VERSION`
+  equal, and Alpine no longer serves the aarch64 `r14` either (404).
