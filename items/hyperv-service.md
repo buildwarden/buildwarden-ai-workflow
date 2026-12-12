@@ -223,3 +223,42 @@ with no reduction of privileges attempted.
 - The four raw-request cases on Windows CI.
 - The native round: no build runs during it, any failure ends it at case 13,
   and case 1 also records VMs, local accounts and the directory.
+
+In the build (2026-12-12), each a departure from or an addition to the
+design's text:
+
+- The design orders the checks size, shape, version, op; built in stages:
+  one object, no duplicate member and an integer `version`, then the
+  version, then the member names and types, then `op`, then the members that
+  operation takes. Why: a client of another version gets `version_mismatch`
+  whatever else it sent.
+- The design says nothing is read after the newline; the service still
+  watches the connection, without interpreting anything, to learn that the
+  client left (a byte or the end both mean gone). Why: a request whose
+  client left must be dropped, and a pipe shows that only to a read. The
+  specification tells a client to send nothing more and keep it open.
+- The design names three modules; NetAdapter is imported as a fourth. Why:
+  finding a switch's host vNIC by the switch's Id needs `Get-NetAdapter`.
+- PowerShell also gets `-OutputFormat Text -EncodedCommand`, and its
+  environment also holds `windir` and `BWHVS_MODULES` (the module
+  directory, a constant of the host). Why: the script is then one argument
+  with no quoting, and Windows PowerShell needs `windir` to start.
+- The design's layout has four packages; install and uninstall are a fifth,
+  `internal/service/install`, behind an interface. Why: their order and
+  their lines are tested on any system.
+- The design says rollback removes exactly what the request created; built:
+  it removes a thing only when the call that created it returned. A thing
+  whose creating call failed or timed out is read by name and named as
+  remaining, not removed. Why: without the call's answer there is no Id to
+  act by.
+- A switch the host returns under a name that differs from the asked one
+  only in case is `host_failed`. Why: the answer's names must match their
+  patterns; the cap counts such names too.
+- `teardown` is absent from a failed teardown's response when the host could
+  not be read after the removal failed.
+- install's three last failures add `; registered: <file>` to the design's
+  messages. Why: the user is told what uninstall will remove.
+- A percent sign in logged text becomes U+FF05. Why: the event log expands
+  `%1` and `%%n` sequences in an entry's strings.
+- CI installs golangci-lint v2.16.0 (the relay's older pin does not load a
+  go 1.26.3 module); the release is made with `gh release create`.
