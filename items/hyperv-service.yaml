@@ -84,6 +84,14 @@ findings:
     by: cloud/20261212T021125Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: dbe43ee0a2e786cb1cc7471a94161e3473d27319
+  - id: f6
+    class: note
+    rule: 'The note; design: decision 30 (uninstall)'
+    where: buildwarden/buildwarden-ai-workflow:items/hyperv-service.md:168
+    text: 'The note contradicts itself on uninstall and the directory: line 168 says ''the directory is not removed'', a later line says uninstall removes the BuildWarden directory when it is empty and prints a fourth line. The design (decision 30, Defaults, ''What a user sees'', native case 13) says the latter, and the code does the design: install.Uninstall calls RemoveDirIfEmpty, prints ''directory: removed'', ''directory: left: not empty'' (no failure) or ''directory: remains: <why>'' (exit 1), tested in TestUninstall and documented in docs/service.md. No code change is owed; the clause on line 168 is stale and would go into the PR description as it stands.'
+    by: cloud/20261212T021125Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: dbe43ee0a2e786cb1cc7471a94161e3473d27319
 marks:
   - step: design
     result: pass
