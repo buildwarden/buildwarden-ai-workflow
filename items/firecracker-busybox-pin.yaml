@@ -25,3 +25,7 @@ marks:
     by: cloud/20261212T021125Z
     when: 2026-12-12T03:31:42Z
     note: 'full pass at 784a1350: no finding; both r15 files downloaded and their checksums match the diff; r14 is 404 for both architectures'
+leases:
+  - step: publish
+    by: cloud/20261212T021125Z
+    until: 2026-12-12T05:38:24Z
