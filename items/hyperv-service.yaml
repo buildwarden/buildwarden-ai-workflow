@@ -76,6 +76,10 @@ findings:
     by: cloud/20261212T021125Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: dbe43ee0a2e786cb1cc7471a94161e3473d27319
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden-driver-hyperv: ca980e14b60f6f88fcad43eda977bb436ce96d68
+    closed_by: cloud/20261212T021125Z
   - id: f4
     class: fix
     rule: 'What goes to Jeff (2): a flag or an exit code other than as the design gives it'
