@@ -2,10 +2,10 @@
 
 ## What and why
 
-The Hyper-V driver's privileged helper is part of `warden.exe` today and
-trusts the names it is sent. It becomes its own package and binary in
-buildwarden/buildwarden-driver-hyperv, with a new interface in which it takes
-a validated build ID and derives every name itself, on its own release line.
+The Hyper-V driver's privileged helper is part of `warden.exe` today. It
+becomes its own package and binary in buildwarden/buildwarden-driver-hyperv,
+on its own release line, and under protocol 3 the service takes a validated
+build ID and derives every name itself.
 The item also adopts that repository for the loop. What it saves: a privileged
 interface that has to be re-examined whenever the driver changes.
 
@@ -164,8 +164,8 @@ with no reduction of privileges attempted.
   and it refuses; success only when Running, the pipe's server is the
   service and ping answers within 30 seconds.
 - uninstall: waits 30 seconds for the process to exit, removes registration,
-  event source and copy, reads each again, prints one line each; exit 0 when
-  not registered; the directory is not removed.
+  event source and copy, and the directory when it is then empty, reads each
+  again, prints one line each; exit 0 when not registered.
 - Event log: source BuildWardenHyperVService; start, stop, listen failure;
   one entry per operation capped at 60 a minute; refusals as one counted
   entry a minute without their text; host text cleaned; no ping logged; no
@@ -266,3 +266,26 @@ design's text:
   for the user the test runs as, and `.gitattributes` checks text out with
   LF. Why: the descriptor lets LocalSystem alone create the pipe's further
   instances, and the specification's test reads its examples byte for byte.
+
+In the build's second run (2026-12-12), for the review's findings:
+
+- The design gives install's order as copy, then read back; built: the
+  directory is read back before anything is written into it, the copy is
+  created as a new file after what is at its path is removed (a link there
+  is removed, never written through), and the directory and the copy are
+  then read back as the design says. A directory that is refused before
+  the copy has nothing written into it, and a file already there is left.
+  Why: step 4's refusal is then made before install writes anything (f3).
+  The design's decision 30 and `docs/service.md` give the new order.
+- The design says the rollback names anything that remains; built: when the
+  rollback's 30 seconds end part-way, everything the request began or
+  created that has not been read as gone is named, what the rollback did
+  not reach included; the fix of a `timeout` stays the design's. HVS-24
+  says so (f1).
+- When the pipe can no longer accept connections while the service runs,
+  the service logs event 3 and stops with exit code 1, waiting for requests
+  in progress as at a stop (f2).
+- `help`, `-h` and `--flag=value` are removed: `--help` only, and a flag's
+  value is the next argument (f4).
+- f7 is left for the native round: the address read's script was not
+  changed, since no change to it can be tested without a Windows host.

@@ -180,7 +180,8 @@ of the native round or of Windows CI (Tests, "Unknowns").
     created, last first (the NAT, the NAT's switch, the build switch), reads the host after
     each removal, and names in `message` anything of it that remains. It never removes or
     changes a thing it did not create in this request. The rollback has its own 30 seconds,
-    outside the operation's limit.
+    outside the operation's limit; when they end first, `message` names everything the
+    request began or created that has not been read as gone.
 16. **[mine]** A switch's name is not its identity. Two switches can hold one name, and
     names are matched without regard to case (both inferred, N11). So every read of a switch
     by name must return exactly one object: none is absent, and more than one is a refusal,
@@ -361,12 +362,16 @@ of the native round or of Windows CI (Tests, "Unknowns").
        a registration that Windows has marked for deletion has its own message and fix.
     2. The directory is `BuildWarden` under the Program Files directory that Windows's
        known-folder call returns (x/sys `windows/syscall_windows.go:1579`), never a value
-       of the shell's environment. It is created when absent.
+       of the shell's environment. It is created when absent. Before anything is written
+       into it, its owner and DACL are read back by step 4's rule: a directory that fails
+       it is refused with what was read and nothing written, a file already there left
+       as it is and the directory removed if install created it.
     3. It copies the running image, read through a handle that denies writers, to
-       `warden-hyperv-service.exe` there; a file already at that path, with no
-       registration, is replaced. The copy's SHA-256 must equal the source's, and is
-       printed, so that it can be compared with a release's `.sha256`.
-    4. It reads back the owner and the DACL of the directory and of the copy. Unless every
+       `warden-hyperv-service.exe` there, as a new file: what is already at that path,
+       with no registration, is removed first, and the creation does not follow a link.
+       The copy's SHA-256 must equal the source's, and is printed, so that it can be
+       compared with a release's `.sha256`.
+    4. It reads back the owner and the DACL of the directory, again, and of the copy. Unless every
        principal that can write, delete or change either is LocalSystem, Administrators or
        TrustedInstaller, and neither is a reparse point, it removes its copy (and the
        directory if it created it), changes no ACL, and refuses with what it read.
