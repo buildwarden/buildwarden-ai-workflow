@@ -69,3 +69,7 @@ marks:
     by: cloud/20261212T021125Z
     when: 2026-12-12T03:43:33Z
     note: 'pushed 18bd36ff (PR #183): the trunk merged in, bringing only the busybox pin; no item code changed; make test and make lint pass, lint also with GOOS=windows and GOOS=darwin (golangci-lint 2.16.0)'
+leases:
+  - step: review
+    by: cloud/20261212T021125Z
+    until: 2026-12-12T05:44:35Z
