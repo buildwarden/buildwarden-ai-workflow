@@ -52,6 +52,8 @@ questions:
     blocks: build
     by: cloud/20261212T105605Z
     asked_at: 2026-12-12T10:56:55Z
+    answer: 'Accept both as written: the spec and the design keep the new text. (Jeff, in the sitting: "Yes, accept the changed text as it stands")'
+    answered_at: 2026-12-12T16:00:46Z
 findings:
   - id: f1
     class: fix
