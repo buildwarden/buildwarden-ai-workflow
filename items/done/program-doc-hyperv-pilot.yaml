@@ -51,6 +51,13 @@ marks:
     result: pass
     by: jeff
     when: 2026-12-11T20:13:46Z
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: 6c7d50980363914acd6d9b09760fa47cef44fcfb
+    by: cloud/20261212T021125Z
+    when: 2026-12-12T04:52:30Z
+    note: merged as buildwarden/buildwarden-ai-workflow 041ee7b124884d687bc99e0c4380f98640462d43
 leases:
   - step: publish
     by: cloud/20261211T195925Z
