@@ -4,6 +4,22 @@ kind: scoped
 priority: 44
 brief:
   problem: 'The Hyper-V driver runs unprivileged and needs a privileged helper to create and remove its per-build network. Today that helper is part of warden.exe, it trusts the names it is sent, and it has no home once the driver leaves buildwarden/buildwarden. Jeff decided (2026-12-11) that the service is its own scope ahead of the driver''s conversion: its own package and its own binary in buildwarden/buildwarden-driver-hyperv, with its interface settled at a new protocol version in which the service takes a validated build ID and derives every name itself, released on its own version line. It is tightly scoped to what the driver cannot do unprivileged, so it should change rarely once the interface is settled.'
+  use_cases:
+    - An administrator installs the service once, from an elevated shell; builds by members of the Hyper-V Administrators group then get their network without elevation.
+    - The driver asks for a build's network by build ID alone and is told the names and addresses the service made.
+    - A crashed build's network is removed on request, with a truthful answer about what was and was not removed.
+    - The service is released on its own version line, and changes rarely.
+  out_of_scope:
+    - The driver's conversion to a binary, the next item, which becomes this service's first client.
+    - Removing the old service from buildwarden/buildwarden, and any change to the linked service there.
+    - An installer or a driver index.
+  approach: 'In buildwarden/buildwarden-driver-hyperv, as its own package and its own Windows-only binary, warden-hyperv-service.exe. Protocol 3: the request carries an operation, a validated build ID and, optionally, the durable network name held to a strict pattern; the service derives every other name from the build ID and owns the address constants; the response carries what it read back from the host; unknown fields and oversized requests are refused; teardown refuses a switch that still has a VM attached and reports what it removed. It has its own service name, BuildWardenHyperVService, and its own pipe, \\.\pipe\buildwarden-hyperv-service, so it sits beside the old service that the frozen linked driver in buildwarden/buildwarden uses. The item adopts the repository, since nothing can be built there otherwise: a Go module, a loop profile, a Windows CI job, a rewritten AGENTS.md, and removal of the old-loop files. The service releases under its own tag prefix, service/v*, apart from the driver''s. With no driver there yet, its clients are its own tests and a small command in the service binary that sends one request, which the native round uses. Installing a service needs an elevated shell, so the windows-hyperv round is attended.'
+  alternatives:
+    - 'The service stays inside the driver binary, as today inside warden.exe: Jeff sees it as effectively its own component, tightly scoped to interfaces the driver cannot execute unprivileged, and rarely changing.'
+    - 'The service is sent the names it acts on, with stricter quoting: Jeff asked for the service to allocate names instead, at the moment the interface is being split out.'
+    - 'A repository of its own: it can be a package in the driver''s tree, with a release process separated from the driver''s in versioning.'
+    - 'The old service name and pipe, answering the old protocol too, or the new one only: Jeff chose its own name and pipe, so both can be installed at once.'
+    - 'Teardown limited to the user who created the network, or left as today: Jeff chose that the service refuses a switch with a VM attached, which needs no stored state.'
 work:
   - repository: buildwarden/buildwarden-driver-hyperv
     trunk: program/componentization
