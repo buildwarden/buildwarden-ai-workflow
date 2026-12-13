@@ -49,11 +49,15 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | loop-takes-failing-update-prs | 39 | idea |  |
 | hyperv-clean-cross-account | 40 | idea |  |
 | claim-port-unreachable-from-build | 42 | idea |  |
-| hyperv-service | 44 | needs-host | validate/windows-hyperv (host:windows-hyperv) |
+| hyperv-service | 44 | needs-jeff |  |
 | loop-attended-host-round | 45 | idea |  |
 | hyperv-service-restricted-identity | 46 | idea |  |
 
 16 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- hyperv-service: q2 (blocks all): validate/windows-hyperv was given back twice in a row with no new commit (at buildwarden/buildwarden-driver-hyperv 483b193a2a1e9c61ec6b554936cf1f6724a4de64); the last time: attended: needs Jeff's elevated shell; run /native attended windows-desktop; unattended, make test and make build passed again at 483b193a2a1e, none of the 13 cases ran; evidence/hyperv-service/windows-hyperv-483b193a2a1e.md. What changes before it is tried again?
 
 ## As Jeff chooses, 4: saved for scoping
 
