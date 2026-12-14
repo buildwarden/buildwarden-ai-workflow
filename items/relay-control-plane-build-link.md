@@ -8,13 +8,7 @@ The Go relay binds 8300, 80, 443 and 53 to the build-link address in vm mode, as
 
 ## Decided by Jeff
 
-- Each driver converts (where it is not yet a binary) and moves to its own repository in one step, as the Hyper-V pilot does; the five move in parallel (2026-12-14).
-- Two items per driver: extract-<driver>, then build-link-<driver>, one item per driver each, not split further (2026-12-14).
-- Validation needs no minimal collector and no Rust relay pre-release: warden, driver-conformance and the Go relay are built from buildwarden at the driver repository's kit pin (relaxed pinning, a commit, no tags); M6 re-proves each changed link (2026-12-14).
-- Registry and install publishing is a later step per driver, once Jeff's registry/install design lands (2026-12-14).
-- The copy left in buildwarden is frozen and removed in a later step after the install design (the generalized K3b) (2026-12-14).
-- The Linux cases (Linux qemu, a native Linux container runtime, a firewalld KVM host) go to a dedicated cloud Linux machine Jeff is setting up, not WSL2 (2026-12-14).
-- The loop profiles of the five driver repositories land first (driver-loop-profiles), so every extraction is gated from its first build; Jeff names them in config.yaml, program/componentization first, after that item merges (2026-12-14).
+- This fix is its own item, filed from the build-link scoping and blocking build-link-hyperv; the Go relay's change is an exception to its freeze, for security (2026-12-14).
 - GUEST-57 covers every build-facing service of the guest API (DNS, the proxy, interception and the control plane), and the fix is specified as a security item in terms of the build-link contract: GUEST-57 and DRV-79's sentence. The case is another build tunnelling through its own relay to a guessed or predictable address of this one (q1.1, 2026-12-14).
 - The buildwarden and buildwarden-relay entries name buildwarden-specs in `after` (q1.2, 2026-12-14).
 - buildwarden-relay pins relay-guest-api at the specs PR's head commit once it merges, with no tag (q1.3, 2026-12-14).
