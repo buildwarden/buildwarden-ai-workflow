@@ -1,0 +1,3 @@
+item: relay-release-image-driver-integration
+title: Each relay release image is integration-tested on its platform's native host against the latest release of a known driver before the release is published, so a relay-VM startup script shared across drivers is proven per platform, not per item
+priority: 48
