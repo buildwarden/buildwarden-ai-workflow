@@ -242,3 +242,7 @@ marks:
     by: cloud/20261214T180547Z
     when: 2026-12-14T18:08:53Z
     note: COMPUTERNAME asked of Windows and added to decision 25's environment (445920ae); tests, lint (windows, linux), build pass; config.yaml names no profile for buildwarden/buildwarden-driver-hyperv, so no gate runs there and no changed path raises a design review
+leases:
+  - step: review
+    by: cloud/20261214T180547Z
+    until: 2026-12-14T20:09:06Z
