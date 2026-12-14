@@ -1,3 +1,17 @@
 item: build-link-firecracker
 title: The firecracker driver enforces and proves the build-link guarantee S3 defines, in its own native validation
+kind: scoped
 priority: 3
+after:
+  - extract-firecracker
+brief:
+  problem: 'S3 put the build-link guarantee into the driver contract (DRV-79 to DRV-83): only the build''s own relay answers the build; each configuration is by construction or by configuration; the driver''s docs state it; a per-build check refuses with a fixable error and a privileged doctor reports every part; native cases 1 to 4 prove it. The firecracker driver does not meet it: both configurations are by configuration but the docs call them topological; nothing checks the slot after acquireSlot (sysctls drifted in native runs); doctor checks only that the bridge table and the jumps exist.'
+work:
+  - repository: buildwarden/buildwarden-driver-firecracker
+    trunk: program/componentization
+    branch: feat/build-link-firecracker
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/build-link-firecracker
+hosts:
+  - linux-kvm
