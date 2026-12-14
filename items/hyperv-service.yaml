@@ -249,7 +249,10 @@ marks:
     by: cloud/20261214T180547Z
     when: 2026-12-14T18:10:18Z
     note: 'delta from 483b193a2a1e: COMPUTERNAME asked of Windows, within decision 25; no findings; f6, f7 notes stay open'
-leases:
   - step: validate/windows-hyperv
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: 445920ae564a87fa861dce027121d47892005837
     by: host:windows-hyperv/windows-desktop.attended-20261214T173703Z
-    until: 2026-12-15T14:09:25Z
+    when: 2026-12-14T20:17:54Z
+    note: attended round, cases 1-13 pass at 445920ae (COMPUTERNAME fix confirmed in case 4); machine as before; evidence/hyperv-service/windows-hyperv-445920ae564a.md
