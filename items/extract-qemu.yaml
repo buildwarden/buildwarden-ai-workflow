@@ -1,0 +1,18 @@
+item: extract-qemu
+title: The qemu driver becomes a binary in buildwarden-driver-qemu, its own repository, converting and moving in one step
+kind: scoped
+priority: 3
+after:
+  - driver-loop-profiles
+  - program-doc-driver-extraction
+brief:
+  problem: The qemu driver is meant to be a standalone binary (Decision 4), but it is still linked into warden (cmd/warden/linked.go), with its doctor, image and clean code in cmd/warden, and buildwarden-driver-qemu is an empty scaffold. Until it is a binary in its own repository, its build-link item and its M6 adoption cannot run there.
+work:
+  - repository: buildwarden/buildwarden-driver-qemu
+    trunk: program/componentization
+    branch: feat/extract-qemu
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/extract-qemu
+hosts:
+  - macos-qemu
