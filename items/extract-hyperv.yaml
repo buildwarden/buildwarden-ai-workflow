@@ -1,0 +1,18 @@
+item: extract-hyperv
+title: The Hyper-V driver becomes a binary in buildwarden-driver-hyperv, converting and moving in one step (K3), the first client of warden-hyperv-service
+kind: scoped
+priority: 3
+after:
+  - driver-loop-profiles
+  - program-doc-driver-extraction
+brief:
+  problem: 'The Hyper-V driver is the pilot (K3): it is still linked into warden (frozen), while its privileged service now lives as warden-hyperv-service in buildwarden-driver-hyperv (hyperv-service, merged 2026-12-14). Until the driver is a binary in that repository, the service has no client there, and the driver''s build-link item and its M6 adoption cannot run there.'
+work:
+  - repository: buildwarden/buildwarden-driver-hyperv
+    trunk: program/componentization
+    branch: feat/extract-hyperv
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/extract-hyperv
+hosts:
+  - windows-hyperv
