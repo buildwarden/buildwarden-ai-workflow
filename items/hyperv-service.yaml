@@ -62,6 +62,8 @@ questions:
     blocks: all
     by: host:windows-hyperv/windows-desktop.20261213T001002Z
     asked_at: 2026-12-13T00:11:46Z
+    answer: 'Attended round with Jeff at windows-desktop now (2026-12-14): /native attended windows-desktop, Jeff runs the elevated cases.'
+    answered_at: 2026-12-14T17:37:01Z
 findings:
   - id: f1
     class: fix
