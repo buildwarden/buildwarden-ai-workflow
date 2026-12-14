@@ -1,0 +1,12 @@
+item: hyperv-service-install-idempotent
+title: The Hyper-V service's install succeeds when the same binary is already installed
+kind: fix
+priority: 49
+brief:
+  problem: 'A second run of warden-hyperv-service.exe install exits 1 with ''already installed'' whenever the service is registered, so a setup script that runs it on every boot or bake has to guard on the service existing. Jeff''s shape (2026-12-14): when the registered copy''s contents equal the binary being run, the service runs and answers a ping at this protocol version, install exits 0 and says it is already installed; when it is registered but stopped, install starts it and exits 0 if it then answers; when a different binary is registered it is still refused with exit 1 and the uninstall-then-install fix, so install keeps never replacing a registered service; marked for deletion is refused as today. The specification''s and docs/service.md''s text of install change with it.'
+work:
+  - repository: buildwarden/buildwarden-driver-hyperv
+    trunk: program/componentization
+    branch: feat/hyperv-service-install-idempotent
+hosts:
+  - windows-hyperv
