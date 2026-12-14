@@ -20,3 +20,7 @@ work:
   - repository: buildwarden/buildwarden-driver-hyperv
     trunk: program/componentization
     branch: feat/driver-loop-profiles
+leases:
+  - step: design
+    by: jeff
+    until: 2026-12-14T23:17:42Z
