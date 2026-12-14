@@ -1,3 +1,17 @@
 item: build-link-vz
 title: The vz driver enforces and proves the build-link guarantee S3 defines, in its own native validation
+kind: scoped
 priority: 3
+after:
+  - extract-vz
+brief:
+  problem: 'S3 put the build-link guarantee into the driver contract (DRV-79 to DRV-83): only the build''s own relay answers the build; each configuration is by construction or by configuration; the driver''s docs state it; a per-build check refuses with a fixable error and a privileged doctor reports every part; native cases 1 to 4 prove it. The vz driver is by construction (one socketpair NIC to a host-mode relay with SSRF on), but its class and parts are not documented and DRV-83 has not been run for it.'
+work:
+  - repository: buildwarden/buildwarden-driver-vz
+    trunk: program/componentization
+    branch: feat/build-link-vz
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/build-link-vz
+hosts:
+  - macos-vz
