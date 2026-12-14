@@ -1,0 +1,18 @@
+item: extract-firecracker
+title: The firecracker driver becomes a binary in buildwarden-driver-firecracker, its own repository, converting and moving in one step
+kind: scoped
+priority: 3
+after:
+  - driver-loop-profiles
+  - program-doc-driver-extraction
+brief:
+  problem: The firecracker driver is meant to be a standalone binary (Decision 4), but it is still linked into warden (cmd/warden/linked.go), with its setup, doctor and image code in cmd/warden, and buildwarden-driver-firecracker is an empty scaffold. Until it is a binary in its own repository, its build-link item and its M6 adoption cannot run there.
+work:
+  - repository: buildwarden/buildwarden-driver-firecracker
+    trunk: program/componentization
+    branch: feat/extract-firecracker
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/extract-firecracker
+hosts:
+  - linux-kvm
