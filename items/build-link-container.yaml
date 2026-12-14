@@ -1,3 +1,18 @@
 item: build-link-container
 title: The container driver enforces and proves the build-link guarantee S3 defines, in its own native validation
+kind: scoped
 priority: 3
+after:
+  - extract-container
+brief:
+  problem: 'S3 put the build-link guarantee into the driver contract (DRV-79 to DRV-83): only the build''s own relay answers the build; each configuration is by construction or by configuration; the driver''s docs state it; a per-build check refuses with a fixable error and a privileged doctor reports every part; native cases 1 to 4 prove it. The container driver does none of this: every configuration is by configuration, with no documented class, no per-build check of the link, and a doctor with no network part. Driver-side holes found in code: the build container keeps NET_RAW (no --cap-drop, no no-new-privileges); no ip6tables rules and IPv6 not disabled; docker''s embedded DNS at 127.0.0.11 stays reachable (legacy-only flush, 127/8 accepted); the build reaches every port of its relay, 8301 included; and the relay container''s egress is unbounded, which GUEST-46 makes the driver''s job in both relays (the gateway, the LAN, metadata and other builds'' /29s are reachable).'
+work:
+  - repository: buildwarden/buildwarden-driver-container
+    trunk: program/componentization
+    branch: feat/build-link-container
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/build-link-container
+hosts:
+  - macos-finch
+  - container-any
