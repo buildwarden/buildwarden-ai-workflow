@@ -1,0 +1,3 @@
+item: hyperv-service-address-read-refusal
+title: The Hyper-V service answers host_failed, not nat_unusable, when its read of the host's addresses fails (note f7 of hyperv-service)
+priority: 47
