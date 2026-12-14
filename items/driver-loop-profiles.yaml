@@ -1,0 +1,22 @@
+item: driver-loop-profiles
+title: Each driver repository gets its loop profile on program/componentization, so wf gates every driver item from its first build
+kind: scoped
+priority: 1
+brief:
+  problem: wf reads a repository's loop profile at the trunk, not the branch, so an item that brings its own profile is built with no gates. The driver repositories are scaffolds with no profile (hyperv's came with hyperv-service and config.yaml does not name it yet), so the five extractions would be built ungated.
+work:
+  - repository: buildwarden/buildwarden-driver-container
+    trunk: program/componentization
+    branch: feat/driver-loop-profiles
+  - repository: buildwarden/buildwarden-driver-vz
+    trunk: program/componentization
+    branch: feat/driver-loop-profiles
+  - repository: buildwarden/buildwarden-driver-qemu
+    trunk: program/componentization
+    branch: feat/driver-loop-profiles
+  - repository: buildwarden/buildwarden-driver-firecracker
+    trunk: program/componentization
+    branch: feat/driver-loop-profiles
+  - repository: buildwarden/buildwarden-driver-hyperv
+    trunk: program/componentization
+    branch: feat/driver-loop-profiles
