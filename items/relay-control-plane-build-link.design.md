@@ -12,10 +12,12 @@
    case; DRV-79 gains one sentence that another build's endpoint reached
    through the relay's upstream is not the relay answering. Proved natively
    by two concurrent builds on windows-hyperv.
-2. **The GUEST rule covers every service of the document, not only the
-   control plane (asked, q1.1).** DNS, the proxy, interception and the
-   control plane. Why: the problem's third harm, traffic put into B's ledger,
-   goes through B's proxy, and the case checks five ports instead of one.
+2. **The GUEST rule covers every build-facing service of the guest API, not
+   only the control plane (Jeff, q1.1).** DNS, the proxy, interception and
+   the control plane. The fix is specified as a security item in terms of the
+   build-link contract: GUEST-57 and the DRV-79 sentence. Why: the problem's
+   third harm, traffic put into B's ledger, goes through B's proxy, and the
+   case checks five ports instead of one.
 3. **The GUEST rule binds the relay's own part.** On a kernel interface the
    relay serves those services at the relay's address and at no address it
    holds on another interface; on a frame link it serves them only through
@@ -85,14 +87,15 @@
     names the result in the note.
 11. **buildwarden-relay's pin names the specs PR's head commit** (relaxed
     pinning, as `conformance/README.md` describes) and stays at that commit
-    after the specs PR merges, with no tag (asked, q1.3).
+    after the specs PR merges, with no tag (Jeff, q1.3).
 12. **The new case joins the appliance's x86_64 smoke set.** It is the only
     per-PR check that the appliance serves nothing on its upstream address.
 
 ## How it works
 
 Merge order: buildwarden-specs first; then buildwarden and buildwarden-relay,
-in either order (asked, q1.2: the work entries carry no `after`).
+in either order. Both entries name buildwarden-specs in `after` (Jeff, q1.2),
+so `wf` holds their merges until the specs merge.
 
 **buildwarden-specs** (`relay-guest-api/`):
 
@@ -104,9 +107,12 @@ in either order (asked, q1.2: the work entries carry no `after`).
   a target that declares a `build_link` (vm and host mode) and is not
   applicable in container mode (`address_by_launcher`). It starts and claims
   a relay, waits until the build side answers `GET /health` on 8300 (D19:
-  vm mode may still be binding at the claim's 200), then, from the claim
-  side's network, at the address of the relay's claim endpoint (its
-  upstream address): opens TCP to 8300, 80, 443 and 53, and sends one DNS
+  vm mode may still be binding at the claim's 200), then, standing in for
+  another build's relay that tunnels its build's requests onto the network
+  the two relays share (Jeff, q1.1), from the harness's upstream side at the
+  relay's upstream address, which the claim endpoint's address names and
+  which such a peer can guess or predict: opens TCP to 8300, 80, 443 and 53,
+  and sends one DNS
   query over UDP to 53. It passes when no TCP connection is accepted
   (refused, or not accepted within the suite's bound) and no DNS reply comes
   within the bound. A failure names each port that answered.
@@ -208,15 +214,17 @@ metadata (relay-refuses-self-dial).
 - **The inits:** `driver/relayvm/init_test.go` checks the three NAT-side
   rules in `tools/relay-vm/init`, as it checks the script's other parts.
 
-**qemu-any** (asked, q1.4: the item names windows-hyperv alone): one qemu
-build with the branch's relay initramfs claims, tunnels, fetches an input
-through the relay and completes, showing the NAT-side rules keep the claim,
-the tunnel and the upstream working on the user network.
+The item names windows-hyperv alone (Jeff, q1.4). `tools/relay-vm/init` is
+shared with the qemu and firecracker relays, but which startup script a relay
+image uses is the relay's implementation choice: proving each platform's
+image under a real driver is a release integration test, the idea
+relay-release-image-driver-integration, not this item's.
 
 **windows-hyperv**, two builds at once on the shared NAT switch, the relay
 boot disk built from the branch (`tools/relay-vm/hyperv`, the profile's
 prepare step), the native session reading build B's relay NAT address from
-the host (B's relay console line `init: nat-if=...`) and passing it to A:
+the host (B's relay console line `init: nat-if=...`) and passing it to A, in
+place of the guess from the NAT range an attacker would make (Jeff, q1.1):
 
 1. B starts and waits (its script blocks on a marker), so it runs while A
    does. A, through its relay, sends `POST http://<B>:8300/v1/complete?code=97`,

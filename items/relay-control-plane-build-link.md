@@ -15,6 +15,10 @@ The Go relay binds 8300, 80, 443 and 53 to the build-link address in vm mode, as
 - The copy left in buildwarden is frozen and removed in a later step after the install design (the generalized K3b) (2026-12-14).
 - The Linux cases (Linux qemu, a native Linux container runtime, a firewalld KVM host) go to a dedicated cloud Linux machine Jeff is setting up, not WSL2 (2026-12-14).
 - The loop profiles of the five driver repositories land first (driver-loop-profiles), so every extraction is gated from its first build; Jeff names them in config.yaml, program/componentization first, after that item merges (2026-12-14).
+- GUEST-57 covers every build-facing service of the guest API (DNS, the proxy, interception and the control plane), and the fix is specified as a security item in terms of the build-link contract: GUEST-57 and DRV-79's sentence. The case is another build tunnelling through its own relay to a guessed or predictable address of this one (q1.1, 2026-12-14).
+- The buildwarden and buildwarden-relay entries name buildwarden-specs in `after` (q1.2, 2026-12-14).
+- buildwarden-relay pins relay-guest-api at the specs PR's head commit once it merges, with no tag (q1.3, 2026-12-14).
+- The item's hosts stay windows-hyperv alone: the shared relay-VM startup script is the relay's implementation choice, and proving each platform's relay image under a real driver is a release integration test, the idea relay-release-image-driver-integration (q1.4, 2026-12-14).
 
 ## Decided without Jeff
 
@@ -26,6 +30,7 @@ The Go relay binds 8300, 80, 443 and 53 to the build-link address in vm mode, as
 - buildwarden's spec pins do not move: it pins relay-guest-api v0.1.0, and the trunk's next version carries v0.2.0 cases the frozen Go relay is not held to; the new case runs in buildwarden-relay's CI, and once by hand against the Go relay's relay-vm target.
 - The new case joins the appliance's x86_64 smoke set, the only per-PR check that the appliance serves nothing on its upstream address.
 - The Go relay's vm-mode start line names its address, since ":8300" would no longer be true.
+- The conformance case starts one relay, as every case does: the harness on the relay's upstream side stands in for the other build's relay that tunnels to this relay's upstream address (q1.1), rather than a case that starts two relays; the two-relay version is the windows-hyperv case.
 
 ## Merge order
 
