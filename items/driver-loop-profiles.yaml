@@ -41,6 +41,8 @@ questions:
     blocks: design
     by: cloud/20261214T211928Z
     asked_at: 2026-12-14T21:24:39Z
+    answer: 'Widen them: security''s internal/service/ and cmd/warden-hyperv-service/ become cmd/, internal/ and tools/, surface''s cmd/warden-hyperv-service/ becomes cmd/, every other key kept, and AGENTS.md''s list of security paths follows. (Jeff, in the sitting: "Widen the hyperv triggers to match the other drivers")'
+    answered_at: 2026-12-14T21:38:25Z
 leases:
   - step: design
     by: jeff
