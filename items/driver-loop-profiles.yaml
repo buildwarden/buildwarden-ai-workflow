@@ -44,3 +44,6 @@ leases:
       buildwarden/buildwarden-driver-qemu: ""
       buildwarden/buildwarden-driver-vz: ""
     why: handed off
+  - step: design
+    by: cloud/20261214T211928Z
+    until: 2026-12-14T23:19:41Z
