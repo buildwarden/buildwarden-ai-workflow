@@ -35,4 +35,12 @@ work:
 leases:
   - step: design
     by: jeff
-    until: '2026-12-14T23:17:42Z'
+    until: 2026-12-14T23:17:42Z
+    released: 2026-12-14T21:19:19Z
+    at:
+      buildwarden/buildwarden-driver-container: ""
+      buildwarden/buildwarden-driver-firecracker: ""
+      buildwarden/buildwarden-driver-hyperv: ""
+      buildwarden/buildwarden-driver-qemu: ""
+      buildwarden/buildwarden-driver-vz: ""
+    why: handed off
