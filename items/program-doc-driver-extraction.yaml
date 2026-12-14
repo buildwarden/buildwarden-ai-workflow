@@ -22,4 +22,8 @@ work:
 leases:
   - step: design
     by: jeff
-    until: '2026-12-14T23:17:56Z'
+    until: 2026-12-14T23:17:56Z
+    released: 2026-12-14T21:19:22Z
+    at:
+      buildwarden/buildwarden-ai-workflow: ""
+    why: handed off
