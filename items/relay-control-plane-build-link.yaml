@@ -21,9 +21,13 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/relay-control-plane-build-link
+    after:
+      - buildwarden/buildwarden-specs
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/relay-control-plane-build-link
+    after:
+      - buildwarden/buildwarden-specs
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
     branch: feat/relay-control-plane-build-link
