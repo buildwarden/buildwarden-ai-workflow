@@ -32,6 +32,15 @@ work:
   - repository: buildwarden/buildwarden-driver-hyperv
     trunk: program/componentization
     branch: feat/driver-loop-profiles
+questions:
+  - id: q1
+    text: '1. The brief says hyperv''s existing profile is checked and kept, and the item has a hyperv work entry. The check found that hyperv''s triggers name only the service''s paths (security: internal/service/, cmd/warden-hyperv-service/; surface: cmd/warden-hyperv-service/), so the driver extract-hyperv brings (cmd/warden-driver-hyperv and its code) would raise neither trigger once it has merged. Kept byte for byte, the hyperv branch has no change, so no pull request, and wf mark build pass needs one for every entry. Only the hyperv part of the design (decision 10) depends on this. Should hyperv''s triggers take the same code paths as the other four drivers'' profiles, or stay as they are?'
+    options:
+      - 'Widen them: security''s internal/service/ and cmd/warden-hyperv-service/ become cmd/, internal/ and tools/, surface''s cmd/warden-hyperv-service/ becomes cmd/, every other key kept, and AGENTS.md''s list of security paths follows. Costs: a small change to a profile you said to keep; the hyperv entry gets its pull request.'
+      - 'Keep hyperv''s profile as it is: you drop the hyperv work entry from the item, and extract-hyperv widens the triggers when it brings the driver. Costs: an item edit of yours, and extract-hyperv''s own driver code is gated only by its go.mod, Makefile and .github/ changes.'
+    blocks: design
+    by: cloud/20261214T211928Z
+    asked_at: 2026-12-14T21:24:39Z
 leases:
   - step: design
     by: jeff
