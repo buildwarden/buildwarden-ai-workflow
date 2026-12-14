@@ -112,7 +112,7 @@ K5 rows and every section not named below are left as they are.
      container runtime and a firewalld KVM host go to the dedicated cloud
      Linux machine Jeff is setting up, not WSL2, and are not run until it
      serves them.
-8. **a4 (asked).** a4 ends the freeze "no earlier than the pilot driver's
+8. **a4 (asked, q1).** a4 ends the freeze "no earlier than the pilot driver's
    release (wave 4)", and wave 4 no longer holds the pilot. Recommended: "no
    earlier than the pilot driver passes native validation from its own
    repository (K3's done-when, wave 3)", marked amended 2026-12-14.
