@@ -32,4 +32,10 @@ hosts:
 leases:
   - step: design
     by: jeff
-    until: '2026-12-14T23:18:24Z'
+    until: 2026-12-14T23:18:24Z
+    released: 2026-12-14T21:19:26Z
+    at:
+      buildwarden/buildwarden: ""
+      buildwarden/buildwarden-relay: ""
+      buildwarden/buildwarden-specs: ""
+    why: handed off
