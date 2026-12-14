@@ -19,6 +19,16 @@ work:
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
     branch: feat/program-doc-driver-extraction
+questions:
+  - id: q1
+    text: 1. a4 says you end the freeze no earlier than the pilot driver's release (wave 4). With the five drivers extracting in parallel in wave 3 and releases now a later step after the driver-management design, wave 4 no longer holds the pilot, and the brief does not list a4 among the sections to amend. What should a4 anchor on? The rest of the design is written; only a4's line and its 2026-12-14 mark depend on this (design decision 8).
+    options:
+      - 'The pilot passing native validation from its own repository (K3''s done-when, wave 3): closest to the original timing; the freeze may end while the other four are still extracting.'
+      - 'Every driver running from its own repository (wave 3''s gate): later, waits for all five extractions and build-link items.'
+      - 'Keep ''the pilot driver''s release'', dropping ''(wave 4)'': the release is now the later publishing step after the driver-management design, so the freeze may run much longer.'
+    blocks: design
+    by: cloud/20261214T211928Z
+    asked_at: 2026-12-14T21:24:51Z
 leases:
   - step: design
     by: jeff
