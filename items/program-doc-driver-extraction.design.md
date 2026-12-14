@@ -112,10 +112,14 @@ K5 rows and every section not named below are left as they are.
      container runtime and a firewalld KVM host go to the dedicated cloud
      Linux machine Jeff is setting up, not WSL2, and are not run until it
      serves them.
-8. **a4 (asked, q1).** a4 ends the freeze "no earlier than the pilot driver's
-   release (wave 4)", and wave 4 no longer holds the pilot. Recommended: "no
-   earlier than the pilot driver passes native validation from its own
-   repository (K3's done-when, wave 3)", marked amended 2026-12-14.
+8. **a4 anchors on every driver running from its own repository** (Jeff,
+   q1). Its "no earlier than the pilot driver's release (wave 4)" becomes "no
+   earlier than every driver runs from its own repository (wave 3's gate)",
+   marked amended 2026-12-14; the rest of a4 is unchanged. Why: wave 4 no
+   longer holds the pilot, and this is the closest match to Decision 14's
+   "until the large majority of the program has landed", the program-wide
+   freeze a4 qualifies. The Archive summary's "no earlier than wave 4" is
+   left, as the Archive summary is.
 9. **An Amendments entry**, in the form of the 2026-12-11 one: on decisions
    Jeff took on 2026-12-14; every place amended in place, each with the
    wording it had; it does not amend the Archive summary.
@@ -154,6 +158,8 @@ no security fixes until it is removed, is Jeff's decision, stated as a risk
   check limits drivers to the kit's public packages.
 - Use case 2: wave 3 holds K2 and K3 together, and no wave holds one
   driver's extraction alone.
+- a4 ends the freeze no earlier than wave 3's gate, and outside the Archive
+  summary no text ties the freeze's end to wave 4 or the pilot's release.
 - Every place amended carries the 2026-12-14 mark, and the Amendments entry
   lists each with the wording it had.
 
