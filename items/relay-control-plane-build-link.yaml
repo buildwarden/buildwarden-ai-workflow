@@ -29,6 +29,20 @@ work:
     branch: feat/relay-control-plane-build-link
 hosts:
   - windows-hyperv
+questions:
+  - id: q1
+    text: |-
+      Four details the design wrote on its recommendation, each marked (asked) in relay-control-plane-build-link.design.md; none changes another section.
+      1. GUEST-57's scope (decisions 2 and 9): the brief words the rule as the control plane reachable from the build link only. Shall it cover every service of the guest API, DNS, the proxy, interception and the control plane (a, recommended: the problem's harm to B's ledger goes through B's proxy, and the case checks five ports instead of one), or the control plane alone, as the brief words it (b: the specification then says nothing of 80, 443 and 53 on other interfaces, which the code closes all the same)?
+      2. Merge order: the item's work entries carry no after, and LOOP.md's Design section has each dependent entry name the specification's. Will you add after: [buildwarden/buildwarden-specs] to the buildwarden and buildwarden-relay entries (a, recommended: wf then holds both merges until the specs merge), or leave the order to the note's Merge order alone (b: nothing enforces it)?
+      3. buildwarden-relay's pin of relay-guest-api (decision 11): keep it at the specs PR's head commit after that PR merges, with no tag, as you decided for the driver items on 2026-12-14 (a, recommended: no tag to make), or have the item's last commit move it to a dev tag you make once the specs PR merges (b: one more step of yours between the merges)?
+      4. Hosts: tools/relay-vm/init is shared by the qemu and firecracker drivers, and the item names only windows-hyperv. Will you add qemu-any to the item's hosts (a, recommended: one qemu build shows the new NAT-side rules leave the claim, the tunnel and the upstream working), add qemu-any and linux-kvm (b: firecracker too, which may wait for the dedicated Linux machine), or keep windows-hyperv alone (c: the qemu and firecracker relays take the change unproven natively)?
+    options:
+      - '1a, 2a, 3a, 4a: each as recommended'
+      - 'Another choice: answer each by its number'
+    blocks: design
+    by: cloud/20261214T211928Z
+    asked_at: 2026-12-14T21:27:22Z
 leases:
   - step: design
     by: jeff
