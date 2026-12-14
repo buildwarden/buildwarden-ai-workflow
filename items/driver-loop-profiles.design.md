@@ -54,13 +54,13 @@ tags, hosts and native checks at buildwarden/buildwarden's `origin/program/compo
    repository's profile is `loop-profile.yaml`, and before pushing run `make lint` and
    `make test`. Nothing else in `AGENTS.md`, README or CI changes: the extraction rewrites
    them.
-10. hyperv **(asked, q1)**: its profile's triggers take decision 6's code paths, `security`
-    `internal/service/` and `cmd/warden-hyperv-service/` becoming `cmd/`, `internal/` and
-    `tools/` (`specs/` and the rest kept), and `surface` `cmd/warden-hyperv-service/`
-    becoming `cmd/`; every other key is kept as it is. `AGENTS.md`'s parenthesis listing
-    the security paths follows. Why: the check finds that the driver extract-hyperv brings
-    (`cmd/warden-driver-hyperv`, its code) would raise neither trigger, and an entry with no
-    change has no pull request, which `wf mark build pass` needs for every entry.
+10. hyperv, as Jeff answered q1: its profile's triggers take decision 6's code paths,
+    `security`'s `internal/service/` and `cmd/warden-hyperv-service/` becoming `cmd/`,
+    `internal/` and `tools/` (`specs/` and the rest kept), and `surface`'s
+    `cmd/warden-hyperv-service/` becoming `cmd/`; every other key is kept as it is.
+    `AGENTS.md`'s parenthesis listing the security paths follows. Why: the driver
+    extract-hyperv brings (`cmd/warden-driver-hyperv`, its code) would otherwise raise
+    neither trigger, and the hyperv entry gets the change its pull request needs.
 
 ## How it works
 
@@ -84,13 +84,24 @@ Four scaffold repositories, each on `feat/driver-loop-profiles` from
 - `Makefile` at the root, decision 8.
 - `AGENTS.md`, decision 9.
 
-hyperv, on the same branch: decision 10 **(asked, q1)**.
+hyperv, on the same branch, one commit, decision 10:
+
+- `loop-profile.yaml`: `triggers.security: [cmd/, internal/, tools/, specs/, .github/,
+  Makefile, .golangci.yml, go.mod, go.sum, loop-profile.yaml]`, `triggers.surface: [cmd/,
+  docs/]`; the comment above them still says why the list is wide, now of the driver's and
+  the service's code. Nothing else in the file changes.
+- `AGENTS.md`: the parenthesis in "Working here" names `cmd/`, `internal/` and `tools/` (the
+  driver's and the service's code) where it named the service's code and its command; the
+  rest of the line and of the file is kept.
 
 The five pull requests are independent and merge in any order. The profiles are read only
 once `config.yaml` names them with `program/componentization` as each repository's first
 trunk (Jeff's, after the merge); until then `CheckTrunk` would refuse the profiles against
 `main`, so this item's own build of the four scaffolds runs with no gate, as its build mark
-will say. The vz check warns at a machine's install until extract-vz's `make build` writes
+will say. hyperv's entry is gated by its profile as it stands at the trunk, which
+`config.yaml` already names: `make lint` and `make test` run, its change to
+`loop-profile.yaml` raises `security` at the build mark, and every file it changes is in
+`native.unaffected.windows-hyperv`, so no native step. The vz check warns at a machine's install until extract-vz's `make build` writes
 `dist/warden-driver-vz`; a check only warns.
 
 ## What a user sees
@@ -118,11 +129,15 @@ so narrowing a list later reaches Jeff. A path an extraction adds outside `cmd/`
   `profile.Parse`, then `CheckTrunk` against `program/componentization` (a scratch check in
   the loop checkout, not committed).
 - On each, `Triggered` gives `security` for `.github/workflows/ci.yml`, `Makefile`,
-  `go.mod`, `go.sum`, `loop-profile.yaml`, `.entire/settings.json`, `cmd/x/main.go`,
-  `internal/x/x.go` and `tools/x/x.sh` (vz: `entitlements.plist` too), `surface` for
-  `docs/x.md` and `cmd/x/main.go`, and nothing for `README.md`.
+  `go.mod`, `go.sum`, `loop-profile.yaml`, `cmd/x/main.go`, `internal/x/x.go` and
+  `tools/x/x.sh`, plus `.entire/settings.json` on the four scaffolds, `entitlements.plist`
+  on vz and `specs/x.md` on hyperv; `surface` for `docs/x.md` and `cmd/x/main.go`; and
+  nothing for `README.md`. On hyperv, `cmd/warden-driver-hyperv/main.go` and
+  `internal/driver/x.go` give `security`, the first `surface` too, as
+  `internal/service/x.go` and `cmd/warden-hyperv-service/main.go` still do.
 - On each, for each of its hosts, `Reaches` with `[docs/x.md, README.md, .github/x.yml]`
-  is empty and with `[Makefile]` or `[go.mod]` is not; `Native.Check` is the table's.
+  is empty and with `[Makefile]` or `[go.mod]` is not; `Native.Check` is the table's, and
+  hyperv's is `[sc.exe, query, vmms]` as before.
 - In each scaffold worktree, `make lint` and `make test` print the no-`go.mod` line and
   exit 0; with a scratch `go.mod` and a package with a `go vet` error, `make lint` fails,
   and with a failing test, `make test` fails. The scratch files are not committed.

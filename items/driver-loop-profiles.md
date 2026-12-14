@@ -15,6 +15,7 @@ One loop-profile.yaml per driver repository at the root of program/componentizat
 - The copy left in buildwarden is frozen and removed in a later step after the install design (the generalized K3b) (2026-12-14).
 - The Linux cases (Linux qemu, a native Linux container runtime, a firewalld KVM host) go to a dedicated cloud Linux machine Jeff is setting up, not WSL2 (2026-12-14).
 - The loop profiles of the five driver repositories land first (driver-loop-profiles), so every extraction is gated from its first build; Jeff names them in config.yaml, program/componentization first, after that item merges (2026-12-14).
+- hyperv's triggers widen to the other drivers' code paths: security's internal/service/ and cmd/warden-hyperv-service/ become cmd/, internal/ and tools/, surface's cmd/warden-hyperv-service/ becomes cmd/, every other key kept, and AGENTS.md's list of security paths follows (q1, 2026-12-14).
 
 ## Decided without Jeff
 
@@ -27,3 +28,4 @@ One loop-profile.yaml per driver repository at the root of program/componentizat
 - triggers.security adds .golangci.yml (it decides what make lint checks), .entire/ (where sessions are recorded, FLOW-18) and, for vz, entitlements.plist (the signing entitlement).
 - The minimal Makefile, with a go.mod present, runs go vet and go test as CI's go job does, so a go.mod without real targets is never passed silently.
 - Each scaffold's AGENTS.md swaps "not adopted yet" for a pointer to LOOP.md and loop-profile.yaml; README and CI are left to the extractions.
+- config.yaml now names hyperv's profile, so the design says the hyperv entry's own build is gated by it at the trunk, raises security for its loop-profile.yaml change and needs no native step.
