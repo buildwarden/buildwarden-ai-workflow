@@ -8,3 +8,7 @@ work:
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
     branch: feat/program-doc-driver-extraction
+leases:
+  - step: design
+    by: jeff
+    until: 2026-12-14T23:17:56Z
