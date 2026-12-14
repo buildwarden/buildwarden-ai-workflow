@@ -1,0 +1,18 @@
+item: relay-control-plane-build-link
+title: A vm-mode relay answers its control plane and services only on its build link, so one build cannot end or write into another build on a shared NAT switch
+kind: scoped
+priority: 3
+brief:
+  problem: 'On Hyper-V every build''s relay VM is on one shared Internal NAT switch. The Go relay listens on :8300 (POST /v1/complete ends a build, /v1/output writes into it) and on :80 and :443 on every interface with no authentication, the relay VM init leaves INPUT open on the NAT interface, and in vm mode the relay refuses only its own build link: build A can send Host: <relay B>:8300 through relay A and end build B with an exit code it picks, write into B''s output, or put traffic into B''s ledger. The Rust relay binds to the build address only, but its appliance copied the open NAT-side INPUT. Verified in code (buildwarden 848a2027, buildwarden-relay fd8c563), not yet on a live host.'
+work:
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/relay-control-plane-build-link
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/relay-control-plane-build-link
+  - repository: buildwarden/buildwarden-specs
+    trunk: program/componentization
+    branch: feat/relay-control-plane-build-link
+hosts:
+  - windows-hyperv
