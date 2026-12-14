@@ -49,6 +49,7 @@ questions:
     asked_at: 2026-12-14T21:27:22Z
     answer: '1a, 2a, 3a, and 4c with a new idea. (1) GUEST-57 covers every build-facing service of the guest API (DNS, the proxy, interception and the control plane), and the fix is fully specified as a security item in terms of the build-link contract: the guest API rule plus DRV-79''s sentence that another build''s endpoint reached through the relay''s upstream is not the relay answering. The case is build A tunnelling through its own relay''s proxy to a guessed or predictable address of relay B. (2) Add after: [buildwarden/buildwarden-specs] to the buildwarden and buildwarden-relay entries. (3) buildwarden-relay pins relay-guest-api at the specs PR''s head commit once merged, no tag. (4) Keep windows-hyperv alone: the shared relay-VM startup script is the relay''s implementation choice, and proving each platform''s relay image under a real driver is a release integration test, filed as its own idea. (Jeff, in the sitting: "Agreed on the fix and that it should be fully specified as a security item in terms of the build link contracts"; on item 4: "that ultimately would actually look like an integration test for the release images to actually use the latest version of a known driver integration"; on 2 and 3: "both of those I agree with your recommendation")'
     answered_at: 2026-12-14T22:12:03Z
+    applied: design
 leases:
   - step: design
     by: jeff
