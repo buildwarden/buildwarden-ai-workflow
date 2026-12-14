@@ -1,0 +1,18 @@
+item: extract-vz
+title: The vz driver moves to buildwarden-driver-vz, its own repository
+kind: scoped
+priority: 3
+after:
+  - driver-loop-profiles
+  - program-doc-driver-extraction
+brief:
+  problem: The vz driver is a standalone binary by design (Decision 4; a binary since k2-vz-binary), but its code, signing and native validation live in buildwarden/buildwarden and buildwarden-driver-vz is an empty scaffold. Until it moves, its build-link item and its M6 adoption cannot run in its own repository.
+work:
+  - repository: buildwarden/buildwarden-driver-vz
+    trunk: program/componentization
+    branch: feat/extract-vz
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/extract-vz
+hosts:
+  - macos-vz
