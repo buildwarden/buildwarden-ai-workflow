@@ -1,0 +1,10 @@
+item: program-doc-driver-extraction
+title: 'The program doc: every driver converts and moves to its own repository in one step, in parallel, K2 and K4 folded into one extraction per driver'
+kind: scoped
+priority: 1
+brief:
+  problem: docs/program/componentization.md says K2 decides after the pilot how qemu and firecracker leave buildwarden, that vz stays an in-tree binary, and that K4 extracts the rest later. Jeff decided on 2026-12-14 that every driver converts and moves to its own repository in one step, as the Hyper-V pilot does, and that the five move in parallel; items built against the old text would follow stale phases.
+work:
+  - repository: buildwarden/buildwarden-ai-workflow
+    trunk: main
+    branch: feat/program-doc-driver-extraction
