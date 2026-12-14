@@ -29,6 +29,8 @@ questions:
     blocks: design
     by: cloud/20261214T211928Z
     asked_at: 2026-12-14T21:24:51Z
+    answer: 'Every driver running from its own repository (wave 3''s gate): a4 anchors on it, as the closest match to Decision 14''s ''until the large majority of the program has landed''. The freeze is the program-wide feature freeze of Decision 14. (Jeff, in the sitting: "Yes, your changed recommendation matches my instinct. option 2")'
+    answered_at: 2026-12-14T21:44:22Z
 leases:
   - step: design
     by: jeff
