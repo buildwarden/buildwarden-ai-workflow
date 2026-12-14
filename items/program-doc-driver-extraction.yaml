@@ -4,6 +4,17 @@ kind: scoped
 priority: 1
 brief:
   problem: docs/program/componentization.md says K2 decides after the pilot how qemu and firecracker leave buildwarden, that vz stays an in-tree binary, and that K4 extracts the rest later. Jeff decided on 2026-12-14 that every driver converts and moves to its own repository in one step, as the Hyper-V pilot does, and that the five move in parallel; items built against the old text would follow stale phases.
+  use_cases:
+    - A design step reads the program doc and finds one extract-<driver> item per driver, the order extract, then build-link, then M6, and what stays behind in buildwarden.
+    - Jeff reads the wave table and sees the drivers no longer serial.
+  out_of_scope:
+    - The extractions themselves.
+    - The driver-management, registry and install design (Jeff's other session).
+    - Moving the driver contract and its suite to buildwarden-specs, which stays K2's.
+  approach: 'Amend the decisions, the phases table (K2 and K4 become extract-<driver>, converting and moving in one step; K3b generalized: each in-tree or linked copy is removed in a later step once the install design lands), the waves, cross-driver impact and the risks, each marked amended 2026-12-14. State: a driver repository pins the kit by commit (relaxed pinning); the in-tree copy is frozen and gets no fixes, security fixes included, until it is removed; registry publishing is a later step per driver; the tier-1 public-packages check is moot for a driver that has left.'
+  alternatives:
+    - 'K2 as written, a binary in buildwarden first and a move later: two serial steps per driver.'
+    - 'Waiting for the registry design before moving: holds every driver item up.'
 work:
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
@@ -11,4 +22,4 @@ work:
 leases:
   - step: design
     by: jeff
-    until: 2026-12-14T23:17:56Z
+    until: '2026-12-14T23:17:56Z'

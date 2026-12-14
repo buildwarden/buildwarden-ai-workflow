@@ -6,6 +6,21 @@ after:
   - extract-container
 brief:
   problem: 'S3 put the build-link guarantee into the driver contract (DRV-79 to DRV-83): only the build''s own relay answers the build; each configuration is by construction or by configuration; the driver''s docs state it; a per-build check refuses with a fixable error and a privileged doctor reports every part; native cases 1 to 4 prove it. The container driver does none of this: every configuration is by configuration, with no documented class, no per-build check of the link, and a doctor with no network part. Driver-side holes found in code: the build container keeps NET_RAW (no --cap-drop, no no-new-privileges); no ip6tables rules and IPv6 not disabled; docker''s embedded DNS at 127.0.0.11 stays reachable (legacy-only flush, 127/8 accepted); the build reaches every port of its relay, 8301 included; and the relay container''s egress is unbounded, which GUEST-46 makes the driver''s job in both relays (the gateway, the LAN, metadata and other builds'' /29s are reachable).'
+  use_cases:
+    - An operator reads the driver's class for each configuration in its docs, with the parts it rests on, what the per-build check checks and the privilege doctor needs.
+    - A build on a broken host part is refused before its environment starts, with an error naming the part and the fix.
+    - doctor, run with the privilege the docs name, reports each part as sound or not.
+    - A native session runs DRV-83 cases 1 to 4 from the driver's repository as a repeatable script and records the evidence.
+  out_of_scope:
+    - 'Other drivers, and shared kit or test machinery (S3: none).'
+    - Relay-side holes, which are their own items (relay-control-plane-build-link, relay-refuses-self-dial).
+    - 'The Rust relay: M6 re-proves the changed link.'
+    - A configuration with no host is refused or documented as not natively validated.
+  approach: 'In the extracted repository, in this order: classify each configuration; fix the driver-side holes; the per-build check and doctor''s parts; the docs (DRV-81); a repeatable native script for DRV-83 cases 1 to 4. buildwarden''s docs/development/bootstrap.md mapping row names the class, as a second work entry. Also: reach between bridges is left to each runtime and becomes a checked part; remote engines are refused; shell mode (attach) is covered; the Linux runtime cases go to Jeff''s cloud Linux machine once its host is named.'
+  alternatives:
+    - 'One shared probe kit for all drivers: S3 decided against shared machinery.'
+    - 'Proving against the Rust relay now: M6 changes each link anyway.'
+    - 'Splitting the driver''s work into several items: Jeff chose one item per driver.'
 work:
   - repository: buildwarden/buildwarden-driver-container
     trunk: program/componentization

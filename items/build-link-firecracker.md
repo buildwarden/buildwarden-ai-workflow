@@ -1,8 +1,22 @@
-# The firecracker driver enforces and proves the build-link guarantee
+# The firecracker driver enforces and proves the build-link guarantee S3 defines, in its own native validation
 
 ## What and why
 
-Saved for scoping. A note from the old loop's `backlog/native-gaps.yaml` and `backlog/observations.yaml`, on the frozen `workflow` branch of buildwarden/buildwarden, attached 2026-12-09 on Jeff's word:
+S3 put the build-link guarantee into the driver contract (DRV-79 to DRV-83): only the build's own relay answers the build; each configuration is by construction or by configuration; the driver's docs state it; a per-build check refuses with a fixable error and a privileged doctor reports every part; native cases 1 to 4 prove it. The firecracker driver does not meet it: both configurations are by configuration but the docs call them topological; nothing checks the slot after acquireSlot (sysctls drifted in native runs); doctor checks only that the bridge table and the jumps exist.
+
+In the extracted repository, in this order: classify each configuration; fix the driver-side holes; the per-build check and doctor's parts; the docs (DRV-81); a repeatable native script for DRV-83 cases 1 to 4. buildwarden's docs/development/bootstrap.md mapping row names the class, as a second work entry. A per-build slot check after acquireSlot (sysctls, bridge ports, addresses, firewalld); doctor reads the chains and the table against setupSteps; it takes in firecracker-firewalld-refused (refuse only when wfc+u is not in the trusted zone), which then closes; cases 1 to 4 as a script under root, the firewalld case on Jeff's cloud Linux machine once its host is named.
+
+A note from the old loop's `backlog/native-gaps.yaml` and `backlog/observations.yaml`, on the frozen `workflow` branch of buildwarden/buildwarden, attached 2026-12-09 on Jeff's word:
 if this item reworks `checkPosture` or the DRV-82 per-build check, take in
 `firecracker-firewalld-refused` (refuse only when `wfc+u` is not in the trusted zone), and
 that idea closes. Validating it needs a firewalld (Fedora or RHEL-family) KVM host.
+
+## Decided by Jeff
+
+- Each driver converts (where it is not yet a binary) and moves to its own repository in one step, as the Hyper-V pilot does; the five move in parallel (2026-12-14).
+- Two items per driver: extract-<driver>, then build-link-<driver>, one item per driver each, not split further (2026-12-14).
+- Validation needs no minimal collector and no Rust relay pre-release: warden, driver-conformance and the Go relay are built from buildwarden at the driver repository's kit pin (relaxed pinning, a commit, no tags); M6 re-proves each changed link (2026-12-14).
+- Registry and install publishing is a later step per driver, once Jeff's registry/install design lands (2026-12-14).
+- The copy left in buildwarden is frozen and removed in a later step after the install design (the generalized K3b) (2026-12-14).
+- The Linux cases (Linux qemu, a native Linux container runtime, a firewalld KVM host) go to a dedicated cloud Linux machine Jeff is setting up, not WSL2 (2026-12-14).
+- The loop profiles of the five driver repositories land first (driver-loop-profiles), so every extraction is gated from its first build; Jeff names them in config.yaml, program/componentization first, after that item merges (2026-12-14).

@@ -4,6 +4,18 @@ kind: scoped
 priority: 1
 brief:
   problem: wf reads a repository's loop profile at the trunk, not the branch, so an item that brings its own profile is built with no gates. The driver repositories are scaffolds with no profile (hyperv's came with hyperv-service and config.yaml does not name it yet), so the five extractions would be built ungated.
+  use_cases:
+    - An extraction's build mark runs its repository's make lint and make test from its first push.
+    - A native machine reads each driver repository's host checks and the paths that cannot reach each host.
+    - A branch that changes a driver's CI, Makefile, go.mod or profile raises the security trigger and reaches Jeff.
+  out_of_scope:
+    - 'Any driver code, go.mod or real build targets: the extractions bring them.'
+    - 'config.yaml: Jeff names the profiles and puts program/componentization first after this item merges.'
+    - 'The cloud Linux machine''s host entry: added to the profiles once Jeff names the host.'
+  approach: 'One loop-profile.yaml per driver repository at the root of program/componentization, modelled on hyperv''s and the relay''s: version 1, trunk program/componentization, fast_gate [make, lint] and [make, test], platform_gate for the systems the driver builds for, toolchain_check, native.check for the driver''s existing hosts (macos-finch and container-any; macos-vz; macos-qemu and qemu-any; linux-kvm; windows-hyperv), native.unaffected (docs and repository housekeeping), and triggers (security: .github/, Makefile, go.mod, go.sum, loop-profile.yaml and the driver''s code paths; surface: cmd/ and docs/). A minimal Makefile whose lint and test do nothing until a go.mod exists, as the scaffolds'' CI already does, so the gate names commands the trunk can run. hyperv''s existing profile is checked and kept.'
+  alternatives:
+    - 'Each extraction adds its own profile: that extraction is built with no gates, as hyperv-service was.'
+    - 'A profile whose gates name targets the trunk does not have yet: the configuration would claim commands that do not exist.'
 work:
   - repository: buildwarden/buildwarden-driver-container
     trunk: program/componentization
@@ -23,4 +35,4 @@ work:
 leases:
   - step: design
     by: jeff
-    until: 2026-12-14T23:17:42Z
+    until: '2026-12-14T23:17:42Z'

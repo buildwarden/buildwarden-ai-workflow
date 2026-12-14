@@ -7,6 +7,21 @@ after:
   - program-doc-driver-extraction
 brief:
   problem: The container driver is a standalone binary by design (Decision 4; a binary since K1), but its code, CI and native validation live in buildwarden/buildwarden and buildwarden-driver-container is an empty scaffold. Until it moves, its build-link item and its M6 adoption cannot run in its own repository.
+  use_cases:
+    - A developer clones the driver repository, runs make test and make build, and gets warden-driver-container built against the kit commit its go.mod pins.
+    - A user puts that binary beside an unmodified warden built at the same kit pin and runs a build that behaves as today; the binary beside warden takes over from the copy in buildwarden (cmd/warden/driverlookup.go).
+    - 'A native session validates the driver from its own repository: it builds warden, driver-conformance and the Go relay at the kit pin and runs the suite and the driver''s existing native cases on macos-finch and container-any.'
+  out_of_scope:
+    - 'Any change of behaviour: the move changes none.'
+    - Removing the copy left in buildwarden (the generalized K3b, after the install design).
+    - Releases and registry publishing, a later step once Jeff's registry/install design lands.
+    - The build-link guarantee (build-link-container) and the Rust relay (M6).
+    - 'Kit changes: a package the driver needs that the kit does not export is its own small buildwarden item (today all five import only public packages).'
+  approach: 'Convert and move in one step, onto the driver repository''s program/componentization. It is a binary already (cmd/warden-driver-container): driver/container, its command and its image files (holder, netns, relay) move; container stays the default driver name. The driver''s tests, its image tooling and its user docs move with it; the book keeps a pointer. go.mod requires github.com/buildwarden/buildwarden at a kit commit (a pseudo-version, moved by an ordinary item). Adoption: CI (test, lint, and the driver conformance suite at the kit pin), the real make targets behind the profile driver-loop-profiles added, and AGENTS.md''s "how each host validates". In buildwarden a second work entry marks the copy left there frozen (changes go to the driver''s repository).'
+  alternatives:
+    - 'A binary in buildwarden first, moved later (K2 as written): Jeff chose one step.'
+    - 'Taking the Rust relay with the move: there is no release to fetch yet (seam 8), and M6 re-proves each link anyway.'
+    - 'Removing the copy in buildwarden in the same item: that needs an install step to exist (K3b''s reasoning).'
 work:
   - repository: buildwarden/buildwarden-driver-container
     trunk: program/componentization

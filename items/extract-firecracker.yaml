@@ -7,6 +7,21 @@ after:
   - program-doc-driver-extraction
 brief:
   problem: The firecracker driver is meant to be a standalone binary (Decision 4), but it is still linked into warden (cmd/warden/linked.go), with its setup, doctor and image code in cmd/warden, and buildwarden-driver-firecracker is an empty scaffold. Until it is a binary in its own repository, its build-link item and its M6 adoption cannot run there.
+  use_cases:
+    - A developer clones the driver repository, runs make test and make build, and gets warden-driver-firecracker built against the kit commit its go.mod pins.
+    - A user puts that binary beside an unmodified warden built at the same kit pin and runs a build that behaves as today; the binary beside warden takes over from the copy in buildwarden (cmd/warden/driverlookup.go).
+    - 'A native session validates the driver from its own repository: it builds warden, driver-conformance and the Go relay at the kit pin and runs the suite and the driver''s existing native cases on linux-kvm.'
+  out_of_scope:
+    - 'Any change of behaviour: the move changes none.'
+    - Removing the copy left in buildwarden (the generalized K3b, after the install design).
+    - Releases and registry publishing, a later step once Jeff's registry/install design lands.
+    - The build-link guarantee (build-link-firecracker) and the Rust relay (M6).
+    - 'Kit changes: a package the driver needs that the kit does not export is its own small buildwarden item (today all five import only public packages).'
+  approach: 'Convert and move in one step, onto the driver repository''s program/componentization. It becomes cmd/warden-driver-firecracker, as vz did in k2-vz-binary: setup, doctor, image and clean move behind the driver''s commands, and tools/firecracker-vm moves; the linked row in warden stays, frozen. The driver''s tests, its image tooling and its user docs move with it; the book keeps a pointer. go.mod requires github.com/buildwarden/buildwarden at a kit commit (a pseudo-version, moved by an ordinary item). Adoption: CI (test, lint, and the driver conformance suite at the kit pin), the real make targets behind the profile driver-loop-profiles added, and AGENTS.md''s "how each host validates". In buildwarden a second work entry marks the copy left there frozen (changes go to the driver''s repository).'
+  alternatives:
+    - 'A binary in buildwarden first, moved later (K2 as written): Jeff chose one step.'
+    - 'Taking the Rust relay with the move: there is no release to fetch yet (seam 8), and M6 re-proves each link anyway.'
+    - 'Removing the copy in buildwarden in the same item: that needs an install step to exist (K3b''s reasoning).'
 work:
   - repository: buildwarden/buildwarden-driver-firecracker
     trunk: program/componentization

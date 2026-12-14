@@ -4,6 +4,19 @@ kind: scoped
 priority: 3
 brief:
   problem: 'On Hyper-V every build''s relay VM is on one shared Internal NAT switch. The Go relay listens on :8300 (POST /v1/complete ends a build, /v1/output writes into it) and on :80 and :443 on every interface with no authentication, the relay VM init leaves INPUT open on the NAT interface, and in vm mode the relay refuses only its own build link: build A can send Host: <relay B>:8300 through relay A and end build B with an exit code it picks, write into B''s output, or put traffic into B''s ledger. The Rust relay binds to the build address only, but its appliance copied the open NAT-side INPUT. Verified in code (buildwarden 848a2027, buildwarden-relay fd8c563), not yet on a live host.'
+  use_cases:
+    - Two Hyper-V builds run at once and neither can reach the other's relay control plane, proxy or DNS.
+    - A conformance case shows a vm-mode relay's control plane does not answer on its upstream interface.
+    - A driver author reads in the specifications that the control plane is reachable from the build link only, and that another build's endpoint reached through the relay is not the relay answering.
+  out_of_scope:
+    - 'Container mode''s bridge-to-bridge reach and the relay container''s egress: GUEST-46 makes them the driver''s (build-link-container).'
+    - 'vm-mode egress to the LAN and metadata: a policy question, relay-refuses-self-dial.'
+    - A per-build credential on the control plane.
+  approach: 'The Go relay binds 8300, 80, 443 and 53 to the build-link address in vm mode, as the Rust relay does: an exception to the Go relay''s freeze, for security. tools/relay-vm/init and the relay''s appliance/init accept on the NAT interface only established traffic and 8301 until the claim, and drop the rest. The relay guest API gains a GUEST rule that the control plane is reachable from the build link only, with a conformance case; DRV-79 gains one sentence that another build''s endpoint reached through the relay''s upstream is not the relay answering. Proved natively by two concurrent builds on windows-hyperv.'
+  alternatives:
+    - 'Leave the Go relay frozen and let hyperv''s M6 close it: the pilot ships with a cross-build hole until then.'
+    - 'A per-build bearer on the control plane: a larger seam change.'
+    - 'Hyper-V port ACLs in the driver: covers one driver only.'
 work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
@@ -19,4 +32,4 @@ hosts:
 leases:
   - step: design
     by: jeff
-    until: 2026-12-14T23:18:24Z
+    until: '2026-12-14T23:18:24Z'
