@@ -6,13 +6,21 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 | Item | Priority | State | Owed |
 |---|---|---|---|
+| driver-loop-profiles | 1 | needs-jeff | design (cloud, waits for q1) |
+| program-doc-driver-extraction | 1 | needs-jeff | design (cloud, waits for q1) |
 | program-land | 2 | held |  |
-| build-link-container | 3 | idea |  |
-| build-link-firecracker | 3 | idea |  |
-| build-link-hyperv | 3 | idea |  |
-| build-link-qemu | 3 | idea |  |
-| build-link-vz | 3 | idea |  |
+| build-link-container | 3 | queued | design (cloud, waits for extract-container) |
+| build-link-firecracker | 3 | queued | design (cloud, waits for extract-firecracker) |
+| build-link-hyperv | 3 | queued | design (cloud, waits for extract-hyperv) |
+| build-link-qemu | 3 | queued | design (cloud, waits for extract-qemu) |
+| build-link-vz | 3 | queued | design (cloud, waits for extract-vz) |
+| extract-container | 3 | queued | design (cloud, waits for driver-loop-profiles) |
+| extract-firecracker | 3 | queued | design (cloud, waits for driver-loop-profiles) |
+| extract-hyperv | 3 | queued | design (cloud, waits for driver-loop-profiles) |
+| extract-qemu | 3 | queued | design (cloud, waits for driver-loop-profiles) |
+| extract-vz | 3 | queued | design (cloud, waits for driver-loop-profiles) |
 | prebuilt-artifacts | 3 | held |  |
+| relay-control-plane-build-link | 3 | needs-jeff | design (cloud, waits for q1) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
 | m5-truststore-endpoints | 6 | idea |  |
@@ -49,24 +57,21 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | loop-takes-failing-update-prs | 39 | idea |  |
 | hyperv-clean-cross-account | 40 | idea |  |
 | claim-port-unreachable-from-build | 42 | idea |  |
-| hyperv-service | 44 | needs-jeff |  |
 | loop-attended-host-round | 45 | idea |  |
 | hyperv-service-restricted-identity | 46 | idea |  |
+| hyperv-service-address-read-refusal | 47 | idea |  |
 
-16 items have merged (`items/done/`).
+17 items have merged (`items/done/`).
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
-- hyperv-service: q2 (blocks all): validate/windows-hyperv was given back twice in a row with no new commit (at buildwarden/buildwarden-driver-hyperv 483b193a2a1e9c61ec6b554936cf1f6724a4de64); the last time: attended: needs Jeff's elevated shell; run /native attended windows-desktop; unattended, make test and make build passed again at 483b193a2a1e, none of the 13 cases ran; evidence/hyperv-service/windows-hyperv-483b193a2a1e.md. What changes before it is tried again?
+- driver-loop-profiles: q1 (blocks design): 1. The brief says hyperv's existing profile is checked and kept, and the item has a hyperv work entry. The check found that hyperv's triggers name only the service's paths (security: internal/service/, cmd/warden-hyperv-service/; surface: cmd/warden-hyperv-service/), so the driver extract-hyperv brings (cmd/warden-driver-hyperv and its code) would raise neither trigger once it has merged. Kept byte for byte, the hyperv branch has no change, so no pull request, and wf mark build pass needs one for every entry. Only the hyperv part of the design (decision 10) depends on this. Should hyperv's triggers take the same code paths as the other four drivers' profiles, or stay as they are?
+- program-doc-driver-extraction: q1 (blocks design): 1. a4 says you end the freeze no earlier than the pilot driver's release (wave 4). With the five drivers extracting in parallel in wave 3 and releases now a later step after the driver-management design, wave 4 no longer holds the pilot, and the brief does not list a4 among the sections to amend. What should a4 anchor on? The rest of the design is written; only a4's line and its 2026-12-14 mark depend on this (design decision 8).
+- relay-control-plane-build-link: q1 (blocks design): Four details the design wrote on its recommendation, each marked (asked) in relay-control-plane-build-link.design.md; none changes another section. 1. GUEST-57's scope (decisions 2 and 9): the brief words the rule as the control plane reachable from the build link only. Shall it cover every service of the guest API, DNS, the proxy, interception and the control plane (a, recommended: the problem's harm to B's ledger goes through B's proxy, and the case checks five ports instead of one), or the control plane alone, as the brief words it (b: the specification then says nothing of 80, 443 and 53 on other interfaces, which the code closes all the same)? 2. Merge order: the item's work entries carry no after, and LOOP.md's Design section has each dependent entry name the specification's. Will you add after: [buildwarden/buildwarden-specs] to the buildwarden and buildwarden-relay entries (a, recommended: wf then holds both merges until the specs merge), or leave the order to the note's Merge order alone (b: nothing enforces it)? 3. buildwarden-relay's pin of relay-guest-api (decision 11): keep it at the specs PR's head commit after that PR merges, with no tag, as you decided for the driver items on 2026-12-14 (a, recommended: no tag to make), or have the item's last commit move it to a dev tag you make once the specs PR merges (b: one more step of yours between the merges)? 4. Hosts: tools/relay-vm/init is shared by the qemu and firecracker drivers, and the item names only windows-hyperv. Will you add qemu-any to the item's hosts (a, recommended: one qemu build shows the new NAT-side rules leave the claim, the tunnel and the upstream working), add qemu-any and linux-kvm (b: firecracker too, which may wait for the dedicated Linux machine), or keep windows-hyperv alone (c: the qemu and firecracker relays take the change unproven natively)?
 
 ## As Jeff chooses, 4: saved for scoping
 
 - program-land: q1 (a hold, resumes every program trunk has the program's last phase merged): Held until the program's end (program-north-star Decision 12): program-land lands the componentization program, so it starts only once every program trunk has the program's last phase merged. Resume then, or earlier on Jeff's word for an early landing. Recommended: resume it
-- build-link-container: an idea to scope: The container driver enforces and proves the build-link guarantee S3 defines, in its own native validation
-- build-link-firecracker: an idea to scope: The firecracker driver enforces and proves the build-link guarantee S3 defines, in its own native validation
-- build-link-hyperv: an idea to scope: The hyperv driver enforces and proves the build-link guarantee S3 defines, in its own native validation
-- build-link-qemu: an idea to scope: The qemu driver enforces and proves the build-link guarantee S3 defines, in its own native validation
-- build-link-vz: an idea to scope: The vz driver enforces and proves the build-link guarantee S3 defines, in its own native validation
 - prebuilt-artifacts: q10 (a hold, resumes program-end): (q1 in the old loop) Hold (Jeff, 2026-11-21), replacing the K1 hold: until the componentization program (FLOW-20) completes. The componentization program (FLOW-20) is the north star until it completes (Jeff, 2026-11-21): work not part of the component split waits; there is no release before the program ends and usage is low, so this item is cheaper done on the post-split structure. On resume the item returns to Design once for the delta the program's structure brings (K1's and later phases': the lookup beside the driver, relaysource, what a driver binary reports for host-files.json, BOOT-02), and that delta is reviewed (FLOW-06, FLOW-19). Recommended: resume: the componentization program has completed (name the process item that retired FLOW-20); the item goes back to Design for the delta
 - workdir-in-context: q1 (a hold, resumes program-end): Hold (Jeff, 2026-11-21), replacing the K1 hold: until the componentization program (FLOW-20) completes. The componentization program (FLOW-20) is the north star until it completes (Jeff, 2026-11-21): work not part of the component split waits; there is no release before the program ends and usage is low, so this item is cheaper done on the post-split structure. On resume the item returns to Design once for the delta the program's structure brings (K1's and later phases': newRequest's refusal, the kit's work-directory backstop, the FROM check under the base image, start.base_image), and that delta is reviewed (FLOW-06, FLOW-19). Recommended: resume: the componentization program has completed (name the process item that retired FLOW-20); the item goes back to Design for the delta
 - collector-failure-fails-open: an idea to scope: A collector failure on build-script, bootstrap or cwd reaches the build as 404, so a bootstrap config that failed to load reads as no config and exclusive trust silently becomes append (fails open)
@@ -98,7 +103,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - prepared-image-metadata-file: an idea to scope: A prepared image may carry an optional metadata file that names the image's hash, so that it is not confused with another image's when found apart from it, and is used as the image's metadata; prepared_by is then that metadata, not signed content of the vm-disk-chain payload (GLOBAL-12), and an image prepared once and shared between hosts (uploaded to S3, say) has a defined provenance
 - clean-doc-stale-containers: an idea to scope: The CLI and drivers guides still say warden clean removes leftover containers and checks the runtime setting under qemu and vz, which configuration.md and clean.go say it no longer does
 - relay-collector-roots: an idea to scope: Roots for an https collector_url: the Rust relay has no built-in roots, so M2 refuses an https direct collector at start (500); give the claim a way to name the collector's roots, kept apart from upstream_ca_certs (the build's trust).
-- relay-refuses-self-dial: an idea to scope: The relay refuses to dial loopback and its own addresses in every mode, so http://127.0.0.1/ or the relay's address cannot loop back into its own ports (GUEST-46 refuses nothing in container mode); amend GUEST-46.
+- relay-refuses-self-dial: an idea to scope: The relay bounds its upstream dials in every mode, amending GUEST-46 - loopback and its own addresses (so http://127.0.0.1/ or the relay's address cannot loop back into its own ports; GUEST-46 refuses nothing in container mode), and private, link-local and metadata destinations (169.254.169.254, 100.100.100.200), which vm-mode relays reach today, with an explicit allow list for an operator's LAN mirrors.
 - driver-sighup-skips-teardown: an idea to scope: A driver binary that receives SIGHUP ends without teardown: seen on vz when warden died while the driver was stopped (orphaned process group); nothing was left there, but qemu's VMs are child processes that could outlive it
 - vz-reap-other-builds-relay: an idea to scope: vz reap exits 1 for a build that left nothing when another build's relay shares the 16-character command name and its executable cannot be read (f6 of k2-vz-binary, driver/vz/procs_darwin.go)
 - loop-takes-failing-update-prs: an idea to scope: The loop takes over a failing automated update PR: wf notices an open PR with the update label whose CI failed and builds on its branch, as a fix for a red trunk
@@ -106,8 +111,27 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - claim-port-unreachable-from-build: an idea to scope: Specification rules and conformance cases for the environment's firewall in vm and container modes, so the appliance's rules are machine-checked: the claim port unreachable from the build side, and the build side's TCP 80 and 443 and DNS on 53, to any address, brought onto the relay
 - loop-attended-host-round: an idea to scope: A native host round that needs Jeff at the machine: today an unattended session takes the step, gives it back, and only a second release raises a question
 - hyperv-service-restricted-identity: an idea to scope: The Hyper-V service runs under a restricted service identity with reduced privileges, instead of LocalSystem with all of them
+- hyperv-service-address-read-refusal: an idea to scope: The Hyper-V service answers host_failed, not nat_unusable, when its read of the host's addresses fails (note f7 of hyperv-service)
 
 ## Notes
 
-- hyperv-service: validate/windows-hyperv: buildwarden/buildwarden-driver-hyperv lists no native.unaffected.windows-hyperv, so every change of its branch re-runs the host
-- config.yaml names no profile for buildwarden/buildwarden-driver-hyperv, so no gate runs there and no changed path raises a design review
+- config.yaml names no profile for buildwarden/buildwarden-driver-container, so no gate runs there and no changed path raises a design review
+- config.yaml names no profile for buildwarden/buildwarden-driver-vz, so no gate runs there and no changed path raises a design review
+- config.yaml names no profile for buildwarden/buildwarden-driver-qemu, so no gate runs there and no changed path raises a design review
+- config.yaml names no profile for buildwarden/buildwarden-driver-firecracker, so no gate runs there and no changed path raises a design review
+- the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
+- the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
+- build-link-container: validate/macos-finch: buildwarden/buildwarden-driver-container lists no native.unaffected.macos-finch, so every change of its branch re-runs the host
+- build-link-container: validate/container-any: buildwarden/buildwarden-driver-container lists no native.unaffected.container-any, so every change of its branch re-runs the host
+- build-link-firecracker: validate/linux-kvm: buildwarden/buildwarden-driver-firecracker lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
+- build-link-qemu: validate/macos-qemu: buildwarden/buildwarden-driver-qemu lists no native.unaffected.macos-qemu, so every change of its branch re-runs the host
+- build-link-vz: validate/macos-vz: buildwarden/buildwarden-driver-vz lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
+- extract-container: validate/macos-finch: buildwarden/buildwarden-driver-container lists no native.unaffected.macos-finch, so every change of its branch re-runs the host
+- extract-container: validate/container-any: buildwarden/buildwarden-driver-container lists no native.unaffected.container-any, so every change of its branch re-runs the host
+- extract-firecracker: validate/linux-kvm: buildwarden/buildwarden-driver-firecracker lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
+- extract-qemu: validate/macos-qemu: buildwarden/buildwarden-driver-qemu lists no native.unaffected.macos-qemu, so every change of its branch re-runs the host
+- extract-vz: validate/macos-vz: buildwarden/buildwarden-driver-vz lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
+- relay-control-plane-build-link: validate/windows-hyperv: buildwarden/buildwarden-relay lists no native.unaffected.windows-hyperv, so every change of its branch re-runs the host
+- relay-control-plane-build-link: validate/windows-hyperv: buildwarden/buildwarden-specs lists no native.unaffected.windows-hyperv, so every change of its branch re-runs the host
+- the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
+- config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
