@@ -235,7 +235,10 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261214T173703Z
     when: 2026-12-14T18:05:29Z
     note: 'case 4: ensure_network answers host_failed ''Value cannot be null. Parameter name: name'': the Hyper-V cmdlets need COMPUTERNAME, which decision 25''s environment lacks (reproduced; NetNat/NetAdapter/NetTCPIP do not); cases 1-3, 13 pass; machine as before; evidence/hyperv-service/windows-hyperv-483b193a2a1e.md'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: 445920ae564a87fa861dce027121d47892005837
     by: cloud/20261214T180547Z
-    until: 2026-12-14T20:05:51Z
+    when: 2026-12-14T18:08:53Z
+    note: COMPUTERNAME asked of Windows and added to decision 25's environment (445920ae); tests, lint (windows, linux), build pass; config.yaml names no profile for buildwarden/buildwarden-driver-hyperv, so no gate runs there and no changed path raises a design review
