@@ -19,6 +19,11 @@ work:
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
     branch: feat/program-doc-driver-extraction
+triggers:
+  - kind: security
+    why: the branch changes docs/program/componentization.md (docs/ is a security authority path) and records that the frozen in-tree driver copies get no security fixes until K3b removes them
+    by: cloud/20261214T221225Z
+    raised_at: 2026-12-14T22:13:58Z
 questions:
   - id: q1
     text: 1. a4 says you end the freeze no earlier than the pilot driver's release (wave 4). With the five drivers extracting in parallel in wave 3 and releases now a later step after the driver-management design, wave 4 no longer holds the pilot, and the brief does not list a4 among the sections to amend. What should a4 anchor on? The rest of the design is written; only a4's line and its 2026-12-14 mark depend on this (design decision 8).
@@ -32,19 +37,9 @@ questions:
     answer: 'Every driver running from its own repository (wave 3''s gate): a4 anchors on it, as the closest match to Decision 14''s ''until the large majority of the program has landed''. The freeze is the program-wide feature freeze of Decision 14. (Jeff, in the sitting: "Yes, your changed recommendation matches my instinct. option 2")'
     answered_at: 2026-12-14T21:44:22Z
     applied: design
-leases:
+marks:
   - step: design
-    by: jeff
-    until: 2026-12-14T23:17:56Z
-    released: 2026-12-14T21:19:22Z
-    at:
-      buildwarden/buildwarden-ai-workflow: ""
-    why: handed off
-  - step: design
-    by: cloud/20261214T211928Z
-    until: 2026-12-14T23:19:46Z
-    released: 2026-12-14T21:25:18Z
-    why: waiting on q1
-  - step: design
+    result: pass
     by: cloud/20261214T221225Z
-    until: 2026-12-15T00:12:37Z
+    when: 2026-12-14T22:13:58Z
+    note: design complete with q1 folded in (a4 anchors on wave 3's gate)
