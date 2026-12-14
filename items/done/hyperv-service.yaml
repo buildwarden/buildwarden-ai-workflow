@@ -256,7 +256,10 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261214T173703Z
     when: 2026-12-14T20:17:54Z
     note: attended round, cases 1-13 pass at 445920ae (COMPUTERNAME fix confirmed in case 4); machine as before; evidence/hyperv-service/windows-hyperv-445920ae564a.md
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: 445920ae564a87fa861dce027121d47892005837
     by: machine:windows-desktop/windows-desktop.20261214T202002Z
-    until: 2026-12-14T22:20:09Z
+    when: 2026-12-14T20:20:17Z
+    note: merged as buildwarden/buildwarden-driver-hyperv 8c08437b7b7706b85eccf67997a95e42e1534960
