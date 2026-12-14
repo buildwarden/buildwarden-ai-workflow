@@ -16,3 +16,7 @@ work:
     branch: feat/relay-control-plane-build-link
 hosts:
   - windows-hyperv
+leases:
+  - step: design
+    by: jeff
+    until: 2026-12-14T23:18:24Z
