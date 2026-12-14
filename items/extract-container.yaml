@@ -1,0 +1,19 @@
+item: extract-container
+title: The container driver moves to buildwarden-driver-container, its own repository
+kind: scoped
+priority: 3
+after:
+  - driver-loop-profiles
+  - program-doc-driver-extraction
+brief:
+  problem: The container driver is a standalone binary by design (Decision 4; a binary since K1), but its code, CI and native validation live in buildwarden/buildwarden and buildwarden-driver-container is an empty scaffold. Until it moves, its build-link item and its M6 adoption cannot run in its own repository.
+work:
+  - repository: buildwarden/buildwarden-driver-container
+    trunk: program/componentization
+    branch: feat/extract-container
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/extract-container
+hosts:
+  - macos-finch
+  - container-any
