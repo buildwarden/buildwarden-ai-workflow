@@ -249,6 +249,12 @@ design's text:
   environment also holds `windir` and `BWHVS_MODULES` (the module
   directory, a constant of the host). Why: the script is then one argument
   with no quoting, and Windows PowerShell needs `windir` to start.
+- The environment also holds `COMPUTERNAME`, asked of Windows
+  (`GetComputerName`), and the specification says so. Why: the Hyper-V
+  module takes its default `-ComputerName` from it, and without it
+  `Get-VMSwitch` failed with "Value cannot be null" in the windows-hyperv
+  round (case 4); decision 25 leaves what else PowerShell needs to the
+  builder, as a value asked of Windows.
 - The design's layout has four packages; install and uninstall are a fifth,
   `internal/service/install`, behind an interface. Why: their order and
   their lines are tested on any system.
