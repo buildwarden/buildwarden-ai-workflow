@@ -45,6 +45,14 @@ findings:
     by: cloud/20261215T105559Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 3257e56dfc0467359a1ff5397c28beac32a76c32
+  - id: f4
+    class: note
+    rule: TEST
+    where: buildwarden/buildwarden-driver-hyperv:internal/service/install/install.go:218
+    text: 'The new refusal ''read the state of BuildWardenHyperVService: <why>'', documented in docs/service.md, has no test: the fake''s Stopped never fails. Suggested: a Stopped error field in fakeSystem and a case in TestInstallAlreadyInstalledRefusals expecting that message, startFix, and no Start.'
+    by: cloud/20261215T105559Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 3257e56dfc0467359a1ff5397c28beac32a76c32
 marks:
   - step: build
     result: pass
