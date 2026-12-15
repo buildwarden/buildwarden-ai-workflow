@@ -10,3 +10,7 @@ work:
     branch: feat/hyperv-service-install-idempotent
 hosts:
   - windows-hyperv
+leases:
+  - step: build
+    by: cloud/20261215T105559Z
+    until: 2026-12-15T12:56:12Z
