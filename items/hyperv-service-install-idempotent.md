@@ -26,3 +26,15 @@ guard. It still never replaces a registered service.
 
 - Host `windows-hyperv`: install can be shown only on Windows, from an
   elevated shell, so the round is attended.
+- Over a registered service, install also reads back the directory and
+  the copy as a first install does (only LocalSystem, Administrators and
+  TrustedInstaller can change them, no link) before it says it is
+  installed: a success means what a first install's does.
+- "The registered copy" is the registration whose command is install's own
+  (`"<Program Files>\BuildWarden\warden-hyperv-service.exe" run`, compared
+  without case); any other command is refused with today's message. A copy
+  that differs, or cannot be read, is refused with that message followed by
+  why, and the same fix.
+- The specification is unchanged: its only text of install, the fix of
+  `version_mismatch` (uninstall, then install with the matching file), still
+  holds, since a different binary is still refused.
