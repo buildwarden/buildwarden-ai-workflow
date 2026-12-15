@@ -6,8 +6,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 | Item | Priority | State | Owed |
 |---|---|---|---|
-| driver-loop-profiles | 1 | needs-jeff | design (cloud, waits for q1) |
-| program-doc-driver-extraction | 1 | needs-jeff | design (cloud, waits for q1) |
+| driver-loop-profiles | 1 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
+| program-doc-driver-extraction | 1 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | program-land | 2 | held |  |
 | build-link-container | 3 | queued | design (cloud, waits for extract-container) |
 | build-link-firecracker | 3 | queued | design (cloud, waits for extract-firecracker) |
@@ -20,7 +20,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | extract-qemu | 3 | queued | design (cloud, waits for driver-loop-profiles) |
 | extract-vz | 3 | queued | design (cloud, waits for driver-loop-profiles) |
 | prebuilt-artifacts | 3 | held |  |
-| relay-control-plane-build-link | 3 | needs-jeff | design (cloud, waits for q1) |
+| relay-control-plane-build-link | 3 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
 | m5-truststore-endpoints | 6 | idea |  |
@@ -60,14 +60,17 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | loop-attended-host-round | 45 | idea |  |
 | hyperv-service-restricted-identity | 46 | idea |  |
 | hyperv-service-address-read-refusal | 47 | idea |  |
+| relay-release-image-driver-integration | 48 | idea |  |
+| hyperv-service-install-idempotent | 49 | needs-host | design-review (jeff); validate/windows-hyperv (host:windows-hyperv) |
 
 17 items have merged (`items/done/`).
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
-- driver-loop-profiles: q1 (blocks design): 1. The brief says hyperv's existing profile is checked and kept, and the item has a hyperv work entry. The check found that hyperv's triggers name only the service's paths (security: internal/service/, cmd/warden-hyperv-service/; surface: cmd/warden-hyperv-service/), so the driver extract-hyperv brings (cmd/warden-driver-hyperv and its code) would raise neither trigger once it has merged. Kept byte for byte, the hyperv branch has no change, so no pull request, and wf mark build pass needs one for every entry. Only the hyperv part of the design (decision 10) depends on this. Should hyperv's triggers take the same code paths as the other four drivers' profiles, or stay as they are?
-- program-doc-driver-extraction: q1 (blocks design): 1. a4 says you end the freeze no earlier than the pilot driver's release (wave 4). With the five drivers extracting in parallel in wave 3 and releases now a later step after the driver-management design, wave 4 no longer holds the pilot, and the brief does not list a4 among the sections to amend. What should a4 anchor on? The rest of the design is written; only a4's line and its 2026-12-14 mark depend on this (design decision 8).
-- relay-control-plane-build-link: q1 (blocks design): Four details the design wrote on its recommendation, each marked (asked) in relay-control-plane-build-link.design.md; none changes another section. 1. GUEST-57's scope (decisions 2 and 9): the brief words the rule as the control plane reachable from the build link only. Shall it cover every service of the guest API, DNS, the proxy, interception and the control plane (a, recommended: the problem's harm to B's ledger goes through B's proxy, and the case checks five ports instead of one), or the control plane alone, as the brief words it (b: the specification then says nothing of 80, 443 and 53 on other interfaces, which the code closes all the same)? 2. Merge order: the item's work entries carry no after, and LOOP.md's Design section has each dependent entry name the specification's. Will you add after: [buildwarden/buildwarden-specs] to the buildwarden and buildwarden-relay entries (a, recommended: wf then holds both merges until the specs merge), or leave the order to the note's Merge order alone (b: nothing enforces it)? 3. buildwarden-relay's pin of relay-guest-api (decision 11): keep it at the specs PR's head commit after that PR merges, with no tag, as you decided for the driver items on 2026-12-14 (a, recommended: no tag to make), or have the item's last commit move it to a dev tag you make once the specs PR merges (b: one more step of yours between the merges)? 4. Hosts: tools/relay-vm/init is shared by the qemu and firecracker drivers, and the item names only windows-hyperv. Will you add qemu-any to the item's hosts (a, recommended: one qemu build shows the new NAT-side rules leave the claim, the tunnel and the upstream working), add qemu-any and linux-kvm (b: firecracker too, which may wait for the dedicated Linux machine), or keep windows-hyperv alone (c: the qemu and firecracker relays take the change unproven natively)?
+- driver-loop-profiles: design-review: the final design review, for security (the profiles set triggers.security and native.unaffected for five repositories, deciding which driver changes reach Jeff and which re-run a native host; adds Makefiles; widens hyperv's security paths), departure (decision 10 changes hyperv's loop-profile.yaml triggers and AGENTS.md where the brief said hyperv's profile is kept, as Jeff chose in q1)
+- program-doc-driver-extraction: design-review: the final design review, for security (the branch changes docs/program/componentization.md (docs/ is a security authority path) and records that the frozen in-tree driver copies get no security fixes until K3b removes them)
+- relay-control-plane-build-link: design-review: the final design review, for seam (GUEST-57 added to relay-guest-api with a conformance case, and a sentence added to DRV-79 in driver-contract v1), security (closes the cross-build path on the shared Hyper-V NAT switch: the vm-mode relay serves only on its build link and the relay VM inits drop every new upstream flow except claim port 8301), surface (from the upstream network a relay VM answers nothing but 8301, and the Go relay's vm-mode start line names its address), departure (Jeff's case wording (build A tunnelling through its own relay to relay B) is read as a one-relay conformance case with the harness standing in for A's relay; the two-relay version is the windows-hyperv native case)
+- hyperv-service-install-idempotent: design-review: the final design review, for security (the branch changes internal/service/install/install.go, internal/service/install/install_test.go, internal/service/install/system_windows.go, internal/service/install/system_windows_test.go), surface (the branch changes docs/service.md)
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -112,6 +115,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - loop-attended-host-round: an idea to scope: A native host round that needs Jeff at the machine: today an unattended session takes the step, gives it back, and only a second release raises a question
 - hyperv-service-restricted-identity: an idea to scope: The Hyper-V service runs under a restricted service identity with reduced privileges, instead of LocalSystem with all of them
 - hyperv-service-address-read-refusal: an idea to scope: The Hyper-V service answers host_failed, not nat_unusable, when its read of the host's addresses fails (note f7 of hyperv-service)
+- relay-release-image-driver-integration: an idea to scope: Each relay release image is integration-tested on its platform's native host against the latest release of a known driver before the release is published, so a relay-VM startup script shared across drivers is proven per platform, not per item
 
 ## Notes
 
