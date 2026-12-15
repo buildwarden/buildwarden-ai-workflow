@@ -32,7 +32,10 @@ profile; wf native -check runs them.
 
 The task runs as you, only while you are logged on (no stored password), and
 does not run elevated: Hyper-V work needs your account in the local
-"Hyper-V Administrators" group instead of admin rights.
+"Hyper-V Administrators" group instead of admin rights. It starts Git Bash
+through native/hidden.js, which opens no console window, so a run does not
+flash one on your desktop; the task's last result is still native-tick.sh's
+exit code.
 #>
 param(
     [Parameter(Position = 0)][ValidateSet('check', 'install', 'uninstall', 'install-merge', 'uninstall-merge')]
@@ -58,6 +61,15 @@ function Find-Bash {
         if ($p -and (Test-Path $p)) { return $p }
     }
     return $null
+}
+
+# New-TickAction runs native-tick.sh with the given arguments through
+# wscript.exe and native/hidden.js, which starts Git Bash with no window and
+# exits with its exit code. wscript is a GUI program, so nothing flashes.
+function New-TickAction($tickArgs) {
+    $js = Join-Path $Repo 'native\hidden.js'
+    $arg = "//B //Nologo `"$js`" `"$($script:Bash)`" -lc `"'$($script:UnixRepo)/native/native-tick.sh' $tickArgs`""
+    return New-ScheduledTaskAction -Execute "$env:WINDIR\System32\wscript.exe" -Argument $arg -WorkingDirectory $Repo
 }
 
 # Runs a command in Git Bash with the PATH native-tick.sh uses; returns its output, $null on failure.
@@ -158,8 +170,7 @@ switch ($Command) {
     'install' {
         Check
         if ($script:Problems) { Write-Host 'Fix the problems above first.'; exit 1 }
-        $arg = "-lc `"'$($script:UnixRepo)/native/native-tick.sh' $Machine`""
-        $action = New-ScheduledTaskAction -Execute $script:Bash -Argument $arg -WorkingDirectory $Repo
+        $action = New-TickAction $Machine
         $trigger = New-ScheduledTaskTrigger -Daily -At $At
         $rep = New-ScheduledTaskTrigger -Once -At $At -RepetitionInterval (New-TimeSpan -Hours $EveryHours) -RepetitionDuration (New-TimeSpan -Days 1)
         $trigger.Repetition = $rep.Repetition
@@ -179,8 +190,7 @@ switch ($Command) {
     'install-merge' {
         Check
         if ($script:Problems) { Write-Host 'Fix the problems above first.'; exit 1 }
-        $arg = "-lc `"'$($script:UnixRepo)/native/native-tick.sh' $Machine merge`""
-        $action = New-ScheduledTaskAction -Execute $script:Bash -Argument $arg -WorkingDirectory $Repo
+        $action = New-TickAction "$Machine merge"
         $trigger = New-ScheduledTaskTrigger -Daily -At '00:00'
         $rep = New-ScheduledTaskTrigger -Once -At '00:00' -RepetitionInterval (New-TimeSpan -Minutes $EveryMinutes) -RepetitionDuration (New-TimeSpan -Days 1)
         $trigger.Repetition = $rep.Repetition
