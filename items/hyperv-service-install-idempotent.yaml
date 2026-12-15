@@ -37,6 +37,14 @@ findings:
     by: cloud/20261215T105559Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 3257e56dfc0467359a1ff5397c28beac32a76c32
+  - id: f3
+    class: note
+    rule: 'consolidation: duplication'
+    where: buildwarden/buildwarden-driver-hyperv:internal/service/install/install.go:221
+    text: 'already() repeats Install''s Start-failure refusal (''%s did not reach Running: %v; registered: %s'', startFix) and its two closing Fprintf lines (file/sha256 and pipe) verbatim; a small helper shared by both would keep the two success outputs and the start refusal from drifting.'
+    by: cloud/20261215T105559Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 3257e56dfc0467359a1ff5397c28beac32a76c32
 marks:
   - step: build
     result: pass
