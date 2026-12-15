@@ -8,9 +8,23 @@ work:
   - repository: buildwarden/buildwarden-driver-hyperv
     trunk: program/componentization
     branch: feat/hyperv-service-install-idempotent
+    pr: 2
 hosts:
   - windows-hyperv
-leases:
+triggers:
+  - kind: security
+    why: the branch changes internal/service/install/install.go, internal/service/install/install_test.go, internal/service/install/system_windows.go, internal/service/install/system_windows_test.go
+    by: wf
+    raised_at: 2026-12-15T11:00:48Z
+  - kind: surface
+    why: the branch changes docs/service.md
+    by: wf
+    raised_at: 2026-12-15T11:00:48Z
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: 3257e56dfc0467359a1ff5397c28beac32a76c32
     by: cloud/20261215T105559Z
-    until: 2026-12-15T12:56:12Z
+    when: 2026-12-15T11:00:48Z
+    note: 'install succeeds on the same registered binary (running, or stopped then started); different binary still refused; draft PR #2; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
