@@ -61,7 +61,10 @@ marks:
     by: cloud/20261215T105559Z
     when: 2026-12-15T11:00:48Z
     note: 'install succeeds on the same registered binary (running, or stopped then started); different binary still refused; draft PR #2; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: 3257e56dfc0467359a1ff5397c28beac32a76c32
     by: cloud/20261215T105559Z
-    until: 2026-12-15T13:01:03Z
+    when: 2026-12-15T11:03:15Z
+    note: 'full pass at 3257e56: Jeff''s shape built and tested; 4 note findings (f1-f4)'
