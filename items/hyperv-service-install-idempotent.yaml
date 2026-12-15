@@ -20,6 +20,15 @@ triggers:
     why: the branch changes docs/service.md
     by: wf
     raised_at: 2026-12-15T11:00:48Z
+findings:
+  - id: f1
+    class: note
+    rule: brief
+    where: buildwarden/buildwarden-driver-hyperv:internal/service/install/install.go:192
+    text: 'already() reads back only the command, the copy''s digest and the ACLs of the directory and the copy; it does not read the registration''s account (LocalSystem), start type (automatic) or the event source, which a first install sets. Trigger: a registered service whose account was changed to another user, whose start type was set to manual, or whose event source was removed by hand gets exit 0 and ''already installed from this file'', while the note says a success means what a first install''s does. Behaviour within Jeff''s shape and reachable only by an administrator; suggested: say the narrower meaning in the note and docs/service.md ''Install again'', or read those back too (Jeff''s call if it adds a refusal).'
+    by: cloud/20261215T105559Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 3257e56dfc0467359a1ff5397c28beac32a76c32
 marks:
   - step: build
     result: pass
