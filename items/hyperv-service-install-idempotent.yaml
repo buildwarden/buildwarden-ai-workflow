@@ -29,6 +29,14 @@ findings:
     by: cloud/20261215T105559Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 3257e56dfc0467359a1ff5397c28beac32a76c32
+  - id: f2
+    class: note
+    rule: security
+    where: buildwarden/buildwarden-driver-hyperv:internal/service/install/install.go:199
+    text: 'The registered command is compared with strings.EqualFold, which folds Unicode beyond what Windows'' own case-insensitive path comparison may: for example U+017F (long s) and U+212A (Kelvin sign) fold to s and k, so ''"...\warden-hyperv-ſervice.exe" run'' equals Command(file). Trigger: an administrator registers the service to a file whose name differs from install''s only by such a character; install digests install''s own copy, finds it equal, and prints ''already installed from this file'' while the SCM runs the other file (Await only checks the pipe is served by the service''s process at protocol 3). Needs an elevated actor, so no privilege is gained; suggested: compare with Windows'' ordinal ignore-case rule (CompareStringOrdinal, bIgnoreCase) or require the exact string install registers.'
+    by: cloud/20261215T105559Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 3257e56dfc0467359a1ff5397c28beac32a76c32
 marks:
   - step: build
     result: pass
