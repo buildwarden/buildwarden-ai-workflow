@@ -64,6 +64,8 @@ questions:
     blocks: all
     by: wf
     asked_at: 2026-12-16T23:16:23Z
+    answer: 'Jeff, 2026-12-16: "Fix f28 and retry" — said to the proposal: one more round limited to f28 with its test and the reference row; no other notes touched.'
+    answered_at: 2026-12-16T23:20:40Z
 findings:
   - id: f1
     class: fix
