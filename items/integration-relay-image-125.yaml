@@ -1,0 +1,4 @@
+item: integration-relay-image-125
+title: buildwarden's integration tier1 job fails at the container driver's relay image build (exit status 125) on program/componentization at 848a2027, since about 20:15 UTC 2026-12-16, with no repository change
+priority: 54
+blocks: extract-firecracker
