@@ -15,3 +15,21 @@ Convert and move in one step, onto the driver repository's program/componentizat
 - The copy left in buildwarden is frozen and removed in a later step after the install design (the generalized K3b) (2026-12-14).
 - The Linux cases (Linux qemu, a native Linux container runtime, a firewalld KVM host) go to a dedicated cloud Linux machine Jeff is setting up, not WSL2 (2026-12-14).
 - The loop profiles of the five driver repositories land first (driver-loop-profiles), so every extraction is gated from its first build; Jeff names them in config.yaml, program/componentization first, after that item merges (2026-12-14).
+
+## Decided without Jeff
+
+- "tools/firecracker-vm moves" is read as a copy, as the driver's code is: `driver/firecracker` and `tools/firecracker-vm` stay in buildwarden, frozen, for the linked row, whose removal is out of scope (K3b).
+- The driver's package is `internal/firecracker`, a copy of `driver/firecracker` at the pin that differs only by import paths, its package comment, the fix texts naming buildwarden's tree, and the command wiring, state file, `reap` and `clean`'s `keep_ids`: the profile's code paths, and a copy the review can diff once.
+- `go.mod` names `cmd/warden`, `cmd/relay`, `cmd/warden-io` and the driver conformance command of the pinned module as tools, and `make build` writes `dist/warden`, the driver and the two guest binaries: every program a validation needs comes from the pin, never from a checkout, and `dist/` runs as it is.
+- `make assets` builds the kernel and launcher from the driver's own scripts and the relay's base initramfs from buildwarden's `tools/relay-vm` at the pin, and puts all three beside the driver under the names the kit looks for: the kit's lookup finds them beside the driver's executable, and the relay VM is the relay's, built at the pin.
+- `reap` follows vz's order (the run process on a three-way match, then the build's slot when its lock is free, then its work directories), over the state file `run` saves before it creates anything and again once it holds a slot: the contract requires `reap`, and this is the shape Jeff chose for vz over the copy's existing records.
+- `describe` reports the linked row's capabilities, version `dev` unless set at link time, and the driver repository's issue URL as `bug_url`; `driver.WardenVersion` is the driver's version, as vz's.
+- The boot assets' fix and the launcher stamp's rebuild name `make assets` in the driver repository; every other message is unchanged.
+- CI runs lint (Linux, darwin, windows), test, build and the suite's static tier; the lifecycle tier and buildwarden's firecracker tier-2 checklist run in native validation on `linux-kvm`, and buildwarden's `firecracker.yml` stays for the frozen copy.
+- The profile gains `native.check.linux-kvm: [[firecracker, --version]]`, the driver's one host requirement a machine's install can check.
+- buildwarden's entry changes comments and docs only (frozen notes, `AGENTS.md`, the book's pointers, `CONTRIBUTING.md`, `structure.md`): no check enforces the freeze.
+- Filed the idea `kit-lookups-outside-warden-tree`: the kit's guest-binary and boot-asset lookups fall back to warden's source tree and name it in their fix, which a driver built in its own repository does not have; changing them is a kit change, out of scope.
+
+## Merge order
+
+The driver repository's pull request first, then buildwarden's, whose pointers name the driver repository's docs.
