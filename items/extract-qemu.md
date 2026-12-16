@@ -34,6 +34,8 @@ Convert and move in one step, onto the driver repository's program/componentizat
 - The driver's docs take the book's QEMU section and the installation page's two QEMU parts, with the pseudocode of run, reap and the refresh (FLOW-15); the book's overview keeps its shared VM-driver pseudocode, which describes the frozen copy.
 - buildwarden's entry changes comments and docs only; nothing under `tools/build-vm`, which is on tier 1's bootstrap surface.
 - The profile is unchanged: its check (`qemu-system-aarch64 --version`), hosts and paths fit.
+- `run` makes the work directory in the root its state file records (the request's `tmpdir`, or the system's, made absolute), so that the path in QEMU's command line starts with what `reap` looks for.
+- `docs/driver.md` also gains "Cleaning up": what `warden clean --driver qemu` now reaps and its lines, which the book never had to say.
 
 ## Merge order
 
