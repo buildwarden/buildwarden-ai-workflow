@@ -123,6 +123,14 @@ findings:
     by: cloud/20261216T210024Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
+  - id: f9
+    class: fix
+    rule: 'consolidation: completeness (tier-0 list: the attachment check)'
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/provision.go:289
+    text: 'No test fails when the segment check stops counting adapters: with line 289 changed to accept any number of adapters on the build''s switch (only want[...] > 0 or not started refused), ''go test ./internal/hyperv'' still passes (mutation run in a copy of the head). The neighbouring conditions are held (switch type and the id read-back each fail TestAttachmentScripts when changed). Trigger: a later edit that drops the count lets a third adapter on the build''s private switch pass unseen. Suggested fix: a segmentVerdict case with a third adapter on the switch.'
+    by: cloud/20261216T210024Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
 marks:
   - step: design
     result: pass
