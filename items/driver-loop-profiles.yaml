@@ -20,18 +20,23 @@ work:
   - repository: buildwarden/buildwarden-driver-container
     trunk: program/componentization
     branch: feat/driver-loop-profiles
+    pr: 1
   - repository: buildwarden/buildwarden-driver-vz
     trunk: program/componentization
     branch: feat/driver-loop-profiles
+    pr: 1
   - repository: buildwarden/buildwarden-driver-qemu
     trunk: program/componentization
     branch: feat/driver-loop-profiles
+    pr: 1
   - repository: buildwarden/buildwarden-driver-firecracker
     trunk: program/componentization
     branch: feat/driver-loop-profiles
+    pr: 1
   - repository: buildwarden/buildwarden-driver-hyperv
     trunk: program/componentization
     branch: feat/driver-loop-profiles
+    pr: 3
 triggers:
   - kind: security
     why: the profiles set triggers.security and native.unaffected for five repositories, deciding which driver changes reach Jeff and which re-run a native host; adds Makefiles; widens hyperv's security paths
@@ -66,7 +71,14 @@ marks:
     by: jeff
     when: 2026-12-16T18:36:30Z
     note: 'Jeff, in the sitting: "Yes, that''s the design"'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-container: f0055b004993f36794af134e972a48743aa9fec1
+      buildwarden/buildwarden-driver-firecracker: 36adc1c8003689b162f1988da26f8710b47c424c
+      buildwarden/buildwarden-driver-hyperv: fbc1bd5363f163c651ceb8937670a3cb271d73ef
+      buildwarden/buildwarden-driver-qemu: bedb5df49d7fa0e812f39b0df83ebe49a983431e
+      buildwarden/buildwarden-driver-vz: 6301e3af9d4ffa0ced51e1481cf76d28494e9bce
     by: cloud/20261216T185642Z
-    until: 2026-12-16T20:56:57Z
+    when: 2026-12-16T19:02:53Z
+    note: 'five profiles (hyperv''s triggers widened), four placeholder Makefiles and AGENTS.md pointers; draft PRs open; config.yaml names no profile for buildwarden/buildwarden-driver-container, so no gate runs there and no changed path raises a design review; config.yaml names no profile for buildwarden/buildwarden-driver-vz, so no gate runs there and no changed path raises a design review; config.yaml names no profile for buildwarden/buildwarden-driver-qemu, so no gate runs there and no changed path raises a design review; config.yaml names no profile for buildwarden/buildwarden-driver-firecracker, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
