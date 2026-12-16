@@ -336,30 +336,33 @@ His answers to the design's sixteen questions, 2026-12-16:
   per build before the hyperv-network lock, and says its place relative to
   the disk and seed work may move under decision 71.
 
-Build, first run (head ec8e9e9):
+Build, first run:
 
 - The profile's triggers: the design gives a narrow `triggers.security` and
   `surface`; the trunk has since taken a wider list (PR #3, "Wide on
   purpose"), which covers every path the design names. Built: the trunk's
-  lists unchanged, and only `native.prepare` added.
+  lists unchanged; `native.prepare` and the `make-disk.sh --tools` check
+  added.
 - The pin comparison in CI: the design reads the executor's core version from
   a `dep` line of `go version -m`; the executor is built from core's own
   module, so the line is `mod`. The step accepts either.
-- After an ensure that failed, run joins the ensure's error with the
-  removal's own error and fix, in place of the design's fixed suffix
-  (`; the switch warden-<id> may remain`); the removal's read-back says
-  what did stay.
+- The recipe's source stamp takes the core version from go.mod's require
+  line, not from `go list -m`: the same value, with no module lookup.
+- The recipe's shell test is `tools/relay-disk/recipe_test.sh`, run by CI's
+  `relay-disk` job and not by `make test` (decision 92: nothing runs the
+  scripts in the fast gate). For its cases that reach a build, the two
+  build scripts are stubs; the real build is the same job's next step.
+- `lock-inputs.sh --check` compares each locked URL with the one the index
+  gives: any difference is reported as a newer build.
 - Texts the design does not give word for word, written in its style and
   listed in `docs/driver.md`: the PowerShell output-limit error; the
   no-hypervisor and no-module refusals; the NAT addressing refusals;
   setup's check lines; `could not look for the VM ...`; clean's
-  `Not cleaned:` lines and its cache-kept error; reap's state-file mismatch.
-- `native.check` does not gain `make-disk.sh --tools`, and CI has no
-  `relay-disk` job, until the recipe exists (see below).
+  `Not cleaned:` lines and its cache-kept error; reap's state-file
+  mismatch; the recipe's `--check` and `--tools` lines.
 
 ## Not built yet
 
-The relay disk recipe (decisions 81 to 93), the live test (114), and the
-tier-0 tests of the design's Tests section beyond the fakes-driven ones.
-`make relay-disk` and the driver's fix text name `tools/relay-disk/make-disk.sh`,
-which is not there yet.
+Of the design's Tests section, tier 0: the cases the fakes-driven tests in
+`internal/hyperv` do not yet cover (the hand-back of the build run lists
+them), and the Windows-only test of the process code against a real child.
