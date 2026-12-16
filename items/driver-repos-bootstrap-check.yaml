@@ -1,0 +1,3 @@
+item: driver-repos-bootstrap-check
+title: 'A driver moved to its own repository leaves tier 1''s bootstrap-surface check (BOOT-07) behind: a change to its holder, image files or bootstrap code is tied to bootstrap.md by no check, only by the security trigger'
+priority: 52
