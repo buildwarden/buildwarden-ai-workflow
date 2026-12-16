@@ -70,3 +70,7 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-16T21:14:15Z
     note: 'copied at pin af0dc4b5 into internal/qemu with the binary, reap and detached refresh (driver#2); buildwarden#190 comments/docs only; darwin process tests left to macos-qemu; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261216T192136Z
+    until: 2026-12-17T01:16:18Z
