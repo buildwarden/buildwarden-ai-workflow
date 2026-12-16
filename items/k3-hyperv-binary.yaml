@@ -404,3 +404,7 @@ marks:
     by: cloud/20261216T210024Z
     when: 2026-12-16T23:16:23Z
     note: 'third review at 0972f01c (delta from 255a6fd8): closures f19 and f27 hold; 1 fix finding (f28), 2 notes (f29, f30); reviewer ran make test, make lint, GOOS=windows make lint, nine mutations (eight caught, f29 survived) and a temporary test reproducing f28, all in a copy; nothing run on Windows'
+leases:
+  - step: build
+    by: cloud/20261216T210024Z
+    until: 2026-12-17T01:20:45Z
