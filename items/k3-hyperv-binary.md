@@ -336,8 +336,6 @@ His answers to the design's sixteen questions, 2026-12-16:
   per build before the hyperv-network lock, and says its place relative to
   the disk and seed work may move under decision 71.
 
-## Decided without Jeff
-
 Build, first run (head ec8e9e9):
 
 - The profile's triggers: the design gives a narrow `triggers.security` and
