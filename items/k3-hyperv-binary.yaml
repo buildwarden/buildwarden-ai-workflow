@@ -179,6 +179,14 @@ findings:
     by: cloud/20261216T210024Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
+  - id: f16
+    class: note
+    rule: design (decision 106)
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/clean.go:181
+    text: cacheInUse drops filepath.Glob's error, and the parent-chain read (clean.go:225, provision.go:390) follows Get-VHD with -ErrorAction SilentlyContinue, so a parent that cannot be read ends the chain silently. No trigger named beyond those of the host-read finding.
+    by: cloud/20261216T210024Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
 marks:
   - step: design
     result: pass
