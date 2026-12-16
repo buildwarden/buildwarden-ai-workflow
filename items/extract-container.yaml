@@ -121,7 +121,11 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-16T20:23:03Z
     note: 'full pass at driver 309e415, buildwarden fc7e0ceb: notes f1 (guide overstates a stamped driver''s source builds), f2 (no warning to keep the driver outside the repository it builds), f3 (source-tree error prints version dev)'
-leases:
   - step: validate/container-any
+    result: pass
+    at:
+      buildwarden/buildwarden: fc7e0ceb7e3d798b7dbf86060c85627d1f3f3d24
+      buildwarden/buildwarden-driver-container: 309e415bf0345008fd166f077fe73158387f6d90
     by: host:container-any/windows-desktop.attended-20261216T233317Z
-    until: 2026-12-17T19:34:20Z
+    when: 2026-12-16T23:52:06Z
+    note: 'podman 5.8: cases 1, 2, 5 (Ctrl-C 130, driver killed, warden killed, clean), 7 (suite exit 0, orphaned and exited ok), 8 same as the pin''s copy; evidence/extract-container/container-any-309e415bf034.md'
