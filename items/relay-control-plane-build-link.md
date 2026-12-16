@@ -12,6 +12,7 @@ The Go relay binds 8300, 80, 443 and 53 to the build-link address in vm mode, as
 - GUEST-57 covers every build-facing service of the guest API (DNS, the proxy, interception and the control plane), and the fix is specified as a security item in terms of the build-link contract: GUEST-57 and DRV-79's sentence. The case is another build tunnelling through its own relay to a guessed or predictable address of this one (q1.1, 2026-12-14).
 - The buildwarden and buildwarden-relay entries name buildwarden-specs in `after` (q1.2, 2026-12-14).
 - buildwarden-relay pins relay-guest-api at the specs PR's head commit once it merges, with no tag (q1.3, 2026-12-14).
+- buildwarden-relay moves all five conformance pins and parity/driver's harness line to 3619a2c, so that every pin names one commit and GUEST-57's case runs in its CI (q2, 2026-12-16).
 - The item's hosts stay windows-hyperv alone: the shared relay-VM startup script is the relay's implementation choice, and proving each platform's relay image under a real driver is a release integration test, the idea relay-release-image-driver-integration (q1.4, 2026-12-14).
 - Both system-level proofs are release testing, for their cost and hardware: the conformance case runs against the appliances in qualification.yml, not the per-PR smoke set, and the two-build windows-hyperv case goes to relay-release-image-driver-integration; the item names no host (final design review, 2026-12-16).
 
@@ -29,6 +30,7 @@ The Go relay binds 8300, 80, 443 and 53 to the build-link address in vm mode, as
 - The case reuses the suite's withBuildLink Applies (a build_link declared, not container mode), whose not-applicable reason now names the build link rather than refusals; it waits quiet (1 s) for each of the five answers, as cases do for an answer the relay must not give.
 - buildwarden carries two Tier1-Allow trailers: GLOBAL-08 for relay/ (its relay-guest-api pin does not move, by decision 10) and RELAY-05 for driver-contract/v1.md (one prose sentence, no schema change, as for DRV-79 itself).
 - The new case was run by hand from the specs branch against buildwarden's tools/conformance/targets/relay-vm.toml: it fails against the trunk's Go relay (TCP 53, 80, 443, 8300 and UDP 53 answer at 100.64.0.1, its claim endpoint's address) and passes against the branch's. It passes as well against relay-native's conformance/targets/relay-vm.toml in buildwarden-relay, run the same way.
+- With the pins (q2), xtask's `INTERIM`, the one commit `cargo xtask conformance` lets a pin name while no tag is made, moves from 7e189d1 to 3619a2c: the check still admits one commit, now this item's. Run so in this environment, every suite passes against relay-vm.toml, GUEST-57's case among them.
 - The conformance case starts one relay, as every case does: the harness on the relay's upstream side stands in for the other build's relay that tunnels to this relay's upstream address (q1.1), rather than a case that starts two relays; the two-relay version is the windows-hyperv case.
 
 ## Merge order

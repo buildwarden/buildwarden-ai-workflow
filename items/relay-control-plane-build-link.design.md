@@ -88,7 +88,10 @@
     names the result in the note.
 11. **buildwarden-relay's pin names the specs PR's head commit** (relaxed
     pinning, as `conformance/README.md` describes) and stays at that commit
-    after the specs PR merges, with no tag (Jeff, q1.3).
+    after the specs PR merges, with no tag (Jeff, q1.3). The other four
+    conformance pins and `parity/driver`'s harness line move to the same
+    commit, content-identical to 7e189d1 but for relay-guest-api, so that
+    every pin names one commit, as the gate requires (Jeff, q2).
 12. **Both of this fix's system-level proofs are release testing, not per
     pull request and not a native step of this item (Jeff, final design
     review: "it should be part of the release testing, not the per-PR smoke
@@ -156,8 +159,8 @@ so `wf` holds their merges until the specs merge.
   `CONTRIBUTING.md`: the smoke list is unchanged (decision 12), and "No case checks the
   firewall's rules themselves" says what the new case checks and what it
   does not (the drops themselves).
-- `conformance/relay-guest-api/go.mod` and `conformance/README.md`: the pin
-  (decision 11). `relay-native` changes nothing: it binds at the relay's
+- `conformance/*/go.mod`, `parity/driver/go.mod`, `xtask`'s one interim
+  commit and `conformance/README.md`: the pins (decision 11). `relay-native` changes nothing: it binds at the relay's
   address already.
 
 ## What a user sees
