@@ -80,3 +80,7 @@ marks:
     by: jeff
     when: 2026-12-16T18:56:39Z
     note: 'Jeff, in the sitting: "Approve relay fix" (after moving both system-level proofs to release testing)'
+leases:
+  - step: build
+    by: cloud/20261216T185642Z
+    until: 2026-12-16T20:57:12Z
