@@ -20,6 +20,14 @@ triggers:
     why: the branch changes docs/service.md
     by: wf
     raised_at: 2026-12-15T11:00:48Z
+questions:
+  - id: q1
+    text: 'validate/windows-hyperv was given back twice in a row with no new commit (at buildwarden/buildwarden-driver-hyperv 3257e56dfc0467359a1ff5397c28beac32a76c32); the last time: attended: needs Jeff''s elevated shell; run /native attended windows-desktop. What changes before it is tried again?'
+    options:
+      - retry it as it is
+    blocks: all
+    by: host:windows-hyperv/windows-desktop.20261216T061001Z
+    asked_at: 2026-12-16T06:12:01Z
 findings:
   - id: f1
     class: note
@@ -79,3 +87,8 @@ leases:
   - step: validate/windows-hyperv
     by: host:windows-hyperv/windows-desktop.20261216T061001Z
     until: 2026-12-17T02:11:18Z
+    released: 2026-12-16T06:12:01Z
+    at:
+      buildwarden/buildwarden-driver-hyperv: 3257e56dfc0467359a1ff5397c28beac32a76c32
+    why: 'attended: needs Jeff''s elevated shell; run /native attended windows-desktop'
+    stalled: true
