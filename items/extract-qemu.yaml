@@ -60,3 +60,7 @@ marks:
     by: jeff
     when: 2026-12-16T20:59:39Z
     note: 'Jeff, in the sitting: "Approve qemu design"'
+leases:
+  - step: build
+    by: cloud/20261216T192136Z
+    until: 2026-12-16T22:59:52Z
