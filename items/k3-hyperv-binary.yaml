@@ -315,6 +315,10 @@ findings:
     by: cloud/20261216T210024Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 255a6fd89e57e3e642a6c0035cd57fd880021455
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden-driver-hyperv: 0972f01c8647058eca3a65ba5f6bb5f75456fd5e
+    closed_by: cloud/20261216T210024Z
 marks:
   - step: design
     result: pass
