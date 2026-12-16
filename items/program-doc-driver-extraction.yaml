@@ -24,6 +24,7 @@ triggers:
     why: the branch changes docs/program/componentization.md (docs/ is a security authority path) and records that the frozen in-tree driver copies get no security fixes until K3b removes them
     by: cloud/20261214T221225Z
     raised_at: 2026-12-14T22:13:58Z
+    reviewed_at: 2026-12-16T18:46:25Z
 questions:
   - id: q1
     text: 1. a4 says you end the freeze no earlier than the pilot driver's release (wave 4). With the five drivers extracting in parallel in wave 3 and releases now a later step after the driver-management design, wave 4 no longer holds the pilot, and the brief does not list a4 among the sections to amend. What should a4 anchor on? The rest of the design is written; only a4's line and its 2026-12-14 mark depend on this (design decision 8).
@@ -43,3 +44,8 @@ marks:
     by: cloud/20261214T221225Z
     when: 2026-12-14T22:13:58Z
     note: design complete with q1 folded in (a4 anchors on wave 3's gate)
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-16T18:46:25Z
+    note: 'Jeff, in the sitting: "Approve program doc"'
