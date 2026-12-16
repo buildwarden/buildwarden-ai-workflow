@@ -21,6 +21,9 @@ guard. It still never replaces a registered service.
   - marked for deletion: refused as today.
 - Installing the service in a server's setup is the operator's own script;
   nothing installs it for them.
+- 2026-12-16, after the attended windows-hyperv round: Hyper-V validation
+  is run attended, with his elevated shell (q1); the final design review
+  passes, security and surface, with f1-f4 left as notes.
 
 ## Decided without Jeff
 
