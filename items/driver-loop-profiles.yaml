@@ -82,3 +82,7 @@ marks:
     by: cloud/20261216T185642Z
     when: 2026-12-16T19:02:53Z
     note: 'five profiles (hyperv''s triggers widened), four placeholder Makefiles and AGENTS.md pointers; draft PRs open; config.yaml names no profile for buildwarden/buildwarden-driver-container, so no gate runs there and no changed path raises a design review; config.yaml names no profile for buildwarden/buildwarden-driver-vz, so no gate runs there and no changed path raises a design review; config.yaml names no profile for buildwarden/buildwarden-driver-qemu, so no gate runs there and no changed path raises a design review; config.yaml names no profile for buildwarden/buildwarden-driver-firecracker, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261216T185642Z
+    until: 2026-12-16T21:03:21Z
