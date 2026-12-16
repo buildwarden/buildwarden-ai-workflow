@@ -113,7 +113,11 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-16T20:13:43Z
     note: 'moved at pin 848a2027 (driver#2, buildwarden#188 docs only); lint (3 GOOS), test incl. static tier, tidy clean; lifecycle tier left to CI (no docker here); the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: fc7e0ceb7e3d798b7dbf86060c85627d1f3f3d24
+      buildwarden/buildwarden-driver-container: 309e415bf0345008fd166f077fe73158387f6d90
     by: cloud/20261216T192136Z
-    until: 2026-12-16T22:16:04Z
+    when: 2026-12-16T20:23:03Z
+    note: 'full pass at driver 309e415, buildwarden fc7e0ceb: notes f1 (guide overstates a stamped driver''s source builds), f2 (no warning to keep the driver outside the repository it builds), f3 (source-tree error prints version dev)'
