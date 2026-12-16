@@ -23,6 +23,14 @@ findings:
     by: cloud/20261216T192136Z
     found_at:
       buildwarden/buildwarden: c27af87b6f836a5a637f82d5d464a117ebdfcc3e
+  - id: f2
+    class: note
+    rule: TEST-02
+    where: buildwarden/buildwarden:.github/workflows/integration.yml:30
+    text: 'The pull_request paths now include .github/workflows/integration.yml, but TEST-02 (docs/development/testing.md:55-60) still lists where tier 1 runs without it. For the conformance workflow, TEST-02 names ''the workflow itself'' and makes its paths list the implementation. The list already lagged before this diff: relaycfg/, driver/buildlink, driver/drivercmd, driver/relaysource, conformance/driver and specs/driver-contract are missing from it too. A line in TEST-02 would keep the rule and the workflow in step.'
+    by: cloud/20261216T192136Z
+    found_at:
+      buildwarden/buildwarden: c27af87b6f836a5a637f82d5d464a117ebdfcc3e
 marks:
   - step: build
     result: pass
