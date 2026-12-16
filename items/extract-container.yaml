@@ -39,14 +39,17 @@ triggers:
     why: a dev driver compiles and runs the relay, executor and holder from the driver repository's tree and the pinned buildwarden module; the trusted holder and the --privileged sidecar move; the frozen copy gets no security fixes until K3b
     by: cloud/20261216T192136Z
     raised_at: 2026-12-16T19:57:37Z
+    reviewed_at: 2026-12-16T20:01:59Z
   - kind: surface
     why: new make targets in the driver repository, a new error text for a dev driver outside its source tree, and a new bug_url
     by: cloud/20261216T192136Z
     raised_at: 2026-12-16T19:57:37Z
+    reviewed_at: 2026-12-16T20:01:59Z
   - kind: departure
     why: the brief says the move changes no behaviour, but decision 5 changes a dev build's source tree and its error text
     by: cloud/20261216T192136Z
     raised_at: 2026-12-16T19:57:37Z
+    reviewed_at: 2026-12-16T20:01:59Z
 questions:
   - id: q1
     text: 'Two small questions on extract-container''s design, which is otherwise complete. 1. Which bug address should the moved driver''s describe report? warden prints bug_url with a driver defect; today it is https://github.com/buildwarden/buildwarden/issues/new, where the copy is now frozen and gets no fixes, but the brief says the move changes no behaviour (design decision 6). 2. Should buildwarden''s work entry name the driver repository''s entry in after:, so that wf merges the driver''s PR first? buildwarden''s PR only marks the copy frozen and points the book to the moved docs, which the driver''s PR adds; without after: the two may merge in either order, leaving the pointers dangling for a moment (the item''s file is yours to edit).'
@@ -67,3 +70,8 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-16T19:57:37Z
     note: design complete with q1 folded in (driver repository's bug_url; buildwarden after the driver repository)
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-16T20:01:59Z
+    note: 'Jeff, in the sitting: "Approve both designs"'
