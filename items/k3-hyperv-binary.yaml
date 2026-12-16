@@ -58,6 +58,15 @@ triggers:
     by: jeff
     raised_at: 2026-12-16T20:52:03Z
     reviewed_at: 2026-12-16T21:00:13Z
+findings:
+  - id: f1
+    class: fix
+    rule: design (decisions 67, 106)
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/clean.go:181
+    text: 'cacheInUse tries every hyperv-build-*.lock while Clean still holds the locks of the builds its own sweep took (released only by the deferred unlock at Clean''s return), and a second handle in one process cannot take a held lock. Trigger: ''warden clean --cache --driver hyperv'' on a host where the sweep cleans at least one dead build: the cache is kept with the false reason ''build <id> is running from it'' and the command exits 1; reproduced in a copy of the head with a test (one dead build aaaaaaaa cleaned, cache: true). No tier-0 test combines a swept build with the cache. Suggested fix: release the sweep''s locks before the cache check (or leave the builds this run cleaned out of it), with a test that fails without it.'
+    by: cloud/20261216T210024Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
 marks:
   - step: design
     result: pass
