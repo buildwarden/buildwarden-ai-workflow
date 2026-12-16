@@ -177,3 +177,12 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-16T19:58:53Z
     note: 'delta pass at buildwarden 627a061b: f1 really fixed (pseudocode matches tools/relay-vm/init); f2-f4 stay notes'
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: 627a061b1d3df64856891b4bf1019363470c2bd1
+      buildwarden/buildwarden-relay: 7a82e184b5a3b34915a2b1bbde8aee5e1f221770
+      buildwarden/buildwarden-specs: 3619a2caaa74ca928a31042ee18d31b3bf52aa1a
+    by: cloud/20261216T192136Z
+    when: 2026-12-16T20:44:24Z
+    note: merged as buildwarden/buildwarden af0dc4b547d9b917c803957bcaddce3ae2a1588b, buildwarden/buildwarden-relay a472e81cc34aebfa99531449b8a0e32cfd3a7d62, buildwarden/buildwarden-specs e07460041ca2f314da7ca4275feaa4eff4d35293
