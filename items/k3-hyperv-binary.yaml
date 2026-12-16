@@ -363,6 +363,14 @@ findings:
     by: cloud/20261216T210024Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 46525d7c88ce9ca27a4815fb78590e768fd7ffe7
+  - id: f32
+    class: note
+    rule: The note
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/clean.go:103
+    text: 'The note''s line for this round gives, as the fix where a clean step stays before another object''s commands, ''a VM read late and a warden-<id>-nat left behind, in one build''. That build does not keep the step: a removal names the nat before a late VM (removal.go:77-90), so both clean steps end the fix and both are left out; run in a copy of the head, clean''s fix is ''from an elevated shell: Remove-NetNat ...; Remove-VMSwitch ... -Force; then run warden clean --driver hyperv again''. The step does stay in the middle for a VM that could not be looked for followed by another object''s fix (''run warden clean --driver hyperv; if it stays, ... Remove-VM ... -Force; run warden clean --driver hyperv; install it ..., then run warden clean --driver hyperv, or ...; then run warden clean --driver hyperv again''), which repeats a step and is in the order of the build''s own line. The code and the reference row are right; only the note''s example is not what the code does.'
+    by: cloud/20261216T210024Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 46525d7c88ce9ca27a4815fb78590e768fd7ffe7
 marks:
   - step: design
     result: pass
