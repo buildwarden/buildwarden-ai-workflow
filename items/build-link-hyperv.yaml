@@ -3,7 +3,7 @@ title: The hyperv driver enforces and proves the build-link guarantee S3 defines
 kind: scoped
 priority: 3
 after:
-  - extract-hyperv
+  - k3-hyperv-binary
   - relay-control-plane-build-link
 brief:
   problem: 'S3 put the build-link guarantee into the driver contract (DRV-79 to DRV-83): only the build''s own relay answers the build; each configuration is by construction or by configuration; the driver''s docs state it; a per-build check refuses with a fixable error and a privileged doctor reports every part; native cases 1 to 4 prove it. The Hyper-V driver meets part of it: durable slots are re-verified each build (VerifyNetwork, checkSlotAdapters), but no class is documented; ephemeral and delegate are meant to be by construction yet rest on COM1 wired to a host pipe, integration services (KVP puts the host name into the guest) and the reuse of an existing switch of the build''s name; and kept running builds share the NAT switch with later ones.'
