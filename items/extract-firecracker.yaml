@@ -72,3 +72,7 @@ marks:
     by: jeff
     when: 2026-12-16T20:02:03Z
     note: 'Jeff, in the sitting: "Approve both designs"'
+leases:
+  - step: build
+    by: cloud/20261216T192136Z
+    until: 2026-12-16T22:02:41Z
