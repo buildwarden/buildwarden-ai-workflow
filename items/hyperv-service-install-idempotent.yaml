@@ -68,3 +68,7 @@ marks:
     by: cloud/20261215T105559Z
     when: 2026-12-15T11:03:15Z
     note: 'full pass at 3257e56: Jeff''s shape built and tested; 4 note findings (f1-f4)'
+leases:
+  - step: validate/windows-hyperv
+    by: host:windows-hyperv/windows-desktop.20261216T001001Z
+    until: 2026-12-16T20:11:23Z
