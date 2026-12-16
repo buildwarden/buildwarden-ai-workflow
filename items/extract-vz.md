@@ -15,3 +15,17 @@ Convert and move in one step, onto the driver repository's program/componentizat
 - The copy left in buildwarden is frozen and removed in a later step after the install design (the generalized K3b) (2026-12-14).
 - The Linux cases (Linux qemu, a native Linux container runtime, a firewalld KVM host) go to a dedicated cloud Linux machine Jeff is setting up, not WSL2 (2026-12-14).
 - The loop profiles of the five driver repositories land first (driver-loop-profiles), so every extraction is gated from its first build; Jeff names them in config.yaml, program/componentization first, after that item merges (2026-12-14).
+
+## Decided without Jeff
+
+- "Moves" is read as a copy: `driver/vz`, `cmd/warden-driver-vz`, `tools/vz-image-prep`, `entitlements.plist` and buildwarden's build and signing of `dist/warden-driver-vz` stay there, frozen; a copy its `make build` no longer signs would be the copy removed, which is out of scope.
+- The kit pin is the head of buildwarden's `program/componentization` when the build starts, and every moved file is copied from that commit; `go.mod` names warden, the Go relay, `warden-io` and `driver-conformance` as tools, so every program a validation needs comes from the pin.
+- Layout: `driver/vz` to `internal/vz`, `cmd/warden-driver-vz`, `tools/vz-image-prep` and `entitlements.plist` as they are: the paths the repository's profile already gates.
+- The moved code differs from the pin only in import paths, the bug address and comments naming new paths; its fix texts (`make build`, `entitlements.plist`) already hold in the driver repository, so no message changes.
+- `bug_url` names the driver repository's issues, as Jeff answered for extract-container (q1): reports land where fixes are made.
+- `make build` on an Apple Silicon Mac builds and signs the driver and, from the pin, `warden`, `warden-relay-darwin-arm64` and `warden-io-darwin-arm64`, so `dist/` runs as it is; elsewhere it builds nothing and refuses with a line and exit 2, rather than succeeding silently with nothing built.
+- `sign` is buildwarden's as it is: ad hoc by default, a failed `codesign` a warning.
+- The static tier runs in `make test`, by the moved `TestStaticVZ` against the driver built for the host (the stub off a Mac), so CI and the fast gate check the contract on Linux; CI is Linux only (lint for three systems, test, tidy), as the brief says.
+- The overview's `vz run` and `vz reap` pseudocode moves with the user docs to `docs/how-it-works.md`: FLOW-15 binds a flow change to its pseudocode, which must be where the change is made.
+- The frozen mark is in buildwarden's `AGENTS.md`, `structure.md` and `CONTRIBUTING.md`, not in the copy's code: `driver/vz/image.go` is tier 1's bootstrap surface.
+- Native validation refreshes the active image under sudo (it installs `warden-io` from beside the driver, which this repository's `dist/` now supplies) but does not restore an IPSW again: the restore path is copied unchanged and was proven in k2-vz-binary; an unattended session without sudo gives the step back.
