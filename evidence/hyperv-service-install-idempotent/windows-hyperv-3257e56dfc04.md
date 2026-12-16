@@ -42,3 +42,38 @@ deletion), ending with the uninstall and the comparison with what the first
 case recorded.
 
 To run them: `/native attended windows-desktop`, with Jeff's elevated shell.
+
+## Session `windows-desktop.20261216T061001Z`
+
+Unattended again, at the same pushed head
+`3257e56dfc0467359a1ff5397c28beac32a76c32`, in a new worktree at the same
+path (detached at `origin/feat/hyperv-service-install-idempotent`). Result:
+**not run, given back**, for the same reason: the second release in a row at
+this commit. No native case ran, and nothing on the machine outside the
+loop's checkout was changed.
+
+    make -C .scratch/buildwarden/buildwarden-driver-hyperv/hyperv-service-install-idempotent test
+
+Exit 0.
+
+    go test ./...
+    ok  	github.com/buildwarden/buildwarden-driver-hyperv/cmd/warden-hyperv-service	(cached)
+    ok  	github.com/buildwarden/buildwarden-driver-hyperv/internal/service	(cached)
+    ok  	github.com/buildwarden/buildwarden-driver-hyperv/internal/service/client	(cached)
+    ok  	github.com/buildwarden/buildwarden-driver-hyperv/internal/service/install	(cached)
+    ok  	github.com/buildwarden/buildwarden-driver-hyperv/internal/service/protocol	0.714s
+
+    make -C .scratch/buildwarden/buildwarden-driver-hyperv/hyperv-service-install-idempotent build
+
+Exit 0.
+
+    go build -o dist/warden-hyperv-service.exe ./cmd/warden-hyperv-service
+
+    sha256sum .scratch/buildwarden/buildwarden-driver-hyperv/hyperv-service-install-idempotent/dist/warden-hyperv-service.exe
+
+Exit 0.
+
+    e7c2eaa3598f6f31322992531138b7e17a4ec090577e5c0c4eb03608ceaaa949 *.scratch/buildwarden/buildwarden-driver-hyperv/hyperv-service-install-idempotent/dist/warden-hyperv-service.exe
+
+Not run: every native case, as above. The queue still has no
+`items/hyperv-service-install-idempotent.design.md`.
