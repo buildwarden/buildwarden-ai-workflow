@@ -24,6 +24,11 @@ The Go relay binds 8300, 80, 443 and 53 to the build-link address in vm mode, as
 - No new flag, boot key or claim field: the vm-mode bind address follows from the claim (RELAY-08).
 - buildwarden's spec pins do not move: it pins relay-guest-api v0.1.0, and the trunk's next version carries v0.2.0 cases the frozen Go relay is not held to; the new case runs in buildwarden-relay's CI, and once by hand against the Go relay's relay-vm target.
 - The Go relay's vm-mode start line names its address, since ":8300" would no longer be true.
+- The Go relay's vm-mode bind is a field of relay.Config, BindSelfIP, which vm mode's start step sets beside SelfIP; container and host mode leave it false. Not a flag or config key: no operator sees it.
+- GUEST-57 sits in a new Transport subsection, "On the build link alone", after "On a frame link"; GUEST-2 and its kernel-interface subsection stay as they were but for the note on the Go relay's binds.
+- The case reuses the suite's withBuildLink Applies (a build_link declared, not container mode), whose not-applicable reason now names the build link rather than refusals; it waits quiet (1 s) for each of the five answers, as cases do for an answer the relay must not give.
+- buildwarden carries two Tier1-Allow trailers: GLOBAL-08 for relay/ (its relay-guest-api pin does not move, by decision 10) and RELAY-05 for driver-contract/v1.md (one prose sentence, no schema change, as for DRV-79 itself).
+- The new case was run by hand from the specs branch against buildwarden's tools/conformance/targets/relay-vm.toml: it fails against the trunk's Go relay (TCP 53, 80, 443, 8300 and UDP 53 answer at 100.64.0.1, its claim endpoint's address) and passes against the branch's.
 - The conformance case starts one relay, as every case does: the harness on the relay's upstream side stands in for the other build's relay that tunnels to this relay's upstream address (q1.1), rather than a case that starts two relays; the two-relay version is the windows-hyperv case.
 
 ## Merge order
