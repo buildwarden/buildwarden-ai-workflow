@@ -16,10 +16,12 @@ triggers:
     why: the branch changes internal/service/install/install.go, internal/service/install/install_test.go, internal/service/install/system_windows.go, internal/service/install/system_windows_test.go
     by: wf
     raised_at: 2026-12-15T11:00:48Z
+    reviewed_at: 2026-12-16T19:56:14Z
   - kind: surface
     why: the branch changes docs/service.md
     by: wf
     raised_at: 2026-12-15T11:00:48Z
+    reviewed_at: 2026-12-16T19:56:14Z
 questions:
   - id: q1
     text: 'validate/windows-hyperv was given back twice in a row with no new commit (at buildwarden/buildwarden-driver-hyperv 3257e56dfc0467359a1ff5397c28beac32a76c32); the last time: attended: needs Jeff''s elevated shell; run /native attended windows-desktop. What changes before it is tried again?'
@@ -85,3 +87,8 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261216T191429Z
     when: 2026-12-16T19:17:22Z
     note: 'attended round at 3257e56: same file running/stopped exit 0, other file and other command refused, case-only difference accepted, marked for deletion refused, uninstall restores case 0; evidence/hyperv-service-install-idempotent/windows-hyperv-3257e56dfc04.md'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-16T19:56:14Z
+    note: Jeff passed the security and surface triggers in an attended sitting; f1-f4 stay notes
