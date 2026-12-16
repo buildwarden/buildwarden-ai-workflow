@@ -90,3 +90,7 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-16T23:55:05Z
     note: 'merged the fixed trunk (d0285551) into buildwarden''s branch; no code change; #189 green; the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261216T192136Z
+    until: 2026-12-17T01:56:34Z
