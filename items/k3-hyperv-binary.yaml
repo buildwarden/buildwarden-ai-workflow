@@ -36,7 +36,26 @@ work:
     branch: feat/k3-hyperv-binary
 hosts:
   - windows-hyperv
-leases:
-  - step: design
+triggers:
+  - kind: security
+    why: 'The change touches security paths of the driver repository: go.mod, go.sum, the Makefile, CI scripts and loop-profile.yaml, whose triggers.security gains the relay disk recipe''s init and two build scripts.'
     by: jeff
-    until: 2026-12-16T22:35:45Z
+    raised_at: 2026-12-16T20:52:03Z
+  - kind: surface
+    why: 'A new driver binary with its own commands, flags, keys, messages and documents: no --slots, setup requires a network name, a new cache_dir key, five environment variables no longer read.'
+    by: jeff
+    raised_at: 2026-12-16T20:52:03Z
+  - kind: seam
+    why: The driver becomes a standalone implementer of driver contract v1 through the pinned kit and a client of service protocol 3; it changes neither specification.
+    by: jeff
+    raised_at: 2026-12-16T20:52:03Z
+  - kind: departure
+    why: 'By the owner''s answers it departs from earlier records in two places: one pre-upgrade switch is reported instead of removed by clean, and the service and image store stay on the native host between rounds.'
+    by: jeff
+    raised_at: 2026-12-16T20:52:03Z
+marks:
+  - step: design
+    result: pass
+    by: jeff
+    when: 2026-12-16T20:52:03Z
+    note: 'pair design from the scoping sitting: 30 choices and 16 answers of Jeff''s folded in, 122 decisions, no open question; drafted and checked by reviewers; nothing ran on Windows'
