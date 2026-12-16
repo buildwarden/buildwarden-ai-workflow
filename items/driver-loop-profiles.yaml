@@ -60,6 +60,19 @@ questions:
     answer: 'Widen them: security''s internal/service/ and cmd/warden-hyperv-service/ become cmd/, internal/ and tools/, surface''s cmd/warden-hyperv-service/ becomes cmd/, every other key kept, and AGENTS.md''s list of security paths follows. (Jeff, in the sitting: "Widen the hyperv triggers to match the other drivers")'
     answered_at: 2026-12-14T21:38:25Z
     applied: design
+findings:
+  - id: f1
+    class: note
+    rule: AGENTS.md
+    where: buildwarden/buildwarden-driver-container:AGENTS.md:13
+    text: In all four scaffolds (container, vz, qemu, firecracker) AGENTS.md still says the loop runs under the Loop Contract in buildwarden's docs/development/loop-contract.md 'until it moves', but that file was removed from buildwarden's main and program/componentization (3f571ea, 'Remove the old development loop'). The line the diff adds right below it names LOOP.md as the home of the same rules, so the file now gives two homes, one of them a dead link. The trunk has the stale paragraph and this diff does not cause it; design decision 9 left the rest of AGENTS.md to the extractions. Dropping the Loop Contract bullet when each extraction rewrites AGENTS.md (as hyperv's already does) settles it.
+    by: cloud/20261216T185642Z
+    found_at:
+      buildwarden/buildwarden-driver-container: f0055b004993f36794af134e972a48743aa9fec1
+      buildwarden/buildwarden-driver-firecracker: 36adc1c8003689b162f1988da26f8710b47c424c
+      buildwarden/buildwarden-driver-hyperv: fbc1bd5363f163c651ceb8937670a3cb271d73ef
+      buildwarden/buildwarden-driver-qemu: bedb5df49d7fa0e812f39b0df83ebe49a983431e
+      buildwarden/buildwarden-driver-vz: 6301e3af9d4ffa0ced51e1481cf76d28494e9bce
 marks:
   - step: design
     result: pass
