@@ -63,6 +63,7 @@ His answers to the design's sixteen questions, 2026-12-16:
   Q5 surface paths list cmd/warden-driver-hyperv/ plus the command and settings files; Q16 the image store stays on windows-desktop between rounds;
   Q12 the service's own-NAT branch and setup's create branch are recorded unknowns this round; Q14 he restarts windows-desktop before the first attended pass.
 - 2026-12-16, Q8 (security paths): "Init and build scripts" — triggers.security gains the relay disk recipe's init and build scripts, not its inputs lock.
+- 2026-12-16, f27 (what comments and test text say): "Reword going forward" — the comments, test names and test text f27 names state only what the code now does; what is already pushed is left as it is, with no history rewritten.
 
 ## Decided without Jeff
 
