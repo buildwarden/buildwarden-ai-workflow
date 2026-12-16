@@ -1,3 +1,10 @@
 item: integration-relay-image-125
 title: buildwarden's integration tier1 job fails at the container driver's relay image build (exit status 125) on program/componentization at 848a2027, since about 20:15 UTC 2026-12-16, with no repository change
+kind: fix
 priority: 54
+brief:
+  problem: 'buildwarden''s integration workflow (.github/workflows/integration.yml) fails in tier1 at the container driver''s relay image build (FROM alpine:latest, apk add ca-certificates) with a bare ''exit status 125'', since about 20:15 UTC 2026-12-16 with no repository change; the driver drops the runtime''s stderr, so the cause (Docker Hub pull limit or the Alpine package mirror) is hidden. The fix is CI-only, in integration.yml: a step before tier1 that builds the same base directly so the real error is shown in the log, then removes the failing external dependency for the job (pull alpine from mirror.gcr.io/library/alpine and tag it alpine:latest if it is Docker Hub; retry apk if it is the Alpine mirror). It uses no secret and does not touch driver/container, the frozen copy.'
+work:
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/integration-relay-image-125
