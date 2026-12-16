@@ -27,26 +27,30 @@ repositories:
       - {name: main, merge: jeff}
       - {name: program/componentization, merge: jeff}
   - name: buildwarden/buildwarden-driver-container
+    profile: loop-profile.yaml
     trunks:
-      - {name: main, merge: jeff}
       - {name: program/componentization, merge: windows-desktop}
+      - {name: main, merge: jeff}
   - name: buildwarden/buildwarden-driver-qemu
+    profile: loop-profile.yaml
     trunks:
-      - {name: main, merge: jeff}
       - {name: program/componentization, merge: windows-desktop}
+      - {name: main, merge: jeff}
   - name: buildwarden/buildwarden-driver-vz
+    profile: loop-profile.yaml
     trunks:
-      - {name: main, merge: jeff}
       - {name: program/componentization, merge: windows-desktop}
+      - {name: main, merge: jeff}
   - name: buildwarden/buildwarden-driver-hyperv
     profile: loop-profile.yaml
     trunks:
       - {name: program/componentization, merge: windows-desktop}
       - {name: main, merge: jeff}
   - name: buildwarden/buildwarden-driver-firecracker
+    profile: loop-profile.yaml
     trunks:
-      - {name: main, merge: jeff}
       - {name: program/componentization, merge: windows-desktop}
+      - {name: main, merge: jeff}
 machines:
   - name: macbook
     hosts: [macos-vz, macos-qemu, macos-finch, qemu-any, container-any, macos-any]
