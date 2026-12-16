@@ -76,3 +76,6 @@ leases:
     at:
       buildwarden/buildwarden-driver-hyperv: 3257e56dfc0467359a1ff5397c28beac32a76c32
     why: 'attended: needs Jeff''s elevated shell; run /native attended windows-desktop'
+  - step: validate/windows-hyperv
+    by: host:windows-hyperv/windows-desktop.20261216T061001Z
+    until: 2026-12-17T02:11:18Z
