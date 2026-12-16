@@ -61,7 +61,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | hyperv-service-restricted-identity | 46 | idea |  |
 | hyperv-service-address-read-refusal | 47 | idea |  |
 | relay-release-image-driver-integration | 48 | idea |  |
-| hyperv-service-install-idempotent | 49 | needs-host | design-review (jeff); validate/windows-hyperv (host:windows-hyperv) |
+| hyperv-service-install-idempotent | 49 | needs-jeff |  |
 
 17 items have merged (`items/done/`).
 
@@ -70,7 +70,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - driver-loop-profiles: design-review: the final design review, for security (the profiles set triggers.security and native.unaffected for five repositories, deciding which driver changes reach Jeff and which re-run a native host; adds Makefiles; widens hyperv's security paths), departure (decision 10 changes hyperv's loop-profile.yaml triggers and AGENTS.md where the brief said hyperv's profile is kept, as Jeff chose in q1)
 - program-doc-driver-extraction: design-review: the final design review, for security (the branch changes docs/program/componentization.md (docs/ is a security authority path) and records that the frozen in-tree driver copies get no security fixes until K3b removes them)
 - relay-control-plane-build-link: design-review: the final design review, for seam (GUEST-57 added to relay-guest-api with a conformance case, and a sentence added to DRV-79 in driver-contract v1), security (closes the cross-build path on the shared Hyper-V NAT switch: the vm-mode relay serves only on its build link and the relay VM inits drop every new upstream flow except claim port 8301), surface (from the upstream network a relay VM answers nothing but 8301, and the Go relay's vm-mode start line names its address), departure (Jeff's case wording (build A tunnelling through its own relay to relay B) is read as a one-relay conformance case with the harness standing in for A's relay; the two-relay version is the windows-hyperv native case)
-- hyperv-service-install-idempotent: design-review: the final design review, for security (the branch changes internal/service/install/install.go, internal/service/install/install_test.go, internal/service/install/system_windows.go, internal/service/install/system_windows_test.go), surface (the branch changes docs/service.md)
+- hyperv-service-install-idempotent: q1 (blocks all): validate/windows-hyperv was given back twice in a row with no new commit (at buildwarden/buildwarden-driver-hyperv 3257e56dfc0467359a1ff5397c28beac32a76c32); the last time: attended: needs Jeff's elevated shell; run /native attended windows-desktop. What changes before it is tried again?
 
 ## As Jeff chooses, 4: saved for scoping
 
