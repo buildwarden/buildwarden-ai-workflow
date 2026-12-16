@@ -70,6 +70,15 @@ findings:
     found_at:
       buildwarden/buildwarden: d24388791f2012a40b7d9acce39006a38d314ccd
       buildwarden/buildwarden-driver-qemu: 6f70c3592b8031081c08c4e295175f61185137ef
+  - id: f3
+    class: note
+    rule: 'design (decision 8: what reap could not look at is exit 1)'
+    where: buildwarden/buildwarden-driver-qemu:internal/qemu/procs_linux.go:93
+    text: 'reap lists every process whose command name starts with qemu-system- and fails when the executable or command line of any of them cannot be read. On Linux, /proc/<pid>/exe of another user''s process is EACCES for a non-root user, so on a host that also runs QEMU as another user (libvirt''s libvirt-qemu or qemu user is the common case) every reap of a qemu build exits 1: warden clean --driver qemu, and warden''s own reap after a killed driver, which then also leaves the build''s QEMUs and work directory until a sudo clean. On macOS a QEMU that exits between the kern.proc.all listing and the kern.procargs2 read (procs_darwin.go:107) is the same error, where Linux passes over a process that is gone. As designed and as vz does (k2-vz-binary f6, the idea vz-reap-other-builds-relay); not seen here: Linux validation (qemu-any) waits for its machine. Passing over processes of another user when not root, and gone processes on macOS, would remove both.'
+    by: cloud/20261216T192136Z
+    found_at:
+      buildwarden/buildwarden: d24388791f2012a40b7d9acce39006a38d314ccd
+      buildwarden/buildwarden-driver-qemu: 6f70c3592b8031081c08c4e295175f61185137ef
 marks:
   - step: design
     result: pass
