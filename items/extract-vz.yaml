@@ -33,3 +33,7 @@ work:
       - buildwarden/buildwarden-driver-vz
 hosts:
   - macos-vz
+leases:
+  - step: design
+    by: cloud/20261216T192136Z
+    until: 2026-12-17T01:41:42Z
