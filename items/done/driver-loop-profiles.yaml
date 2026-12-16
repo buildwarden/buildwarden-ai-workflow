@@ -106,7 +106,14 @@ marks:
     by: cloud/20261216T185642Z
     when: 2026-12-16T19:07:03Z
     note: 'full pass at the five heads: one note (f1 scaffold AGENTS.md still names buildwarden''s removed loop-contract.md beside LOOP.md; pre-existing, left to the extractions)'
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-container: f0055b004993f36794af134e972a48743aa9fec1
+      buildwarden/buildwarden-driver-firecracker: 36adc1c8003689b162f1988da26f8710b47c424c
+      buildwarden/buildwarden-driver-hyperv: fbc1bd5363f163c651ceb8937670a3cb271d73ef
+      buildwarden/buildwarden-driver-qemu: bedb5df49d7fa0e812f39b0df83ebe49a983431e
+      buildwarden/buildwarden-driver-vz: 6301e3af9d4ffa0ced51e1481cf76d28494e9bce
     by: machine:windows-desktop/windows-desktop.20261216T191002Z
-    until: 2026-12-16T21:10:44Z
+    when: 2026-12-16T19:11:22Z
+    note: merged as buildwarden/buildwarden-driver-container 4606beb118f9cb251c593a8cb47c8c671227c28e, buildwarden/buildwarden-driver-firecracker 474efd902c86189f9aeb6a63f72c43f6bfa650bd, buildwarden/buildwarden-driver-hyperv bb23936d138c57675aa2577b1a0741cdb54e8f34, buildwarden/buildwarden-driver-qemu 028169e2de2b28c02b8459a3a0ae73571b97172e, buildwarden/buildwarden-driver-vz 32fba1ee026ebdb103b5d80f50f632bab11f2838
