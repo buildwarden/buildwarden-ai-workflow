@@ -28,6 +28,8 @@ questions:
     blocks: all
     by: host:windows-hyperv/windows-desktop.20261216T061001Z
     asked_at: 2026-12-16T06:12:01Z
+    answer: 'Attended round now: Jeff is at windows-desktop with an elevated shell for the cases that need it.'
+    answered_at: 2026-12-16T19:14:23Z
 findings:
   - id: f1
     class: note
