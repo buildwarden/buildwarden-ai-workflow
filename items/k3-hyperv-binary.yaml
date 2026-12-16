@@ -91,6 +91,10 @@ findings:
     by: cloud/20261216T210024Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden-driver-hyperv: 255a6fd89e57e3e642a6c0035cd57fd880021455
+    closed_by: cloud/20261216T210024Z
   - id: f4
     class: fix
     rule: brief (Jeff's answer Q5; design decision 109)
