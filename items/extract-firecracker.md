@@ -15,6 +15,7 @@ Convert and move in one step, onto the driver repository's program/componentizat
 - The copy left in buildwarden is frozen and removed in a later step after the install design (the generalized K3b) (2026-12-14).
 - The Linux cases (Linux qemu, a native Linux container runtime, a firewalld KVM host) go to a dedicated cloud Linux machine Jeff is setting up, not WSL2 (2026-12-14).
 - The loop profiles of the five driver repositories land first (driver-loop-profiles), so every extraction is gated from its first build; Jeff names them in config.yaml, program/componentization first, after that item merges (2026-12-14).
+- The firecracker binary's clean and reap keep today's lines on standard error (`Killed <n> VMM(s) on firecracker slot <s>`, `Removed firecracker work dir: <dir>`, `Removed partial firecracker image: <file>`), not DRV-27's `Removing ...` wording (q1, 2026-12-16).
 
 ## Decided without Jeff
 

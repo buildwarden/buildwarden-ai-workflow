@@ -66,7 +66,7 @@ commit runs it as it runs the container and vz drivers. What was read: both repo
    - `clean`: `Clean` of the copy over the request's `tmpdir`, leaving every build in
      `keep_ids` as well as those whose own build lock is held. `cache: true` removes nothing
      more: `warden clean --cache` removes the whole cache directory, the driver's included,
-     as today. Its lines are today's (asked, q1, decision 15).
+     as today. Its lines are today's (decision 15).
 7. `run` saves the state file (`drivercmd.SaveState`) before it creates anything, and again
    once it holds a slot, before it starts a VMM (DRV-61). It holds the run process's own
    ID, the start time the system reports for it and its executable's path; the temporary
@@ -132,10 +132,10 @@ commit runs it as it runs the container and vz drivers. What was read: both repo
     `README.md` says what the repository holds and how to build it. Its `AGENTS.md` keeps
     the pointers it has and gains how `linux-kvm` validates (Tests). Its `loop-profile.yaml`
     gains `native.check.linux-kvm: [[firecracker, --version]]`; nothing else in it changes.
-15. Clean's and reap's lines (asked, q1): today's lines are kept, `Killed <n> VMM(s) on
+15. Clean's and reap's lines are today's, by Jeff's answer to q1: `Killed <n> VMM(s) on
     firecracker slot <s>`, `Removed firecracker work dir: <dir>` and `Removed partial
-    firecracker image: <file>`, on standard error. Why: the brief changes no behaviour;
-    DRV-27 names `Removing ...` lines, which the suite does not check.
+    firecracker image: <file>`, on standard error, not DRV-27's `Removing ...` wording.
+    Why: the brief changes no behaviour, and the suite does not check the wording.
 16. The buildwarden entry marks the copy frozen and changes no code: the package comments of
     `driver/firecracker` and `tools/firecracker-vm`, and the comment on firecracker's row in
     `cmd/warden/linked.go`, say that the copy is frozen, gets no changes, security fixes
@@ -191,7 +191,7 @@ with the linked driver. The differences:
   launcher stamp names `make assets` as its rebuild.
 - A defect of the driver reports the driver repository's issue URL.
 - `warden clean --driver firecracker` now also reaps each dead build's leftovers through the
-  driver, counted in its total, with clean's lines (decision 15, asked, q1).
+  driver, counted in its total, with clean's lines (decision 15).
 - A prepared image's layer says `prepared by warden dev` for a source build, as today.
 - The driver repository's make targets: `build`, `assets`, `test`, `lint`,
   `driver-conformance`, `clean`.
