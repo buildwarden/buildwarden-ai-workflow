@@ -68,3 +68,7 @@ marks:
     by: jeff
     when: 2026-12-16T21:00:13Z
     note: 'Jeff in the sitting: "Final review passes"; none of the seven points shown to him changed'
+leases:
+  - step: build
+    by: cloud/20261216T210024Z
+    until: 2026-12-16T23:00:29Z
