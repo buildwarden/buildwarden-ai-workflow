@@ -51,6 +51,16 @@ triggers:
     by: cloud/20261216T192136Z
     raised_at: 2026-12-16T20:57:58Z
     reviewed_at: 2026-12-16T20:59:39Z
+findings:
+  - id: f1
+    class: fix
+    rule: 'design (decision 8, What a user sees: on Windows only a killed build cannot be reaped); brief (no change of behaviour)'
+    where: buildwarden/buildwarden-driver-qemu:internal/qemu/reap.go:255
+    text: 'Trigger: warden build --driver qemu on a Windows host with QEMU on PATH and [vm] dns set (the linked copy runs there: whpx, the winget hint, and hostSource''s fix text for Windows), with warden-driver-qemu beside warden. warden always sends start.state_file (cmd/warden/buildseq.go), so Run -> newWorkDir calls ps.self(), and on Windows hostProcesses (procs_other.go) errors on every lookup: every build fails before anything is created with ''looking up the driver''s own process: the qemu driver looks up processes on macOS and Linux only, not on windows'' (not even a fixable error). The design says only that a killed build cannot be reaped there (warden clean exits 1); the note does not list a refused build, and no test covers run on that path. Fix: let run save its state on a system without process lookups without the run process (e.g. tmp_root and no run, which reap then refuses with decision 8''s error through the QEMU listing), so builds run as with the linked copy; or, if Windows builds should be refused, that is a change of behaviour the brief rules out: ask Jeff.'
+    by: cloud/20261216T192136Z
+    found_at:
+      buildwarden/buildwarden: d24388791f2012a40b7d9acce39006a38d314ccd
+      buildwarden/buildwarden-driver-qemu: 6f70c3592b8031081c08c4e295175f61185137ef
 marks:
   - step: design
     result: pass
