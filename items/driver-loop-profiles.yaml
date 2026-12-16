@@ -95,7 +95,14 @@ marks:
     by: cloud/20261216T185642Z
     when: 2026-12-16T19:02:53Z
     note: 'five profiles (hyperv''s triggers widened), four placeholder Makefiles and AGENTS.md pointers; draft PRs open; config.yaml names no profile for buildwarden/buildwarden-driver-container, so no gate runs there and no changed path raises a design review; config.yaml names no profile for buildwarden/buildwarden-driver-vz, so no gate runs there and no changed path raises a design review; config.yaml names no profile for buildwarden/buildwarden-driver-qemu, so no gate runs there and no changed path raises a design review; config.yaml names no profile for buildwarden/buildwarden-driver-firecracker, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-container: f0055b004993f36794af134e972a48743aa9fec1
+      buildwarden/buildwarden-driver-firecracker: 36adc1c8003689b162f1988da26f8710b47c424c
+      buildwarden/buildwarden-driver-hyperv: fbc1bd5363f163c651ceb8937670a3cb271d73ef
+      buildwarden/buildwarden-driver-qemu: bedb5df49d7fa0e812f39b0df83ebe49a983431e
+      buildwarden/buildwarden-driver-vz: 6301e3af9d4ffa0ced51e1481cf76d28494e9bce
     by: cloud/20261216T185642Z
-    until: 2026-12-16T21:03:21Z
+    when: 2026-12-16T19:07:03Z
+    note: 'full pass at the five heads: one note (f1 scaffold AGENTS.md still names buildwarden''s removed loop-contract.md beside LOOP.md; pre-existing, left to the extractions)'
