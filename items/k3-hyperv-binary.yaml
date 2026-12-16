@@ -295,6 +295,14 @@ findings:
     by: cloud/20261216T210024Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 255a6fd89e57e3e642a6c0035cd57fd880021455
+  - id: f26
+    class: note
+    rule: 'design (Security: what a script''s text takes)'
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/psvalues_test.go:19
+    text: 'TestScriptsHoldNoValue covers a hand-kept list of the builders that take values (all eleven today). The five builders that still write strings into script text (hostReadScript, setupReadScript, setupCreateScript, removalScript, readBackScript) check nothing themselves: what they take is checked by each caller (checkNetworkName at doctor.go:75, probe.go:66, setup.go:34; ValidBuildID at run.go:90, reapbuild.go:27, clean.go:134 and :249), traced for every current path, and no test pins that a new caller or builder keeps the check. The value mechanism itself was read end to end and no defect found: values travel as base64 on standard input, the script counts them before its first line, and a start without values has no input.'
+    by: cloud/20261216T210024Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 255a6fd89e57e3e642a6c0035cd57fd880021455
 marks:
   - step: design
     result: pass
