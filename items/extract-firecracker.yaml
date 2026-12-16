@@ -31,6 +31,15 @@ work:
     branch: feat/extract-firecracker
 hosts:
   - linux-kvm
+questions:
+  - id: q1
+    text: '1. Should the firecracker binary''s clean and reap keep today''s lines on standard error (Killed <n> VMM(s) on firecracker slot <s>; Removed firecracker work dir: <dir>; Removed partial firecracker image: <file>), or print the ''Removing ...'' lines DRV-27 names, as the container and vz drivers do? The brief says the move changes no behaviour; DRV-27 describes ''a Removing ... line on standard error for each'', not as a MUST, and the suite does not check the wording; no page of the book documents today''s lines. Only design decision 15 and one line of ''What a user sees'' depend on it; the rest of the design is written on either answer.'
+    options:
+      - 'Keep today''s lines (recommended): no change of behaviour, as the brief says; firecracker''s lines then differ from DRV-27''s wording and from the other drivers''.'
+      - 'Print DRV-27''s lines, e.g. ''Removing VMM <pid> on firecracker slot <s>'', ''Removing <dir>'', ''Removing partial image <file>'': matches the contract and the other drivers, at the cost of three changed output lines, a departure from the brief''s ''no change of behaviour''.'
+    blocks: design
+    by: cloud/20261216T185642Z
+    asked_at: 2026-12-16T19:23:22Z
 leases:
   - step: design
     by: cloud/20261216T185642Z
