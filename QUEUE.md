@@ -6,21 +6,19 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 | Item | Priority | State | Owed |
 |---|---|---|---|
-| driver-loop-profiles | 1 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
-| program-doc-driver-extraction | 1 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
+| integration-relay-image-125 | 1 | working |  |
 | program-land | 2 | held |  |
-| build-link-container | 3 | queued | design (cloud, waits for extract-container) |
-| build-link-firecracker | 3 | queued | design (cloud, waits for extract-firecracker) |
-| build-link-hyperv | 3 | queued | design (cloud, waits for extract-hyperv) |
-| build-link-qemu | 3 | queued | design (cloud, waits for extract-qemu) |
-| build-link-vz | 3 | queued | design (cloud, waits for extract-vz) |
-| extract-container | 3 | queued | design (cloud, waits for driver-loop-profiles) |
-| extract-firecracker | 3 | queued | design (cloud, waits for driver-loop-profiles) |
-| extract-hyperv | 3 | queued | design (cloud, waits for driver-loop-profiles) |
-| extract-qemu | 3 | queued | design (cloud, waits for driver-loop-profiles) |
-| extract-vz | 3 | queued | design (cloud, waits for driver-loop-profiles) |
+| build-link-container | 3 | unknown | see Notes |
+| build-link-firecracker | 3 | unknown | see Notes |
+| build-link-hyperv | 3 | queued | design (cloud, waits for k3-hyperv-binary) |
+| build-link-qemu | 3 | unknown | see Notes |
+| build-link-vz | 3 | unknown | see Notes |
+| extract-container | 3 | unknown | see Notes |
+| extract-firecracker | 3 | unknown | see Notes |
+| extract-qemu | 3 | unknown | see Notes |
+| extract-vz | 3 | unknown | see Notes |
+| k3-hyperv-binary | 3 | needs-host | validate/windows-hyperv (host:windows-hyperv) |
 | prebuilt-artifacts | 3 | held |  |
-| relay-control-plane-build-link | 3 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
 | m5-truststore-endpoints | 6 | idea |  |
@@ -61,16 +59,11 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | hyperv-service-restricted-identity | 46 | idea |  |
 | hyperv-service-address-read-refusal | 47 | idea |  |
 | relay-release-image-driver-integration | 48 | idea |  |
-| hyperv-service-install-idempotent | 49 | needs-jeff |  |
+| kit-lookups-outside-warden-tree | 51 | idea |  |
+| driver-repos-bootstrap-check | 52 | idea |  |
+| wf-failed-commit-leaves-state-write | 53 | idea |  |
 
-17 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- driver-loop-profiles: design-review: the final design review, for security (the profiles set triggers.security and native.unaffected for five repositories, deciding which driver changes reach Jeff and which re-run a native host; adds Makefiles; widens hyperv's security paths), departure (decision 10 changes hyperv's loop-profile.yaml triggers and AGENTS.md where the brief said hyperv's profile is kept, as Jeff chose in q1)
-- program-doc-driver-extraction: design-review: the final design review, for security (the branch changes docs/program/componentization.md (docs/ is a security authority path) and records that the frozen in-tree driver copies get no security fixes until K3b removes them)
-- relay-control-plane-build-link: design-review: the final design review, for seam (GUEST-57 added to relay-guest-api with a conformance case, and a sentence added to DRV-79 in driver-contract v1), security (closes the cross-build path on the shared Hyper-V NAT switch: the vm-mode relay serves only on its build link and the relay VM inits drop every new upstream flow except claim port 8301), surface (from the upstream network a relay VM answers nothing but 8301, and the Go relay's vm-mode start line names its address), departure (Jeff's case wording (build A tunnelling through its own relay to relay B) is read as a one-relay conformance case with the harness standing in for A's relay; the two-relay version is the windows-hyperv native case)
-- hyperv-service-install-idempotent: q1 (blocks all): validate/windows-hyperv was given back twice in a row with no new commit (at buildwarden/buildwarden-driver-hyperv 3257e56dfc0467359a1ff5397c28beac32a76c32); the last time: attended: needs Jeff's elevated shell; run /native attended windows-desktop. What changes before it is tried again?
+21 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -116,26 +109,18 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - hyperv-service-restricted-identity: an idea to scope: The Hyper-V service runs under a restricted service identity with reduced privileges, instead of LocalSystem with all of them
 - hyperv-service-address-read-refusal: an idea to scope: The Hyper-V service answers host_failed, not nat_unusable, when its read of the host's addresses fails (note f7 of hyperv-service)
 - relay-release-image-driver-integration: an idea to scope: Each relay release image is integration-tested on its platform's native host against the latest release of a known driver before the release is published, so a relay-VM startup script shared across drivers is proven per platform, not per item
+- kit-lookups-outside-warden-tree: an idea to scope: The kit's lookups of a driver's guest binaries and boot assets (driver.GuestBinary, relayvm.Find) fall back to warden's source tree and name it in their fix, which a driver binary built in its own repository does not have, and under which it silently takes the frozen copy's assets
+- driver-repos-bootstrap-check: an idea to scope: A driver moved to its own repository leaves tier 1's bootstrap-surface check (BOOT-07) behind: a change to its holder, image files or bootstrap code is tied to bootstrap.md by no check, only by the security trigger
+- wf-failed-commit-leaves-state-write: an idea to scope: A wf command whose state commit fails (here wf apply, on a git index lock held by a concurrent push) says nothing is changed but leaves its write in the state worktree, so the rerun reads it as done and refuses
 
 ## Notes
 
-- config.yaml names no profile for buildwarden/buildwarden-driver-container, so no gate runs there and no changed path raises a design review
-- config.yaml names no profile for buildwarden/buildwarden-driver-vz, so no gate runs there and no changed path raises a design review
-- config.yaml names no profile for buildwarden/buildwarden-driver-qemu, so no gate runs there and no changed path raises a design review
-- config.yaml names no profile for buildwarden/buildwarden-driver-firecracker, so no gate runs there and no changed path raises a design review
 - the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
-- build-link-container: validate/macos-finch: buildwarden/buildwarden-driver-container lists no native.unaffected.macos-finch, so every change of its branch re-runs the host
-- build-link-container: validate/container-any: buildwarden/buildwarden-driver-container lists no native.unaffected.container-any, so every change of its branch re-runs the host
-- build-link-firecracker: validate/linux-kvm: buildwarden/buildwarden-driver-firecracker lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
-- build-link-qemu: validate/macos-qemu: buildwarden/buildwarden-driver-qemu lists no native.unaffected.macos-qemu, so every change of its branch re-runs the host
-- build-link-vz: validate/macos-vz: buildwarden/buildwarden-driver-vz lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
-- extract-container: validate/macos-finch: buildwarden/buildwarden-driver-container lists no native.unaffected.macos-finch, so every change of its branch re-runs the host
-- extract-container: validate/container-any: buildwarden/buildwarden-driver-container lists no native.unaffected.container-any, so every change of its branch re-runs the host
-- extract-firecracker: validate/linux-kvm: buildwarden/buildwarden-driver-firecracker lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
-- extract-qemu: validate/macos-qemu: buildwarden/buildwarden-driver-qemu lists no native.unaffected.macos-qemu, so every change of its branch re-runs the host
-- extract-vz: validate/macos-vz: buildwarden/buildwarden-driver-vz lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
-- relay-control-plane-build-link: validate/windows-hyperv: buildwarden/buildwarden-relay lists no native.unaffected.windows-hyperv, so every change of its branch re-runs the host
-- relay-control-plane-build-link: validate/windows-hyperv: buildwarden/buildwarden-specs lists no native.unaffected.windows-hyperv, so every change of its branch re-runs the host
-- the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
-- config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
+- item build-link-container: no clone of buildwarden/buildwarden-driver-container: run git clone https://github.com/buildwarden/buildwarden-driver-container.git .dev/checkouts/buildwarden/buildwarden-driver-container
+- item build-link-firecracker: no clone of buildwarden/buildwarden-driver-firecracker: run git clone https://github.com/buildwarden/buildwarden-driver-firecracker.git .dev/checkouts/buildwarden/buildwarden-driver-firecracker
+- item build-link-qemu: no clone of buildwarden/buildwarden-driver-qemu: run git clone https://github.com/buildwarden/buildwarden-driver-qemu.git .dev/checkouts/buildwarden/buildwarden-driver-qemu
+- item build-link-vz: no clone of buildwarden/buildwarden-driver-vz: run git clone https://github.com/buildwarden/buildwarden-driver-vz.git .dev/checkouts/buildwarden/buildwarden-driver-vz
+- item extract-container: no clone of buildwarden/buildwarden-driver-container: run git clone https://github.com/buildwarden/buildwarden-driver-container.git .dev/checkouts/buildwarden/buildwarden-driver-container
+- item extract-firecracker: no clone of buildwarden/buildwarden-driver-firecracker: run git clone https://github.com/buildwarden/buildwarden-driver-firecracker.git .dev/checkouts/buildwarden/buildwarden-driver-firecracker
+- item extract-qemu: no clone of buildwarden/buildwarden-driver-qemu: run git clone https://github.com/buildwarden/buildwarden-driver-qemu.git .dev/checkouts/buildwarden/buildwarden-driver-qemu
+- item extract-vz: no clone of buildwarden/buildwarden-driver-vz: run git clone https://github.com/buildwarden/buildwarden-driver-vz.git .dev/checkouts/buildwarden/buildwarden-driver-vz
