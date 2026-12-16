@@ -279,6 +279,14 @@ findings:
     by: cloud/20261216T210024Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 255a6fd89e57e3e642a6c0035cd57fd880021455
+  - id: f24
+    class: note
+    rule: design (decisions 64, 69)
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/clean.go:84
+    text: 'Wording of clean''s fixes after f7. When a build a later clean finds leaves a warden-<id>-nat switch, the final fix reads ''...; then run warden clean --driver hyperv; then run warden clean --driver hyperv again'': the build''s own fix already ends by naming clean and the ending is appended after it (teardown_test.go:757-759 expects the doubled text). For a build found by its VMs alone whose switch warden-<id> stayed or is not known, the ending is dropped but the build''s own fix still begins ''run warden clean --driver hyperv, or warden-hyperv-service.exe request teardown_network ...'' under a line that says a later warden clean will not find the build; that text is decision 64''s, only the -nat case got a fix without clean.'
+    by: cloud/20261216T210024Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 255a6fd89e57e3e642a6c0035cd57fd880021455
 marks:
   - step: design
     result: pass
