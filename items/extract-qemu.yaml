@@ -33,7 +33,22 @@ work:
       - buildwarden/buildwarden-driver-qemu
 hosts:
   - macos-qemu
-leases:
-  - step: design
+triggers:
+  - kind: security
+    why: the driver runs as its own process and finds its relay VM assets and guest binaries beside itself; reap kills processes named by a state file (run process on ID, start time and executable) and qemu-system-* processes whose command line names the build's work directory; a due Windows refresh starts the driver's own executable detached; new code, Makefile, go.mod and CI on the security paths
     by: cloud/20261216T192136Z
-    until: 2026-12-16T22:48:21Z
+    raised_at: 2026-12-16T20:57:58Z
+  - kind: surface
+    why: a new warden-driver-qemu binary and make targets; driver list, the error prefix, fix texts naming make assets, the bug URL, clean reaping dead builds, image list order, RELAY_CACHE for build-vm, and the book's QEMU pages become pointers
+    by: cloud/20261216T192136Z
+    raised_at: 2026-12-16T20:57:58Z
+  - kind: departure
+    why: the brief says the move changes no behaviour, but the fix texts, bug_url, clean reaping dead builds, teardown when warden dies, describe listing no setup and no clean, the image list order, the refresh log's last line, and no reap of a killed build on Windows are visible changes
+    by: cloud/20261216T192136Z
+    raised_at: 2026-12-16T20:57:58Z
+marks:
+  - step: design
+    result: pass
+    by: cloud/20261216T192136Z
+    when: 2026-12-16T20:57:58Z
+    note: design complete, no questions asked
