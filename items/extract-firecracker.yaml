@@ -44,6 +44,7 @@ questions:
     asked_at: 2026-12-16T19:23:22Z
     answer: Keep today's lines (option 1).
     answered_at: 2026-12-16T19:55:07Z
+    applied: design
 leases:
   - step: design
     by: cloud/20261216T185642Z
