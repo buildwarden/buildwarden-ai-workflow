@@ -303,6 +303,14 @@ findings:
     by: cloud/20261216T210024Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 255a6fd89e57e3e642a6c0035cd57fd880021455
+  - id: f27
+    class: fix
+    rule: 'Decided by Jeff (hyperv-service item): what public text says of what exists'
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/psvalues_test.go:13
+    text: 'Comments and test text the delta adds (psvalues_test.go:13-16 and :79-82, ps_windows_test.go:68-82, ps.go:23-26) and the first paragraph of commit ba21766''s message give the motive for the change in more detail than Jeff''s rule on public text may allow; the content is not repeated here, and the reviewer''s return to the run says why it may matter beyond this repository. Nothing in the delta names another repository''s code. Trigger: the branch is public and publish copies it into the PR. Suggested fix: a question for Jeff, whether this text falls under his rule. If it does: state in those comments and test names only what the code now does, without the motive; the pushed commit message cannot be reworded without rewriting history, which no agent does, so what happens to it is his decision.'
+    by: cloud/20261216T210024Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 255a6fd89e57e3e642a6c0035cd57fd880021455
 marks:
   - step: design
     result: pass
