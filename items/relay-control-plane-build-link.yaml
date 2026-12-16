@@ -83,6 +83,17 @@ questions:
     answer: Move all five conformance pins and parity/driver's harness line to 3619a2c.
     answered_at: 2026-12-16T19:21:23Z
     applied: 7a82e184b5a3b34915a2b1bbde8aee5e1f221770
+findings:
+  - id: f1
+    class: fix
+    rule: 'FLOW-15 (buildwarden AGENTS.md, Working here: a change to a component''s flow updates its pseudocode in overview.md)'
+    where: buildwarden/buildwarden:docs/book/src/concepts/overview.md:583
+    text: 'The relay VM init''s flow gains a step in this diff (tools/relay-vm/init: on NAT_IF accept ESTABLISHED,RELATED and new TCP 8301, drop every other inbound flow, before the relay starts), the item''s second security layer, but the init''s pseudocode in overview.md, ''Relay VM init (tools/relay-vm/init)'', still reads ''iptables: redirect 80/443/53 from the build link; masquerade upstream; drop forwarding''. Trigger: a reader of the component''s pseudocode at this branch''s head is told the init''s firewall is those three things, and nothing that the upstream interface now admits only established traffic and the claim port. The diff updated the relay''s bind line in the same file but not the init''s. Suggested fix: extend that line, e.g. ''iptables: redirect 80/443/53 from the build link; masquerade upstream; drop forwarding; on the upstream interface accept established traffic and new TCP 8301 (the claim), drop every other inbound flow (GUEST-57)''.'
+    by: cloud/20261216T192136Z
+    found_at:
+      buildwarden/buildwarden: 11e7df415702fd72079b424527fa28d45b7381fb
+      buildwarden/buildwarden-relay: 7a82e184b5a3b34915a2b1bbde8aee5e1f221770
+      buildwarden/buildwarden-specs: 3619a2caaa74ca928a31042ee18d31b3bf52aa1a
 marks:
   - step: design
     result: pass
