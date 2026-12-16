@@ -14,6 +14,15 @@ triggers:
     why: the branch changes .github/workflows/integration.yml
     by: wf
     raised_at: 2026-12-16T23:12:45Z
+findings:
+  - id: f1
+    class: fix
+    rule: brief
+    where: buildwarden/buildwarden:.github/workflows/integration.yml:58
+    text: 'The new step works only in Docker''s image store, but the build that failed does not use Docker: make integration-test runs warden with no runtime named, so the container driver detects one in the order finch, podman, docker (driver/container/runtime.go:24), and the hosted ubuntu runner has podman. PR run 49927022057 logs ''built with cli = "podman"'', and ''exit status 125'' is podman build''s failure code, while docker build exits 1. Trigger: a Docker Hub or Alpine-mirror outage like the one at 20:15 UTC. The step pulls from mirror.gcr.io and caches the apk layer in Docker, then test 1''s self-build runs ''podman build'' FROM alpine:latest, which resolves through podman''s own store and registries and fails with the same bare exit status 125. The brief''s ''removes the failing external dependency for the job'' is not met, and the step''s diagnostic does not reproduce podman''s error. The note''s claim that the driver''s build uses the local tag (checked with docker 29) rests on the same wrong premise. Suggested fix: pre-build with the runtime the integration test detects. Run podman pull mirror.gcr.io/library/alpine:latest, tag it docker.io/library/alpine:latest, then podman build the same two lines, so the layer is cached under podman''s default --layers. Keep the docker pre-build for the driver-conformance steps, which pass --runtime=docker. Then correct the comment and the note.'
+    by: cloud/20261216T192136Z
+    found_at:
+      buildwarden/buildwarden: c27af87b6f836a5a637f82d5d464a117ebdfcc3e
 marks:
   - step: build
     result: pass
