@@ -114,6 +114,16 @@ findings:
       buildwarden/buildwarden: 11e7df415702fd72079b424527fa28d45b7381fb
       buildwarden/buildwarden-relay: 7a82e184b5a3b34915a2b1bbde8aee5e1f221770
       buildwarden/buildwarden-specs: 3619a2caaa74ca928a31042ee18d31b3bf52aa1a
+  - id: f4
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-relay:appliance/init:226
+    text: 'Decision 5''s three upstream INPUT rules in the appliance''s init have no test that would fail without them: buildwarden''s driver/relayvm/init_test.go checks only tools/relay-vm/init, the repository has no check of appliance/init''s rules (CONTRIBUTING.md says so), and GUEST-57''s case passes against the appliance on relay-native''s bind alone, since the case dials the upstream address where relay-native serves nothing. Decision 7 (the two inits keep one rule set) is likewise held by nothing. The design''s Tests section asks for none, so a note.'
+    by: cloud/20261216T192136Z
+    found_at:
+      buildwarden/buildwarden: 11e7df415702fd72079b424527fa28d45b7381fb
+      buildwarden/buildwarden-relay: 7a82e184b5a3b34915a2b1bbde8aee5e1f221770
+      buildwarden/buildwarden-specs: 3619a2caaa74ca928a31042ee18d31b3bf52aa1a
 marks:
   - step: design
     result: pass
