@@ -263,6 +263,14 @@ findings:
     by: cloud/20261216T210024Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 255a6fd89e57e3e642a6c0035cd57fd880021455
+  - id: f22
+    class: note
+    rule: 'consolidation: completeness'
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/teardown_test.go:697
+    text: 'No test holds the new branch ''the builds'' locks could not be listed'' (clean.go:194-196): since 255a6fd the subtest ''the lock directory cannot be listed'' accepts either that reason or the prepare lock''s, so with the ReadDir error ignored (''if false {'') go test ./internal/hyperv still passes (mutation run in a copy of the head). The cache is kept either way in the test''s setup, by the prepare lock. The other fixes of the round are held: 15 further mutations (f1 unlock deferred, f7 ending always, each Stop removed, unknown VM or switch ignored, a missing NATSWITCH line ignored, f9''s count, setup''s refusal, the values'' count check) each fail a test.'
+    by: cloud/20261216T210024Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 255a6fd89e57e3e642a6c0035cd57fd880021455
 marks:
   - step: design
     result: pass
