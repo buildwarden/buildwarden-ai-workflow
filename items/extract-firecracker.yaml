@@ -82,7 +82,11 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-16T20:28:06Z
     note: 'binary and reap built at pin 848a2027 (driver#2 green; buildwarden#189 comments/docs only, its integration tier1 red as on the trunk); make assets and the lifecycle tier left to linux-kvm; the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 96efa4568b53746a4dc29a4004441fcd3d3232e1
+      buildwarden/buildwarden-driver-firecracker: 7e04859b810aaa84719e5058ff071d508b3df8fe
     by: cloud/20261216T192136Z
-    until: 2026-12-17T01:41:28Z
+    when: 2026-12-16T23:55:05Z
+    note: 'merged the fixed trunk (d0285551) into buildwarden''s branch; no code change; #189 green; the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
