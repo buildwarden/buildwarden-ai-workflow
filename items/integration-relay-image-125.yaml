@@ -8,7 +8,17 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/integration-relay-image-125
-leases:
+    pr: 191
+triggers:
+  - kind: security
+    why: the branch changes .github/workflows/integration.yml
+    by: wf
+    raised_at: 2026-12-16T23:12:45Z
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: c27af87b6f836a5a637f82d5d464a117ebdfcc3e
     by: cloud/20261216T192136Z
-    until: 2026-12-17T00:43:53Z
+    when: 2026-12-16T23:12:45Z
+    note: CI-only step in integration.yml pulls alpine from mirror.gcr.io and pre-builds the relay base with retries, showing the real error; cause unseen (outage cleared by 22:47)
