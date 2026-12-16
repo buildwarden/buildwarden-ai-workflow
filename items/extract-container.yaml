@@ -26,9 +26,11 @@ work:
   - repository: buildwarden/buildwarden-driver-container
     trunk: program/componentization
     branch: feat/extract-container
+    pr: 2
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/extract-container
+    pr: 188
     after:
       - buildwarden/buildwarden-driver-container
 hosts:
@@ -75,7 +77,11 @@ marks:
     by: jeff
     when: 2026-12-16T20:01:59Z
     note: 'Jeff, in the sitting: "Approve both designs"'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: fc7e0ceb7e3d798b7dbf86060c85627d1f3f3d24
+      buildwarden/buildwarden-driver-container: 309e415bf0345008fd166f077fe73158387f6d90
     by: cloud/20261216T192136Z
-    until: 2026-12-16T22:02:28Z
+    when: 2026-12-16T20:13:43Z
+    note: 'moved at pin 848a2027 (driver#2, buildwarden#188 docs only); lint (3 GOOS), test incl. static tier, tidy clean; lifecycle tier left to CI (no docker here); the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
