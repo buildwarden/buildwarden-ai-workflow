@@ -142,3 +142,7 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-16T23:25:40Z
     note: 'f1: Windows builds save the state file with no run process and go on; f2: GOLANGCI_LINT override removed; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261216T192136Z
+    until: 2026-12-17T01:28:24Z
