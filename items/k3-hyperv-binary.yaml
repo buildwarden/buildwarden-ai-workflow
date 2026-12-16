@@ -327,6 +327,14 @@ findings:
     by: cloud/20261216T210024Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 0972f01c8647058eca3a65ba5f6bb5f75456fd5e
+  - id: f29
+    class: note
+    rule: 'consolidation: completeness'
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/run.go:200
+    text: 'No test holds that a build passes the NAT''s name to allocateRelay, the parameter a1b332c added: with startRelay passing "" in place of nw.nat, go test ./internal/hyperv passes (mutation run in a copy of the head), and the fix of a full NAT prefix would then leave out the removal of the NAT the host has, which setup requires. The tests of the fix call allocRelayIP directly. The other changes of the delta are held: seven mutations (--host-ip or --network dropped from the fix, the reference''s old command, the removal sentence dropped, the lock listing''s error ignored, the clean steps kept, the timeout row changed) each fail a test.'
+    by: cloud/20261216T210024Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 0972f01c8647058eca3a65ba5f6bb5f75456fd5e
 marks:
   - step: design
     result: pass
