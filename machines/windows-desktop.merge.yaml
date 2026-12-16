@@ -1,6 +1,6 @@
 # Written by native/native-tick.sh (merge). One line of reason, no logs.
 machine: windows-desktop
-last_run: 2026-12-16T20:45:02Z
+last_run: 2026-12-16T22:30:02Z
 outcome: waiting
-reason: "waiting: hyperv-service-install-idempotent waits for GitHub to report buildwarden/buildwarden-driver-hyperv#2 mergeable"
+reason: "waiting: hyperv-service-install-idempotent waits for CI on buildwarden/buildwarden-driver-hyperv#2"
 since: 2026-12-16T20:00:02Z
