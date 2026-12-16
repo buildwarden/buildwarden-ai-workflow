@@ -335,6 +335,14 @@ findings:
     by: cloud/20261216T210024Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 0972f01c8647058eca3a65ba5f6bb5f75456fd5e
+  - id: f30
+    class: note
+    rule: UX-01
+    where: buildwarden/buildwarden-driver-hyperv:docs/driver.md:247
+    text: 'The row for ''the NAT prefix <prefix> has no free address'' ends ''On a host with no NAT yet the fix begins at the setup command''. That state does not reach this message: the address is allocated on the NAT the service answered with, whose name the driver has checked (ensure.go:44-50), so the fix always names a NAT to remove. The sentence belongs to the overlap row (245) only, where the probe can refuse on the default prefix before any NAT exists.'
+    by: cloud/20261216T210024Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 0972f01c8647058eca3a65ba5f6bb5f75456fd5e
 marks:
   - step: design
     result: pass
