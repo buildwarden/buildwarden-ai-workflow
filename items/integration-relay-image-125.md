@@ -17,9 +17,15 @@ dependencies out of the driver's build. It uses no secret and leaves
   an apk retry if the Alpine mirror. The outage had cleared before the step
   first ran (the direct build passed, and a rerun of the trunk's failed run at
   848a2027 passed too), so the cause could not be told; the step does both.
-  alpine:latest is pulled from mirror.gcr.io and tagged alpine:latest (a
-  local tag is used by the driver's build with no registry lookup, checked
-  with docker 29), and the base is built up to three times, so the driver's
-  build finds its apk layer cached.
+- The pre-build runs in each runtime the job builds with: the one `make
+  integration-test` detects, read from `warden doctor` as the test's
+  named-runtime case reads it (podman on the hosted runner, so exit status
+  125 was podman build's), and docker, which the driver-conformance steps
+  name. In each, alpine:latest is pulled from mirror.gcr.io and tagged
+  docker.io/library/alpine:latest, the name the short name resolves to, and
+  the base is built up to three times, so the driver's build finds its apk
+  layer cached. Checked with podman 4.9.3, the runner's: with docker.io
+  blocked, a build FROM alpine:latest used the local image and the cached
+  layer.
 - The workflow's `pull_request` paths now include the workflow file itself,
   so a change to it runs it on its pull request.
