@@ -287,6 +287,14 @@ findings:
     by: cloud/20261216T210024Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 255a6fd89e57e3e642a6c0035cd57fd880021455
+  - id: f25
+    class: note
+    rule: design (decision 51)
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/setup.go:107
+    text: 'A --nat-prefix given alone gets one of two messages: when the default host address lies outside it, ''--host-ip 192.168.240.1 is not inside --nat-prefix <prefix>'', which names a --host-ip the user did not pass, because the inside check runs before the given-alone check; only a prefix around the default address gets ''--nat-prefix <prefix> was given without --host-ip''. Both carry decision 51''s fix; the note records the choice.'
+    by: cloud/20261216T210024Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 255a6fd89e57e3e642a6c0035cd57fd880021455
 marks:
   - step: design
     result: pass
