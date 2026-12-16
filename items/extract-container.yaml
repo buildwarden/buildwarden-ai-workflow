@@ -66,6 +66,16 @@ questions:
     answer: '1: the driver repository''s own issues. 2: yes, buildwarden''s work entry is after buildwarden/buildwarden-driver-container (added to all five extract items).'
     answered_at: 2026-12-16T19:55:04Z
     applied: design
+findings:
+  - id: f1
+    class: note
+    rule: UX-01
+    where: buildwarden/buildwarden-driver-container:docs/guide.md:405
+    text: '"Building from source" says a driver of any version with relay_image = "dev" builds the relay, the executor and the holder from source. The code does not do that. A stamped driver with relay_image = "dev" builds only the relay from source. It takes warden-io from beside its own executable when it is there (buildWardenIO), and the holder is built from source only when no holder image is set. docs/how-it-works.md states this correctly. No stamped driver is built in this repository yet, so no reader can reach the gap today. Suggested: say that relay_image = "dev" builds the relay from source in any build, and that a dev build also builds the executor and the holder.'
+    by: cloud/20261216T192136Z
+    found_at:
+      buildwarden/buildwarden: fc7e0ceb7e3d798b7dbf86060c85627d1f3f3d24
+      buildwarden/buildwarden-driver-container: 309e415bf0345008fd166f077fe73158387f6d90
 marks:
   - step: design
     result: pass
