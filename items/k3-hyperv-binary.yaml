@@ -58,6 +58,12 @@ triggers:
     by: jeff
     raised_at: 2026-12-16T20:52:03Z
     reviewed_at: 2026-12-16T21:00:13Z
+questions:
+  - id: q1
+    text: 'review failed 3 times in a row; the last time: third review at 0972f01c (delta from 255a6fd8): closures f19 and f27 hold; 1 fix finding (f28), 2 notes (f29, f30); reviewer ran make test, make lint, GOOS=windows make lint, nine mutations (eight caught, f29 survived) and a temporary test reproducing f28, all in a copy; nothing run on Windows. What changes before it is tried again?'
+    blocks: all
+    by: wf
+    asked_at: 2026-12-16T23:16:23Z
 findings:
   - id: f1
     class: fix
@@ -389,7 +395,10 @@ marks:
     by: cloud/20261216T210024Z
     when: 2026-12-16T23:11:46Z
     note: 'fix round 2: head 0972f01c (PR #4, draft); CI 9/9 green at that head, checked by API; f19 and f27 fixed (f27 on Jeff''s ''Reword going forward''); notes f22-f25 acted on, f21 left for Jeff in the note; nothing run on Hyper-V; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden-driver-hyperv: 0972f01c8647058eca3a65ba5f6bb5f75456fd5e
     by: cloud/20261216T210024Z
-    until: 2026-12-17T01:11:53Z
+    when: 2026-12-16T23:16:23Z
+    note: 'third review at 0972f01c (delta from 255a6fd8): closures f19 and f27 hold; 1 fix finding (f28), 2 notes (f29, f30); reviewer ran make test, make lint, GOOS=windows make lint, nine mutations (eight caught, f29 survived) and a temporary test reproducing f28, all in a copy; nothing run on Windows'
