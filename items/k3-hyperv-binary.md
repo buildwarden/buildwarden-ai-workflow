@@ -361,8 +361,34 @@ Build, first run:
   `Not cleaned:` lines and its cache-kept error; reap's state-file
   mismatch; the recipe's `--check` and `--tools` lines.
 
+Build, second run (the tier-0 list, case by case):
+
+- Texts the design gives word for word and the first run had otherwise:
+  doctor's row for a relay disk not beside the driver is `BLOCKED: not
+  beside the driver (<dir>)`; setup's three rows carry the design's dots;
+  a cache kept for a disk in use reads `VM <name> uses <disk>`, read by a
+  start of clean's own that prints the VM beside each disk.
+- Limits the first run had as one value: reap's second read has 5 s, run's
+  teardown's 10 s; clean's listing, removal and read-back have 120 s each.
+- The budget test needs a clock: the driver's waits on the service and the
+  settle go through one timer of the Driver, which a test's clock passes.
+  The PowerShell limits and the context's deadline stay the system's.
+- The three-way process rule is one function over an interface of the
+  system's handles, so its table (access denied, not gone after the wait)
+  runs on every system; the Windows file only opens, reads, ends and waits.
+- teardown_network answered with a code that is no answer to it (the six
+  codes of the service's first checks, nat_unusable, too_many_networks,
+  internal): the switch is not known, in host_failed's message and fix. The
+  design's table has no row for them; the test holds a row for every code.
+- A cache whose disks in use cannot be read is kept, with that reason.
+- StopVM's script did not end on the done marker, so it always reported a
+  failure, which image prepare ignores; it does now, and escapes the name.
+- Doctor's output is tracked per host state in
+  internal/hyperv/testdata/doctor/, paths written <relay> and <cache>.
+
 ## Not built yet
 
-Of the design's Tests section, tier 0: the cases the fakes-driven tests in
-`internal/hyperv` do not yet cover (the hand-back of the build run lists
-them), and the Windows-only test of the process code against a real child.
+Nothing of the design's tier-0 list. Three of its cases run on windows-2025
+only, in CI: the real process code against a child, the real PowerShell
+runner (output, a failed script, its limit, its context), and the tagged
+executor test.
