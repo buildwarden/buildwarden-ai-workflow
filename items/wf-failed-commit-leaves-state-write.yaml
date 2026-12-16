@@ -1,0 +1,3 @@
+item: wf-failed-commit-leaves-state-write
+title: A wf command whose state commit fails (here wf apply, on a git index lock held by a concurrent push) says nothing is changed but leaves its write in the state worktree, so the rerun reads it as done and refuses
+priority: 53
