@@ -31,6 +31,14 @@ findings:
     by: cloud/20261216T192136Z
     found_at:
       buildwarden/buildwarden: c27af87b6f836a5a637f82d5d464a117ebdfcc3e
+  - id: f3
+    class: note
+    rule: brief
+    where: buildwarden/buildwarden:.github/workflows/integration.yml:76
+    text: If the cause was Docker Hub, the job still depends on it after this change. The driver-conformance steps pull --base-image alpine:3.20 from Docker Hub, and the integration test's builds pull their own base images from it. The trunk has this behaviour and the diff does not cause it. The brief scoped the fix to the relay image's base, so Jeff decides whether it becomes an item.
+    by: cloud/20261216T192136Z
+    found_at:
+      buildwarden/buildwarden: c27af87b6f836a5a637f82d5d464a117ebdfcc3e
 marks:
   - step: build
     result: pass
