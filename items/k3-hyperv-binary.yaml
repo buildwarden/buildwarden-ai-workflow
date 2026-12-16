@@ -355,6 +355,14 @@ findings:
     by: cloud/20261216T210024Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 0972f01c8647058eca3a65ba5f6bb5f75456fd5e
+  - id: f31
+    class: note
+    rule: UX-01
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/teardown_test.go:863
+    text: 'The new case ''a build whose only fix is clean'' holds the build''s own line as ''-> run warden clean --driver hyperv again; run warden clean --driver hyperv again'': one build whose two VMs appeared after the removal is told the same step twice, because joinFixable (removal.go:98) joins each object''s fix without leaving out a repeat. The behaviour is the branch''s from before this delta and the delta does not cause it; the delta''s test now expects it. clean''s final fix for the same build is right (''run warden clean --driver hyperv again'', once). Seen by running the case in a copy of the head.'
+    by: cloud/20261216T210024Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 46525d7c88ce9ca27a4815fb78590e768fd7ffe7
 marks:
   - step: design
     result: pass
