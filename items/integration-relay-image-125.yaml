@@ -44,6 +44,14 @@ findings:
     by: cloud/20261216T192136Z
     found_at:
       buildwarden/buildwarden: c27af87b6f836a5a637f82d5d464a117ebdfcc3e
+  - id: f4
+    class: note
+    rule: brief
+    where: buildwarden/buildwarden:.github/workflows/integration.yml:66
+    text: The step's new failure path hides the error it reports on. warden doctor's stderr goes to /dev/null, so when detection finds no runtime the job stops at '::error::warden doctor detected no container runtime' without the driver's own message, which names what is installed and not answering and how to fix it (detectionError, driver/container/runtime.go:365); make integration-test, whose output would carry it, never runs. The brief's aim is that a failure shows its own error. The line copies test-integration.sh:490, where the build that follows reports the cause. Unlikely on the hosted runner, where podman and docker answer today. Dropping 2>/dev/null at line 66 would show it.
+    by: cloud/20261216T192136Z
+    found_at:
+      buildwarden/buildwarden: f2446914914543ff592900507dda869faa627ad9
 marks:
   - step: build
     result: pass
