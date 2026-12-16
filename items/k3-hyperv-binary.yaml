@@ -239,6 +239,14 @@ findings:
     by: cloud/20261216T210024Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
+  - id: f19
+    class: fix
+    rule: design (decision 51); UX-01
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/allocate.go:83
+    text: 'Two fixes the driver prints, and the two rows the delta adds for them in docs/driver.md (lines 245 and 247, ''Messages and fixes''), tell the user to run ''warden setup --driver hyperv --nat-prefix <prefix>'' with no --host-ip (buildnet.go:29-30 for a NAT that overlaps the build link; allocate.go:83 ''--nat-prefix <a larger prefix>'' for a NAT prefix with no free address). The delta''s setup change (setup.go:111-114, decision 51) refuses every --nat-prefix given without --host-ip, so the command these fixes name is now always refused; before the delta a larger prefix around the default host address was taken. Both also omit --network, which setup requires. Trigger: a build refused with ''the NAT prefix <prefix> has no free address for this build''s relay'' on the default prefix; the user runs the fix with a larger prefix and gets ''--nat-prefix <prefix> was given without --host-ip''. Suggested fix: write both fixes (code and reference) in the form setup takes, with --network <name> and a --host-ip inside the prefix, and say what an existing NAT on the old prefix needs first; the texts are not the design''s word for word, so this is the builder''s.'
+    by: cloud/20261216T210024Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 255a6fd89e57e3e642a6c0035cd57fd880021455
 marks:
   - step: design
     result: pass
