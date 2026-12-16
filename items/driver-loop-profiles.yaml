@@ -37,10 +37,12 @@ triggers:
     why: the profiles set triggers.security and native.unaffected for five repositories, deciding which driver changes reach Jeff and which re-run a native host; adds Makefiles; widens hyperv's security paths
     by: cloud/20261214T221225Z
     raised_at: 2026-12-14T22:14:11Z
+    reviewed_at: 2026-12-16T18:36:30Z
   - kind: departure
     why: decision 10 changes hyperv's loop-profile.yaml triggers and AGENTS.md where the brief said hyperv's profile is kept, as Jeff chose in q1
     by: cloud/20261214T221225Z
     raised_at: 2026-12-14T22:14:11Z
+    reviewed_at: 2026-12-16T18:36:30Z
 questions:
   - id: q1
     text: '1. The brief says hyperv''s existing profile is checked and kept, and the item has a hyperv work entry. The check found that hyperv''s triggers name only the service''s paths (security: internal/service/, cmd/warden-hyperv-service/; surface: cmd/warden-hyperv-service/), so the driver extract-hyperv brings (cmd/warden-driver-hyperv and its code) would raise neither trigger once it has merged. Kept byte for byte, the hyperv branch has no change, so no pull request, and wf mark build pass needs one for every entry. Only the hyperv part of the design (decision 10) depends on this. Should hyperv''s triggers take the same code paths as the other four drivers'' profiles, or stay as they are?'
@@ -59,3 +61,8 @@ marks:
     by: cloud/20261214T221225Z
     when: 2026-12-14T22:14:11Z
     note: design complete with q1 folded in (hyperv triggers widened)
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-16T18:36:30Z
+    note: 'Jeff, in the sitting: "Yes, that''s the design"'
