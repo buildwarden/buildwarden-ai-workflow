@@ -86,3 +86,7 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-16T23:31:41Z
     note: 'delta: f1 fixed (pre-build in the detected runtime and docker); new note f4: doctor''s stderr discarded'
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261216T234002Z
+    until: 2026-12-17T01:40:37Z
