@@ -32,6 +32,17 @@ work:
 hosts:
   - macos-finch
   - container-any
+questions:
+  - id: q1
+    text: 'Two small questions on extract-container''s design, which is otherwise complete. 1. Which bug address should the moved driver''s describe report? warden prints bug_url with a driver defect; today it is https://github.com/buildwarden/buildwarden/issues/new, where the copy is now frozen and gets no fixes, but the brief says the move changes no behaviour (design decision 6). 2. Should buildwarden''s work entry name the driver repository''s entry in after:, so that wf merges the driver''s PR first? buildwarden''s PR only marks the copy frozen and points the book to the moved docs, which the driver''s PR adds; without after: the two may merge in either order, leaving the pointers dangling for a moment (the item''s file is yours to edit).'
+    options:
+      - '1 (A) the driver repository''s issues, https://github.com/buildwarden/buildwarden-driver-container/issues/new: reports land where fixes are made; one user-visible value changes (recommended)'
+      - '1 (B) keep buildwarden''s: nothing changes, and reports of the moved driver''s defects land in the repository of the frozen copy'
+      - '2 (A) yes, add after: [buildwarden/buildwarden-driver-container] to buildwarden''s entry: the order is enforced (recommended)'
+      - '2 (B) no: the order stays the note''s only, and a brief dangling link is accepted'
+    blocks: design
+    by: cloud/20261216T185642Z
+    asked_at: 2026-12-16T19:24:00Z
 leases:
   - step: design
     by: cloud/20261216T185642Z
