@@ -255,6 +255,14 @@ findings:
     by: cloud/20261216T210024Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 255a6fd89e57e3e642a6c0035cd57fd880021455
+  - id: f21
+    class: note
+    rule: 'design (decision 60); brief: never report success over something that stayed'
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/run.go:296
+    text: 'VMState now returns an error for a host it could not read (provision.go:401-415), and its three callers, none changed by the delta, take that three ways. watchBuildVM (run.go:296) retries without a count and reports nothing: with the VM off and the listing failing, the build is never reported as exited and ends only at warden''s stop or the run''s context; no test references the watcher. watchPrepare (prepare.go:213) ends the whole image prepare on the first failed read (it did before too, as ''disappeared''). removePrepareVM (prepare.go:446) prints ''the prepare VM <name> is still on the host'' when the read-back failed. Every by-name read is now a listing of all the host''s VMs under Stop, every 3 s per running build, so each build''s reads depend on every VM of the host being listable; whether Get-VM ever errs for one VM while listing the rest is for the native round. The note records the watcher''s choice; the unknown outcome of the removal start (a build that succeeded ends failed at teardown when one listing fails) is recorded there and in docs/driver.md and fits decision 60''s ''not known, which is treated as stayed''.'
+    by: cloud/20261216T210024Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 255a6fd89e57e3e642a6c0035cd57fd880021455
 marks:
   - step: design
     result: pass
