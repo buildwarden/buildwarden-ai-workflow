@@ -91,6 +91,14 @@ findings:
     by: cloud/20261216T210024Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
+  - id: f5
+    class: fix
+    rule: UX-01; design decision 110 (every message's fix in docs/driver.md)
+    where: buildwarden/buildwarden-driver-hyperv:docs/driver.md:143
+    text: 'The reference lacks messages and fixes the driver prints: the relay disk refusals (missing disk, missing or other link-channel stamp) beyond one mention, the cache_dir refusals, the unreadable image manifest, the host-read failure, the PowerShell limit error (''PowerShell did not finish ...''), clean''s cache-kept error and its reasons, reap''s state-file errors, and the .source stamp among the files beside the binary. The note (Build, ''Texts the design does not give word for word ... listed in docs/driver.md'') names several of these as listed; grep finds none of ''did not finish'', ''was kept'', ''is running from it'', ''manifest'', ''.source''. Trigger: a user who gets one of these messages finds no entry. Suggested fix: add them to the message tables.'
+    by: cloud/20261216T210024Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
 marks:
   - step: design
     result: pass
