@@ -33,6 +33,19 @@ work:
       - buildwarden/buildwarden-driver-firecracker
 hosts:
   - linux-kvm
+triggers:
+  - kind: security
+    why: the driver runs as its own process, as root under sudo warden setup, and finds its boot assets and relay VM beside its binary; reap kills processes named by a state file (ID, start time, executable); new code, Makefile, go.mod and CI on the security paths
+    by: cloud/20261216T192136Z
+    raised_at: 2026-12-16T19:58:39Z
+  - kind: surface
+    why: a new warden-driver-firecracker binary and make targets; driver list, doctor's final ok, the kit's error prefix, clean reaping dead builds, fix texts naming make assets, the bug URL, and the book's Firecracker pages become pointers
+    by: cloud/20261216T192136Z
+    raised_at: 2026-12-16T19:58:39Z
+  - kind: departure
+    why: the brief says the move changes no behaviour, but doctor's final ok, the error prefix, clean reaping dead builds, the make-assets fix texts and the bug_url are visible changes
+    by: cloud/20261216T192136Z
+    raised_at: 2026-12-16T19:58:39Z
 questions:
   - id: q1
     text: '1. Should the firecracker binary''s clean and reap keep today''s lines on standard error (Killed <n> VMM(s) on firecracker slot <s>; Removed firecracker work dir: <dir>; Removed partial firecracker image: <file>), or print the ''Removing ...'' lines DRV-27 names, as the container and vz drivers do? The brief says the move changes no behaviour; DRV-27 describes ''a Removing ... line on standard error for each'', not as a MUST, and the suite does not check the wording; no page of the book documents today''s lines. Only design decision 15 and one line of ''What a user sees'' depend on it; the rest of the design is written on either answer.'
@@ -45,12 +58,9 @@ questions:
     answer: Keep today's lines (option 1).
     answered_at: 2026-12-16T19:55:07Z
     applied: design
-leases:
+marks:
   - step: design
-    by: cloud/20261216T185642Z
-    until: 2026-12-16T21:13:53Z
-    released: 2026-12-16T19:23:48Z
-    why: waiting on q1
-  - step: design
+    result: pass
     by: cloud/20261216T192136Z
-    until: 2026-12-16T21:55:51Z
+    when: 2026-12-16T19:58:39Z
+    note: design complete with q1 folded in (clean and reap keep today's lines)
