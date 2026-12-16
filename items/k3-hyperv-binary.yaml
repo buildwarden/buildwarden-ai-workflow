@@ -228,3 +228,7 @@ marks:
     by: cloud/20261216T210024Z
     when: 2026-12-16T22:25:06Z
     note: 'first review at 6ad26d50: 9 fix findings (f1-f9), 9 notes (f10-f18); reviewer ran make test, make lint, GOOS=windows make lint, a reproduction of f1 and 17 mutations; nothing run on Windows or in PowerShell (f2, f3 rest on reading)'
+leases:
+  - step: build
+    by: cloud/20261216T210024Z
+    until: 2026-12-17T00:25:15Z
