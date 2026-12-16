@@ -61,6 +61,15 @@ findings:
     found_at:
       buildwarden/buildwarden: d24388791f2012a40b7d9acce39006a38d314ccd
       buildwarden/buildwarden-driver-qemu: 6f70c3592b8031081c08c4e295175f61185137ef
+  - id: f2
+    class: fix
+    rule: 'What goes to Jeff (3: a default, an override or a fallback the design does not name)'
+    where: buildwarden/buildwarden-driver-qemu:Makefile:8
+    text: 'GOLANGCI_LINT ?= golangci-lint is an override (the linter make lint runs, settable from the command line or the environment) that decision 12 does not name: it names DRIVER''s default and DRIVER_CONFORMANCE_FLAGS, and runs golangci-lint. Trigger: GOLANGCI_LINT=<any program> make lint runs that program in place of the linter, in the fast gate and the platform gate; nothing in the repository, CI or the profile sets it. Fix: call golangci-lint directly (remove the variable), or ask Jeff to name the override in the design.'
+    by: cloud/20261216T192136Z
+    found_at:
+      buildwarden/buildwarden: d24388791f2012a40b7d9acce39006a38d314ccd
+      buildwarden/buildwarden-driver-qemu: 6f70c3592b8031081c08c4e295175f61185137ef
 marks:
   - step: design
     result: pass
