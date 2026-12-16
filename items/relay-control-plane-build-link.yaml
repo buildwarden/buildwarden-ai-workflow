@@ -168,7 +168,12 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-16T19:57:15Z
     note: 'f1 fixed: overview.md relay VM init pseudocode names the upstream INPUT rules (627a061b); the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: 627a061b1d3df64856891b4bf1019363470c2bd1
+      buildwarden/buildwarden-relay: 7a82e184b5a3b34915a2b1bbde8aee5e1f221770
+      buildwarden/buildwarden-specs: 3619a2caaa74ca928a31042ee18d31b3bf52aa1a
     by: cloud/20261216T192136Z
-    until: 2026-12-16T21:57:59Z
+    when: 2026-12-16T19:58:53Z
+    note: 'delta pass at buildwarden 627a061b: f1 really fixed (pseudocode matches tools/relay-vm/init); f2-f4 stay notes'
