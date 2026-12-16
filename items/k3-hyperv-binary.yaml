@@ -83,6 +83,14 @@ findings:
     by: cloud/20261216T210024Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
+  - id: f4
+    class: fix
+    rule: brief (Jeff's answer Q5; design decision 109)
+    where: buildwarden/buildwarden-driver-hyperv:loop-profile.yaml:35
+    text: 'triggers.surface is the trunk''s [cmd/, docs/]. Jeff''s answer lists cmd/warden-driver-hyperv/ plus internal/hyperv/command.go and internal/hyperv/settings.go, where the flags and settings keys now live. The note says the trunk''s lists cover every path the design names; that holds for security, not for surface. Trigger: a later change to a flag or key in command.go or settings.go raises no surface review. Suggested fix: add the two files to triggers.surface.'
+    by: cloud/20261216T210024Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
 marks:
   - step: design
     result: pass
