@@ -171,6 +171,14 @@ findings:
     by: cloud/20261216T210024Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
+  - id: f15
+    class: note
+    rule: design (decision 100)
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/prepare.go:1
+    text: 'On the caller''s question: two prepares in one second cannot collide on a layer name in the product (the prepare lock is held for the whole prepare, a failed prepare removes its layer, and a clash would fail New-VHD loudly). prepareBase reads time.Now() directly where the rest of the driver uses the Driver''s clock.'
+    by: cloud/20261216T210024Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
 marks:
   - step: design
     result: pass
