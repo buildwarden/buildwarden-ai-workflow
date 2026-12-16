@@ -26,3 +26,4 @@ Amend the decisions, the phases table (K2 and K4 become extract-<driver>, conver
 - `build-link-<driver>` goes in wave 3 after its own driver's extraction, wave 4 is M5 alone, and a driver's items wait for no other driver's: the five run in parallel.
 - The Archive summary's "ended by Jeff no earlier than wave 4 (14, a4)" is left as written, as the whole Archive summary is; a4 carries the amended anchor.
 - Three risks added: the frozen copies (`install.sh` still installs the frozen container binary; `warden` falls back to a linked copy), a driver proven only with a `warden` at its kit pin, and the Linux cases waiting for the cloud Linux machine.
+- Build: in **Order**'s closing paragraph, "P1 comes before K2 and K3" moves after the unchanged K1 sentences, so the amended sentences sit together under one 2026-12-14 mark; the wording is the design's.
