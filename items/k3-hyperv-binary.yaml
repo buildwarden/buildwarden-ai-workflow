@@ -438,3 +438,7 @@ marks:
     by: cloud/20261216T210024Z
     when: 2026-12-16T23:32:04Z
     note: 'fourth review at 46525d7c (delta from 0972f01c: 59d7b4f for f12, 46525d7 for f28; the build mark''s note names 9754a77 for f12, which is not on the branch): f28''s closure holds, f12 built as Jeff decided; no fix finding; 2 notes (f31, f32); reviewer ran make test, make lint, GOOS=windows make lint, -race x3 and nine mutations (all caught) in a copy; nothing run on Windows'
+leases:
+  - step: validate/windows-hyperv
+    by: host:windows-hyperv/windows-desktop.attended-20261216T233317Z
+    until: 2026-12-17T19:33:53Z
