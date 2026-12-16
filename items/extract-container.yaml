@@ -85,6 +85,15 @@ findings:
     found_at:
       buildwarden/buildwarden: fc7e0ceb7e3d798b7dbf86060c85627d1f3f3d24
       buildwarden/buildwarden-driver-container: 309e415bf0345008fd166f077fe73158387f6d90
+  - id: f3
+    class: note
+    rule: brief
+    where: buildwarden/buildwarden-driver-container:internal/container/sourcetree.go:50
+    text: 'The error a dev build gives outside a source tree reports driver.WardenVersion in "(version %s)". That variable is the orchestrator''s version, and this binary never sets it, so it is always "dev". The driver''s own version is container.Version. A stamped driver with relay_image = "dev" outside a tree would print "(version dev)". The diff does not cause this: the frozen copy behaves the same through the kit''s ModuleRoot, and the design gives the text as "(version dev)". Recorded so the build-link or release step can decide whether the driver''s version belongs there.'
+    by: cloud/20261216T192136Z
+    found_at:
+      buildwarden/buildwarden: fc7e0ceb7e3d798b7dbf86060c85627d1f3f3d24
+      buildwarden/buildwarden-driver-container: 309e415bf0345008fd166f077fe73158387f6d90
 marks:
   - step: design
     result: pass
