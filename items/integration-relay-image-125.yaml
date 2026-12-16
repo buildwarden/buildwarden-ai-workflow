@@ -47,7 +47,10 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-16T23:12:45Z
     note: CI-only step in integration.yml pulls alpine from mirror.gcr.io and pre-builds the relay base with retries, showing the real error; cause unseen (outage cleared by 22:47)
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden: c27af87b6f836a5a637f82d5d464a117ebdfcc3e
     by: cloud/20261216T192136Z
-    until: 2026-12-17T01:13:25Z
+    when: 2026-12-16T23:15:38Z
+    note: 'f1: the pre-build warms Docker''s store, but make integration-test''s driver builds with podman (exit 125 is podman''s), so the outage would recur; notes f2 (TEST-02 list), f3 (other Docker Hub images)'
