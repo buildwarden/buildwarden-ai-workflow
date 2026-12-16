@@ -92,12 +92,16 @@ marks:
     by: jeff
     when: 2026-12-16T19:56:14Z
     note: Jeff passed the security and surface triggers in an attended sitting; f1-f4 stay notes
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: fe15c02c4400819353058e9a6cfb8009dc50bb78
+    by: machine:windows-desktop/windows-desktop.20261216T223502Z
+    when: 2026-12-16T22:35:44Z
+    note: merged as buildwarden/buildwarden-driver-hyperv 1c9cabf0c6e8ae34891fa8b2ce1ae1a94d50015d
 leases:
   - step: publish
     by: cloud/20261216T195625Z
     until: 2026-12-16T21:56:35Z
     released: 2026-12-16T19:56:59Z
     why: published
-  - step: merge
-    by: machine:windows-desktop/windows-desktop.20261216T223502Z
-    until: 2026-12-17T00:35:36Z
