@@ -36,18 +36,22 @@ triggers:
     why: GUEST-57 added to relay-guest-api with a conformance case, and a sentence added to DRV-79 in driver-contract v1
     by: cloud/20261214T221225Z
     raised_at: 2026-12-14T22:15:08Z
+    reviewed_at: 2026-12-16T18:56:39Z
   - kind: security
     why: 'closes the cross-build path on the shared Hyper-V NAT switch: the vm-mode relay serves only on its build link and the relay VM inits drop every new upstream flow except claim port 8301'
     by: cloud/20261214T221225Z
     raised_at: 2026-12-14T22:15:08Z
+    reviewed_at: 2026-12-16T18:56:39Z
   - kind: surface
     why: from the upstream network a relay VM answers nothing but 8301, and the Go relay's vm-mode start line names its address
     by: cloud/20261214T221225Z
     raised_at: 2026-12-14T22:15:08Z
+    reviewed_at: 2026-12-16T18:56:39Z
   - kind: departure
     why: Jeff's case wording (build A tunnelling through its own relay to relay B) is read as a one-relay conformance case with the harness standing in for A's relay; the two-relay version is the windows-hyperv native case
     by: cloud/20261214T221225Z
     raised_at: 2026-12-14T22:15:08Z
+    reviewed_at: 2026-12-16T18:56:39Z
 questions:
   - id: q1
     text: |-
@@ -71,3 +75,8 @@ marks:
     by: cloud/20261214T221225Z
     when: 2026-12-14T22:15:08Z
     note: design complete with q1 folded in
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-16T18:56:39Z
+    note: 'Jeff, in the sitting: "Approve relay fix" (after moving both system-level proofs to release testing)'
