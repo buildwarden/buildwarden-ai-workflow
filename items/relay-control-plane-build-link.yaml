@@ -159,7 +159,12 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-16T19:53:14Z
     note: 'full pass: f1 fix (overview.md relay VM init pseudocode lacks the upstream INPUT rules, FLOW-15); notes f2 (bind test races under -race), f3 (no test of the vm start line), f4 (appliance INPUT rules untested)'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 627a061b1d3df64856891b4bf1019363470c2bd1
+      buildwarden/buildwarden-relay: 7a82e184b5a3b34915a2b1bbde8aee5e1f221770
+      buildwarden/buildwarden-specs: 3619a2caaa74ca928a31042ee18d31b3bf52aa1a
     by: cloud/20261216T192136Z
-    until: 2026-12-16T21:53:36Z
+    when: 2026-12-16T19:57:15Z
+    note: 'f1 fixed: overview.md relay VM init pseudocode names the upstream INPUT rules (627a061b); the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
