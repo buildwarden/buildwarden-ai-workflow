@@ -78,22 +78,10 @@ marks:
     by: cloud/20261215T105559Z
     when: 2026-12-15T11:03:15Z
     note: 'full pass at 3257e56: Jeff''s shape built and tested; 4 note findings (f1-f4)'
-leases:
   - step: validate/windows-hyperv
-    by: host:windows-hyperv/windows-desktop.20261216T001001Z
-    until: 2026-12-16T20:11:23Z
-    released: 2026-12-16T00:12:10Z
+    result: pass
     at:
       buildwarden/buildwarden-driver-hyperv: 3257e56dfc0467359a1ff5397c28beac32a76c32
-    why: 'attended: needs Jeff''s elevated shell; run /native attended windows-desktop'
-  - step: validate/windows-hyperv
-    by: host:windows-hyperv/windows-desktop.20261216T061001Z
-    until: 2026-12-17T02:11:18Z
-    released: 2026-12-16T06:12:01Z
-    at:
-      buildwarden/buildwarden-driver-hyperv: 3257e56dfc0467359a1ff5397c28beac32a76c32
-    why: 'attended: needs Jeff''s elevated shell; run /native attended windows-desktop'
-    stalled: true
-  - step: validate/windows-hyperv
     by: host:windows-hyperv/windows-desktop.attended-20261216T191429Z
-    until: 2026-12-17T15:14:50Z
+    when: 2026-12-16T19:17:22Z
+    note: 'attended round at 3257e56: same file running/stopped exit 0, other file and other command refused, case-only difference accepted, marked for deletion refused, uninstall restores case 0; evidence/hyperv-service-install-idempotent/windows-hyperv-3257e56dfc04.md'
