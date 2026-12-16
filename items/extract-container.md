@@ -15,3 +15,22 @@ Convert and move in one step, onto the driver repository's program/componentizat
 - The copy left in buildwarden is frozen and removed in a later step after the install design (the generalized K3b) (2026-12-14).
 - The Linux cases (Linux qemu, a native Linux container runtime, a firewalld KVM host) go to a dedicated cloud Linux machine Jeff is setting up, not WSL2 (2026-12-14).
 - The loop profiles of the five driver repositories land first (driver-loop-profiles), so every extraction is gated from its first build; Jeff names them in config.yaml, program/componentization first, after that item merges (2026-12-14).
+
+## Decided without Jeff
+
+- The kit pin is the head of buildwarden's program/componentization when the build starts, as `go get <module>@<commit>` records it, and every moved file is copied from that commit: the copy and the moved driver start identical.
+- Layout: driver/container to internal/container, cmd/warden-driver-container and cmd/warden-pause (the holder's program) to cmd/: the code paths the repository's profile already gates.
+- A dev driver builds its relay, executor and holder from its own source tree, found above its executable as the kit's ModuleRoot finds buildwarden's (never the working directory): the pin's cmd/relay and cmd/warden-io, its own cmd/warden-pause. Today's behaviour carried to the tree the binary is built from, and the Go relay built at the kit pin as Jeff decided; the error outside a tree names the driver's repository.
+- go.mod names the relay, the executor, warden and driver-conformance as tools: one pin builds every core program the repository uses.
+- make build builds the driver only; make warden builds warden at the pin; make driver-conformance builds the suite at the pin and runs it, as buildwarden's target does.
+- CI: test on Linux, macOS and Windows, lint, tidy, and the suite with Docker as buildwarden's integration.yml runs it (shell and exited skipped, both native cases); the static tier also runs in make test, with a runtime and without, as TestStaticContainer does.
+- The overview's container and holder pseudocode moves with the user docs: FLOW-15 binds a flow change to its pseudocode, which must be in the repository the change is made in.
+- The book's moved sections keep their headings with a pointer, so links still resolve; links to moved subsections are retargeted; book links name main, where the program lands and the book is published from.
+- warden's tests that run the container driver, the suite's TestStaticContainer, integration.yml, the release files and the rest of the book's container mentions stay in buildwarden: they exercise or describe the frozen copy, which behaves the same.
+- The frozen mark is in buildwarden's AGENTS.md and structure.md, not in the copy's code: a comment in container.go or cmd/warden-pause is under tier 1's bootstrap surface.
+- Native cases are K1's container cases (2026-11-22), with buildwarden's copy at the pin run beside the moved driver for the cases that show behaviour is unchanged.
+- Filed the idea driver-repos-bootstrap-check: BOOT-07's tier-1 check does not follow a driver to its own repository.
+
+## Merge order
+
+The driver repository's PR first, then buildwarden's: its pointers and frozen mark name what the first adds.
