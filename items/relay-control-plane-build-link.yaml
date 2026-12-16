@@ -31,8 +31,6 @@ work:
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
     branch: feat/relay-control-plane-build-link
-hosts:
-  - windows-hyperv
 triggers:
   - kind: seam
     why: GUEST-57 added to relay-guest-api with a conformance case, and a sentence added to DRV-79 in driver-contract v1

@@ -11,7 +11,8 @@
    control plane is reachable from the build link only, with a conformance
    case; DRV-79 gains one sentence that another build's endpoint reached
    through the relay's upstream is not the relay answering. Proved natively
-   by two concurrent builds on windows-hyperv.
+   by two concurrent builds on windows-hyperv. *(Changed by Jeff at the
+   final design review: both proofs move to release testing, decision 12.)*
 2. **The GUEST rule covers every build-facing service of the guest API, not
    only the control plane (Jeff, q1.1).** DNS, the proxy, interception and
    the control plane. The fix is specified as a security item in terms of the
@@ -88,8 +89,21 @@
 11. **buildwarden-relay's pin names the specs PR's head commit** (relaxed
     pinning, as `conformance/README.md` describes) and stays at that commit
     after the specs PR merges, with no tag (Jeff, q1.3).
-12. **The new case joins the appliance's x86_64 smoke set.** It is the only
-    per-PR check that the appliance serves nothing on its upstream address.
+12. **Both of this fix's system-level proofs are release testing, not per
+    pull request and not a native step of this item (Jeff, final design
+    review: "it should be part of the release testing, not the per-PR smoke
+    set because of its high cost and hardware requirements"; "Both, move
+    them to release testing").**
+    - The new conformance case does not join the appliance's smoke set. It
+      runs against both appliances in `qualification.yml` (the `qualify`
+      label, release and pre-release tags), as every suite does there. The
+      per-PR `conformance` job keeps running the whole suite, the new case
+      included, against `relay-vm.toml`, the relay-native exec target, as it
+      does every case: no appliance and no qemu.
+    - The two-build case on windows-hyperv (below) is not this item's: it
+      goes to the idea `relay-release-image-driver-integration`, the release
+      integration test of each relay image under a real driver, as the case
+      it starts from. The item names no host.
 
 ## How it works
 
@@ -139,7 +153,7 @@ so `wf` holds their merges until the specs merge.
 
 - `appliance/init`: the same three rules on `NAT_IF` (decision 7).
 - `docs/running.md`: the Firewall paragraph gains the upstream side.
-  `CONTRIBUTING.md`: the smoke list gains the case, and "No case checks the
+  `CONTRIBUTING.md`: the smoke list is unchanged (decision 12), and "No case checks the
   firewall's rules themselves" says what the new case checks and what it
   does not (the drops themselves).
 - `conformance/relay-guest-api/go.mod` and `conformance/README.md`: the pin
@@ -198,11 +212,14 @@ metadata (relay-refuses-self-dial).
 
 ## Tests
 
-- **Use case 1, two Hyper-V builds:** the windows-hyperv cases below.
+- **Use case 1, two Hyper-V builds:** release testing (decision 12): the
+  two-build case below is handed to `relay-release-image-driver-integration`.
+  build-link-hyperv's DRV-83 case 2 also runs two builds on the shared NAT
+  switch once the Hyper-V driver has moved.
 - **Use case 2, the conformance case:** in buildwarden-relay's CI, the
-  `conformance` job runs it against `relay-vm.toml` (relay-native, vm mode)
-  and the smoke set against the x86_64 appliance; qualification runs it
-  against both appliances. In buildwarden-specs' CI, the suite's own tests
+  `conformance` job runs it against `relay-vm.toml` (relay-native, vm mode,
+  the exec launcher); qualification runs it against both appliances, at
+  release (decision 12). It is not in the smoke set. In buildwarden-specs' CI, the suite's own tests
   and `speccheck` (every requirement cited or listed). The builder's one run
   against the Go relay's `relay-vm.toml` (decision 10), named in the note.
 - **Use case 3, the specifications:** GUEST-57 and the DRV-79 sentence, read
@@ -214,13 +231,14 @@ metadata (relay-refuses-self-dial).
 - **The inits:** `driver/relayvm/init_test.go` checks the three NAT-side
   rules in `tools/relay-vm/init`, as it checks the script's other parts.
 
-The item names windows-hyperv alone (Jeff, q1.4). `tools/relay-vm/init` is
+The item names no host (Jeff, q1.4 and the final design review). `tools/relay-vm/init` is
 shared with the qemu and firecracker relays, but which startup script a relay
 image uses is the relay's implementation choice: proving each platform's
 image under a real driver is a release integration test, the idea
 relay-release-image-driver-integration, not this item's.
 
-**windows-hyperv**, two builds at once on the shared NAT switch, the relay
+**The two-build case, for `relay-release-image-driver-integration`** (not
+run by this item: decision 12). On windows-hyperv, two builds at once on the shared NAT switch, the relay
 boot disk built from the branch (`tools/relay-vm/hyperv`, the profile's
 prepare step), the native session reading build B's relay NAT address from
 the host (B's relay console line `init: nat-if=...`) and passing it to A, in

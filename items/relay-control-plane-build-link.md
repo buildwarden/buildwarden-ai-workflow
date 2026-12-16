@@ -13,6 +13,7 @@ The Go relay binds 8300, 80, 443 and 53 to the build-link address in vm mode, as
 - The buildwarden and buildwarden-relay entries name buildwarden-specs in `after` (q1.2, 2026-12-14).
 - buildwarden-relay pins relay-guest-api at the specs PR's head commit once it merges, with no tag (q1.3, 2026-12-14).
 - The item's hosts stay windows-hyperv alone: the shared relay-VM startup script is the relay's implementation choice, and proving each platform's relay image under a real driver is a release integration test, the idea relay-release-image-driver-integration (q1.4, 2026-12-14).
+- Both system-level proofs are release testing, for their cost and hardware: the conformance case runs against the appliances in qualification.yml, not the per-PR smoke set, and the two-build windows-hyperv case goes to relay-release-image-driver-integration; the item names no host (final design review, 2026-12-16).
 
 ## Decided without Jeff
 
@@ -22,7 +23,6 @@ The Go relay binds 8300, 80, 443 and 53 to the build-link address in vm mode, as
 - The NAT-side firewall admits ESTABLISHED and RELATED, so the ICMP errors of the relay's own upstream connections still arrive, as the FORWARD rule already allows.
 - No new flag, boot key or claim field: the vm-mode bind address follows from the claim (RELAY-08).
 - buildwarden's spec pins do not move: it pins relay-guest-api v0.1.0, and the trunk's next version carries v0.2.0 cases the frozen Go relay is not held to; the new case runs in buildwarden-relay's CI, and once by hand against the Go relay's relay-vm target.
-- The new case joins the appliance's x86_64 smoke set, the only per-PR check that the appliance serves nothing on its upstream address.
 - The Go relay's vm-mode start line names its address, since ":8300" would no longer be true.
 - The conformance case starts one relay, as every case does: the harness on the relay's upstream side stands in for the other build's relay that tunnels to this relay's upstream address (q1.1), rather than a case that starts two relays; the two-relay version is the windows-hyperv case.
 
