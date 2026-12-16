@@ -488,6 +488,29 @@ Build, fix round after the second review (f19, and notes f21 to f25):
   `is still on the host` for a read-back that failed. f20 and f26 are not
   acted on.
 
+Build, fix round after the third review (f28; f12 by Jeff's decision):
+
+- clean's final fix (f28) leaves out only the `warden clean` steps a
+  build's fix ends with; a clean step that other steps follow stays where
+  it is, so a VM that stayed reads `run warden clean --driver hyperv; if it
+  stays, from an elevated shell: Remove-VM -Name warden-build-<id> -Force;
+  then run warden clean --driver hyperv again`. The design gives no text
+  for the ending. Built beyond the finding's words: a final fix that is the
+  ending alone reads `run warden clean --driver hyperv again`, with no
+  `then`, also when the only build not cleaned is one whose lock could not
+  be checked (its test expected the text with `then`). A fix where a clean
+  step stands before another object's commands (a VM read late and a
+  `warden-<id>-nat` left behind, in one build) keeps that step too: the
+  code does not tell which later step refers to it.
+- `ask` makes the four calls (f12). Not said by Jeff or the design: the
+  message of an answer that does not decode, `the Hyper-V network service's
+  answer for the network of build <id> is not one this driver reads:
+  <error>`; a line longer than a response may be counts as such an answer,
+  not as no answer; a request that could not be encoded is reported as
+  before, with the fix that names the service to check. The teardown table
+  and the service's states have no row for an answer that does not decode:
+  `teardown_network` and the ping report one as before.
+
 ## Not built yet
 
 Nothing of the design's tier-0 list. Three of its cases run on windows-2025
