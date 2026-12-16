@@ -365,3 +365,7 @@ marks:
     by: cloud/20261216T210024Z
     when: 2026-12-16T23:11:46Z
     note: 'fix round 2: head 0972f01c (PR #4, draft); CI 9/9 green at that head, checked by API; f19 and f27 fixed (f27 on Jeff''s ''Reword going forward''); notes f22-f25 acted on, f21 left for Jeff in the note; nothing run on Hyper-V; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261216T210024Z
+    until: 2026-12-17T01:11:53Z
