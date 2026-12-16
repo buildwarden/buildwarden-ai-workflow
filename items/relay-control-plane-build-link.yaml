@@ -21,16 +21,19 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/relay-control-plane-build-link
+    pr: 187
     after:
       - buildwarden/buildwarden-specs
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/relay-control-plane-build-link
+    pr: 12
     after:
       - buildwarden/buildwarden-specs
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
     branch: feat/relay-control-plane-build-link
+    pr: 18
 triggers:
   - kind: seam
     why: GUEST-57 added to relay-guest-api with a conformance case, and a sentence added to DRV-79 in driver-contract v1
@@ -91,12 +94,12 @@ marks:
     by: jeff
     when: 2026-12-16T18:56:39Z
     note: 'Jeff, in the sitting: "Approve relay fix" (after moving both system-level proofs to release testing)'
-leases:
   - step: build
-    by: cloud/20261216T185642Z
-    until: 2026-12-16T20:57:12Z
-    released: 2026-12-16T19:19:43Z
-    why: waiting on q2
-  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 11e7df415702fd72079b424527fa28d45b7381fb
+      buildwarden/buildwarden-relay: 7a82e184b5a3b34915a2b1bbde8aee5e1f221770
+      buildwarden/buildwarden-specs: 3619a2caaa74ca928a31042ee18d31b3bf52aa1a
     by: cloud/20261216T192136Z
-    until: 2026-12-16T21:21:47Z
+    when: 2026-12-16T19:30:01Z
+    note: 'q2 applied: all five conformance pins and parity/driver''s harness at specs 3619a2c, INTERIM moved; GUEST-57 case passes against relay-vm; draft PRs specs#18, buildwarden#187, relay#12; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
