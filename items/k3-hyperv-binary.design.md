@@ -9,13 +9,16 @@ and finds its relay boot disk beside itself. Nothing in buildwarden/buildwarden 
 this item: the linked copy stays frozen there until a later removal item.
 
 Each decision is marked: **[Jeff]** is recorded as his in the item's decided record
-(the conversion sitting of 2026-12-14 and 2026-12-16, the brief sitting of 2026-12-11, the
-suite sitting, the service sitting). Text in quotation marks under a [Jeff] mark is the
+(the conversion sitting of 2026-12-14 and 2026-12-16, his answers of 2026-12-16 to this
+design's sixteen questions, the brief sitting of 2026-12-11, the suite sitting, the
+service sitting). Text in quotation marks under a [Jeff] mark is the
 decided record's wording of what he chose; it is his own words only where the record
 quotes him;
-**[mine]** is decided without Jeff, with its reason. "(asked, Q<n>)" on a [mine] decision
-means the recommended option is written here and the question is open with Jeff; the
-builder does not build that decision until it is answered.
+**[mine]** is decided without Jeff, with its reason. "(Q<n>)" names one of the sixteen
+questions this design put to him. He answered all sixteen on 2026-12-16; each answer is
+written into its decision, and "What goes to Jeff" lists them. Eleven of them he took
+together, as shown to him, with the words "The others are all reasonable". No question
+is open.
 
 What is read and what is inferred. `CORE/` is buildwarden/buildwarden at the pinned tag
 `v0.7.0-dev.6` (848a2027). `DRV/` is buildwarden/buildwarden-driver-hyperv at its trunk head
@@ -58,31 +61,31 @@ Tests) that a native case or CI settles.
    the driver imports `internal/service/client` and `internal/service/protocol`. Nothing
    is importable from outside the module: "drivers are standalone binaries, not
    importable Go modules" (2026-12-11).
-8. **[mine]** (asked, Q4) `go.mod` gains the `require` line and one `tool` block naming
-   four packages of core: `cmd/warden-io`, `cmd/warden`, `cmd/relay` and
-   `conformance/driver/cmd/driver-conformance`. Every program is built by package path
-   with `go build -o`; `go tool` and `go run` are not used. Reason, from the probe: with
-   a plain requirement `go mod tidy` keeps `go.sum` lines only for what this module's own
+8. **[Jeff]** "Add four tool lines" (Q4): `go.mod` carries four `tool` lines so that
+   `warden.exe`, the relay program, the executor and the suite build from the one pin with
+   checksums in `go.sum`. **[mine]** The mechanics. `go.mod` gains the `require` line and
+   one `tool` block naming four packages of core: `cmd/warden-io`, `cmd/warden`, `cmd/relay`
+   and `conformance/driver/cmd/driver-conformance`. Every program is built by package path
+   with `go build -o`; `go tool` and `go run` are not used. Reason, from the probe: with a
+   plain requirement `go mod tidy` keeps `go.sum` lines only for what this module's own
    packages import, so `cmd/warden` fails for want of `fatih/color`, `spf13/cobra` and
-   `spf13/pflag`, and `cmd/relay` for `gvisor.dev/gvisor`; the other two build only by
-   what tidy happens to keep. With the four lines, all four built with
-   `GOFLAGS=-mod=readonly -trimpath`, `go mod tidy -diff` was clean and `go mod verify`
-   passed. Cost, against the trunk's files (`DRV/go.mod` has no
-   indirect requirement, `DRV/go.sum` has 4 lines): indirect requirements go from 0 to
-   19 and `go.sum` from 4 to about 57 lines, in files reviewed under the security
-   paths. A plain requirement alone would give 7 and about 24; the four tool lines add
-   12 and 33. The counts are the probe's, taken with a local `replace`, which leaves out
-   the two `go.sum` lines of buildwarden/buildwarden itself; they are added in the
-   figures here, and the builder's `go mod tidy` gives the real ones. At this pin `golang.org/x/sys` stays
-   v0.47.0 and `go-winio` v0.6.2, the service's versions (`DRV/go.mod:5-8`). Not chosen:
-   `go install <pkg>@<version>` (no checksum in this repository, a second statement of
-   the version); a nested module (a second pin). Not run: resolving the tag through the
-   module proxy. The builder's `go get` and the first CI run are the proof; if the tag
-   does not resolve the item stops with that as a question and does not fall back to a
-   pseudo-version.
+   `spf13/pflag`, and `cmd/relay` for `gvisor.dev/gvisor`; the other two build only by what
+   tidy happens to keep. With the four lines, all four built with `GOFLAGS=-mod=readonly
+   -trimpath`, `go mod tidy -diff` was clean and `go mod verify` passed. The cost he
+   accepted with it, against the trunk's files (`DRV/go.mod` has no indirect requirement,
+   `DRV/go.sum` has 4 lines): indirect requirements go from 0 to 19 and `go.sum` from 4 to
+   about 57 lines, in files reviewed under the security paths. A plain requirement alone
+   would give 7 and about 24; the four tool lines add 12 and 33. The counts are the probe's,
+   taken with a local `replace`, which leaves out the two `go.sum` lines of
+   buildwarden/buildwarden itself; they are added in the figures here, and the builder's `go
+   mod tidy` gives the real ones. At this pin `golang.org/x/sys` stays v0.47.0 and
+   `go-winio` v0.6.2, the service's versions (`DRV/go.mod:5-8`). Not run: resolving the tag
+   through the module proxy. The builder's `go get` and the first CI run are the proof; if
+   the tag does not resolve the item stops with that as a question and does not fall back to
+   a pseudo-version.
 9. **[mine]** The kit packages imported, and no others: `driver`, `driver/buildlink`,
-   `driver/drivercmd`, `driver/resolvers`, `driver/winguest`, `driver/relaysource`,
-   `ledger`, `relaycfg`. The first seven are what `CORE/driver/hyperv` imports today
+   `driver/drivercmd`, `driver/resolvers`, `driver/winguest`, `ledger`, `relaycfg`,
+   `driver/relaysource`. The first seven are what `CORE/driver/hyperv` imports today
    outside its tests; `relaysource` is for decision 73. The driver imports nothing under
    core's `cmd/`, `conformance/` or another `driver/<name>`. The kit's Go API is
    unversioned (`CORE/driver/drivercmd/drivercmd.go:17-18`), so the pin is what fixes it.
@@ -97,10 +100,30 @@ Tests) that a native case or CI settles.
 11. **[mine]** The Makefile exports `GOWORK=off`, and `make lint` refuses a `go.mod` with a
     `replace` or `exclude` directive or a pinned version that is not a tag. Reason: "built
     from the pin" must be true on a machine that also holds a core clone.
+    How this stands under GLOBAL-12 (`CORE/docs/development/global.md:259-285`): the pin
+    is a source requirement on the kit, his choice (decision 6), with the Go toolchain's
+    `go.sum` check that his Q4 answer names. It is not a run-time dependency and not a
+    trust anchor: the built driver fetches and checks no release, digest or key of
+    BuildWarden's. `module-check.sh` is a lint of this repository's own tracked `go.mod`
+    and runs only in `make lint` and CI. `make build` does not run it, and the built
+    driver refuses nothing about which core it was built from. An operator who builds
+    against their own core does so with their own `go.mod`, a `replace` included, or by
+    passing `GOWORK` on make's command line, and the result is used as any other
+    (decisions 15, 93).
 12. **[mine]** Layout. Every package is under `internal/` or `cmd/`.
     - `cmd/warden-driver-hyperv/main.go`: package `main`, no build tag; it sets
       `driver.WardenVersion = hyperv.Version` and calls `drivercmd.Main(hyperv.Command())`,
-      as `CORE/cmd/warden-driver-vz/main.go:14-18`.
+      as `CORE/cmd/warden-driver-vz/main.go:14-18`. What that line carries, judged
+      under GLOBAL-12: the kit's `driver.PreparedBy()` is `"warden " + WardenVersion`
+      (`CORE/driver/envdesc.go:18-21`), and a prepared layer's source in the signed
+      vm-disk-chain payload requires `prepared_by`
+      (`CORE/specs/environment-vm-disk-chain/v1.md:55`; `CORE/driver/hyperv/prepare.go:279`).
+      So a layer this driver prepares is recorded as `warden <the driver's version>`.
+      The string is what the pinned kit and specification require of a prepared layer
+      and what the vz binary does; this item carries it unchanged and adds nothing, and
+      no reader needs it. Whether a driver's version belongs in signed content is core's
+      specification to say, not this item's: it is a point for Jeff's final review and
+      note 19 of the removal hand-over.
     - `internal/hyperv/`: the moved package, named `hyperv` as in core (not
       `internal/driver`, which would shadow the kit's package in every file).
       **[Jeff]** "code keeps non-Windows stubs so lint and tests run on Linux; only a
@@ -133,8 +156,8 @@ Tests) that a native case or CI settles.
 14. **[mine]** A binary built without the tag runs `describe`, `doctor`, `setup`, `reap`,
     `clean` and the image commands. `run` and its probe refuse before anything is created:
     message `this warden-driver-hyperv.exe was built without the guest executor`; fix
-    `build it with 'make build' in buildwarden-driver-hyperv, which embeds warden-io from
-    the pinned buildwarden version`. doctor's executor row fails with the same text.
+    `build it with 'make build' in this driver's source, which embeds warden-io`. The
+    fix names no repository or version as the expected source (GLOBAL-12). doctor's executor row fails with the same text.
     Reason: `go vet`, lint and tests must run with no executor file present; a build that
     cannot run a guest says so. Only the build seed carries the executor (the one
     `GuestBinary` call is `winseed.go:58`); image preparation does not (inferred from
@@ -217,7 +240,8 @@ Tests) that a native case or CI settles.
       `default_image_os` `windows`. **[Jeff]** `guest_os` is `[windows]` (2026-12-11;
       small choice 4). **[Jeff]** no relay key listed (choice 28), so no `relay_shapes`.
       No `reserved_ranges`: the NAT's prefix is read from the host, not fixed.
-    - `containerfile` is `ignore` (asked, Q3). Today's row says `translate`
+    - **[Jeff]** `containerfile` is `ignore` (Q3; "The others are all reasonable").
+      **[mine]** The reading behind it: today's row says `translate`
       (`linked.go:118`), which served the Linux guest. warden resolves no Containerfile
       for a Windows guest (`CORE/cmd/warden/config.go:566-569`), so nothing changes
       through warden, and `ignore` is the true value for another orchestrator
@@ -235,7 +259,7 @@ Tests) that a native case or CI settles.
     | windows-image-update | - | `driver.hyperv.windows_image_update` | `vm.windows_image_update` | run, image-prepare | none |
     | cache-dir | none | `driver.hyperv.cache_dir` | none | run, doctor, image-prepare, image-list, image-verify, clean | new (decision 95) |
     | nat-prefix, host-ip | yes | - | - | setup | none |
-    | slots | - | - | - | - | not moved (decision 49; asked, Q1) |
+    | slots | - | - | - | - | not moved (decisions 36, 49) |
     | sha256, force, name, keep-vms | yes | - | - | image-prepare | none |
 
     Read from the frozen warden's code: a key under `driver.hyperv.` passes unless its
@@ -420,14 +444,17 @@ Tests) that a native case or CI settles.
     in each of the three commands: before any read of the host, before `setup`'s check
     for elevation, and before the name is put in any script. One text for all three
     (What a user sees).
-36. **[mine]** "Durable network" now means: the NAT `<network>-nat`, its Internal switch of
-    the same name and the host address on it, the specification's own definition
-    (`v3.md:43-44`). It is not a way to build without the service. The durable build
-    switches `<network>-<i>` ("slots") are not made, read or used by this driver; every
-    build's switch is the service's `warden-<build ID>` (asked, Q1). Reason: "every build
-    asks the service"; a slot path would be a second network path with its own
-    allocation (`CORE/driver/hyperv/allocate.go:89-108`), verification
-    (`buildhost.go:287-301`) and doctor rows.
+36. **[Jeff]** "No slots" (Q1): `setup` makes and verifies only the NAT, `--slots` is not
+    declared, and existing slot switches are left and named as not used. **[mine]** What
+    that makes of the words. "Durable network" now means: the NAT `<network>-nat`, its
+    Internal switch of the same name and the host address on it, the specification's own
+    definition (`v3.md:43-44`). It is not a way to build without the service. The durable
+    build switches `<network>-<i>` ("slots") are not made, read or used by this driver;
+    every build's switch is the service's `warden-<build ID>`. What goes with the slots
+    is their allocation (`CORE/driver/hyperv/allocate.go:89-108`), their verification
+    (`buildhost.go:287-301`) and their doctor rows; none is moved. A host that builds
+    non-elevated on slots with no service today is refused by this driver until the
+    service is installed (decision 32).
 37. **[mine]** `ensure_network` is sent once per build: after the build's host lock is
     held, after the state file is saved (decision 53), after disks, work directory and seeds as today (`driver_windows.go:66-104`), and
     before the host lock `hyperv-network` is taken. It is not sent under `hyperv-network`:
@@ -552,8 +579,8 @@ Tests) that a native case or CI settles.
 ### setup
 
 49. **[Jeff]** "setup stays an elevated in-process command that makes the durable network,
-    for hosts that configure one" (small choice 18). **[mine]** What it is now (asked,
-    Q1, for the slots):
+    for hosts that configure one" (small choice 18). **[Jeff]** "No slots" (Q1).
+    **[mine]** What it is now:
     - It needs an elevated token and refuses otherwise. It never asks the service: the
       protocol has no operation that makes a durable network.
     - It makes or adopts exactly three things: the Internal switch `<network>-nat`, the
@@ -570,9 +597,10 @@ Tests) that a native case or CI settles.
       line names them as not used by this driver. The trim-and-retire logic
       (`setup.go:113-132`) is not moved.
     - It removes nothing it did not make in this run.
-50. **[mine]** (asked, Q2) `setup` needs a network name, from `--network` or
-    `[driver.hyperv] network`, and refuses without one (`pass --network <name>`). Reason:
-    `warden-dev` is no implicit default for what builds send (decision 34); a setup that
+50. **[Jeff]** `setup` with no network name is refused, `pass --network <name>` (Q2; "The
+    others are all reasonable"). **[mine]** The name comes from `--network` or
+    `[driver.hyperv] network`. The reading behind the refusal: `warden-dev` is no
+    implicit default for what builds send (decision 34); a setup that
     quietly made `warden-dev` would be followed by a build that sends no name and is
     refused. A host that configures no network needs no setup: the service makes its own
     NAT.
@@ -582,6 +610,15 @@ Tests) that a native case or CI settles.
       read, naming both. The two defaults fit each other; a `--nat-prefix` given alone
       is refused with the fix `pass --host-ip <an address in that prefix>`. No address
       is derived from the prefix (the defaults are `setup.go:17-20`).
+    - `--nat-prefix` must not overlap the build link, today's check
+      (`CORE/driver/hyperv/setup.go:183-197`). The link is the setup request's
+      `vm.build_link`, which warden sends to `setup` as it does to `doctor`
+      (`CORE/cmd/warden/host.go:333-351`); an empty value is the kit's default link,
+      read as doctor reads it (decision 23). The check comes after the `--host-ip`
+      check and before the elevation check and any read. Message `--nat-prefix <prefix>
+      overlaps the build link <link>`; fix `pass another --nat-prefix with a --host-ip
+      inside it, or set [vm] build_link in warden.toml to a /30 outside it`. An adopted
+      NAT sits on `--nat-prefix`, so the one check covers it.
     - `<network>-nat` exists: it must pass the checks the service makes of a durable NAT
       (HVS-23, `v3.md:265-271`), sit on `--nat-prefix` (`setup.go:170-176`), and its host
       address as read must equal `--host-ip`, else it is refused naming both. It is
@@ -670,7 +707,9 @@ Tests) that a native case or CI settles.
     1. One PowerShell start that, for each VM name of the build (`warden-build-<id>`,
        `warden-relay-<id>`), turns off and removes every VM of that name, then reads the
        host again and prints one line per name (`absent`, `removed`, or `present` with
-       the host's error text) and the done marker.
+       the host's error text) and the done marker. The same start reads whether a
+       switch named `warden-<id>-nat` exists and prints one more line for it, `absent`
+       or `present`; it is read only, never removed (decision 69).
     2. A VM still present is recorded as stayed, by name, and the pass goes on.
     3. Exactly one `teardown_network` with the build ID, whatever step 1 found: the
        service is always asked for the switch. `ok` with `removed` or `absent`: gone.
@@ -681,30 +720,34 @@ Tests) that a native case or CI settles.
     4. The settle and the second read-back, when owed (decision 61).
     5. The work directories `warden-hyperv-<id>-*` under the root, last, and only when
        nothing stayed (decision 64).
-    The outcome names every object that stayed, the VMs first. Only names derived from
+    The outcome names every object that stayed: the VMs first, then the switch
+    `warden-<id>`, then a `warden-<id>-nat` that was read present. The routine takes a
+    set of builds: run's teardown and reap pass one, and clean passes every build it
+    did not skip, so steps 1 and 4 are one start each for the whole set and steps 3 and
+    5 are per build (decision 66). Only names derived from
     a build ID that matches `^[a-z0-9]{8}$` (`CORE/driver/hyperv/clean.go:23-37`) enter
     a script. Reason for one routine: three callers with one order.
-61. **[Jeff]** "reap removes by name, waits, and reads back a second time". **[mine]**
-    (asked, Q10, for what a late VM does) In reap this happens every time there is a
-    state file, whatever the build did: the wait is a settle of 10 s, counted from the
-    end of the removal start (time spent waiting on the service counts toward it),
-    followed by one read-only start that reads the two VM names. Run's teardown and
-    clean are not reap, and his sentence does not cover them. There: run's teardown
-    owes the settle and the second read only when a creating start ended without its
-    result being known (cut by the context or its limit); clean owes one settle and one
-    read per sweep, when it removed anything. A VM read then is exit 1 fixable,
-    `appeared after the build's removal`, fix `run warden clean --driver hyperv again`.
-    It is not removed in the same command: "no retry", and a second removal would need
-    a third read to be believed. The 10 s is a first value, set from native case 9. The
-    switch needs no second read: the service runs requests one at a time, so the
-    routine's `teardown_network` runs after a late `ensure_network`.
-    Not chosen: a shortcut by a recorded stage (reap skipping the look, the settle or
-    the second read where the state file says nothing was begun). It would narrow his
-    sentence. Its saving, stated so he can ask for it: every reap costs two PowerShell
-    starts, one read by the service (2.5 to 8.5 s measured, `EVID:124-125`) and the
-    10 s, and the suite reaps once after every clean stop and twice after a kill
-    (`CORE/conformance/driver/lifecycle.go:772-779`, `:1104-1108`), each inside the
-    120 s it allows a reap (`lifecycle.go:763-764`).
+61. **[Jeff]** "reap removes by name, waits, and reads back a second time". **[Jeff]** A
+    VM that appears at reap's second read is reported, exit 1, and not removed in the same
+    command (Q10; "The others are all reasonable"). **[mine]** The rest. In reap this
+    happens every time there is a state file, whatever the build did: the wait is a settle
+    of 10 s, counted from the end of the removal start (time spent waiting on the service
+    counts toward it), followed by one read-only start that reads the two VM names. Run's
+    teardown and clean are not reap, and his sentence does not cover them. There: run's
+    teardown owes the settle and the second read only when a creating start ended without
+    its result being known (cut by the context or its limit); clean owes one settle and one
+    read per sweep, when it removed anything. A VM read then is exit 1 fixable, `appeared
+    after the build's removal`, fix `run warden clean --driver hyperv again`. It is not
+    removed in the same command (Q10), which keeps "no retry" whole; a user can then need
+    two `warden clean` runs after a kill. The 10 s is a first value, set from native case 9.
+    The switch needs no second read: the service runs requests one at a time, so the
+    routine's `teardown_network` runs after a late `ensure_network`. Not chosen: a shortcut
+    by a recorded stage (reap skipping the look, the settle or the second read where the
+    state file says nothing was begun). It would narrow his sentence. The cost of the
+    rule as chosen: every reap costs two PowerShell starts, one read by the service (2.5
+    to 8.5 s measured, `EVID:124-125`) and the 10 s, and the suite reaps once after every
+    clean stop and twice after a kill (`CORE/conformance/driver/lifecycle.go:772-779`,
+    `:1104-1108`), each inside the 120 s it allows a reap (`lifecycle.go:763-764`).
 62. **[mine]** With no service answering (any state of decision 44 but answering): reap
     and clean still remove the VMs, then report that they could not look for the switch
     `warden-<id>`, with the state's fix followed by `, then run warden clean --driver
@@ -771,11 +814,11 @@ Tests) that a native case or CI settles.
     (HVS-27), which is why the outcome is "not known".
 66. **[Jeff]** The driver's `clean` does "today's sweep by VM name and skipping the builds
     warden names as live"; kept builds and pre-upgrade leftovers stay removable by
-    `warden clean`; what the sweep sees of other accounts is unchanged (2026-12-11; the
-    idea hyperv-clean-cross-account). **[mine]** That sentence is met here for VMs, work
-    directories and the switch `warden-<id>`. For one pre-upgrade object it is not met,
-    and that is put to him as a change to his decision (decision 69, Q11). Clean,
-    strict:
+    `warden clean`; the sweep's scope is today's, unchanged (2026-12-11; the idea
+    hyperv-clean-cross-account). **[Jeff]** "Accept and report it" (Q11): for one
+    pre-upgrade object, a switch `warden-<id>-nat` left by the linked copy, that sentence
+    is changed (decision 69). **[mine]** The sentence is met here for VMs, work
+    directories and the switch `warden-<id>`. Clean, strict:
     - One start lists the VMs under the two build prefixes; the work directories under
       the request's tmpdir, else the system's, are read as today (`clean.go:56-92`). A
       listing that fails is exit 1 fixable.
@@ -789,9 +832,11 @@ Tests) that a native case or CI settles.
       (`CORE/cmd/warden/clean.go:187`), and clean is the fix every capped pass names, so
       it must be able to outwait a busy service.
     - A build with anything left keeps its directories, is reported by name and is not
-      counted. Clean finishes the other builds, then exits 1 fixable naming each build
-      not cleaned (asked, Q9), warden's own rule for failed reaps
-      (`CORE/cmd/warden/clean.go:146-147`, `:194-196`).
+      counted. **[Jeff]** Clean finishes the other builds, then exits 1 naming each build
+      not cleaned (Q9; "The others are all reasonable"). **[mine]** The exit is a fixable
+      error, and it is warden's own rule for failed reaps
+      (`CORE/cmd/warden/clean.go:146-147`, `:194-196`); the consequence is that warden
+      returns the error before it prints the removed count.
     - Its lines are `Removing ...` on standard error (DRV-27, `v1.md:310-312`).
     - It does not sweep by switch name. A switch with no VM and no work directory is
       removed with `warden-hyperv-service.exe request teardown_network --build-id <id>`
@@ -799,22 +844,39 @@ Tests) that a native case or CI settles.
       chose to leave as it is.
 67. **[mine]** `removed` of reap counts the run process killed, each VM removed, the switch
     when the service answers `removed`, and each directory. `removed` of clean counts
-    builds fully cleaned, as today (`clean.go:44-47`).
+    builds fully cleaned, as today (`clean.go:44-47`), plus 1 when `cache: true` removed
+    the cache directory (decision 106). Reason: DRV-27 says only that clean returns how
+    many it removed, and warden counts its own cache the same way
+    (`CORE/cmd/warden/clean.go:98-102`). A cache that was kept adds nothing.
 68. **[mine]** Prepare VMs (`warden-prepare-<stamp>`) are not a build's. Reap and clean
     never touch them (`clean.go:23-25`); `image-prepare` removes earlier ones at its
     start under the `hyperv-prepare` lock, as today (`CORE/driver/hyperv/reap.go:13-33`,
     `prepare.go:74-82`). The removal of its own VM at the end is read back; a VM that
     stays is a warning line naming it and the fix (the next prepare removes it, or
     `Remove-VM`), and the prepared layer stands: it is good and recorded.
-69. **[mine]** (asked, Q11) Leftovers of the linked copy that the service does not remove.
-    The service removes only the Private switch `warden-<id>` (HVS-25), and the driver
-    removes nothing in-process (decision 48). So a switch named `warden-<id>-nat` is not
-    removable by `warden clean` through this driver. That departs from his 2026-12-11
-    sentence for this one object and needs his yes; neither answer offered keeps the
-    sentence whole. As written here: the removal start also reads a switch of that
-    name; one found is reported by name with the elevated commands as the fix, and the
-    build counts as not cleaned. Clean removes no switch whose name is not
-    `warden-<8 letters or digits>`.
+69. **[Jeff]** "Accept and report it" (Q11): a switch `warden-<id>-nat` left by the linked
+    copy is not removed by the new driver; clean names it with the elevated commands and
+    counts the build as not cleaned. This changes his 2026-12-11 sentence ("pre-upgrade
+    leftovers stay removable by `warden clean`", decision 66) for that one object, and
+    for no other. **[mine]** Why it cannot be otherwise under his other choices, and how
+    it is done. The service removes only the Private switch `warden-<id>` (HVS-25), and
+    the driver removes nothing in-process (decisions 32, 48). The one removal routine
+    (decision 60, step 1) reads, in its removal start, whether a switch of that name
+    exists for the build ID. One found is reported with the message and the two elevated
+    commands of "What a user sees", and counts as an object that stayed, named last in
+    the outcome: in clean the build is not counted in `removed`, keeps its work
+    directory when it has one, and is named in the exit-1 error (decision 66). A build
+    with a work directory is found again by the next `warden clean`, which finishes it
+    once the operator has run the two commands. A build that clean found by its VMs
+    alone has no work directory, and its VMs are gone after step 1, so no later clean
+    finds it (decision 64): for it the fix ends at the two commands, without `then run
+    warden clean`, and its not-cleaned line says that nothing else of the build remains
+    and that a later clean will not find it. The routine is one for all three
+    callers, so run's teardown and reap would report the same; a build of this driver
+    never makes a switch of that name, so in practice only clean meets it. Clean still
+    does not sweep by switch name (decision 66): a `warden-<id>-nat` whose build has no
+    VM and no work directory left is not found. Clean removes no switch whose name is
+    not `warden-<8 letters or digits>`, and that one only through the service.
 70. **[mine]** What the context rule does not cover is stated, not compensated for. A
     driver killed outright (warden's kill on Windows ends the one process,
     `CORE/cmd/warden/drivercall_windows.go:18-24`; reap's kill likewise) leaves a
@@ -826,25 +888,25 @@ Tests) that a native case or CI settles.
     record stays (`v1.md:635`). An object later than the settle after a reap that exited
     0 is found by `warden clean`'s sweep by VM name. Both are inferred (U3, U4).
 71. **[mine]** The relay VM is created and started in one PowerShell start, and the host
-    is not read again between the probe's checks and the service's answer. Reason: the
-    suite gives start to `relay-started` a fixed 60 s
+    is not read again between the probe's checks and the service's answer. Reason: the suite
+    gives start to `relay-started` a fixed 60 s
     (`CORE/conformance/driver/lifecycle.go:127-129`, `:644`), and the service's share was
-    measured at 21 to 27 s. If the timing record shows more than 60 s for one build,
-    the first change to try is sending `ensure_network` before the disk and seed work
-    and waiting for both; it is not designed now.
-    Two builds at once do not fit by the measured numbers, and that is asked now (Q15).
-    The suite's qualification tier starts two builds together and gives each 60 s from
-    its own start to `relay-started` (`lifecycle.go:1147-1164`, `:858-866`, `:643-644`;
-    no flag of the suite sets that wait, `cmd/driver-conformance/main.go:45-63`). The
-    service runs one `ensure_network` at a time (`DRV/internal/service/server.go:224-241`),
-    so the second build's answer comes 42 to 54 s after it asks, leaving 6 to 18 s for
-    its own host read, seed, address and relay VM start, the last two also behind the
-    first build under `hyperv-network`. Sending `ensure_network` earlier does not help
-    the second build. Smoke does not run the case (`main.go:49-50`). The same queue
-    bounds an operator: the service's 120 s for `ensure_network` includes the wait for
-    a turn (HVS-27, HVS-28), so about four requests started together fit, and a fifth
-    can end in `timeout`; its fix therefore says to build again before it names a
-    restart. Inferred, not run: the durations of the driver's own starts.
+    measured at 21 to 27 s. If the timing record shows more than 60 s for one build, the
+    first change to try is sending `ensure_network` before the disk and seed work and
+    waiting for both; it is not designed now. Two builds at once do not fit by the measured
+    numbers; what follows from that is his answer to Q15, in decision 122. The numbers: the
+    suite's qualification tier starts two builds together and gives each 60 s from its own
+    start to `relay-started` (`lifecycle.go:1147-1164`, `:858-866`, `:643-644`; no flag of
+    the suite sets that wait, `cmd/driver-conformance/main.go:45-63`). The service runs one
+    `ensure_network` at a time (`DRV/internal/service/server.go:224-241`), so the second
+    build's answer comes 42 to 54 s after it asks, leaving 6 to 18 s for its own host read,
+    seed, address and relay VM start, the last two also behind the first build under
+    `hyperv-network`. Sending `ensure_network` earlier does not help the second build. Smoke
+    does not run the case (`main.go:49-50`). The same queue bounds an operator: the
+    service's 120 s for `ensure_network` includes the wait for a turn (HVS-27, HVS-28), so
+    about four requests started together fit, and a fifth can end in `timeout`; its fix
+    therefore says to build again before it names a restart. Inferred, not run: the
+    durations of the driver's own starts.
 72. **[mine]** No build of this driver holds a durable slot, so teardown, reap and clean
     have none to release. Removing a build's VMs is still what frees a slot or a relay
     address held by a build of the linked copy (`allocate.go:97-110`, `:52-68`).
@@ -917,44 +979,47 @@ Tests) that a native case or CI settles.
     first native round then changes one thing, the place the disk is built. From then on
     the copy is this repository's to change. `DRV/.gitattributes` already checks text
     out with LF, which the relay VM's PID 1 needs.
-83. **[mine]** (asked, Q7) The recipe lives in `tools/relay-disk/`. Reason for `tools/`: an
-    unattended native session may run a branch's script only as a tracked file under
-    the worktree's `tools/` (`LOOP/native/native-run.sh:10-11`, `:121-138`).
+83. **[Jeff]** Only the construction path of the relay scripts moves (Q7; "The others are
+    all reasonable"). **[mine]** The recipe lives in `tools/relay-disk/`. Reason for
+    `tools/`: an unattended native session may run a branch's script only as a tracked file
+    under the worktree's `tools/` (`LOOP/native/native-run.sh:10-11`, `:121-138`).
 
     | New file | From (`CORE/`, at the pin) | Change |
     |---|---|---|
     | `make-disk.sh` | `tools/relay-vm/hyperv/refresh-cache.sh` | the entry; writes to `dist/`; new source stamp; fetch by lock; runs on Linux as well |
-    | `build-uki.sh` | `tools/relay-vm/hyperv/build.sh` | reads the init from its own directory (`build.sh:97`) |
+    | `build-uki.sh` | `tools/relay-vm/hyperv/build.sh` | reads the init from its own directory (`build.sh:97`); refuses when the relay binary is missing and reads no `RELAY_BIN` (decision 93) |
     | `build-vhdx.sh` | `tools/relay-vm/hyperv/build-boot-vhdx.sh` | as moved |
     | `init` | `tools/relay-vm/init` | byte-identical copy |
     | `inputs.lock`, `lock-inputs.sh` | new; replace the lookup in `fetch-cache.ps1:16-46` | decisions 84, 85 |
     | `README.md` | the Hyper-V parts of `tools/relay-vm/README.md` | the boot keys, the seed, how to build, where each file came from and at which core version |
 
     Not moved: `build-boot-vhdx-native.ps1`, `create-boot-vm.ps1`, `get-vm-thumbnail.ps1`,
-    `read-serial-pipe.ps1`, `serial-capture.ps1`, `read-guest-log.ps1`. Reason: none is
-    on the construction path and no procedure runs them. They stay in core
-    until the removal item decides.
-84. **[mine]** (asked, Q6) Inputs are pinned by a lock file. `inputs.lock` has one line per
-    downloaded input: file name, SHA-256, URL. The nine inputs are the ones
-    `build.sh:30-38` requires: the Alpine minirootfs, `linux-virt`, `iptables`,
-    `iptables-legacy`, `libxtables`, `libip4tc`, `libip6tc`, `libmnl`, `libnftnl`. The
-    Alpine branch (3.21) and minirootfs (3.21.7) are the pin's (`fetch-cache.ps1:16-17`).
-    `make-disk.sh` downloads each into `tools/relay-disk/.cache/` (untracked) and
-    compares the digest; a file already there with the right digest is not fetched
-    again. Reason: the driver repository controls the construction, so what goes into
-    the disk is a reviewed line, as `go.sum` is. It is a recipe's input list, not a
-    run-time check and not a trust root; an operator who builds from other inputs edits
-    the file (GLOBAL-12). This changes today's recipe, which takes the branch's current
-    packages at build time.
-85. **[mine]** Staleness is reported, never worked around. Alpine's `main/` keeps only a
-    package's newest build (`fetch-cache.ps1:7-9`), so a locked URL can stop resolving.
-    Then, and on a digest mismatch, `make-disk.sh` stops before building anything, with
-    the fix (What a user sees). `lock-inputs.sh` reads the branch's `APKINDEX`, downloads
-    the nine files and rewrites `inputs.lock`; `lock-inputs.sh --check` exits 1 when the
-    index names a newer build of a locked package and changes nothing. Moving the lock
-    is a change like any other. Nothing runs `--check` on a schedule in this item, and
-    no download cache is shared between worktrees: a round at a head whose lock went
-    stale fails at this step until a commit moves the lock.
+    `read-serial-pipe.ps1`, `serial-capture.ps1`, `read-guest-log.ps1`: none is on the
+    construction path and no procedure runs them. They stay in core until the removal
+    item decides.
+84. **[Jeff]** The Alpine inputs are pinned in a tracked lock file, and the recipe stops on
+    a 404 or a digest mismatch (Q6; "The others are all reasonable"). **[mine]** The file.
+    `inputs.lock` has one line per downloaded input: file name, SHA-256, URL. The nine
+    inputs are the ones `build.sh:30-38` requires: the Alpine minirootfs, `linux-virt`,
+    `iptables`, `iptables-legacy`, `libxtables`, `libip4tc`, `libip6tc`, `libmnl`,
+    `libnftnl`. The Alpine branch (3.21) and minirootfs (3.21.7) are the pin's
+    (`fetch-cache.ps1:16-17`). `make-disk.sh` downloads each into `tools/relay-disk/.cache/`
+    (untracked) and compares the digest; a file already there with the right digest is not
+    fetched again. Reason: the driver repository controls the construction, so what goes
+    into the disk is a tracked line with a digest, changed only by a commit. Unlike `go.sum`
+    it is not on the profile's security paths (decision 109, Q8): a move of the lock is
+    reviewed as any other change is. It is a recipe's input list, not a run-time check and
+    not a trust root; an operator who builds from other inputs edits the file (GLOBAL-12).
+    This changes today's recipe, which takes the branch's current packages at build time.
+85. **[mine]** Staleness is reported, never worked around (the stop itself is Q6's).
+    Alpine's `main/` keeps only a package's newest build (`fetch-cache.ps1:7-9`), so a
+    locked URL can stop resolving. Then, and on a digest mismatch, `make-disk.sh` stops
+    before building anything, with the fix (What a user sees). `lock-inputs.sh` reads the
+    branch's `APKINDEX`, downloads the nine files and rewrites `inputs.lock`;
+    `lock-inputs.sh --check` exits 1 when the index names a newer build of a locked package
+    and changes nothing. Moving the lock is a change like any other. Nothing runs `--check`
+    on a schedule in this item, and no download cache is shared between worktrees: a round
+    at a head whose lock went stale fails at this step until a commit moves the lock.
 86. **[mine]** (said to Jeff with choice 7, not contested) The relay binary packed into the
     disk is built from the pinned core version by `make relay` (decision 17). The source
     stamp is one line: `core=<the module's version of buildwarden/buildwarden>
@@ -1018,11 +1083,16 @@ Tests) that a native case or CI settles.
 93. **[mine]** A disk built by core's script, copied beside the new driver under the new
     name with its stamp, is accepted: the stamp states the boot interface, not who built
     the disk, and an operator's own disk is not second-class (GLOBAL-12). The docs state
-    it; nothing prevents it. The moved `build-uki.sh` keeps two of today's tolerances,
-    stated so they are not silent: a kernel module absent from the package is skipped
-    with a line (`build.sh:89-93`; it may be built in), and a missing relay binary would
-    produce a disk that idles (`build.sh:105-113`), which cannot happen through the
-    entry, since `make-disk.sh` builds the binary first and stops when that fails.
+    it; nothing prevents it. The moved `build-uki.sh` keeps one of today's tolerances,
+    stated so it is not silent: a kernel module absent from the package is skipped with
+    a line (`build.sh:89-93`; it may be built in). It does not keep the other. Today a
+    missing relay binary prints a line and builds a disk that idles, and the binary's
+    path can be set with `RELAY_BIN` (`build.sh:102-113`). Here the script exits 1 when
+    the relay binary is missing, naming the path and `make relay`, and the path is
+    fixed at `tools/relay-disk/.cache/warden-relay`, where `make relay` writes it;
+    `RELAY_BIN` is not read. Reason: the scripts that boot such a disk for a test stay
+    in core (decision 83), so an idle disk has no user in this repository, and a disk
+    with no relay inside must not be built quietly.
 
 ### The cache directory, the image store and the image commands
 
@@ -1032,22 +1102,22 @@ Tests) that a native case or CI settles.
     a sibling of the kit's lock directory. The linked copy's store,
     `%LOCALAPPDATA%\warden\hyperv` (`buildassets.go:23-31`), is never read, written,
     listed or migrated by the new driver.
-95. **[Jeff]** "the cache directory becomes a key of the driver's own". **[mine]** (asked,
-    Q13, for the name) The key is `[driver.hyperv] cache_dir`, a path, with no flag and
-    no old name, listed for `run`, `doctor`, `image-prepare`, `image-list`,
-    `image-verify` and `clean`. `reap` takes what it needs from the state file and
-    `setup` does not touch the cache. Reason for no flag: `image-list` and `image-verify`
-    take no flags (`drivercmd.go:54`; `v1.md:841`), and a flag on some commands would let
-    a prepare write one store and a list read another. warden sends `config_file` to
-    every command (`CORE/cmd/warden/image.go:356-357`), so the key reaches all six
-    (read; U21).
-96. **[mine]** The value must be an absolute path; a relative one is a fixable error naming
-    the key and the value. An empty string in the file is read as not set; the contract
-    leaves that meaning to the driver (`v1.md:1056-1057`). When the key
-    is not set and Windows gives no user cache directory, every command that needs the
-    store refuses: `cannot find the user's cache directory (<error>)`, fix `set
-    [driver.hyperv] cache_dir`. The fallback to a directory under the working directory
-    (`buildassets.go:30`) is not moved: nothing compensates silently.
+95. **[Jeff]** "the cache directory becomes a key of the driver's own". **[Jeff]** The key
+    is `[driver.hyperv] cache_dir`, an absolute path, with no flag (Q13; "The others are all
+    reasonable"). **[mine]** It has no old name and is listed for `run`, `doctor`,
+    `image-prepare`, `image-list`, `image-verify` and `clean`. `reap` takes what it needs
+    from the state file and `setup` does not touch the cache. Reason for no flag:
+    `image-list` and `image-verify` take no flags (`drivercmd.go:54`; `v1.md:841`), and a
+    flag on some commands would let a prepare write one store and a list read another.
+    warden sends `config_file` to every command (`CORE/cmd/warden/image.go:356-357`), so the
+    key reaches all six (read; U21).
+96. **[mine]** The value must be an absolute path (Q13); a relative one is a fixable error
+    naming the key and the value. An empty string in the file is read as not set; the
+    contract leaves that meaning to the driver (`v1.md:1056-1057`). When the key is not set
+    and Windows gives no user cache directory, every command that needs the store refuses:
+    `cannot find the user's cache directory (<error>)`, fix `set [driver.hyperv] cache_dir`.
+    The fallback to a directory under the working directory (`buildassets.go:30`) is not
+    moved: nothing compensates silently.
 97. **[mine]** The layout is today's, without the relay disk:
 
     ```
@@ -1122,12 +1192,21 @@ Tests) that a native case or CI settles.
      yet is found by the first prepare, not by doctor (U23).
 106. **[mine]** `clean` with `cache: true` (DRV-27) removes the driver's own cache
      directory only when all of this holds: `keep_ids` is empty; no `hyperv-build-*` lock
-     of this driver is held; the prepare lock is free; and no VM on the host has a disk,
+     is held; the prepare lock is free; and no VM on the host has a disk,
      or a parent of one, under the cache (`DisksInUse`,
      `CORE/driver/hyperv/provision_local_windows.go:312-326`). Otherwise it finishes the
      sweep, removes nothing of the cache, prints the reason, and the result is a fixable
      error. The relay disk is not in the cache and is not removed by `clean`. Reason: a
-     build or a prepare in flight boots from the store.
+     build or a prepare in flight boots from the store. How the locks are found: the
+     files `hyperv-build-*.lock` in the kit's lock directory are listed
+     (`CORE/driver/hostlock.go:33-46`) and each is tried without waiting
+     (`driver.TryHostLock`); one that is held, or cannot be tried, keeps the cache and
+     is named in the reason. Both copies lock the same names in the same directory
+     (decision 28) and cannot be told apart, so a running build of the linked copy
+     keeps this driver's cache as well; that is stated in `docs/driver.md`, not worked
+     around. The listing is of the lock directory and not of the sweep's builds,
+     because a build that has no VM yet, or whose work directory is under another
+     tmpdir, is not in the sweep and still boots from the store.
 107. **[mine]** A host with both copies. Stated consequences, none compensated for:
      1. An unmodified `warden` prefers a driver file on PATH or beside it over the linked
         copy (`driverlookup.go:263-279`). Once `warden-driver-hyperv.exe` is there,
@@ -1162,8 +1241,12 @@ Tests) that a native case or CI settles.
        `dist\warden-driver-hyperv.exe describe`; `go version -m` of the embedded
        executor file and of the service; `go test -tags executor
        ./internal/hyperv/executor`, whose tagged test holds that the embedded bytes are
-       not empty and that `Version()` equals the buildwarden version in the test
-       binary's own build information; that describe's `version` is not empty; `make
+       not empty and that `Version()` is not empty; a step that compares the
+       `github.com/buildwarden/buildwarden` `dep` line of `go version -m` of the
+       embedded file with `go list -m -f '{{.Version}}'
+       github.com/buildwarden/buildwarden` (the test binary cannot be the source of the
+       expected value: that package imports nothing of core, so its own build
+       information names no buildwarden module); that describe's `version` is not empty; `make
        warden`; `dist\warden.exe driver list --json`, which must name
        `dist\warden-driver-hyperv.exe` as the file found for hyperv; then
        `dist\warden.exe doctor --driver hyperv`, whose exit code is ignored (a hosted
@@ -1197,14 +1280,30 @@ Tests) that a native case or CI settles.
      off security paths; a prepare builds the driver and the pinned warden.exe" (small
      choice 15). **[mine]** The lines of `DRV/loop-profile.yaml`:
      - `triggers.surface: [cmd/warden-hyperv-service/, cmd/warden-driver-hyperv/,
-       internal/hyperv/command.go, internal/hyperv/settings.go, docs/]` (asked, Q5, for
-       the two files). Reason: with `Command()` and the settings table in
-       `internal/hyperv`, as vz has them (`CORE/driver/vz/command.go:27-39`),
-       `cmd/warden-driver-hyperv/` holds a five-line main, and a change to a flag or key
-       would not raise the surface review by his path alone.
-     - `triggers.security` gains `tools/relay-disk/` (asked, Q8). Reason: the init
-       installs the rules that hold the build VM behind the relay, and `inputs.lock` is
-       what goes into the relay VM. `internal/hyperv/` is not added, as he said.
+       internal/hyperv/command.go, internal/hyperv/settings.go, docs/]`. **[Jeff]** The
+       surface paths list `cmd/warden-driver-hyperv/` plus the command and settings files
+       (Q5; "The others are all reasonable"). The reading behind it: with `Command()` and
+       the settings table in `internal/hyperv`, as vz has them
+       (`CORE/driver/vz/command.go:27-39`), `cmd/warden-driver-hyperv/` holds a five-line
+       main, and a change to a flag or key would not raise the surface review by his path
+       alone.
+     - **[Jeff]** "Init and build scripts" (Q8): `triggers.security` gains the relay disk
+       recipe's init and build scripts, not its inputs lock. **[mine]** The exact
+       paths, three files and not the directory: `tools/relay-disk/init`,
+       `tools/relay-disk/build-uki.sh` and `tools/relay-disk/build-vhdx.sh`. The line
+       becomes `security: [internal/service/, cmd/warden-hyperv-service/, specs/,
+       .github/, Makefile, .golangci.yml, go.mod, go.sum, loop-profile.yaml,
+       tools/relay-disk/init, tools/relay-disk/build-uki.sh,
+       tools/relay-disk/build-vhdx.sh]`. Reason for these three: the init installs the
+       rules that hold the build VM behind the relay, and the two build scripts decide
+       what is assembled into the relay VM's system and how. Not listed:
+       `tools/relay-disk/inputs.lock`, on his word; and `make-disk.sh`,
+       `lock-inputs.sh`, `README.md` and `recipe_test.go`, by my reading of "build
+       scripts" as the two files this design calls the build scripts (decision 87):
+       the entry fetches by the lock he left off, calls the two and installs their
+       output, and the Makefile that calls it is already a security path. The profile
+       itself is a security path, so a later change to this list is his review.
+       `internal/hyperv/` is not added, as he said.
      - `native.prepare: {windows-hyperv: [[make, build], [make, warden]]}`. It runs in
        the machine's clone at the trunk (`LOOP/cmd/wf/native.go:27-31`), not in the
        item's worktree: it fetches the pin's modules, warms the build cache and marks
@@ -1233,7 +1332,12 @@ Tests) that a native case or CI settles.
      only at exit 0. Exit 3 (a selected guest not run,
      `CORE/conformance/driver/cmd/driver-conformance/main.go:23-26`) is not a pass: it
      would mean the driver refused its only guest on its own host. No `--skip`. Smoke
-     passes only at exit 0 as well, for the same reason.
+     passes only at exit 0 as well, for the same reason. **[Jeff]** The suite's
+     two-builds-at-once case is not skipped either, and no suite option is asked for it
+     (Q15: "not a suite option and not a skipped case"). **[mine]** When its number is
+     over, qualification waits for the service item of decision 122. Reason: it follows
+     from no skipped case and exit 0 only; his answer names the remedy and does not say
+     what waits.
 112. **[mine]** Three targets run the suite, each fixing its flags so a run's flags are a
      tracked line and not typed: `conformance-static` (`--tier static`),
      `conformance-smoke` (`--smoke --guest windows`), `conformance-qualification` (both
@@ -1278,14 +1382,14 @@ Tests) that a native case or CI settles.
 115. **[Jeff]** "Keep service installed": after the first attended pass the new service
      stays installed on windows-desktop beside the earlier one; unattended fix rounds run
      the non-elevated cases; any change under the service's paths forces an attended
-     reinstall. **[mine]** How this sits with the service sitting's q11 ("every change
-     undone by the round's end"): I read his choice as amending q11 for the service;
-     the record of the choice does not mention q11. Every other change a round makes is
-     still undone by its end, with one more exception that is mine and asked (Q16): the
-     driver's image store under `%LOCALAPPDATA%\buildwarden\hyperv` also stays between
-     rounds. Reason: a first prepare is a download and up to 45 minutes, and a store
-     removed each round would spend that every round. The alternative is a scratch
-     `cache_dir` per round, removed at its end.
+     reinstall. **[Jeff]** The driver's image store under
+     `%LOCALAPPDATA%\buildwarden\hyperv` stays on windows-desktop between rounds (Q16;
+     "The others are all reasonable"). **[mine]** How the two sit with the service
+     sitting's q11 ("every change undone by the round's end"): I read them as amending
+     q11 for the service and for the store; the record of neither choice mentions q11.
+     Every other change a round makes is still undone by its end. What the store's
+     staying saves: a first prepare is a download and up to 45 minutes, which a store
+     removed each round would spend every round.
 116. **[mine]** "A change under the service's paths" is decided by a diff, not a file hash.
      The evidence of an attended install records the head the installed service was
      built at and the installed file's SHA-256. A later round is forced attended when
@@ -1312,32 +1416,41 @@ Tests) that a native case or CI settles.
      branch's script only under `<worktree>/tools/`. On windows-desktop every passing
      build names the durable network `warden-dev`, because that host has the NAT
      `warden-dev-nat` on 192.168.250.0/24 (`EVID:16`), and a build with no network
-     configured is refused there in the probe, which the suite counts as not run (exit
-     3). So every suite run on that machine, static, smoke and qualification, passes
-     `CONFORMANCE_CONFIG=<the session's file>`, a config file the session writes in its
-     scratch directory (`[driver.hyperv] network = "warden-dev"`). The file also makes
+     configured is refused there in the probe. In the smoke and qualification tiers the
+     suite counts that as not run (exit 3; the lifecycle verdict,
+     `CORE/conformance/driver/guests.go:186-204`), so every smoke and qualification run
+     on that machine passes `CONFORMANCE_CONFIG=<the session's file>`, a config file the
+     session writes in its scratch directory (`[driver.hyperv] network = "warden-dev"`).
+     The static tier is different: it accepts the fixable refusal as a pass
+     (`guests.go:259-271`) and does not read the config file, so `make
+     conformance-static` exits 0 there without it, which is also what CI's
+     `conformance-static` job relies on (decisions 25, 108); passing the variable to it
+     is harmless and changes nothing. The file also makes
      the suite run the kill case's two config-file variants
      (`CORE/conformance/driver/lifecycle.go:1089-1093`).
 118. **[mine]** The first round is attended, because the service is not installed there.
      Its attended block runs in this order: Jeff installs the service in the preparation;
-     the cases; then the stopped case; then `uninstall` for the absent case; then
-     `install` again, a ping and a smoke run; and the service is left installed. Reason:
-     the timing record stays first at the cost of one extra uninstall and install. Jeff
-     restarts windows-desktop before the first pass so the cold host read is cold
-     (asked, Q14); on later rounds "cold" is the session's first command against
-     Hyper-V. The cold read is doctor's, taken before the service and the image exist:
-     a `run` probe stops at its first failing check (decision 24) and would not reach
-     the host read then.
+     the cases; then the stopped case; then `uninstall` for the absent case; then `install`
+     again, a ping and a smoke run; and the service is left installed. Reason: the timing
+     record stays first at the cost of one extra uninstall and install. **[Jeff]** He
+     restarts windows-desktop before the first attended pass (Q14; "The others are all
+     reasonable"), so the cold host read is cold. **[mine]** On later rounds "cold" is the
+     session's first command against Hyper-V. The cold read is doctor's, taken before the
+     service and the image exist: a `run` probe stops at its first failing check (decision
+     24) and would not reach the host read then.
 119. **[mine]** Native case 10 needs a suspended driver process, and Windows has no command
      for it. A tracked script `tools/native/suspend-process.ps1` suspends a process by
      ID. If the builder cannot provide one that works on windows-desktop, the case is
      reported as not run, and the three-way kill rests on the windows-2025 test with a
      real child process. It is never skipped silently.
-120. **[mine]** (asked, Q12) Two things are recorded unknowns, not cases of this round: the
-     service's own-NAT branch and `setup`'s create branch, which cannot be shown on
-     windows-desktop while `warden-dev-nat` exists and the linked copy's builds there
-     use it (`EVID:56`); and concurrency beyond the suite's two builds and native case
-     17's eight requests. Their driver side rests on tier 0.
+120. **[Jeff]** The service's own-NAT branch and `setup`'s create branch are recorded
+     unknowns this round (Q12; "The others are all reasonable"). **[mine]** Why they are
+     not cases: neither can be shown on windows-desktop while `warden-dev-nat` exists
+     and the linked copy's builds there use it (`EVID:56`). Their driver side rests on
+     tier 0, and they are U15. No attended step removes and restores `warden-dev-nat`,
+     and no second host is used. **[mine]** A third recorded unknown, not asked:
+     concurrency beyond the suite's two builds and native case 17's eight requests
+     (U16).
 121. **[mine]** A fix round runs the preparation, `make conformance-smoke
      CONFORMANCE_CONFIG=<the session's file>` (exit 0), native case 4,
      the end-state case, and each case the fix can reach, chosen from the diff and named
@@ -1347,21 +1460,44 @@ Tests) that a native case or CI settles.
      session gives the step back with that reason.
 122. **[Jeff]** "the timing record stays the first native case; no suite flag asked for
      unless the numbers fail". **[mine]** A number over its limit is a fail recorded with
-     all the numbers. Over the suite's 60 s to `relay-started` after decision 71's
-     reordering has been tried, the item goes to Jeff as a question: the only remedy
-     outside the driver is a suite flag. **[mine]** (asked, Q15) One number is predicted
-     to fail before any round: the second of two builds started together (decision 71).
-     The timing record therefore measures two simultaneous starts before qualification
-     runs, and when the second is over 60 s the round stops there with the numbers and
-     qualification is not started. Which remedy follows is his: a suite option for the
-     wait (a core item and a new pin), a change in the service (its own item and an
-     attended reinstall), or the first round's qualification recorded without that one
-     case (which changes decision 111). Consequence of "strict" and the cap together,
-     stated: the service runs one operation at a time, so a teardown queued behind
-     another build's `ensure_network` fits the budget only if the VM step is short, and
-     behind two it does not; the build then ends `failed` at teardown with the fix
-     `warden clean --driver hyperv`. Native case 16 measures it. The remedy named in the
-     assessment (a cheaper host layer in the service) is a later item.
+     all the numbers. His Q15 answer, below, settles the "unless the numbers fail" clause
+     for the two-at-once case only. One build alone over the suite's 60 s to
+     `relay-started`, after decision 71's reordering has been tried, sends the item to
+     Jeff with the numbers, and the remedy is his to choose; this design assumes none.
+     **[Jeff]** "Faster service calls" (Q15): if the timing record confirms that the
+     suite's two-at-once case misses its 60 s, the remedy is a change in the service
+     that shortens its host calls, as its own item with an attended reinstall; not a
+     suite option and not a skipped case. **[mine]** How this design carries it:
+     - One number is predicted to fail before any round: the second of two builds
+       started together (decision 71). The timing record therefore measures two
+       simultaneous starts before qualification runs (native case 1(d)). When both are
+       inside 60 s, the round goes on and nothing below applies.
+     - When the second is over 60 s, case 1(e)'s one `warden clean` still runs, so the
+       two builds' objects are off the host, and the round then stops with the numbers,
+       as any failed case stops it: qualification is not started, case 21 runs, and the
+       service Jeff installed in the preparation stays installed (decision
+       115). The round is recorded as a fail, not as "could not run".
+     - The remedy is then one separate item in this repository, on the service, filed
+       with Jeff from that evidence and not before: his answer is conditional on the
+       record, and the prediction is not a measurement. It is not designed here. What
+       this design hands to it is the section "Hand-over to the service item".
+     - Until that item has merged to the trunk, this item's branch has taken the
+       trunk, and Jeff has reinstalled the service in an attended round (decision 116
+       forces it: the change is under `internal/service/`), this item has no passing
+       native round. Qualification's exit 0 with no skipped case (decision 111) waits
+       for it, and with it this item's pull request and everything that waits on the
+       standalone driver's native validation (decision 1). The round after the
+       reinstall is a full first round: the timing record again, whole, then
+       qualification.
+     - Nothing in this driver changes to make the case fit: no second path around the
+       service, no wait of the suite's read from a flag, no case left out.
+     Consequence of "strict" and the cap together, stated: the service runs one
+     operation at a time, so a teardown queued behind another build's `ensure_network`
+     fits the budget only if the VM step is short, and behind two it does not; the
+     build then ends `failed` at teardown with the fix `warden clean --driver hyperv`.
+     Native case 16 measures it. Shorter host calls in the service ease this as well;
+     the numbers of case 16 go to the service item when there is one, and no other
+     remedy for it is designed here.
 
 ## How it works
 
@@ -1432,8 +1568,10 @@ run
       keep: nothing removed, nothing sent; kept = VMs, overlays, work directory,
           switch warden-<id>
       the removal routine:
-          one start: both VMs off, removed, read back          (limit 20 s)
+          one start: both VMs off, removed, read back; read whether a
+              switch warden-<id>-nat exists                    (limit 20 s)
               a VM stayed -> recorded by name; go on
+              warden-<id>-nat present -> recorded as stayed, never removed; go on
           ask(teardown_network{build_id}, until second 45)      exactly once, always
               removed | absent -> gone
               anything else    -> stayed or not known (names switch warden-<id>, fix)
@@ -1461,7 +1599,7 @@ clean
 
 setup (elevated)
   name required and valid (before the elevation check); --host-ip inside --nat-prefix;
-  prefix against the build link
+  --nat-prefix against the request's build link (decision 51); then the elevation check
   read: <network>-nat present -> check as the service would, its prefix and host address -> adopt
         absent, another NAT on the host -> refuse
         absent, no NAT -> Internal switch, host address, NAT; read back
@@ -1483,7 +1621,7 @@ Limits, and what the driver does inside each:
 | Probe, 30 s | warden (`CORE/cmd/warden/drivercall.go:33-37`) | one read start with its own 20 s limit, so the driver answers with its own fixable error and is not killed |
 | Teardown, 60 s unless set | warden (`v1.md:616-618`); the suite (`CORE/conformance/driver/lifecycle.go:687-697`) | the 50 s budget |
 | Reap after a kill, 60 s | warden (`drivercall.go:940-941`); the suite gives 120 s (`lifecycle.go:763-764`) | the same 50 s budget, the kill wait inside it |
-| Start to `relay-started`, 60 s | the suite (`lifecycle.go:644`) | decision 71; one build: about 30 s is left beside the service's measured 21 to 27 s; the second of two started together: 6 to 18 s beside 42 to 54 s (Q15) |
+| Start to `relay-started`, 60 s | the suite (`lifecycle.go:644`) | decision 71; one build: about 30 s is left beside the service's measured 21 to 27 s; the second of two started together: 6 to 18 s beside 42 to 54 s, predicted over; measured first, and when over, qualification waits for the service item (decision 122) |
 
 ## What a user sees
 
@@ -1500,17 +1638,18 @@ Limits, and what the driver does inside each:
   naming the value.
 - A driver built with plain `go build` refuses `run` and its probe: `this
   warden-driver-hyperv.exe was built without the guest executor`, fix `build it with 'make
-  build' in buildwarden-driver-hyperv, which embeds warden-io from the pinned buildwarden
-  version`.
+  build' in this driver's source, which embeds warden-io`.
 - The five variables of decision 22 do nothing. `warden hyperv service ...` is still
   warden's own command and still manages the earlier service.
-- `--slots` is not a flag of this driver's `setup` (asked, Q1): `warden setup --driver
-  hyperv --slots 4` is refused by warden, `unknown flag --slots for driver "hyperv"`.
+- `--slots` is not a flag of this driver's `setup`: `warden setup --driver hyperv --slots
+  4` is refused by warden, `unknown flag --slots for driver "hyperv"`. No command of
+  this driver makes, reads or uses a slot switch; `setup` names the ones it finds as
+  not used.
 - Every refusal below is a fixable error: the driver exits 1 with the message and the
   fix. User text in a message is escaped with the kit's `driver.EscapeOutside`
   (`CORE/driver/session.go:770`).
 
-### The service's state (probe, run, doctor; reap and clean append `, then run warden clean --driver hyperv` to the fix)
+### The service's state (probe, run, doctor; what reap and clean append to the fix is the teardown table's "no service" row)
 
 | State | Message | Fix |
 |---|---|---|
@@ -1531,7 +1670,7 @@ service's message>`.
 | `nat_unusable`, a network was sent | the service's fix as it is; for every message about `<network>-nat` it is `run warden setup --driver hyperv --network <network> from an elevated shell` (`v3.md:379-380`, `:387-391`) | one teardown_network |
 | `nat_unusable`, none was sent | the service's fix as it is (one of three: remove the other NAT or send a name; remove the stray switch; remove the service's own NAT and ask again, `v3.md:381-394`), then the driver's sentence, the same for all three: `; in warden's terms: to send a durable network's name, set [driver.hyperv] network = "<name>" (or pass --network <name>); to ask again, build again` | one teardown_network |
 | `ambiguous_name`, `switch_wrong_type` | the service's fix | one teardown_network |
-| `too_many_networks` | `remove what dead builds left: warden clean --driver hyperv; a switch that stays is removed with warden-hyperv-service.exe request teardown_network --build-id <id>` | one teardown_network |
+| `too_many_networks` | `remove what dead builds left: warden clean --driver hyperv; a switch that stays is removed with warden-hyperv-service.exe request teardown_network --build-id <the 8 characters after warden- in that switch's name>`; the placeholder is printed as those words, since the switches are other builds' and the driver does not know their IDs | one teardown_network |
 | `host_failed` | the service's fix when it has one, else `see the Application event log, source BuildWardenHyperVService, event 10 for build <id>, then build again` | one teardown_network |
 | `timeout` | the driver's, replacing the service's: `build again: the service may have been serving other builds; if it repeats with no other build running, restart the service from an elevated shell (Restart-Service BuildWardenHyperVService)` | one teardown_network |
 | `internal` | `see the Application event log, source BuildWardenHyperVService; report it at the driver repository's issues` | one teardown_network |
@@ -1593,16 +1732,23 @@ reported as a defect after one teardown_network.
 - The run process: `cannot end the build's driver, process <n>` or `could not look at
   process <n>`; fix `run warden clean from an elevated shell, or as the user who ran the
   build`.
-- A linked-copy leftover (asked, Q11): `the switch warden-<id>-nat was left by an earlier
+- A linked-copy leftover (decision 69): `the switch warden-<id>-nat was left by an earlier
   build and is not this driver's to remove`; fix `from an elevated shell: Remove-NetNat
-  -Name warden-<id>-nat; Remove-VMSwitch -Name warden-<id>-nat -Force`.
+  -Name warden-<id>-nat; Remove-VMSwitch -Name warden-<id>-nat -Force; then run warden
+  clean --driver hyperv`. In `warden clean` the build is not counted as removed, keeps
+  its work directory and is named in clean's exit-1 error; the clean run after the two
+  commands finishes it and counts it. `docs/driver.md` says that this one object of an
+  earlier build is not removed by `warden clean`. For a build clean found by its VMs
+  alone, the fix ends after the two elevated commands, and the not-cleaned line ends `;
+  nothing else of this build remains, and a later warden clean will not find it`.
 - A build clean found by its VMs alone, with the switch stayed or not known: its
   not-cleaned line ends `; a later warden clean will not find this build: remove the
   switch with warden-hyperv-service.exe request teardown_network --build-id <id>`.
 - How each ends: run's teardown sends `failed` naming each object that stayed, the VMs
-  first; reap exits 1 with the same; clean prints it, does not count the build, keeps its work directory,
-  goes on to the next build and exits 1 at the end naming each build not cleaned (asked,
-  Q9). clean prints `Removing ...` per object on standard error.
+  first; reap exits 1 with the same; clean prints it, does not count the build, keeps its
+  work directory, goes on to the next build and exits 1 at the end naming each build not
+  cleaned, so warden prints that error and not its removed count. clean prints `Removing
+  ...` per object on standard error.
 - `clean` with the cache: `Removing the cache <dir> (<n> MB)`, or `Keeping the cache
   <dir>: build <id> is running from it` / `an image prepare is running` / `VM <name> uses
   <disk>` and a fixable error.
@@ -1634,8 +1780,15 @@ tools/relay-disk: linux-virt.apk: <url> answers 404 (Alpine keeps only a package
   fix: tools/relay-disk/lock-inputs.sh, review the change to inputs.lock, commit it
 tools/relay-disk: iptables.apk has SHA-256 <got>, inputs.lock says <want>
   fix: check the mirror; if the input is meant to change, tools/relay-disk/lock-inputs.sh
+tools/relay-disk: <url> could not be fetched: <curl's error>
+  fix: check the network, then run again
+tools/relay-disk: no relay binary at tools/relay-disk/.cache/warden-relay
+  fix: make relay
 a build is using <path>; run again when no build is running
 ```
+
+The fetch line is for any failed download that is not a 404 (no network, a 5xx): the
+recipe stops the same way and builds nothing.
 
 ### doctor
 
@@ -1670,10 +1823,12 @@ Network service .... BuildWardenHyperVService answering, protocol 3
 ```
 
 The last line is the state's message and fix when the service does not answer. Refusals,
-each with nothing changed: no name (`pass --network <name>`; asked, Q2); the name rule;
+each with nothing changed: no name (`pass --network <name>`); the name rule;
 not elevated (`run it again from a terminal opened with Run as administrator`); `--host-ip
 <address> is not inside --nat-prefix <prefix>` (fix `pass --host-ip <an address in that
-prefix>`); `the NAT <network>-nat has the host address <read>, not --host-ip <address>`;
+prefix>`); `--nat-prefix <prefix> overlaps the build link <link>` (fix `pass another --nat-prefix
+with a --host-ip inside it, or set [vm] build_link in warden.toml to a /30 outside it`);
+`the NAT <network>-nat has the host address <read>, not --host-ip <address>`;
 `the NAT
 <network>-nat already exists on <prefix>, not --nat-prefix <prefix>` (as today,
 `setup.go:170-176`); `<network>-nat` failing a check, in the service's four messages for
@@ -1713,7 +1868,7 @@ build is running`).
 | Thing | Default | When it cannot be used |
 |---|---|---|
 | Version | `git describe` through `make`; `dev` without `make` or when git gives nothing | an empty version is never linked |
-| Core pin | `v0.7.0-dev.6`; moved only by `make pin-core`, no default value | a workspace, `replace`, `exclude` or pseudo-version is refused by `make lint` |
+| Core pin | `v0.7.0-dev.6`; moved only by `make pin-core`, no default value | a `replace`, `exclude` or pseudo-version in the tracked `go.mod` is refused by `make lint`; a workspace is off unless `GOWORK` is passed on make's command line (decision 11) |
 | Executor | embedded | refused; no lookup, nothing built at run time |
 | Relay disk | beside the driver binary | refused with the recipe's fix; no key, flag, variable or second directory; core's source tree is refused |
 | Link channel | 2 | a missing, unreadable or different stamp refuses |
@@ -1734,6 +1889,17 @@ at second 35 in reap, which always owes one (decision 65's table); `teardown_net
 clean 5 s + 105 s; the kill wait 10 s; the settle 10 s; `WaitDelay` 5 s; a prepare 45
 minutes. A wait that passes is an outcome that is reported, never a quiet success.
 
+The limit of each PowerShell start (decision 58), first values: the probe's and doctor's
+host read 20 s; the removal start 20 s in run's teardown and reap; the second read 10 s
+in run's teardown (seconds 35 to 45) and 5 s in reap (40 to 45). Every other start has
+one default limit of 60 s: the relay VM's create-and-start, the build VM's attach, read
+and start, `setup`'s read and its create, `DisksInUse`, and each of `image-prepare`'s
+starts that does not wait on the guest. Clean's three starts (the listing, the removal
+and the read-back) span every build of the sweep and have 120 s each. A start of
+`image-prepare` that waits on the guest has what is left of the prepare's 45 minutes.
+Inside `run` the command's context bounds a start as well; whichever ends first is
+reported, naming the step and the limit.
+
 No retry: one `ensure_network` per build; one `teardown_network` per teardown, per reap and
 per build in a clean; no second removal after a late object.
 
@@ -1741,7 +1907,8 @@ per build in a clean; no second removal after a late object.
 since the driver's 50 s is fixed. `docs/driver.md` says so.
 
 Kept from today: the names, locks and Notes of decision 28; what `--keep-vms` leaves; the
-base's source rules; the two tolerances of the moved `build-uki.sh` (decision 93).
+base's source rules; the one tolerance of the moved `build-uki.sh`, a kernel module
+absent from the package (decision 93).
 
 ## Security
 
@@ -1769,13 +1936,11 @@ What this code must do:
   its pattern, switch Ids that matched the GUID pattern, and `setup`'s prefix and address
   after they were parsed and written again in canonical form.
 - End a process only through the three-way match on one handle (decisions 54 to 56), so
-  a reused ID is never ended. Elevated, `warden clean` acts on a state file a user wrote;
-  the match needs that user's own driver image at that creation time, which the user
-  could end anyway.
+  a reused ID is never ended; the match is made whatever token runs the command.
 - reap and clean ask for removal of `warden-<id>` only for a build ID that is theirs: the
   one reap was given, or one found by VM name or work directory whose host lock is free
-  and which is not in `keep_ids`. The service removes nothing with a VM attached. What
-  clean's sweep sees of other accounts is as decided on 2026-12-11 and unchanged.
+  and which is not in `keep_ids`. The service removes nothing with a VM attached. The
+  sweep's scope is as decided on 2026-12-11 and unchanged.
 - Start `powershell.exe` and the refresh's child by full path: the system directory's
   PowerShell, and the file `os.Executable` names, with no search. The refresh's request
   is written by the driver into its own cache.
@@ -1785,14 +1950,23 @@ The driver's token needs no more than Hyper-V Administrators for everything but 
 (inferred, U8).
 
 The relay disk is the relay VM's whole system: its init installs the rules that hold the
-build VM behind the relay (`CORE/tools/relay-vm/init:1-4`, `:17-19`). Whoever can write
-the driver's directory can replace it, exactly as they can replace the driver binary
-beside it; the directory is the trust unit. The driver adds no check of the disk beyond
+build VM behind the relay (`CORE/tools/relay-vm/init:1-4`, `:17-19`). The driver
+reads the disk only from its own directory, and that directory's permissions are the
+operator's, as for the driver binary itself. The driver adds no check of the disk beyond
 the channel stamp, which is an interface version, not an integrity check: nothing is
 verified unless the operator configures it (GLOBAL-12), and `Verify` is called and hashes
 nothing. Hyper-V opens the disk as a read-only parent; nothing per build is in it.
-`inputs.lock` makes the recipe's downloads a reviewed list with digests; it is a statement
+`inputs.lock` makes the recipe's downloads a tracked list with digests; it is a statement
 about the recipe's inputs, not a trust anchor.
+
+Which of the recipe's files raise the security review, by the profile (decision 109, his
+answer to Q8, "Init and build scripts"): `tools/relay-disk/init`,
+`tools/relay-disk/build-uki.sh` and `tools/relay-disk/build-vhdx.sh`. A change to any of
+the three is a security-path change. `tools/relay-disk/inputs.lock` is not on the
+security paths, on his word; nor are `make-disk.sh`, `lock-inputs.sh`, the README and
+the recipe's test, by the reading in decision 109. A change to those is reviewed as any
+other change. The `Makefile`, `go.mod` and `go.sum`, which fix the relay binary packed
+into the disk, were security paths already.
 
 The executor bytes that go into a guest are fixed at the driver's build and hashed into
 each build's environment as today (`CORE/driver/hyperv/environment.go:26`). Every pinned
@@ -1821,7 +1995,8 @@ Module and build:
   stager writes exactly the bytes it is given; `Preflight` refuses when the executor
   value fails. `Version()` is tested over a small binary the test builds. The tagged
   half (`embedded.go`) is compiled and tested in CI's `build` job (decision 108), not
-  in `make test`.
+  in `make test`; the embedded executor's version is compared with the pin there, by
+  `go version -m` against `go list -m`, and by doctor's row.
 - describe's `version` is not empty, with and without a linked value.
 - `module-check.sh` has a shell test beside it, as `release-tag_test.sh` has: a `go.mod`
   with a `replace`, one with an `exclude`, one with a pseudo-version, one that `go mod
@@ -1871,7 +2046,10 @@ Network:
 - setup: rendered-script tests as `CORE/driver/hyperv/setup_nat_test.go` for adopt,
   refuse and create; no script creates, changes or removes a slot or a build switch, and
   the read lists `<network>-<i>` so the tracked output line names the slots found; name
-  required; `--host-ip` outside `--nat-prefix` refused with zero reads; an adopted NAT
+  required; `--host-ip` outside `--nat-prefix` refused with zero reads; a `--nat-prefix`
+  overlapping the request's build link refused with zero reads, before the elevation
+  check, for a link sent and for the default link; `--slots=4` in a direct request's
+  `args` refused by the kit, fixable, naming the flag; an adopted NAT
   whose host address differs from `--host-ip` refused; refused on a non-elevated fake
   token.
 - imports: the driver's packages import `internal/service/client` and `protocol` and not
@@ -1885,7 +2063,9 @@ Lifecycle:
   refuses.
 - the removal routine: a VM stays (one request still recorded, both objects named,
   directory kept); a switch `warden-<id>-nat` in the fake host (reported with its
-  commands, build not counted, directory kept); `removed` and
+  commands, named last, build not counted, directory kept; for a build found by its VMs
+  alone, the fix without `then run warden clean` and the "nothing else remains" line);
+  clean passing two builds makes one removal start and one read-back start; `removed` and
   `absent` give `stopped`; each other row of the teardown table gives `failed` with its
   text; never two requests; a late VM at the second read; the directory kept unless all
   passed.
@@ -1901,8 +2081,9 @@ Lifecycle:
   and the build not counted; a listing failure is exit 1; a build found by VMs alone
   whose switch is not known prints the "will not find" line; one build not
   cleaned does not stop the others and ends exit 1; the wait used is the specification's;
-  VMs with no state file are removed; `cache: true` removed, and kept for each of
-  decision 106's reasons.
+  VMs with no state file are removed; `cache: true` removed and adding 1 to `removed`, and kept, adding
+  nothing, for each of decision 106's reasons, a held `hyperv-build-*` lock of a build
+  the sweep did not list among them.
 - on windows-2025 only: the real process code against a child the test starts (match and
   kill; a changed creation time; an exited process with a handle still open is gone).
 
@@ -1927,9 +2108,16 @@ Relay disk and stores:
 - the recipe, by a shell test beside it that runs `make-disk.sh` with no network against
   a prepared `.cache`: a file with a wrong digest stops it with the mismatch line and
   nothing built; a stale `.source` makes `--check` exit 1 with nothing changed; a disk
-  with no stamp is rebuilt. A 404, `lock-inputs.sh` and the install order's failure
-  midway have no test: they rest on CI's `relay-disk` job (the positive path) and
-  native case 5.
+  with no stamp is rebuilt; `build-uki.sh` with no relay binary exits 1 naming the path.
+  The same test puts a stub `curl` first on PATH: answering 404 for one locked URL, it
+  stops `make-disk.sh` with the 404 line and nothing built (Q6); failing otherwise, with
+  the "could not be fetched" line; serving a fixture `APKINDEX` and nine fixture files,
+  `lock-inputs.sh` rewrites `inputs.lock` to the expected nine lines, and with an index
+  that names a newer build `lock-inputs.sh --check` exits 1 and changes nothing. One
+  thing has no test, said plainly: the install order failing midway, which needs a
+  failure injected between two moves. Its stated consequence, a disk with no stamp, is
+  the "rebuilt" case above. Against the real mirror, only the positive path is run, by
+  CI's `relay-disk` job and native case 5.
 
 `make lint`, and `GOOS=windows make lint`.
 
@@ -1956,7 +2144,8 @@ Preparation, in the item's worktree at the pushed head:
 2. The cold host read, before any other command touches Hyper-V or WSL: the session's
    first `dist\warden.exe doctor --driver hyperv`, timed. doctor makes the one host
    read whatever fails, where a `run` probe would stop at the missing image or service.
-   On the first attended pass this follows Jeff's restart (Q14).
+   On the first attended pass this follows Jeff's restart of the machine (decision
+   118).
 3. `make conformance`, `make relay-disk`. The SHA-256 of each file in `dist\` is
    recorded. No binary of another branch, clone or release is used.
 4. The host record, changing nothing: `sc.exe qc` and `Get-Service` for `WardenHyperV` and
@@ -1964,14 +2153,16 @@ Preparation, in the item's worktree at the pushed head:
    `BuildWarden` directory under Program Files, both store directories.
 5. The service. First attended pass: Jeff runs `dist\warden-hyperv-service.exe install`,
    and the evidence records the head and the installed file's hash. Later rounds:
-   decision 116. The session then runs `request ping`.
+   decision 116. The session then runs `request ping`; on an unattended round that
+   ping, from the session's own token after whatever restarts came between rounds, is
+   what settles U29, and a ping that fails is "could not run" with the service's state.
 6. `make test-live`.
 7. The image: `dist\warden.exe image list --driver hyperv`. With no usable image in the
    driver's store, or an active layer 6 days old or older (mine: a refresh comes due at
    7 days, and a round must not start one by itself), `dist\warden.exe image prepare
    --driver hyperv` runs first; when it runs, the download's size and the durations are
-   recorded (U22). The store is the user's default store, shared across rounds
-   (decision 115, Q16).
+   recorded (U22). The store is the user's default store, and it stays between rounds
+   (decision 115).
 8. The session's config file (decision 117), used by every build and suite run below
    unless a case says otherwise.
 
@@ -1993,22 +2184,27 @@ session runs `request ping`, and then case 21.
    number. (c) The same build with the driver ended by `Stop-Process -Force`: the kill
    to the end of warden's reap, against 50 and 60 s, with the kill wait, the removal
    start, the service's wait and the read start each timed. (d) Two builds started
-   together: each one's start to `relay-started` against 60 s (decision 71, Q15). When
-   the second is over, the round stops here with the numbers. (e) One `warden clean`.
-   (U1, U30, U31)
+   together: each one's start to `relay-started` against 60 s, with each build's
+   `ensure_network` as the driver waited for it and the service's two event-10 records
+   (decisions 71, 122). (e) One `warden clean`. When the second build of (d) is over,
+   the round stops after (e) with the numbers, a fail: qualification is not started,
+   case 21 runs, the service stays installed, and the evidence is what the service
+   item is filed from (decision 122). (U1, U30, U31)
 2. **What was built (U).** `go version -m dist\warden.exe` shows `mod
    github.com/buildwarden/buildwarden v0.7.0-dev.6` with no `=>` line, and `warden
    version` the pinned version; `dist\warden-driver-hyperv.exe describe` reports the
    worktree's `git describe` value; doctor's executor row reads
    `embedded, buildwarden v0.7.0-dev.6`. (U2, U21)
-3. **Qualification (U).** Not started when case 1(d) was over its limit. `make
+3. **Qualification (U).** Not started when case 1(d) was over its limit; it then waits
+   for the service item and the attended reinstall (decision 122). No case of it is
+   skipped and no suite option is passed for the two-at-once wait. `make
    conformance-qualification CONFORMANCE_CONFIG=<the session's file>`: every case `ok`, the verdict line for windows is pass, exit 0. Then
    `Get-VM` and `Get-VMSwitch` show nothing of a build beyond the host record. Flags and
    wall time recorded. (U26, U27)
 4. **A build through the unmodified pinned warden (U; DRV-6).** `warden build --driver
    hyperv --network warden-dev` of a script that sleeps two minutes, to its end; `warden
-   inspect` verifies the ledger, whose environment metadata carries the driver's
-   version. During the build: the relay VM has two adapters and Secure Boot off; the
+   inspect` verifies the ledger, whose vm-disk-chain payload names the prepared layer's
+   `prepared_by` as `warden <the driver's version>` (decision 12). During the build: the relay VM has two adapters and Secure Boot off; the
    session runs `dist\warden-hyperv-service.exe request ensure_network --build-id <id>
    --network warden-dev`, which finds the build's network and answers its two Ids
    (`v3.md:213-216`), and each VM adapter's `SwitchId` from `Get-VMNetworkAdapter`
@@ -2067,8 +2263,9 @@ session runs `request ping`, and then case 21.
     directory with `Removing ...` lines; again, 0. Two diskless VMs the session names
     `warden-build-<id>` and `warden-relay-<id>` with a fresh ID and no state file: clean
     removes both. Then the driver's `clean` called directly with `cache: true` and a
-    config whose `cache_dir` is a scratch store holding a copied manifest: removed and
-    counted. Not through `warden clean --cache`, which on this machine would also remove
+    config whose `cache_dir` is a scratch store holding a copied manifest: the
+    directory is removed and the result's `removed` is 1 (decision 67; no build is left
+    to sweep by then). Not through `warden clean --cache`, which on this machine would also remove
     the linked copy's store.
 13. **The detached refresh (U).** With `image_refresh_after` set short in the session's
     config: the progress line, the request file's content, the child alive with no living
@@ -2095,7 +2292,11 @@ session runs `request ping`, and then case 21.
     --host-ip 192.168.250.1` adopts and changes nothing (reads before and after equal);
     the same without `--host-ip`: refused, the address not inside the prefix; without
     `--nat-prefix` and `--host-ip`: refused on the prefix; `--network other`: refused naming `warden-dev-nat`; without
-    `--network`: refused. The session, non-elevated: `setup` refused. Then, recorded and
+    `--network`, run with no config file in effect (from an empty scratch directory, so
+    neither `[driver.hyperv] network` nor its old name `vm.network` supplies a name):
+    refused with the fix `pass --network <name>`; `dist\warden.exe setup --driver hyperv
+    --network warden-dev --slots 4`: refused by warden, `unknown flag --slots for driver
+    "hyperv"`, the text recorded (U9). The session, non-elevated: `setup` refused. Then, recorded and
     not judged: one build through the linked copy (a copy of `dist\warden.exe` alone in
     a scratch directory, no driver beside it or on PATH), and what `warden clean`
     through the new driver then reports. (U14)
@@ -2157,7 +2358,8 @@ session runs `request ping`, and then case 21.
 - U13. Whether an elevated token is admitted by the pipe as HVS-2 reads.
 - U14. What a host looks like where the linked copy and the new driver both run builds.
 - U15. The service's own-NAT branch (`nat_created` true) and `setup`'s create branch on a
-  real host (decision 120).
+  real host. Recorded unknowns of this round on his word (decision 120); no native case
+  settles them, and their driver side rests on tier 0.
 - U16. The service's queue under more than eight calls at once, and under whole builds
   beyond three.
 - U17. Whether Hyper-V opens a differencing overlay whose parent is beside the binary, in
@@ -2190,7 +2392,8 @@ session runs `request ping`, and then case 21.
   reap's and run's teardown lines of decision 65 hold. Only creating and finding
   `ensure_network` (27 s, 21 s) and reads and refusals were measured.
 - U31. How long the second of two builds started together takes to `relay-started`
-  (predicted over 60 s, decision 71).
+  (predicted over 60 s, decision 71). Case 1(d) settles it; over 60 s it starts the
+  service item, and qualification waits (decision 122).
 - U29. Whether an unattended session on windows-desktop holds a non-elevated token in
   Hyper-V Administrators that can open the service's pipe, and whether the installed
   service starts by itself after a restart between rounds.
@@ -2210,72 +2413,125 @@ A builder stops and asks, and builds nothing on an assumed answer, when:
 - a name of decision 28 would change, or a new lock name is wanted;
 - a fallback, retry, environment variable or default not listed in "Defaults and
   fallbacks" seems needed;
-- a native number is over its limit after decision 71's reordering (the only remedy left
-  is a suite flag), or a case can only pass by weakening the `exited` script or skipping
-  a case;
+- one build's start to `relay-started` is over 60 s after decision 71's reordering, or
+  any other native number is over its limit and no split inside the driver's 50 s fits
+  (decision 65); the item goes to him with the numbers, and the remedy is his to choose;
+- the second of two builds started together is over 60 s (native case 1(d)): the round
+  stops before qualification, and the service item of decision 122 is filed with him
+  from the evidence; the builder changes nothing in the driver or the service to make
+  the case fit;
+- a case can only pass by weakening the `exited` script, by skipping a case or by a
+  suite option;
+- the service item, once designed, would change an operation, field or wait this driver
+  uses (decisions 37 to 43, 65);
 - the wording of doctor's two service rows, once the Windows machine has shown the
   states.
 
-Open questions, each asked with the recommended option first. The decision named is not
-built until answered.
+No question is open. The sixteen this design asked were answered by Jeff on 2026-12-16;
+each is written into the decision named.
 
-- Q1 (decisions 36, 49, 72). `setup` makes only the NAT; no slot switches are made or
-  used; `--slots` is not a flag; a host that builds on slots with no service today is
-  refused by the new driver until the service is installed. Or: keep making slots in
-  `setup` for the linked copy's benefit.
-- Q2 (decision 50). `setup` with no network name refuses. Or: `warden-dev` stays `setup`'s
-  documented default and `setup` prints the key to set.
-- Q3 (decision 20). `capabilities.containerfile` is `ignore`. Or: keep `translate`, equal
-  to the linked row.
-- Q4 (decision 8). Four `tool` lines in `go.mod`. Against the trunk the review sees
-  `go.mod` go from no indirect requirement to 19 and `go.sum` from 4 lines to about 57;
-  12 and 33 of those are the tool lines' share over a plain requirement. Or: a nested module (a second pin), or `go
-  install pkg@version` (no checksum here).
-- Q5 (decision 109). The surface paths also list `internal/hyperv/command.go` and
-  `settings.go`. Or: only `cmd/warden-driver-hyperv/`, as worded, accepting that a flag
-  or key change does not raise the surface review by path.
-- Q6 (decision 84). The recipe's nine inputs are pinned in a tracked `inputs.lock`, and a
-  round can be blocked when Alpine publishes a new package build until a commit moves the
-  lock. Or: keep taking the branch's current packages and only record what was fetched.
-- Q7 (decision 83). Only the construction path moves; the six debugging scripts stay in
-  core until the removal item. Or: `read-guest-log.ps1`, or all six, move too.
-- Q8 (decision 109). `tools/relay-disk/` joins the security paths. Or: it stays off them,
-  as core's profile leaves `tools/relay-vm`.
-- Q9 (decision 66). `clean` exits 1 after finishing when a build could not be cleaned, so
-  warden returns the error before printing the removed count. Or: exit 0 with the builds
-  not cleaned printed.
-- Q10 (decision 61). A VM that appears at reap's second read is reported and not removed in
-  the same command, so a killed build can need two `warden clean` runs. Or: remove it
-  and read a third time.
-- Q11 (decisions 66, 69). A change to your 2026-12-11 decision, for one object: a switch
-  `warden-<id>-nat` left by the linked copy will not be removable by `warden clean`
-  through this driver, because the service removes only `warden-<id>` and the driver
-  removes nothing in-process. Accept that, with the leftover reported by name with the
-  elevated commands and the build counted as not cleaned. Or: accept it and leave the
-  leftover unreported. Keeping the 2026-12-11 sentence whole would need the driver to
-  remove a switch itself when elevated, against "every build asks the service".
-- Q12 (decision 120). The service's own-NAT branch and `setup`'s create branch are
-  recorded unknowns this round. Or: an attended step in which Jeff removes and later
-  restores `warden-dev-nat`, or a second host.
-- Q13 (decision 95). The key is `[driver.hyperv] cache_dir`, with no flag. Or: another
-  name, or a flag as well.
-- Q14 (decision 118). Jeff restarts windows-desktop before the first attended pass so the
-  cold host read (doctor's) is cold. Or: "cold" is the session's first command.
+| Question | His answer | Where |
+|---|---|---|
+| Q1, slots | "No slots": `setup` makes and verifies only the NAT; `--slots` is not declared; existing slot switches are left and named as not used | decisions 36, 49, 72 |
+| Q2, `setup` with no network name | refused, `pass --network <name>` | decision 50 |
+| Q3, describe's `containerfile` | `ignore` | decision 20 |
+| Q4, tool lines | "Add four tool lines" | decision 8 |
+| Q5, surface paths | `cmd/warden-driver-hyperv/` plus the command and settings files | decision 109 |
+| Q6, Alpine inputs | pinned in a tracked lock file; the recipe stops on a 404 or a digest mismatch | decisions 84, 85 |
+| Q7, which relay scripts move | only the construction path | decision 83 |
+| Q8, security paths | "Init and build scripts": the recipe's init and build scripts, not its inputs lock | decision 109, Security |
+| Q9, clean's exit | 1, after finishing the other builds, naming each build not cleaned | decision 66 |
+| Q10, a VM at reap's second read | reported, exit 1, not removed in the same command | decision 61 |
+| Q11, the linked copy's `warden-<id>-nat` | "Accept and report it": not removed by this driver; clean names it with the elevated commands and counts the build as not cleaned; his 2026-12-11 sentence changes for that one object | decisions 66, 69 |
+| Q12, the own-NAT and create branches | recorded unknowns this round | decision 120, U15 |
+| Q13, the cache key | `[driver.hyperv] cache_dir`, absolute path, no flag | decisions 95, 96 |
+| Q14, the cold read | he restarts windows-desktop before the first attended pass | decision 118 |
+| Q15, two builds at once | "Faster service calls": if the timing record confirms the miss, a change in the service that shortens its host calls, its own item with an attended reinstall; not a suite option and not a skipped case | decisions 71, 111, 122; "Hand-over to the service item" |
+| Q16, the image store | stays on windows-desktop between rounds | decision 115 |
 
-- Q15 (decisions 71, 122). The suite's two-at-once case, part of qualification, is
-  predicted not to fit: the second build's `ensure_network` answers 42 to 54 s after it
-  asks, against the suite's fixed 60 s to `relay-started`. As written: the timing record
-  measures it first and the round stops before qualification when it is over. Which
-  remedy then: a suite option for that wait (a core item, a new tag and a pin move); or
-  a change in the service that shortens its host calls (its own item, attended
-  reinstall); or the first round's qualification recorded without that case.
-- Q16 (decision 115). The driver's image store stays on windows-desktop between rounds,
-  beside the service you chose to keep. Or: each round uses a scratch `cache_dir` and
-  removes it, at the cost of a download and a prepare of up to 45 minutes per round.
+Q2, Q3, Q5, Q6, Q7, Q9, Q10, Q12, Q13, Q14 and Q16 are the eleven he accepted together
+as shown to him: "The others are all reasonable". Two answers, Q8 and Q15, are not the
+option this design had put first; the text everywhere follows the answers.
+
+Decided without him while applying the answers, each marked [mine] where it stands:
+
+- which files "build scripts" names in Q8: `build-uki.sh` and `build-vhdx.sh`; the entry
+  `make-disk.sh` is not listed (decision 109);
+- that the service item of Q15 is filed only once the timing record confirms the miss,
+  and that this item's qualification and native validation wait for it (decisions 111,
+  122);
+- that a miss on case 1(d) is recorded as a fail, not as "could not run", that the
+  round stops after case 1(e)'s clean, and that the round after the reinstall is a full
+  first round (decision 122);
+- that the removal item waits for the service item as well (removal hand-over, note 18);
+- that Q15 settles choice 14's "unless the numbers fail" for the two-at-once case only,
+  and that one build alone over 60 s goes to him with the remedy left open (decision
+  122);
+- a third recorded unknown beside Q12's two: concurrency beyond the suite's two builds
+  and case 17's eight requests (decision 120, U16);
+- that the removal routine's read for `warden-<id>-nat` is the same in run's teardown
+  and reap as in clean, and that a build found by its VMs alone gets the fix without
+  `then run warden clean` (decisions 60, 69).
+
+Decided without him in the last review pass, each marked [mine] where it stands: `setup`
+keeps today's check of `--nat-prefix` against the build link, with its place and text
+(decision 51); clean's `removed` adds 1 for a removed cache (decision 67); the cache is
+kept while any `hyperv-build-*` lock in the lock directory is held, the linked copy's
+included (decision 106); one default limit of 60 s for a PowerShell start not otherwise
+listed, 120 s for clean's ("Defaults and fallbacks"); the moved `build-uki.sh` refuses
+when the relay binary is missing and reads no `RELAY_BIN` (decision 93); a failed fetch
+that is not a 404 stops the recipe with its own line ("What a user sees"); the executor
+fix text names no repository or version (decision 14); the static tier needs no config
+file on windows-desktop (decision 117).
+
+For his final review, one thing this item carries and does not decide: a layer this
+driver prepares is signed as `warden <the driver's version>` in `prepared_by`, because
+the pinned kit and specification require that string (decision 12). Whether a driver's
+version belongs there is core's specification to say.
 
 Ideas to save on his word, not part of this item: a scheduled `lock-inputs.sh --check`
 that opens an item when Alpine has newer builds than the lock; a sweep by switch name in
-`clean`.
+`clean`; a reap that skips the look, the settle or the second read where the state file
+records that nothing was begun (decision 61).
+
+## Hand-over to the service item
+
+Only if native case 1(d) shows the second of two builds started together over 60 s to
+`relay-started`. The item is then filed in this repository with Jeff, from that round's
+evidence: "a change in the service that shortens its host calls (its own item, attended
+reinstall)" (Q15). It is not designed here, and this design does not say how the calls
+get shorter. What it is given:
+
+1. The numbers of the timing record, case 1(b) and 1(d): for each build, start to
+   `relay-started`; `ensure_network` as the driver waited for it; the service's own
+   share of each from its event log, with the wait for its turn apart from the
+   operation; each of the driver's PowerShell starts. Beside them the service item's
+   earlier measurements, 21 to 27 s for an `ensure_network` and 2.5 to 8.5 s for a
+   read (`EVID:123-125`).
+2. The limit it has to meet, as a fact of the suite and not a design: the suite's
+   qualification tier starts two builds together and gives each 60 s from its own
+   start to `relay-started` (`CORE/conformance/driver/lifecycle.go:1147-1164`,
+   `:858-866`, `:643-644`), with no option for that wait. The driver's own share of
+   those 60 s is what case 1(b) measured outside the service. The second build's
+   `ensure_network`, its wait for a turn included, has what is left.
+3. How this driver uses the service, which that item can rely on staying as it is: one
+   `ensure_network` per build, sent before the `hyperv-network` lock is taken (decision
+   37); the specification's waits (decision 38); the answer's checks
+   (decision 39); one `teardown_network` per teardown, reap and cleaned build, inside
+   the budgets of decision 65. One thing may move and is not promised: today the request
+   is sent after the disk and seed work, and decision 71 names sending it before that
+   work as the first change to try when one build is over 60 s. This design asks for no
+   change to the protocol. If that
+   item's design changes an operation, field or wait the driver uses, the driver's
+   side is a question for Jeff under "What goes to Jeff".
+4. The teardown numbers that the same change would ease, handed over as numbers only:
+   U30 (a `teardown_network` that removes a switch), and native case 16 when it has
+   been run (teardowns queued behind other builds' requests, decision 122).
+5. What happens here when it merges: this item's branch takes the trunk; the diff is
+   under `internal/service/`, so decision 116 makes the next round attended, and Jeff
+   runs `uninstall` then `install`; the round is a full first round, the timing record
+   whole and then qualification. Until then this item has no passing native round, and
+   qualification's exit 0 with no skipped case waits for that item.
 
 ## Hand-over to the removal item
 
@@ -2318,13 +2574,13 @@ here changes core now.
    earlier service `WardenHyperV` is not used by the standalone driver, and the removal
    item tells users to uninstall it. `warden hyperv service` goes with the linked driver;
    the driver has no `ext` command.
-9. `warden setup --driver hyperv` makes only the durable network's NAT and requires
-   `--network`; `--slots` is gone; slot switches `<network>-<i>` and an old shared switch
-   are no longer used and can be removed once no build of the linked copy runs (pending
-   Q1, Q2).
+9. `warden setup --driver hyperv` makes only the durable network's NAT and requires a
+   network name (`--network` or `[driver.hyperv] network`); `--slots` is gone; slot switches `<network>-<i>` and an old shared switch
+   are no longer used and can be removed once no build of the linked copy runs. A host
+   that built on slots with no service installs the service first (note 8).
 10. `guest_os` is `[windows]`; `--guest-os linux` with hyperv is refused.
-    `capabilities.containerfile` is `ignore` (pending Q3). A `.vhdx` can no longer be
-    booted as generation 1.
+    `capabilities.containerfile` is `ignore`, where the linked row said `translate`. A
+    `.vhdx` can no longer be booted as generation 1.
 11. `warden image list` no longer prints Hyper-V lines by itself
     (`CORE/cmd/warden/image.go:476-487`); they come from the driver's `image-list`.
 12. `warden clean --cache`: `warden` removes `%LOCALAPPDATA%\warden`, where an old Hyper-V
@@ -2332,8 +2588,11 @@ here changes core now.
     build or a prepare uses it. A kept build of the linked driver has overlays whose
     parents are in the old store: clean those builds before removing it.
 13. Leftovers of the linked copy's builds: VMs are removed by the standalone driver's
-    `clean`; a switch `warden-<id>` through the service; anything else is reported with
-    the elevated command (pending Q11). Clean them before removal.
+    `clean`, and a switch `warden-<id>` through the service. One object is not: a switch
+    `warden-<id>-nat` is reported by name with the two elevated commands, and its build
+    counts as not cleaned until the operator has run them (Jeff, 2026-12-16; it changes
+    his 2026-12-11 sentence for that one object). The migration instructions say so,
+    and say to clean the linked copy's builds with the linked copy before it is removed.
 14. The lock names, VM names, work-directory names and Notes format were kept equal in
     both copies on purpose; after removal only the driver uses them and they are free to
     change in the driver repository.
@@ -2345,3 +2604,13 @@ here changes core now.
 17. Wave 4's gate "Pilot driver released" is still open after this item; it is met with
     the install design, which also settles how the relay disk and the driver's archive
     reach an operator without a checkout.
+18. The linked driver stays frozen until the standalone binary passes native validation
+    (decision 1). When the timing record shows the suite's two-at-once case over its
+    60 s, that validation waits for the service item ("Hand-over to the service item"),
+    and so does the removal item.
+19. A prepared layer's `prepared_by` in the signed vm-disk-chain payload reads `warden
+    <version>`, where the version is now the driver's own (decision 12), as it already
+    is for the vz binary. The string is the kit's and the specification's
+    (`driver/envdesc.go:18-21`, `specs/environment-vm-disk-chain/v1.md:55`). Whether a
+    driver's version belongs in signed content is for core to settle under GLOBAL-12,
+    for every driver binary together.

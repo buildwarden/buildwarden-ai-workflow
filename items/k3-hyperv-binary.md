@@ -50,6 +50,20 @@ quoted. Earlier decisions that bind this item are in the notes of
   17 wave 4's gate "Pilot driver released" stays open after this item, met later with the install design; the item says so;
   18 setup stays an elevated in-process command that makes the durable network, for hosts that configure one.
 
+His answers to the design's sixteen questions, 2026-12-16:
+
+- 2026-12-16, Q1 (slots): "No slots" — setup makes and verifies only the NAT; --slots is not declared; existing slot switches are left and named as not used.
+- 2026-12-16, Q15 (two builds at once): "Faster service calls" — if the timing record confirms the suite's two-at-once case misses its 60 s, the remedy is a change in the service that shortens its host calls (its own item, attended reinstall), not a suite option and not a skipped case.
+- 2026-12-16, Q11 (linked-copy leftover): "Accept and report it" — a switch warden-<id>-nat left by the linked copy is not removed by the new driver; clean names it with the elevated commands and counts the build as not cleaned. This changes his 2026-12-11 sentence for that one object.
+- 2026-12-16, Q4 (tool lines): "Add four tool lines" — go.mod carries four tool lines so warden.exe, the relay program, the executor and the suite build from the one pin with checksums in go.sum.
+- 2026-12-16: "The others are all reasonable" — eleven small answers accepted as shown to him:
+  Q2 setup with no network name is refused ("pass --network <name>"); Q13 the key is [driver.hyperv] cache_dir, absolute path, no flag;
+  Q9 clean exits 1 after finishing the other builds, naming each build not cleaned; Q10 a VM appearing at reap's second read is reported, exit 1, not removed in the same command;
+  Q3 describe's containerfile capability is ignore; Q7 only the construction path of the relay scripts moves; Q6 Alpine inputs pinned in a tracked lock file, the recipe stops on a 404 or digest mismatch;
+  Q5 surface paths list cmd/warden-driver-hyperv/ plus the command and settings files; Q16 the image store stays on windows-desktop between rounds;
+  Q12 the service's own-NAT branch and setup's create branch are recorded unknowns this round; Q14 he restarts windows-desktop before the first attended pass.
+- 2026-12-16, Q8 (security paths): "Init and build scripts" — triggers.security gains the relay disk recipe's init and build scripts, not its inputs lock.
+
 ## Decided without Jeff
 
 - The kind is `scoped`: read from his "we just did the scoping here with all
@@ -234,3 +248,90 @@ quoted. Earlier decisions that bind this item are in the notes of
 - The operator-side capacity is stated: the service's 120 s for
   ensure_network includes the wait for a turn, so about four requests
   started together fit and a fifth can end in timeout.
+- Fold, Q8: 'build scripts' is read as tools/relay-disk/build-uki.sh and
+  tools/relay-disk/build-vhdx.sh; make-disk.sh, lock-inputs.sh, README.md
+  and recipe_test.go are not security paths. Reason: the entry only fetches
+  by the lock he left off, calls the two and installs their output, and the
+  Makefile that calls it is already a security path (decision 109).
+- Fold, Q15: the service item is filed only once the timing record confirms
+  the miss, with Jeff, from that evidence. Reason: his answer is conditional
+  on the record (decision 122).
+- Fold, Q15: a miss on case 1(d) is recorded as a fail, not 'could not run';
+  the service stays installed; this item has no passing native round until
+  the service item merges and Jeff reinstalls; the round after is a full
+  first round (decision 122).
+- Fold and this pass, Q15: 'when the two-at-once number is over,
+  qualification waits for the service item' is now marked [mine] in decision
+  111, not [Jeff]. Reason: it follows from no skipped case and exit 0 only;
+  his answer names the remedy, not what waits.
+- Fold, Q15: the removal item waits for the service item as well (removal
+  hand-over, note 18).
+- This pass (replaces the fold's 'nothing asked of core'): Q15 settles
+  choice 14's 'unless the numbers fail' for the two-at-once case only; one
+  build alone over 60 s after the reordering goes to Jeff with the numbers
+  and the remedy is his to choose (decision 122, What goes to Jeff).
+- Fold, corrected this pass: on a miss in case 1(d), case 1(e)'s one warden
+  clean still runs, then the round stops and case 21 runs; decision 122 and
+  case 1 now say the same.
+- Fold, Q11: the fix for warden-<id>-nat ends '; then run warden clean
+  --driver hyperv', and the read for that switch is the same in run's
+  teardown and reap as in clean (decision 69).
+- This pass, Q11: the read for warden-<id>-nat is written into decision 60
+  step 1 (one more line of the removal start, read only, named last in the
+  outcome); for a build clean found by its VMs alone the fix stops at the
+  two elevated commands and the line says nothing else of the build remains
+  and a later clean will not find it. Reason: such a build has no work
+  directory, so no later clean can find it.
+- This pass: the removal routine takes a set of builds; clean passes all it
+  did not skip, so the VM start and the read-back are one start each per
+  sweep (decision 60).
+- Fold, Q12: concurrency beyond the suite's two builds and case 17's eight
+  requests is a third recorded unknown, marked [mine] (decision 120, U16).
+- This pass: setup keeps today's check of --nat-prefix against the build
+  link, taken from the setup request's vm.build_link, after the --host-ip
+  check and before the elevation check, with its message and fix (decision
+  51). Reason: the pseudocode had the check and no decision stated it.
+- This pass: clean's 'removed' adds 1 when cache: true removed the cache
+  directory. Reason: DRV-27 only says clean returns how many it removed, and
+  warden counts its own cache the same way (decision 67).
+- This pass: the cache is kept while any hyperv-build-*.lock in the kit's
+  lock directory is held or cannot be tried, the linked copy's included,
+  found by listing that directory. Reason: both copies use the same lock
+  names and cannot be told apart, and a build not in the sweep still boots
+  from the store (decision 106).
+- This pass: limits for PowerShell starts not listed before: one default of
+  60 s; 120 s for each of clean's three starts; the second read 10 s in
+  run's teardown and 5 s in reap; image-prepare's guest-waiting starts get
+  what is left of the 45 minutes. First values, to be set by the timing
+  record (Defaults and fallbacks).
+- This pass: the moved build-uki.sh exits 1 when the relay binary is missing
+  and reads no RELAY_BIN; the path is fixed where make relay writes it.
+  Reason: no silent building of a disk with no relay inside; the boot-test
+  scripts stay in core (decisions 83, 93).
+- This pass: a failed download that is not a 404 stops the recipe with its
+  own line and fix (What a user sees, the recipe).
+- This pass: the executor fix text reads "build it with 'make build' in this
+  driver's source, which embeds warden-io", naming no repository or version
+  (decision 14). A paragraph in decision 11 states how the pin stands under
+  GLOBAL-12: a source requirement, checked only by lint on this repository's
+  own go.mod, never at build or run time.
+- This pass: the static tier needs no config file on windows-desktop, since
+  it accepts the fixable refusal; only smoke and qualification must pass
+  CONFORMANCE_CONFIG (decision 117).
+- This pass: CI compares the embedded executor's buildwarden version with go
+  list -m; the tagged Go test only holds that the bytes and Version() are
+  not empty (decision 108).
+- This pass: the shell test of the recipe uses a stub curl on PATH for the
+  404 stop, a failed fetch and lock-inputs.sh in rewrite and --check mode;
+  the install order failing midway is stated as untested (Tests).
+- This pass: native case 18 runs the no-name setup with no config file in
+  effect and adds 'setup --slots 4' through warden with the expected refusal
+  (U9); preparation step 5's ping on an unattended round settles U29; case
+  12 expects removed = 1.
+- This pass: the too_many_networks fix prints the build-ID placeholder as
+  words for the operator, since the switches are other builds'.
+- This pass: the reap shortcut by recorded stage is no longer worded as an
+  option held for him; it is listed under 'Ideas to save on his word'.
+- This pass: the hand-over to the service item promises one ensure_network
+  per build before the hyperv-network lock, and says its place relative to
+  the disk and seed work may move under decision 71.
