@@ -47,6 +47,7 @@ questions:
     asked_at: 2026-12-16T19:24:00Z
     answer: '1: the driver repository''s own issues. 2: yes, buildwarden''s work entry is after buildwarden/buildwarden-driver-container (added to all five extract items).'
     answered_at: 2026-12-16T19:55:04Z
+    applied: design
 leases:
   - step: design
     by: cloud/20261216T185642Z
