@@ -4,6 +4,32 @@ kind: scoped
 priority: 50
 brief:
   problem: The Hyper-V driver exists only as code linked into warden. The program's pilot is to make it a binary that speaks driver contract v1, built from buildwarden/buildwarden-driver-hyperv, which today holds only the privileged service. Until that binary passes native validation from its own repository, K3 is not done and the removal from core (K3b) cannot be scoped.
+  use_cases:
+  - Someone on a Windows host runs a hyperv build through an unmodified warden at the pinned version, and the external driver binary does the work.
+  - Every build, elevated or not, gets its network from the installed service; a host without it is refused with the install command.
+  - 'warden or the driver is killed mid-build: reap removes what is left, and never reports success over something that stayed.'
+  - An operator runs doctor, setup, image prepare, image list, image verify and clean for hyperv through the driver binary.
+  - A driver author reads this repository as the worked example of a driver living outside core.
+  out_of_scope:
+  - Any change in buildwarden/buildwarden; removing the linked driver is the later item (K3b), scoped with the driver-management and install design.
+  - The service's protocol, name, pipe and release line.
+  - Publishing a driver release, and how an operator installs driver, relay disk and service together.
+  - qemu, firecracker and vz.
+  - A Linux guest on Hyper-V.
+  approach: 'One Go module in the driver repository requires core at one pinned tag (v0.7.0-dev.6), moved only by a make target. From that pin come the kit packages the driver imports, the suite''s command, the guest executor (embedded in the driver binary), the warden.exe the native round uses, and the Linux relay program packed into the relay disk. The driver package moves over with these parts new or changed: a command layer; the network through the service''s protocol 3 client only; a contract reap on the vz rule; strict reporting of anything left behind; probes and teardown designed for warden''s limits; the relay source adopted as vz did; the relay disk''s recipe and init moved in; its own cache directory, and keys in place of environment variables. CI runs lint, tests, both builds and the suite''s static tier; the native round runs the timing record first, then full qualification; the service stays installed on the host after the first attended pass.'
+  alternatives:
+  - 'Copying the kit into the driver repository, a kit module of its own in core first, or writing against the specification only: Jeff chose to require core at one pinned version.'
+  - 'A trunk pseudo-version, or the older tag without the suite''s tiers: Jeff chose a new pre-release tag and only tags.'
+  - 'Two Go modules with a copied client: Jeff chose one module.'
+  - 'The executor beside the binary, or a kit change in core: Jeff chose to embed it in the driver binary.'
+  - 'The driver''s own disk lookup until M6, or the recipe staying in core: Jeff chose the relay source as vz did, and the recipe and a copy of the init moved into the driver repository.'
+  - 'Sharing the linked driver''s cache directory: Jeff chose the driver''s own.'
+  - 'An in-process network path for elevated builds: Jeff chose service first, every build asks the service.'
+  - 'A job object per command: Jeff chose to port the vz rule.'
+  - 'Best-effort removal, or one retry: Jeff chose strict, no retry.'
+  - 'Measuring before designing for warden''s limits: Jeff chose to design for the limits now.'
+  - 'A core clone for the round''s warden.exe, or no warden in the round: Jeff chose to build it from the pin.'
+  - 'Every round attended: Jeff chose that the service stays installed after the first attended pass.'
 work:
   - repository: buildwarden/buildwarden-driver-hyperv
     trunk: program/componentization
