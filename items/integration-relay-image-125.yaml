@@ -24,6 +24,10 @@ findings:
     by: cloud/20261216T192136Z
     found_at:
       buildwarden/buildwarden: c27af87b6f836a5a637f82d5d464a117ebdfcc3e
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden: f2446914914543ff592900507dda869faa627ad9
+    closed_by: cloud/20261216T192136Z
   - id: f2
     class: note
     rule: TEST-02
