@@ -45,7 +45,7 @@ own (4606beb, the scaffold with its loop profile).
    repository the change is made in.
 4. **Only the moved code changes, and only for the move.** Against its source at the pin,
    a moved file differs in: import paths; the source tree of a development build
-   (decision 5); the bug address (decision 6, asked); and comments that name the new
+   (decision 5); the bug address (decision 6); and comments that name the new
    paths. The stamp variables (`Version`, `holderImageRef`, `netnsImageRef`) keep their
    names in the new package. Why: the brief's out of scope, "Any change of behaviour".
 5. **A development build builds from the driver's own source tree, at the kit pin.**
@@ -61,9 +61,10 @@ own (4606beb, the scaffold with its loop profile).
    buildwarden's module, and kit changes are out of scope. Why: it is today's behaviour
    carried to the tree the binary is built from, and it builds the Go relay "from
    buildwarden at the driver repository's kit pin", as Jeff decided.
-6. **The bug address (asked).** `describe`'s `bug_url`, which warden prints with a driver
-   defect, becomes `https://github.com/buildwarden/buildwarden-driver-container/issues/new`
-   (recommended), or stays buildwarden's.
+6. **The bug address is the driver repository's.** `describe`'s `bug_url`, which warden
+   prints with a driver defect and the build's record keeps, becomes
+   `https://github.com/buildwarden/buildwarden-driver-container/issues/new`. Why: reports
+   land where fixes are made, the copy in buildwarden being frozen (Jeff's answer to q1).
 7. **Every core program the repository builds is built at the pin, from this module.**
    `go.mod` names the relay, the executor, `warden` and `driver-conformance` (each its
    package path in buildwarden) as tools, so `go mod tidy` keeps what they need and no
@@ -148,7 +149,8 @@ buildwarden's `make build` made, unless another is on `PATH`.
 `getting-started/first-build.md` and `guide/cli.md`. No code.
 
 **Merge order:** the driver repository's PR first, then buildwarden's, whose pointers and
-frozen mark name what the first adds.
+frozen mark name what the first adds; buildwarden's work entry is `after` the driver
+repository's, so `wf merge` keeps that order.
 
 ## What a user sees
 
@@ -163,7 +165,9 @@ frozen mark name what the first adds.
   ```
 
   (with the package it was building: the relay, the executor or `./cmd/warden-pause`).
-- `bug_url`: decision 6 (asked).
+- `describe`'s `bug_url`, and with it the bug text of a driver defect and the build's
+  record of the driver: `https://github.com/buildwarden/buildwarden-driver-container/issues/new`
+  (decision 6).
 - In the driver repository (`EXE` is `.exe` on Windows):
   - `make build`: `dist/warden-driver-container$(EXE)`, version `dev`;
   - `make warden`: `dist/warden$(EXE)` from the pin's `cmd/warden`, without cgo;
@@ -211,6 +215,7 @@ In the driver repository's `make test` and CI:
   Windows; `go list -m github.com/buildwarden/buildwarden` is the pin; `make tidy`
   changes nothing.
 - The moved tests pass, changed only in their import paths (decision 4).
+- `describe` reports the `bug_url` of decision 6.
 - The source tree: walking up from a test executable in a temporary tree, the lookup finds
   a `go.mod` declaring the module whole, refuses one declaring buildwarden's module or a
   longer path that starts the same, ignores a tree in the working directory, and outside

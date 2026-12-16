@@ -15,6 +15,8 @@ Convert and move in one step, onto the driver repository's program/componentizat
 - The copy left in buildwarden is frozen and removed in a later step after the install design (the generalized K3b) (2026-12-14).
 - The Linux cases (Linux qemu, a native Linux container runtime, a firewalld KVM host) go to a dedicated cloud Linux machine Jeff is setting up, not WSL2 (2026-12-14).
 - The loop profiles of the five driver repositories land first (driver-loop-profiles), so every extraction is gated from its first build; Jeff names them in config.yaml, program/componentization first, after that item merges (2026-12-14).
+- The moved driver's `bug_url` is the driver repository's own issues, https://github.com/buildwarden/buildwarden-driver-container/issues/new: reports land where fixes are made (q1, 2026-12-16).
+- buildwarden's work entry is after buildwarden/buildwarden-driver-container, so the driver's PR merges first; added to all five extract items (q1, 2026-12-16).
 
 ## Decided without Jeff
 
@@ -33,4 +35,4 @@ Convert and move in one step, onto the driver repository's program/componentizat
 
 ## Merge order
 
-The driver repository's PR first, then buildwarden's: its pointers and frozen mark name what the first adds.
+The driver repository's PR first, then buildwarden's (its work entry is `after` the driver's): its pointers and frozen mark name what the first adds.
