@@ -104,6 +104,16 @@ findings:
       buildwarden/buildwarden: 11e7df415702fd72079b424527fa28d45b7381fb
       buildwarden/buildwarden-relay: 7a82e184b5a3b34915a2b1bbde8aee5e1f221770
       buildwarden/buildwarden-specs: 3619a2caaa74ca928a31042ee18d31b3bf52aa1a
+  - id: f3
+    class: note
+    rule: design
+    where: buildwarden/buildwarden:relay/relay.go:288
+    text: '''What a user sees'' makes the vm-mode start line name the relay''s address (''relay: listening on <relay address>: 53/udp 53/tcp 80/tcp 443/tcp 8300/tcp''), and listeningLine builds it, but no test checks the line: changing or dropping the BindSelfIP branch of listeningLine fails nothing. A log line, documented nowhere in the book, so a note.'
+    by: cloud/20261216T192136Z
+    found_at:
+      buildwarden/buildwarden: 11e7df415702fd72079b424527fa28d45b7381fb
+      buildwarden/buildwarden-relay: 7a82e184b5a3b34915a2b1bbde8aee5e1f221770
+      buildwarden/buildwarden-specs: 3619a2caaa74ca928a31042ee18d31b3bf52aa1a
 marks:
   - step: design
     result: pass
