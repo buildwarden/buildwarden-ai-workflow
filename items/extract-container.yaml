@@ -85,3 +85,7 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-16T20:13:43Z
     note: 'moved at pin 848a2027 (driver#2, buildwarden#188 docs only); lint (3 GOOS), test incl. static tier, tidy clean; lifecycle tier left to CI (no docker here); the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261216T192136Z
+    until: 2026-12-16T22:16:04Z
