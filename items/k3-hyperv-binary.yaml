@@ -67,6 +67,14 @@ findings:
     by: cloud/20261216T210024Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
+  - id: f2
+    class: fix
+    rule: 'design (decisions 62, 66: a listing that fails is exit 1; brief: never report success over something that stayed)'
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/provision.go:403
+    text: 'Host reads that cannot fail: listVMsScript and RelayNotes run Get-VM with -ErrorAction SilentlyContinue, DisksInUse (provision.go:384) sets no Stop, and removalScript''s NATSWITCH line (removal.go:156) reads Get-VMSwitch the same way; each ends on the DONE literal, so the start exits 0 and runPowerShell (ps_windows.go:44) ignores stderr. A Get-VM that fails then reads as an empty host. Trigger: ''warden clean --driver hyperv'' (clean.go:113), reap''s prepare-VM listing (reap.go:21) or the in-use read before a prune or cache clean (prepare.go:363, reap.go:52) from an account or at a moment where Get-VM errors (no Hyper-V rights, the management service not answering): clean reports nothing to clean and exits 0 with VMs on the host, disks in use read as none, a build''s own NAT switch reads as absent. The tests cover only a fake that returns an error. Established by reading; no PowerShell here, so the native round should confirm. Suggested fix: $ErrorActionPreference=''Stop'' and no SilentlyContinue on these reads, as readBackScript has it, with a test on the script text.'
+    by: cloud/20261216T210024Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
 marks:
   - step: design
     result: pass
