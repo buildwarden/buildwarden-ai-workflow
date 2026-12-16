@@ -29,3 +29,7 @@ One loop-profile.yaml per driver repository at the root of program/componentizat
 - The minimal Makefile, with a go.mod present, runs go vet and go test as CI's go job does, so a go.mod without real targets is never passed silently.
 - Each scaffold's AGENTS.md swaps "not adopted yet" for a pointer to LOOP.md and loop-profile.yaml; README and CI are left to the extractions.
 - config.yaml now names hyperv's profile, so the design says the hyperv entry's own build is gated by it at the trunk, raises security for its loop-profile.yaml change and needs no native step.
+
+## Merge order
+
+The five pull requests are independent and merge in any order: container #1, vz #1, qemu #1, firecracker #1, hyperv #3, each to program/componentization.
