@@ -15,3 +15,26 @@ Convert and move in one step, onto the driver repository's program/componentizat
 - The copy left in buildwarden is frozen and removed in a later step after the install design (the generalized K3b) (2026-12-14).
 - The Linux cases (Linux qemu, a native Linux container runtime, a firewalld KVM host) go to a dedicated cloud Linux machine Jeff is setting up, not WSL2 (2026-12-14).
 - The loop profiles of the five driver repositories land first (driver-loop-profiles), so every extraction is gated from its first build; Jeff names them in config.yaml, program/componentization first, after that item merges (2026-12-14).
+- buildwarden's work entry is after buildwarden/buildwarden-driver-qemu, so the driver's PR merges first; added to all five extract items (extract-container's q1, 2026-12-16).
+
+## Decided without Jeff
+
+- "Moves" is read as a copy, as for firecracker: `driver/qemu`, `tools/build-vm` and `tools/win-image-prep` stay in buildwarden, frozen, for the linked row, whose removal is out of scope (K3b).
+- The kit pin is the head of buildwarden's program/componentization when the build starts, as `go get` records it, and every copied file is that commit's; `go.mod` names `cmd/warden`, `cmd/relay`, `cmd/warden-io` and the driver conformance command as tools: one pin builds every program a validation uses.
+- The driver's package is `internal/qemu`, a copy of `driver/qemu` at the pin (not `TODO.md`, whose open items are the relay's), with `tools/build-vm` and `tools/win-image-prep/README.md` (which `autounattend.go` names): the profile's code paths, and a copy the review can diff once.
+- `describe` reports the linked row's capabilities and settings, version `dev` unless set at link time, the driver repository's issue URL as `bug_url` (Jeff's answer for container, taken by firecracker too), and lists no `setup` and no `clean`, as vz: qemu had neither beyond dead builds, which `reap` now covers.
+- `reap` follows vz's order (the run process on a three-way match, then the build's processes, then its work directories), over a state file `run` saves before it creates anything; QEMU is found by `qemu-system-*` executables whose command line names the build's own work directory, since QEMU runs in its own process group and outlives a killed driver, and that path is in its command line from its start, leaving no window a stored ID would.
+- `reap`'s lines are vz's DRV-27 lines (`Removing the build's driver/QEMU, process <pid> (<exe>)`, `Removing <dir>`): qemu had no clean lines of its own to keep.
+- A due Windows layer refresh writes its own image-prepare request and starts the driver's own executable detached (DRV-35), the shape Jeff chose for hyperv: the kit's `StartDetached` runs `warden`'s command line, which a driver binary does not take. Windows guests are not natively validated (their gap); unit tests hold the request.
+- The fix texts naming buildwarden's tree name `make assets` in buildwarden-driver-qemu, as firecracker's; every other message is unchanged.
+- `make assets` builds the relay VM from buildwarden's `tools/relay-vm` at the pin in a scratch copy (`.tmp/relay-vm`), and the moved `tools/build-vm` script builds the pin's `cmd/warden-io` and reads the relay's kernel package from `RELAY_CACHE`, by default that scratch copy's cache: the relay VM is the relay's, built at the pin.
+- `make build` writes `dist/warden`, the driver and the guest binaries for the host's architecture, Windows' `warden-io` included, so Windows guests keep what they had; `dist/` runs as it is.
+- CI runs lint (Linux, darwin, windows), test, build and the suite's static tier, on Linux only: hosted macOS runners are at times never assigned (`ci-macos-runner-unassigned`); the darwin process tests and the lifecycle tier run on macos-qemu.
+- The copy's test tree is buildwarden's module at the pin, so the one test that stages a guest seed builds the pin's `warden-io`; the single-script checks of buildwarden's `scripts_test.go` on `tools/build-vm` move into the driver repository, the cross-driver comparisons stay on the frozen copies.
+- The driver's docs take the book's QEMU section and the installation page's two QEMU parts, with the pseudocode of run, reap and the refresh (FLOW-15); the book's overview keeps its shared VM-driver pseudocode, which describes the frozen copy.
+- buildwarden's entry changes comments and docs only; nothing under `tools/build-vm`, which is on tier 1's bootstrap surface.
+- The profile is unchanged: its check (`qemu-system-aarch64 --version`), hosts and paths fit.
+
+## Merge order
+
+The driver repository's pull request first, then buildwarden's, whose pointers name the driver repository's docs.
