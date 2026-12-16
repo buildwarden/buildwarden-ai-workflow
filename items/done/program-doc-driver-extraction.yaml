@@ -89,3 +89,10 @@ marks:
     by: cloud/20261216T185642Z
     when: 2026-12-16T19:05:26Z
     note: 'full pass at 78a0e65: three notes (f1 order wording, f2 warden''s silent linked fallback, f3 one long line)'
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: 78a0e652ea2c8be519de82021a5f94b08a01011f
+    by: cloud/20261216T185642Z
+    when: 2026-12-16T19:11:44Z
+    note: merged as buildwarden/buildwarden-ai-workflow afc69e1fd9187f251b3c79c604ab7a0721ea4860
