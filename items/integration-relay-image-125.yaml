@@ -64,7 +64,10 @@ marks:
     by: jeff
     when: 2026-12-16T23:22:06Z
     note: Jeff passed the security review of the integration.yml step (mirror.gcr.io pull, workflow-file trigger); f1 to be fixed
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: f2446914914543ff592900507dda869faa627ad9
     by: cloud/20261216T192136Z
-    until: 2026-12-17T01:22:40Z
+    when: 2026-12-16T23:28:28Z
+    note: 'f1: the pre-build now warms the runtime detection picks (podman on the runner) and docker, from mirror.gcr.io, with up to 3 attempts each'
