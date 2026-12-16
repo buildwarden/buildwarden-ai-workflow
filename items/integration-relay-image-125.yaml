@@ -14,6 +14,7 @@ triggers:
     why: the branch changes .github/workflows/integration.yml
     by: wf
     raised_at: 2026-12-16T23:12:45Z
+    reviewed_at: 2026-12-16T23:22:06Z
 findings:
   - id: f1
     class: fix
@@ -54,3 +55,8 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-16T23:15:38Z
     note: 'f1: the pre-build warms Docker''s store, but make integration-test''s driver builds with podman (exit 125 is podman''s), so the outage would recur; notes f2 (TEST-02 list), f3 (other Docker Hub images)'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-16T23:22:06Z
+    note: Jeff passed the security review of the integration.yml step (mirror.gcr.io pull, workflow-file trigger); f1 to be fixed
