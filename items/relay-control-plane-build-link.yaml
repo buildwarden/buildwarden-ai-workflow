@@ -153,3 +153,7 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-16T19:53:14Z
     note: 'full pass: f1 fix (overview.md relay VM init pseudocode lacks the upstream INPUT rules, FLOW-15); notes f2 (bind test races under -race), f3 (no test of the vm start line), f4 (appliance INPUT rules untested)'
+leases:
+  - step: build
+    by: cloud/20261216T192136Z
+    until: 2026-12-16T21:53:36Z
