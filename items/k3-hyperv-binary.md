@@ -338,11 +338,13 @@ His answers to the design's sixteen questions, 2026-12-16:
 
 Build, first run:
 
-- The profile's triggers: the design gives a narrow `triggers.security` and
-  `surface`; the trunk has since taken a wider list (PR #3, "Wide on
-  purpose"), which covers every path the design names. Built: the trunk's
-  lists unchanged; `native.prepare` and the `make-disk.sh --tools` check
-  added.
+- The profile's triggers: the design gives a narrow `triggers.security`; the
+  trunk has since taken a wider list (PR #3, "Wide on purpose"), which
+  covers every security path the design names, and is unchanged. For
+  `surface` the trunk's `[cmd/, docs/]` did not cover the command and
+  settings files of his answer Q5: the fix round adds
+  `internal/hyperv/command.go` and `internal/hyperv/settings.go` (decision
+  109). `native.prepare` and the `make-disk.sh --tools` check added.
 - The pin comparison in CI: the design reads the executor's core version from
   a `dep` line of `go version -m`; the executor is built from core's own
   module, so the line is `mod`. The step accepts either.
@@ -385,6 +387,73 @@ Build, second run (the tier-0 list, case by case):
   failure, which image prepare ignores; it does now, and escapes the name.
 - Doctor's output is tracked per host state in
   internal/hyperv/testdata/doctor/, paths written <relay> and <cache>.
+
+Build, fix round after the first review (f1 to f18):
+
+- No value in a script's text (f3). The design: no string from a request, a
+  state file, the service or the host goes into a script. Built: every
+  path, VM name, label and Notes reaches PowerShell on the start's standard
+  input, one base64 line each, and the script reads them as `$wardenValues`;
+  nothing is quoted or escaped any more. Standard input and not the start's
+  environment, because the driver's own test holds one read of the
+  environment (the refresh's child). What still enters a script's text is
+  what the design lists: names from a build ID, a network name, switch Ids,
+  setup's prefix and address. The real runner is tested with the five quote
+  characters on windows-2025 in CI; the Hyper-V scripts that use it run
+  first in the native round.
+- A failed host read is a failure (f2), wider than the four reads the
+  finding names: also a VM's state, the removal and the turning off of one
+  VM, and the removal start's own reads of each VM. A VM is looked for by
+  listing and filtering, not `Get-VM -Name`, which fails the same way for
+  "not there" and "could not read". The removal start prints `unknown` for
+  a VM or a `warden-<id>-nat` it could not read; both count as stayed. New
+  text: `could not look for the switch warden-<id>-nat, which an earlier
+  build may have left: <reason>`, fix `see whether it is there (Get-VMSwitch
+  -Name ...); if it is, <the two elevated commands>; then run warden clean
+  --driver hyperv`. The build VM's watcher now reads a state it cannot read
+  as "still there", not as exited (f17's third point).
+- Left as it is, for Jeff to see: the probe's and doctor's one host read
+  still runs with errors silenced (a NAT listing that fails reads as no
+  NAT). It is a prediction, the service decides; the finding does not name
+  it. The parent chain of a disk in use still ends silently at a parent
+  `Get-VHD` cannot read (f16): failing there would let one unrelated VM
+  with a missing disk file block every prune and cache clean.
+- clean and the cache (f1, f16): the sweep's locks are released before the
+  cache check. The lock directory is listed with ReadDir, not a pattern; a
+  directory that cannot be listed keeps the cache, reason `the builds' locks
+  could not be listed: <error>`.
+- clean's final fix (f7) ends `then run warden clean --driver hyperv again`
+  only when a later clean finds one of the named builds; a build whose lock
+  could not be checked counts as found again.
+- setup (f10, f11), brought to the design's text: `--nat-prefix` given
+  without `--host-ip` is refused also when the default address lies in it,
+  the default prefix written out included. The message for that case is
+  mine: `--nat-prefix <prefix> was given without --host-ip`; a prefix that
+  does not hold the default address keeps the message it had. Setup's read
+  of the host has 60 s, the default limit, as the design's list of limits
+  says.
+- Not built, for Jeff (f12): the ensure table's "for an answer that does
+  not decode, the reinstall fix". Decision 33 makes `ask` of the client's
+  `RoundTrip`, which returns a decode failure and a failed read as errors
+  the driver can tell apart only by their text, and the driver never acts
+  on a message. Telling them apart needs either a change under
+  `internal/service/client` (an attended reinstall, decision 116) or the
+  driver composing the round trip from the protocol package itself, against
+  decision 33. Today a decode failure gets `check the service (...), then
+  build again`.
+- The reference (f5) has a section "Messages and fixes", and a test that
+  reads the driver's source and fails for a `driver.Fixable` message whose
+  leading text is not in `docs/driver.md`. It does not see a message that
+  begins with a value or is passed whole.
+- README (f8): the sentence naming a tag line for the driver is removed;
+  nothing replaces it (decision 3).
+- Not acted on: f13 (CI accepts any path ending in the driver's file name),
+  f15 (prepareBase reads the system's clock), f18 (the tracked doctor
+  output's pipe path). f17's other two points stand as built: the fallback
+  text `the service did not answer about the switch ...` and the order of
+  outcomes (a late VM named after the -nat line) are now in the reference.
+- The trunk moved during the round (the service's install item): merged in,
+  no conflict; nothing under the service's paths is changed by this branch.
 
 ## Not built yet
 
