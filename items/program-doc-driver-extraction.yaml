@@ -39,6 +39,15 @@ questions:
     answer: 'Every driver running from its own repository (wave 3''s gate): a4 anchors on it, as the closest match to Decision 14''s ''until the large majority of the program has landed''. The freeze is the program-wide feature freeze of Decision 14. (Jeff, in the sitting: "Yes, your changed recommendation matches my instinct. option 2")'
     answered_at: 2026-12-14T21:44:22Z
     applied: design
+findings:
+  - id: f1
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-ai-workflow:docs/program/componentization.md:412
+    text: 'The Order table and its closing paragraph pull two ways for a driver''s M6 adoption: the paragraph says each driver''s items run extract, build-link, M6 adoption and that a driver waits for no other driver, while wave 5 (M6 per driver) sits behind wave 3''s gate, ''Every driver runs as a binary from its own repository''. A design step for one driver''s M6 item cannot tell whether it waits for the other four extractions. Both texts are the approved design''s words (decisions 5), so no fix: Jeff may want one sentence saying whether a wave''s gate holds a single driver''s later items.'
+    by: cloud/20261216T185642Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 78a0e652ea2c8be519de82021a5f94b08a01011f
 marks:
   - step: design
     result: pass
