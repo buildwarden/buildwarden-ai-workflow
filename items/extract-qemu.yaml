@@ -26,9 +26,11 @@ work:
   - repository: buildwarden/buildwarden-driver-qemu
     trunk: program/componentization
     branch: feat/extract-qemu
+    pr: 2
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/extract-qemu
+    pr: 190
     after:
       - buildwarden/buildwarden-driver-qemu
 hosts:
@@ -60,7 +62,11 @@ marks:
     by: jeff
     when: 2026-12-16T20:59:39Z
     note: 'Jeff, in the sitting: "Approve qemu design"'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: d24388791f2012a40b7d9acce39006a38d314ccd
+      buildwarden/buildwarden-driver-qemu: 6f70c3592b8031081c08c4e295175f61185137ef
     by: cloud/20261216T192136Z
-    until: 2026-12-16T22:59:52Z
+    when: 2026-12-16T21:14:15Z
+    note: 'copied at pin af0dc4b5 into internal/qemu with the binary, reap and detached refresh (driver#2); buildwarden#190 comments/docs only; darwin process tests left to macos-qemu; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
