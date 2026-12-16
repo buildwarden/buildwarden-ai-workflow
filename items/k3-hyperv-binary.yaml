@@ -75,6 +75,14 @@ findings:
     by: cloud/20261216T210024Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
+  - id: f3
+    class: fix
+    rule: 'design (Security: no string from a request, a state file, the service or the host goes into a script)'
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/psescape.go:9
+    text: 'Paths from the request and the settings (tmpdir and the work-dir files under it, [driver.hyperv] cache_dir, the --image path) are written into script text through psEscapeSingle, which doubles only the ASCII apostrophe. PowerShell also ends a single-quoted literal at U+2018, U+2019, U+201A and U+201B. Trigger: one of those characters in cache_dir, tmpdir or an image path: the literal ends early and the rest of the path is read as script. Security bound; established by reading, not run. Suggested fix: pass such values outside the script text (an environment variable or an argument the script reads), or double the four characters as well and test it; if the design''s sentence is meant to allow escaped paths, that is a question for Jeff.'
+    by: cloud/20261216T210024Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
 marks:
   - step: design
     result: pass
