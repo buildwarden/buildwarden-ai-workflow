@@ -79,6 +79,15 @@ findings:
     found_at:
       buildwarden/buildwarden: d24388791f2012a40b7d9acce39006a38d314ccd
       buildwarden/buildwarden-driver-qemu: 6f70c3592b8031081c08c4e295175f61185137ef
+  - id: f4
+    class: note
+    rule: GLOBAL-02 (gofmt is intentionally not a hard CI gate)
+    where: buildwarden/buildwarden-driver-qemu:Makefile:57
+    text: make lint fails on any file gofmt -l lists, in CI and in the loop's gates; GLOBAL-02, which this repository follows until it has its own standards, says gofmt is not a hard gate because a toolchain change reformats untouched files. Decision 12 asks for exactly this, as firecracker's Makefile has it, so it is no departure from the design; recorded for the standard's owner.
+    by: cloud/20261216T192136Z
+    found_at:
+      buildwarden/buildwarden: d24388791f2012a40b7d9acce39006a38d314ccd
+      buildwarden/buildwarden-driver-qemu: 6f70c3592b8031081c08c4e295175f61185137ef
 marks:
   - step: design
     result: pass
