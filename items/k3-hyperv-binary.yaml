@@ -343,7 +343,10 @@ marks:
     by: cloud/20261216T210024Z
     when: 2026-12-16T22:45:20Z
     note: 'fix round 1: head 255a6fd8 (PR #4, draft); CI 9/9 green at that head, checked by API; trunk merged in; f1-f9 fixed (closed by the run on the builder''s report), f10 and f11 brought to the design, f12 left for Jeff in the note; nothing run on Hyper-V; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden-driver-hyperv: 255a6fd89e57e3e642a6c0035cd57fd880021455
     by: cloud/20261216T210024Z
-    until: 2026-12-17T00:45:27Z
+    when: 2026-12-16T23:01:48Z
+    note: 'second review at 255a6fd8 (delta from 6ad26d50): closures f1-f9 hold; 2 fix findings (f19, f27), 7 notes (f20-f26); reviewer ran make test, make lint, GOOS=windows make lint and 16 mutations (15 caught, f22 survived) in a copy; nothing run on Windows or in PowerShell'
