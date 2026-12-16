@@ -99,6 +99,14 @@ findings:
     by: cloud/20261216T210024Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
+  - id: f6
+    class: fix
+    rule: 'consolidation: dead code (design decision 29)'
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/buildnet.go:17
+    text: 'Unused code the change added: the buildNetwork struct (nothing reads it); prepareBuildNetwork (buildnet.go:144), called only by buildnet_test.go; resolveActive''s isWindows result (evalimage.go:186), which no caller uses. Stale comments beside them name things this repository does not have: ''resolveBuildBaseVHDX'' (evalimage.go:185) and ''tools/relay-vm/init'' (relayseed.go:13; the init is tools/relay-disk/init). Trigger: none at run time; the consolidation check names dead code as a finding. Suggested fix: remove the three and correct the comments.'
+    by: cloud/20261216T210024Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
 marks:
   - step: design
     result: pass
