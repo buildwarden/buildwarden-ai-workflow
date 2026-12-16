@@ -107,6 +107,14 @@ findings:
     by: cloud/20261216T210024Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
+  - id: f7
+    class: fix
+    rule: 'design (decision 69: clean''s fixes, word for word)'
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/clean.go:70
+    text: 'Clean''s final error always ends its fixes with ''then run warden clean --driver hyperv again''. The design gives that ending only where a later clean can find the build; for a build found by its VMs alone that leaves only its own NAT switch (the line built at clean.go:101-103 says ''a later warden clean will not find it'') the fix ends at the two commands. Trigger: ''warden clean --driver hyperv'' where the only build not cleaned is such a build: the error tells the user to run a clean that the line above says will find nothing. Suggested fix: append the ending only when a not-cleaned build can be found again.'
+    by: cloud/20261216T210024Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
 marks:
   - step: design
     result: pass
