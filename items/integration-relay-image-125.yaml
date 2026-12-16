@@ -22,3 +22,7 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-16T23:12:45Z
     note: CI-only step in integration.yml pulls alpine from mirror.gcr.io and pre-builds the relay base with retries, showing the real error; cause unseen (outage cleared by 22:47)
+leases:
+  - step: review
+    by: cloud/20261216T192136Z
+    until: 2026-12-17T01:13:25Z
