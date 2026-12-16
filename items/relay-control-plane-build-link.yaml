@@ -94,6 +94,16 @@ findings:
       buildwarden/buildwarden: 11e7df415702fd72079b424527fa28d45b7381fb
       buildwarden/buildwarden-relay: 7a82e184b5a3b34915a2b1bbde8aee5e1f221770
       buildwarden/buildwarden-specs: 3619a2caaa74ca928a31042ee18d31b3bf52aa1a
+  - id: f2
+    class: note
+    rule: TEST-04
+    where: buildwarden/buildwarden:relay/relay.go:269
+    text: The guest ports became package variables (dnsPort, httpPort, httpsPort, controlPort) that relay/bind_test.go rewrites and restores in t.Cleanup while the relays it started still run their listener goroutines, which read them in listenAddr and listeningLine. 'go test -race ./relay/' reports data races in TestBindSelfIP (bind_test.go:21 against dns.go:27, dns.go:123, controlplane.go:71); CI's 'go test ./...' runs without -race, so nothing fails today, and no standard requires -race (the same package already has a race of its own in TestDNSHandlerForwardsToListInOrder on the trunk). freePorts also closes each port before the relay binds it, so another process can take one between the two. Production never writes the variables. A port set by Config (zero meaning the standard one) would keep the test's ports per relay and out of package state.
+    by: cloud/20261216T192136Z
+    found_at:
+      buildwarden/buildwarden: 11e7df415702fd72079b424527fa28d45b7381fb
+      buildwarden/buildwarden-relay: 7a82e184b5a3b34915a2b1bbde8aee5e1f221770
+      buildwarden/buildwarden-specs: 3619a2caaa74ca928a31042ee18d31b3bf52aa1a
 marks:
   - step: design
     result: pass
