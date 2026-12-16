@@ -86,7 +86,10 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-16T23:31:41Z
     note: 'delta: f1 fixed (pre-build in the detected runtime and docker); new note f4: doctor''s stderr discarded'
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: f2446914914543ff592900507dda869faa627ad9
     by: machine:windows-desktop/windows-desktop.20261216T234002Z
-    until: 2026-12-17T01:40:37Z
+    when: 2026-12-16T23:40:46Z
+    note: merged as buildwarden/buildwarden d02855517fb29db1b4487f1acb70bf6359b3b6b3
