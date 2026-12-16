@@ -247,6 +247,14 @@ findings:
     by: cloud/20261216T210024Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 255a6fd89e57e3e642a6c0035cd57fd880021455
+  - id: f20
+    class: note
+    rule: 'design (decision 25: could not look is said, not hidden); AGENTS principle: nothing compensates silently'
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/hostread.go:70
+    text: 'Reads the round''s ''a failed read is a failure'' did not reach, for Jeff (the note names the first and third; none is changed by the delta beyond value passing). (1) The probe''s, doctor''s and run''s host read runs with errors silenced, and more than the NAT listing answers a failure as a fact: a failed Get-CimInstance prints HYPERVISOR=False, a failed Get-Service VMMS=False, a failed Get-VMSwitch -Name prints NATSWITCH=missing; each is then a refusal of the driver''s own with a fix for the wrong cause, not a prediction the service corrects. Setup''s read of the same objects stops at an error. (2) segmentScript reads the build''s switch with -ErrorAction SilentlyContinue (provision.go:253): a failed read is SWITCHES=0, reported as ''no longer on the host''; the build is refused either way. (3) diskUsersScript ends a disk''s parent chain at any Get-VHD failure, not only a missing file; retire, reap and cache clean then treat that parent as free. (4) guestKVPScript has neither Stop nor the done marker: a failed read is ''nothing published''. (5) stopVMScript''s Stop-VM runs with -ErrorAction Continue, so a turn-off that fails still ends on the marker; its one caller ignores the result. All by reading; no PowerShell here.'
+    by: cloud/20261216T210024Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 255a6fd89e57e3e642a6c0035cd57fd880021455
 marks:
   - step: design
     result: pass
