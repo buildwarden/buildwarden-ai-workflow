@@ -77,6 +77,8 @@ questions:
     blocks: build
     by: cloud/20261216T185642Z
     asked_at: 2026-12-16T19:19:13Z
+    answer: Move all five conformance pins and parity/driver's harness line to 3619a2c.
+    answered_at: 2026-12-16T19:21:23Z
 marks:
   - step: design
     result: pass
