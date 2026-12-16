@@ -60,3 +60,7 @@ marks:
     by: jeff
     when: 2026-12-16T23:22:06Z
     note: Jeff passed the security review of the integration.yml step (mirror.gcr.io pull, workflow-file trigger); f1 to be fixed
+leases:
+  - step: build
+    by: cloud/20261216T192136Z
+    until: 2026-12-17T01:22:40Z
