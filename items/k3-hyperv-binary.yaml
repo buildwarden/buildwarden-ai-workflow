@@ -10,3 +10,7 @@ work:
     branch: feat/k3-hyperv-binary
 hosts:
   - windows-hyperv
+leases:
+  - step: design
+    by: jeff
+    until: 2026-12-16T20:57:34Z
