@@ -33,7 +33,22 @@ work:
       - buildwarden/buildwarden-driver-vz
 hosts:
   - macos-vz
-leases:
-  - step: design
+triggers:
+  - kind: security
+    why: the entitled binary is built and signed in the driver repository from its own entitlements.plist; reap kills processes named by a state file; Makefile, go.mod, CI on security paths
     by: cloud/20261216T192136Z
-    until: 2026-12-17T01:41:42Z
+    raised_at: 2026-12-16T23:47:19Z
+  - kind: surface
+    why: a new repository's warden-driver-vz and its make targets; driver list shows the driver beside warden; book VZ sections become pointers
+    by: cloud/20261216T192136Z
+    raised_at: 2026-12-16T23:47:19Z
+  - kind: departure
+    why: describe's bug_url becomes the driver repository's issues, following extract-container q1, against the brief's no change of behaviour
+    by: cloud/20261216T192136Z
+    raised_at: 2026-12-16T23:47:19Z
+marks:
+  - step: design
+    result: pass
+    by: cloud/20261216T192136Z
+    when: 2026-12-16T23:47:19Z
+    note: 'design complete: copy to internal/vz, signed in its own repo, Linux CI, frozen mark in buildwarden docs'
