@@ -1,0 +1,3 @@
+item: kit-lookups-outside-warden-tree
+title: The kit's lookups of a driver's guest binaries and boot assets (driver.GuestBinary, relayvm.Find) fall back to warden's source tree and name it in their fix, which a driver binary built in its own repository does not have, and under which it silently takes the frozen copy's assets
+priority: 51
