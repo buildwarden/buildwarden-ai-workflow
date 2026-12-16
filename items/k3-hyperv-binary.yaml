@@ -319,6 +319,14 @@ findings:
     closed_at:
       buildwarden/buildwarden-driver-hyperv: 0972f01c8647058eca3a65ba5f6bb5f75456fd5e
     closed_by: cloud/20261216T210024Z
+  - id: f28
+    class: fix
+    rule: 'design (What a user sees: the fix of a VM that stayed, word for word); UX-01'
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/clean.go:101
+    text: 'withoutCleanSteps (new in 0972f01) drops every step that is ''run warden clean --driver hyperv'' wherever it stands in a build''s fix, also when it is the first step of a fix whose later steps depend on it. The design''s fix for a VM still on the host is ''run warden clean --driver hyperv; if it stays, from an elevated shell: Remove-VM -Name warden-build-<id> -Force'' (removal.go:191); clean''s error now gives it as ''if it stays, from an elevated shell: Remove-VM -Name warden-build-<id> -Force; then run warden clean --driver hyperv again'': the condition has lost what it refers to and the forced removal comes before the clean it was the fallback of. Trigger: warden clean --driver hyperv over a build whose VM the removal start reads back as present (run in a copy of the head: removal output ''VM=warden-build-aaaaaaaa|present|access denied'', a work directory or not; the build''s own line is right, the command''s fix is the text above). No test has a build whose fix begins with the clean step and goes on. Two smaller effects of the same function: a build whose only fix is clean (a VM that appeared after the removal) leaves the command''s whole fix as ''then run warden clean --driver hyperv again'', beginning with ''then''; and docs/driver.md:279 still gives the fix of clean''s error as ''the fix of each build''s line, in order'', which it no longer is. Suggested fix: leave out only a clean step that ends a build''s fix (or a fix that is that step alone), never one that later steps follow; a test with the VM-stayed fix in clean''s error; and the reference row saying what the error''s fix is.'
+    by: cloud/20261216T210024Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 0972f01c8647058eca3a65ba5f6bb5f75456fd5e
 marks:
   - step: design
     result: pass
