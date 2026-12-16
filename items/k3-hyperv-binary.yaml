@@ -163,6 +163,14 @@ findings:
     by: cloud/20261216T210024Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
+  - id: f14
+    class: note
+    rule: UX-01
+    where: buildwarden/buildwarden-driver-hyperv:AGENTS.md:1
+    text: AGENTS.md says module-check holds 'the four tool lines'; the script does not check them directly.
+    by: cloud/20261216T210024Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
 marks:
   - step: design
     result: pass
