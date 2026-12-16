@@ -48,6 +48,14 @@ findings:
     by: cloud/20261216T185642Z
     found_at:
       buildwarden/buildwarden-ai-workflow: 78a0e652ea2c8be519de82021a5f94b08a01011f
+  - id: f2
+    class: note
+    rule: Explicit configuration, with reasonable defaults
+    where: buildwarden/buildwarden-ai-workflow:docs/program/componentization.md:524
+    text: 'Behaviour the trunk of buildwarden/buildwarden has, not caused by this diff: the new risk records that warden silently runs a linked driver copy when no binary of that name is on PATH or beside it, and the diff now makes that copy one that gets no fixes, security fixes included, until K3b. A user who installs warden without a driver''s binary keeps running the frozen copy with no report. The brief and Jeff''s design review accept the freeze, so this is no fix; Jeff may want an item for warden to report (or refuse) when it falls back to a frozen linked copy, before K3b lands.'
+    by: cloud/20261216T185642Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 78a0e652ea2c8be519de82021a5f94b08a01011f
 marks:
   - step: design
     result: pass
