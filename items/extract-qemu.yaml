@@ -88,6 +88,15 @@ findings:
     found_at:
       buildwarden/buildwarden: d24388791f2012a40b7d9acce39006a38d314ccd
       buildwarden/buildwarden-driver-qemu: 6f70c3592b8031081c08c4e295175f61185137ef
+  - id: f5
+    class: note
+    rule: consolidation (dead code)
+    where: buildwarden/buildwarden-driver-qemu:internal/qemu/refresh.go:40
+    text: 'var executable = os.Executable says ''tests replace it'', but no test does (TestRefreshRunsTheDriversOwnImagePrepare compares with os.Executable itself): an unused seam. Call os.Executable directly, or drop the comment.'
+    by: cloud/20261216T192136Z
+    found_at:
+      buildwarden/buildwarden: d24388791f2012a40b7d9acce39006a38d314ccd
+      buildwarden/buildwarden-driver-qemu: 6f70c3592b8031081c08c4e295175f61185137ef
 marks:
   - step: design
     result: pass
