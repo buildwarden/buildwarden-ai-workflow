@@ -115,6 +115,14 @@ findings:
     by: cloud/20261216T210024Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
+  - id: f8
+    class: fix
+    rule: 'UX-01; design decision 3 (Jeff: the driver''s tag line is deferred)'
+    where: buildwarden/buildwarden-driver-hyperv:README.md:37
+    text: 'Three statements in the documents are wrong for this branch. README.md:37 ''make warden # dist/warden.exe and dist/warden-relay'': the Makefile''s warden target builds only dist/warden.exe, and the relay is ''make relay'' into tools/relay-disk/.cache/warden-relay. AGENTS.md repeats it (''the pin''s warden.exe, warden-relay and driver-conformance.exe, into dist/''). README.md:12 adds ''Its version line is the tag prefix v*'', a release line for the driver that decision 3 [Jeff] leaves undecided. Trigger: a reader follows ''make warden'' and finds no dist/warden-relay; a reader takes v* as decided. Suggested fix: correct the two build lines; remove the tag sentence or ask Jeff.'
+    by: cloud/20261216T210024Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
 marks:
   - step: design
     result: pass
