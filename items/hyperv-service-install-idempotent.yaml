@@ -98,3 +98,6 @@ leases:
     until: 2026-12-16T21:56:35Z
     released: 2026-12-16T19:56:59Z
     why: published
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261216T223502Z
+    until: 2026-12-17T00:35:36Z
