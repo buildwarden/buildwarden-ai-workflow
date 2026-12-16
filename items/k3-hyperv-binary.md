@@ -450,8 +450,9 @@ Build, fix round after the first review (f1 to f18):
 - Not acted on: f13 (CI accepts any path ending in the driver's file name),
   f15 (prepareBase reads the system's clock), f18 (the tracked doctor
   output's pipe path). f17's other two points stand as built: the fallback
-  text `the service did not answer about the switch ...` and the order of
-  outcomes (a late VM named after the -nat line) are now in the reference.
+  text `the service did not answer about the switch ...`, now in the
+  reference, and the order of outcomes (a late VM is named after the -nat
+  line).
 - The trunk moved during the round (the service's install item): merged in,
   no conflict; nothing under the service's paths is changed by this branch.
 
