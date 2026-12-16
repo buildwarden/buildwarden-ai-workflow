@@ -32,6 +32,11 @@ Convert and move in one step, onto the driver repository's program/componentizat
 - The frozen mark is in buildwarden's AGENTS.md and structure.md, not in the copy's code: a comment in container.go or cmd/warden-pause is under tier 1's bootstrap surface.
 - Native cases are K1's container cases (2026-11-22), with buildwarden's copy at the pin run beside the moved driver for the cases that show behaviour is unchanged.
 - Filed the idea driver-repos-bootstrap-check: BOOT-07's tier-1 check does not follow a driver to its own repository.
+- go.mod's pin reads v0.7.0-dev.6, not a pseudo-version: that development tag points at the pinned commit (848a2027), and go get records the tag. It is the same commit.
+- A dev build sets GOOS=linux and CGO_ENABLED=0 and leaves GOARCH to the environment, as today's code does (the host's by default), where the design's pseudocode writes GOARCH=<host>: no behaviour changes in the move.
+- The moved code's comments that name buildwarden's paths (specs/driver-contract/v1.md, docs/development/bootstrap.md) are unchanged; the driver repository's AGENTS.md says they are buildwarden's, so the moved files differ from the pin only as decision 4 says.
+- The driver's guide adds "Building from source" (the make targets, the dev build's source tree and its error) and "Reporting a defect" (bug_url), and its pseudocode the dev build's source tree: the user-visible and flow changes of decisions 5 and 6 need their reference text (UX-01, FLOW-15).
+- The driver repository's history keeps the move apart: the first commit is the files as they are at the pin, with only the command's import changed, so the review's diff against the pin is the later commits.
 
 ## Merge order
 
