@@ -103,3 +103,7 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-16T19:30:01Z
     note: 'q2 applied: all five conformance pins and parity/driver''s harness at specs 3619a2c, INTERIM moved; GUEST-57 case passes against relay-vm; draft PRs specs#18, buildwarden#187, relay#12; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
+leases:
+  - step: review
+    by: cloud/20261216T192136Z
+    until: 2026-12-16T21:42:45Z
