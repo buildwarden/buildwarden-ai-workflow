@@ -49,3 +49,7 @@ marks:
     by: jeff
     when: 2026-12-16T18:46:25Z
     note: 'Jeff, in the sitting: "Approve program doc"'
+leases:
+  - step: build
+    by: cloud/20261216T185642Z
+    until: 2026-12-16T20:57:04Z
