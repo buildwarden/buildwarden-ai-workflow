@@ -131,6 +131,14 @@ findings:
     by: cloud/20261216T210024Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
+  - id: f10
+    class: note
+    rule: design (decision 51)
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/setup.go:86
+    text: 'Decision 51 says a --nat-prefix given alone is refused with the fix ''pass --host-ip <an address in that prefix>''. The code refuses it only when the default host address lies outside the prefix: ''--nat-prefix 192.168.240.0/24'' alone is accepted. The note''s line on setup repeats the design and does not record the difference.'
+    by: cloud/20261216T210024Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
 marks:
   - step: design
     result: pass
