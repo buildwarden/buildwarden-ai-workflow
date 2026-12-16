@@ -29,5 +29,7 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/extract-qemu
+    after:
+      - buildwarden/buildwarden-driver-qemu
 hosts:
   - macos-qemu

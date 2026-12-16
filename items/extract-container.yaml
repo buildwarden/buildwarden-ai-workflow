@@ -29,6 +29,8 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/extract-container
+    after:
+      - buildwarden/buildwarden-driver-container
 hosts:
   - macos-finch
   - container-any

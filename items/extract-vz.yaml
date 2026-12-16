@@ -29,5 +29,7 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/extract-vz
+    after:
+      - buildwarden/buildwarden-driver-vz
 hosts:
   - macos-vz
