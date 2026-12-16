@@ -19,6 +19,7 @@ work:
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
     branch: feat/program-doc-driver-extraction
+    pr: 25
 triggers:
   - kind: security
     why: the branch changes docs/program/componentization.md (docs/ is a security authority path) and records that the frozen in-tree driver copies get no security fixes until K3b removes them
@@ -49,7 +50,10 @@ marks:
     by: jeff
     when: 2026-12-16T18:46:25Z
     note: 'Jeff, in the sitting: "Approve program doc"'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: 78a0e652ea2c8be519de82021a5f94b08a01011f
     by: cloud/20261216T185642Z
-    until: 2026-12-16T20:57:04Z
+    when: 2026-12-16T19:01:23Z
+    note: 'docs/program/componentization.md amended per design decisions 1-9; draft PR #25; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
