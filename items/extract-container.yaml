@@ -76,6 +76,15 @@ findings:
     found_at:
       buildwarden/buildwarden: fc7e0ceb7e3d798b7dbf86060c85627d1f3f3d24
       buildwarden/buildwarden-driver-container: 309e415bf0345008fd166f077fe73158387f6d90
+  - id: f2
+    class: note
+    rule: UX-01
+    where: buildwarden/buildwarden-driver-container:docs/guide.md:412
+    text: '"The working directory is never looked at, so a repository being built is never compiled" is true only while the driver''s executable is outside that repository. A driver built inside a checkout that declares github.com/buildwarden/buildwarden-driver-container, then run to build that same checkout, compiles and runs its code (its cmd/warden-pause, and its go.mod''s resolution of the relay and executor). That code is the code the driver was built from, so no new trust is given. The design''s security note uses the same words. buildwarden''s configuration.md keeps the equivalent caution for warden: keep warden outside the repository it builds. The driver''s guide has no such caution. Suggested: word it as the design''s lookup rule (the tree is found from the executable only), and add the matching caution for the driver.'
+    by: cloud/20261216T192136Z
+    found_at:
+      buildwarden/buildwarden: fc7e0ceb7e3d798b7dbf86060c85627d1f3f3d24
+      buildwarden/buildwarden-driver-container: 309e415bf0345008fd166f077fe73158387f6d90
 marks:
   - step: design
     result: pass
