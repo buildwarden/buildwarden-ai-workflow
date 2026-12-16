@@ -64,6 +64,7 @@ His answers to the design's sixteen questions, 2026-12-16:
   Q12 the service's own-NAT branch and setup's create branch are recorded unknowns this round; Q14 he restarts windows-desktop before the first attended pass.
 - 2026-12-16, Q8 (security paths): "Init and build scripts" — triggers.security gains the relay disk recipe's init and build scripts, not its inputs lock.
 - 2026-12-16, f27 (what comments and test text say): "Reword going forward" — the comments, test names and test text f27 names state only what the code now does; what is already pushed is left as it is, with no history rewritten.
+- 2026-12-16, f12 (an answer that does not decode): "Have ask make the four calls itself" — the driver's ask encodes, writes, reads the line and decodes with the protocol package's exported functions instead of calling the client's RoundTrip, so an answer that does not decode gets the reinstall fix of the ensure table; nothing under internal/service/ changes. This changes decision 33's "made of Dial and RoundTrip" and keeps its reason. The other options shown to him were changing the client and leaving one fix for both cases.
 
 ## Decided without Jeff
 
