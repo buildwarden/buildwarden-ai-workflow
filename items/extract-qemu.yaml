@@ -124,3 +124,7 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-16T23:22:52Z
     note: 'f1: Windows qemu builds fail at reap''s state_file (procs_other errors); f2: GOLANGCI_LINT override decision 12 does not name; notes f3-f5'
+leases:
+  - step: build
+    by: cloud/20261216T192136Z
+    until: 2026-12-17T01:23:07Z
