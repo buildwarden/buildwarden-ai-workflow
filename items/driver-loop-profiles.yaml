@@ -106,3 +106,7 @@ marks:
     by: cloud/20261216T185642Z
     when: 2026-12-16T19:07:03Z
     note: 'full pass at the five heads: one note (f1 scaffold AGENTS.md still names buildwarden''s removed loop-contract.md beside LOOP.md; pre-existing, left to the extractions)'
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261216T191002Z
+    until: 2026-12-16T21:10:44Z
