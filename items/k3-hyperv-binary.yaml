@@ -195,6 +195,14 @@ findings:
     by: cloud/20261216T210024Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
+  - id: f18
+    class: note
+    rule: design (doctor)
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/testdata/describe.json:1
+    text: 'The tracked doctor output in the tests writes the pipe as //./pipe/...: the test''s path normalization changes the text a user sees (\\.\pipe\...).'
+    by: cloud/20261216T210024Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
 marks:
   - step: design
     result: pass
