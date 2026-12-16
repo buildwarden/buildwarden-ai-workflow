@@ -56,6 +56,14 @@ findings:
     by: cloud/20261216T185642Z
     found_at:
       buildwarden/buildwarden-ai-workflow: 78a0e652ea2c8be519de82021a5f94b08a01011f
+  - id: f3
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-ai-workflow:docs/program/componentization.md:552
+    text: 'Formatting: the reflowed Cross-driver impact paragraph leaves one prose line of about 100 characters (''touched the same way: its build runs through ... it becomes a binary that'') where the rest of the paragraph and the file''s prose wrap at 80.'
+    by: cloud/20261216T185642Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 78a0e652ea2c8be519de82021a5f94b08a01011f
 marks:
   - step: design
     result: pass
