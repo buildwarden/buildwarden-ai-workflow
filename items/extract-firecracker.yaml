@@ -31,3 +31,7 @@ work:
     branch: feat/extract-firecracker
 hosts:
   - linux-kvm
+leases:
+  - step: design
+    by: cloud/20261216T185642Z
+    until: 2026-12-16T21:13:53Z
