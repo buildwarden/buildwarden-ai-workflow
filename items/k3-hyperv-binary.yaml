@@ -350,3 +350,7 @@ marks:
     by: cloud/20261216T210024Z
     when: 2026-12-16T23:01:48Z
     note: 'second review at 255a6fd8 (delta from 6ad26d50): closures f1-f9 hold; 2 fix findings (f19, f27), 7 notes (f20-f26); reviewer ran make test, make lint, GOOS=windows make lint and 16 mutations (15 caught, f22 survived) in a copy; nothing run on Windows or in PowerShell'
+leases:
+  - step: build
+    by: cloud/20261216T210024Z
+    until: 2026-12-17T01:01:52Z
