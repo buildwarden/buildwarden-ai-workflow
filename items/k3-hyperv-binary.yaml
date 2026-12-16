@@ -271,6 +271,14 @@ findings:
     by: cloud/20261216T210024Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 255a6fd89e57e3e642a6c0035cd57fd880021455
+  - id: f23
+    class: note
+    rule: UX-01; design (decision 110)
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/docs_test.go:74
+    text: 'TestMessagesAreInTheReference compares only the text before a message''s first value and skips any under 12 characters, so messages that begin with a value (''the NAT %s ...'', ''the VM %s ...'', ''the cache %s was kept'') are not looked for, and several others match on a generic lead (''--nat-prefix'', ''the relay boot disk''); it never compares a fix. The note says the first, not the second. In the reference the row for ''<the service''s message>; the switch warden-<id> may remain'' gives only the event-log fix, while the timeout answer prints another (removal.go:437-441: clean or the direct command, then restart the service if it repeats). AGENTS.md:50-53 says what module-check.sh holds and leaves out that it also refuses any other module the service''s packages depend on.'
+    by: cloud/20261216T210024Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 255a6fd89e57e3e642a6c0035cd57fd880021455
 marks:
   - step: design
     result: pass
