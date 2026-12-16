@@ -75,6 +75,11 @@ findings:
     found_at:
       buildwarden/buildwarden: d24388791f2012a40b7d9acce39006a38d314ccd
       buildwarden/buildwarden-driver-qemu: 6f70c3592b8031081c08c4e295175f61185137ef
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden: d24388791f2012a40b7d9acce39006a38d314ccd
+      buildwarden/buildwarden-driver-qemu: 4aa7676b511d6344c31a2ccfeb0541c87c66026a
+    closed_by: cloud/20261216T192136Z
   - id: f3
     class: note
     rule: 'design (decision 8: what reap could not look at is exit 1)'
