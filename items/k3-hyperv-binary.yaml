@@ -147,6 +147,14 @@ findings:
     by: cloud/20261216T210024Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
+  - id: f12
+    class: note
+    rule: design (ensure table)
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/ensure.go:1
+    text: 'The ensure table''s row ''an answer that does not decode: the reinstall fix'' has no code path of its own: a decode failure takes the generic error. No line in the note.'
+    by: cloud/20261216T210024Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 6ad26d5065912b7d6bd655e5d72d714bf465b29c
 marks:
   - step: design
     result: pass
