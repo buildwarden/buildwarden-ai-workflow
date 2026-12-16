@@ -399,8 +399,8 @@ Build, fix round after the first review (f1 to f18):
   environment, because the driver's own test holds one read of the
   environment (the refresh's child). What still enters a script's text is
   what the design lists: names from a build ID, a network name, switch Ids,
-  setup's prefix and address. The real runner is tested with the five quote
-  characters on windows-2025 in CI; the Hyper-V scripts that use it run
+  setup's prefix and address. The real runner is tested with values with
+  quotes, punctuation, newlines and non-ASCII text on windows-2025 in CI; the Hyper-V scripts that use it run
   first in the native round.
 - A failed host read is a failure (f2), wider than the four reads the
   finding names: also a VM's state, the removal and the turning off of one
@@ -456,6 +456,36 @@ Build, fix round after the first review (f1 to f18):
   line).
 - The trunk moved during the round (the service's install item): merged in,
   no conflict; nothing under the service's paths is changed by this branch.
+
+Build, fix round after the second review (f19, and notes f21 to f25):
+
+- The setup commands in two fixes (f19). The design gives no text for the
+  fix of a NAT that overlaps the build link or of a NAT prefix with no free
+  address. Built: both name `warden setup --driver hyperv --network <name>
+  --nat-prefix <prefix> --host-ip <an address in that prefix>` and the key
+  to set, and, when the host has a NAT, its removal first (setup refuses a
+  host that has another NAT, or the same one on another prefix). A test
+  runs setup's checks of its arguments on every setup command the driver's
+  source and `docs/driver.md` name.
+- clean's final fix (f24) leaves out each build's step that is `warden
+  clean` and nothing else, and ends by naming clean once. The design's fix
+  for a `warden-<id>-nat` left behind, which ends `then run warden clean
+  --driver hyperv`, stays whole on the build's own line. Not changed: the
+  fix of a build found by its VMs alone whose switch stayed still begins
+  `run warden clean --driver hyperv, or ...`; that text is decision 64's.
+- setup (f25): a `--nat-prefix` given without `--host-ip` now gets `was
+  given without --host-ip` whatever the prefix; before, a prefix that did
+  not hold the default address got `--host-ip 192.168.240.1 is not inside`.
+- The reference (f23) has the fix of a `teardown_network` the service
+  answered with `timeout`; a test holds it and the two fixes of f19 against
+  the driver's text. The test of a lock directory that cannot be listed
+  (f22) requires that reason outside Windows.
+- Left as it is, for Jeff (f21): the design does not say what the readers
+  of a VM's state do when the state cannot be read. Today the build VM's
+  watcher reads on, with no count and no line; the prepare's watcher ends
+  the prepare on the first failed read; the prepare VM's removal prints
+  `is still on the host` for a read-back that failed. f20 and f26 are not
+  acted on.
 
 ## Not built yet
 
