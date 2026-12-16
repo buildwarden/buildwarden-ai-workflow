@@ -8,3 +8,7 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/integration-relay-image-125
+leases:
+  - step: build
+    by: cloud/20261216T192136Z
+    until: 2026-12-17T00:43:53Z
