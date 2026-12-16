@@ -66,3 +66,7 @@ marks:
     by: jeff
     when: 2026-12-16T18:36:30Z
     note: 'Jeff, in the sitting: "Yes, that''s the design"'
+leases:
+  - step: build
+    by: cloud/20261216T185642Z
+    until: 2026-12-16T20:56:57Z
