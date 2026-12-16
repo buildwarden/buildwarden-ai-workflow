@@ -36,6 +36,7 @@ Convert and move in one step, onto the driver repository's program/componentizat
 - The profile is unchanged: its check (`qemu-system-aarch64 --version`), hosts and paths fit.
 - `run` makes the work directory in the root its state file records (the request's `tmpdir`, or the system's, made absolute), so that the path in QEMU's command line starts with what `reap` looks for.
 - `docs/driver.md` also gains "Cleaning up": what `warden clean --driver qemu` now reaps and its lines, which the book never had to say.
+- On a system the driver does not look processes up on (Windows), `run` saves the state file with `tmp_root` and no `run`, so builds run as with the linked copy; reap of such a build is exit 1 at the QEMU listing, decision 8's error (review f1).
 
 ## Merge order
 
