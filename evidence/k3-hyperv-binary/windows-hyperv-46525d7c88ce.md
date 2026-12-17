@@ -131,3 +131,51 @@ SHA-256 of dist\ (no binary of another branch, clone or release used):
     \relay-boot.source	41	2026-12-14T17:38:01.6546821Z
     \relay-boot.vhdx	119537664	2026-12-14T17:38:01.6536808Z
     \relay-boot.vhdx.prev	119537664	2026-12-14T17:38:01.5624707Z
+
+### 5. The service (Jeff, elevated; then session)
+
+First attended install (decision 118), from this round's build:
+
+    elevated: True
+    head: 46525d7c88ce9ca27a4815fb78590e768fd7ffe7
+    dist sha256: CB7CED635C4BA7713E3DF0D080F1D34C9CB518C40D13923503014E983C769CB8
+    > C:\Users\jeff\AppData\Local\Temp\claude\651878dc4f021751\813ed0f8-62ab-4d79-a25c-898c8ace4f4a\scratchpad\awf\.scratch\buildwarden\buildwarden-driver-hyperv\k3-hyperv-binary\dist\warden-hyperv-service.exe install
+    Installed BuildWardenHyperVService (LocalSystem, automatic start).
+      file: C:\Program Files\BuildWarden\warden-hyperv-service.exe
+      sha256: cb7ced635c4ba7713e3df0d080f1d34c9cb518c40d13923503014e983c769cb8
+      pipe: \\.\pipe\buildwarden-hyperv-service (protocol 3)
+    exit=0  (714 ms)
+    installed sha256: CB7CED635C4BA7713E3DF0D080F1D34C9CB518C40D13923503014E983C769CB8
+    [SC] QueryServiceConfig SUCCESS
+    SERVICE_NAME: BuildWardenHyperVService
+            TYPE               : 10  WIN32_OWN_PROCESS
+            START_TYPE         : 2   AUTO_START
+            ERROR_CONTROL      : 1   NORMAL
+            BINARY_PATH_NAME   : "C:\Program Files\BuildWarden\warden-hyperv-service.exe" run
+            LOAD_ORDER_GROUP   :
+            TAG                : 0
+            DISPLAY_NAME       : BuildWarden Hyper-V network service
+            DEPENDENCIES       :
+            SERVICE_START_NAME : LocalSystem
+    Name                      Status StartType
+    BuildWardenHyperVService Running Automatic
+
+Installed at head 46525d7c88ce9ca27a4815fb78590e768fd7ffe7, installed file sha256
+cb7ced635c4ba7713e3df0d080f1d34c9cb518c40d13923503014e983c769cb8 (decision 116's record).
+Session, non-elevated:
+
+    dist\warden-hyperv-service.exe request ping    exit 0
+    {"version":3,"ok":true,"service_version":"dev"}
+
+### 6. make test-live (session)
+
+    make test-live    exit 0, 4.9 s
+    (verbose rerun) TestLiveDefaultImageResolves PASS: go.microsoft.com fwlink 2293215 ->
+      26100.1742...serverdatacentereval_en-us.vhdx, 11686379520 bytes, Last-Modified 2024-10-16
+
+### 8. The session's config file (decision 117)
+
+`k3/session.toml` in the session's scratch directory:
+
+    [driver.hyperv]
+    network = "warden-dev"
