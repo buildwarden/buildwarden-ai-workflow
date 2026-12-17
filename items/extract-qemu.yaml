@@ -150,3 +150,7 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-16T23:31:16Z
     note: 'delta: f1 (Windows state file with no run) and f2 (lint override removed) fixed; notes f3-f5 stay'
+leases:
+  - step: validate/macos-qemu
+    by: host:macos-qemu/macbook.20261217T124005Z
+    until: 2026-12-18T08:42:12Z
