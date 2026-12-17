@@ -10,3 +10,7 @@ work:
     branch: feat/hyperv-service-fewer-starts
 hosts:
   - windows-hyperv
+leases:
+  - step: build
+    by: cloud/20261217T230730Z
+    until: 2026-12-18T01:07:32Z
