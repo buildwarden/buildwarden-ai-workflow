@@ -71,3 +71,56 @@ as far as its count-and-remove rule (HVS-25) allows.
     host proves it.
   - The service's own-NAT branch cannot be proven on windows-desktop while
     warden-dev-nat exists (k3-hyperv-binary, decision 120).
+- From the build (2026-12-17), each the builder's and none in the brief:
+  - Starts per path, before to after. `ensure_network`: NAT there, build
+    switch created 10 to 3; build switch there already 8 to 2 (the second
+    read is kept although nothing changed: HVS-20 reads the answer "again");
+    the service's NAT made 12 to 6 (each of the four creating calls its own
+    start); a refusal 1-5 to 1. `teardown_network`: removed 3 to 2; in use 2
+    to 2; absent or refused 1 to 1. Rollback: each removal with its read 2 to
+    1; a thing whose creating call failed stays one read.
+  - `teardown_network` is two starts, not one: the read of the name, judged
+    in Go, then one script that counts, removes by Id and reads the host's
+    switches again (HVS-25's "same host call that counted", "read again").
+    One start would move the judging of the name, the type and the count of
+    switches into the script.
+  - The read script prints every switch of the host with how the host
+    matched its name (build, NAT, neither); Go picks the build switch by Id
+    from that for the answer, so one constant script serves both reads with
+    the same two values (BWHVS_BUILD, BWHVS_NAT) and no Id is passed.
+  - A script names its step before an error (`STEP=`), so `host_failed`
+    says `read the switches`, `read the NATs` or `read the host addresses of
+    <NAT>`; a read stopped at the limit can only say `read the network`.
+    The old step texts `read the switch <name>` and `count the build
+    switches` no longer occur in `ensure_network`'s reads.
+  - The new and changed calls refuse a script's output unless every line is
+    one that script prints and well formed; the three unchanged calls
+    (SwitchesNamed, NATs, CreateSwitch) parse as before.
+  - A failure of the address lookup now fails the read even when the NAT's
+    switch would have been refused as ambiguous or of the wrong type: the
+    lookup runs for every switch of the NAT's name inside the one script.
+  - `tools/native/service-timing.ps1` is new, for the round; it was written
+    without a Windows host and has not been run.
+
+## The native round (attended, windows-desktop)
+
+At the pushed head, after `make test` and `make build`:
+
+1. Record the host's switches, NATs and the service's state.
+2. Jeff, elevated: `dist\warden-hyperv-service.exe uninstall`, then
+   `dist\warden-hyperv-service.exe install`.
+3. The session, not elevated: `powershell -NoProfile -ExecutionPolicy Bypass
+   -File tools\native\service-timing.ps1 -Network warden-dev` (the host's NAT
+   is the durable network's). Record its whole output: each response, and
+   event 10's "took" for the one `ensure_network`, the one
+   `teardown_network` and the two requests sent at once.
+4. Compare with `evidence/k3-hyperv-binary/windows-hyperv-46525d7c88ce.md`:
+   `ensure_network` 24.6 s, `teardown_network` 8.0 s, the second of two at
+   once 48.8 s. Every request answers ok, each `ensure_network` answers with
+   the durable NAT's prefix and host address, and no `warden-<id>` switch of
+   the run remains.
+5. Jeff, elevated: uninstall (and reinstall what the machine had, if it had
+   one); compare with step 1.
+
+The service's own-NAT path (six starts) cannot be run on this host while
+warden-dev-nat exists.
