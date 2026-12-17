@@ -192,6 +192,10 @@ with the linked driver. The differences:
 - A defect of the driver reports the driver repository's issue URL.
 - `warden clean --driver firecracker` now also reaps each dead build's leftovers through the
   driver, counted in its total, with clean's lines (decision 15).
+- `warden image list` prints the same lines, firecracker's first: `warden` lists each
+  driver binary's images before the linked drivers', so firecracker's line moves ahead of
+  qemu's while a linked driver has a cached image, until every driver is a binary (Jeff's
+  answer to q2; `warden` is not changed).
 - A prepared image's layer says `prepared by warden dev` for a source build, as today.
 - The driver repository's make targets: `build`, `assets`, `test`, `lint`,
   `driver-conformance`, `clean`.
@@ -199,8 +203,8 @@ with the linked driver. The differences:
   docs.
 
 Unchanged: every flag and config key (`--slots` is still firecracker's only flag), exit
-codes, the lines of setup, doctor (but its final `ok`), image prepare, image list and image
-verify, the build's output and ledger, and every command with a `warden` that finds no
+codes, the lines of setup, doctor (but its final `ok`), image prepare, image list (but their
+order) and image verify, the build's output and ledger, and every command with a `warden` that finds no
 driver binary.
 
 ## Defaults and fallbacks
