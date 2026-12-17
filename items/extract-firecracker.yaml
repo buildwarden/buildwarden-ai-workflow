@@ -91,6 +91,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 96efa4568b53746a4dc29a4004441fcd3d3232e1
       buildwarden/buildwarden-driver-firecracker: 7e04859b810aaa84719e5058ff071d508b3df8fe
+  - id: f4
+    class: note
+    rule: Review
+    where: buildwarden/buildwarden-driver-firecracker:internal/firecracker/doctor.go:23
+    text: 'Dead code: in the internal package, RunSetup (doctor.go:23) and Doctor (doctor.go:46) have no caller: they were warden''s entry points for the linked driver, and the binary calls runSetup and doctor through setupWith and doctorWith. This change split RunSetup into a wrapper nothing calls. Decision 4 keeps the copy close to the pin, so this is a note; the unused linter is disabled in .golangci.yml, so nothing reports it.'
+    by: cloud/20261216T192136Z
+    found_at:
+      buildwarden/buildwarden: 96efa4568b53746a4dc29a4004441fcd3d3232e1
+      buildwarden/buildwarden-driver-firecracker: 7e04859b810aaa84719e5058ff071d508b3df8fe
 marks:
   - step: design
     result: pass
