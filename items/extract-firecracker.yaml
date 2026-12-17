@@ -144,3 +144,7 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-17T00:02:39Z
     note: 'f1: no test of requestOf (decision 6); f2: no test of reap''s exit 1 on an unkillable or lingering process (decision 8); notes f3-f5'
+leases:
+  - step: build
+    by: cloud/20261216T192136Z
+    until: 2026-12-17T02:03:05Z
