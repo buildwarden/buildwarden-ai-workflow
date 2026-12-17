@@ -1,4 +1,11 @@
 item: suite-claim-token-relay-vm
 title: The driver suite's lifecycle tier sends a 16-character claim token (conformance/driver/lifecycle.go newID()+newID()) that tools/relay-vm's init refuses (it requires 64 lowercase hex digits) while the contract gives the token no format, so no driver booting that relay VM, firecracker first, can pass the lifecycle tier
-priority: 54
+kind: scoped
+priority: 3
 blocks: extract-firecracker
+brief:
+  problem: The driver suite's lifecycle tier sends a 16-character claim token (conformance/driver/lifecycle.go, newID()+newID()), but tools/relay-vm's init accepts only 64 lowercase hex digits, and driver-contract gives claim_token no format; so every driver that boots the relay VM fails the lifecycle tier (firecracker on linux-kvm, qemu on macos-qemu), while warden passes because driver.RandomToken makes 64 hex digits.
+work:
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/suite-claim-token-relay-vm
