@@ -29,6 +29,14 @@ findings:
     by: cloud/20261217T230730Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 934c6303490126ec42b7ab734b3ba7ec43474c4b
+  - id: f2
+    class: fix
+    rule: What goes to Jeff
+    where: buildwarden/buildwarden-driver-hyperv:specs/hyperv-service/v3.md:438
+    text: 'The branch adds 32 lines to specs/hyperv-service/v3.md (438-469, in the informative section ''How a value reaches the host''): the number of starts of each path, what the read script prints, and the texts of host_failed''s <the step>. A change to a file under a specification path is Jeff''s (point 1); the brief has the specification among what is unchanged and does not ask for this text, no question was asked, and the note''s ''Decided without Jeff'' has no line for it (only the commit message says it). Trigger: the diff of that file. No HVS-n line is touched. The fix is the question to Jeff, not the code: may the specification''s informative section carry the start counts and the step texts, or do they belong only in docs/service.md; then a line in the note with his answer.'
+    by: cloud/20261217T230730Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 934c6303490126ec42b7ab734b3ba7ec43474c4b
 marks:
   - step: build
     result: pass
