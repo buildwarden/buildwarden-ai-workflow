@@ -441,4 +441,4 @@ marks:
 leases:
   - step: validate/windows-hyperv
     by: host:windows-hyperv/windows-desktop.attended-20261216T233317Z
-    until: 2026-12-17T19:33:53Z
+    until: 2026-12-18T16:35:02Z
