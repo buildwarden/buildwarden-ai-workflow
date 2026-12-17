@@ -53,6 +53,14 @@ findings:
     by: cloud/20261217T230730Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 934c6303490126ec42b7ab734b3ba7ec43474c4b
+  - id: f5
+    class: note
+    rule: HVS-20
+    where: buildwarden/buildwarden-driver-hyperv:internal/service/powershell.go:102
+    text: 'The note says a failed address lookup now fails the read where the NAT''s switch would have been refused as ambiguous or of the wrong type. The one read does more than that line says: a failure of the NAT read or of the address lookup answers host_failed before any judging, so it also comes in place of the build switch''s ambiguous_name and switch_wrong_type, the case-differing name, too_many_networks and ''the NAT has no IPv4 prefix''; and the lookup now runs for every switch of the NAT''s name also when no such NAT exists, where the trunk made no lookup (''the durable network has no NAT'', ''the host already has the NAT'', the switch without its NAT). By reading the trunk''s order of calls against scriptReadNetwork; not run. No normative text is broken: nothing is changed before the answer, and on a host whose reads succeed the refusals and their order are the trunk''s. Not one of ''What goes to Jeff'', so no question; the note''s line should say the whole of it.'
+    by: cloud/20261217T230730Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 934c6303490126ec42b7ab734b3ba7ec43474c4b
 marks:
   - step: build
     result: pass
