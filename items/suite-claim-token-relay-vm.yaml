@@ -48,3 +48,7 @@ marks:
     by: jeff
     when: 2026-12-17T21:53:57Z
     note: Jeff approved the design (seam, surface, security)
+leases:
+  - step: build
+    by: cloud/20261216T192136Z
+    until: 2026-12-17T23:54:29Z
