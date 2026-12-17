@@ -79,6 +79,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 43a8ad4aa175141d3089554270b2f48e124ba04d
       buildwarden/buildwarden-driver-vz: ca59fa4ce5a0e7e8beb02a4c8520d6e8cf8ea601
+  - id: f4
+    class: note
+    rule: design
+    where: buildwarden/buildwarden:docs/book/src/guide/drivers.md:344
+    text: 'Decision 12 says the moved sections keep their headings, each body one pointer paragraph; drivers.md keeps ''VZ Driver'' but drops its four subsections (Requirements, First-Time Setup, Examples, Network Architecture), with no line in the note. In-book links are retargeted and the book check passes, but mdBook numbers repeated headings in order, so the later sections'' anchors shift: Hyper-V''s Requirements and Examples go from #requirements-3/#examples-3 to -2, and Firecracker''s from -4 to -3, so an outside link to the old anchors now lands on the wrong driver or nowhere, as does one to #first-time-setup or #network-architecture.'
+    by: cloud/20261216T192136Z
+    found_at:
+      buildwarden/buildwarden: 43a8ad4aa175141d3089554270b2f48e124ba04d
+      buildwarden/buildwarden-driver-vz: ca59fa4ce5a0e7e8beb02a4c8520d6e8cf8ea601
 marks:
   - step: design
     result: pass
