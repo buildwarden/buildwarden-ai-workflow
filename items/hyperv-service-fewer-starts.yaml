@@ -61,6 +61,14 @@ findings:
     by: cloud/20261217T230730Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 934c6303490126ec42b7ab734b3ba7ec43474c4b
+  - id: f6
+    class: note
+    rule: UX-01
+    where: buildwarden/buildwarden-driver-hyperv:docs/service.md:289
+    text: 'Three statements differ from the calls starts_test.go pins. (1) docs/service.md:289-290 and specs/hyperv-service/v3.md:453-454: teardown_network ''is one [start] when the switch is absent or refused'', but the in_use refusal is two (the read of the name, then the count), as the note says. (2) docs/service.md:290-291: a failed request ''adds one start for each thing it removes'' leaves out the one read of a thing whose creating call failed; the specification''s rollback line has it. (3) docs/service.md:294-296: ''When the host cannot be read, the host_failed message says which read failed'', with four texts, is ensure_network''s read only; teardown_network''s read answers ''read the switch <name>''. By reading the documents against operations.go and TestHostCallsOfEachPath.'
+    by: cloud/20261217T230730Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 934c6303490126ec42b7ab734b3ba7ec43474c4b
 marks:
   - step: build
     result: pass
