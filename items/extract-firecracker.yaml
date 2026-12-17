@@ -100,6 +100,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 96efa4568b53746a4dc29a4004441fcd3d3232e1
       buildwarden/buildwarden-driver-firecracker: 7e04859b810aaa84719e5058ff071d508b3df8fe
+  - id: f5
+    class: note
+    rule: Review
+    where: buildwarden/buildwarden-driver-firecracker:tools/firecracker-vm/build-initramfs.sh:64
+    text: The copied script says its udhcpc lease script is kept identical to tools/build-vm/build-initramfs.sh and that a tier-0 test checks it; that test is in buildwarden and checks buildwarden's copy, so in this repository nothing does, and the claim is now false here. Copied unchanged per decision 4; the next change to the lease script should say where the check lives, or add one.
+    by: cloud/20261216T192136Z
+    found_at:
+      buildwarden/buildwarden: 96efa4568b53746a4dc29a4004441fcd3d3232e1
+      buildwarden/buildwarden-driver-firecracker: 7e04859b810aaa84719e5058ff071d508b3df8fe
 marks:
   - step: design
     result: pass
