@@ -28,3 +28,7 @@ marks:
     by: cloud/20261217T230730Z
     when: 2026-12-17T23:24:08Z
     note: 'head 934c6303 on feat/hyperv-service-fewer-starts (PR #5, draft); CI 6/6 green at that head, checked by API; ensure_network 10 -> 3 starts on the common path, teardown_network 3 -> 2; nothing run in PowerShell or on Windows: the script texts and tools/native/service-timing.ps1 have never been executed; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261217T230730Z
+    until: 2026-12-18T01:24:15Z
