@@ -168,3 +168,6 @@ leases:
       buildwarden/buildwarden: d24388791f2012a40b7d9acce39006a38d314ccd
       buildwarden/buildwarden-driver-qemu: 4aa7676b511d6344c31a2ccfeb0541c87c66026a
     why: macos-qemu fail is the suite's claim token (16 chars) vs the relay VM's 64-hex check; filed suite-claim-token-relay-vm-qemu, which blocks it
+  - step: build
+    by: cloud/20261217T222710Z
+    until: 2026-12-18T00:27:56Z
