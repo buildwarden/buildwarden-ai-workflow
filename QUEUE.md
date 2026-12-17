@@ -6,18 +6,17 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 | Item | Priority | State | Owed |
 |---|---|---|---|
-| integration-relay-image-125 | 1 | working |  |
 | program-land | 2 | held |  |
-| build-link-container | 3 | unknown | see Notes |
-| build-link-firecracker | 3 | unknown | see Notes |
+| build-link-container | 3 | queued | design (cloud, waits for extract-container) |
+| build-link-firecracker | 3 | queued | design (cloud, waits for extract-firecracker) |
 | build-link-hyperv | 3 | queued | design (cloud, waits for k3-hyperv-binary) |
-| build-link-qemu | 3 | unknown | see Notes |
-| build-link-vz | 3 | unknown | see Notes |
-| extract-container | 3 | unknown | see Notes |
-| extract-firecracker | 3 | unknown | see Notes |
-| extract-qemu | 3 | unknown | see Notes |
-| extract-vz | 3 | unknown | see Notes |
-| k3-hyperv-binary | 3 | needs-host | validate/windows-hyperv (host:windows-hyperv) |
+| build-link-qemu | 3 | queued | design (cloud, waits for extract-qemu) |
+| build-link-vz | 3 | queued | design (cloud, waits for extract-vz) |
+| extract-container | 3 | needs-host | validate/macos-finch (host:macos-finch) |
+| extract-firecracker | 3 | needs-jeff | build (cloud, waits for q2) |
+| extract-qemu | 3 | needs-host | validate/macos-qemu (host:macos-qemu) |
+| extract-vz | 3 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
+| k3-hyperv-binary | 3 | needs-host | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261216T233317Z) |
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
@@ -62,8 +61,18 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | kit-lookups-outside-warden-tree | 51 | idea |  |
 | driver-repos-bootstrap-check | 52 | idea |  |
 | wf-failed-commit-leaves-state-write | 53 | idea |  |
+| suite-claim-token-relay-vm | 54 | idea |  |
 
-21 items have merged (`items/done/`).
+22 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- extract-firecracker: q2 (blocks build): 1. Should the changed order of warden image list, firecracker's line now printed before the linked drivers', be accepted as a listed difference of the design, or be fixed in warden? The design (What a user sees, and Tests case 5) says image list's lines are unchanged and the binary differs from the linked copy only as listed. linux-kvm found (evidence/extract-firecracker/linux-kvm-c43614a83db1.md, case 5) that image list prints the same lines in another order: runImageList (cmd/warden/image.go at the pin, unchanged by this item) prints each driver binary's images first and the linked drivers' after, so firecracker moves ahead of qemu; it shows only when a linked driver has a cached image, and goes away once every driver is a binary. Keeping today's order needs warden changed, which is in buildwarden at the kit pin: a kit change the brief puts out of scope, so its own item, then this item's pin moved to it. The rest of the build does not depend on the answer; the item waits anyway on the idea suite-claim-token-relay-vm (the suite's claim token is refused by the relay VM's init, so the lifecycle tier cannot pass at this pin).
+- extract-vz: design-review: the final design review, for security (the entitled binary is built and signed in the driver repository from its own entitlements.plist; reap kills processes named by a state file; Makefile, go.mod, CI on security paths), surface (a new repository's warden-driver-vz and its make targets; driver list shows the driver beside warden; book VZ sections become pointers), departure (describe's bug_url becomes the driver repository's issues, following extract-container q1, against the brief's no change of behaviour)
+
+## Needs Jeff, 3: to scope now, to unblock work
+
+- suite-claim-token-relay-vm: an idea that blocks extract-firecracker, to scope: The driver suite's lifecycle tier sends a 16-character claim token (conformance/driver/lifecycle.go newID()+newID()) that tools/relay-vm's init refuses (it requires 64 lowercase hex digits) while the contract gives the token no format, so no driver booting that relay VM, firecracker first, can pass the lifecycle tier
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -115,12 +124,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 ## Notes
 
+- the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
+- the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- item build-link-container: no clone of buildwarden/buildwarden-driver-container: run git clone https://github.com/buildwarden/buildwarden-driver-container.git .dev/checkouts/buildwarden/buildwarden-driver-container
-- item build-link-firecracker: no clone of buildwarden/buildwarden-driver-firecracker: run git clone https://github.com/buildwarden/buildwarden-driver-firecracker.git .dev/checkouts/buildwarden/buildwarden-driver-firecracker
-- item build-link-qemu: no clone of buildwarden/buildwarden-driver-qemu: run git clone https://github.com/buildwarden/buildwarden-driver-qemu.git .dev/checkouts/buildwarden/buildwarden-driver-qemu
-- item build-link-vz: no clone of buildwarden/buildwarden-driver-vz: run git clone https://github.com/buildwarden/buildwarden-driver-vz.git .dev/checkouts/buildwarden/buildwarden-driver-vz
-- item extract-container: no clone of buildwarden/buildwarden-driver-container: run git clone https://github.com/buildwarden/buildwarden-driver-container.git .dev/checkouts/buildwarden/buildwarden-driver-container
-- item extract-firecracker: no clone of buildwarden/buildwarden-driver-firecracker: run git clone https://github.com/buildwarden/buildwarden-driver-firecracker.git .dev/checkouts/buildwarden/buildwarden-driver-firecracker
-- item extract-qemu: no clone of buildwarden/buildwarden-driver-qemu: run git clone https://github.com/buildwarden/buildwarden-driver-qemu.git .dev/checkouts/buildwarden/buildwarden-driver-qemu
-- item extract-vz: no clone of buildwarden/buildwarden-driver-vz: run git clone https://github.com/buildwarden/buildwarden-driver-vz.git .dev/checkouts/buildwarden/buildwarden-driver-vz
+- the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
+- the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
