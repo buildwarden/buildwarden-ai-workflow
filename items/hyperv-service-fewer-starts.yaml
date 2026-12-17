@@ -69,6 +69,14 @@ findings:
     by: cloud/20261217T230730Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 934c6303490126ec42b7ab734b3ba7ec43474c4b
+  - id: f7
+    class: note
+    rule: 'Review: completeness'
+    where: buildwarden/buildwarden-driver-hyperv:internal/service/operations.go:494
+    text: 'Rewritten code with no test that fails without it; each mutation run in a scratch copy with go test ./internal/service/ still passing. (1) teardown, operations.go:494-503: answering ''removed'' whenever the removal reported no error although the read after it still shows the switch (HVS-25''s ''still there is host_failed with not_removed''); the fake cannot leave a switch without setting Failed. (2) unmakeNAT, operations.go:418: treating the NAT as gone whenever RemoveNAT was called although the read in the same call still shows it; fail[RemoveNAT] is used by no test. (3) PowerShell.RemoveNAT, powershell.go:607-609: dropping its check of the FAILED line; RemoveSwitch and RemoveSwitchIfFree have the cases. (4) teardown''s checked() on the read of the name, operations.go:466: same on the trunk. What a script does inside PowerShell (name matching, which switches get an address lookup, the adapter count''s Id comparison, selecting by Id) is pinned by substring and order checks only, so only the host proves it.'
+    by: cloud/20261217T230730Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 934c6303490126ec42b7ab734b3ba7ec43474c4b
 marks:
   - step: build
     result: pass
