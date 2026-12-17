@@ -21,6 +21,7 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/suite-claim-token-relay-vm
+    pr: 193
 triggers:
   - kind: seam
     why: changes specs/driver-contract/v1.md and v1.schema.json (DRV-85, $defs/claim-token) and the suite under conformance/driver/
@@ -48,7 +49,10 @@ marks:
     by: jeff
     when: 2026-12-17T21:53:57Z
     note: Jeff approved the design (seam, surface, security)
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 4881f28c52667c414f299d5eb1190b148898367f
     by: cloud/20261216T192136Z
-    until: 2026-12-17T23:54:29Z
+    when: 2026-12-17T21:59:50Z
+    note: DRV-85 and $defs/claim-token in driver-contract v1 (all three schema copies); suite token from 32 crypto/rand bytes; schema, suite and RandomToken tests
