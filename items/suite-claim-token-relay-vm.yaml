@@ -63,3 +63,7 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-17T22:02:45Z
     note: 'full pass, no findings: DRV-85, the schema copies, the suite''s token and their tests as designed'
+leases:
+  - step: publish
+    by: cloud/20261216T192136Z
+    until: 2026-12-18T00:20:22Z
