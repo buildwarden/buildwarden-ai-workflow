@@ -56,7 +56,10 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-17T21:59:50Z
     note: DRV-85 and $defs/claim-token in driver-contract v1 (all three schema copies); suite token from 32 crypto/rand bytes; schema, suite and RandomToken tests
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: 4881f28c52667c414f299d5eb1190b148898367f
     by: cloud/20261216T192136Z
-    until: 2026-12-18T00:01:05Z
+    when: 2026-12-17T22:02:45Z
+    note: 'full pass, no findings: DRV-85, the schema copies, the suite''s token and their tests as designed'
