@@ -82,6 +82,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 96efa4568b53746a4dc29a4004441fcd3d3232e1
       buildwarden/buildwarden-driver-firecracker: 7e04859b810aaa84719e5058ff071d508b3df8fe
+  - id: f3
+    class: note
+    rule: Review
+    where: buildwarden/buildwarden-driver-firecracker:internal/firecracker/procs_linux.go:20
+    text: 'Duplication: processMatches re-implements the copy''s three-way match in liveVMMs (pids.go:85: /proc/<pid>/stat start time, then /proc/<pid>/exe with '' (deleted)'' trimmed), and reapSlot and killAndWait repeat reapVMMs (clean.go:66) and killVMMs (slots_linux.go:78) for one slot, with error returns where clean skips. The semantics already differ (processMatches excludes zombies and reports read errors; liveVMMs skips both), so the two matches can drift; one matcher returning (bool, error) that liveVMMs wraps would keep them one.'
+    by: cloud/20261216T192136Z
+    found_at:
+      buildwarden/buildwarden: 96efa4568b53746a4dc29a4004441fcd3d3232e1
+      buildwarden/buildwarden-driver-firecracker: 7e04859b810aaa84719e5058ff071d508b3df8fe
 marks:
   - step: design
     result: pass
