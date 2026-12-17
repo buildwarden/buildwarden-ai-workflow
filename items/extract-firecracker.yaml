@@ -178,3 +178,7 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.20261217T044020Z
     when: 2026-12-17T05:52:29Z
     note: 'case 4, the suite: make driver-conformance fails 13 lifecycle cases at the claim (relay never accepted the tunnel); the relay VM''s init at the pin stops on the suite''s claim token (not 64 lowercase hex digits), so it cannot pass with this pin''s suite and tools/relay-vm; case 5: image list prints firecracker''s line before qemu''s, not in the design''s list; not run (no sudo, no kill in this session): case 1''s setup and root doctor, case 3''s six kills; cases 2 and keep-vms as expected; evidence/extract-firecracker/linux-kvm-c43614a83db1.md'
+leases:
+  - step: build
+    by: cloud/20261217T105625Z
+    until: 2026-12-17T12:57:20Z
