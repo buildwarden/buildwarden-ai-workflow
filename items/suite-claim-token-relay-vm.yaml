@@ -26,17 +26,25 @@ triggers:
     why: changes specs/driver-contract/v1.md and v1.schema.json (DRV-85, $defs/claim-token) and the suite under conformance/driver/
     by: cloud/20261216T192136Z
     raised_at: 2026-12-17T21:30:26Z
+    reviewed_at: 2026-12-17T21:53:57Z
   - kind: surface
     why: the schema copy at cmd/warden/driver-contract-v1.schema.json changes; warden's behaviour does not
     by: cloud/20261216T192136Z
     raised_at: 2026-12-17T21:30:26Z
+    reviewed_at: 2026-12-17T21:53:57Z
   - kind: security
     why: the contract fixes the claim token's strength (256 bits from a cryptographically secure source), the only secret a driver gets
     by: cloud/20261216T192136Z
     raised_at: 2026-12-17T21:30:26Z
+    reviewed_at: 2026-12-17T21:53:57Z
 marks:
   - step: design
     result: pass
     by: cloud/20261216T192136Z
     when: 2026-12-17T21:30:26Z
     note: 'DRV-85: the orchestrator MUST send a 64-lowercase-hex claim token (256 bits, CSPRNG); schema $defs/claim-token; suite sends 32 crypto/rand bytes'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-17T21:53:57Z
+    note: Jeff approved the design (seam, surface, security)
