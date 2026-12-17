@@ -159,6 +159,12 @@ deadline per attempt, retried until the claim deadline). `dist/warden` builds
 with this driver binary open the same relay's tunnel and succeed. The driver
 repository's trunk holds no driver yet, so there is no trunk to compare.
 
+This matches the queued idea `suite-claim-token-relay-vm`: the suite's
+lifecycle tier sends a 16-character claim token that `tools/relay-vm`'s init
+refuses (it requires 64 lowercase hex digits), so no driver that boots that
+relay VM can pass the tier; warden's own token passes, as the builds here
+show. Matching symptoms, not verified by reading the relay's log.
+
 ## Case 5: comparison with the linked copy — as expected
 
 `.scratch/cases/extract-qemu/linked/dist/warden`: warden at the same pin
