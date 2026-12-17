@@ -93,6 +93,14 @@ findings:
     by: cloud/20261217T230730Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 934c6303490126ec42b7ab734b3ba7ec43474c4b
+  - id: f10
+    class: note
+    rule: 'Review: duplication'
+    where: buildwarden/buildwarden-driver-hyperv:internal/service/powershell.go:366
+    text: 'The change adds strictSwitch and strictNATs beside parseSwitches and the NAT loop of PowerShell.NATs, which it keeps: two readers of the same SWITCH= and NAT= lines, with different rules. The note records that the three unchanged calls parse as before, so this is its consequence, not a departure; f3 names the text that does not match it.'
+    by: cloud/20261217T230730Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 934c6303490126ec42b7ab734b3ba7ec43474c4b
 marks:
   - step: build
     result: pass
