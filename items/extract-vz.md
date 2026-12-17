@@ -29,3 +29,11 @@ Convert and move in one step, onto the driver repository's program/componentizat
 - The overview's `vz run` and `vz reap` pseudocode moves with the user docs to `docs/how-it-works.md`: FLOW-15 binds a flow change to its pseudocode, which must be where the change is made.
 - The frozen mark is in buildwarden's `AGENTS.md`, `structure.md` and `CONTRIBUTING.md`, not in the copy's code: `driver/vz/image.go` is tier 1's bootstrap surface.
 - Native validation refreshes the active image under sudo (it installs `warden-io` from beside the driver, which this repository's `dist/` now supplies) but does not restore an IPSW again: the restore path is copied unchanged and was proven in k2-vz-binary; an unattended session without sudo gives the step back.
+- The moved Go files are gofmt'd, in a commit of their own after the copy: `make lint` checks gofmt here, which buildwarden's does not, and three files had drifted (layout only), beyond decision 5's import paths, bug address and comments.
+- The installation page's "VZ driver" prerequisites are folded into the guide's "Requirements", and the guide gains "Building from source" (what `make build` writes here), rather than a second "VZ driver" heading.
+- The describe test checks the literal `bug_url` rather than the constant, so the address of decision 6 is pinned by a test.
+
+## Merge order
+
+1. buildwarden/buildwarden-driver-vz: the driver, its build, CI and docs.
+2. buildwarden/buildwarden: the frozen mark and the book's pointers, which name what the first adds.
