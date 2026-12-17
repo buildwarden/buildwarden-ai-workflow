@@ -167,7 +167,11 @@ marks:
     by: cloud/20261217T222710Z
     when: 2026-12-17T22:32:38Z
     note: 'kit pin moved af0dc4b5 -> 3f4b578e (the suite''s 64-hex token); buildwarden branch took the trunk; no driver code change; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: 74f6729ddc1226e2e30b487b9c6b91c87b909482
+      buildwarden/buildwarden-driver-qemu: 96c5e23918bd44c102dc43f94d8e2b82afbe0939
     by: cloud/20261217T222710Z
-    until: 2026-12-18T00:34:12Z
+    when: 2026-12-17T22:35:29Z
+    note: 'delta: kit pin moved to 3f4b578e (DRV-85 token), nothing copied changed; trunk merged cleanly'
