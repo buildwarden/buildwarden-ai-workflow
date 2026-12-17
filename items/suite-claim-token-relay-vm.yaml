@@ -1,0 +1,4 @@
+item: suite-claim-token-relay-vm
+title: The driver suite's lifecycle tier sends a 16-character claim token (conformance/driver/lifecycle.go newID()+newID()) that tools/relay-vm's init refuses (it requires 64 lowercase hex digits) while the contract gives the token no format, so no driver booting that relay VM, firecracker first, can pass the lifecycle tier
+priority: 54
+blocks: extract-firecracker
