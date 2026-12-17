@@ -115,3 +115,7 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-17T21:18:28Z
     note: 'f1: GOLANGCI_LINT override the design does not name; f2: no check that make build refuses with exit 2 off Apple Silicon; notes f3, f4'
+leases:
+  - step: build
+    by: cloud/20261216T192136Z
+    until: 2026-12-17T23:18:47Z
