@@ -197,7 +197,11 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-17T22:36:36Z
     note: 'kit pin moved to 3f4b578e (DRV-85 token); q2 applied (image list order a listed difference); buildwarden branch took the trunk; the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: 37d95d838689fc3fc83f12feaadda1a4d4771b8d
+      buildwarden/buildwarden-driver-firecracker: 49ca61b6db93342786852caabbd781c6a2d49d55
     by: cloud/20261216T192136Z
-    until: 2026-12-18T00:38:01Z
+    when: 2026-12-17T22:39:37Z
+    note: 'delta: kit pin moved to 3f4b578e (DRV-85 token), q2 applied in AGENTS.md case 5; GUEST-57 still allows the claim on 8301'
