@@ -170,3 +170,7 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-17T00:10:09Z
     note: 'delta: f1 (TestDriverOf) and f2 (TestReapProcessLeft) fixed; notes f3-f5 stay'
+leases:
+  - step: validate/linux-kvm
+    by: host:linux-kvm/linux-amd64-tester1.20261217T044020Z
+    until: 2026-12-18T00:41:48Z
