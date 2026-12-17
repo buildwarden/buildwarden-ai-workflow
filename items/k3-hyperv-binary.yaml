@@ -2,6 +2,8 @@ item: k3-hyperv-binary
 title: The Hyper-V driver becomes a standalone binary built from its own repository, proven through an unmodified warden (K3, the pilot)
 kind: scoped
 priority: 3
+after:
+  - suite-claim-token-relay-vm
 brief:
   problem: The Hyper-V driver exists only as code linked into warden. The program's pilot is to make it a binary that speaks driver contract v1, built from buildwarden/buildwarden-driver-hyperv, which today holds only the privileged service. Until that binary passes native validation from its own repository, K3 is not done and the removal from core (K3b) cannot be scoped.
   use_cases:
