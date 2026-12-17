@@ -129,3 +129,7 @@ marks:
     by: host:container-any/windows-desktop.attended-20261216T233317Z
     when: 2026-12-16T23:52:06Z
     note: 'podman 5.8: cases 1, 2, 5 (Ctrl-C 130, driver killed, warden killed, clean), 7 (suite exit 0, orphaned and exited ok), 8 same as the pin''s copy; evidence/extract-container/container-any-309e415bf034.md'
+leases:
+  - step: validate/macos-finch
+    by: host:macos-finch/macbook.20261217T124005Z
+    until: 2026-12-18T08:44:48Z
