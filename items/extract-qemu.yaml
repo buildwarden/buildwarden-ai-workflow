@@ -175,3 +175,7 @@ marks:
     by: cloud/20261217T222710Z
     when: 2026-12-17T22:35:29Z
     note: 'delta: kit pin moved to 3f4b578e (DRV-85 token), nothing copied changed; trunk merged cleanly'
+leases:
+  - step: validate/macos-qemu
+    by: host:macos-qemu/macbook.attended-20261217T230655Z
+    until: 2026-12-18T19:18:27Z
