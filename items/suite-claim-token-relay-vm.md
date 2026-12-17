@@ -21,3 +21,16 @@ extract-qemu, whose kit pins move to it once it merges.
 - One item for both drivers: suite-claim-token-relay-vm-qemu was merged into
   this one, and extract-qemu waits on it with `after`.
 - Priority 3.
+
+## Decided without Jeff
+
+- The form is a new orchestrator requirement, DRV-85, with the token made
+  from a cryptographically secure source: how v1 binds a role, and what
+  "random" means for the only secret a driver is given; warden meets it.
+- The schema states the form too (`$defs/claim-token`, `^[0-9a-f]{64}$`),
+  as it does `build_id`'s, and its two copies are copied again.
+- No requirement on the driver and no check in the kit: the brief puts the
+  MUST on the orchestrator, and `start`'s `build_id` is not checked by
+  drivers either.
+- DRV-85 joins DRV-41 as not machine-checked: the suite plays the
+  orchestrator and cannot check another's tokens.
