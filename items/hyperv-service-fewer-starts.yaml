@@ -1,0 +1,12 @@
+item: hyperv-service-fewer-starts
+title: The Hyper-V network service makes three PowerShell starts for ensure_network in place of ten, and fewer for teardown_network
+kind: fix
+priority: 3
+brief:
+  problem: 'The Hyper-V network service starts a new PowerShell process for every host call, about 2.5 s each: ensure_network makes ten (about 24 s) and teardown_network three (about 8 s). The service runs one operation at a time, so builds started together queue: the second of two reached relay-started at 57.3 s against the suite''s 60 s (evidence/k3-hyperv-binary/windows-hyperv-46525d7c88ce.md), and a build that fails after its network exists reports late because its teardown queues too. The fix: the service reads everything ensure_network judges with one constant read script in one start, so the operation is read, create the switch as its own start, read again (three starts for ten); all judging stays in Go and every refusal still comes before the first change; teardown_network is shortened the same way as far as its count-and-remove rule allows. Unchanged: the protocol, the specification''s requirements, the service''s allowed dependencies, one operation at a time, the NAT''s read-back on every request, and the driver. The round times one ensure_network, one teardown_network and two requests at once on windows-desktop after an attended reinstall.'
+work:
+  - repository: buildwarden/buildwarden-driver-hyperv
+    trunk: program/componentization
+    branch: feat/hyperv-service-fewer-starts
+hosts:
+  - windows-hyperv
