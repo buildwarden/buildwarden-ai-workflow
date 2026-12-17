@@ -162,7 +162,11 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-17T00:08:32Z
     note: 'f1: TestDriverOf covers the start-to-request mapping via driverOf; f2: TestReapProcessLeft covers the unkillable and lingering process; the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: 96efa4568b53746a4dc29a4004441fcd3d3232e1
+      buildwarden/buildwarden-driver-firecracker: c43614a83db107325f3ec0f4a65e03fef5d72c9d
     by: cloud/20261216T192136Z
-    until: 2026-12-17T02:09:01Z
+    when: 2026-12-17T00:10:09Z
+    note: 'delta: f1 (TestDriverOf) and f2 (TestReapProcessLeft) fixed; notes f3-f5 stay'
