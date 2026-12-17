@@ -63,6 +63,14 @@ questions:
     answer: Keep today's lines (option 1).
     answered_at: 2026-12-16T19:55:07Z
     applied: design
+  - id: q2
+    text: '1. Should the changed order of warden image list, firecracker''s line now printed before the linked drivers'', be accepted as a listed difference of the design, or be fixed in warden? The design (What a user sees, and Tests case 5) says image list''s lines are unchanged and the binary differs from the linked copy only as listed. linux-kvm found (evidence/extract-firecracker/linux-kvm-c43614a83db1.md, case 5) that image list prints the same lines in another order: runImageList (cmd/warden/image.go at the pin, unchanged by this item) prints each driver binary''s images first and the linked drivers'' after, so firecracker moves ahead of qemu; it shows only when a linked driver has a cached image, and goes away once every driver is a binary. Keeping today''s order needs warden changed, which is in buildwarden at the kit pin: a kit change the brief puts out of scope, so its own item, then this item''s pin moved to it. The rest of the build does not depend on the answer; the item waits anyway on the idea suite-claim-token-relay-vm (the suite''s claim token is refused by the relay VM''s init, so the lifecycle tier cannot pass at this pin).'
+    options:
+      - 'Accept the order (recommended): the design''s What a user sees lists it; no code changes; the order is driver binaries first until every driver is a binary.'
+      - 'Keep today''s order: an idea for warden''s image list to follow bundledDrivers'' order whether a driver is a binary or linked, blocking this item; the kit pin then moves to it.'
+    blocks: build
+    by: cloud/20261217T105625Z
+    asked_at: 2026-12-17T10:58:56Z
 findings:
   - id: f1
     class: fix
