@@ -63,6 +63,16 @@ questions:
     answer: Keep today's lines (option 1).
     answered_at: 2026-12-16T19:55:07Z
     applied: design
+findings:
+  - id: f1
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden-driver-firecracker:internal/firecracker/command.go:152
+    text: 'Decision 6 (run and its probe: the request built from start and start.vm - cpus, memory_mb, build_link, dns - and start.verbose for Verbose) has no test that fails without it: nothing calls requestOf, runCommand or preflightCommand in make test, and neither the static tier nor the linux-kvm cases check cpus, memory or vm.dns. Trigger: a change to requestOf that drops a field (KeepVMs: start.Keep, TempDir, BaseImage, or req.CPUs/MemoryMB/DNS from vm) passes make test and CI, and warden build --driver firecracker --cpus 8 or [vm] dns is then silently ignored by the binary while the linked copy honours it. Suggested fix: a test of requestOf over a start that sets every field it maps (as buildwarden''s driver/vz command_test.go TestRequestOf does), and of vmSettings refusing a dns entry that is not an address.'
+    by: cloud/20261216T192136Z
+    found_at:
+      buildwarden/buildwarden: 96efa4568b53746a4dc29a4004441fcd3d3232e1
+      buildwarden/buildwarden-driver-firecracker: 7e04859b810aaa84719e5058ff071d508b3df8fe
 marks:
   - step: design
     result: pass
