@@ -20,6 +20,15 @@ triggers:
     why: the branch changes docs/service.md
     by: wf
     raised_at: 2026-12-17T23:24:08Z
+findings:
+  - id: f1
+    class: fix
+    rule: HVS-25
+    where: buildwarden/buildwarden-driver-hyperv:internal/service/operations.go:482
+    text: 'teardown_network on a build switch that has VM network adapters attached does not answer in_use when the read at the end of the count-and-remove script fails: it answers host_failed ''read the switch <name>: ...'' with no teardown member. HVS-25 gives in_use, not_removed and attached for that state, and the trunk answered it straight after the count with no further host call. Cause: scriptRemoveSwitchIfFree (powershell.go:170-181) reads the switches again also when it removed nothing; PowerShell.RemoveSwitchIfFree returns on the script''s error before it reads ATTACHED (powershell.go:645-647); teardown tests err before Attached. Trigger: ATTACHED=<n>0 printed, then Get-VMSwitch of the read fails (STEP=read, ERROR=...); the same with the 60 s limit ending during that read gives timeout where the count was already known. Reproduced in a scratch copy: fake host with attached=2 and failAfter[RemoveSwitchIfFree] answers code host_failed, message ''read the switch warden-k3v9x2ab: rpc gone'', teardown nil; a stubbed start printing ATTACHED=2, STEP=read, ERROR=... returns Removal{Attached:0} with the step error. No test covers it. Suggested fix: keep the count when the read after it fails and judge Attached > 0 before the read''s error (or do not read again when nothing was removed), with a test of that state.'
+    by: cloud/20261217T230730Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 934c6303490126ec42b7ab734b3ba7ec43474c4b
 marks:
   - step: build
     result: pass
