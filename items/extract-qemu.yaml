@@ -5,6 +5,7 @@ priority: 3
 after:
   - driver-loop-profiles
   - program-doc-driver-extraction
+  - suite-claim-token-relay-vm
 brief:
   problem: The qemu driver is meant to be a standalone binary (Decision 4), but it is still linked into warden (cmd/warden/linked.go), with its doctor, image and clean code in cmd/warden, and buildwarden-driver-qemu is an empty scaffold. Until it is a binary in its own repository, its build-link item and its M6 adoption cannot run there.
   use_cases:

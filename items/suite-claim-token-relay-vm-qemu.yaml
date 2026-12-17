@@ -1,4 +1,0 @@
-item: suite-claim-token-relay-vm-qemu
-title: The driver suite's lifecycle tier sends a 16-character claim token (conformance/driver/lifecycle.go newID()+newID(), at the pin af0dc4b5 and at program/componentization d0285551) that tools/relay-vm's init refuses (64 lowercase hex digits), so warden-driver-qemu fails every lifecycle case that opens the tunnel on macos-qemu while warden builds pass; the same cause as suite-claim-token-relay-vm (which blocks extract-firecracker), and extract-qemu's pin moves once it is fixed
-priority: 55
-blocks: extract-qemu
