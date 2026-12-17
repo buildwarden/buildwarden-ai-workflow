@@ -85,6 +85,14 @@ findings:
     by: cloud/20261217T230730Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 934c6303490126ec42b7ab734b3ba7ec43474c4b
+  - id: f9
+    class: note
+    rule: Native validation
+    where: buildwarden/buildwarden-driver-hyperv:internal/service/powershell.go:155
+    text: 'No script of this change has run on a host. The round''s steps run scriptReadNetwork (twice per ensure_network), scriptCreateSwitch, scriptSwitchesNamed and the free path of scriptRemoveSwitchIfFree. They do not run: scriptRemoveSwitch and scriptRemoveNAT (the rollback), the inner catch that prints FAILED=, the STEP= line of psTail, the path with adapters attached, the address lookup for more than one switch of the NAT''s name, and the six-start path of the service''s own NAT (the note says that last one). What the round must show for what it does run: every request answers ok with no host_failed ''read the network'' (no line of another kind on standard output, and the nested try inside try parses); each ensure_network answers the durable NAT''s prefix and host address, which proves the ADDR lines under the switch''s Id; teardown_network answers removed, which proves that Get-VMSwitch in the same process straight after Remove-VMSwitch no longer lists the switch (the trunk read it in a new process later); and event 10''s time for each. If a VM can be attached to a build switch during the round, a teardown_network that answers in_use with attached would cover that path as well.'
+    by: cloud/20261217T230730Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 934c6303490126ec42b7ab734b3ba7ec43474c4b
 marks:
   - step: build
     result: pass
