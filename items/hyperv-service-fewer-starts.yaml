@@ -45,6 +45,14 @@ findings:
     by: cloud/20261217T230730Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 934c6303490126ec42b7ab734b3ba7ec43474c4b
+  - id: f4
+    class: note
+    rule: Native validation
+    where: buildwarden/buildwarden-driver-hyperv:internal/service/powershell.go:340
+    text: 'The read and the three removing calls now refuse a whole output for one line that is not KEY=value of the script''s own keys (keyed), and the read refuses it for one ADDR value that is not an address; the trunk''s readers passed over such lines. No script sets $WarningPreference. If a cmdlet or a module import writes one line of another kind to standard output on the host, ensure_network answers host_failed ''read the network: ...'', and teardown_network answers host_failed with no teardown member after the switch was removed; a rollback would name as remaining a thing it removed. Run in a scratch copy against a stubbed start: ''ATTACHED=0 / WARNING: x / DONE'' and ''WARNING: x / COUNT=0 / DONE'' both return ''the script printed a line that is not one of its own''. Whether any cmdlet here prints such a line is not known: no script has run. The native round shows it for the read script, the create and the free path of the remove script (every request must answer ok); it does not show it for scriptRemoveSwitch and scriptRemoveNAT.'
+    by: cloud/20261217T230730Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 934c6303490126ec42b7ab734b3ba7ec43474c4b
 marks:
   - step: build
     result: pass
