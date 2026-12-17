@@ -71,6 +71,8 @@ questions:
     blocks: build
     by: cloud/20261217T105625Z
     asked_at: 2026-12-17T10:58:56Z
+    answer: 'Accept the order: the reordered warden image list (driver binaries first while any driver is linked) is a listed difference of the design; no warden change.'
+    answered_at: 2026-12-17T21:11:58Z
 findings:
   - id: f1
     class: fix
