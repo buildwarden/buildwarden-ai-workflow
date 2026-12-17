@@ -21,14 +21,22 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/suite-claim-token-relay-vm
-leases:
-  - step: design
-    by: jeff
-    until: 2026-12-17T23:25:54Z
-    released: 2026-12-17T21:26:42Z
-    at:
-      buildwarden/buildwarden: ""
-    why: handed off
-  - step: design
+triggers:
+  - kind: seam
+    why: changes specs/driver-contract/v1.md and v1.schema.json (DRV-85, $defs/claim-token) and the suite under conformance/driver/
     by: cloud/20261216T192136Z
-    until: 2026-12-17T23:27:19Z
+    raised_at: 2026-12-17T21:30:26Z
+  - kind: surface
+    why: the schema copy at cmd/warden/driver-contract-v1.schema.json changes; warden's behaviour does not
+    by: cloud/20261216T192136Z
+    raised_at: 2026-12-17T21:30:26Z
+  - kind: security
+    why: the contract fixes the claim token's strength (256 bits from a cryptographically secure source), the only secret a driver gets
+    by: cloud/20261216T192136Z
+    raised_at: 2026-12-17T21:30:26Z
+marks:
+  - step: design
+    result: pass
+    by: cloud/20261216T192136Z
+    when: 2026-12-17T21:30:26Z
+    note: 'DRV-85: the orchestrator MUST send a 64-lowercase-hex claim token (256 bits, CSPRNG); schema $defs/claim-token; suite sends 32 crypto/rand bytes'
