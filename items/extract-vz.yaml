@@ -60,3 +60,7 @@ marks:
     by: jeff
     when: 2026-12-17T20:51:32Z
     note: Jeff approved the design (security, surface, departure)
+leases:
+  - step: build
+    by: cloud/20261216T192136Z
+    until: 2026-12-17T22:52:17Z
