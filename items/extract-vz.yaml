@@ -51,6 +51,16 @@ triggers:
     by: cloud/20261216T192136Z
     raised_at: 2026-12-16T23:47:19Z
     reviewed_at: 2026-12-17T20:51:32Z
+findings:
+  - id: f1
+    class: fix
+    rule: What goes to Jeff
+    where: buildwarden/buildwarden-driver-vz:Makefile:8
+    text: 'GOLANGCI_LINT ?= golangci-lint is an override of the linter make lint runs that the design does not name (its ''Defaults and fallbacks'' lists CODESIGN_IDENTITY, DRIVER, DRIVER_CONFORMANCE_FLAGS and the kit pin only; decision 7 gives lint as ''golangci-lint run''), and the note has no line for it. Trigger: GOLANGCI_LINT set in the environment of make lint (the fast gate, the platform gate or CI) replaces the linter with whatever it names, e.g. GOLANGCI_LINT=true makes lint''s last step pass without linting, on a security path (Makefile). Fix: run golangci-lint run directly, as buildwarden''s Makefile does, or ask Jeff to name the override in the design.'
+    by: cloud/20261216T192136Z
+    found_at:
+      buildwarden/buildwarden: 43a8ad4aa175141d3089554270b2f48e124ba04d
+      buildwarden/buildwarden-driver-vz: ca59fa4ce5a0e7e8beb02a4c8520d6e8cf8ea601
 marks:
   - step: design
     result: pass
