@@ -56,3 +56,7 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-17T21:59:50Z
     note: DRV-85 and $defs/claim-token in driver-contract v1 (all three schema copies); suite token from 32 crypto/rand bytes; schema, suite and RandomToken tests
+leases:
+  - step: review
+    by: cloud/20261216T192136Z
+    until: 2026-12-18T00:01:05Z
