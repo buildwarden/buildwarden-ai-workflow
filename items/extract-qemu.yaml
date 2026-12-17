@@ -150,7 +150,11 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-16T23:31:16Z
     note: 'delta: f1 (Windows state file with no run) and f2 (lint override removed) fixed; notes f3-f5 stay'
-leases:
   - step: validate/macos-qemu
+    result: fail
+    at:
+      buildwarden/buildwarden: d24388791f2012a40b7d9acce39006a38d314ccd
+      buildwarden/buildwarden-driver-qemu: 4aa7676b511d6344c31a2ccfeb0541c87c66026a
     by: host:macos-qemu/macbook.20261217T124005Z
-    until: 2026-12-18T08:42:12Z
+    when: 2026-12-17T13:20:42Z
+    note: 'case 4: driver-conformance lifecycle[linux] fails sequence, success, stop, kill and 7 more with ''relay at 127.0.0.1:<port> never accepted the tunnel'' (connect accepted, relay never answers the upgrade), twice incl. a quiet-machine smoke rerun, while dist/warden builds with the same binary succeed; cases 1, 2, 5 as expected; case 3 not run (no kill/ps unattended); evidence/extract-qemu/macos-qemu-4aa7676b511d.md'
