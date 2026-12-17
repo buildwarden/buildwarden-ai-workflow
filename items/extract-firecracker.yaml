@@ -205,3 +205,7 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-17T22:39:37Z
     note: 'delta: kit pin moved to 3f4b578e (DRV-85 token), q2 applied in AGENTS.md case 5; GUEST-57 still allows the claim on 8301'
+leases:
+  - step: validate/linux-kvm
+    by: host:linux-kvm/linux-amd64-tester1.20261217T230004Z
+    until: 2026-12-18T19:02:07Z
