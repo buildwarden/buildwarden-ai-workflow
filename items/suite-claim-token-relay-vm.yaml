@@ -13,7 +13,7 @@ brief:
     - Changing tools/relay-vm's init, which keeps its 64-hex check.
     - 'Changing relay-claim (seam 1, buildwarden-specs): the relay still compares whatever token it was given.'
     - Moving the kit pins of extract-firecracker and extract-qemu, which their own builds do once this merges.
-  approach: 'In buildwarden on program/componentization, driver-contract v1 states that claim_token is 64 lowercase hex digits (32 random bytes), the form warden''s driver.RandomToken already makes, and that an orchestrator MUST send that form; the driver suite''s lifecycle tier sends such a token. A seam document changes, so the seam trigger brings the design to Jeff''s review.'
+  approach: In buildwarden on program/componentization, driver-contract v1 states that claim_token is 64 lowercase hex digits (32 random bytes), the form warden's driver.RandomToken already makes, and that an orchestrator MUST send that form; the driver suite's lifecycle tier sends such a token. A seam document changes, so the seam trigger brings the design to Jeff's review.
   alternatives:
     - 'Change only the suite to send 64 hex digits: turned down by Jeff, because the contract would stay silent and another orchestrator could still break a driver.'
     - 'Relax the relay VM''s init to accept any token: turned down by Jeff.'
@@ -25,3 +25,7 @@ leases:
   - step: design
     by: jeff
     until: 2026-12-17T23:25:54Z
+    released: 2026-12-17T21:26:42Z
+    at:
+      buildwarden/buildwarden: ""
+    why: handed off
