@@ -141,3 +141,7 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-17T21:21:59Z
     note: 'delta: f1 (lint override removed) and f2 (CI checks make build''s refusal) fixed; notes f3, f4 stay'
+leases:
+  - step: validate/macos-vz
+    by: host:macos-vz/macbook.attended-20261217T230655Z
+    until: 2026-12-18T19:09:08Z
