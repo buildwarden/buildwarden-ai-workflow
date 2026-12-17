@@ -5,6 +5,18 @@ priority: 3
 blocks: extract-firecracker
 brief:
   problem: The driver suite's lifecycle tier sends a 16-character claim token (conformance/driver/lifecycle.go, newID()+newID()), but tools/relay-vm's init accepts only 64 lowercase hex digits, and driver-contract gives claim_token no format; so every driver that boots the relay VM fails the lifecycle tier (firecracker on linux-kvm, qemu on macos-qemu), while warden passes because driver.RandomToken makes 64 hex digits.
+  use_cases:
+    - A native session runs the driver suite against warden-driver-firecracker or warden-driver-qemu booting the relay VM, and the lifecycle tier passes.
+    - Someone writing another orchestrator reads driver-contract and knows what claim token to make.
+    - A driver can rely on the token being safe to put on a kernel command line or another boot channel.
+  out_of_scope:
+    - Changing tools/relay-vm's init, which keeps its 64-hex check.
+    - 'Changing relay-claim (seam 1, buildwarden-specs): the relay still compares whatever token it was given.'
+    - Moving the kit pins of extract-firecracker and extract-qemu, which their own builds do once this merges.
+  approach: 'In buildwarden on program/componentization, driver-contract v1 states that claim_token is 64 lowercase hex digits (32 random bytes), the form warden''s driver.RandomToken already makes, and that an orchestrator MUST send that form; the driver suite''s lifecycle tier sends such a token. A seam document changes, so the seam trigger brings the design to Jeff''s review.'
+  alternatives:
+    - 'Change only the suite to send 64 hex digits: turned down by Jeff, because the contract would stay silent and another orchestrator could still break a driver.'
+    - 'Relax the relay VM''s init to accept any token: turned down by Jeff.'
 work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
