@@ -125,7 +125,11 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-17T21:18:28Z
     note: 'f1: GOLANGCI_LINT override the design does not name; f2: no check that make build refuses with exit 2 off Apple Silicon; notes f3, f4'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 43a8ad4aa175141d3089554270b2f48e124ba04d
+      buildwarden/buildwarden-driver-vz: bab3bb1c2ab90cb5f91f852a545233a607e79c60
     by: cloud/20261216T192136Z
-    until: 2026-12-17T23:18:47Z
+    when: 2026-12-17T21:20:38Z
+    note: 'f1: lint override removed; f2: CI step checks make build refuses with exit 2, the line and no dist/; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
