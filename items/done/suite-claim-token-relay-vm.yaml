@@ -63,10 +63,14 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-17T22:02:45Z
     note: 'full pass, no findings: DRV-85, the schema copies, the suite''s token and their tests as designed'
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: 4881f28c52667c414f299d5eb1190b148898367f
+    by: machine:windows-desktop/windows-desktop.20261217T222501Z
+    when: 2026-12-17T22:25:49Z
+    note: merged as buildwarden/buildwarden 3f4b578ec7ca1343b22a0c8427b34c022eab049b
 leases:
   - step: publish
     by: cloud/20261216T192136Z
     until: 2026-12-18T00:20:22Z
-  - step: merge
-    by: machine:windows-desktop/windows-desktop.20261217T222501Z
-    until: 2026-12-18T00:25:41Z
