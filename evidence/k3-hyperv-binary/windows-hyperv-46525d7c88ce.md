@@ -257,3 +257,71 @@ builds at once, each claim took about 60 s; alone, about 1 s. Cause not establis
 two-at-once suite case and case 16 read the same path.
 
 (e) `warden clean --driver hyperv`: exit 0, `Nothing to clean.` (Kept the cache (17196 MB, C:\Users\jeff\AppData\Local\warden); --cache removes it: warden's own, the linked copy's store).
+
+### Case 2. What was built — pass
+
+    go version -m dist\warden.exe     mod github.com/buildwarden/buildwarden v0.7.0-dev.6 h1:dSSrLg+...; no "=>" line
+    dist\warden.exe --version         warden version v0.7.0-dev.6   (the design's `warden version` is not a command: "unknown command")
+    dist\warden-driver-hyperv.exe describe    "version":"46525d7", "bug_url":"https://github.com/buildwarden/buildwarden-driver-hyperv/issues/new"
+    git describe --always --dirty     46525d7   (equal; the branch reaches no tag)
+    doctor (preparation 2)            Guest executor ... embedded, buildwarden v0.7.0-dev.6
+
+### Case 3. Qualification — FAIL
+
+From the Terminal panel, Git Bash: `make conformance-qualification CONFORMANCE_CONFIG=<k3\session.toml>`,
+20:22:31 - 20:33:33Z, exit 2 (make: Error 1). The suite (dist\driver-conformance.exe, sha256
+04063ba6..., unchanged by the target's rebuild) ran `--guest windows --exit-script tools/conformance/exited.ps1`.
+Static tier: every case ok, 3 skipped (relay shapes, relay keys, ext: not declared). Lifecycle[windows]:
+
+    dist/driver-conformance.exe --driver dist/warden-driver-hyperv.exe --config-file C:\Users\jeff\AppData\Local\Temp\claude\651878dc4f021751\813ed0f8-62ab-4d79-a25c-898c8ace4f4a\scratchpad\k3\session.toml --guest windows --exit-script tools/conformance/exited.ps1
+    FAIL lifecycle[windows]: sequence (DRV-16, DRV-20, DRV-39, DRV-42, DRV-44, DRV-45, DRV-46, DRV-47, DRV-49): waiting for relay-started, the driver failed: map[code:internal msg:relay seed: the claim token is not 64 lowercase hex digits]
+    FAIL lifecycle[windows]: success (DRV-14, DRV-15, DRV-43, DRV-45): waiting for relay-started, the driver failed: map[code:internal msg:relay seed: the claim token is not 64 lowercase hex digits]
+    FAIL lifecycle[windows]: inputs (DRV-45): waiting for relay-started, the driver failed: map[code:internal msg:relay seed: the claim token is not 64 lowercase hex digits]
+    FAIL lifecycle[windows]: failure (DRV-45): waiting for relay-started, the driver failed: map[code:internal msg:relay seed: the claim token is not 64 lowercase hex digits]
+    FAIL lifecycle[windows]: stop (DRV-24, DRV-49): after relay: waiting for relay-started, the driver failed: map[code:internal msg:relay seed: the claim token is not 64 lowercase hex digits]
+    FAIL lifecycle[windows]: end of input (DRV-50, DRV-51): after relay: waiting for relay-started, the driver failed: map[code:internal msg:relay seed: the claim token is not 64 lowercase hex digits]
+    FAIL lifecycle[windows]: orphaned (DRV-51): after relay: waiting for relay-started, the driver failed: map[code:internal msg:relay seed: the claim token is not 64 lowercase hex digits]
+    FAIL lifecycle[windows]: kill (DRV-24, DRV-61, DRV-C10): after relay: waiting for relay-started, the driver failed: map[code:internal msg:relay seed: the claim token is not 64 lowercase hex digits]
+    FAIL lifecycle[windows]: diagnostics (DRV-45): waiting for relay-started, the driver failed: map[code:internal msg:relay seed: the claim token is not 64 lowercase hex digits]
+    FAIL lifecycle[windows]: two at once (DRV-45): waiting for relay-started: no message within 1m0s; its log:
+    FAIL lifecycle[windows]: clean (DRV-27, DRV-55, DRV-58): waiting for relay-started: no message within 1m0s; its log:
+    FAIL lifecycle[windows]: keep (DRV-24, DRV-49): waiting for relay-started, the driver failed: map[code:internal msg:relay seed: the claim token is not 64 lowercase hex digits]
+    skip lifecycle[windows]: shell (DRV-28, DRV-53, DRV-65, DRV-66): capabilities.shell is false
+    FAIL lifecycle[windows]: exited (DRV-48): waiting for relay-started, the driver failed: map[code:internal msg:relay seed: the claim token is not 64 lowercase hex digits]
+    guest windows: fail
+
+**Cause (read, not changed):** the suite at the pin makes its claim token as `newID() + newID()`
+(`CORE/conformance/driver/lifecycle.go:359`), 16 lowercase letters and digits. The driver refuses any
+token that is not 64 lowercase hex digits (`internal/hyperv/relayseed.go:41-53`, `RelaySeed.Validate`,
+which mirrors the relay init's own check), before it creates anything. The driver contract's
+`claim_token` is a string of length 1 or more (`cmd/warden/driver-contract-v1.schema.json:436-439`;
+`v1.md:472`, example `"c2VjcmV0LXRva2Vu"`), and warden's builds pass because warden's token is
+`driver.RandomToken`'s 64 hex digits. So the driver, with its relay init, accepts a narrower token
+than the contract gives it. `two at once` and `clean` failed differently, `waiting for relay-started:
+no message within 1m0s` with an empty log; they were not looked into further.
+
+Per the design, the failed case ends the round here; case 21 runs. Cases 4-20 were not run. The
+service stays installed (decision 115).
+
+### Case 21. End state — pass
+
+Host record again (20:35Z), compared line by line with preparation 4: equal except
+`BuildWardenHyperVService` registered and Running (`"C:\Program Files\BuildWarden\warden-hyperv-service.exe" run`,
+LocalSystem, automatic) with its file under Program Files, and the driver's store
+`%LOCALAPPDATA%\buildwarden\hyperv\images` (the base and `prepared\windows-server-2025-20261217T193947Z.vhdx`),
+both allowed by the case. `%LOCALAPPDATA%\warden\hyperv` (the linked copy's store) is unchanged. No
+`warden-prepare-*` VM, no `warden-*` VM, no build switch, no prepare running; warden processes: the
+earlier service's `warden.exe` (pid 6864, since boot) and `warden-hyperv-service.exe` only.
+`warden-dev-nat`, `warden-dev-0/1` unchanged.
+
+### Also seen
+
+- `warden build --driver hyperv <dir>` with only `build.ps1` in the directory: `nothing to build in <dir>:
+  pass --script, or add build.sh or a Dockerfile` (warden at the pin), while `warden build --help` says a
+  directory may hold "for VM drivers a build.sh / build.ps1". The round passed `--script`.
+
+## Result
+
+**fail** at case 3 (qualification): the driver refuses the suite's claim token, which the contract
+allows. Preparation, case 1 (every number inside its limit; the two-at-once claim wait recorded) and
+case 2 pass; case 21 passes.
