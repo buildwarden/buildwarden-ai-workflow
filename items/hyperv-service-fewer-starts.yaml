@@ -8,9 +8,23 @@ work:
   - repository: buildwarden/buildwarden-driver-hyperv
     trunk: program/componentization
     branch: feat/hyperv-service-fewer-starts
+    pr: 5
 hosts:
   - windows-hyperv
-leases:
+triggers:
+  - kind: security
+    why: the branch changes internal/service/ensure_test.go, internal/service/fake_test.go, internal/service/host.go, internal/service/operations.go, internal/service/powershell.go, internal/service/powershell_test.go, internal/service/starts_test.go, internal/service/time_test.go, specs/hyperv-service/v3.md, tools/native/service-timing.ps1
+    by: wf
+    raised_at: 2026-12-17T23:24:08Z
+  - kind: surface
+    why: the branch changes docs/service.md
+    by: wf
+    raised_at: 2026-12-17T23:24:08Z
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: 934c6303490126ec42b7ab734b3ba7ec43474c4b
     by: cloud/20261217T230730Z
-    until: 2026-12-18T01:07:32Z
+    when: 2026-12-17T23:24:08Z
+    note: 'head 934c6303 on feat/hyperv-service-fewer-starts (PR #5, draft); CI 6/6 green at that head, checked by API; ensure_network 10 -> 3 starts on the common path, teardown_network 3 -> 2; nothing run in PowerShell or on Windows: the script texts and tools/native/service-timing.ps1 have never been executed; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
