@@ -70,6 +70,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 43a8ad4aa175141d3089554270b2f48e124ba04d
       buildwarden/buildwarden-driver-vz: ca59fa4ce5a0e7e8beb02a4c8520d6e8cf8ea601
+  - id: f3
+    class: note
+    rule: brief
+    where: buildwarden/buildwarden-driver-vz:tools/vz-image-prep/uv-build-test.go:327
+    text: The moved uv-build-test.go (//go:build ignore) builds the relay with go build ./cmd/relay in findModuleRoot(), which in buildwarden was its own tree; in this repository the module root is the driver's, which has no cmd/relay, so running the tool here stops at 'ERROR building relay'. The move causes it (decision 5 keeps the file unchanged, and no use case runs it); building github.com/buildwarden/buildwarden/cmd/relay, a tool of go.mod, would work. Its Run comments (.dev/vz-uv-build.go) were already stale in buildwarden.
+    by: cloud/20261216T192136Z
+    found_at:
+      buildwarden/buildwarden: 43a8ad4aa175141d3089554270b2f48e124ba04d
+      buildwarden/buildwarden-driver-vz: ca59fa4ce5a0e7e8beb02a4c8520d6e8cf8ea601
 marks:
   - step: design
     result: pass
