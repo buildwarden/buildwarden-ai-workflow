@@ -1,0 +1,3 @@
+item: hyperv-service-native-host-calls
+title: The Hyper-V network service calls the host natively (WMI) in place of PowerShell
+priority: 54
