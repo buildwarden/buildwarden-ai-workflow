@@ -9,3 +9,7 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/suite-claim-token-relay-vm
+leases:
+  - step: design
+    by: jeff
+    until: 2026-12-17T23:25:54Z
