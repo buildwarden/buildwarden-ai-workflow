@@ -179,3 +179,81 @@ Session, non-elevated:
 
     [driver.hyperv]
     network = "warden-dev"
+
+### 7. The image (session)
+
+    dist\warden.exe image list --driver hyperv    exit 0: No prepared images.
+
+A first `image prepare` started from this session's own process refused at once:
+
+    [warden] ERROR: the Hyper-V cache C:\Users\jeff\AppData\Local\buildwarden\hyperv is redirected by Windows app virtualization to C:\Users\jeff\AppData\Local\Packages\Claude_pzs8sxrjxfjjc\LocalCache\Local\buildwarden\hyperv, where Hyper-V cannot see it
+      To fix: set [driver.hyperv] cache_dir to a folder outside AppData and prepare again, or run from a terminal that is not started by a packaged app
+
+This **settles U23**: the session's process belongs to a packaged app (the Claude desktop app), Windows
+redirects new folders it creates under %LOCALAPPDATA%, and the driver detects and names it with both
+fixes. Every warden command of the round from here on runs in the app's Terminal panel (a shell not
+virtualized), through `k3\w.ps1`, which stamps each output line (UTC) into `k3\logs\<name>.log`.
+
+    dist\warden.exe image prepare --driver hyperv    exit 0 (19:16:48 - 19:43:03Z)
+      downloaded 26100.1742...serverdatacentereval_en-us.vhdx (11686379520 bytes, sha256:2d175924c8e6)  22 m 57 s
+      preparing windows-server-2025-20261217T193947Z.vhdx ... in VM warden-prepare-20261217t193947z (no network)
+      prepared ... (sha256:52e1d7943ac1); evaluation grace ends 2026-12-27T19:40:26Z               3 m 14 s
+
+U22: base 11.7 GB, download 22 m 57 s here, prepare 3 m 14 s; 906 GB free, room for both stores.
+
+## Cases
+
+### Case 1. Timing record
+
+Measurement notes. warden prints no line for the driver's `relay-started` or `stopped` (the
+`--verbose` flag adds collector lines only, and it was not passed through to 1(c)-(d) by the
+session's launcher, a harness slip). So: `relay-started` is read from Hyper-V's own
+event log, the relay VM's "started successfully" (Hyper-V-Worker 18500), after which the driver
+sends it at once (run.go: startRelay, then host.ClaimRelay); `stopped` from the build's
+SUCCEEDED line, an upper bound. PowerShell starts are the Windows PowerShell log's event 400
+(driver: `-Command`; service: `-EncodedCommand`); the service's share from its Application events 10.
+
+(a) Cold read: preparation 2, **2.30 s** (limit 20 s).
+
+(b) One build of a one-line script (`Write-Output 'hello from k3'`), build wpt7ibsk, exit 0, SUCCEEDED:
+
+    19:53:33.41 start
+    19:54:01.35 ensure_network ok (service: took 24.625 s; made the switch warden-wpt7ibsk; found warden-dev-nat)
+    19:54:08.27 collector: environment   (upper bound for relay-started: 34.9 s; limit 60 s)
+    19:54:09.83 build VM created
+    19:54:20.13 collector: complete exit=0
+    19:54:29.59 teardown_network ok (service: took 7.982 s; removed the switch)   <- U30: 8.0 s
+    19:54:29.61 build SUCCEEDED   (complete to the end: 9.5 s, upper bound for stop to stopped; limits 50 and 60 s)
+    PowerShell starts: driver 11, service 13 (10 in ensure_network, 3 in teardown_network)
+
+(c) The same build with a sleeping script, the driver ended by `Stop-Process -Force` mid-build
+(build njbm0jg1, warden pid 23876, driver pid 30992), exit 1:
+
+    19:56:16.50 kill
+    19:56:17.97 Removing the VM warden-build-njbm0jg1 / warden-relay-njbm0jg1   (kill wait 1.5 s)
+    19:56:25.89 teardown_network ok (service: took 7.912 s); Removing the switch warden-njbm0jg1
+    19:56:28.45 Removing C:\Users\jeff\AppData\Local\Temp\warden-hyperv-njbm0jg1-2763729697
+    19:56:28.47 warden: build FAILED; driver "hyperv" ended with neither stopped nor failed (the kill)
+    kill to the end of warden's reap: **11.98 s** (limits 50 and 60 s); after it no warden VM or build switch.
+
+(d) Two builds of the one-line script started together (20:15:36.58 / .59Z), both exit 0, SUCCEEDED:
+
+    build n0v5cp18 (a): ensure_network ok 20:16:03.12 (took 24.051 s), relay VM started 20:16:08.90 -> relay-started **32.3 s**;
+                        build VM 20:17:14.8; SUCCEEDED 20:17:32.6
+    build 0fgtw67h (b): ensure_network ok 20:16:28.11 (took 48.776 s: queued behind a's), relay VM started 20:16:33.91
+                        -> relay-started **57.3 s**; build VM 20:16:37.6; SUCCEEDED 20:16:56.8
+    service events 10: ensure a 20:16:03.1, ensure b 20:16:28.1, teardown b 20:16:56.8 (8.615 s), teardown a 20:17:32.6 (7.905 s)
+    PowerShell starts: driver 22, service 26
+
+Both are inside 60 s, so per decision 122 the round goes on (U31: the second of two at once,
+57.3 s, 2.7 s under the limit; its 48.8 s ensure_network is the queue decision 71 predicted).
+
+Recorded, not judged here (the case's limit is relay-started): after its relay was running,
+build a's VM came 66 s later, against about 1 s for a single build: warden's claim of the relay
+waited. A diagnostic rerun (c1d2, with the relay VMs' Notes read every 0.5 s) showed the two
+relays on different addresses (192.168.250.2, .3) and the same wait for both builds: relay
+running 20:19:29 / about 20:19:51, build VM 20:20:29.9 / 20:20:54.8, each about 60 s. With two
+builds at once, each claim took about 60 s; alone, about 1 s. Cause not established. Case 3's
+two-at-once suite case and case 16 read the same path.
+
+(e) `warden clean --driver hyperv`: exit 0, `Nothing to clean.` (Kept the cache (17196 MB, C:\Users\jeff\AppData\Local\warden); --cache removes it: warden's own, the linked copy's store).
