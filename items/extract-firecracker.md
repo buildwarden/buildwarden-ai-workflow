@@ -16,6 +16,7 @@ Convert and move in one step, onto the driver repository's program/componentizat
 - The Linux cases (Linux qemu, a native Linux container runtime, a firewalld KVM host) go to a dedicated cloud Linux machine Jeff is setting up, not WSL2 (2026-12-14).
 - The loop profiles of the five driver repositories land first (driver-loop-profiles), so every extraction is gated from its first build; Jeff names them in config.yaml, program/componentization first, after that item merges (2026-12-14).
 - The firecracker binary's clean and reap keep today's lines on standard error (`Killed <n> VMM(s) on firecracker slot <s>`, `Removed firecracker work dir: <dir>`, `Removed partial firecracker image: <file>`), not DRV-27's `Removing ...` wording (q1, 2026-12-16).
+- `warden image list` printing firecracker's line before the linked drivers' (driver binaries first, while any driver is linked) is a listed difference of the design; `warden` is not changed (q2, 2026-12-17).
 
 ## Decided without Jeff
 
@@ -30,7 +31,7 @@ Convert and move in one step, onto the driver repository's program/componentizat
 - The profile gains `native.check.linux-kvm: [[firecracker, --version]]`, the driver's one host requirement a machine's install can check.
 - buildwarden's entry changes comments and docs only (frozen notes, `AGENTS.md`, the book's pointers, `CONTRIBUTING.md`, `structure.md`): no check enforces the freeze.
 - Filed the idea `kit-lookups-outside-warden-tree`: the kit's guest-binary and boot-asset lookups fall back to warden's source tree and name it in their fix, which a driver built in its own repository does not have; changing them is a kit change, out of scope.
-- The design names a pseudo-version for the kit pin; buildwarden's `program/componentization` head, 848a2027, carries the tag `v0.7.0-dev.6`, so Go records that version, which names the same commit. No tag was made.
+- The kit pin was buildwarden's `program/componentization` head when the build started, 848a2027 (`v0.7.0-dev.6`), and moved to its head 3f4b578e (`v0.7.0-dev.6.0.20261217222548-3f4b578ec7ca`) once `suite-claim-token-relay-vm` merged there: at the old pin the relay VM's init refused the suite's claim token, so the lifecycle tier could not pass on `linux-kvm`. `driver/firecracker` is the same at both pins, so the copy is unchanged. No tag was made.
 - `reap` prints `Killed the firecracker driver of build <id> (pid <pid>)` when it kills the run process: clean has no line for that resource to reuse (decision 15), and a kill is never silent.
 - The book's Firecracker pointer keeps one-line "Upstream DNS" and "Images" subsections pointing to the driver's docs, so the links from `first-build.md` and `examples.md` still land, with no other page changed.
 
