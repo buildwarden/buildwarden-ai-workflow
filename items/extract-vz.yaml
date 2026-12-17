@@ -61,6 +61,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 43a8ad4aa175141d3089554270b2f48e124ba04d
       buildwarden/buildwarden-driver-vz: ca59fa4ce5a0e7e8beb02a4c8520d6e8cf8ea601
+  - id: f2
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden-driver-vz:.github/workflows/ci.yml:63
+    text: 'Completeness: decision 7''s refusal (make build off an Apple Silicon Mac builds nothing, prints the line of ''What a user sees'' on standard error and exits 2), which the design''s Tests list under use case 1 for make test, make lint and CI, has no check: CI runs make lint, make test and the tidy check only, and no test runs make build. Trigger: a change to the Makefile''s else branch (the line dropped or reworded, the exit made 0, or a build attempted on Linux) passes the fast gate and every CI job. Fix: a CI step (or test) that runs make build on the Linux runner and requires exit 2, the exact line on standard error and no dist/.'
+    by: cloud/20261216T192136Z
+    found_at:
+      buildwarden/buildwarden: 43a8ad4aa175141d3089554270b2f48e124ba04d
+      buildwarden/buildwarden-driver-vz: ca59fa4ce5a0e7e8beb02a4c8520d6e8cf8ea601
 marks:
   - step: design
     result: pass
