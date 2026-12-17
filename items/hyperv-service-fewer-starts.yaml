@@ -77,6 +77,14 @@ findings:
     by: cloud/20261217T230730Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 934c6303490126ec42b7ab734b3ba7ec43474c4b
+  - id: f8
+    class: note
+    rule: Native validation
+    where: buildwarden/buildwarden-driver-hyperv:tools/native/service-timing.ps1:22
+    text: 'The header says the script makes three build switches ''and nothing else''. Run without -Network on a host that has no NAT, ensure_network makes the service''s NAT, its Internal switch and the host address (HVS-22), which the script''s teardown_network requests do not remove and no operation removes; the next sentence covers only a host with another NAT. By reading; the script has never run. The round as written passes -Network warden-dev on a host that has warden-dev-nat, so it is not reached there. Read for Windows PowerShell 5.1 and found nothing else: the flags and ''request ping'' match cmd/warden-hyperv-service/main.go, the finally block tears down every build ID it drew, and no step needs elevation.'
+    by: cloud/20261217T230730Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 934c6303490126ec42b7ab734b3ba7ec43474c4b
 marks:
   - step: build
     result: pass
