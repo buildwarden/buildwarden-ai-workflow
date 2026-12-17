@@ -73,6 +73,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 96efa4568b53746a4dc29a4004441fcd3d3232e1
       buildwarden/buildwarden-driver-firecracker: 7e04859b810aaa84719e5058ff071d508b3df8fe
+  - id: f2
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden-driver-firecracker:internal/firecracker/reap.go:198
+    text: 'Decision 8 makes a process that cannot be killed, or is not gone after the 10-second wait, exit 1 with a fixable error (DRV-24: exit 0 means nothing of the build is left), but no test reaches either path: killAndWait''s kill error and its deadline are untested, and reapWait, a var, is set by no test. Trigger: a regression that returns nil from killAndWait when the process survives the wait (a VMM or driver in uninterruptible sleep past 10 s) makes reap exit 0 and warden remove the build''s record with the process still alive, and make test still passes. Suggested fix: in reap_test.go, a fakeProcesses whose kill fails and one whose process stays live with reapWait shortened, each asserting reapBuild returns an error and keeps the build''s work directories.'
+    by: cloud/20261216T192136Z
+    found_at:
+      buildwarden/buildwarden: 96efa4568b53746a4dc29a4004441fcd3d3232e1
+      buildwarden/buildwarden-driver-firecracker: 7e04859b810aaa84719e5058ff071d508b3df8fe
 marks:
   - step: design
     result: pass
