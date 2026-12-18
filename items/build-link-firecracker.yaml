@@ -78,6 +78,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 1e687c33be4ed07d45826759222314f80dc94d94
       buildwarden/buildwarden-driver-firecracker: 37b1a2630d4d5e97b1c7cb169a7b6063af6773c4
+  - id: f2
+    class: fix
+    rule: GLOBAL-11; design decision 4
+    where: buildwarden/buildwarden-driver-firecracker:internal/firecracker/buildlink.go:292
+    text: 'The per-build check and the user''s doctor treat every firewall-cmd failure as firewalld refusing this user. The design names only that refusal as a part the build cannot see (''Defaults and fallbacks''). checkFirewalld returns an error for any failure other than ''no zone''. checkBuildLink then passes the part (line 292), and report.firewalld (doctor.go) prints ''skip  build link: firewalld (firewalld does not let this user read its zones ...)''. Trigger: firewalld is active, but firewall-cmd fails for another reason: it is not on the build user''s PATH, or the D-Bus call fails while firewalld reloads (''FirewallD is not running''). The build then goes ahead on a slot whose zone was never checked, and doctor gives a false cause. This is a path that runs only on failure and that the design does not name (GLOBAL-11). Suggested fix: count only firewalld''s authorization refusal as unseen. Refuse any other failure as a fixable error that names it, and report it in doctor. Or ask Jeff to name the wider fallback. Add a test of a non-authorization failure.'
+    by: cloud/20261218T050146Z
+    found_at:
+      buildwarden/buildwarden: 1e687c33be4ed07d45826759222314f80dc94d94
+      buildwarden/buildwarden-driver-firecracker: 37b1a2630d4d5e97b1c7cb169a7b6063af6773c4
 marks:
   - step: design
     result: pass
