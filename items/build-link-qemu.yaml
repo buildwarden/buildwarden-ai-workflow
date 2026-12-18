@@ -196,3 +196,7 @@ marks:
     by: cloud/20261218T200624Z
     when: 2026-12-18T20:17:05Z
     note: 'macos-qemu fail fixed at driver e3313cf: busybox chmod fallback for direct boot; probe drops only outgoing frames (shared default MAC); case 3 judges the cached image''s own verify line; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261218T200624Z
+    until: 2026-12-18T22:17:27Z
