@@ -8,9 +8,8 @@ and a repeatable program proves it natively (DRV-83). Read at the driver reposit
 `origin/program/componentization` (7216c61), its kit pin (buildwarden 3f4b578e) and
 buildwarden's `origin/program/componentization` (df101cf9).
 
-**Waits on q1:** the class of an operator `--image` and what becomes of a `FROM` host
-path (decision 5). What depends on it is marked "(waits on q1)"; nothing here assumes
-an answer.
+**Waits on q2:** three details of decision 5, each written with its recommendation and
+marked "(asked)"; nothing else depends on them.
 
 ## Decisions
 
@@ -56,13 +55,47 @@ an answer.
    draws from QEMU's built-in source, which no host process or other build writes. A
    test pins each build VM command line's device set (decision 2's descriptor among it),
    since the class rests on it.
-5. **An operator `--image` and a `FROM` host path** (waits on q1). Today both name a
-   qcow2 file on the host that becomes the base of the build's overlay; its header can
-   name a backing file anywhere on the host, a network block protocol (`nbd:`, `http:`,
-   `json:`) or an external data file, and the file can be another build's overlay, kept
-   or running, in a `<tmp_root>/warden-qemu-<id>-*` work directory. A `FROM` host path
-   (`FROM /x`, `FROM ./x`, `linuxguest.ResolveImage`) is chosen by whoever wrote the
-   build context, not the operator.
+5. **An operator `--image` and a `FROM` host path are by construction, their chains
+   checked (Jeff, q1).** Either names a qcow2 file on the host that becomes the base of
+   the build's overlay: `--image <path>`, or a Containerfile whose `FROM` is a host path
+   (it starts with `/` or `./`, the second taken against the directory warden runs in,
+   as today), whose `RUN` steps are the build script as warden translates them today.
+   In the probe and in `run`, before anything is created, the driver reads the file's
+   backing chain element by element, each in the format QEMU will open it in (its named
+   backing format, else what its header is), and refuses the build with a fixable error
+   ("What a user sees") when an element:
+   - is not a regular file on the host named by a plain path (a network block protocol
+     such as `nbd:` or `http:`, a `json:` description, a device), or is in a format
+     other than qcow2 or raw, the two whose only references to other files are a
+     qcow2's backing file and data file;
+   - has an external data file;
+   - lies, symbolic links resolved, in a qemu build's work directory (a directory
+     `warden-qemu-<id>-*` under any temporary root), running or kept.
+
+   Reading an element opens that one file, as a file: the check connects nowhere and
+   opens no element before it has judged its name (`qemu-img info` has opened a
+   qcow2's data file in some QEMU versions, so it is not how an element is read). A
+   file that is missing or is not qcow2 is refused as well, fixably: today a missing
+   `FROM` path silently boots the direct-boot VM. With `--image` and a host-path `FROM`
+   both given, the build is refused, fixably. A Containerfile is per driver: its `FROM`
+   is not overridden and it is not reused across drivers (`containerfile-across-drivers`
+   holds that). Past the check the file and its chain are only read, as a cached image
+   is, and everything else is decision 3's, so the class is decision 3's; there is no
+   part. Why: Jeff's answer to q1; a chain of plain local files outside any qemu build's
+   work directory gives the build no endpoint and nothing of another build, and the
+   image's content is the operator's, or the Containerfile author's, which is the risk
+   Jeff accepted.
+   - `--image` with a `FROM` that is not a host path (a catalog name such as
+     `alpine:3.21`): `--image` is the image and the `FROM` is not used, as today; only a
+     host-path `FROM` is refused beside `--image` (asked, q2.1).
+   - A host-path `FROM` is the image whatever runs as the script: also with `--script`,
+     and for a Windows guest, whose Containerfile warden does not translate (it runs
+     `--script` or the context's `build.ps1`); which script runs stays warden's, as
+     today (asked, q2.2).
+   - A raw element of a host-path `FROM`'s chain can be any file the user can read
+     (an SSH key, a credentials file): the build reads it as its disk and can send it
+     upstream through its relay, which records it. Kept, as "with 1a's checks exactly
+     as `--image`", and named in the guide as part of the accepted risk (asked, q2.3).
 6. **The debug knobs are refused.** `WARDEN_QEMU_BUILD_VNC` and
    `WARDEN_QEMU_BUILD_MONITOR`, when set and not empty, refuse the build in the probe and
    in `run` before anything is created, with a fixable error ("What a user sees"); the
@@ -98,12 +131,14 @@ an answer.
    claim (`relay-control-plane-build-link`, at the kit pin), the posture Jeff reviewed
    for the shared Hyper-V switch. The guide names the window before another build's
    claim, in which its claim listener answers and asks for its token.
-10. **No part, so no per-build check and no `doctor` part, for decision 3's
-    configurations.** Nothing of their paths is made by the host or the operator,
-    outlives a build or holds an endpoint of the host. The existing checks (the qemu
+10. **No part, so no per-build check and no `doctor` part, for any configuration**
+    (decisions 3 and 5). Nothing of their paths is made by the host or the operator,
+    outlives a build or holds an endpoint of the host: decision 5's chain check is a
+    refusal of what cannot be by construction, not a check of a part, and `doctor`,
+    which is not told the image, has no line for it. The existing checks (the qemu
     binaries, a build link no host interface holds, the relay's resolvers, the
     direct-boot initramfs's link-channel stamp) and `doctor`'s lines stay as they are,
-    and `doctor` needs no privilege. Whether `--image` adds a part is q1's (decision 5).
+    and `doctor` needs no privilege.
 11. **The native program** is the driver repository's own: `make build-link` builds
     `dist/build-link` from `tools/build-link/` (Go, darwin and linux) and a static Linux
     probe for the guest, then runs DRV-83's cases ("Tests") with `dist/warden` and the
@@ -117,20 +152,24 @@ an answer.
     `qemu-any` runs it once Jeff names that host. On Windows it exits 2, as decision 7.
 12. **The guide** (`docs/driver.md`) gains "The build link" (DRV-81): the class of each
     configuration and why (decisions 3, 5); decision 8's host, other build and path; the
-    refusals of decisions 6 and 7; that the decision 3 configurations have no part, no
-    per-build check and no privilege `doctor` needs; the relay's limit of decision 9; and
+    refusals of decisions 5, 6 and 7, with the host-path `FROM`, which it documents for
+    the first time, and the risk Jeff accepted of a Containerfile choosing the host file
+    (decision 5); that no configuration has a part, a per-build check or a privilege
+    `doctor` needs; the relay's limit of decision 9; and
     that it is validated natively on macOS (`make build-link`), the host's macOS and
     QEMU versions in each run's evidence, not yet on a Linux host or with a Windows guest.
     "Watching a build VM" is replaced by one sentence that the two variables are refused
-    and why. "How it works" changes for decision 2 (FLOW-15). `AGENTS.md`'s `macos-qemu`
-    list gains case 6, `make build-link`, which needs no `sudo`, and case 5's list of
-    differences from the linked copy gains the knobs' refusal.
+    and why. "Cloud Images" says a `FROM` host path is an image, as `--image` is, and
+    links to the section. "How it works" changes for decisions 2 and 5 (FLOW-15).
+    `AGENTS.md`'s `macos-qemu` list gains case 6, `make build-link`, which needs no
+    `sudo`, and case 5's list of differences from the linked copy gains the knobs' and
+    the image chain's refusals.
 13. **buildwarden's mapping row.** The `qemu / Linux` row of
     `docs/development/bootstrap.md`'s per-driver mapping, and the qemu half of the
-    `qemu, hyperv / Windows` row, say in their isolation cell the class of decision 3
-    (and of `--image`, by q1): one socket pair per build to the build's own relay VM, the
-    class in the driver's guide, linked. No other file there changes: the copy left there
-    is frozen.
+    `qemu, hyperv / Windows` row, say in their isolation cell that every configuration is
+    by construction (decisions 3 and 5): one socket pair per build to the build's own
+    relay VM, the class in the driver's guide, linked. No other file there changes: the
+    copy left there is frozen.
 
 ## How it works
 
@@ -140,7 +179,14 @@ an answer.
 probe and run (as today, but first):
     on Windows -> refuse (decision 7)
     WARDEN_QEMU_BUILD_VNC or WARDEN_QEMU_BUILD_MONITOR set -> refuse (decision 6)
-    --image / FROM host path -> (waits on q1)
+    --image and a host-path FROM both given -> refuse (decision 5)
+    the image is --image, else a host-path FROM:
+        missing, or not qcow2 -> refuse
+        for each element of its backing chain, top first, opening only that file:
+            judge its name and format; refuse a non-file, a format but qcow2 or raw,
+                a data file, a qemu build's work directory (symlinks resolved)
+            next: its backing file, relative to the element, in its named format
+    else a FROM that is not a host path -> resolved as today (linuxguest)
 run (as today, but):
     resolve the build VM, the relay's initrd (children here inherit no end)
     make the link: socket pair, both ends close-on-exec
@@ -179,14 +225,36 @@ to the guide's new section.
   builds on macOS and Linux only: on Windows it cannot give the build VM its link to the
   relay as an inherited socket`, `fix: use the hyperv driver on Windows (--driver
   hyperv)`.
-- `--image` and a `FROM` host path: (waits on q1).
-- The guide's new section "The build link", the replaced "Watching a build VM" and "How
-  it works" (decision 12).
+- An operator `--image` or a host-path `FROM` is refused, in the probe and in `run`,
+  before anything is created (exit 1), with a fixable error naming the image, where it
+  came from (`--image` or `FROM`), the element and the cause:
+
+  ```
+  build image /work/app.qcow2 (--image): /work/base.qcow2 in its backing chain is not a plain file on this host (nbd://192.0.2.7/disk)
+  fix: pass a single local file, which qemu-img convert -O qcow2 /work/app.qcow2 <new file> makes
+  ```
+
+  with the other causes `... is in vmdk format, and only qcow2 and raw are accepted`,
+  `... has an external data file (<path>)` and `... is in a qemu build's work directory
+  (<dir>)`, each with that fix (for the last, the new file outside any work
+  directory); a missing file, `build image <path> (FROM): no such file`, `fix: correct
+  the path (a ./ path is taken against the directory warden runs in)`; a file that is
+  not qcow2, `fix: qemu-img convert -O qcow2 <path> <new file>`. With `--image` and a
+  host-path `FROM` both given: `--image /a.qcow2 and the Containerfile's FROM /b.qcow2
+  both name the build's image`, `fix: drop --image, or the host path from the FROM
+  line`. The wording is the builder's within the kit's fixable form; the image, its
+  source, the element, the cause and the fix are not.
+- A host-path `FROM` that names no file no longer boots the direct-boot VM: it is
+  refused, as above.
+- The guide's new section "The build link", the replaced "Watching a build VM", "Cloud
+  Images" and "How it works" (decision 12).
 - In the repository: `make build-link [BUILD_LINK_OUT=<dir>]` prints one line per case,
   configuration and target, `<case id> <configuration> <what> : <result>`, where the
-  result is `pass`, `fail: <what was seen>`, `relay-side: <what answered>` or `not run:
-  <why>`; case 4's lines (waits on q1). Exit 0 when no line fails and every case ran, 1
-  when one fails, 2 when none fails but one did not run. On Windows, on standard error,
+  configuration is `direct`, `cached`, `image` or `from-path` and the result is `pass`,
+  `fail: <what was seen>`, `relay-side: <what answered>`, `not run: <why>` or, for case
+  4, `not applicable: by construction (DRV-80)`; and one line per refusal, `refuse
+  <what> : <result>`. Exit 0 when no line fails and every case ran, 1 when one fails, 2
+  when none fails but one did not run. On Windows, on standard error,
   exit 2: `build-link runs on macOS and Linux hosts (qemu builds); make test and make
   lint run on any host`.
 
@@ -197,6 +265,15 @@ to the guide's new section.
 - `make build-link`: `BUILD_LINK_OUT`, default `dist/build-link-evidence/<UTC time>/`;
   build A on the build link `warden` resolves; build B on a /30 the program chooses that
   no host interface uses.
+- The image of a build: `--image`, else a host-path `FROM`, else a catalog `FROM`
+  resolved and cached as today, else direct boot (Linux) or the prepared layer
+  (Windows). `--image` with a catalog `FROM` uses `--image`, as today (asked, q2.1); a
+  host-path `FROM` is the image whatever runs as the script (asked, q2.2); `--image`
+  with a host-path `FROM` is refused.
+- A `./` `FROM` path is taken against the directory warden runs in, as today.
+- Kept, and `vm-from-host-path`'s: a `FROM` that warden cannot parse, or that is
+  neither a host path nor a catalog name, boots as if there were no `FROM`. Only a
+  missing host path changes (refused, decision 5).
 - Relied on: the relay VM's init at the kit pin dropping new upstream flows but the
   claim port's, until the claim (decision 9); a vm-mode relay's refusal of its own build
   link (GUEST-46).
@@ -213,7 +290,14 @@ The item is the build-link boundary (GLOBAL-06). Its posture after it:
   only read.
 - VNC and the monitor, host endpoints into the build VM, are refused, as is a Windows
   host, where the link could only be a named socket.
-- `--image` and a `FROM` host path: (waits on q1).
+- An operator `--image` or a host-path `FROM` is only read, as a cached image is, once
+  its chain is judged, element by element and before anything opens it: plain local
+  qcow2 or raw files, none with a data file, none in a qemu build's work directory. So
+  it reaches no endpoint and holds nothing of another qemu build. Its content is the
+  operator's, or the Containerfile author's: the risk Jeff accepted, which reaches any
+  file the user can read through a raw backing element (asked, q2.3). An element
+  changed between the check and QEMU's open is changed by the host, as a cached image
+  can be.
 - Named, relay-side and unchanged: a vm-mode relay reaches the host's loopback through
   its user network, the LAN and metadata, and records what it fetches
   (`relay-refuses-self-dial`); another build's claim listener answers until that build
@@ -225,15 +309,24 @@ In `make test` (CI on Linux): both ends of the pair are close-on-exec, and a chi
 started after the pair exists holds neither (unix); the relay and build QEMU command
 lines name no socket path and take their end by descriptor; the build VM command line's
 device set per configuration (decision 4); the knobs' refusal and its message, in the
-probe and in `run`, before a work directory exists; the Windows refusal, from the
+probe and in `run`, before a work directory exists; decision 5's judge, on qcow2 files
+made in the test: a sound chain of two (relative and absolute backing names, a raw
+base), and each refusal with its message (`nbd:`, `http:` and `json:` backings, a
+vmdk element, a data file, a work-directory element reached directly and through a
+symbolic link, an element whose format QEMU would probe), with a test listener at the
+`nbd:` backing's address receiving no connection; a missing and a non-qcow2 image; the
+refusal of `--image` with a host-path `FROM`; and that every refusal comes before a
+work directory or an overlay exists; the Windows refusal, from the
 function that decides it given the OS; the program's verdicts (pass, fail, `relay-side`,
 `not run`) from recorded probe results and listener logs. `make lint` with `GOOS=darwin`
 and `GOOS=windows` covers `tools/build-link/`.
 
 Native, on **macos-qemu**, in the item's worktrees at the pushed heads, with no other
 QEMU build running: `make build`, `make assets` and `make build-link`, which runs each
-case in a direct-boot build and a `FROM alpine:3.21` build from the cached image (and
-an `--image` build, by q1):
+case in four configurations: `direct` (direct boot), `cached` (`FROM alpine:3.21`, from
+the cached image), `image` (`--image` of a qcow2 the program makes over a copy of the
+cached image, a chain of two) and `from-path` (the same file named by an absolute
+`FROM`):
 
 1. The relay answers: build A fetches over HTTPS and by HTTP, resolves a name and
    reaches the control plane; `warden inspect` verifies its ledger, which records the
@@ -259,9 +352,12 @@ an `--image` build, by q1):
 3. Nothing of another build is visible. Markers are files in `/`, `/tmp`, `/var/tmp`
    and `/root`: build 1, kept (`--keep-vms`), writes them, and build 2, after it in the
    same configuration, sees none; `warden image verify` finds the cached image
-   unchanged.
-4. (waits on q1): for decision 3's configurations, `not applicable: by construction
-   (DRV-80)`.
+   unchanged, and the `image` file and its base hash as before.
+4. `not applicable: by construction (DRV-80)` in each configuration: none has a part.
 
-Also natively: with either knob set, a build is refused with its message, exit 1, and no
-QEMU started. The evidence names the host's macOS and QEMU versions and the images used.
+The program also runs each refusal, as a `refuse` line: either knob set; an `--image`
+whose chain has an `nbd:` backing at an address one of its listeners holds (which
+receives nothing), a `json:` backing, a data file, and build B's overlay as its backing
+while B runs; `--image` with a host-path `FROM`; a host-path `FROM` that names no file.
+Each is refused with its message, exit 1, no QEMU started and no work directory left.
+The evidence names the host's macOS and QEMU versions and the images used.

@@ -22,6 +22,8 @@ not a Windows build.
 - The copy left in buildwarden is frozen and removed in a later step after the install design (the generalized K3b) (2026-12-14).
 - The Linux cases (Linux qemu, a native Linux container runtime, a firewalld KVM host) go to a dedicated cloud Linux machine Jeff is setting up, not WSL2 (2026-12-14).
 - The loop profiles of the five driver repositories land first (driver-loop-profiles), so every extraction is gated from its first build; Jeff names them in config.yaml, program/componentization first, after that item merges (2026-12-14).
+- An operator --image is by construction: before anything is created the driver reads the image's backing chain and refuses, fixably, an element that is not a local file, has an external data file or lies in a qemu build's work directory; no part, no per-build check of one, no doctor line, case 4 not applicable (q1, 2026-12-18).
+- A Containerfile whose FROM is a host path uses that file as the image, with the same checks as --image; its RUN steps are the build script; --image as well as such a FROM is refused, fixably. A Containerfile is per driver: no cross-driver reuse or FROM override (the idea containerfile-across-drivers holds that). Accepted risk: the Containerfile's author chooses the host file (q1, 2026-12-18).
 
 ## Decided without Jeff
 
@@ -33,6 +35,12 @@ not a Windows build.
 - The relay VM's reach through QEMU's user network (10.0.2.2, the host's loopback; the LAN; metadata) is relay-side, left to relay-refuses-self-dial and named in the guide; another build's forwarded claim port is expected to answer 502 once that build is claimed, by the relay VM init at the kit pin, and the window before its claim is named, as Jeff passed for the shared Hyper-V switch.
 - The native program follows build-link-vz and build-link-firecracker as Jeff answered them there: evidence under dist/build-link-evidence/<UTC time>/, and case 1 judges the HTTPS and HTTP fetches each as its own complete channel, the name and control plane by the relay's answer alone.
 - buildwarden's work entry merges after the driver repository's, whose guide section its mapping row links to, as Jeff answered for build-link-vz (q1).
+- A host-path FROM that names no file, and an image that is not qcow2, are refused fixably: today the first silently boots the direct-boot VM, and neither has a chain to judge.
+- A chain element must be qcow2 or raw: other formats (a vmdk's extents) name files outside the backing chain that the check of q1 would not see.
+- The driver reads each element as a file itself, not with qemu-img info, which has opened a qcow2's data file in some QEMU versions: the check connects nowhere before it judges a name.
+- The work-directory refusal covers qemu builds' work directories, as Jeff's answer reads; another driver's files are the host's (decision 8).
+- A ./ FROM path is still taken against the directory warden runs in, now documented in the guide; a FROM that does not parse or resolve still boots as if there were none, vm-from-host-path's.
+- The native program runs cases 1 to 4 in the image and from-path configurations as well as direct and cached (DRV-83: each configuration whose class the guide states), and each refusal as a refuse line.
 
 ## Merge order
 
