@@ -26,6 +26,10 @@ In the extracted repository, in this order: classify each configuration; fix the
 - The host-mode relay's reach of the Mac's addresses outside GUEST-46's list (a global IPv6, a CGNAT or public IPv4) is relay-side, out of the brief's scope: the guide names it as the relay's limit, and case 2 reports each such address as relay-side, neither pass nor fail, so the item's validation does not fail on what only the relay can fix.
 - The native program listens on every address of the Mac, so that what reaches the host is seen there; on the link each target must answer exactly as an address that exists nowhere does, since the relay's netstack takes every TCP connection whatever its destination.
 - The native program needs no root, runs case 2 with two builds at once (macOS's limit) on two /30s, reports a case it cannot run as not run with exit 2, and prints case 4 as not applicable.
+- The relay's end of the socket pair is handed over rather than duplicated (TakeRelayEnd): once the relay has started, the driver holds no copy of it, as decision 5 asks, and Close no longer touches it.
+- Case 2's "traffic before warden-boot" is judged on the NIC's counters and the DHCP lease in relay.log; the ledger is kept as evidence, not judged, since what macOS sends before warden-boot varies by version and network.
+- Case 3: a marker the guest cannot write (the read-only system volume at `/`) is listed under the line, not failed; the case fails when the first build wrote none. The kept build's work directory goes under the evidence directory (`--tmpdir`) and is removed after the case, so `warden clean` is not run on the Mac's other kept builds.
+- The guest's devices pass when its virtio devices are one NIC and its disk(s) and every other PCI device is a bridge; anything else is a fail that names it, to be read against the native evidence.
 
 ## Merge order
 
