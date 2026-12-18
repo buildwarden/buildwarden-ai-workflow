@@ -32,6 +32,19 @@ work:
       - buildwarden/buildwarden-driver-firecracker
 hosts:
   - linux-kvm
+triggers:
+  - kind: security
+    why: 'the build-link boundary: per-build slot check, doctor compares every rule, accepts firewalld when upstream TAPs are in its trusted zone, setup repairs slots'
+    by: cloud/20261218T050146Z
+    raised_at: 2026-12-18T05:04:58Z
+  - kind: surface
+    why: 'new ''build link: <part>'' errors and fixes, doctor lines, guide ''The build link'' and Setup, installation.md, make build-link and sudo dist/build-link'
+    by: cloud/20261218T050146Z
+    raised_at: 2026-12-18T05:04:58Z
+  - kind: departure
+    why: zone asked per upstream TAP instead of wfc+u; Go program not a script; TAP ownership checked; Network Isolation heading renamed in buildwarden
+    by: cloud/20261218T050146Z
+    raised_at: 2026-12-18T05:04:58Z
 questions:
   - id: q1
     text: |-
@@ -50,12 +63,9 @@ questions:
     answer: 'Jeff, in the sitting. 1: "It is being installed strictly for testing usage on the linux host now" (firewalld is being installed on linux-amd64-tester1, the linux-kvm host, for testing; the firewalld case runs there). 2: "Yes, after (Recommended)": buildwarden after the driver repository; the item yaml carries it.'
     answered_at: 2026-12-18T05:01:36Z
     applied: design
-leases:
+marks:
   - step: design
-    by: cloud/20261218T043516Z
-    until: 2026-12-18T06:44:22Z
-    released: 2026-12-18T04:55:05Z
-    why: waiting on q1
-  - step: design
+    result: pass
     by: cloud/20261218T050146Z
-    until: 2026-12-18T07:02:01Z
+    when: 2026-12-18T05:04:58Z
+    note: design complete with q1 folded in (firewalld case on linux-amd64-tester1; buildwarden after the driver)
