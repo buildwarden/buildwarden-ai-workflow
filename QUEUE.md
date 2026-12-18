@@ -7,14 +7,12 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | Item | Priority | State | Owed |
 |---|---|---|---|
 | program-land | 2 | held |  |
-| build-link-container | 3 | unknown | see Notes |
-| build-link-firecracker | 3 | unknown | see Notes |
+| build-link-container | 3 | needs-jeff | build (cloud, waits for q2) |
+| build-link-firecracker | 3 | needs-host | validate/linux-kvm (host:linux-kvm) |
 | build-link-hyperv | 3 | queued | design (cloud, waits for k3-hyperv-binary) |
-| build-link-qemu | 3 | unknown | see Notes |
-| build-link-vz | 3 | unknown | see Notes |
-| extract-qemu | 3 | unknown | see Notes |
-| hyperv-service-fewer-starts | 3 | pr-ready | merge (machine:windows-desktop) |
-| k3-hyperv-binary | 3 | working | build (cloud) |
+| build-link-qemu | 3 | needs-jeff | design (cloud, waits for q1) |
+| build-link-vz | 3 | needs-jeff | build (cloud, waits for q2) |
+| k3-hyperv-binary | 3 | working | build (cloud, waits for q2) |
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
@@ -61,9 +59,19 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | wf-failed-commit-leaves-state-write | 53 | idea |  |
 | hyperv-service-native-host-calls | 54 | idea |  |
 | loop-pr-ready-behind-trunk | 55 | idea |  |
-| profile-unaffected-agent-docs | 56 | idea |  |
+| vz-unused-linux-vm | 56 | idea |  |
+| warden-driver-failed-after-claim | 57 | idea |  |
+| podman-proxy-env-in-build | 58 | idea |  |
+| relay-dns-not-in-ledger | 59 | idea |  |
 
-26 items have merged (`items/done/`).
+29 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- build-link-container: q2 (blocks build): Finding f3: what should make build-link exit with when a case could not run on this host? The design ('What a user sees') gives one line per case, '<case id> <what> : pass|fail', and exit 0 when every case passes, 1 otherwise. Its Tests section has windows-desktop give back the shell-mode cases, which have no script(1) there. The branch prints a third verdict, 'not run (<why>)', and exits 0 when no case fails. So cases that were not run count toward a green exit, in CI's build-link job and in a native session. Cases are not run for: 1s and 2s with no script(1); the IPv6 faults on a kernel or runtime without IPv6; and 4-engine on finch, which has no remote engine. f1, f2 and f4 are fixed and pushed. The answer decides make build-link's exit code, its line format, and the guide's make build-link row.
+- build-link-qemu: q1 (blocks design): The design stops at decision 5; the link (an inherited socket pair), the by-construction configurations, the refused debug knobs and Windows host, and the native program are written (items/build-link-qemu.design.md). Depends on the answer: --image's class, whether there is a per-build check and a doctor part, case 4, the guide's and the mapping row's classes. 1. What class should an operator --image be? Today it is any qcow2 on the host, opened under the build's overlay; its header can name a backing file anywhere, a network block protocol (nbd:, http:, json:) or an external data file, and it can be another build's overlay in a kept or running warden-qemu-<id>-* work directory. The brief says 'by configuration or refused'. By DRV-80's wording a part the operator made is by configuration, but DRV-82's doctor cannot check it: doctor is not told the image, and every check of it is one the build's own privileges can make. 2. What should a FROM host path (FROM /x, FROM ./x) do? It is the same file, but chosen by whoever wrote the build context, not the operator. vm-from-host-path (held until the program ends) also covers it, for qemu and firecracker, with the silent fallback of a FROM that does not translate; this item would take only qemu's host path, leaving that item firecracker's and the fallback.
+- build-link-vz: q2 (blocks build): Four questions from the review's findings f1 to f4; what does not depend on them is pushed already (driver 6e2ac25): case 1 now finds each fetch in the ledger by its own channel (an open record of its method and URL, scheme included, that a close record ends), and case 3 fails when any marker but the one in / was not written or not tried. 1. (f1) Where should make build-link keep its evidence when BUILD_LINK_OUT is not given? The design (decision 8, 'What a user sees', 'Defaults and fallbacks') names both the binary dist/build-link and the default evidence directory dist/build-link/<UTC time>/. A file cannot hold a directory, so every run without BUILD_LINK_OUT, AGENTS.md's macos-vz case 7 as written, exits 2 before any case. Depends on it: the default in tools/build-link/main.go and its -out help, the Makefile's comment, the guide's sentence, the design's text, and a test that the default directory can be made beside a built dist/build-link. 2. (f2) What should native case 1 expect of the ledger? The design says it 'records each exchange': the HTTPS fetch, the HTTP fetch, the name and the control plane. build-ledger v1 has records only for HTTP channels and artifacts; the relay at the kit pin (d0285551) forwards DNS with no record (the idea relay-dns-not-in-ledger), and its control plane (relay/controlplane.go) answers /health itself, with no record either. Depends on it: what case 1 checks, its line's wording, the guide's case 1 and the design's case 1 sentence. 3. (f3) What should native case 2 expect of the guest's traffic before warden-boot? The design: the guest's NIC counters at the probe's start are not zero, 'and the relay's log and ledger show what it received of it (its DHCP lease, macOS's own requests)'. As built: the counters (out > 0) and a DHCP ACK in relay.log are judged; the ledger is kept as evidence, not judged, because what macOS sends before warden-boot varies by version and network, and mDNS, its commonest traffic, is no HTTP channel and has no ledger record. Depends on it: judgeTraffic and its test, the guide's case 2 and the design's case 2 text. 4. (f4) Should native case 3 keep a marker in /? The design lists markers in /, /tmp, /var/tmp, /Users/Shared and the build user's home, and an NVRAM variable. On macOS / is the sealed read-only system volume, so no build can write that marker and it tests nothing; as built, a / marker the guest cannot write is listed under the line and not failed, a choice not asked. Depends on it: report.MarkerDirs, case 3's judging and its test, the guide's case 3 and the design's case 3 text.
+- k3-hyperv-binary: q2 (blocks build): The windows-hyperv round at 46525d7 failed qualification: the pinned suite (v0.7.0-dev.6) sends a 16-character claim token, and the relay disk's init (copied unchanged at the pin, decision 82) and the driver's RelaySeed.Validate accept only 64 lowercase hex digits. suite-claim-token-relay-vm fixed this in core (DRV-85, merged 3f4b578e), but no tag holds it: program/componentization is at df101cf9 = v0.7.0-dev.6-30. The design says the pin is a tag (decision 6, yours), moves only by make pin-core with a tag (10, 11: module-check refuses a pseudo-version), and that the builder stops if the pin would move. extract-firecracker moved its pin to a pseudo-version instead. The same range also changes tools/relay-vm/init (26bf70e3, GUEST-57: the upstream interface accepts only the claim port, written for relays sharing the Hyper-V NAT) and cmd/relay (binds the build link alone). Nothing more can be built for case 3 until the pin's form is decided; the trunk is merged in and pushed at 53177568. How does the pin move?
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -114,13 +122,17 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - wf-failed-commit-leaves-state-write: an idea to scope: A wf command whose state commit fails (here wf apply, on a git index lock held by a concurrent push) says nothing is changed but leaves its write in the state worktree, so the rerun reads it as done and refuses
 - hyperv-service-native-host-calls: an idea to scope: The Hyper-V network service calls the host natively (WMI) in place of PowerShell
 - loop-pr-ready-behind-trunk: an idea to scope: A PR-ready entry whose PR GitHub reports behind or conflicting with its trunk waits for a machine's merge forever: wf owes no build to merge the trunk in, and refuses a claim of one (extract-container #188 and extract-vz #192 after extract-firecracker merged, 2026-12-18)
-- profile-unaffected-agent-docs: an idea to scope: buildwarden's loop profile leaves AGENTS.md (and the other top-level docs, CONTRIBUTING.md) out of every host's unaffected list, so a docs-only trunk merge into a PR-ready branch makes its native passes stale (extract-container's macos-finch and container-any, extract-vz's macos-vz, 2026-12-18)
+- vz-unused-linux-vm: an idea to scope: The vz driver keeps an unused Linux VM constructor (NewLinuxVM, vz_create_linux_vm, with NAT and a shared directory) from when its relay ran in a VM; remove it (internal/vz/vm.go, vz_darwin_arm64.*, vz_stub.go)
+- warden-driver-failed-after-claim: an idea to scope: warden at v0.7.0-dev.6 reports 'lost the connection to the relay' when a driver fails after relay-started (DRV-54's fourth row), losing the driver's fixable error, as the container driver's teardown removes the relay before the kit sends failed
+- podman-proxy-env-in-build: an idea to scope: Under podman the container driver's build container inherits the host's HTTP_PROXY and HTTPS_PROXY (podman's --http-proxy defaults to true), so a build's HTTP clients aim at a proxy the build namespace cannot reach instead of the relay
+- relay-dns-not-in-ledger: an idea to scope: buildwarden's overview.md says the relay records the build's DNS lookups, but the relay writes no ledger record for them and build-ledger v1 has none
 
 ## Notes
 
+- build-link-container: validate/linux-any: buildwarden/buildwarden-driver-container lists no native.unaffected.linux-any, so every change of its branch re-runs the host
+- build-link-container: validate/linux-any: buildwarden/buildwarden lists no native.unaffected.linux-any, so every change of its branch re-runs the host
+- the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
+- the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- item build-link-container: no clone of buildwarden/buildwarden-driver-container: run git clone https://github.com/buildwarden/buildwarden-driver-container.git .dev/checkouts/buildwarden/buildwarden-driver-container
-- item build-link-firecracker: no clone of buildwarden/buildwarden-driver-firecracker: run git clone https://github.com/buildwarden/buildwarden-driver-firecracker.git .dev/checkouts/buildwarden/buildwarden-driver-firecracker
-- item build-link-qemu: no clone of buildwarden/buildwarden-driver-qemu: run git clone https://github.com/buildwarden/buildwarden-driver-qemu.git .dev/checkouts/buildwarden/buildwarden-driver-qemu
-- item build-link-vz: no clone of buildwarden/buildwarden-driver-vz: run git clone https://github.com/buildwarden/buildwarden-driver-vz.git .dev/checkouts/buildwarden/buildwarden-driver-vz
-- item extract-qemu: no clone of buildwarden/buildwarden-driver-qemu: run git clone https://github.com/buildwarden/buildwarden-driver-qemu.git .dev/checkouts/buildwarden/buildwarden-driver-qemu
+- the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
+- the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
