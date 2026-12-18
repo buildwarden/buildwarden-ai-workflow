@@ -8,3 +8,7 @@ work:
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
     branch: feat/loop-pr-ready-behind-trunk
+leases:
+  - step: build
+    by: cloud/20261218T230306Z
+    until: 2026-12-19T01:03:41Z
