@@ -27,3 +27,10 @@ In the extracted repository, in this order: classify each configuration; fix the
 - The relay VM keeps its COM1: it is the relay's console, no path of the build environment, and its init reads nothing from it.
 - The shared NAT's reach through a relay (the host's vNIC, the LAN, metadata) is the relay's limit, named in the guide and reported `relay-side`, as for qemu and vz; bounding it is relay-refuses-self-dial.
 - The native program follows the qemu and container programs Jeff reviewed: a case that cannot run fails, never a pass; exit 0, 1 or 2; the evidence under `dist\build-link-evidence\<UTC time>\` by default; case 1's ledger check covers the HTTPS and HTTP fetches only, since the ledger records no name lookups (Jeff's answer to build-link-firecracker q2.2).
+- The Hyper-V socket line of case 2 fails on a connection the host accepts, as vz's case 2 fails on a VM socket that opens: by construction names the channel, and the native case still shows that nothing on the validation host answers there. A refusal, a time-out or a socket family the guest cannot open passes, with the error kept as evidence.
+- `make build-link` takes the configuration from `BUILD_LINK_NETWORK` (none: the service's NAT), and its first line and the evidence name it, so that one program proves each configuration DRV-83 asks for (the staging of the second asked, q2).
+
+## Merge order
+
+1. buildwarden/buildwarden-driver-hyperv, `feat/build-link-hyperv`: the guide's "The build link" and the driver's changes.
+2. buildwarden/buildwarden, `feat/build-link-hyperv`: the mapping row, which links to that section.
