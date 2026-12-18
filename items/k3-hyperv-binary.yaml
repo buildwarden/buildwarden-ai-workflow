@@ -429,6 +429,14 @@ findings:
     by: cloud/20261218T193041Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: dfe382c6da52217f975c0718d320e63d32f6656a
+  - id: f38
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/evalimage.go:405
+    text: 'For Jeff to know, a consequence of where the lock is now taken: the base check and the download use http.DefaultClient with no time limit (evalimage.go:356, :405), and the design''s waits name none for them (the 45 minutes cover the prepare VM). Since dfe382c they run under hyperv-prepare, so a fetch that never ends holds the lock until its process is ended: each later image prepare prints the two lines and exits 0, a build''s refresh check starts nothing, image list and doctor show a refresh running, and clean with cache: true keeps the cache. At c3e2293 a fetch held no lock. The detached refresh a build starts has no terminal to end it from. Read only; no stalled connection was simulated. A limit on the fetch would be a new default, so it is his to choose (''What goes to Jeff'', point 3), and none is asked of this item.'
+    by: cloud/20261218T193041Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: dfe382c6da52217f975c0718d320e63d32f6656a
 marks:
   - step: design
     result: pass
