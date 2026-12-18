@@ -94,6 +94,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 13f25aa78d25c8c935dc88eb1582e60df0245514
       buildwarden/buildwarden-driver-hyperv: 96b80cf2f7b3718c7020588f484b364341faa427
+  - id: f2
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-driver-hyperv:tools/build-link/probe/main.go:211
+    text: 'classify names only a time-out and a refusal; any other error is kept as ''error: <text>'', and Go''s net errors carry the address (e.g. ''read udp 10.x:5000->192.0.2.1:9: wsarecv: An existing connection was forcibly closed by the remote host'', which Windows returns when an ICMP port-unreachable comes back). If the relay answers UDP to port 9 with port-unreachable, every link address reads differently from the reference only by its address and case 2''s link lines fail on a sound host. It fails closed, so it is no hole, but it can fail the native round spuriously: classify a connection reset (and unreachable) by kind, not by text with the address.'
+    by: cloud/20261218T231929Z
+    found_at:
+      buildwarden/buildwarden: 13f25aa78d25c8c935dc88eb1582e60df0245514
+      buildwarden/buildwarden-driver-hyperv: 96b80cf2f7b3718c7020588f484b364341faa427
 marks:
   - step: design
     result: pass
