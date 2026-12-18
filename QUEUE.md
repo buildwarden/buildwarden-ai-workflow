@@ -7,16 +7,16 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | Item | Priority | State | Owed |
 |---|---|---|---|
 | program-land | 2 | held |  |
-| build-link-container | 3 | queued | design (cloud, waits for extract-container) |
-| build-link-firecracker | 3 | queued | design (cloud, waits for extract-firecracker) |
+| build-link-container | 3 | unknown | see Notes |
+| build-link-firecracker | 3 | unknown | see Notes |
 | build-link-hyperv | 3 | queued | design (cloud, waits for k3-hyperv-binary) |
-| build-link-qemu | 3 | queued | design (cloud, waits for extract-qemu) |
-| build-link-vz | 3 | queued | design (cloud, waits for extract-vz) |
-| extract-container | 3 | needs-host | validate/macos-finch (host:macos-finch, leased to host:macos-finch/macbook.attended-20261217T230655Z) |
-| extract-firecracker | 3 | needs-host | validate/linux-kvm (host:linux-kvm) |
-| extract-qemu | 3 | working | validate/macos-qemu (host:macos-qemu); review (cloud) |
-| extract-vz | 3 | needs-host | validate/macos-vz (host:macos-vz) |
-| hyperv-service-fewer-starts | 3 | working | build (cloud, leased to cloud/20261217T230730Z) |
+| build-link-qemu | 3 | unknown | see Notes |
+| build-link-vz | 3 | unknown | see Notes |
+| extract-container | 3 | unknown | see Notes |
+| extract-firecracker | 3 | unknown | see Notes |
+| extract-qemu | 3 | unknown | see Notes |
+| extract-vz | 3 | unknown | see Notes |
+| hyperv-service-fewer-starts | 3 | needs-host | validate/windows-hyperv (host:windows-hyperv) |
 | k3-hyperv-binary | 3 | working | build (cloud) |
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
@@ -117,8 +117,12 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 ## Notes
 
-- the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
+- item build-link-container: no clone of buildwarden/buildwarden-driver-container: run git clone https://github.com/buildwarden/buildwarden-driver-container.git .dev/checkouts/buildwarden/buildwarden-driver-container
+- item build-link-firecracker: no clone of buildwarden/buildwarden-driver-firecracker: run git clone https://github.com/buildwarden/buildwarden-driver-firecracker.git .dev/checkouts/buildwarden/buildwarden-driver-firecracker
+- item build-link-qemu: no clone of buildwarden/buildwarden-driver-qemu: run git clone https://github.com/buildwarden/buildwarden-driver-qemu.git .dev/checkouts/buildwarden/buildwarden-driver-qemu
+- item build-link-vz: no clone of buildwarden/buildwarden-driver-vz: run git clone https://github.com/buildwarden/buildwarden-driver-vz.git .dev/checkouts/buildwarden/buildwarden-driver-vz
+- item extract-container: no clone of buildwarden/buildwarden-driver-container: run git clone https://github.com/buildwarden/buildwarden-driver-container.git .dev/checkouts/buildwarden/buildwarden-driver-container
+- item extract-firecracker: no clone of buildwarden/buildwarden-driver-firecracker: run git clone https://github.com/buildwarden/buildwarden-driver-firecracker.git .dev/checkouts/buildwarden/buildwarden-driver-firecracker
+- item extract-qemu: no clone of buildwarden/buildwarden-driver-qemu: run git clone https://github.com/buildwarden/buildwarden-driver-qemu.git .dev/checkouts/buildwarden/buildwarden-driver-qemu
+- item extract-vz: no clone of buildwarden/buildwarden-driver-vz: run git clone https://github.com/buildwarden/buildwarden-driver-vz.git .dev/checkouts/buildwarden/buildwarden-driver-vz
