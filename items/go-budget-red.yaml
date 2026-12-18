@@ -45,3 +45,7 @@ marks:
     by: jeff
     when: 2026-12-18T23:49:54Z
     note: 'Jeff: "Let''s up it to 6500 since adding tools doesn''t add cost to the application, just our development setup." (thread, 2026-12-18): the raise is approved, at 6,500'
+leases:
+  - step: build
+    by: cloud/20261218T234956Z
+    until: 2026-12-19T01:50:26Z
