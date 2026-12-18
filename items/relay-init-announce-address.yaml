@@ -69,3 +69,7 @@ marks:
     by: cloud/20261218T200624Z
     when: 2026-12-18T21:23:12Z
     note: 'delta from 02b92bb6: f1 really fixed (each guarded behaviour''s removal fails the test); no new findings; notes f2, f3 stand'
+leases:
+  - step: validate/windows-hyperv
+    by: host:windows-hyperv/windows-desktop.attended-20261218T222313Z
+    until: 2026-12-19T18:23:26Z
