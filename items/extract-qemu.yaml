@@ -391,3 +391,7 @@ marks:
     by: cloud/20261218T040245Z
     when: 2026-12-18T04:38:49Z
     note: 'trunk (extract-vz) merged in on Jeff''s word; AGENTS.md, structure.md and drivers.md conflicts keep firecracker, container, vz and qemu lines and anchors; docs only; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261218T040245Z
+    until: 2026-12-18T06:39:50Z
