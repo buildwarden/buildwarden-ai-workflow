@@ -1,0 +1,3 @@
+item: check-purpose-lines
+title: 'Every scenario a validation tool checks (the build-link tools'' cases and lines, and their guide entries) carries at least a one-sentence reason: what it is necessary for or what it prevents. After the componentization program completes.'
+priority: 65
