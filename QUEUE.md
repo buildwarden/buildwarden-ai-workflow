@@ -7,11 +7,11 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | Item | Priority | State | Owed |
 |---|---|---|---|
 | program-land | 2 | held |  |
-| relay-claim-attempt-timeout | 2 | needs-jeff | design (cloud, waits for q1) |
-| build-link-container | 3 | needs-host | validate/linux-any (host:linux-any, leased to host:linux-any/linux-amd64-tester1.attended-20261218T213922Z) |
-| build-link-firecracker | 3 | pr-ready | merge (machine:windows-desktop) |
-| build-link-hyperv | 3 | needs-jeff | design (cloud, waits for q1) |
-| build-link-vz | 3 | needs-host | validate/macos-vz (host:macos-vz) |
+| relay-claim-attempt-timeout | 2 | held |  |
+| build-link-container | 3 | unknown | see Notes |
+| build-link-firecracker | 3 | unknown | see Notes |
+| build-link-hyperv | 3 | needs-jeff | design (cloud, waits for q2) |
+| build-link-vz | 3 | unknown | see Notes |
 | prebuilt-artifacts | 3 | held |  |
 | hyperv-make-disk-refused-keeps-stamps | 4 | queued | build (cloud) |
 | workdir-in-context | 4 | held |  |
@@ -56,9 +56,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-release-image-driver-integration | 48 | idea |  |
 | kit-lookups-outside-warden-tree | 51 | idea |  |
 | driver-repos-bootstrap-check | 52 | idea |  |
-| wf-failed-commit-leaves-state-write | 53 | idea |  |
+| wf-failed-commit-leaves-state-write | 53 | unknown | see Notes |
 | hyperv-service-native-host-calls | 54 | idea |  |
-| loop-pr-ready-behind-trunk | 55 | idea |  |
+| loop-pr-ready-behind-trunk | 55 | unknown | see Notes |
 | vz-unused-linux-vm | 56 | idea |  |
 | warden-driver-failed-after-claim | 57 | idea |  |
 | podman-proxy-env-in-build | 58 | idea |  |
@@ -68,17 +68,20 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | shell-hold-deadlock | 62 | idea |  |
 | check-purpose-lines | 65 | idea |  |
 | allow-tag-through-direct-approval | 66 | idea |  |
+| relay-claim-warden-adoption | 67 | idea |  |
+| registry-repo-in-config | 68 | idea |  |
+| wf-clones | 69 | unknown | see Notes |
 
 32 items have merged (`items/done/`).
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
-- relay-claim-attempt-timeout: q1 (blocks design): The design is written in full (items/relay-claim-attempt-timeout.design.md); four details are marked (asked), each written with the recommendation, and nothing else depends on them. 1. Should warden claim a relay whose GET /healthz answers anything but 200 (a relay that predates the check: a Hyper-V boot disk not yet rebuilt, an older relay release from the operator's relay source, the Rust relay answer 404)? The design (decision 3) goes on to the tunnel and the claim as after a 200, and says so in a --verbose line. 2. Should the health check, the tunnel and the claim dial the relay directly, never through the proxy the environment names? Today the claim follows HTTP_PROXY for a relay address that is not loopback (relay-claim's known divergence N31), so the claim token and the collector token go through the proxy, and a 1 s bound would bound the connect to the proxy, not the relay. The design (decision 5) dials directly and removes N31 from the spec. 3. Will you add after: [buildwarden/buildwarden-specs] to the item's buildwarden work entry? LOOP.md's 'A change to a seam puts its specification first' asks for it, the specs PR must merge (and be tagged) before buildwarden pins it, and the item file is yours to edit. 4. Is it right that warden doctor gains no check (decision 12)? doctor starts no relay, so it has none to ask; use case 2 is met by the health answer itself and relaycfg's health check, which a driver or doctor holding a waiting relay calls.
-- build-link-hyperv: q1 (blocks design): Three questions; the design is written up to them (each gap is marked (q1.N)), and 1 changes what follows. 1. What class are the driver's two configurations, the service's NAT and a durable network's NAT? The extracted driver has no slots and no network of its own, so the brief's "ephemeral" and "durable slots" do not exist here; every build gets a Private switch made for it, whose only other adapter is its relay's. By construction (DRV-80) needs every part of the paths made for the build and attached to nothing of the host. Two things the driver cannot make per build: (i) the NAT's Internal switch, which every relay's upstream adapter shares with the host's vNIC and every other build's relay, kept ones running; another build's relay answers nothing only because its relay disk's init drops new upstream flows (GUEST-57), which a relay from an older disk (the linked copy's, sharing a NAT) or any other VM on that switch need not do; (ii) Hyper-V sockets: every VM can connect to a service the host registers (HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Virtualization\GuestCommunicationServices) whenever a host process listens on it, a hypervisor channel outside the relay that no VM setting removes. Hyper-V's management (VMConnect, the synthetic keyboard) is named in the guide as the build user's own control of its VMs whichever you choose. Depends on it: the parts, the per-build check, doctor's rows and privilege, case 4, the guide's class and the mapping row. 2. Should the build VM keep its COM1 pipe? It is wired to \\.\pipe\warden-build-<id>, which the driver never opens: any host process that opens it first reads what the guest writes and can write back, a host endpoint on a path of the build. The guest's COM1 writes are best effort (the kit's winguest), so a build runs the same without it. Depends on it: decision 4, run's stderr line, the VM test and case 2's device lines. 3. Should buildwarden's entry be after the driver repository's, as for build-link-firecracker and build-link-container? Its mapping row links to the guide section the driver's PR adds; the item's entries name no order today.
+- build-link-hyperv: q2 (blocks design): One question; the design is complete on its recommendation, marked (asked, q2). 1. How should the native round prove the second configuration, a durable network's NAT? DRV-83 asks for cases 1 to 4 in each configuration whose class the driver states, and with your 1b both are by construction. A host has one NAT in practice: warden setup refuses a durable network beside the service's NAT, and the service will not make its own beside another. So both can run only if the round swaps them. Depends on it: decision 10, the BUILD_LINK_NETWORK variable in What a user sees and Defaults, the guide's line that both are validated natively, and the native Tests.
 
 ## As Jeff chooses, 4: saved for scoping
 
 - program-land: q1 (a hold, resumes every program trunk has the program's last phase merged): Held until the program's end (program-north-star Decision 12): program-land lands the componentization program, so it starts only once every program trunk has the program's last phase merged. Resume then, or earlier on Jeff's word for an early landing. Recommended: resume it
+- relay-claim-attempt-timeout: q2 (a hold, resumes program-end): Jeff, 2026-12-18: postponed, since the scoped ARP-broadcasting fix (relay-init-announce-address) covers the Windows startup slowness; it can happen after the program
 - prebuilt-artifacts: q10 (a hold, resumes program-end): (q1 in the old loop) Hold (Jeff, 2026-11-21), replacing the K1 hold: until the componentization program (FLOW-20) completes. The componentization program (FLOW-20) is the north star until it completes (Jeff, 2026-11-21): work not part of the component split waits; there is no release before the program ends and usage is low, so this item is cheaper done on the post-split structure. On resume the item returns to Design once for the delta the program's structure brings (K1's and later phases': the lookup beside the driver, relaysource, what a driver binary reports for host-files.json, BOOT-02), and that delta is reviewed (FLOW-06, FLOW-19). Recommended: resume: the componentization program has completed (name the process item that retired FLOW-20); the item goes back to Design for the delta
 - workdir-in-context: q1 (a hold, resumes program-end): Hold (Jeff, 2026-11-21), replacing the K1 hold: until the componentization program (FLOW-20) completes. The componentization program (FLOW-20) is the north star until it completes (Jeff, 2026-11-21): work not part of the component split waits; there is no release before the program ends and usage is low, so this item is cheaper done on the post-split structure. On resume the item returns to Design once for the delta the program's structure brings (K1's and later phases': newRequest's refusal, the kit's work-directory backstop, the FROM check under the base image, start.base_image), and that delta is reviewed (FLOW-06, FLOW-19). Recommended: resume: the componentization program has completed (name the process item that retired FLOW-20); the item goes back to Design for the delta
 - collector-failure-fails-open: an idea to scope: A collector failure on build-script, bootstrap or cwd reaches the build as 404, so a bootstrap config that failed to load reads as no config and exclusive trust silently becomes append (fails open)
@@ -122,9 +125,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - relay-release-image-driver-integration: an idea to scope: Each relay release image is integration-tested on its platform's native host against the latest release of a known driver before the release is published, so a relay-VM startup script shared across drivers is proven per platform, not per item
 - kit-lookups-outside-warden-tree: an idea to scope: The kit's lookups of a driver's guest binaries and boot assets (driver.GuestBinary, relayvm.Find) fall back to warden's source tree and name it in their fix, which a driver binary built in its own repository does not have, and under which it silently takes the frozen copy's assets
 - driver-repos-bootstrap-check: an idea to scope: A driver moved to its own repository leaves tier 1's bootstrap-surface check (BOOT-07) behind: a change to its holder, image files or bootstrap code is tied to bootstrap.md by no check, only by the security trigger
-- wf-failed-commit-leaves-state-write: an idea to scope: A wf command whose state commit fails (here wf apply, on a git index lock held by a concurrent push) says nothing is changed but leaves its write in the state worktree, so the rerun reads it as done and refuses
 - hyperv-service-native-host-calls: an idea to scope: The Hyper-V network service calls the host natively (WMI) in place of PowerShell
-- loop-pr-ready-behind-trunk: an idea to scope: A PR-ready entry whose PR GitHub reports behind or conflicting with its trunk waits for a machine's merge forever: wf owes no build to merge the trunk in, and refuses a claim of one (extract-container #188 and extract-vz #192 after extract-firecracker merged, 2026-12-18)
 - vz-unused-linux-vm: an idea to scope: The vz driver keeps an unused Linux VM constructor (NewLinuxVM, vz_create_linux_vm, with NAT and a shared directory) from when its relay ran in a VM; remove it (internal/vz/vm.go, vz_darwin_arm64.*, vz_stub.go)
 - warden-driver-failed-after-claim: an idea to scope: warden at v0.7.0-dev.6 reports 'lost the connection to the relay' when a driver fails after relay-started (DRV-54's fourth row), losing the driver's fixable error, as the container driver's teardown removes the relay before the kit sends failed
 - podman-proxy-env-in-build: an idea to scope: Under podman the container driver's build container inherits the host's HTTP_PROXY and HTTPS_PROXY (podman's --http-proxy defaults to true), so a build's HTTP clients aim at a proxy the build namespace cannot reach instead of the relay
@@ -134,14 +135,17 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - shell-hold-deadlock: an idea to scope: warden shell dies after about 90 s idle: warden-io --hold's holdForShell ends in select {}, which Go's runtime declares a deadlock once no timer is left, killing the build container (kit cmd/warden-io/initialize.go, trunk too; seen on macos-finch in build-link-container's evidence)
 - check-purpose-lines: an idea to scope: Every scenario a validation tool checks (the build-link tools' cases and lines, and their guide entries) carries at least a one-sentence reason: what it is necessary for or what it prevents. After the componentization program completes.
 - allow-tag-through-direct-approval: an idea to scope: An agent may create a tag under Jeff's explicit approval, given as an attended action during the release
+- relay-claim-warden-adoption: an idea to scope: warden adopts relay-claim-attempt-timeout's /healthz and startup times: relaycfg's bounded dials (1 s, retried to ~120 s), the health check gating a single claim (refuse a relay without a 200 answer, keep following the proxy env), --verbose startup times, the Go relay's /healthz, then the drivers' relays; after relay-claim-attempt-timeout (Jeff, q1)
+- registry-repo-in-config: an idea to scope: Add buildwarden/buildwarden-registry to the queue config.yaml (its trunk and who merges it), so the driver-registry design's items can name it as work
 
 ## Notes
 
-- relay-claim-attempt-timeout: validate/windows-hyperv: buildwarden/buildwarden-specs lists no native.unaffected.windows-hyperv, so every change of its branch re-runs the host
 - config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
-- build-link-container: validate/linux-any: buildwarden/buildwarden-driver-container lists no native.unaffected.linux-any, so every change of its branch re-runs the host
-- build-link-container: validate/linux-any: buildwarden/buildwarden lists no native.unaffected.linux-any, so every change of its branch re-runs the host
-- the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
+- the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
 - the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
+- item build-link-container: no clone of buildwarden/buildwarden-driver-container: run git clone https://github.com/buildwarden/buildwarden-driver-container.git .dev/checkouts/buildwarden/buildwarden-driver-container
+- item build-link-firecracker: no clone of buildwarden/buildwarden-driver-firecracker: run git clone https://github.com/buildwarden/buildwarden-driver-firecracker.git .dev/checkouts/buildwarden/buildwarden-driver-firecracker
+- item build-link-vz: no clone of buildwarden/buildwarden-driver-vz: run git clone https://github.com/buildwarden/buildwarden-driver-vz.git .dev/checkouts/buildwarden/buildwarden-driver-vz
+- item wf-failed-commit-leaves-state-write: no clone of buildwarden/buildwarden-ai-workflow: run git clone https://github.com/buildwarden/buildwarden-ai-workflow.git .dev/checkouts/buildwarden/buildwarden-ai-workflow
+- item loop-pr-ready-behind-trunk: no clone of buildwarden/buildwarden-ai-workflow: run git clone https://github.com/buildwarden/buildwarden-ai-workflow.git .dev/checkouts/buildwarden/buildwarden-ai-workflow
+- item wf-clones: no clone of buildwarden/buildwarden-ai-workflow: run git clone https://github.com/buildwarden/buildwarden-ai-workflow.git .dev/checkouts/buildwarden/buildwarden-ai-workflow
