@@ -114,6 +114,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 1e687c33be4ed07d45826759222314f80dc94d94
       buildwarden/buildwarden-driver-firecracker: 37b1a2630d4d5e97b1c7cb169a7b6063af6773c4
+  - id: f6
+    class: note
+    rule: 'design (What a user sees: doctor)'
+    where: buildwarden/buildwarden-driver-firecracker:internal/firecracker/doctor.go:167
+    text: 'When this user owns no slot, doctor now prints ''skip  build link: <part> (no slots to check)'' for all five parts. Neither the design''s doctor lines nor the note''s ''Decided without Jeff'' has this. As root with no slots owned by SUDO_USER, it also skips slot rules, though checkRules derives its rules from the slots present whoever owns them. The network slots line FAILs in that case anyway, so nothing is passed silently. A line in the note would cover it.'
+    by: cloud/20261218T050146Z
+    found_at:
+      buildwarden/buildwarden: 1e687c33be4ed07d45826759222314f80dc94d94
+      buildwarden/buildwarden-driver-firecracker: 37b1a2630d4d5e97b1c7cb169a7b6063af6773c4
 marks:
   - step: design
     result: pass
