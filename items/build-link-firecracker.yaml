@@ -84,6 +84,17 @@ questions:
     answer: 'Jeff, in the sitting. 1: "1a evidence dir (Recommended)": evidence goes under dist/build-link-evidence/<UTC time>/ by default; the binary keeps its name. 2: "2a relay answer (Recommended)": case 1 checks the ledger for the HTTPS fetch, the HTTP fetch and the artifact as complete channels; the name is proved by the relay answer alone, and the case line and design say the ledger records no name lookups.'
     answered_at: 2026-12-18T05:51:02Z
     applied: 3e7c710a5adcb816e61e12b75021ceb8a487acd4
+  - id: q3
+    text: |-
+      One question from linux-kvm's fail at 3e7c710 (case 1); the other causes are fixed and pushed without it.
+      1. What should sudo warden setup --driver firecracker --slots N do on a host that already has more than N slots? The design (decision 6) says setup makes each slot exactly as the parts state, and AGENTS.md's linux-kvm case 1 runs setup --slots 2 and then the root doctor. Setup today, as at the trunk, reloads the table and chains for slots 0 to N-1 only and leaves the interfaces of slots N and up: on linux-amd64-tester1 (16 slots from its systemd unit) slots 2 to 15 kept their interfaces and lost every rule, so builds still take them (ownedSlots counts every slot whose TAPs the user owns) and fail closed at the claim, and the root doctor, whose rule comparison is this item's, rightly FAILs slot rules with setup's fix. Changing what --slots does, or what case 1 expects, is yours. Depends on it: setup's slot list and its test, the guide's Setup section (and its 'To remove the slots' paragraph), and AGENTS.md case 1.
+    options:
+      - '1a (recommended): setup removes the slots numbered N and up that it finds (their interfaces; it already refuses while any slot is in use and reloads every rule), so the host has exactly N slots, each with its rules; setup''s output says how many it removed, and the guide says --slots N leaves exactly N. Costs: a smaller --slots on a host shrinks it, which today it never does.'
+      - '1b: setup refuses when it finds more slots than --slots, naming the fix (re-run it with --slots M for the M found, or remove the extra slots as the guide says). Costs: case 1 on tester1 then needs a --slots it cannot pass without the count, so AGENTS.md case 1 changes too.'
+      - '1c: setup stays as it is; AGENTS.md case 1 runs setup with no --slots (or ends with a setup at the host''s own count) so the root doctor is sound, and setup''s partial reload is filed as an idea. Costs: setup --slots N with fewer than exist still leaves unusable slots that doctor reports.'
+    blocks: build
+    by: cloud/20261218T200624Z
+    asked_at: 2026-12-18T20:27:45Z
 findings:
   - id: f1
     class: fix
