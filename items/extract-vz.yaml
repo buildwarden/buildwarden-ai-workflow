@@ -157,6 +157,14 @@ marks:
     by: cloud/20261218T002357Z
     when: 2026-12-18T02:18:25Z
     note: trunk (99ba30eb, extract-firecracker) merged in on Jeff's word; AGENTS.md (and for vz drivers.md) conflicts kept both drivers' frozen-copy lines; docs only
+  - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: 828a98eb0b5f1ed9dc4dcb1f88ce6740c2a2d716
+      buildwarden/buildwarden-driver-vz: bab3bb1c2ab90cb5f91f852a545233a607e79c60
+    by: cloud/20261218T002357Z
+    when: 2026-12-18T02:21:59Z
+    note: 'delta: trunk merge 828a98eb keeps both frozen-copy lines in AGENTS.md and both drivers'' pointers in drivers.md, anchors resolve; branch''s own change unchanged; notes f3, f4 stay'
 leases:
   - step: publish
     by: cloud/20261218T002357Z
@@ -166,6 +174,3 @@ leases:
     until: 2026-12-18T02:36:10Z
     released: 2026-12-18T00:36:20Z
     why: not merged; the next run tries again
-  - step: review
-    by: cloud/20261218T002357Z
-    until: 2026-12-18T04:20:11Z
