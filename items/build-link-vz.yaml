@@ -30,6 +30,17 @@ work:
     branch: feat/build-link-vz
 hosts:
   - macos-vz
+questions:
+  - id: q1
+    text: |-
+      One question; the design is otherwise complete, and its answer changes nothing else (the merge order is marked (asked)).
+      1. Should buildwarden's work entry be after the driver repository's, as for build-link-container and build-link-firecracker? Its mapping row links to the "The build link" section the driver's PR adds to docs/guide.md, and the item's work entries name no order today.
+    options:
+      - '1a (recommended): yes, after. Costs: none; buildwarden''s PR waits for the driver''s merge.'
+      - '1b: no order. Costs: if buildwarden''s PR merges first, the row''s link dangles until the driver''s PR merges.'
+    blocks: design
+    by: cloud/20261218T050146Z
+    asked_at: 2026-12-18T05:26:02Z
 leases:
   - step: design
     by: cloud/20261218T050146Z
