@@ -351,7 +351,11 @@ marks:
     by: cloud/20261218T002357Z
     when: 2026-12-18T02:21:37Z
     note: 'delta: docs only; f9 fixed (refusal shows only with -v, else the build waits to --timeout), f10 carried (103/107 bytes); q2 carried'
-leases:
   - step: validate/macos-qemu
+    result: pass
+    at:
+      buildwarden/buildwarden: 7f454833a867612f1290e2eb2fdade4da0915eec
+      buildwarden/buildwarden-driver-qemu: 996557257302e84ddf84f8a1efd75afe997fa0d9
     by: host:macos-qemu/macbook.attended-20261218T023127Z
-    until: 2026-12-18T22:32:38Z
+    when: 2026-12-18T03:11:04Z
+    note: all five cases as expected at 996557257302; suite passes both tiers (--guest linux); 3e run as worded (driver ends on SIGHUP) and with its group held, where clean kills the stopped run process, both QEMUs and the work dir; evidence/extract-qemu/macos-qemu-996557257302.md
