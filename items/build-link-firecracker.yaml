@@ -216,3 +216,7 @@ marks:
     by: cloud/20261218T055110Z
     when: 2026-12-18T06:01:13Z
     note: 'delta pass from driver 37b1a263: f1-f5 each really fixed, q2 applied; no new findings'
+leases:
+  - step: validate/linux-kvm
+    by: host:linux-kvm/linux-amd64-tester1.attended-20261218T175739Z
+    until: 2026-12-19T13:58:09Z
