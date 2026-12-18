@@ -1,6 +1,6 @@
 # Written by native/native-tick.sh (merge). One line of reason, no logs.
 machine: windows-desktop
-last_run: 2026-12-18T03:05:01Z
-outcome: merged
-reason: "merged: extract-container"
-since: 2026-12-18T03:05:01Z
+last_run: 2026-12-18T03:10:01Z
+outcome: idle
+reason: "idle: no merge owed"
+since: 2026-12-18T03:10:01Z
