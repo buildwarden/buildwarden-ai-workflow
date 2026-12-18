@@ -188,7 +188,11 @@ marks:
     by: host:macos-qemu/macbook.attended-20261218T184928Z
     when: 2026-12-18T19:40:31Z
     note: 'make build-link at bc01499c86f1 exits 1: direct cases 1-3 not run (script''s chmod missing from the direct-boot initramfs, exit 127) and case 2 ARP fails in every configuration (relay and build VM NICs share MAC 52:54:00:12:34:56, probe drops own-MAC frames); refusals, other lines and repo cases 1-5 pass; evidence/build-link-qemu/macos-qemu-bc01499c86f1.md'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 7910f74d437a0dc588a45d27b8d6ba53bc3bf6bd
+      buildwarden/buildwarden-driver-qemu: e3313cfe012ebceae9d125ea45527a35e0a8e1e5
     by: cloud/20261218T200624Z
-    until: 2026-12-18T22:12:08Z
+    when: 2026-12-18T20:17:05Z
+    note: 'macos-qemu fail fixed at driver e3313cf: busybox chmod fallback for direct boot; probe drops only outgoing frames (shared default MAC); case 3 judges the cached image''s own verify line; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
