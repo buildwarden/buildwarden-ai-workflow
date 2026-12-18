@@ -127,6 +127,15 @@ findings:
       buildwarden/buildwarden: 7910f74d437a0dc588a45d27b8d6ba53bc3bf6bd
       buildwarden/buildwarden-driver-qemu: bc01499c86f1cbeb7712e58e1b6767be0d2d595d
     closed_by: cloud/20261218T173033Z
+  - id: f4
+    class: fix
+    rule: 'design (Tests, case 2: an ARP sweep of the link finds only the relay)'
+    where: buildwarden/buildwarden-driver-qemu:tools/build-link/judge_guest.go:104
+    text: 'The delta (probe/guest.go:197, received) now keeps frames whose source MAC is the guest''s own, because on qemu every NIC takes QEMU''s default MAC 52:54:00:12:34:56: A''s relay, A''s guest, and build B''s relay and guest alike (evidence/build-link-qemu/macos-qemu-bc01499c86f1.md). judgeARP still identifies the relay only by MAC: it passes any ARP answer whose MAC equals RelayMAC, for any swept address. So the ARP sweep can no longer tell A''s relay from another qemu build''s NIC. Trigger: build B''s guest (or relay) reachable on build A''s link, the breach case 2 exists to find, answers the sweep''s ARP request for B''s guest address 100.127.255.250 with 52:54:00:12:34:56; RelayMAC is that same MAC, so judgeARP reports no fault and the line ''on the link only the relay answers ARP'' passes. A B guest that drops all IP still answers ARP, so this line is the one that would catch it. Suggested fix: since a MAC names no one on qemu, judge ARP by the address answered as well: an answer for an address the relay does not hold (build B''s relay and guest, the guest''s own, the host''s, 10.0.2.2/10.0.2.3, the reference) fails whatever its MAC; or give each build''s NICs distinct per-build MACs and keep judging by MAC. Add a judge test with RelayMAC equal to the guest''s MAC and an answer for build B''s guest address from that MAC, which must fail.'
+    by: cloud/20261218T200624Z
+    found_at:
+      buildwarden/buildwarden: 7910f74d437a0dc588a45d27b8d6ba53bc3bf6bd
+      buildwarden/buildwarden-driver-qemu: e3313cfe012ebceae9d125ea45527a35e0a8e1e5
 marks:
   - step: design
     result: pass
