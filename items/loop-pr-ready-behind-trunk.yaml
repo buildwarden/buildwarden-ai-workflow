@@ -14,6 +14,15 @@ triggers:
     why: the branch changes .claude/agents/build.md, DESIGN.md, LOOP.md, cmd/wf/cmd_test.go, cmd/wf/world.go, internal/derive/derive.go, internal/derive/replay_test.go, internal/gh/gh.go, internal/gh/gh_test.go
     by: wf
     raised_at: 2026-12-18T23:17:15Z
+findings:
+  - id: f1
+    class: note
+    rule: Build
+    where: buildwarden/buildwarden-ai-workflow:LOOP.md:286
+    text: 'The new line says the marks stand after the build merges the trunk in. That holds for a PR that is only behind. A dirty PR conflicts by definition, though, and repo.OwnDelta counts every path whose conflict the build resolves as the branch''s own change. So after that merge, build, review and the affected validate marks go stale and review is owed again. wf is right to do this: conflict resolution should not ship unreviewed. The rule text is what overstates it. Suggest: ''the marks stand, as the trunk arrives by a merge, except on the paths it resolved conflicts in''. The item''s note says the same thing and could take the same change.'
+    by: cloud/20261218T230306Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: a2c761f024299b0e11086b3aee1c5058e9ea7d42
 marks:
   - step: build
     result: pass
