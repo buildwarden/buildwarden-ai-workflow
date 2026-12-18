@@ -94,6 +94,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 7910f74d437a0dc588a45d27b8d6ba53bc3bf6bd
       buildwarden/buildwarden-driver-qemu: a49050ecb6564e14c94b7e8ba50f54d42a2cbf84
+  - id: f2
+    class: fix
+    rule: GLOBAL-04; design, Tests (the program's exit 0, 1, 2)
+    where: buildwarden/buildwarden-driver-qemu:tools/build-link/main.go:44
+    text: 'No test covers make build-link''s exit 2, ''cannot start'', which Jeff fixed in the design review (B1). TestLinesAndExit covers only exitCode, the 0 and 1 that come from the lines. Nothing tests start''s refusals (dist/warden or another needed file missing, a warden-driver-qemu on PATH), the extra-argument refusal, or that main maps any of them to 2. The design''s Tests section lists the exit ''(0, 1, 2)''. Trigger: change main.go:44 or :39 to os.Exit(1), or make start accept a missing dist/warden, and make test still passes. Suggested fix: test start''s errors in a temporary directory (each needed file missing, a warden-driver-qemu on PATH), and the code main exits with, for example by running the test binary as a subprocess or by moving the error-to-code mapping into a function that is tested.'
+    by: cloud/20261218T173033Z
+    found_at:
+      buildwarden/buildwarden: 7910f74d437a0dc588a45d27b8d6ba53bc3bf6bd
+      buildwarden/buildwarden-driver-qemu: a49050ecb6564e14c94b7e8ba50f54d42a2cbf84
 marks:
   - step: design
     result: pass
