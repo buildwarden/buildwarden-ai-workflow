@@ -341,3 +341,7 @@ marks:
     by: cloud/20261218T200624Z
     when: 2026-12-18T20:21:30Z
     note: 'delta from driver 8a4c2c0: f7, f8 really fixed; fix f11 (probe records only AppleVirtIOPCITransport, not the function driver), fix f12 (snapshot accepts 106b:1a0d, bound by AppleVirtIOSocket: a platform virtio socket, against ''no channel but the NIC''; the question to Jeff)'
+leases:
+  - step: build
+    by: cloud/20261218T200624Z
+    until: 2026-12-18T22:26:39Z
