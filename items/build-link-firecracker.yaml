@@ -87,6 +87,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 1e687c33be4ed07d45826759222314f80dc94d94
       buildwarden/buildwarden-driver-firecracker: 37b1a2630d4d5e97b1c7cb169a7b6063af6773c4
+  - id: f3
+    class: fix
+    rule: GLOBAL-11; design decision 3 (slot interfaces)
+    where: buildwarden/buildwarden-driver-firecracker:internal/firecracker/buildlink.go:116
+    text: 'checkInterfaces counts a TAP as not held whenever its carrier cannot be read. This is a silent pass on a failure, inside the per-build check (DRV-82), a security bound. The kernel returns EINVAL for /sys/class/net/<tap>/carrier while the interface is down. Trigger: ip link set wfc<i>g down, and a process attaches wfc<i>g. The read fails, the build is not refused with the ''held by a process'' row, and the build boots into firecracker''s EBUSY or onto a downed NIC, with no fixable error naming the part. Suggested fix: make an unreadable carrier (or a TAP that is not up) unsound, with setup''s fix, since setup sets every slot link up. Add a test with the carrier file missing.'
+    by: cloud/20261218T050146Z
+    found_at:
+      buildwarden/buildwarden: 1e687c33be4ed07d45826759222314f80dc94d94
+      buildwarden/buildwarden-driver-firecracker: 37b1a2630d4d5e97b1c7cb169a7b6063af6773c4
 marks:
   - step: design
     result: pass
