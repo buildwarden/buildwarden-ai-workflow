@@ -139,6 +139,14 @@ findings:
     by: cloud/20261217T230730Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 2348a174eea41c089f8f2584622933d41111d4c6
+  - id: f14
+    class: note
+    rule: 'Review: completeness'
+    where: buildwarden/buildwarden-driver-hyperv:internal/service/powershell.go:655
+    text: 'Two of this round''s changes in PowerShell.RemoveSwitchIfFree have no test that fails without them: errors.Join(scriptErr, err) for a count that is not a number (line 655) and for more than one count (lines 658-659). Reverting either to the parse error alone leaves go test ./internal/service/ passing (two mutations run in a scratch copy). Their effect: when the script also failed, host_failed''s message carries the script''s error beside the parse error, and a script error of step read makes teardown_network say ''read the switch'' where it said ''remove the switch''. The rest of the round is pinned: moving the script''s error back before the count, removing the script''s ''else { $free = $false }'', and the fake returning no count each fail a test.'
+    by: cloud/20261217T230730Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 2348a174eea41c089f8f2584622933d41111d4c6
 marks:
   - step: build
     result: pass
