@@ -14,6 +14,15 @@ triggers:
     why: the branch changes .claude/skills/tick/SKILL.md, DESIGN.md, LOOP.md, cmd/wf/cmd_test.go, cmd/wf/main.go, cmd/wf/status.go, internal/repo/repo.go
     by: wf
     raised_at: 2026-12-18T23:21:08Z
+findings:
+  - id: f1
+    class: fix
+    rule: Workers, runs and leases
+    where: buildwarden/buildwarden-ai-workflow:.claude/skills/tick/SKILL.md:28
+    text: 'The note''s line ''a native machine does not run the tick''s Set up'' is false: .claude/skills/native/SKILL.md:19 tells an attended native session to ''do the tick skill''s Set up yourself'', which now includes ''dist/wf clones | sh''. Trigger: ''/native attended <machine>'' on a machine missing a clone of any repository config.yaml lists (it need only have the ones it serves) -> the session clones every one into .dev/checkouts, against native/SKILL.md:31 (''never clone ... one yourself'') and the new LOOP.md line (''a native machine''s clones are its owner''s''). Fix: in the native skill, have the attended session do the tick''s Set up except ''dist/wf clones | sh'' (or move that line out of the shared block into a cloud/sitting-only step), and correct the note''s line.'
+    by: cloud/20261218T231409Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 925080639634aeb3025ff0426e06b6317cca7761
 marks:
   - step: build
     result: pass
