@@ -105,6 +105,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 1e687c33be4ed07d45826759222314f80dc94d94
       buildwarden/buildwarden-driver-firecracker: 37b1a2630d4d5e97b1c7cb169a7b6063af6773c4
+  - id: f5
+    class: fix
+    rule: design (Tests, native case 1)
+    where: buildwarden/buildwarden-driver-firecracker:tools/build-link/link.go:237
+    text: 'Case 1 says the ledger ''verifies and records each'' of the HTTPS fetch, the HTTP fetch, the name and the artifact. caseLink only checks that the ledger is valid and that its inspect JSON contains the substring example.com somewhere. It also checks that the artifact file exists in the output, which is not the ledger. Trigger: a relay that records the HTTPS fetch but not the HTTP fetch, or not the artifact submission. The one example.com record satisfies the check, and case 1 passes. Suggested fix: find a ledger record for each of the four requests (e.g. by URL, scheme and the artifact''s name). If a name resolution is not something the ledger records, ask Jeff instead of dropping it.'
+    by: cloud/20261218T050146Z
+    found_at:
+      buildwarden/buildwarden: 1e687c33be4ed07d45826759222314f80dc94d94
+      buildwarden/buildwarden-driver-firecracker: 37b1a2630d4d5e97b1c7cb169a7b6063af6773c4
 marks:
   - step: design
     result: pass
