@@ -574,3 +574,58 @@ From the driver worktree at `bab3bb1c2ab9`:
 `sudo ./dist/warden image prepare --driver vz` (refreshes the active image in
 place, installing `dist/warden-io-darwin-arm64`), then a build from it with
 `prepared by warden dev`.
+
+### Case 3, third session: the `sudo` prepare — as expected
+
+Same session `macbook.attended-20261218T023127Z`, 2026-12-17 evening (local).
+Worktree `W` still `bab3bb1c2ab9`, clean, with this session's `dist/`.
+`C` here is `.scratch/cases-vz-c3`.
+
+Jeff, at the Mac, from the driver worktree:
+
+```
+sudo ./dist/warden image prepare --driver vz        # exit 0
+[warden] config: none (no --config, no WARDEN_CONFIG, no ./warden.toml): defaults apply
+Refreshing boot agent on /Users/jeff/.cache/warden/images/macos-0181f7e0b146845c
+Hashing disk.img...
+Hashing aux-storage...
+Hashing hardware-model...
+Hashing machine-id...
+warning: the active macOS image is macOS 27.2.1 (26B131); macOS 27.3 (26C62) is available. To update (about 25 GB, 15 minutes): sudo warden image prepare --driver vz --update
+Base image ready: /Users/jeff/.cache/warden/images/macos-0181f7e0b146845c
+```
+
+The active image was refreshed in place: `disk.img` modified 20:28:28 and
+`link-channel` 20:28:52.
+
+```
+W/dist/warden image list --driver vz --color never     # exit 0
+vz      macos    .../images/macos-0181f7e0b146845c  active  UniversalMac_27.2.1_26B131_Restore.ipsw
+vz      macos    .../images/macos-a139c218a2010753  older   UniversalMac_27.2_26B123_Restore.ipsw
+W/dist/warden image verify --driver vz --color never   # exit 0, all 8 vz entries "ok"
+W/dist/warden build --driver vz --script C/proj/build.sh -o C/out --timeout 15m C/proj   # exit 0
+ProductVersion:		27.2.1
+curl 200
+artifact stored: out.txt (6 bytes)
+warden: build SUCCEEDED (output: .scratch/cases-vz-c3/out)
+W/dist/warden inspect --color never C/out              # exit 0
+  LEDGER  scheme=ed25519-sha512  hashes=[blake2b_256 sha256 sha1 md5]  ✅
+  ENVIRONMENT  vm-disk-chain/v1  payload verified
+    vz macos/arm64
+    disk     disk.img  64.0 GB  sha256:8d9e062f1fd8  prepared by warden dev from 1 input(s)
+    nvram    aux-storage  32.0 MB  sha256:24f2aa83611e  prepared by warden dev from 1 input(s)
+    platform hardware-model  132 B  sha256:976e66740c64  prepared by warden dev from 1 input(s)
+    platform machine-id  60 B  sha256:dc388cdbcd38  prepared by warden dev from 1 input(s)
+✅ ARTIFACT POST /out.txt (6 bytes)
+  SIGNATURES: ✅ All 14 signatures valid
+  COMPLETENESS: ✅ All channels closed
+```
+
+The disk's digest is now `8d9e062f1fd8`; before this prepare it was
+`4f64f956c57e`, so the prepare rewrote the disk. `C/out/driver.json`: path
+`W/dist/warden-driver-vz`, sha256 `c963f83f6784...` (= `shasum -a 256` of the
+file), `found: beside-warden`. `C/proj/build.sh` runs `sw_vers`, `curl
+https://example.com/`, writes `/tmp/out.txt` and `warden-io post`s it.
+
+Result of the third session: **every case shows what the design expects at
+driver `bab3bb1c2ab9` with buildwarden `828a98eb0b5f`**.
