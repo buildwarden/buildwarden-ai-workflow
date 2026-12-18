@@ -37,14 +37,17 @@ triggers:
     why: 'the build-link boundary: per-build slot check, doctor compares every rule, accepts firewalld when upstream TAPs are in its trusted zone, setup repairs slots'
     by: cloud/20261218T050146Z
     raised_at: 2026-12-18T05:04:58Z
+    reviewed_at: 2026-12-18T05:06:14Z
   - kind: surface
     why: 'new ''build link: <part>'' errors and fixes, doctor lines, guide ''The build link'' and Setup, installation.md, make build-link and sudo dist/build-link'
     by: cloud/20261218T050146Z
     raised_at: 2026-12-18T05:04:58Z
+    reviewed_at: 2026-12-18T05:06:14Z
   - kind: departure
     why: zone asked per upstream TAP instead of wfc+u; Go program not a script; TAP ownership checked; Network Isolation heading renamed in buildwarden
     by: cloud/20261218T050146Z
     raised_at: 2026-12-18T05:04:58Z
+    reviewed_at: 2026-12-18T05:06:14Z
 questions:
   - id: q1
     text: |-
@@ -69,3 +72,8 @@ marks:
     by: cloud/20261218T050146Z
     when: 2026-12-18T05:04:58Z
     note: design complete with q1 folded in (firewalld case on linux-amd64-tester1; buildwarden after the driver)
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-18T05:06:14Z
+    note: 'Jeff, in the sitting: "Approve design"'
