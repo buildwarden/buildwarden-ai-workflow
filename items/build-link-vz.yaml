@@ -96,6 +96,11 @@ findings:
     found_at:
       buildwarden/buildwarden: bfde57bcc0026ed14ee533f67143ba50d95e1f3c
       buildwarden/buildwarden-driver-vz: dddbb29ecd1dd2c7164912c02ad1cba420146984
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden: ae578bed4ad4ca3a98a0ec56bcb866386fd13c00
+      buildwarden/buildwarden-driver-vz: f8f8557dccc7a8923f5ec80486135a049ac66342
+    closed_by: cloud/20261218T163743Z
   - id: f2
     class: fix
     rule: What goes to Jeff
