@@ -445,6 +445,14 @@ findings:
     by: cloud/20261218T193041Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: dfe382c6da52217f975c0718d320e63d32f6656a
+  - id: f40
+    class: note
+    rule: Native validation
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/imageprepare.go:61
+    text: 'On the note''s section ''The native round after the prepare-lock fix''. Its reading is within decisions 115, 116, 121 and 122 and needs no answer of Jeff''s: no reinstall (the diff c3e2293..dfe382c names none of decision 116''s paths), a decision-121 fix round (preparation, conformance-smoke, case 4, case 21, the cases the fix reaches: 8, 13, and 12 for its cache clean), plus the first run of cases 9 to 20, which have run at no head. The pinned suite sends image-prepare only as a probe and checks no effect of it, so the fix does not reach case 3. Two things the section should say and does not. (1) The round is attended: cases 15, 18, 19 and 20 need Jeff, and case 20 has him uninstall and install the service inside the round, so ''no service reinstall'' is true of the preparation only. An unattended round cannot run them and so cannot record the pass (''a case it could not run is neither a pass nor a fail''). (2) ''No command of the driver removes it'' is not so for the leftover .part when the media keeps its file name: downloadVerified creates <base>.part anew (evalimage.go:414) and renames it into place, so case 8''s forced prepare consumes it; removing it first is harmless. That cases 1 to 3 and 5 to 7 stand on the round at c3e2293 is decision 121''s rule (only reachable cases rerun), stated here so the next round''s evidence names it.'
+    by: cloud/20261218T193041Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: dfe382c6da52217f975c0718d320e63d32f6656a
 marks:
   - step: design
     result: pass
