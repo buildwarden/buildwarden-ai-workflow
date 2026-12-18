@@ -271,3 +271,7 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261218T213922Z
     when: 2026-12-18T22:06:00Z
     note: 'attended: every case ran at driver 74172946f6cd; case 1 setup --slots 2 leaves exactly 2 (removed 14), both doctors sound; case 3''s seven ends as designed (kill -STOP under a subreaper); case 4 suite passes both tiers with --base-image ubuntu:24.04 --exit-script (reboot -f); case 5 differs only as listed plus q3''s setup line; case 6 build-link passes all 20 lines incl. firewalld 4.13 and the end; host restored to 16 slots; evidence/build-link-firecracker/linux-kvm-74172946f6cd.md'
+leases:
+  - step: publish
+    by: cloud/20261218T223219Z
+    until: 2026-12-19T00:33:50Z
