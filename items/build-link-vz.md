@@ -21,6 +21,7 @@ In the extracted repository, in this order: classify each configuration; fix the
 - Case 2's traffic before warden-boot is judged on the NIC's counters and the DHCP lease in `relay.log`; the ledger is evidence only, since what macOS sends before warden-boot varies by version and network (q2.3, 2026-12-18).
 - Case 3 has no marker in `/`, the read-only system volume: the markers are in `/tmp`, `/var/tmp`, `/Users/Shared` and the home, and the NVRAM variable, and every one must be written (q2.4, 2026-12-18).
 - Case 2's device line accepts exactly the virtual Mac's five platform devices beside the build's own, by vendor and device ID, from a snapshot dated 2026-12-18 (guest macOS 27.2.1) kept in `tools/build-link/platform-devices.json`; any other device, or a snapshot device missing, fails and says the snapshot no longer holds, and updating it is copying the run's `platform-devices.json` over it. The line says why it is checked: so the guest has no channel to the host but its NIC (q3, 2026-12-18).
+- The snapshot keeps `106b:1a0d`, the platform's own virtio socket (`AppleVirtIOSocket`): it is no channel for the build, since Virtualization.framework gives a process on the Mac a VM's virtio socket only as a socket device the configuration lists and the build lists none; the design and the guide say why, and case 2 checks it from the guest (no VM-socket connection to the Mac is accepted on the ports it tries); a socket the build configures (`1af4:1053`) still fails the device line (q4, 2026-12-18).
 
 ## Decided without Jeff
 
