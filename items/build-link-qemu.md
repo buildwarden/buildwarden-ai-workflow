@@ -54,6 +54,8 @@ not a Windows build.
 - Built: a qemu build already running when `make build-link` starts fails every case as not run (exit 1), the design's "no other QEMU build running"; the ARP sweep also covers the /30's own addresses; the guest's devices are judged as one virtio NIC, its virtio disks (none on direct boot, overlay and seed from an image), at most one entropy source and PCI bridges; IPv6 off in the guest passes, with a note.
 - Built: who holds each link end is read from `lsof -U`, the socket keyed by DEVICE on macOS and by inode (with `+E` peers) on Linux; the image case 3 lines compare SHA-256 before and after, beside `warden image verify`.
 - Built: a relative backing name is judged at the path QEMU forms (the parent's path up to its last `/`, then the name, uncleaned), resolved as the kernel does; `-h` prints the flags and exits 0, as Go's flag package did before; any other argument or flag the program does not take exits 2.
+- Built, after macos-qemu's fail: the probe is made executable with busybox's chmod where the direct-boot initramfs has none, and the probe drops only the frames the guest sent, by packet type, since QEMU gives the relay's NIC and the build VM's the same default MAC; the driver's NICs keep QEMU's default MACs.
+- Built: case 3 judges the cached image by its own line of `warden image verify`, as the design says, not by the command's exit, which a stale record of a deleted directory makes 1.
 
 ## Merge order
 
