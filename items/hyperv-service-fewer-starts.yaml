@@ -181,3 +181,7 @@ marks:
     by: cloud/20261217T230730Z
     when: 2026-12-18T00:29:39Z
     note: 'Delta from 934c6303 at 2348a174 by one read-only examiner and the loop reviewer: closures f1, f2, f3 hold; notes f11-f14 filed. Ran make test, make lint, GOOS=windows make lint, a 20-case probe and six mutations in a copy; nothing ran in PowerShell or on Windows.'
+leases:
+  - step: validate/windows-hyperv
+    by: host:windows-hyperv/windows-desktop.attended-20261218T043558Z
+    until: 2026-12-19T00:36:09Z
