@@ -63,6 +63,8 @@ questions:
     blocks: design
     by: cloud/20261218T165651Z
     asked_at: 2026-12-18T17:04:04Z
+    answer: '1a, 2a, 3a. Jeff, in the sitting: "Take the recommendations. If necessary, we should record that the intent is that the argument to ''FROM'' should be equivalent to what a user would pass via --image or in the config file to minimize behavioral differences and expectations from users." So the intent, to record: a host-path FROM argument means exactly what the same path passed as --image (or as the image in the config file) means: the same resolution, the same chain checks and refusals, the same behaviour, so a user expects nothing different from one or the other.'
+    answered_at: 2026-12-18T17:30:31Z
 leases:
   - step: design
     by: cloud/20261218T105606Z
