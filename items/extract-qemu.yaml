@@ -158,6 +158,15 @@ findings:
       buildwarden/buildwarden: 7f454833a867612f1290e2eb2fdade4da0915eec
       buildwarden/buildwarden-driver-qemu: a385c7e90520a4cde161bd9db0215d9b6fd52d00
     closed_by: cloud/20261218T002357Z
+  - id: f9
+    class: fix
+    rule: 'design (q1: QEMU''s own error explaining a refusal); UX-01'
+    where: buildwarden/buildwarden-driver-qemu:docs/driver.md:140
+    text: 'docs/driver.md says a socket path that does not fit ''stops the build with QEMU''s own error'', the premise of Jeff''s q1 answer, but the driver neither shows that error nor stops: qemuCommand sends QEMU''s stderr to io.Discard unless verbose (vm.go vmOutput), startBuildVM only checks that cmd.Start succeeded, and runVMs reports started and waits on host.Wait for warden''s stop; nothing watches the build QEMU''s exit. Trigger: from a working directory whose path is about 95 bytes or more on macOS (or one holding a comma), WARDEN_QEMU_BUILD_MONITOR=monitor.sock warden build --driver qemu ... without -v: the build QEMU exits at once with ''UNIX socket path ... is too long'' (confirmed with qemu-system-x86_64 here: exit 1, ''Path must be less than 108 bytes'') into io.Discard; the driver reports started, warden waits for a build that never runs until --timeout or Ctrl-C, and no QEMU error is printed. Fix: since Jeff''s answer counts on QEMU''s error explaining the refusal, ask him: either the docs say QEMU''s error is printed only with -v/--verbose and that otherwise the build waits until --timeout or an interrupt, or the driver notices the build QEMU''s early exit and stops the build with its error (a behaviour the linked copy does not have).'
+    by: cloud/20261218T002357Z
+    found_at:
+      buildwarden/buildwarden: 7f454833a867612f1290e2eb2fdade4da0915eec
+      buildwarden/buildwarden-driver-qemu: a385c7e90520a4cde161bd9db0215d9b6fd52d00
 marks:
   - step: design
     result: pass
