@@ -111,6 +111,15 @@ findings:
     found_at:
       buildwarden/buildwarden: a5eb0e1faa1176504befd98f5600fc3cda04b788
       buildwarden/buildwarden-driver-container: 4920c29d7e1c4f936471d97c74a8655f1608e7d4
+  - id: f5
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-driver-container:loop-profile.yaml:25
+    text: The branch adds a native.unaffected list for linux-any to the repository's loop profile, the same list as the other two hosts. Neither the design nor the note mentions it, and it means linux-any is no longer re-run for changes confined to docs/, .github/ and the prose files. Add a line to 'Decided without Jeff'.
+    by: cloud/20261218T043516Z
+    found_at:
+      buildwarden/buildwarden: a5eb0e1faa1176504befd98f5600fc3cda04b788
+      buildwarden/buildwarden-driver-container: 4920c29d7e1c4f936471d97c74a8655f1608e7d4
 marks:
   - step: design
     result: pass
