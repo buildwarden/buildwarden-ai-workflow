@@ -46,7 +46,10 @@ marks:
     by: cloud/20261218T230306Z
     when: 2026-12-18T23:23:26Z
     note: full pass; notes f1 (cat-file error read as absent), f2 (API.md Change line)
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: b54912f8b8a46b1f80d8ceb3f8766ec9ea03f54d
     by: cloud/20261218T234510Z
-    until: 2026-12-19T01:47:09Z
+    when: 2026-12-18T23:47:12Z
+    note: merged as buildwarden/buildwarden-ai-workflow 0220bc6996fdf9c5d58303054a173ae6b89701f9
