@@ -97,6 +97,7 @@ questions:
     asked_at: 2026-12-18T20:27:45Z
     answer: '1a. Jeff, in the sitting: "Record 1a". setup --slots N leaves exactly N slots: it removes the slots numbered N and up that it finds (their interfaces), still refusing while any slot is in use and reloading every rule; its output says how many it removed, and the guide says --slots N leaves exactly N.'
     answered_at: 2026-12-18T21:05:38Z
+    applied: 74172946f6cdf9a33ad1a650a5f7d6cb5ddefba7
 findings:
   - id: f1
     class: fix
