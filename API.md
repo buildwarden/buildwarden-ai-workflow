@@ -69,7 +69,7 @@ type World interface { // every git, GitHub, profile and config question derive 
 	PR(w item.Work) (PR, error)                              // the zero PR when w.PR == 0
 	MergeBy(w item.Work) (string, error)                     // "jeff" | "cloud" | "machine:<machine>"
 	InFlight(name string) bool }                             // the item named is open and scoped: an idea that blocks it is urgent
-type PR struct { Head, MergeCommit, CI string; Draft, Merged, Mergeable bool } // CI: Green | Red | Pending
+type PR struct { Head, MergeCommit, CI string; Draft, Merged, Mergeable, Behind bool } // CI: Green | Red | Pending; Behind: gh.Behind
 type Step struct { Name, Who, Why string; From item.Heads // Who: Jeff | Cloud | "host:<host>" | "machine:<machine>" (merge); From, review only: the
 	Blocked string } // commits a delta pass starts from, nil for a full pass. Blocked: the question's id, "design-review" or, on a merge not Jeff's, "GitHub to report <PR> mergeable"; "" can start
 type State string; type Need struct { Group int; Text string } // Merged | Idea | Held | Queued | PRReady | Working | NeedsHost | NeedsJeff: "merged", "idea", ..., "needs-jeff"; Group, the agenda's (LOOP.md): Finish | FollowUp | Urgent | Saved, 1 to 4
@@ -162,6 +162,7 @@ func (c Client) Required(repository, branch string) ([]string, error) // the rul
 func (c Client) CI(repository, base, sha string) (state string, why []string, err error)
 func (c Client) Merge(repository string, number int, sha string) (commit string, err error) // PUT pulls/<n>/merge, pinned to sha
 func Mergeable(state string) bool // mergeable_state is clean, unstable or has_hooks; unknown is not
+func Behind(state string) bool    // mergeable_state is behind or dirty: the trunk must be merged in
 package repo // imports nothing
 type Repo struct { Dir string }
 func At(checkouts, repository string) (Repo, error) // <checkouts>/<owner>/<name>; never clones: the error is the command

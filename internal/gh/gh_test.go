@@ -245,6 +245,17 @@ func TestMergeable(t *testing.T) {
 	}
 }
 
+// TestBehind: behind and dirty need the trunk merged in; no other state
+// does.
+func TestBehind(t *testing.T) {
+	for state, want := range map[string]bool{"behind": true, "dirty": true, "clean": false,
+		"unstable": false, "has_hooks": false, "blocked": false, "unknown": false, "": false} {
+		if Behind(state) != want {
+			t.Errorf("Behind(%q) = %v", state, !want)
+		}
+	}
+}
+
 // TestRESTOnly: no method runs gh pr or GraphQL, which Claude Code sessions
 // refuse.
 func TestRESTOnly(t *testing.T) {

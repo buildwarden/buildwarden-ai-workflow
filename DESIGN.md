@@ -116,7 +116,9 @@ is the paths the branch itself changed since; trunk's changes arriving by a merg
    3. a scoped item whose latest `design` or `design-review` mark is missing or a fail: `design`,
       which is Jeff's until the brief has its five parts;
    4. `build`, when it does not pass, a `fix` finding is open, a `validate` fail stands with no
-      build pass after it, CI is red, or an answer is unapplied (one that blocked `all` needs none);
+      build pass after it, CI is red, an answer is unapplied (one that blocked `all` needs none),
+      or GitHub reports a PR at the branch head behind or conflicting with its trunk
+      (`mergeable_state` `behind` or `dirty`), whoever merges it: the build merges the trunk in;
    5. each on its own: `validate/<host>` for every host that does not pass, and `review` when it
       does not pass: a full pass when the item has no review mark, afterwards the delta from
       the last review's commits, with full judgment;
@@ -128,7 +130,8 @@ is the paths the branch itself changed since; trunk's changes arriving by a merg
    follows. A step is not offered while an open question blocks it.
 3. **PR ready.** At one head per entry: build, every `validate/<host>` and review pass; no `fix`
    finding is open; no question is open, or answered and unapplied; no trigger is unreviewed; every
-   entry has a PR whose head is the branch head and whose CI is green.
+   entry has a PR whose head is the branch head, whose CI is green and which GitHub does not report
+   behind or conflicting with its trunk.
 4. **State**, the first that applies: `merged`; `idea`; `held` (an open hold); `queued` (no mark and
    no lease yet); `pr-ready`; `working` (a cloud step is owed and unblocked, or CI is pending);
    `needs-host` (only host steps are); `needs-jeff` (no step is, and something is Jeff's). `wf

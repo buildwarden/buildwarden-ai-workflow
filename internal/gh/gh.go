@@ -230,3 +230,8 @@ var mergeable = []string{"clean", "unstable", "has_hooks"}
 // Mergeable reports whether a pull request in the mergeable_state may be
 // merged.
 func Mergeable(state string) bool { return slices.Contains(mergeable, state) }
+
+// Behind reports whether a pull request in the mergeable_state is behind
+// its base or conflicts with it: no merge happens until the base is merged
+// into its branch.
+func Behind(state string) bool { return state == "behind" || state == "dirty" }

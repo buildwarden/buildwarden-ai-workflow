@@ -282,6 +282,8 @@ same change, the trunk merged in, and a draft PR to the entry's trunk.
   open `fix` finding, closing each with `wf close-finding ... -fixed`. A
   finding it disputes, or whose fix is a question, it asks Jeff about.
 - It merges the trunk in, never rebases ("Pushing, branches and cleanup").
+  A PR GitHub reports behind or conflicting with its trunk owes a build for
+  that, on every trunk: the marks stand, as the trunk arrives by a merge.
 
 `wf mark ITEM build pass` runs the profile's gates itself at the pushed heads
 (the fast gate, and the platform gate for each other system whose build-tagged
@@ -354,7 +356,8 @@ followed (state, leases, pushes) is `wf`'s to check, and no finding.
 An item is **PR ready** when, at one head per entry: build, every host and
 review pass; no `fix` finding is open; no question is open, or answered and
 unapplied; no trigger is unreviewed; and every entry's PR is at the branch head
-with CI green. `wf` computes it; nobody declares it.
+with CI green, and not behind or conflicting with its trunk. `wf` computes it;
+nobody declares it.
 
 **Publish**, the tick's, has no mark: it sets each PR's description from the
 note, the open `note` findings and those Jeff accepted, and readies the draft.

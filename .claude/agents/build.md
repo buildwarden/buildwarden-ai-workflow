@@ -62,7 +62,9 @@ In this order:
    before reading the code, and are no size for you to keep to or cut to.
 5. **The trunk.** `git merge origin/<trunk>` into the branch, never a rebase.
    Resolve conflicts in favour of what the trunk decided, unless the item is
-   the change to it.
+   the change to it. When build is owed because GitHub reports a PR behind
+   or conflicting with its trunk, this merge, its gates and the push may be
+   the whole of the step.
 6. **Gates.** Run the commands of the repository's profile (`fast_gate`; the
    platform gate's command with `GOOS` set for each other system whose
    build-tagged files you touched), each with `WF_TRUNK=<trunk>` as `wf`
