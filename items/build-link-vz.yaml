@@ -384,3 +384,7 @@ marks:
     by: cloud/20261218T200624Z
     when: 2026-12-18T20:38:13Z
     note: 'delta from driver ad17eea: f11 fixed; fix f13 (the vsock line passes when no VM socket opens or on untried ports, so q4''s proof can prove nothing)'
+leases:
+  - step: build
+    by: cloud/20261218T200624Z
+    until: 2026-12-18T22:52:23Z
