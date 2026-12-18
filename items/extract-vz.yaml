@@ -173,6 +173,14 @@ marks:
     by: cloud/20261218T040245Z
     when: 2026-12-18T04:06:52Z
     note: trunk (extract-container) merged in on Jeff's word; AGENTS.md and structure.md conflicts kept firecracker, container and vz lines; docs only
+  - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: f1a614798bacb366e11026e111cd9b7e3a13e918
+      buildwarden/buildwarden-driver-vz: bab3bb1c2ab90cb5f91f852a545233a607e79c60
+    by: cloud/20261218T040245Z
+    when: 2026-12-18T04:08:50Z
+    note: 'delta: trunk merge f1a61479 (extract-container) keeps firecracker, container and vz lines in AGENTS.md and structure.md; branch''s own change unchanged; notes f3, f4 stay'
 leases:
   - step: publish
     by: cloud/20261218T002357Z
@@ -187,6 +195,3 @@ leases:
   - step: validate/macos-vz
     by: host:macos-vz/macbook.attended-20261218T023127Z
     until: 2026-12-18T22:32:12Z
-  - step: review
-    by: cloud/20261218T040245Z
-    until: 2026-12-18T06:07:51Z
