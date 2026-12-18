@@ -20,6 +20,8 @@ that idea closes. Validating it needs a firewalld (Fedora or RHEL-family) KVM ho
 - The copy left in buildwarden is frozen and removed in a later step after the install design (the generalized K3b) (2026-12-14).
 - The Linux cases (Linux qemu, a native Linux container runtime, a firewalld KVM host) go to a dedicated cloud Linux machine Jeff is setting up, not WSL2 (2026-12-14).
 - The loop profiles of the five driver repositories land first (driver-loop-profiles), so every extraction is gated from its first build; Jeff names them in config.yaml, program/componentization first, after that item merges (2026-12-14).
+- The firewalld case runs on linux-amd64-tester1, the linux-kvm host, where firewalld is installed strictly for testing (q1.1, 2026-12-18).
+- buildwarden's work entry merges after the driver repository's, whose guide section its mapping row links to (q1.2, 2026-12-18).
 
 ## Decided without Jeff
 
@@ -33,3 +35,5 @@ that idea closes. Validating it needs a firewalld (Fedora or RHEL-family) KVM ho
 - The native cases are a Go program, built by make build-link and run as sudo dist/build-link: it breaks each part for real as root, one at a time, restores it, and runs builds and doctor as the sudo user; it refuses to start while a slot is in use.
 - The guide states the slots' rules itself, moved from buildwarden's Network Isolation, and stops linking there; in buildwarden, beside the mapping row, that page's firecracker heading "Topological Isolation" becomes "Isolation by Configuration" with a link to the driver's guide, since it states the class the item corrects; nothing else of the frozen copy changes.
 - The relay's upstream reaching the LAN and metadata addresses is left to relay-refuses-self-dial (out of scope); the guide says the relay records what it fetches.
+- dist/build-link starts firewalld only for its firewalld case and puts it and the trusted zone back as it found them, and runs the other cases with firewalld as found: firewalld is on the host for testing, not as its firewall; without firewalld installed that case is reported not run (exit 2), never passed, so a session gives the step back.
+- The firewalld case expects what is right for whether firewalld answers the build's user, and records which: the per-build check cannot see a zone firewalld refuses to tell it (DRV-82), so neither answer is a fail.

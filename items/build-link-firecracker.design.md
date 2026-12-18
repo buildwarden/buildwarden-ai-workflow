@@ -74,9 +74,10 @@ repeatable program (DRV-83). Read at the driver repository's
    firewalld or iptables wildcard form covers, so it trusts no TAP. The fix ends by
    re-running setup, since a firewalld reload can remove the slot rules. Why accepting a
    trusted zone opens nothing: a drop in `WARDEN-FC` or `warden_fc` is final whatever
-   another table accepts. Where the firewalld case runs, (asked) q1.1: the program runs it
-   on any host where firewalld runs; with no such host, the guide lists firewalld hosts
-   as not natively validated.
+   another table accepts. The firewalld case runs on `linux-kvm`'s host,
+   linux-amd64-tester1, where firewalld is installed for testing (Jeff, q1.1);
+   `dist/build-link` brings firewalld up for that case and leaves it as it found it
+   (decision 8).
 8. **The native program** is the driver repository's own: `make build-link` builds
    `dist/build-link` from `tools/build-link/` (Go, Linux) and a static probe program for
    the guest, and `sudo dist/build-link` runs DRV-83's cases ("Tests") with `dist/warden`,
@@ -86,6 +87,12 @@ repeatable program (DRV-83). Read at the driver repository's
    setup` with the slot count it found remakes the rest. It ends with `doctor` as root
    sound, and restores before it exits on an interrupt too. It refuses to start while any
    slot is in use (as setup does), with fewer than two slots, or without a sudo user.
+   The other cases run with firewalld as the program finds it. For the firewalld case it
+   starts firewalld if it is stopped, takes the slot's upstream TAP out of the trusted
+   zone, applies the guide's fix as printed, and then puts the trusted zone's interfaces,
+   runtime and permanent, and firewalld's running state back as it found them and re-runs
+   setup. Where firewalld is not installed, that case is not run, and says so; the other
+   cases still run.
 9. **The guide** (`docs/driver.md`) gains "The build link" (DRV-81): the class of decision
    2 and why; what the host, another build and the build's paths are (decision 2); each
    part, what the per-build check checks of it and what it cannot see (`slot rules`, and
@@ -95,11 +102,14 @@ repeatable program (DRV-83). Read at the driver repository's
    reaches, but the host and the other slots, and records what it fetches; the slots' rules
    themselves, moved from buildwarden's "Network Isolation" (the guide stops linking
    there); and the configurations natively validated, x86_64 Ubuntu 24.04 with iptables
-   over nftables and no firewalld, both boot ways, the rest (iptables-legacy, firewalld per
-   decision 7, WSL2) not natively validated. Its opening paragraph, "Setup" (the firewalld
-   bullet, setup's repair, doctor's lines) and `docs/installation.md`'s firewalld sentence
+   over nftables, both boot ways; on that host with firewalld running (its nftables
+   backend), setup's and the per-build check's firewalld refusal, its fix and a build
+   after it; the rest (iptables-legacy, firewalld's iptables backend, other
+   distributions, WSL2) not natively validated. Its opening paragraph, "Setup" (the
+   firewalld bullet, setup's repair, doctor's lines) and `docs/installation.md`'s firewalld sentence
    change with decisions 5 to 7. `tools/firecracker-vm/slots.sh` follows setup, as its
-   header asks. `AGENTS.md`'s `linux-kvm` list gains the build-link case, and its
+   header asks. `AGENTS.md`'s `linux-kvm` list gains the build-link case, with firewalld
+   installed on the host (it need not run) for its firewalld case, and its
    comparison case lists the new differences from the linked copy (the per-build check,
    doctor's lines, setup's repair and firewalld check).
 10. **buildwarden's rows.** The firecracker row of `docs/development/bootstrap.md`'s
@@ -130,7 +140,7 @@ doctor: as today, then one line per part over every owned slot; as root, slot ru
 **buildwarden/buildwarden**, `feat/build-link-firecracker`: the two doc lines of decision 10.
 
 **Merge order:** the driver repository's PR first, then buildwarden's, whose row links to
-the guide's new section (asked) q1.2.
+the guide's new section (Jeff, q1.2; the item's work entries carry it).
 
 ## What a user sees
 
@@ -177,9 +187,10 @@ the guide's new section (asked) q1.2.
   many more) and `to fix:` with the table's fix.
 - The guide's new section and changed "Setup" (decision 9); `docs/installation.md`.
 - In the repository: `make build-link`, then `sudo dist/build-link [-out <dir>]`: one line
-  per case, `<case id> <what> : pass|fail`, the evidence under `-out` (default
-  `dist/build-link/<UTC time>/`, owned by the sudo user), exit 0 when every case passes, 1
-  otherwise; a refusal to start (decision 8) is exit 2 with its reason.
+  per case, `<case id> <what> : pass|fail|not run: <why>`, the evidence under `-out`
+  (default `dist/build-link/<UTC time>/`, owned by the sudo user); exit 0 when every case
+  passes, 1 when one fails, otherwise 2 when one was not run (firewalld not installed); a
+  refusal to start (decision 8) is exit 2 with its reason.
 
 ## Defaults and fallbacks
 
@@ -190,7 +201,9 @@ the guide's new section (asked) q1.2.
   running, as today); firewalld's own answer for a TAP's zone; a query firewalld refuses
   to the build's user is a part the build cannot see, reported by `doctor` as `skip`.
 - `dist/build-link`: `-out` as above; the slot count it restores is the count it found;
-  the build user is `SUDO_USER`.
+  the build user is `SUDO_USER`; firewalld's running state and the trusted zone's
+  interfaces it restores are those it found; without `firewall-cmd`, the firewalld case
+  is not run (exit 2), never passed.
 
 ## Security
 
@@ -222,9 +235,11 @@ a missing rule, an extra rule, a jump not first and another uplink, from recorde
 `iptables -S` (legacy and nft) and `nft -j` output; and that a check's expectations come
 from `setupSteps`. CI builds `dist/build-link`.
 
-Native, `linux-kvm` on linux-amd64-tester1, in the item's worktrees: `make build`, `make
-assets`, `make build-link`, then `sudo dist/build-link`; every case with a disk-image
-build (`FROM ubuntu:24.04`) and a direct-boot build. The privilege the cases need is root
+Native, `linux-kvm` on linux-amd64-tester1, with firewalld installed there for testing
+(Jeff, q1.1), in the item's worktrees: `make build`, `make assets`, `make build-link`,
+then `sudo dist/build-link`; every case with a disk-image build (`FROM ubuntu:24.04`) and
+a direct-boot build. The evidence records firewalld's state as found, and a case not run
+gives the step back with its reason. The privilege the cases need is root
 through `sudo` for `dist/build-link`, provisioned once on the machine (S3); a session
 without it gives the step back with the reason.
 
@@ -250,6 +265,12 @@ without it gives the step back with the reason.
    no VM started and nothing left; an extra rule in `WARDEN-FC-FWD`, a rule inserted
    before a jump, and an extra rule in `warden_fc` make `sudo warden doctor` report `slot
    rules` and be blocked, and `warden doctor` without root report it `skip`; after each,
-   setup restores and a build passes. On a host where firewalld runs, the upstream TAP out
-   of the trusted zone refuses the build and setup, and the fix makes both pass (asked)
-   q1.1.
+   setup restores and a build passes. With firewalld running (started for the case if
+   it was stopped), the slot's upstream TAP out of the trusted zone makes setup refuse
+   with the `firewalld` row, `sudo warden doctor` report `firewalld` unsound and be
+   blocked, and the build refuse with the `firewalld` row, exit 1 and no VM started;
+   where firewalld does not answer the build's user, the program records that, and
+   expects instead the build not refused by its check and `warden doctor` to report
+   `firewalld` `skip`. The fix, run as the guide prints it, makes setup, `sudo warden
+   doctor` and a build pass; then firewalld and the trusted zone are as found, and a
+   build passes.
