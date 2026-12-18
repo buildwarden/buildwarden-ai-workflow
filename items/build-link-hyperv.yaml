@@ -63,6 +63,8 @@ questions:
     blocks: design
     by: cloud/20261218T230958Z
     asked_at: 2026-12-18T23:14:08Z
+    answer: '1a: run both, swapping NATs (make build-link on the service''s NAT, then Jeff elevated swaps to a durable buildlink NAT, reruns with BUILD_LINK_NETWORK=buildlink, and restores)'
+    answered_at: 2026-12-18T23:15:31Z
 leases:
   - step: design
     by: cloud/20261218T223219Z
