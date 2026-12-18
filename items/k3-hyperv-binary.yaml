@@ -393,6 +393,10 @@ findings:
     by: cloud/20261218T173912Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: c3e22937d7551930d2484f4ee2b05fd36efbad3c
+    closed: accepted
+    closed_at:
+      buildwarden/buildwarden-driver-hyperv: c3e22937d7551930d2484f4ee2b05fd36efbad3c
+    closed_by: jeff
   - id: f34
     class: note
     rule: design
