@@ -501,7 +501,11 @@ marks:
     by: cloud/20261218T224405Z
     when: 2026-12-18T22:52:49Z
     note: 'delta from driver a550444: f16 fixed as q6 (a); note f17 (the note''s ''ends other than refused'' line is stale)'
-leases:
   - step: validate/macos-vz
+    result: pass
+    at:
+      buildwarden/buildwarden: fc5e5e5fc954b7b86882224e8cd9dee47b53c582
+      buildwarden/buildwarden-driver-vz: 11232f24bf06ac63eb178f71994552359e7bf3a0
     by: host:macos-vz/macbook.attended-20261218T225417Z
-    until: 2026-12-19T18:54:32Z
+    when: 2026-12-18T22:59:04Z
+    note: 'every case passes at driver 11232f24bf06: the VM-socket line passes on ENODEV (public) and EPERM (private) as root, f16 fixed; 113 pass, 0 fail; evidence/build-link-vz/macos-vz-11232f24bf06.md'
