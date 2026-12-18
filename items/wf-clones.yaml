@@ -23,6 +23,14 @@ findings:
     by: cloud/20261218T231409Z
     found_at:
       buildwarden/buildwarden-ai-workflow: 925080639634aeb3025ff0426e06b6317cca7761
+  - id: f2
+    class: note
+    rule: 'Review: security'
+    where: buildwarden/buildwarden-ai-workflow:internal/repo/repo.go:34
+    text: 'repo.CloneCommand''s output is now run by sh but the directory is not shell-quoted: ''dist/wf -checkouts "/a b" clones | sh'' would clone to the wrong path or run a word as an argument. No procedure passes -checkouts (default .dev/checkouts) and repository names are restricted by config.go''s regex, so no trigger in the loop today; quoting the directory (and the URL) would make the ''its output runs as a shell script'' contract hold for any -checkouts.'
+    by: cloud/20261218T231409Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 925080639634aeb3025ff0426e06b6317cca7761
 marks:
   - step: build
     result: pass
