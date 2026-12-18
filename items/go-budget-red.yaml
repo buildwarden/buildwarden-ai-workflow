@@ -15,6 +15,7 @@ triggers:
     why: the branch changes AGENTS.md, DESIGN.md, LOOP.md, budget/budget_test.go
     by: wf
     raised_at: 2026-12-18T23:43:29Z
+    reviewed_at: 2026-12-18T23:49:54Z
 findings:
   - id: f1
     class: fix
@@ -39,3 +40,8 @@ marks:
     by: cloud/20261218T233708Z
     when: 2026-12-18T23:47:05Z
     note: 'full pass at 245f19d5: f1 fix, the Go budget raise needs Jeff''s yes (process test)'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-18T23:49:54Z
+    note: 'Jeff: "Let''s up it to 6500 since adding tools doesn''t add cost to the application, just our development setup." (thread, 2026-12-18): the raise is approved, at 6,500'
