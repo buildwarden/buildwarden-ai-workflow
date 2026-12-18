@@ -375,3 +375,7 @@ marks:
     by: cloud/20261218T040245Z
     when: 2026-12-18T04:08:59Z
     note: 'delta: trunk merge a253df4e (extract-container) keeps firecracker, container and qemu lines in AGENTS.md and structure.md; driver unchanged; notes f3-f5, f10 stay'
+leases:
+  - step: validate/macos-qemu
+    by: host:macos-qemu/macbook.attended-20261218T043413Z
+    until: 2026-12-19T00:34:25Z
