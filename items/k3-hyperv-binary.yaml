@@ -501,7 +501,10 @@ marks:
     by: cloud/20261218T173912Z
     when: 2026-12-18T17:52:28Z
     note: 'Delta from 46525d7c at c3e22937 by one read-only examiner and the loop reviewer: no code defect found; fix f33 (the init was re-copied from core at the new pin without Jeff choosing between q2''s options), note f34. Ran make test, make lint, GOOS=windows make lint, the recipe test and three mutations in a copy; nothing ran on Windows or Hyper-V.'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: c3e22937d7551930d2484f4ee2b05fd36efbad3c
     by: cloud/20261218T173912Z
-    until: 2026-12-18T19:56:44Z
+    when: 2026-12-18T17:57:33Z
+    note: 'Delta pass at c3e22937, unchanged since the last review: f33 closed as accepted by Jeff ("Carry core''s rules"), the init byte-identical to core''s at v0.7.0-dev.7 by cmp; note f35 filed. No tests run, no new code.'
