@@ -69,12 +69,10 @@ marks:
     by: cloud/20261218T200624Z
     when: 2026-12-18T21:23:12Z
     note: 'delta from 02b92bb6: f1 really fixed (each guarded behaviour''s removal fails the test); no new findings; notes f2, f3 stand'
-leases:
   - step: validate/windows-hyperv
-    by: host:windows-hyperv/windows-desktop.attended-20261218T222313Z
-    until: 2026-12-19T18:23:26Z
-    released: 2026-12-18T22:26:49Z
-    why: attended session closed
-  - step: validate/windows-hyperv
+    result: pass
+    at:
+      buildwarden/buildwarden: 2ac25fa6c7ee65aafd6259f9aa3c7b9f410259b6
     by: host:windows-hyperv/windows-desktop.attended-20261218T222710Z
-    until: 2026-12-19T18:27:23Z
+    when: 2026-12-18T22:27:27Z
+    note: '3 of 3 builds claimed 4.4-4.6 s after the relay was ready (stock init: 2 of 3 at ~62 s); relay disk built by the hyperv driver at ed42353a with the branch''s init (evidence/relay-init-announce-address/windows-hyperv-2ac25fa6c7ee.md)'
