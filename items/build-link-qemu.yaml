@@ -103,3 +103,7 @@ marks:
     by: jeff
     when: 2026-12-18T17:48:45Z
     note: 'Jeff, in the sitting: "Approve design" (with changes A and B folded in)'
+leases:
+  - step: build
+    by: cloud/20261218T173033Z
+    until: 2026-12-18T19:49:16Z
