@@ -204,7 +204,11 @@ marks:
     by: cloud/20261218T163743Z
     when: 2026-12-18T16:47:29Z
     note: 'delta pass from driver dddbb29: f1-f4 each really fixed, q2 applied; no new findings'
-leases:
   - step: validate/macos-vz
+    result: fail
+    at:
+      buildwarden/buildwarden: ae578bed4ad4ca3a98a0ec56bcb866386fd13c00
+      buildwarden/buildwarden-driver-vz: f8f8557dccc7a8923f5ec80486135a049ac66342
     by: host:macos-vz/macbook.attended-20261218T174958Z
-    until: 2026-12-19T13:50:27Z
+    when: 2026-12-18T17:59:19Z
+    note: 'make build-link exits 1: case 2 ''the guest''s devices are its disk and that NIC alone'' fails (0 virtio block devices; 7 Apple 0x106b PCI devices incl. two 0x1a00 storage unaccounted for); build B lines not run as finch''s Linux VM counts as another VM; cases 1, rest of 2, 3 kept, 4 as expected; evidence/build-link-vz/macos-vz-f8f8557dccc7.md'
