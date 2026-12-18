@@ -183,7 +183,11 @@ marks:
     by: host:macos-qemu/macbook.attended-20261217T230655Z
     when: 2026-12-18T00:05:35Z
     note: 'case 4: suite lifecycle[linux] fails sequence, success, stop, kill and 7 more with ''connection refused'' at the claim: under the suite''s long temp root <workdir>/vlan.sock (~124 chars) exceeds macOS''s 104-byte socket path; warden alone and the linked copy fail the same with that TMPDIR, the full suite passes with TMPDIR=/tmp/cq; cases 1, 2, 5 as expected; case 3 as expected except 3e''s run process (macOS SIGHUPs the orphaned stopped driver); evidence/extract-qemu/macos-qemu-96c5e23918bd.md'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 74f6729ddc1226e2e30b487b9c6b91c87b909482
+      buildwarden/buildwarden-driver-qemu: cba305ca642f232a1a11dfb3c896b5f235789fe6
     by: cloud/20261216T192136Z
-    until: 2026-12-18T02:06:32Z
+    when: 2026-12-18T00:10:49Z
+    note: 'macos-qemu f: both QEMUs run in the work dir with a relative vlan.sock (fits macOS''s 104-byte limit); pid files keep the work dir on each command line for reap; monitor path made absolute; TestQEMUsShareTheSocketInTheWorkDir; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
