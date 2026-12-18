@@ -311,7 +311,11 @@ marks:
     by: cloud/20261218T173033Z
     when: 2026-12-18T18:57:45Z
     note: 'macos-finch fail fixed at driver db73975: shellCase waits for the shell prompt before writing the probe line; f11''s stale comment fixed; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: c64c6a0f92a4f41878ec42af90b1a0e4512a2b20
+      buildwarden/buildwarden-driver-container: db739755f951a6024eeb4fbc10664b03d2731abd
     by: cloud/20261218T173033Z
-    until: 2026-12-18T21:01:26Z
+    when: 2026-12-18T19:03:35Z
+    note: 'delta pass from driver 47393fc: shellCase waits for the prompt, fails safe; f11 addressed; no new findings'
