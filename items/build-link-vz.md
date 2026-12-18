@@ -20,6 +20,7 @@ In the extracted repository, in this order: classify each configuration; fix the
 - Case 1 checks that the ledger verifies and records the HTTPS fetch and the HTTP fetch, each as its own complete channel; the ledger records no name lookup or control-plane request, so those are proved by the relay's answer alone (q2.2, 2026-12-18).
 - Case 2's traffic before warden-boot is judged on the NIC's counters and the DHCP lease in `relay.log`; the ledger is evidence only, since what macOS sends before warden-boot varies by version and network (q2.3, 2026-12-18).
 - Case 3 has no marker in `/`, the read-only system volume: the markers are in `/tmp`, `/var/tmp`, `/Users/Shared` and the home, and the NVRAM variable, and every one must be written (q2.4, 2026-12-18).
+- Case 2's device line accepts exactly the virtual Mac's five platform devices beside the build's own, by vendor and device ID, from a snapshot dated 2026-12-18 (guest macOS 27.2.1) kept in `tools/build-link/platform-devices.json`; any other device, or a snapshot device missing, fails and says the snapshot no longer holds, and updating it is copying the run's `platform-devices.json` over it. The line says why it is checked: so the guest has no channel to the host but its NIC (q3, 2026-12-18).
 
 ## Decided without Jeff
 
@@ -32,7 +33,7 @@ In the extracted repository, in this order: classify each configuration; fix the
 - The native program needs no root, runs case 2 with two builds at once (macOS's limit) on two /30s, reports a case it cannot run as not run with exit 2, and prints case 4 as not applicable.
 - The relay's end of the socket pair is handed over rather than duplicated (TakeRelayEnd): once the relay has started, the driver holds no copy of it, as decision 5 asks, and Close no longer touches it.
 - Case 3: the kept build's work directory goes under the evidence directory (`--tmpdir`) and is removed after the case, so `warden clean` is not run on the Mac's other kept builds.
-- The guest's devices pass when they are one virtio NIC, two Apple virtio block devices (0x106b:0x1a00, the disk and its NVRAM, as macOS's first run showed and QEMU's vmapple model has them) and bridges; anything else is a fail that names it with what the guest attached to it (ioreg -d2). Its other Apple platform devices wait on q3.
+- The guest's build devices are one virtio NIC, two Apple virtio block devices (0x106b:0x1a00, the disk and its NVRAM, as macOS's first run showed and QEMU's vmapple model has them) and bridges, judged by count, not by the snapshot; the snapshot holds only what the guest shows beside them, so a run's evidence file can replace it as it is.
 - Only a running vz build keeps build B from starting: Virtualization.framework processes cannot be told Linux from macOS (finch's Linux VM stopped build B at the first run), so they are listed in the evidence, and a build whose VM macOS refuses for its limit of two macOS VMs (VZErrorDomain code 6) is reported as not run with that reason, as the design's 'room for two macOS VMs' asks.
 
 ## Merge order

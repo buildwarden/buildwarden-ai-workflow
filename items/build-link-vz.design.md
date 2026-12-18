@@ -24,7 +24,9 @@ buildwarden's `origin/program/componentization` (250dd467).
    and copy-on-write clones of the base disk and its NVRAM (auxiliary storage), in the
    build's work directory. The VM reads the image's hardware model and machine identifier,
    which no build writes. The VM has no shared directory, NAT, socket (vsock), serial port,
-   console, entropy, balloon, graphics or input device. No setting changes any of this
+   console, entropy, balloon, graphics or input device; its guest also shows the virtual
+   Mac platform's own devices (`VZMacPlatformConfiguration`), which no setting removes
+   (q3). No setting changes any of this
    (`--image`, an IPSW URL, `[vm] build_link`, `[vm] dns`, `--cpus`, `--memory`,
    `--keep-vms`), so the guide gives one class for all.
 3. **What the host, another build and the paths are** (DRV-83), stated in the guide:
@@ -144,8 +146,9 @@ The item is the build-link boundary (GLOBAL-06). Its posture after it:
 
 - The build VM's only path is its NIC, one end of a per-build socket pair whose other
   end the build's own relay alone holds; no child of the driver inherits either end.
-- The VM has no device but its per-build disk and NVRAM clones and that NIC; the base
-  image and its platform files are only read.
+- The VM has no device the build configures but its per-build disk and NVRAM clones and
+  that NIC, beside the platform devices every virtual Mac has, which case 2 checks against
+  a dated snapshot (q3); the base image and its platform files are only read.
 - No part rests on the host's or the operator's configuration, so there is nothing for a
   per-build check or a privileged `doctor` to check; nothing gains privilege, and the
   native program runs without root.
@@ -169,9 +172,19 @@ other macOS VM running: `make build` and `make build-link`, which runs:
    no name lookup or control-plane request: those are proved by the relay's answer
    alone (q2.2).
 2. Nothing else answers, from inside build A while build B runs on its own /30:
-   - the guest has one network interface with a link (its virtio NIC) and, among its
-     devices, its disk and that NIC alone: no directory share, socket, serial, console
-     or other device;
+   - the guest has one network interface with a link (its virtio NIC), and its devices
+     are its disk, its NVRAM, that NIC, bridges and exactly the virtual Mac's platform
+     devices of a snapshot, so it has no channel to the host but the NIC (no directory
+     share, socket, serial or console, whose traffic would bypass the relay and the
+     ledger), the line saying so. The snapshot, `tools/build-link/platform-devices.json`,
+     is dated and names the guest's macOS it was taken with (2026-12-18, macOS 27.2.1:
+     Apple's `106b:1a01`, `1a08`, `1a0c`, `1a0d` and `1a11`), matched by vendor and
+     device ID, each listed under the line with what macOS attached to it. Any other
+     device, an Apple one included, fails naming it, as does a snapshot device the guest
+     does not show, and the line says the snapshot no longer holds. Each run writes what
+     its guest showed as `platform-devices.json` in its evidence; updating the snapshot,
+     as for a snapshot test, is copying that file over the repository's, once each new
+     device is read to be the platform's own (q3);
    - on the link, the relay's address, the Mac's addresses, the Mac's router, build B's
      relay and guest addresses, 169.254.169.254 and a public address each answer exactly
      as an address that exists nowhere (192.0.2.1) does: TCP is taken by the relay (no
