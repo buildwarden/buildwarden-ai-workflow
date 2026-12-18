@@ -12,11 +12,12 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | build-link-hyperv | 3 | queued | design (cloud, waits for k3-hyperv-binary) |
 | build-link-qemu | 3 | queued | design (cloud, waits for extract-qemu) |
 | build-link-vz | 3 | queued | design (cloud, waits for extract-vz) |
-| extract-container | 3 | needs-host | validate/macos-finch (host:macos-finch) |
-| extract-firecracker | 3 | needs-jeff | build (cloud, waits for q2) |
-| extract-qemu | 3 | needs-host | validate/macos-qemu (host:macos-qemu) |
-| extract-vz | 3 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
-| k3-hyperv-binary | 3 | needs-host | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261216T233317Z) |
+| extract-container | 3 | needs-host | validate/macos-finch (host:macos-finch, leased to host:macos-finch/macbook.attended-20261217T230655Z) |
+| extract-firecracker | 3 | needs-host | validate/linux-kvm (host:linux-kvm) |
+| extract-qemu | 3 | working | validate/macos-qemu (host:macos-qemu); review (cloud) |
+| extract-vz | 3 | needs-host | validate/macos-vz (host:macos-vz) |
+| hyperv-service-fewer-starts | 3 | working | build (cloud, leased to cloud/20261217T230730Z) |
+| k3-hyperv-binary | 3 | working | build (cloud) |
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
@@ -61,18 +62,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | kit-lookups-outside-warden-tree | 51 | idea |  |
 | driver-repos-bootstrap-check | 52 | idea |  |
 | wf-failed-commit-leaves-state-write | 53 | idea |  |
-| suite-claim-token-relay-vm | 54 | idea |  |
+| hyperv-service-native-host-calls | 54 | idea |  |
 
-22 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- extract-firecracker: q2 (blocks build): 1. Should the changed order of warden image list, firecracker's line now printed before the linked drivers', be accepted as a listed difference of the design, or be fixed in warden? The design (What a user sees, and Tests case 5) says image list's lines are unchanged and the binary differs from the linked copy only as listed. linux-kvm found (evidence/extract-firecracker/linux-kvm-c43614a83db1.md, case 5) that image list prints the same lines in another order: runImageList (cmd/warden/image.go at the pin, unchanged by this item) prints each driver binary's images first and the linked drivers' after, so firecracker moves ahead of qemu; it shows only when a linked driver has a cached image, and goes away once every driver is a binary. Keeping today's order needs warden changed, which is in buildwarden at the kit pin: a kit change the brief puts out of scope, so its own item, then this item's pin moved to it. The rest of the build does not depend on the answer; the item waits anyway on the idea suite-claim-token-relay-vm (the suite's claim token is refused by the relay VM's init, so the lifecycle tier cannot pass at this pin).
-- extract-vz: design-review: the final design review, for security (the entitled binary is built and signed in the driver repository from its own entitlements.plist; reap kills processes named by a state file; Makefile, go.mod, CI on security paths), surface (a new repository's warden-driver-vz and its make targets; driver list shows the driver beside warden; book VZ sections become pointers), departure (describe's bug_url becomes the driver repository's issues, following extract-container q1, against the brief's no change of behaviour)
-
-## Needs Jeff, 3: to scope now, to unblock work
-
-- suite-claim-token-relay-vm: an idea that blocks extract-firecracker, to scope: The driver suite's lifecycle tier sends a 16-character claim token (conformance/driver/lifecycle.go newID()+newID()) that tools/relay-vm's init refuses (it requires 64 lowercase hex digits) while the contract gives the token no format, so no driver booting that relay VM, firecracker first, can pass the lifecycle tier
+23 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -121,6 +113,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - kit-lookups-outside-warden-tree: an idea to scope: The kit's lookups of a driver's guest binaries and boot assets (driver.GuestBinary, relayvm.Find) fall back to warden's source tree and name it in their fix, which a driver binary built in its own repository does not have, and under which it silently takes the frozen copy's assets
 - driver-repos-bootstrap-check: an idea to scope: A driver moved to its own repository leaves tier 1's bootstrap-surface check (BOOT-07) behind: a change to its holder, image files or bootstrap code is tied to bootstrap.md by no check, only by the security trigger
 - wf-failed-commit-leaves-state-write: an idea to scope: A wf command whose state commit fails (here wf apply, on a git index lock held by a concurrent push) says nothing is changed but leaves its write in the state worktree, so the rerun reads it as done and refuses
+- hyperv-service-native-host-calls: an idea to scope: The Hyper-V network service calls the host natively (WMI) in place of PowerShell
 
 ## Notes
 
