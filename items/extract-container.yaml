@@ -138,3 +138,6 @@ leases:
       buildwarden/buildwarden: fc7e0ceb7e3d798b7dbf86060c85627d1f3f3d24
       buildwarden/buildwarden-driver-container: 309e415bf0345008fd166f077fe73158387f6d90
     why: 'finch''s VM stopped answering mid-session (ssh mux: Connection reset by peer, every finch command exit 255, vm status still Running), so the relay image build failed 255 and cases 2,4,6-8 could not run; cases 3 (script) and 5 (kill/ps) cannot run unattended: the native allowlist has no kill, ps or script; make test''s TestDoctorReasksFinchOnlyWhenItTimedOut/Stopped failed once under load (200 ms budget), passed 5x alone; evidence/extract-container/macos-finch-309e415bf034.md'
+  - step: validate/macos-finch
+    by: host:macos-finch/macbook.attended-20261217T230655Z
+    until: 2026-12-18T20:06:23Z
