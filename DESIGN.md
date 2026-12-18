@@ -268,7 +268,9 @@ diff can measure it from the base the pull request has. `wf` says which trunk an
 
 Every loop session starts in a checkout of this repository at `origin/main`, runs `make build` and
 uses `dist/wf`: the tool is always its own HEAD. `wf` fetches and reads the product clones and never
-clones (it prints the command). The tick passes each agent the product's `AGENTS.md` path to read
+clones: it prints the command, and `wf clones` prints it for every repository `config.yaml` lists
+that has no clone, which a cloud session or a sitting runs at set up, so that the `QUEUE.md` it writes
+sees every item. The tick passes each agent the product's `AGENTS.md` path to read
 first. `config.yaml` is read as pushed: `wf` offers and changes nothing while the checkout's copy
 differs, and takes its change, like a hand edit of an item's file, from `jeff` alone.
 

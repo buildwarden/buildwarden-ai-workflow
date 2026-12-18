@@ -165,6 +165,7 @@ func Mergeable(state string) bool // mergeable_state is clean, unstable or has_h
 package repo // imports nothing
 type Repo struct { Dir string }
 func At(checkouts, repository string) (Repo, error) // <checkouts>/<owner>/<name>; never clones: the error is the command
+func CloneCommand(checkouts, repository string) string // that command: git clone https://github.com/<owner>/<name>.git <dir>
 func (r Repo) Fetch() error; func (r Repo) Head(branch string) (string, error) // fetch --prune; origin/<branch>, "" when absent
 // OwnDelta: base is git merge-base <to> origin/<trunk>; tree is from's when from contains base, else git merge-tree
 // --write-tree <from> <base> (exit 1 still gives it); result: git diff --name-only --no-renames <tree> <to>. git 2.38.
@@ -203,5 +204,6 @@ go in any order. Exit: 0 done; 1 refused or failed; 2 usage, as an unknown flag 
 | `hold ITEM -why T -resumes WHEN -worker jeff` | asks the hold question; `answer` ends it, with nothing to apply |
 | `commit -worker W -m MSG PATH...` | `store.Commit`, paths relative to the state directory: the note, the design, evidence, `QUEUE.md`, a machine's status; from `jeff` alone, a hand edit of an item's file or of `config.yaml`: from any other worker it is refused, naming the file |
 | `rounds [-top N]` | each item's marks, repeats and fails, done items included |
+| `clones` | `git clone https://github.com/<owner>/<name>.git <checkouts>/<owner>/<name>`, `repo.CloneCommand`, for each repository `config.yaml` lists with no clone, one line each in its order; nothing, and exit 0, when every clone is there, so its output runs as a shell script |
 | `gate -machine M` | exit 0 with the offers when `next` would offer one of M's hosts a step, else 3, the reason on the first line |
 | `native -machine M -clones\|-prepare\|-check\|-settings` | `-clones`: `<owner>/<name><tab><trunk>...` for each repository M lists; `-prepare` runs each served host's `native.prepare` and prints `prepared\|stale<tab><host><tab><what>`; `-check`, the installers': each clone present, named and clean, `toolchain_check`, and `native.check` as warnings; `-settings` prints the session's settings: `native/settings.native.json` with `native/machines/M.json`, if any, applied (its `lift` drops shared denies, its `allow` and `deny` add; with `Bash(sudo:*)` allowed each shared Bash deny is denied after `sudo ` too) |

@@ -22,11 +22,17 @@ type Repo struct{ Dir string }
 func At(checkouts, repository string) (Repo, error) {
 	dir := filepath.Join(checkouts, filepath.FromSlash(repository))
 	if _, err := os.Stat(filepath.Join(dir, ".git")); err != nil {
-		return Repo{}, fmt.Errorf("no clone of %s: run git clone "+
-			"https://github.com/%s.git %s", repository, repository,
-			filepath.ToSlash(dir))
+		return Repo{}, fmt.Errorf("no clone of %s: run %s", repository,
+			CloneCommand(checkouts, repository))
 	}
 	return Repo{Dir: dir}, nil
+}
+
+// CloneCommand is the command that makes the repository's clone under
+// checkouts, as At names it.
+func CloneCommand(checkouts, repository string) string {
+	return fmt.Sprintf("git clone https://github.com/%s.git %s", repository,
+		filepath.ToSlash(filepath.Join(checkouts, filepath.FromSlash(repository))))
 }
 
 // run runs git in dir and returns its trimmed output and exit status. An

@@ -12,6 +12,7 @@ import (
 	"github.com/buildwarden/buildwarden-ai-workflow/internal/derive"
 	"github.com/buildwarden/buildwarden-ai-workflow/internal/hosts"
 	"github.com/buildwarden/buildwarden-ai-workflow/internal/item"
+	"github.com/buildwarden/buildwarden-ai-workflow/internal/repo"
 	"github.com/buildwarden/buildwarden-ai-workflow/internal/rounds"
 	"github.com/buildwarden/buildwarden-ai-workflow/internal/store"
 )
@@ -295,5 +296,21 @@ func cmdRounds(e *env, o *opts, _ []string) error {
 		return err
 	}
 	fmt.Fprint(e.stdout, rounds.Report(s.Items, s.Done, o.top))
+	return nil
+}
+
+// cmdClones prints the command that clones each repository config.yaml lists
+// that has no clone under the checkouts, one line each, and nothing when
+// every clone is there: a session runs its output as a shell script.
+func cmdClones(e *env, _ *opts, _ []string) error {
+	s, err := store.Load(e.state)
+	if err != nil {
+		return err
+	}
+	for _, r := range s.Config.Repositories {
+		if _, err := repo.At(e.checkouts, r.Name); err != nil {
+			fmt.Fprintln(e.stdout, repo.CloneCommand(e.checkouts, r.Name))
+		}
+	}
 	return nil
 }
