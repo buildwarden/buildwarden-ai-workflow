@@ -24,7 +24,8 @@ and `LOOP.md` states the rule in one place.
 - The command text has one home, `repo.CloneCommand`, which `repo.At`'s
   "no clone of ..." error now uses too.
 - A native machine is left out of the rule: its clones are its owner's
-  (the native skill), and it does not run the tick's Set up.
+  (the native skill). Its wrapper does not run `wf clones`, and an attended
+  native session does the tick's Set up all but `dist/wf clones | sh`.
 - `docs/schedules.md` is unchanged: the scheduled tick's prompt still says to
   clone what `wf` names as missing, now redundant but harmless, and the
   morning summary still parses `wf status`; both prompts are pasted in by
