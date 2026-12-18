@@ -44,7 +44,10 @@ marks:
     by: cloud/20261218T200624Z
     when: 2026-12-18T21:12:56Z
     note: 'first build at buildwarden 02b92bb6 (#199): relay-vm init announces its upstream address with a background arping -U -c 3 after it is set (static and DHCP), one console line; firecracker''s relay init unchanged'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden: 02b92bb6ff782afbdd946098eccb497f66951c99
     by: cloud/20261218T200624Z
-    until: 2026-12-18T23:14:51Z
+    when: 2026-12-18T21:17:59Z
+    note: 'full pass at 02b92bb6: fix f1 (the console line and the no-address guard untested); notes f2 (the init is shared by every vm-mode relay, not hyperv''s alone), f3 (arping errors silenced)'
