@@ -319,3 +319,7 @@ marks:
     by: cloud/20261218T173033Z
     when: 2026-12-18T19:03:35Z
     note: 'delta pass from driver 47393fc: shellCase waits for the prompt, fails safe; f11 addressed; no new findings'
+leases:
+  - step: validate/macos-finch
+    by: host:macos-finch/macbook.attended-20261218T200506Z
+    until: 2026-12-19T16:05:27Z
