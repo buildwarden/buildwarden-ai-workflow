@@ -375,7 +375,11 @@ marks:
     by: cloud/20261218T040245Z
     when: 2026-12-18T04:08:59Z
     note: 'delta: trunk merge a253df4e (extract-container) keeps firecracker, container and qemu lines in AGENTS.md and structure.md; driver unchanged; notes f3-f5, f10 stay'
-leases:
   - step: validate/macos-qemu
+    result: pass
+    at:
+      buildwarden/buildwarden: a253df4ec2bbbcd5f2f4e956d0e7ea5cd9574f57
+      buildwarden/buildwarden-driver-qemu: 996557257302e84ddf84f8a1efd75afe997fa0d9
     by: host:macos-qemu/macbook.attended-20261218T043413Z
-    until: 2026-12-19T00:34:25Z
+    when: 2026-12-18T04:35:44Z
+    note: all five cases as expected at driver-qemu 996557257302 (session macbook.attended-20261218T023127Z); buildwarden moved to a253df4ec2bb (AGENTS.md and docs only), its build and test rerun there, exit 0; evidence/extract-qemu/macos-qemu-996557257302.md
