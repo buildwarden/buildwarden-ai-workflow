@@ -145,3 +145,16 @@ At the pushed head, after `make test` and `make build`:
 
 The service's own-NAT path (six starts) cannot be run on this host while
 warden-dev-nat exists.
+
+From the reviews (2026-12-18), for the session that runs the round:
+
+- Step 1 also records the installed service binary's path and sha256, if a
+  service is installed, so that step 5 can reinstall what the machine had.
+- The removal script's path for a switch with adapters attached has never
+  run. If a VM network adapter can be attached to a build switch during the
+  round, one `teardown_network` on it must answer `in_use` with
+  `not_removed` and `attached`, leave the switch on the host, and take two
+  starts; the adapter is then detached and the switch torn down. If none can
+  be attached, the evidence says this path was not run.
+- Not shown by the round either way: the rollback's removal scripts, the
+  `FAILED=` and `STEP=` lines, and a limit ending during a call.
