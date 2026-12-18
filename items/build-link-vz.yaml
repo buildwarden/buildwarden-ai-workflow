@@ -25,9 +25,11 @@ work:
   - repository: buildwarden/buildwarden-driver-vz
     trunk: program/componentization
     branch: feat/build-link-vz
+    pr: 3
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/build-link-vz
+    pr: 197
     after:
       - buildwarden/buildwarden-driver-vz
 hosts:
@@ -73,7 +75,11 @@ marks:
     by: jeff
     when: 2026-12-18T05:30:38Z
     note: 'Jeff, in the sitting: "Approved"'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: bfde57bcc0026ed14ee533f67143ba50d95e1f3c
+      buildwarden/buildwarden-driver-vz: dddbb29ecd1dd2c7164912c02ad1cba420146984
     by: cloud/20261218T052718Z
-    until: 2026-12-18T07:30:54Z
+    when: 2026-12-18T05:53:24Z
+    note: 'socket pair close-on-exec with the relay''s end handed over; buildVMConfig and its test; guide ''The build link''; make build-link (Mac only, untested on a Mac); driver#3 at dddbb29, buildwarden#197 at bfde57bc; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
