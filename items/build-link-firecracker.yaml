@@ -246,3 +246,7 @@ marks:
     by: cloud/20261218T210534Z
     when: 2026-12-18T21:11:53Z
     note: 'q3 (1a) applied at driver 7417294: setup --slots N removes slots N and up and prints the count; guide, AGENTS.md case 1 and slots.sh follow; buildwarden e14b64b2 merges the trunk (#198); the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261218T210534Z
+    until: 2026-12-18T23:14:36Z
