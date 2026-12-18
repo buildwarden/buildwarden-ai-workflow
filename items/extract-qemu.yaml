@@ -403,3 +403,6 @@ leases:
   - step: publish
     by: cloud/20261218T050146Z
     until: 2026-12-18T07:16:08Z
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261218T052001Z
+    until: 2026-12-18T07:20:20Z
