@@ -431,7 +431,11 @@ marks:
     by: cloud/20261218T200624Z
     when: 2026-12-18T21:24:07Z
     note: 'trunk merged at buildwarden 0bb86367 (#197 conflicted after #198): bootstrap.md keeps the trunk''s qemu rows and this item''s vz row; driver unchanged at a550444; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: 0bb863673e0ccd6fbcc549b83a4808ee54fbbdfa
+      buildwarden/buildwarden-driver-vz: a5504442aab4b61453119a1de4a4aa5981c278fc
     by: cloud/20261218T200624Z
-    until: 2026-12-18T23:25:34Z
+    when: 2026-12-18T21:26:27Z
+    note: 'delta from buildwarden ae578bed: the trunk merge 0bb86367 keeps the trunk''s qemu rows and this item''s vz row; driver unchanged; no findings'
