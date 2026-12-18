@@ -156,3 +156,5 @@ leases:
   - step: merge
     by: machine:windows-desktop/windows-desktop.20261218T003501Z
     until: 2026-12-18T02:36:10Z
+    released: 2026-12-18T00:36:20Z
+    why: not merged; the next run tries again
