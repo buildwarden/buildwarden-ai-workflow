@@ -224,3 +224,7 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261218T175739Z
     when: 2026-12-18T18:51:10Z
     note: 'case 4: the suite''s lifecycle cases after kill and reap fail at the per-build check, slot 0''s TAPs held by reap''s VMMs that outlive the case; case 6: build-link''s holder build outlives its case (holder.stop signals runuser, not warden), cascading cases 3, 4.x and the end; case 2''s via-relay host:8300 targets time out under ufw''s dropping INPUT instead of 502; case 1: setup --slots 2 leaves 14 slots without rules, which the root doctor reports; evidence/build-link-firecracker/linux-kvm-3e7c710a5adc.md'
+leases:
+  - step: build
+    by: cloud/20261218T200624Z
+    until: 2026-12-18T22:11:46Z
