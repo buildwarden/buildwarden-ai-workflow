@@ -15,3 +15,14 @@ In the extracted repository, in this order: classify each configuration; fix the
 - The copy left in buildwarden is frozen and removed in a later step after the install design (the generalized K3b) (2026-12-14).
 - The Linux cases (Linux qemu, a native Linux container runtime, a firewalld KVM host) go to a dedicated cloud Linux machine Jeff is setting up, not WSL2 (2026-12-14).
 - The loop profiles of the five driver repositories land first (driver-loop-profiles), so every extraction is gated from its first build; Jeff names them in config.yaml, program/componentization first, after that item merges (2026-12-14).
+
+## Decided without Jeff
+
+- The configurations are the extracted driver's: one way to make a build's network (the service's), on the service's NAT or a durable network's NAT. The brief's "ephemeral" and "durable slots" are the copy left in buildwarden, which k3-hyperv-binary did not move (Jeff's "No slots"), so there is nothing of them to classify here; the guide says so.
+- Hyper-V's management (VMConnect, the synthetic keyboard, connecting an adapter) is named in the guide as the build's own user's control of its VMs, not a path that answers: a build's user must be in Hyper-V Administrators to run it at all, as a process of the same user can reach a qemu build's QEMU.
+- The build VM's integration services are all off, read back before it starts: a build uses none of them, and Key-Value Pair Exchange and Guest Service Interface are host channels into the guest. The prepare VM keeps them: it runs outside any build and reports its progress over Key-Value Pair Exchange.
+- A build whose switch the service found rather than created is refused before any VM: a switch made before the build asked for it is not made for it (DRV-80).
+- An `--image` chain is read and refused where an element is off a local volume or in a hyperv build's work directory, as Jeff decided for qemu's `--image` (build-link-qemu, q1 and q2): a kept build's overlay would show a later build what it wrote, and a parent on a share is served by an endpoint beyond the relay.
+- The relay VM keeps its COM1: it is the relay's console, no path of the build environment, and its init reads nothing from it.
+- The shared NAT's reach through a relay (the host's vNIC, the LAN, metadata) is the relay's limit, named in the guide and reported `relay-side`, as for qemu and vz; bounding it is relay-refuses-self-dial.
+- The native program follows the qemu and container programs Jeff reviewed: a case that cannot run fails, never a pass; exit 0, 1 or 2; the evidence under `dist\build-link-evidence\<UTC time>\` by default; case 1's ledger check covers the HTTPS and HTTP fetches only, since the ledger records no name lookups (Jeff's answer to build-link-firecracker q2.2).
