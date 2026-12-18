@@ -31,3 +31,7 @@ work:
 hosts:
   - macos-finch
   - container-any
+leases:
+  - step: design
+    by: cloud/20261218T040245Z
+    until: 2026-12-18T06:08:28Z
