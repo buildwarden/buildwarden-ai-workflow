@@ -93,3 +93,7 @@ marks:
     by: cloud/20261218T043516Z
     when: 2026-12-18T05:41:13Z
     note: 'five parts and the per-build check, doctor lines, remote engine refused, relay egress bounded; make build-link (CI job, all cases pass under Docker rootful); guide ''The build link''; driver#3 at 4920c29d, buildwarden#195 at a5eb0e1f; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261218T043516Z
+    until: 2026-12-18T07:43:22Z
