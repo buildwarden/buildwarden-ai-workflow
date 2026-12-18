@@ -175,6 +175,15 @@ findings:
     found_at:
       buildwarden/buildwarden: bfde57bcc0026ed14ee533f67143ba50d95e1f3c
       buildwarden/buildwarden-driver-vz: dddbb29ecd1dd2c7164912c02ad1cba420146984
+  - id: f7
+    class: fix
+    rule: Review
+    where: buildwarden/buildwarden-driver-vz:tools/build-link/platform_test.go:56
+    text: 'q3''s answer (Jeff): updating the platform list is ''one easy, documented step (like updating a snapshot test)''; the guide documents it as copying a run''s platform-devices.json over tools/build-link/platform-devices.json. Trigger: do exactly that, even with the same five devices: a run''s file carries a new ''taken'' date and guest version and, since the probe now reads ioreg -d2, ''attached'' lists (snapshotOf sets Attached from d.Drivers, e.g. AppleUSBXHCI on 106b:1a01). make test then fails three tests (reproduced on a copy of 8a4c2c0 with such a file): TestPlatformSnapshot (it clears Attached before comparing the run''s form to the file, so a file with ''attached'' never matches), and TestJudgeGuest and TestJudgeDevices, which hard-code ''2026-12-18'' and ''27.2.1 BuildVersion: 26B131'' in expected strings; a new device also breaks testPlatform(), a hard-coded copy of the five devices. So the documented step is not one step, and the guide does not say what else to change. Suggested fix: derive the fixture''s platform devices and the expected ''snapshot of <taken> (guest <guest>)'' text from the embedded snapshot (platform()), and make the form test accept what a run writes (compare with Attached kept, or have the repository file keep ''attached'' too), with a test that a run''s written file, copied over the embedded one, still passes make test.'
+    by: cloud/20261218T200624Z
+    found_at:
+      buildwarden/buildwarden: ae578bed4ad4ca3a98a0ec56bcb866386fd13c00
+      buildwarden/buildwarden-driver-vz: 8a4c2c059bbe22651d13f296ee9b84af98141f26
 marks:
   - step: design
     result: pass
