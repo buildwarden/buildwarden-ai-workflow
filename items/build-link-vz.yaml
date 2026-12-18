@@ -389,7 +389,11 @@ marks:
     by: cloud/20261218T200624Z
     when: 2026-12-18T20:38:13Z
     note: 'delta from driver ad17eea: f11 fixed; fix f13 (the vsock line passes when no VM socket opens or on untried ports, so q4''s proof can prove nothing)'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: ae578bed4ad4ca3a98a0ec56bcb866386fd13c00
+      buildwarden/buildwarden-driver-vz: a5504442aab4b61453119a1de4a4aa5981c278fc
     by: cloud/20261218T200624Z
-    until: 2026-12-18T22:52:23Z
+    when: 2026-12-18T20:57:41Z
+    note: 'q5 (A) applied: the vsock line fails when its check cannot run, reworded to refused-on-ports-tried; TestBuildVMHasNoSocketDevice pins no socket device; f13 fixed; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
