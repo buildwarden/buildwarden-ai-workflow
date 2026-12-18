@@ -16,10 +16,12 @@ triggers:
     why: the branch changes internal/service/ensure_test.go, internal/service/fake_test.go, internal/service/host.go, internal/service/operations.go, internal/service/powershell.go, internal/service/powershell_test.go, internal/service/starts_test.go, internal/service/time_test.go, specs/hyperv-service/v3.md, tools/native/service-timing.ps1
     by: wf
     raised_at: 2026-12-17T23:24:08Z
+    reviewed_at: 2026-12-18T00:16:17Z
   - kind: surface
     why: the branch changes docs/service.md
     by: wf
     raised_at: 2026-12-17T23:24:08Z
+    reviewed_at: 2026-12-18T00:16:17Z
 findings:
   - id: f1
     class: fix
@@ -116,3 +118,8 @@ marks:
     by: cloud/20261217T230730Z
     when: 2026-12-17T23:41:04Z
     note: 'Full pass at 934c6303 by three read-only examiners and the loop reviewer. Fix: f1 (teardown on a switch with adapters attached loses in_use/attached when the script''s trailing read fails), f2 (text added under specs/ without a question to Jeff), f3 (two added sentences say of every script what only some do). Notes f4-f10. Reviewer ran make test, make lint, GOOS=windows make lint, a probe test and four mutations in a copy; nothing ran in PowerShell or on Windows.'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-18T00:16:17Z
+    note: Design review passes
