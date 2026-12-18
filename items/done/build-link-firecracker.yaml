@@ -271,17 +271,17 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261218T213922Z
     when: 2026-12-18T22:06:00Z
     note: 'attended: every case ran at driver 74172946f6cd; case 1 setup --slots 2 leaves exactly 2 (removed 14), both doctors sound; case 3''s seven ends as designed (kill -STOP under a subreaper); case 4 suite passes both tiers with --base-image ubuntu:24.04 --exit-script (reboot -f); case 5 differs only as listed plus q3''s setup line; case 6 build-link passes all 20 lines incl. firewalld 4.13 and the end; host restored to 16 slots; evidence/build-link-firecracker/linux-kvm-74172946f6cd.md'
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: 8b5295c072218a3b95ae7c36511f87e9e06e86ac
+      buildwarden/buildwarden-driver-firecracker: 74172946f6cdf9a33ad1a650a5f7d6cb5ddefba7
+    by: machine:windows-desktop/windows-desktop.20261218T234002Z
+    when: 2026-12-18T23:40:59Z
+    note: merged as buildwarden/buildwarden 169c26695d5adac9a3ede78e50b96f75ac69b61f, buildwarden/buildwarden-driver-firecracker 2f33fcdb9393bc450ee55018febf69a4a3d52604
 leases:
   - step: publish
     by: cloud/20261218T223219Z
     until: 2026-12-19T00:33:50Z
     released: 2026-12-18T22:53:26Z
     why: run ended
-  - step: merge
-    by: machine:windows-desktop/windows-desktop.20261218T223503Z
-    until: 2026-12-19T00:35:55Z
-    released: 2026-12-18T22:36:06Z
-    why: not merged; the next run tries again
-  - step: merge
-    by: machine:windows-desktop/windows-desktop.20261218T234002Z
-    until: 2026-12-19T01:40:47Z
