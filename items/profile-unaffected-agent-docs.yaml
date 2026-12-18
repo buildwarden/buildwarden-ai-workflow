@@ -8,3 +8,7 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/profile-unaffected-agent-docs
+leases:
+  - step: build
+    by: cloud/20261218T050146Z
+    until: 2026-12-18T07:02:13Z
