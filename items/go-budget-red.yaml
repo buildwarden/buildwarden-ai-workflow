@@ -1,0 +1,11 @@
+item: go-budget-red
+title: 'main''s TestGo fails: 6265 non-test Go lines over the 6250 budget after PRs 27 and 28; cut or raise it where it is stated (budget test, AGENTS.md), leaving room for wf-clones'' 24 lines'
+priority: 1
+blocks: wf-clones
+red_main:
+  code: 4
+  tests: 2
+work:
+  - repository: buildwarden/buildwarden-ai-workflow
+    trunk: main
+    branch: feat/go-budget-red
