@@ -112,6 +112,11 @@ questions:
     answer: 'a. Jeff, in the sitting: "Option (A) for build-link-vz is my choice". So 106b:1a0d stays in the snapshot; the design (decision 2, case 2, Security) and the guide say why the platform''s own virtio socket is no channel for the build, and the native run checks a proof of it; a socket the build configures (virtio''s 1af4:1053) still fails the line.'
     answered_at: 2026-12-18T20:26:21Z
     applied: 609bcc41fbdf466d183e0249a69d69fba0c5cb82
+  - id: q5
+    text: 'review failed 3 times in a row; the last time: delta from driver ad17eea: f11 fixed; fix f13 (the vsock line passes when no VM socket opens or on untried ports, so q4''s proof can prove nothing). What changes before it is tried again?'
+    blocks: all
+    by: wf
+    asked_at: 2026-12-18T20:38:13Z
 findings:
   - id: f1
     class: fix
@@ -369,7 +374,11 @@ marks:
     by: cloud/20261218T200624Z
     when: 2026-12-18T20:33:52Z
     note: 'q4 applied (platform socket 1a0d kept; guide says why; vsock probe line) at 609bcc4; f11 (ioreg -d3, function drivers in the snapshot) at 8e02289; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden: ae578bed4ad4ca3a98a0ec56bcb866386fd13c00
+      buildwarden/buildwarden-driver-vz: 8e02289d2f54bd75bd44df70459c71550a6edad2
     by: cloud/20261218T200624Z
-    until: 2026-12-18T22:35:08Z
+    when: 2026-12-18T20:38:13Z
+    note: 'delta from driver ad17eea: f11 fixed; fix f13 (the vsock line passes when no VM socket opens or on untried ports, so q4''s proof can prove nothing)'
