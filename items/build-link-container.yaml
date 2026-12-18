@@ -262,12 +262,11 @@ marks:
     by: cloud/20261218T141613Z
     when: 2026-12-18T14:54:27Z
     note: 'delta pass: f1, f2, f4 fixed; f3''s exit 3 lives in dist/build-link-cases, make build-link exits 2 (f8, for Jeff); f2''s fix refuses podman-remote with no connection (f9); note f10'
-leases:
   - step: build
-    by: cloud/20261218T141613Z
-    until: 2026-12-18T16:54:54Z
-    released: 2026-12-18T15:00:37Z
-    why: waiting on q3
-  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: c64c6a0f92a4f41878ec42af90b1a0e4512a2b20
+      buildwarden/buildwarden-driver-container: 47393fc96c537296d1accec900cacbe066580ff6
     by: cloud/20261218T165651Z
-    until: 2026-12-18T18:57:03Z
+    when: 2026-12-18T17:06:04Z
+    note: 'q3 applied at driver 47393fc (expected skips per platform, BUILD_LINK_ALLOW_SKIP for CI, exit 0/1/2, no exit 3); f8 closed fixed; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
