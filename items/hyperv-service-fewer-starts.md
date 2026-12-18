@@ -51,6 +51,11 @@ as far as its count-and-remove rule (HVS-25) allows.
     (reverses his decision that the service answers with what it read back).
 - 2026-12-17: kind "fix"; name "hyperv-service-fewer-starts"; priority "3";
   k3-hyperv-binary and this item: "No, keep them independent".
+- 2026-12-18 (finding f2): "Docs only" — the number of starts of each path,
+  what the read script prints and the `host_failed` step texts live in
+  `docs/service.md`; the text the branch added to
+  `specs/hyperv-service/v3.md` comes out, and the specification is unchanged
+  by this item.
 
 ## Decided without Jeff
 
