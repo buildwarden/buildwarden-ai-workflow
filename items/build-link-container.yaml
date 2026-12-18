@@ -240,3 +240,7 @@ marks:
     by: cloud/20261218T141613Z
     when: 2026-12-18T14:54:27Z
     note: 'delta pass: f1, f2, f4 fixed; f3''s exit 3 lives in dist/build-link-cases, make build-link exits 2 (f8, for Jeff); f2''s fix refuses podman-remote with no connection (f9); note f10'
+leases:
+  - step: build
+    by: cloud/20261218T141613Z
+    until: 2026-12-18T16:54:54Z
