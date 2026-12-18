@@ -367,7 +367,11 @@ marks:
     by: cloud/20261218T040245Z
     when: 2026-12-18T04:05:23Z
     note: 'trunk (extract-container) merged in on Jeff''s word; AGENTS.md and structure.md conflicts kept firecracker, container and qemu lines; docs only; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: a253df4ec2bbbcd5f2f4e956d0e7ea5cd9574f57
+      buildwarden/buildwarden-driver-qemu: 996557257302e84ddf84f8a1efd75afe997fa0d9
     by: cloud/20261218T040245Z
-    until: 2026-12-18T06:06:26Z
+    when: 2026-12-18T04:08:59Z
+    note: 'delta: trunk merge a253df4e (extract-container) keeps firecracker, container and qemu lines in AGENTS.md and structure.md; driver unchanged; notes f3-f5, f10 stay'
