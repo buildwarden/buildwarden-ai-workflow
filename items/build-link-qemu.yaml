@@ -213,3 +213,7 @@ marks:
     by: cloud/20261218T200624Z
     when: 2026-12-18T20:21:48Z
     note: 'delta from driver bc01499: fix f4 (ARP judged by MAC alone, but every qemu NIC shares the default MAC, so build B''s guest answering would pass)'
+leases:
+  - step: build
+    by: cloud/20261218T200624Z
+    until: 2026-12-18T22:22:05Z
