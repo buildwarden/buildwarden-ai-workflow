@@ -562,7 +562,10 @@ marks:
     by: cloud/20261218T193041Z
     when: 2026-12-18T19:36:41Z
     note: 'Fix for the round''s case 8 at dfe382c6: Prepare takes hyperv-prepare before it reads the store and holds it through the fetch; downloadVerified renames before it writes the sidecar and removes the .part on a failed rename; two tests that fail without it. CI 9/9 green, verified by API.; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden-driver-hyperv: dfe382c6da52217f975c0718d320e63d32f6656a
     by: cloud/20261218T193041Z
-    until: 2026-12-18T21:36:48Z
+    when: 2026-12-18T19:47:20Z
+    note: 'Delta from c3e22937 at dfe382c6 by one read-only examiner and the loop reviewer: fix f36 (a sidecar write that fails after the rename leaves the new file in place while the manifest keeps the earlier file''s hash; no test), notes f37-f40. Ran make test, both lints, -race on the touched tests, five mutations and a temporary reproduction in a copy; nothing ran on Windows.'
