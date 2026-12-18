@@ -238,12 +238,11 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261218T175739Z
     when: 2026-12-18T18:51:10Z
     note: 'case 4: the suite''s lifecycle cases after kill and reap fail at the per-build check, slot 0''s TAPs held by reap''s VMMs that outlive the case; case 6: build-link''s holder build outlives its case (holder.stop signals runuser, not warden), cascading cases 3, 4.x and the end; case 2''s via-relay host:8300 targets time out under ufw''s dropping INPUT instead of 502; case 1: setup --slots 2 leaves 14 slots without rules, which the root doctor reports; evidence/build-link-firecracker/linux-kvm-3e7c710a5adc.md'
-leases:
   - step: build
-    by: cloud/20261218T200624Z
-    until: 2026-12-18T22:11:46Z
-    released: 2026-12-18T20:28:21Z
-    why: waiting on q3
-  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: e14b64b233804851ab4e9435a139de3ef99ed9eb
+      buildwarden/buildwarden-driver-firecracker: 74172946f6cdf9a33ad1a650a5f7d6cb5ddefba7
     by: cloud/20261218T210534Z
-    until: 2026-12-18T23:06:16Z
+    when: 2026-12-18T21:11:53Z
+    note: 'q3 (1a) applied at driver 7417294: setup --slots N removes slots N and up and prints the count; guide, AGENTS.md case 1 and slots.sh follow; buildwarden e14b64b2 merges the trunk (#198); the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
