@@ -37,3 +37,12 @@ that idea closes. Validating it needs a firewalld (Fedora or RHEL-family) KVM ho
 - The relay's upstream reaching the LAN and metadata addresses is left to relay-refuses-self-dial (out of scope); the guide says the relay records what it fetches.
 - dist/build-link starts firewalld only for its firewalld case and puts it and the trusted zone back as it found them, and runs the other cases with firewalld as found: firewalld is on the host for testing, not as its firewall; without firewalld installed that case is reported not run (exit 2), never passed, so a session gives the step back.
 - The firewalld case expects what is right for whether firewalld answers the build's user, and records which: the per-build check cannot see a zone firewalld refuses to tell it (DRV-82), so neither answer is a fail.
+- doctor does not report a TAP held by a process: held is unsound only at a build's start, and between builds a `--keep-vms` build holds its TAPs rightly; the per-build check refuses it.
+- Setup also takes `wfc<i>u` off any bridge and remakes a `wfc<i>b` that is not a bridge, so its fix covers every interface refusal.
+- dist/build-link judges the relay's own ports on every address it probes: port 80 by the relay's 502, port 443 by a certificate the build's relay CA signed, port 53 as the relay's by its redirect; every other port must not answer, not even with a refusal.
+- The rules the unit tests compare with were recorded from setupSteps applied in a network namespace with iptables 1.8.10 (nf_tables backend, whose IPv4 output matched legacy's byte for byte) and nft 1.0.9; legacy ip6tables could not be recorded there.
+
+## Merge order
+
+1. buildwarden/buildwarden-driver-firecracker #3.
+2. buildwarden/buildwarden #196, whose mapping row links to the guide section #3 adds.
