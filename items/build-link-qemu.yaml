@@ -246,3 +246,6 @@ leases:
   - step: publish
     by: cloud/20261218T200624Z
     until: 2026-12-18T23:02:36Z
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261218T210503Z
+    until: 2026-12-18T23:05:51Z
