@@ -16,6 +16,10 @@ In the extracted repository, in this order: classify each configuration; fix the
 - The Linux cases (Linux qemu, a native Linux container runtime, a firewalld KVM host) go to a dedicated cloud Linux machine Jeff is setting up, not WSL2 (2026-12-14).
 - The loop profiles of the five driver repositories land first (driver-loop-profiles), so every extraction is gated from its first build; Jeff names them in config.yaml, program/componentization first, after that item merges (2026-12-14).
 - buildwarden's work entry merges after the driver repository's, whose guide section its mapping row links to (q1, 2026-12-18).
+- Without `BUILD_LINK_OUT`, `make build-link` keeps its evidence in a new directory `build-link-<UTC time>-<random>` in the host's temporary directory (`$TMPDIR`), which it names when it starts and ends (q2.1, 2026-12-18).
+- Case 1 checks that the ledger verifies and records the HTTPS fetch and the HTTP fetch, each as its own complete channel; the ledger records no name lookup or control-plane request, so those are proved by the relay's answer alone (q2.2, 2026-12-18).
+- Case 2's traffic before warden-boot is judged on the NIC's counters and the DHCP lease in `relay.log`; the ledger is evidence only, since what macOS sends before warden-boot varies by version and network (q2.3, 2026-12-18).
+- Case 3 has no marker in `/`, the read-only system volume: the markers are in `/tmp`, `/var/tmp`, `/Users/Shared` and the home, and the NVRAM variable, and every one must be written (q2.4, 2026-12-18).
 
 ## Decided without Jeff
 
@@ -27,8 +31,7 @@ In the extracted repository, in this order: classify each configuration; fix the
 - The native program listens on every address of the Mac, so that what reaches the host is seen there; on the link each target must answer exactly as an address that exists nowhere does, since the relay's netstack takes every TCP connection whatever its destination.
 - The native program needs no root, runs case 2 with two builds at once (macOS's limit) on two /30s, reports a case it cannot run as not run with exit 2, and prints case 4 as not applicable.
 - The relay's end of the socket pair is handed over rather than duplicated (TakeRelayEnd): once the relay has started, the driver holds no copy of it, as decision 5 asks, and Close no longer touches it.
-- Case 2's "traffic before warden-boot" is judged on the NIC's counters and the DHCP lease in relay.log; the ledger is kept as evidence, not judged, since what macOS sends before warden-boot varies by version and network.
-- Case 3: a marker the guest cannot write in `/` (the read-only system volume) is listed under the line, not failed (asked in q2); every other marker must be written, and the case fails when one was not. The kept build's work directory goes under the evidence directory (`--tmpdir`) and is removed after the case, so `warden clean` is not run on the Mac's other kept builds.
+- Case 3: the kept build's work directory goes under the evidence directory (`--tmpdir`) and is removed after the case, so `warden clean` is not run on the Mac's other kept builds.
 - The guest's devices pass when its virtio devices are one NIC and its disk(s) and every other PCI device is a bridge; anything else is a fail that names it, to be read against the native evidence.
 
 ## Merge order

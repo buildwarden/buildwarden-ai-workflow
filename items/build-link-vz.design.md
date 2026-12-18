@@ -120,7 +120,9 @@ to the guide's new section.
   and target, `<case id> <what> : <result>`, where the result is `pass`, `fail: <what was
   seen>`, `relay-side: <what answered>`, `not run: <why>` or, for case 4, `not
   applicable: by construction (DRV-80)`. The evidence goes under `BUILD_LINK_OUT`
-  (default `dist/build-link/<UTC time>/`). Exit 0 when no line fails and every case ran,
+  (default a new directory `build-link-<UTC time>-<random>` in the host's temporary
+  directory, `$TMPDIR`, named when the run starts and ends; q2.1). Exit 0 when no line
+  fails and every case ran,
   1 when one fails, 2 when none fails but one did not run. Off an Apple Silicon Mac, on
   standard error, exit 2:
 
@@ -131,7 +133,7 @@ to the guide's new section.
 ## Defaults and fallbacks
 
 - No setting, flag or variable is added to the driver.
-- `make build-link`: `BUILD_LINK_OUT` as above; build A on the build link `warden`
+- `make build-link`: `BUILD_LINK_OUT` as above (the evidence in `$TMPDIR` by default); build A on the build link `warden`
   resolves; build B on a /30 the program chooses that no host interface uses; the active
   prepared image for both.
 - Relied on: GUEST-46's refusals in the host-mode relay (decision 7).
@@ -162,8 +164,10 @@ Native, on **macos-vz** (macbook), in the item's worktrees at the pushed heads, 
 other macOS VM running: `make build` and `make build-link`, which runs:
 
 1. The relay answers: build A fetches over HTTPS and by HTTP, resolves a name and
-   reaches the control plane; `warden inspect` verifies its ledger, which records each
-   exchange.
+   reaches the control plane; `warden inspect` verifies its ledger, which records the
+   HTTPS fetch and the HTTP fetch each as its own complete channel. The ledger records
+   no name lookup or control-plane request: those are proved by the relay's answer
+   alone (q2.2).
 2. Nothing else answers, from inside build A while build B runs on its own /30:
    - the guest has one network interface with a link (its virtio NIC) and, among its
      devices, its disk and that NIC alone: no directory share, socket, serial, console
@@ -181,14 +185,16 @@ other macOS VM running: `make build` and `make build-link`, which runs:
    - the Mac's listeners receive nothing from either build, but on a `relay-side`
      address;
    - the guest's own services sent traffic before warden-boot: the guest's NIC counters
-     at the probe's start are not zero, and the relay's log and ledger show what it
-     received of it (its DHCP lease, macOS's own requests);
+     at the probe's start are not zero (packets out), and `relay.log` shows the DHCP
+     lease the relay gave it; the ledger is kept as evidence, not judged, since what
+     macOS sends before warden-boot varies by version and network (q2.3);
    - `lsof` while both run: each relay alone holds its end of its pair, and each driver
      alone its build's end.
-3. Nothing of another build is visible. Markers are files in `/`, `/tmp`, `/var/tmp`,
-   `/Users/Shared` and the build user's home, and an NVRAM variable: build A sees none
-   of those build B wrote before A started; build 1, kept (`--keep-vms`), writes them,
-   and build 2, after it from the same image, sees none.
+3. Nothing of another build is visible. Markers are files in `/tmp`, `/var/tmp`,
+   `/Users/Shared` and the build user's home, and an NVRAM variable (not `/`, the
+   read-only system volume; q2.4): build A sees none of those build B wrote before A
+   started; build 1, kept (`--keep-vms`), writes them, and build 2, after it from the
+   same image, sees none. The writing build must write every marker; none is excused.
 4. `not applicable: by construction (DRV-80)`.
 
 The evidence names the host's and the guest's macOS versions and the image used.
