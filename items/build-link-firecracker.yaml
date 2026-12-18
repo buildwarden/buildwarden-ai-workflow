@@ -45,6 +45,8 @@ questions:
     blocks: design
     by: cloud/20261218T043516Z
     asked_at: 2026-12-18T04:54:40Z
+    answer: 'Jeff, in the sitting. 1: "It is being installed strictly for testing usage on the linux host now" (firewalld is being installed on linux-amd64-tester1, the linux-kvm host, for testing; the firewalld case runs there). 2: "Yes, after (Recommended)": buildwarden after the driver repository; the item yaml carries it.'
+    answered_at: 2026-12-18T05:01:36Z
 leases:
   - step: design
     by: cloud/20261218T043516Z
