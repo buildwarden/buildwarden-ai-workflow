@@ -131,6 +131,14 @@ findings:
     by: cloud/20261217T230730Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 2348a174eea41c089f8f2584622933d41111d4c6
+  - id: f13
+    class: note
+    rule: UX-01
+    where: buildwarden/buildwarden-driver-hyperv:docs/service.md:294
+    text: 'The rewording for f6 is right call by call except in two places. (1) docs/service.md:293-296: a failed ensure_network ''adds one start for each thing it created, which removes the thing and reads the host again, and one start, a read, for each thing whose creating call failed''. The next paragraph lists ''add the host address to <name>'' among the creating calls, and when that call fails no read is made for it: TestHostCallsOfEachPath ''ensure rolled back: the address failed'' pins read, create, create, AddHostAddress, RemoveSwitch, RemoveSwitch (starts_test.go:102-106). The read exists only for a switch or the NAT whose creating call failed (unmake, unmakeNAT), and a host address the request created has no start of its own: it goes with its switch. (2) docs/service.md:291-293: teardown_network is ''one when the switch is absent, the name is refused, or the host cannot be read''; the one-start refusals are of the switch (held twice, not Private), not of the name, and ''the host cannot be read'' is one start only for the first read. The other counts and the step texts match operations.go and the test''s table (read, and make test passing in a scratch copy). The PR description has sentence (1) too. f6''s three statements are otherwise corrected.'
+    by: cloud/20261217T230730Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 2348a174eea41c089f8f2584622933d41111d4c6
 marks:
   - step: build
     result: pass
