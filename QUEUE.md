@@ -7,13 +7,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | Item | Priority | State | Owed |
 |---|---|---|---|
 | program-land | 2 | held |  |
-| relay-claim-attempt-timeout | 2 | queued | design (cloud, waits for relay-init-announce-address) |
-| relay-init-announce-address | 2 | pr-ready | publish (cloud) |
-| build-link-container | 3 | unknown | see Notes |
-| build-link-firecracker | 3 | unknown | see Notes |
-| build-link-hyperv | 3 | queued | design (cloud) |
-| build-link-vz | 3 | unknown | see Notes |
+| relay-claim-attempt-timeout | 2 | needs-jeff | design (cloud, waits for q1) |
+| build-link-container | 3 | needs-host | validate/linux-any (host:linux-any, leased to host:linux-any/linux-amd64-tester1.attended-20261218T213922Z) |
+| build-link-firecracker | 3 | pr-ready | merge (machine:windows-desktop) |
+| build-link-hyperv | 3 | needs-jeff | design (cloud, waits for q1) |
+| build-link-vz | 3 | needs-host | validate/macos-vz (host:macos-vz) |
 | prebuilt-artifacts | 3 | held |  |
+| hyperv-make-disk-refused-keeps-stamps | 4 | queued | build (cloud) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
 | m5-truststore-endpoints | 6 | idea |  |
@@ -69,7 +69,12 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | check-purpose-lines | 65 | idea |  |
 | allow-tag-through-direct-approval | 66 | idea |  |
 
-31 items have merged (`items/done/`).
+32 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- relay-claim-attempt-timeout: q1 (blocks design): The design is written in full (items/relay-claim-attempt-timeout.design.md); four details are marked (asked), each written with the recommendation, and nothing else depends on them. 1. Should warden claim a relay whose GET /healthz answers anything but 200 (a relay that predates the check: a Hyper-V boot disk not yet rebuilt, an older relay release from the operator's relay source, the Rust relay answer 404)? The design (decision 3) goes on to the tunnel and the claim as after a 200, and says so in a --verbose line. 2. Should the health check, the tunnel and the claim dial the relay directly, never through the proxy the environment names? Today the claim follows HTTP_PROXY for a relay address that is not loopback (relay-claim's known divergence N31), so the claim token and the collector token go through the proxy, and a 1 s bound would bound the connect to the proxy, not the relay. The design (decision 5) dials directly and removes N31 from the spec. 3. Will you add after: [buildwarden/buildwarden-specs] to the item's buildwarden work entry? LOOP.md's 'A change to a seam puts its specification first' asks for it, the specs PR must merge (and be tagged) before buildwarden pins it, and the item file is yours to edit. 4. Is it right that warden doctor gains no check (decision 12)? doctor starts no relay, so it has none to ask; use case 2 is met by the health answer itself and relaycfg's health check, which a driver or doctor holding a waiting relay calls.
+- build-link-hyperv: q1 (blocks design): Three questions; the design is written up to them (each gap is marked (q1.N)), and 1 changes what follows. 1. What class are the driver's two configurations, the service's NAT and a durable network's NAT? The extracted driver has no slots and no network of its own, so the brief's "ephemeral" and "durable slots" do not exist here; every build gets a Private switch made for it, whose only other adapter is its relay's. By construction (DRV-80) needs every part of the paths made for the build and attached to nothing of the host. Two things the driver cannot make per build: (i) the NAT's Internal switch, which every relay's upstream adapter shares with the host's vNIC and every other build's relay, kept ones running; another build's relay answers nothing only because its relay disk's init drops new upstream flows (GUEST-57), which a relay from an older disk (the linked copy's, sharing a NAT) or any other VM on that switch need not do; (ii) Hyper-V sockets: every VM can connect to a service the host registers (HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Virtualization\GuestCommunicationServices) whenever a host process listens on it, a hypervisor channel outside the relay that no VM setting removes. Hyper-V's management (VMConnect, the synthetic keyboard) is named in the guide as the build user's own control of its VMs whichever you choose. Depends on it: the parts, the per-build check, doctor's rows and privilege, case 4, the guide's class and the mapping row. 2. Should the build VM keep its COM1 pipe? It is wired to \\.\pipe\warden-build-<id>, which the driver never opens: any host process that opens it first reads what the guest writes and can write back, a host endpoint on a path of the build. The guest's COM1 writes are best effort (the kit's winguest), so a build runs the same without it. Depends on it: decision 4, run's stderr line, the VM test and case 2's device lines. 3. Should buildwarden's entry be after the driver repository's, as for build-link-firecracker and build-link-container? Its mapping row links to the guide section the driver's PR adds; the item's entries name no order today.
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -134,7 +139,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 - relay-claim-attempt-timeout: validate/windows-hyperv: buildwarden/buildwarden-specs lists no native.unaffected.windows-hyperv, so every change of its branch re-runs the host
 - config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
+- build-link-container: validate/linux-any: buildwarden/buildwarden-driver-container lists no native.unaffected.linux-any, so every change of its branch re-runs the host
+- build-link-container: validate/linux-any: buildwarden/buildwarden lists no native.unaffected.linux-any, so every change of its branch re-runs the host
+- the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
+- the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- item build-link-container: no clone of buildwarden/buildwarden-driver-container: run git clone https://github.com/buildwarden/buildwarden-driver-container.git .dev/checkouts/buildwarden/buildwarden-driver-container
-- item build-link-firecracker: no clone of buildwarden/buildwarden-driver-firecracker: run git clone https://github.com/buildwarden/buildwarden-driver-firecracker.git .dev/checkouts/buildwarden/buildwarden-driver-firecracker
-- item build-link-vz: no clone of buildwarden/buildwarden-driver-vz: run git clone https://github.com/buildwarden/buildwarden-driver-vz.git .dev/checkouts/buildwarden/buildwarden-driver-vz
+- the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
