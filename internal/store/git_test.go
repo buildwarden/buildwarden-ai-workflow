@@ -3,6 +3,7 @@ package store
 import (
 	"errors"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -329,6 +330,83 @@ func TestChangePushFails(t *testing.T) {
 	if git(t, a, "rev-parse", "HEAD") != head || git(t, a, "status", "--porcelain") != "" {
 		t.Error("the failed change was not taken back")
 	}
+}
+
+// lockIndex holds the checkout's index lock, as a concurrent git process
+// does, until the test removes it with the returned func.
+func lockIndex(t *testing.T, dir string) func() {
+	t.Helper()
+	lock := git(t, dir, "rev-parse", "--path-format=absolute", "--git-path", "index.lock")
+	if err := os.WriteFile(lock, nil, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	return func() { _ = os.Remove(lock) }
+}
+
+// TestChangeCommitFails: a commit that fails on an index locked by another
+// git process takes the write back without the index, so the error's
+// "nothing is changed" is true and the command run again makes the change.
+func TestChangeCommitFails(t *testing.T) {
+	a, _ := remote(t, newItem("one", 1))
+	head := git(t, a, "rev-parse", "HEAD")
+	before := read(t, a, "items/one.yaml")
+	unlock := lockIndex(t, a)
+	err := Change(a, "cloud/s1", "mark one", mark("one", "aaa"))
+	if err == nil || !strings.Contains(err.Error(), "index.lock") ||
+		!strings.Contains(err.Error(), "nothing is changed") {
+		t.Fatalf("Change: %v", err)
+	}
+	if read(t, a, "items/one.yaml") != before || git(t, a, "rev-parse", "HEAD") != head {
+		t.Error("the failed change's write is left in the checkout")
+	}
+	err = Change(a, "cloud/s1", "new two", func(s *State) error {
+		return s.Add(newItem("two", 2))
+	})
+	if err == nil || exists(a, "items/two.yaml") {
+		t.Errorf("an added item's file is left: %v", err)
+	}
+	unlock()
+	clean(t, a)
+	if err := Change(a, "cloud/s1", "mark one", mark("one", "aaa")); err != nil {
+		t.Fatalf("the change run again: %v", err)
+	}
+	if !strings.Contains(pushed(t, a, "items/one.yaml"), "aaa") {
+		t.Error("the change run again was not pushed")
+	}
+}
+
+// TestDiscardLeftover: changes staged before another git process took the
+// index lock cannot be unstaged, so the files are restored but the error
+// names what is left and the commands that clear it, and those commands do.
+func TestDiscardLeftover(t *testing.T) {
+	a, _ := remote(t, newItem("one", 1))
+	g := stateGit{a}
+	paths := []string{"items/one.yaml", "items/two.yaml"}
+	if left := g.discard(paths); left != "" {
+		t.Fatalf("a clean checkout: %q", left)
+	}
+	write(t, a, "items/one.yaml", "changed\n")
+	write(t, a, "items/two.yaml", "added\n")
+	git(t, a, "add", "--", "items/one.yaml", "items/two.yaml")
+	unlock := lockIndex(t, a)
+	left := g.discard(paths)
+	unlock()
+	if !strings.Contains(left, "(items/one.yaml, items/two.yaml)") ||
+		strings.Contains(read(t, a, "items/one.yaml"), "changed") || exists(a, "items/two.yaml") {
+		t.Fatalf("the paths left: %q", left)
+	}
+	_, clear, ok := strings.Cut(left, "clear it there with ")
+	if !ok {
+		t.Fatalf("no command: %q", left)
+	}
+	for c := range strings.SplitSeq(clear, "; ") {
+		cmd := exec.Command("sh", "-c", c)
+		cmd.Dir = a
+		if out, err := cmd.CombinedOutput(); err != nil {
+			t.Fatalf("%s: %v\n%s", c, err, out)
+		}
+	}
+	clean(t, a)
 }
 
 // TestChangeCannotForward: a checkout with an unpushed commit of its own

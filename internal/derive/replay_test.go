@@ -265,6 +265,37 @@ func TestRedCIReopensBuild(t *testing.T) {
 	s.expect(derive.Working, "review:delta")
 }
 
+// TestBehindTrunkReopensBuild: a pull request GitHub reports behind or
+// conflicting with its trunk is not PR ready and owes build, on Jeff's trunk
+// as on the loop's, but only once GitHub has caught up with the branch. The
+// build merges the trunk in, which leaves every mark standing.
+func TestBehindTrunkReopensBuild(t *testing.T) {
+	for _, loop := range []bool{false, true} {
+		w := newWorld(t, product)
+		w.loop[product+"@main"] = loop
+		s := newScenario(t, w, item.Fix, nil, product)
+		branch := s.it.Work[0].Branch
+		old := s.commit("cmd/warden/config_test.go")
+		s.mark(item.Build, item.Pass, builder)
+		s.mark(item.Review, item.Pass, reviewer)
+		w.prs[product].Draft = false
+		s.expect(derive.PRReady, "merge")
+
+		w.repos[product].commit("main", "relay/claim.go")
+		w.prs[product].Behind = true
+		v := s.expect(derive.Working, "build")
+		line := product + "#131 is behind or conflicts with its trunk: merge the trunk in"
+		has(t, "build's reason", []string{v.Owed[0].Why}, line)
+		has(t, "what it lacks", v.Missing, line)
+
+		w.repos[product].merge(branch, "main")
+		w.prs[product].Head = old // GitHub has not caught up with the merge
+		s.expect(derive.Working, "")
+		w.prs[product].Head, w.prs[product].Behind = "", false
+		s.expect(derive.PRReady, "merge")
+	}
+}
+
 // TestDesignReviewOnlyOnATrigger: a scoped item whose design trips no
 // trigger goes from design to build with nothing asked of Jeff; one that
 // trips a trigger waits for his review, and a reviewed trigger stays so.

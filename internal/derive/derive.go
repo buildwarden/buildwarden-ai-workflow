@@ -36,6 +36,8 @@ type World interface {
 }
 
 // PR is a pull request as GitHub reports it. CI is green, red or pending.
+// Behind is GitHub reporting it behind or conflicting with its trunk, which
+// a merge of the trunk into the branch ends.
 type PR struct {
 	Head        string
 	MergeCommit string
@@ -43,6 +45,7 @@ type PR struct {
 	Draft       bool
 	Merged      bool
 	Mergeable   bool
+	Behind      bool
 }
 
 // The values of PR.CI.
@@ -387,6 +390,18 @@ func (e entry) ci() string {
 	return e.pr.CI
 }
 
+// behind reports whether GitHub reports the entry's pull request, at the
+// branch head, behind or conflicting with its trunk. One that has not caught
+// up with the branch is not judged: the branch may hold the trunk already.
+func (e entry) behind() bool {
+	return !e.settled && e.work.PR != 0 && e.pr.Head == e.head && e.pr.Behind
+}
+
+// behindLine is the line that names an entry behind its trunk.
+func (e entry) behindLine() string {
+	return e.name() + " is behind or conflicts with its trunk: merge the trunk in"
+}
+
 func (d *deriving) unreviewed() []item.Trigger {
 	var out []item.Trigger
 	for _, tr := range d.it.Triggers {
@@ -462,6 +477,9 @@ func (d *deriving) buildWhy() []string {
 	for _, e := range d.entries {
 		if !e.settled && e.ci() == Red {
 			why = append(why, "CI is red on "+e.name())
+		}
+		if e.behind() {
+			why = append(why, e.behindLine())
 		}
 	}
 	for _, id := range d.unapplied() {
@@ -660,6 +678,8 @@ func (e entry) lacks() string {
 	case e.pr.Head != e.head:
 		return fmt.Sprintf("%s is at %s and its branch at %s", e.name(), short(e.pr.Head),
 			short(e.head))
+	case e.behind():
+		return e.behindLine()
 	case e.pr.CI != Green:
 		return fmt.Sprintf("CI is %s on %s", e.pr.CI, e.name())
 	}

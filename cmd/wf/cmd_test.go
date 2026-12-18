@@ -303,7 +303,7 @@ func TestMachineMerge(t *testing.T) {
 	f.github.ci[head] = "ci-ok	in_progress	"
 	f.exits(3, "p merge: it waits for CI on o/r#1", "next", "-all", "-worker", mac)
 	delete(f.github.ci, head)
-	pr.Mergeable = "dirty"
+	pr.Mergeable = "blocked"
 	f.exits(3, "p merge: it waits for GitHub to report o/r#1 mergeable", "next", "-worker", mac)
 	pr.Mergeable = "clean"
 	f.wantNext(mac, "p merge")
@@ -320,6 +320,42 @@ func TestMachineMerge(t *testing.T) {
 		f.state(), "config.yaml")
 	f.exits(1, "merge is jeff, loop or a machine of machines", "commit", "-worker", "jeff", "-m",
 		"x", "config.yaml")
+}
+
+// TestBehindTrunkOwesBuild: a ready pull request GitHub reports behind or
+// conflicting with its trunk owes a build, on Jeff's trunk and on one the
+// loop merges, which a cloud worker is offered and claims. The build merges
+// the trunk in, and the marks stand: the item is PR ready again.
+func TestBehindTrunkOwesBuild(t *testing.T) {
+	for trunk, state := range map[string]string{"main": "behind", "program/x": "dirty"} {
+		f := newFixture(t)
+		f.built("p", trunk, "README.md")
+		f.take("cloud/r", "p", "review")
+		f.ok("mark", "p", "review", "pass", "-worker", "cloud/r")
+		pr := f.github.prs["1"]
+		pr.Draft, pr.Mergeable = false, state
+		out := f.wantState("p", "working")
+		if !strings.Contains(out, "o/r#1 is behind or conflicts with its trunk: merge the "+
+			"trunk in") {
+			t.Fatalf("%s, %s: wf status owes no merge of the trunk\n%s", trunk, state, out)
+		}
+		f.wantNext("cloud/b2", "p build")
+		f.take("cloud/b2", "p", "build")
+
+		seed := filepath.Join(f.root, "seed")
+		git(t, seed, "checkout", "-q", "-B", trunk, "main")
+		write(t, "moved on\n", seed, "TRUNK.md")
+		git(t, seed, "add", "-A")
+		git(t, seed, "commit", "-q", "-m", "the trunk moves on")
+		git(t, seed, "push", "-q", filepath.Join(f.root, "remote", "o", "r.git"), trunk)
+		dir := f.worktree("p")
+		git(t, dir, "fetch", "-q", "origin")
+		git(t, dir, "merge", "-q", "--no-ff", "--no-edit", "origin/"+trunk)
+		git(t, dir, "push", "-q", "origin", "feat/p")
+		pr.Mergeable = "clean"
+		f.ok("mark", "p", "build", "pass", "-worker", "cloud/b2")
+		f.wantState("p", "pr-ready")
+	}
 }
 
 // TestLoopMergeIsOffered: the loop merges only what wf next offers it, so
