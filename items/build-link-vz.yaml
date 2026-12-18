@@ -110,6 +110,15 @@ findings:
     found_at:
       buildwarden/buildwarden: bfde57bcc0026ed14ee533f67143ba50d95e1f3c
       buildwarden/buildwarden-driver-vz: dddbb29ecd1dd2c7164912c02ad1cba420146984
+  - id: f6
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-driver-vz:tools/build-link/main.go:143
+    text: The exit codes of 'What a user sees' (0 no fail and every case ran, 1 a fail, 2 a not-run line) are mapped in prog.print and prog.finish, which are darwin-only, so make test (CI on Linux) has no test that fails if the mapping changes (e.g. a not-run line exiting 0); only the native run exercises it. Moving the line-to-exit-code mapping into an untagged file with a test would cover it.
+    by: cloud/20261218T052718Z
+    found_at:
+      buildwarden/buildwarden: bfde57bcc0026ed14ee533f67143ba50d95e1f3c
+      buildwarden/buildwarden-driver-vz: dddbb29ecd1dd2c7164912c02ad1cba420146984
 marks:
   - step: design
     result: pass
