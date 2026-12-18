@@ -189,17 +189,17 @@ marks:
     by: host:macos-vz/macbook.attended-20261218T023127Z
     when: 2026-12-18T04:33:47Z
     note: 'every case passes at driver-vz bab3bb1c2ab9: cases 1, 2, 4, 5, 6 with buildwarden 828a98eb0b5f, its build/test rerun at f1a614798bac (docs and AGENTS.md only since); case 3 after Jeff''s sudo image prepare refreshed the active image in place (disk 8d9e062f1fd8), a build from it SUCCEEDED, 14 signatures valid, layers prepared by warden dev; evidence/extract-vz/macos-vz-bab3bb1c2ab9.md'
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: f1a614798bacb366e11026e111cd9b7e3a13e918
+      buildwarden/buildwarden-driver-vz: bab3bb1c2ab90cb5f91f852a545233a607e79c60
+    by: machine:windows-desktop/windows-desktop.20261218T043501Z
+    when: 2026-12-18T04:35:47Z
+    note: merged as buildwarden/buildwarden 7b115eee9e5911568ddd35e9282cd5e071ba87b4, buildwarden/buildwarden-driver-vz aeb8e29fa7486a4091b2ff16e14e511d5486e4af
 leases:
   - step: publish
     by: cloud/20261218T002357Z
     until: 2026-12-18T02:33:23Z
     released: 2026-12-18T02:22:35Z
     why: run ended
-  - step: merge
-    by: machine:windows-desktop/windows-desktop.20261218T003501Z
-    until: 2026-12-18T02:36:10Z
-    released: 2026-12-18T00:36:20Z
-    why: not merged; the next run tries again
-  - step: merge
-    by: machine:windows-desktop/windows-desktop.20261218T043501Z
-    until: 2026-12-18T06:35:32Z
