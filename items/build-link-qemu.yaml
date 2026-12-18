@@ -180,7 +180,11 @@ marks:
     by: cloud/20261218T173033Z
     when: 2026-12-18T19:03:22Z
     note: 'delta pass from driver a49050e: f1 and f2 really fixed, f3 addressed; no new findings'
-leases:
   - step: validate/macos-qemu
+    result: fail
+    at:
+      buildwarden/buildwarden: 7910f74d437a0dc588a45d27b8d6ba53bc3bf6bd
+      buildwarden/buildwarden-driver-qemu: bc01499c86f1cbeb7712e58e1b6767be0d2d595d
     by: host:macos-qemu/macbook.attended-20261218T184928Z
-    until: 2026-12-19T14:49:48Z
+    when: 2026-12-18T19:40:31Z
+    note: 'make build-link at bc01499c86f1 exits 1: direct cases 1-3 not run (script''s chmod missing from the direct-boot initramfs, exit 127) and case 2 ARP fails in every configuration (relay and build VM NICs share MAC 52:54:00:12:34:56, probe drops own-MAC frames); refusals, other lines and repo cases 1-5 pass; evidence/build-link-qemu/macos-qemu-bc01499c86f1.md'
