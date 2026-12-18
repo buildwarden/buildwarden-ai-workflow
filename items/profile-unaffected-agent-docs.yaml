@@ -1,0 +1,3 @@
+item: profile-unaffected-agent-docs
+title: buildwarden's loop profile leaves AGENTS.md (and the other top-level docs, CONTRIBUTING.md) out of every host's unaffected list, so a docs-only trunk merge into a PR-ready branch makes its native passes stale (extract-container's macos-finch and container-any, extract-vz's macos-vz, 2026-12-18)
+priority: 56
