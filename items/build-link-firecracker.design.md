@@ -64,8 +64,11 @@ repeatable program (DRV-83). Read at the driver repository's
    `wfc<i>g`, and recreates a TAP that belongs to another user. So `sudo warden setup
    --driver firecracker` is the fix for every refusal but `firewalld`'s and an attached
    TAP's. Why: the docs say setup verifies, and a slot left with another user's TAPs today
-   sends that user's builds back to a setup that changes nothing. Setup still refuses while
-   a slot is in use, so it never recreates a TAP a build holds.
+   sends that user's builds back to a setup that changes nothing. `--slots N` leaves
+   exactly N slots: setup deletes the interfaces of the slots numbered N and up that it
+   finds, and its output says how many it removed (Jeff, q3), since a slot it left keeps
+   its interfaces without its rules and builds still take it. Setup still refuses while
+   a slot is in use, any slot it finds, so it never recreates or removes a TAP a build holds.
 7. **firewalld is refused only when it does not trust the upstream TAPs**
    (firecracker-firewalld-refused, which this item closes). Setup, the per-build check and
    `doctor` ask firewalld itself which zone each upstream TAP is in (for setup, each slot
@@ -132,7 +135,8 @@ run:   preflight (as today)
            first unsound -> fixable "build link: <part>: slot <i>: ..."; release; failed
        stage, boot the relay, claim, boot the build (as today)
 setup: checks (firewalld per decision 7); quiesce (as today);
-       setupSteps, now also making each slot exact (decision 6)
+       setupSteps, now also making each slot exact and removing the slots
+       numbered N and up (decision 6)
 doctor: as today, then one line per part over every owned slot; as root, slot rules
         compared with setupSteps; then host firewall posture
 ```

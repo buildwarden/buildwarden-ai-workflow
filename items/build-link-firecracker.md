@@ -24,6 +24,7 @@ that idea closes. Validating it needs a firewalld (Fedora or RHEL-family) KVM ho
 - buildwarden's work entry merges after the driver repository's, whose guide section its mapping row links to (q1.2, 2026-12-18).
 - Without `-out`, `sudo dist/build-link` keeps its evidence under `dist/build-link-evidence/<UTC time>/`, beside the binary, which keeps its name (q2.1, 2026-12-18).
 - Case 1 checks the ledger for the HTTPS fetch, the HTTP fetch and the artifact as complete channels; the ledger records no name lookups, so the name is proved by the relay's answer alone (q2.2, 2026-12-18).
+- `setup --slots N` leaves exactly N slots: it removes the slots numbered N and up that it finds (their interfaces), still refusing while any slot is in use and reloading every rule, and says how many it removed (q3, 2026-12-18).
 
 ## Decided without Jeff
 
