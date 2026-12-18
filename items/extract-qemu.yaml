@@ -191,3 +191,7 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-18T00:10:49Z
     note: 'macos-qemu f: both QEMUs run in the work dir with a relative vlan.sock (fits macOS''s 104-byte limit); pid files keep the work dir on each command line for reap; monitor path made absolute; TestQEMUsShareTheSocketInTheWorkDir; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261216T192136Z
+    until: 2026-12-18T02:12:27Z
