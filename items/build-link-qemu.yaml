@@ -226,3 +226,7 @@ marks:
     by: cloud/20261218T200624Z
     when: 2026-12-18T20:24:22Z
     note: 'f4 fixed at driver 1790bca: ARP answers judged by the address answered; only the relay''s address, by one MAC; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261218T200624Z
+    until: 2026-12-18T22:25:39Z
