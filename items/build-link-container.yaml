@@ -93,6 +93,15 @@ findings:
     found_at:
       buildwarden/buildwarden: a5eb0e1faa1176504befd98f5600fc3cda04b788
       buildwarden/buildwarden-driver-container: 4920c29d7e1c4f936471d97c74a8655f1608e7d4
+  - id: f3
+    class: fix
+    rule: What goes to Jeff
+    where: buildwarden/buildwarden-driver-container:tools/build-link/main.go:204
+    text: 'make build-link adds a third verdict, ''not run (<why>)'', and exits 0 when no case fails, so cases that were not run count toward a green exit. The design (''What a user sees'') gives the output as ''<case id> <what> : pass|fail'' and the exit as 0 when every case passes, 1 otherwise. The guide documents the new form. Changing a documented output format and exit code other than as the design gives it is item 2 of ''What goes to Jeff''. It was not asked, and the note has no line for it. Trigger: a host whose runtime cannot make an IPv6 network or run a container on one (noIPv6Network), or whose kernel has no IPv6. Cases 4-network-ipv6, 4-build-namespace-ipv6 and 4-relay-namespace-ipv6 print ''not run'' and make build-link exits 0. CI''s build-link job and ci-ok then go green with those parts unproven, and a native session sees exit 0. The same happens to 1s and 2s with no script(1). Fix: the question to Jeff (keep ''not run'' with exit 0, or give it a distinct non-zero exit so it is given back and never read as a pass), then update the design or the guide to match.'
+    by: cloud/20261218T043516Z
+    found_at:
+      buildwarden/buildwarden: a5eb0e1faa1176504befd98f5600fc3cda04b788
+      buildwarden/buildwarden-driver-container: 4920c29d7e1c4f936471d97c74a8655f1608e7d4
 marks:
   - step: design
     result: pass
