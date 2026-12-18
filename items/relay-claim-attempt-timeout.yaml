@@ -7,25 +7,27 @@ after:
 brief:
   problem: 'After the relay is ready, warden''s claim still lands ~4.5 s late on windows-hyperv: the collector tunnel''s dial (relaycfg.OpenTunnel, net.Dialer Timeout 5 s) that went out before the relay was up must time out before the 250 ms retry, and the claim POST''s client has a 60 s timeout. Retrying a whole request is unsafe once it may have reached the relay, which takes one claim and refuses a second with 409 already claimed. There is also no way to ask a relay whether it is ready short of claiming it, and the relay''s startup times (init ready, listening, claimed) reach only its serial console, which no one reads (evidence/research/relay-claim-wait-windows-hyperv-20261218.md).'
   use_cases:
-    - A Hyper-V build whose first tunnel dial goes out before the relay is up is claimed within about a second of the relay being ready, not ~4.5 s later.
     - A driver or warden doctor asks a relay whether it is ready to be claimed without claiming it.
     - An operator reading a build's --verbose output sees how long the relay took to start and to be claimed, with no serial reader attached.
   out_of_scope:
     - 'The relay init''s address announcement: relay-init-announce-address, which this item follows.'
     - An authenticated health answer; any health answer after the claim (the claim listener closes then, so a probe is refused, which is the right answer).
-    - The relay spike in buildwarden/buildwarden-relay, and the firecracker relay's own init.
+    - 'warden''s side, split out by Jeff (q1) into the later item relay-claim-warden-adoption: relaycfg''s bounded dials and retries, the health check gating the claim (refusing a relay that does not answer 200, 1b), the claim following the proxy environment as today (2b), printing the startup times with --verbose, and the Go relay''s health answer; then the drivers adopt it.'
+    - The firecracker relay's own init.
     - Host networking changes; the driver's pin move, which follows a core tag as for k3-hyperv-binary.
-  approach: 'Option 2 of the sitting. warden (relaycfg, as driver/session.go and the suite''s claimant use it) bounds every dial to the relay''s claim port at 1 s and retries until an overall deadline of about 120 s, polling a new unauthenticated GET (and HEAD) /healthz on :8301 that answers 200 ok before the claim, as the collector''s /healthz does. Once it answers, the tunnel is opened and the claim POST sent once, each with a generous answer timeout and never resent after the request may have reached the relay. The relay records its startup times (init ready, listening, claimed) and sends them in the body of its POST /v1/ready to the collector; warden prints them with --verbose. The relay-claim specification in buildwarden-specs gains the health answer and its conformance cases (a seam: Jeff''s design review is owed); the ready body''s documented form gains the times.'
+  approach: 'Option 2 of the sitting, narrowed by Jeff''s q1: the Rust relay first, and the drivers adopt it afterwards. The relay-claim specification in buildwarden-specs gains an unauthenticated GET (and HEAD) /healthz on the claim port (:8301) that answers 200 ok before the claim, as the collector''s /healthz does, and its conformance cases (a seam: Jeff''s design review is owed); a claimant refuses a relay that does not answer 200 (1b) and follows the proxy environment as today (2b, N31 stays); the ready body''s documented form gains the relay''s startup times (init ready, listening, claimed). The Rust relay in buildwarden/buildwarden-relay implements both: it serves /healthz and sends its startup times in the body of its POST /v1/ready to the collector. warden''s side is the later item relay-claim-warden-adoption.'
   alternatives:
     - 'Bound the dials only, with no health answer or timings: the smallest change and no spec change, but no readiness signal for doctor or other drivers and the startup times stay on the serial console. Turned down for option 2.'
     - 'A health answer that requires the claim token: turned down, since a wrong token already fails the claim at once and a 401 tells another relay on the shared NAT as much as a 200.'
 work:
-  - repository: buildwarden/buildwarden
-    trunk: program/componentization
-    branch: feat/relay-claim-attempt-timeout
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
     branch: feat/relay-claim-attempt-timeout
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/relay-claim-attempt-timeout
+    after:
+      - buildwarden/buildwarden-specs
 hosts:
   - windows-hyperv
 questions:
