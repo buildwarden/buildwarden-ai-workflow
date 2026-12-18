@@ -513,6 +513,51 @@ Build, fix round after the third review (f28; f12 by Jeff's decision):
   and the service's states have no row for an answer that does not decode:
   `teardown_network` and the ping report one as before.
 
+Build, the pin moves to v0.7.0-dev.7 (q2):
+
+- `make pin-core CORE_TAG=v0.7.0-dev.7` moved `go.mod` and `go.sum` (the
+  one require line and core's two checksum lines); the four tool lines and
+  every other requirement are as they were. No driver code changes: the
+  kit packages the driver imports did not change between the two tags.
+- What the pin now brings: the suite sends a claim token of 64 lowercase hex
+  digits (read in the pinned `conformance/driver/lifecycle.go`), so
+  `RelaySeed.Validate` and the init's check stay as they are; the relay
+  program binds DNS, HTTP, HTTPS and its control plane at its build-link
+  address alone; `warden.exe`'s contract schema gives the token that form.
+- The init. q2 offered leaving this repository's init as it was or carrying
+  core's new rules; his answer names neither. Built: `tools/relay-disk/init`
+  is again core's `tools/relay-vm/init` at the pin, byte for byte (decision
+  82's table: a byte-identical copy at the pin; this repository had not
+  changed it). It gains three INPUT rules on the upstream interface:
+  established traffic and new TCP 8301 accepted, every other inbound flow
+  dropped. `recipe_test.go` gains core's test of them. `xt_state`, which
+  the rules use, was already copied by `build-uki.sh` and loaded by the
+  init. The recipe's source stamp changes with the init and the core
+  version, so a disk built before is reported stale.
+- The design file carries the new pin in decision 6, decision 82, the
+  defaults table and native case 2.
+
+## The native round after the pin move
+
+The round at 46525d7 failed at case 3; this one starts from the beginning,
+attended, as a first pass (decision 118's order), with these differences:
+
+- Preparation step 3: `make relay-disk` builds a new disk (the stamp of the
+  one in `dist\` no longer matches); its SHA-256 is recorded anew.
+- Preparation step 5: Jeff reinstalls the service from this head
+  (`dist\warden-hyperv-service.exe install`). Decision 116 requires it:
+  `go.mod`, `go.sum` and, by the trunk merged in at 5317756, files under
+  `internal/service/` differ from the head installed (46525d7, sha256
+  cb7ced63).
+- Case 2 expects `v0.7.0-dev.7` in `go version -m dist\warden.exe`, in
+  `warden version` and in doctor's executor row.
+- Case 3 (qualification) is the case that failed; cases 4 to 20 have not
+  run at any head.
+- New to this round, with no case of its own: the relay VM's init sets its
+  upstream INPUT rules before the relay starts. Every build of the round
+  claims its relay through them; a build that reaches `relay-started`
+  shows the claim port answers.
+
 ## Not built yet
 
 Nothing of the design's tier-0 list. Three of its cases run on windows-2025

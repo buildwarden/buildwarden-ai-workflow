@@ -21,7 +21,8 @@ together, as shown to him, with the words "The others are all reasonable". No qu
 is open.
 
 What is read and what is inferred. `CORE/` is buildwarden/buildwarden at the pinned tag
-`v0.7.0-dev.6` (848a2027). `DRV/` is buildwarden/buildwarden-driver-hyperv at its trunk head
+`v0.7.0-dev.6` (848a2027), the pin this design was read at; the pin is now
+`v0.7.0-dev.7` (df101cf9, decision 6). `DRV/` is buildwarden/buildwarden-driver-hyperv at its trunk head
 (8c08437). `LOOP/` is buildwarden/buildwarden-ai-workflow. `EVID` is the hyperv-service
 item's native evidence, `LOOP/.dev/queue/evidence/hyperv-service/windows-hyperv-445920ae564a.md`.
 Every `path:line` was read in those copies. A module probe was cross-compiled on Linux with
@@ -56,7 +57,9 @@ Tests) that a native case or CI settles.
 
 6. **[Jeff]** "Require core at one pinned version": the driver repository requires
    `github.com/buildwarden/buildwarden` at one pinned version and imports the kit; no new
-   code in core. "A new core pre-release tag, pin only tags": the pin is `v0.7.0-dev.6`.
+   code in core. "A new core pre-release tag, pin only tags": the pin is `v0.7.0-dev.7`. It was `v0.7.0-dev.6` until his answer to
+   q2 (2026-12-18): "The tag v0.7.0-dev.7 is pushed"; the pin stays a tag and was moved by
+   `make pin-core`.
 7. **[Jeff]** "One module makes sense": the driver and the service share one Go module, and
    the driver imports `internal/service/client` and `internal/service/protocol`. Nothing
    is importable from outside the module: "drivers are standalone binaries, not
@@ -977,7 +980,11 @@ Tests) that a native case or CI settles.
 82. **[mine]** The init is copied whole and unchanged at the pin, although it also
     carries the virtio path qemu uses (`CORE/tools/relay-vm/init:1-4`). Reason: the
     first native round then changes one thing, the place the disk is built. From then on
-    the copy is this repository's to change. `DRV/.gitattributes` already checks text
+    the copy is this repository's to change. With the pin at `v0.7.0-dev.7` the copy was
+    taken again, whole and unchanged, from that tag: this repository had not changed it,
+    and core's init gained its three INPUT rules on the upstream interface in that range
+    (GUEST-57), with the pin's relay binding its ports at its build-link address alone.
+    `recipe_test.go` holds the three rules as core's test does. `DRV/.gitattributes` already checks text
     out with LF, which the relay VM's PID 1 needs.
 83. **[Jeff]** Only the construction path of the relay scripts moves (Q7; "The others are
     all reasonable"). **[mine]** The recipe lives in `tools/relay-disk/`. Reason for
@@ -1800,7 +1807,7 @@ Earlier service WardenHyperV ......... registered (<state>); not used by this dr
 Relay boot disk ...................... C:\tools\warden\hyperv-relay-boot.vhdx (link channel 2)
 Relay boot disk ...................... BLOCKED: not beside the driver (C:\tools\warden)
     -> build it from this driver's source at <v> (...)
-Guest executor ....................... embedded, buildwarden v0.7.0-dev.6
+Guest executor ....................... embedded, buildwarden v0.7.0-dev.7
 Image cache .......................... C:\Users\ana\AppData\Local\buildwarden\hyperv (default)
 Build network ........................ durable network <network>: NAT <network>-nat (<prefix>, host <address>)
 Build network ........................ no durable network configured: the service's NAT buildwarden-hyperv-service-nat (<prefix>, host <address>)
@@ -1868,7 +1875,7 @@ build is running`).
 | Thing | Default | When it cannot be used |
 |---|---|---|
 | Version | `git describe` through `make`; `dev` without `make` or when git gives nothing | an empty version is never linked |
-| Core pin | `v0.7.0-dev.6`; moved only by `make pin-core`, no default value | a `replace`, `exclude` or pseudo-version in the tracked `go.mod` is refused by `make lint`; a workspace is off unless `GOWORK` is passed on make's command line (decision 11) |
+| Core pin | `v0.7.0-dev.7`; moved only by `make pin-core`, no default value | a `replace`, `exclude` or pseudo-version in the tracked `go.mod` is refused by `make lint`; a workspace is off unless `GOWORK` is passed on make's command line (decision 11) |
 | Executor | embedded | refused; no lookup, nothing built at run time |
 | Relay disk | beside the driver binary | refused with the recipe's fix; no key, flag, variable or second directory; core's source tree is refused |
 | Link channel | 2 | a missing, unreadable or different stamp refuses |
@@ -2191,10 +2198,10 @@ session runs `request ping`, and then case 21.
    case 21 runs, the service stays installed, and the evidence is what the service
    item is filed from (decision 122). (U1, U30, U31)
 2. **What was built (U).** `go version -m dist\warden.exe` shows `mod
-   github.com/buildwarden/buildwarden v0.7.0-dev.6` with no `=>` line, and `warden
+   github.com/buildwarden/buildwarden v0.7.0-dev.7` with no `=>` line, and `warden
    version` the pinned version; `dist\warden-driver-hyperv.exe describe` reports the
    worktree's `git describe` value; doctor's executor row reads
-   `embedded, buildwarden v0.7.0-dev.6`. (U2, U21)
+   `embedded, buildwarden v0.7.0-dev.7`. (U2, U21)
 3. **Qualification (U).** Not started when case 1(d) was over its limit; it then waits
    for the service item and the attended reinstall (decision 122). No case of it is
    skipped and no suite option is passed for the two-at-once wait. `make
