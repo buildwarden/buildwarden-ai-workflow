@@ -17,6 +17,7 @@ Convert and move in one step, onto the driver repository's program/componentizat
 - The loop profiles of the five driver repositories land first (driver-loop-profiles), so every extraction is gated from its first build; Jeff names them in config.yaml, program/componentization first, after that item merges (2026-12-14).
 - buildwarden's work entry is after buildwarden/buildwarden-driver-qemu, so the driver's PR merges first; added to all five extract items (extract-container's q1, 2026-12-16).
 - A relative `WARDEN_QEMU_BUILD_MONITOR` or `unix:` `WARDEN_QEMU_BUILD_VNC` path is made absolute against the driver's working directory, with no link in the work directory; `docs/driver.md` documents both variables and the absolute path's limits (a unix socket path's length, 104 bytes on macOS and 108 on Linux; no comma), which QEMU's own error reports: a documented difference for these debug-only settings (q1, 2026-12-18, after review f7 and f8).
+- The docs only, no code: `docs/driver.md` says QEMU's refusal of a too-long or comma-holding debug socket path is shown only with `-v`, and that otherwise the build waits until `--timeout` or an interrupt; the limits are 103 bytes on macOS and 107 on Linux. Watching the build QEMU's early exit is its own change, the idea qemu-build-vm-exit-watch (q2, 2026-12-18, after review f9 and f10).
 
 ## Decided without Jeff
 
