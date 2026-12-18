@@ -200,7 +200,11 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-18T00:10:49Z
     note: 'macos-qemu f: both QEMUs run in the work dir with a relative vlan.sock (fits macOS''s 104-byte limit); pid files keep the work dir on each command line for reap; monitor path made absolute; TestQEMUsShareTheSocketInTheWorkDir; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden: 74f6729ddc1226e2e30b487b9c6b91c87b909482
+      buildwarden/buildwarden-driver-qemu: cba305ca642f232a1a11dfb3c896b5f235789fe6
     by: cloud/20261216T192136Z
-    until: 2026-12-18T02:12:27Z
+    when: 2026-12-18T00:14:55Z
+    note: 'delta: socket fix sound; f6 fix: WARDEN_QEMU_BUILD_VNC unix: path now resolves in the work dir, not warden''s directory (make absolute like the monitor''s, test both)'
