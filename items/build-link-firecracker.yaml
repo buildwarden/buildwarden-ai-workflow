@@ -159,3 +159,7 @@ marks:
     by: cloud/20261218T050146Z
     when: 2026-12-18T05:40:25Z
     note: 'full pass: five fix findings f1-f5 (evidence dir under the binary''s path; firewall-cmd failures read as refusal; unreadable TAP carrier read as not held; no final root doctor and restore exit ignored; ledger check too loose), notes f6-f7'
+leases:
+  - step: build
+    by: cloud/20261218T050146Z
+    until: 2026-12-18T07:40:47Z
