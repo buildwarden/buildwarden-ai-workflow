@@ -613,6 +613,11 @@ tell=""
 [ -z "$leftover" ] || tell="$tell Leftovers: $leftover."
 
 command -v claude >/dev/null || stop "claude is not on PATH"
+stage="settings"
+# The session's permissions: the shared native/settings.native.json with the
+# machine's own native/machines/<machine>.json, if any, applied by wf.
+settings="$state/settings.native.json"
+dist/wf native -machine "$machine" -settings >"$settings" || stop "wf native -settings failed"
 stage="auth"
 key=""
 api_key
@@ -624,11 +629,11 @@ session_started=1
 prompt="Invoke the native skill with the arguments \"unattended $machine\" and follow it exactly. Worker session id: $session.$tell"
 if [ -n "$key" ]; then
 	ANTHROPIC_API_KEY="$key" BW_NATIVE_SESSION="$session" claude -p "$prompt" \
-		--settings native/settings.native.json --permission-mode acceptEdits \
+		--settings "$settings" --permission-mode acceptEdits \
 		--max-turns "${BW_MAX_TURNS:-400}" || rc=$?
 else
 	BW_NATIVE_SESSION="$session" claude -p "$prompt" \
-		--settings native/settings.native.json --permission-mode acceptEdits \
+		--settings "$settings" --permission-mode acceptEdits \
 		--max-turns "${BW_MAX_TURNS:-400}" || rc=$?
 fi
 unset key

@@ -48,7 +48,7 @@ type opts struct {
 	resumes, blocks, at, machine, session, m, o, redmain              string
 	option, trigger, repository, host, after                          list
 	priority, top                                                     int
-	all, fixed, accepted, stale, clones, prepare, check               bool
+	all, fixed, accepted, stale, clones, prepare, check, settings     bool
 }
 
 // list is a flag that may be given more than once.
@@ -68,7 +68,8 @@ func (o *opts) register(fs *flag.FlagSet, names string) {
 		"repository": &o.repository, "host": &o.host, "after": &o.after}
 	ints := map[string]*int{"priority": &o.priority, "top": &o.top}
 	bools := map[string]*bool{"all": &o.all, "fixed": &o.fixed, "accepted": &o.accepted,
-		"stale": &o.stale, "clones": &o.clones, "prepare": &o.prepare, "check": &o.check}
+		"stale": &o.stale, "clones": &o.clones, "prepare": &o.prepare, "check": &o.check,
+		"settings": &o.settings}
 	for name := range strings.FieldsSeq(names) {
 		switch {
 		case strs[name] != nil:
@@ -123,7 +124,8 @@ var commands = []command{
 	{"commit", "-worker W -m MSG PATH...", "worker m", -1, cmdCommit},
 	{"rounds", "[-top N]", "top", 0, cmdRounds},
 	{"gate", "-machine M", "machine", 0, cmdGate},
-	{"native", "-machine M -clones|-prepare|-check", "machine clones prepare check", 0,
+	{"native", "-machine M -clones|-prepare|-check|-settings",
+		"machine clones prepare check settings", 0,
 		cmdNative},
 }
 

@@ -317,6 +317,7 @@ case "$1 $2" in
 	case "$4" in
 	-clones) printf 'o/r\tmain\tprogram/x\n' ;;
 	-prepare) printf 'prepared\tqemu-any\tok\n%s' "$WF_STALE" ;;
+	-settings) echo '{"from": "wf native -settings"}' ;;
 	esac ;;
 "release -stale")
 	echo "merge lock held by $(cat "$BW_STATE_DIR/merge/lock/pid" 2>/dev/null)" >>"$WF_LOG"
@@ -476,10 +477,16 @@ func TestTick(t *testing.T) {
 			if c.claude {
 				for _, want := range []string{"session=m." + session + "\n",
 					`Invoke the native skill with the arguments "unattended m"`,
-					"Worker session id: m." + session + ".", "native/settings.native.json"} {
+					"Worker session id: m." + session + ".",
+					"--settings\n" + filepath.Join(tmp, "state", "settings.native.json") + "\n"} {
 					if !strings.Contains(string(said), want) {
 						t.Errorf("claude was not given %q:\n%s", want, said)
 					}
+				}
+				// The session's settings are wf's, the machine's applied.
+				given, _ := os.ReadFile(filepath.Join(tmp, "state", "settings.native.json"))
+				if string(given) != "{\"from\": \"wf native -settings\"}\n" {
+					t.Errorf("the settings claude was given: %q", given)
 				}
 				if stale := strings.Contains(string(said), "Stale hosts"); stale !=
 					(c.name == "a stale host") {
