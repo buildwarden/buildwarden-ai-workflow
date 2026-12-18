@@ -188,12 +188,11 @@ marks:
     by: cloud/20261218T052718Z
     when: 2026-12-18T05:59:50Z
     note: 'full pass: four fix findings f1-f4, each for Jeff (evidence dir under the binary''s path; case 1 ledger check too loose; case 2 pre-boot traffic no longer judged on the ledger; case 3 excuses any unwritten marker), notes f5-f6'
-leases:
   - step: build
-    by: cloud/20261218T052718Z
-    until: 2026-12-18T08:00:22Z
-    released: 2026-12-18T14:09:33Z
-    why: waiting on q2
-  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: ae578bed4ad4ca3a98a0ec56bcb866386fd13c00
+      buildwarden/buildwarden-driver-vz: f8f8557dccc7a8923f5ec80486135a049ac66342
     by: cloud/20261218T163743Z
-    until: 2026-12-18T18:38:10Z
+    when: 2026-12-18T16:43:45Z
+    note: 'f1-f4 fixed with q2 applied (evidence in $TMPDIR by default; ledger per channel; case 2 as built; / dropped from markers); driver#3 at f8f8557, buildwarden#197 at ae578bed; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
