@@ -439,7 +439,11 @@ marks:
     by: cloud/20261218T200624Z
     when: 2026-12-18T21:26:27Z
     note: 'delta from buildwarden ae578bed: the trunk merge 0bb86367 keeps the trunk''s qemu rows and this item''s vz row; driver unchanged; no findings'
-leases:
   - step: validate/macos-vz
+    result: fail
+    at:
+      buildwarden/buildwarden: 0bb863673e0ccd6fbcc549b83a4808ee54fbbdfa
+      buildwarden/buildwarden-driver-vz: a5504442aab4b61453119a1de4a4aa5981c278fc
     by: host:macos-vz/macbook.attended-20261218T213825Z
-    until: 2026-12-19T17:38:45Z
+    when: 2026-12-18T21:46:35Z
+    note: 'make build-link exits 1: case 2 ''VM-socket connections from the guest to the Mac are refused on the ports tried'' fails: socket(AF_VSOCK) in the macOS 27.2.1 guest gives ENODEV on all six ports (22, 53, 80, 443, 8300, 51000), none tried; line new on the branch, trunk has none; f11 seen fixed, cases 1, rest of 2 (build B, lsof, A-vs-B ran), 3 pass, 4 n/a; evidence/build-link-vz/macos-vz-a5504442aab4.md'
