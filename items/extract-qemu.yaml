@@ -330,3 +330,7 @@ marks:
     by: cloud/20261218T002357Z
     when: 2026-12-18T02:12:36Z
     note: 'delta: q1 carried, f8 fixed; f9 fix: docs say a too-long debug socket stops the build with QEMU''s error, but QEMU''s stderr is discarded without -v and nothing watches the build QEMU exit, so the build waits to --timeout; f10 note: limits are 103/107 usable bytes'
+leases:
+  - step: build
+    by: cloud/20261218T002357Z
+    until: 2026-12-18T04:14:10Z
