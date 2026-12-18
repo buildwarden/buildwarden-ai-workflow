@@ -284,3 +284,7 @@ marks:
     by: cloud/20261218T002357Z
     when: 2026-12-18T00:35:00Z
     note: 'delta: f7 fixed; f8 fix: the debug-socket link needs the symlink right on Windows (off by default), so a relative debug path now refuses the build where the linked copy worked; untested and undocumented'
+leases:
+  - step: build
+    by: cloud/20261218T002357Z
+    until: 2026-12-18T02:39:15Z
