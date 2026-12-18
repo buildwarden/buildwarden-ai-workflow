@@ -242,3 +242,6 @@ leases:
   - step: validate/macos-qemu
     by: host:macos-qemu/macbook.attended-20261217T230655Z
     until: 2026-12-18T20:20:25Z
+  - step: build
+    by: cloud/20261218T002357Z
+    until: 2026-12-18T02:28:08Z
