@@ -270,3 +270,7 @@ marks:
     by: cloud/20261218T165651Z
     when: 2026-12-18T17:06:04Z
     note: 'q3 applied at driver 47393fc (expected skips per platform, BUILD_LINK_ALLOW_SKIP for CI, exit 0/1/2, no exit 3); f8 closed fixed; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261218T165651Z
+    until: 2026-12-18T19:32:49Z
