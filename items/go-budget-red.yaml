@@ -49,7 +49,10 @@ marks:
     by: jeff
     when: 2026-12-18T23:49:54Z
     note: 'Jeff: "Let''s up it to 6500 since adding tools doesn''t add cost to the application, just our development setup." (thread, 2026-12-18): the raise is approved, at 6,500'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: ba3b5b192664c2dd4bf5818497623359f87fffe0
     by: cloud/20261218T234956Z
-    until: 2026-12-19T01:50:26Z
+    when: 2026-12-18T23:52:20Z
+    note: 'pushed ba3b5b19 (PR #30): Go budget 6,500 as Jeff approved, f1 closed; make test and make lint pass; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
