@@ -53,6 +53,16 @@ questions:
     answer: 1b, 2a, 3a
     answered_at: 2026-12-18T23:05:55Z
     applied: design
+  - id: q2
+    text: |-
+      One question; the design is complete on its recommendation, marked (asked, q2).
+      1. How should the native round prove the second configuration, a durable network's NAT? DRV-83 asks for cases 1 to 4 in each configuration whose class the driver states, and with your 1b both are by construction. A host has one NAT in practice: warden setup refuses a durable network beside the service's NAT, and the service will not make its own beside another. So both can run only if the round swaps them. Depends on it: decision 10, the BUILD_LINK_NETWORK variable in What a user sees and Defaults, the guide's line that both are validated natively, and the native Tests.
+    options:
+      - '1a (recommended): the round runs make build-link twice: first on the service''s NAT; then you, elevated, remove the service''s NAT once no build runs and run warden setup --driver hyperv --network buildlink; then make build-link BUILD_LINK_NETWORK=buildlink; then you, elevated, remove that network so the host''s NAT is as the round found it. Costs: about three more elevated commands and a second full run in the attended round.'
+      - '1b: run only on the configuration the host has; the guide says the other differs only in which NAT the relay''s upstream joins and is not run natively. Costs: departs from DRV-83''s ''in each configuration'', and BUILD_LINK_NETWORK goes.'
+    blocks: design
+    by: cloud/20261218T230958Z
+    asked_at: 2026-12-18T23:14:08Z
 leases:
   - step: design
     by: cloud/20261218T223219Z
