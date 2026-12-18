@@ -129,15 +129,11 @@ marks:
     by: host:container-any/windows-desktop.attended-20261216T233317Z
     when: 2026-12-16T23:52:06Z
     note: 'podman 5.8: cases 1, 2, 5 (Ctrl-C 130, driver killed, warden killed, clean), 7 (suite exit 0, orphaned and exited ok), 8 same as the pin''s copy; evidence/extract-container/container-any-309e415bf034.md'
-leases:
   - step: validate/macos-finch
-    by: host:macos-finch/macbook.20261217T124005Z
-    until: 2026-12-18T08:44:48Z
-    released: 2026-12-17T13:05:24Z
+    result: pass
     at:
       buildwarden/buildwarden: fc7e0ceb7e3d798b7dbf86060c85627d1f3f3d24
       buildwarden/buildwarden-driver-container: 309e415bf0345008fd166f077fe73158387f6d90
-    why: 'finch''s VM stopped answering mid-session (ssh mux: Connection reset by peer, every finch command exit 255, vm status still Running), so the relay image build failed 255 and cases 2,4,6-8 could not run; cases 3 (script) and 5 (kill/ps) cannot run unattended: the native allowlist has no kill, ps or script; make test''s TestDoctorReasksFinchOnlyWhenItTimedOut/Stopped failed once under load (200 ms budget), passed 5x alone; evidence/extract-container/macos-finch-309e415bf034.md'
-  - step: validate/macos-finch
     by: host:macos-finch/macbook.attended-20261217T230655Z
-    until: 2026-12-18T20:06:23Z
+    when: 2026-12-18T00:18:00Z
+    note: 'finch v1.19.0: cases 1-8 all as expected (shell exit 7/0 under script; SIGINT 130, SIGTERM 1, driver and warden killed leave nothing, warden clean; runtime selection and finch VM stop/start; suite exit 0 every verdict ok; pin copy the same but bug address); evidence/extract-container/macos-finch-309e415bf034.md'
