@@ -300,6 +300,15 @@ findings:
     found_at:
       buildwarden/buildwarden: ae578bed4ad4ca3a98a0ec56bcb866386fd13c00
       buildwarden/buildwarden-driver-vz: a5504442aab4b61453119a1de4a4aa5981c278fc
+  - id: f16
+    class: fix
+    rule: Native validation
+    where: buildwarden/buildwarden-driver-vz:tools/build-link/probe/vsock.go:83
+    text: 'q5''s VM-socket line cannot pass on a macOS guest as built: socket(AF_VSOCK, SOCK_STREAM, 0) is ENODEV for every user, root included (builds run as root), because the public family exists only with a configured virtio socket (1af4:1053). An attended survey on the macbook (evidence/build-link-vz/macos-vz-a5504442aab4-vsock-survey.md) shows: with a configured socket, socket() opens and a Mac listener is reached; without one, ENODEV; the platform socket 106b:1a0d carries Apple''s remoted over the private protocol (vsockp, CID 2 port 1), and socket(AF_VSOCK, SOCK_STREAM, 1) gives EPERM to the build as root. Suggested fix: judge ENODEV on the public family and EPERM on the private one as the passing results (the build can open no VM socket), fail if either opens (and then try the ports, reading EAGAIN as well as ECONNREFUSED as refused: macOS reports a refused VM-socket connect as EAGAIN), and fail any other error; reword the line and the design''s decision 2, case 2 and Security note to say so; record id in the evidence.'
+    by: host:macos-vz/macbook.attended-20261218T221500Z
+    found_at:
+      buildwarden/buildwarden: 0bb863673e0ccd6fbcc549b83a4808ee54fbbdfa
+      buildwarden/buildwarden-driver-vz: a5504442aab4b61453119a1de4a4aa5981c278fc
 marks:
   - step: design
     result: pass
