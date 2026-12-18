@@ -139,3 +139,7 @@ marks:
     by: cloud/20261218T231929Z
     when: 2026-12-18T23:42:25Z
     note: 'full pass at driver 96b80cf, buildwarden 13f25aa: fix f1 (link tries aim at port 9, host listeners never see a direct path); notes f2, f3'
+leases:
+  - step: build
+    by: cloud/20261218T231929Z
+    until: 2026-12-19T01:42:38Z
