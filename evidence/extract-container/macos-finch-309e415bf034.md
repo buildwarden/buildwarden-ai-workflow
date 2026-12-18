@@ -1,5 +1,341 @@
 # extract-container: validate/macos-finch at buildwarden-driver-container 309e415bf034
 
+## Session macbook.attended-20261218T023127Z, 2026-12-17 18:44 to 18:56 PST: buildwarden at ab495735e063
+
+Owed again because buildwarden's `feat/extract-container` moved `fc7e0ceb7` ->
+`ab495735e` (merge of `program/componentization`). Every case was run again at
+the current heads; nothing is carried over from the session below.
+
+Worker `host:macos-finch/macbook.attended-20261218T023127Z` (attended). Mac,
+Apple silicon (arm64), macOS 27.2.1, `go1.26.5 darwin/arm64`, finch v1.19.0,
+its VM `Running`. No podman or docker installed. `which -a warden
+warden-driver-container`: not found. Load average about 2 at the start.
+
+Worktrees, detached, clean:
+
+- `.scratch/buildwarden/buildwarden-driver-container/extract-container` at
+  `309e415bf0345008fd166f077fe73158387f6d90` (unchanged; the branch is merged
+  into the driver repository's `program/componentization`, now `f378de3ac440`,
+  and `feat/extract-container` is gone there, so the commit is tested
+  detached). Kit pin `go list -m github.com/buildwarden/buildwarden` =
+  `v0.7.0-dev.6`.
+- `.scratch/buildwarden/buildwarden/extract-container` checked out at
+  `ab495735e063f5aca15426ecf4fa1948baf87661` (= `origin/feat/extract-container`).
+  `git diff --stat origin/program/componentization...ab495735e063`: 8 files,
+  `AGENTS.md` and 7 under `docs/book/`, so docs only; no native case runs its
+  code. The driver builds warden, the relay and driver-conformance at the pin,
+  not at this head.
+- `.scratch/buildwarden/buildwarden/pin-848a2027` at
+  `848a202778d07df6a91e8c66ef3aef8733dbe71b` (`v0.7.0-dev.6`), for case 8.
+
+`D` the driver worktree, `P` the pin worktree, `C`
+`.scratch/cases-extract-container-macos-finch` (all under the loop checkout).
+Projects in `C` as in the session below: `proj` (`FROM alpine:3.20`, `RUN wget
+-q -O /tmp/latest.yaml
+https://dl-cdn.alpinelinux.org/alpine/v3.20/releases/aarch64/latest-releases.yaml
+&& warden-io post /tmp/latest.yaml latest.yaml`); `proj-dev` (`relay_image =
+"dev"`), `proj-nopull` (`relay_image =
+"ghcr.io/buildwarden/relay:v0.0.0-does-not-exist"`), `proj-cli` (`cli =
+"finch"`), `proj-cli-podman` (`cli = "podman"`), `proj-nostart`
+(`start_finch_vm = false`), each the same Containerfile plus a `warden.toml`
+with that one `[driver.container]` key; `slow` (`FROM alpine:3.20`, `RUN echo
+started-long-step && sleep 300`).
+
+Result: **pass**. Every case, 1 to 8, ran and showed what the design expects.
+
+### Repository's validation
+
+```
+cd D; make test                      # exit 0, but every package "(cached)"
+cd D; GOFLAGS=-count=1 make test     # exit 0 (load average 1.43 after)
+ok   .../cmd/warden-driver-container  1.274s
+?    .../cmd/warden-pause             [no test files]
+ok   .../internal/container          54.321s
+
+cd D; make build warden              # exit 0
+go build -o dist/warden-driver-container ./cmd/warden-driver-container
+CGO_ENABLED=0 go build -o dist/warden github.com/buildwarden/buildwarden/cmd/warden
+
+cd P; make build                     # exit 0
+Signed warden-driver-vz with virtualization entitlement (identity: -)
+dist/: warden, warden-driver-container, warden-driver-vz, warden-io-*, warden-relay-*
+```
+
+No flaky test this time (`TestDoctorReasksFinchOnlyWhenItTimedOut` passed).
+
+### Case 1: driver list and doctor — as expected
+
+```
+cd C/proj; D/dist/warden driver list           # exit 0
+container    *  /Users/jeff/buildwarden-loop/.scratch/buildwarden/buildwarden-driver-container/extract-container/dist/warden-driver-container  beside warden
+
+cd C/proj; D/dist/warden doctor                # exit 0
+config: none (no --config, no WARDEN_CONFIG, no ./warden.toml): defaults apply
+container runtime: finch
+ok
+```
+
+### Case 2: default build — as expected
+
+```
+cd C/proj; D/dist/warden build -o ../out-default --timeout 20m . > ../default.log 2>&1
+                                               # exit 0, 18:45:54 to 18:46:02
+[warden] Build ID: f3gbslzb
+[warden] Building relay from source...
+[warden] Pulling image: alpine:3.20
+[warden] Allocating network...
+[warden] Starting relay...
+[warden] Starting build container...
+[warden] Executing build...
+artifact stored: latest.yaml (3940 bytes)
+[warden] Tearing down environment...
+warden: build SUCCEEDED (output: ../out-default)
+
+ls C/out-default/inputs                        # Containerfile  build.sh
+C/out-default/driver.json: "name": "container", "version": "dev", "contract": 1,
+  "path": ".../buildwarden-driver-container/extract-container/dist/warden-driver-container",
+  "sha256": "747f1667fafab59840ea2a1fc50fa7058274b1fb40df6b3d4bbb856363aad11c",
+  "found": "beside-warden", "shadowed": []
+shasum -a 256 D/dist/warden-driver-container   # 747f1667...aad11c (the same)
+
+D/dist/warden inspect C/out-default            # exit 0
+  LEDGER  scheme=ed25519-sha512  hashes=[blake2b_256 sha256 sha1 md5]  ✅
+  ENVIRONMENT  oci-image/v1  payload verified
+✅ GET https://dl-cdn.alpinelinux.org/alpine/v3.20/releases/aarch64/latest-releases.yaml (3940 bytes)
+  SIGNATURES: ✅ All 14 signatures valid
+  COMPLETENESS: ✅ All channels closed
+```
+
+Afterwards `finch ps -a` empty, `finch network ls` only `bridge`, `host`, `none`.
+
+### Case 3: `warden shell` under `script(1)` — as expected
+
+```
+cd C/proj; (sleep 25; printf 'echo in-shell-$((6*7))\nexit 7\n') | script -q ../shell7.log D/dist/warden shell -o ../out-shell7 . >/dev/null 2>&1
+                                     # exit 7
+[warden] Dropping into shell (exit to tear down)...
+/work # echo in-shell-$((6*7))
+in-shell-42
+/work # exit 7
+FATA[0020] exec failed with exit code 7
+[warden] Tearing down environment...
+
+cd C/proj; (sleep 25; printf 'exit 0\n') | script -q ../shell0.log D/dist/warden shell -o ../out-shell0 . >/dev/null 2>&1
+                                     # exit 0
+[warden] Dropping into shell (exit to tear down)...
+/work # exit 0
+[warden] Tearing down environment...
+```
+
+Afterwards `finch ps -a` empty.
+
+### Case 4: `relay_image` — as expected
+
+```
+cd C/proj-dev; D/dist/warden build -o ../out-dev --timeout 20m . > ../dev.log 2>&1      # exit 0
+[warden] config: .../proj-dev/warden.toml (found in the working directory)
+[warden] Building relay from source...
+artifact stored: latest.yaml (3940 bytes)
+warden: build SUCCEEDED (output: ../out-dev)
+
+cd C/proj-nopull; D/dist/warden build -o ../out-nopull --timeout 20m . > ../nopull.log 2>&1   # exit 1
+[warden] Using relay image: ghcr.io/buildwarden/relay:v0.0.0-does-not-exist
+level=fatal msg="failed to resolve reference \"ghcr.io/buildwarden/relay:v0.0.0-does-not-exist\": ...: not found"
+[warden] Tearing down environment...
+[warden] driver container: error pulling image ghcr.io/buildwarden/relay:v0.0.0-does-not-exist: exit status 1
+warden: build FAILED
+[warden] ERROR: driver "container" (.../dist/warden-driver-container): error pulling image ghcr.io/buildwarden/relay:v0.0.0-does-not-exist: exit status 1
+  This is a bug in the driver "container" (...) version dev; report it at https://github.com/buildwarden/buildwarden-driver-container/issues/new
+```
+
+No fallback: no "Building relay from source" after the failed pull; no
+container left.
+
+### Case 5: interruptions mid-build — as expected
+
+`C/interrupt.sh <mode> <warden> <project> <out> <log>` (written for this
+session, as the one below): starts `warden build -o <out> --timeout 20m .` in
+the background, waits for `started-long-step` in its log plus 5 s, takes
+warden's child driver (`pgrep -P <warden> -f warden-driver-container`), sends
+`kill -INT <warden>`, `kill -TERM <warden>`, `kill -KILL <driver>` or `kill
+-KILL <warden>`, waits for warden, and 15 s later checks the driver with `kill
+-0`. `C/check.sh` after each: `finch ps -a`, `finch network ls`, host
+processes matching warden/nerdctl/finch/limactl/driver-conformance other than
+finch's VM processes, `warden-relay` images, `$TMPDIR/warden-container-*`.
+`started-long-step` was in each log before the signal.
+
+```
+C/interrupt.sh int D/dist/warden C/slow C/out-int C/int.log
+warden pid 21993 / driver pid 22002 / sent int at 18:47:32
+warden exit 130 after 2s
+driver 22002 gone 15s after warden exit
+  log: Interrupted, cleaning up... (press ctrl+c again to force)
+       [warden] Tearing down environment...
+       warden: build interrupted
+
+C/interrupt.sh term D/dist/warden C/slow C/out-term C/term.log
+warden exit 1 after 2s
+driver 22305 gone 15s after warden exit
+  log: [warden] Tearing down environment...
+       warden: build terminated (SIGTERM)
+
+C/interrupt.sh kill-driver D/dist/warden C/slow C/out-kill-driver C/kill-driver.log
+warden exit 1 after 2s
+driver 22602 gone 15s after warden exit
+  log: Removing container: warden-build-kw5iq5zc
+       Removing container: warden-relay-kw5iq5zc
+       Removing container: warden-holder-kw5iq5zc
+       Removing network: warden-kw5iq5zc
+       Removing image: warden-relay:kw5iq5zc
+       Removing /var/folders/.../T/warden-container-kw5iq5zc-669335857
+       [warden] warning: the driver's teardown failed: driver defect: the driver "container" (...) ended with neither stopped nor failed
+       warden: build FAILED
+       [warden] ERROR: build failed: lost the connection to the relay
+
+C/interrupt.sh kill-warden D/dist/warden C/slow C/out-killw C/killw.log   (build treqlrla)
+warden exit 137 after 0s
+driver 22906 gone 15s after warden exit
+```
+
+After each of the four, `check.sh`: `finch ps -a` empty, networks only
+`bridge`, `host`, `none`, no warden, driver or extra finch process, no
+`warden-relay` image, no `warden-container-*` directory. Then:
+
+```
+cd C/slow; D/dist/warden clean       # exit 0
+Cleaning up after build treqlrla (container)
+Kept the cache (85435 MB, /Users/jeff/Library/Caches/warden); --cache removes it
+Removed 1 resource(s).
+```
+
+After it, `check.sh` the same, empty.
+
+### Case 6: runtime selection — as expected
+
+```
+cd C/proj; D/dist/warden build --runtime finch -o ../out-rt-flag .         # exit 0
+warden: build SUCCEEDED (output: ../out-rt-flag)
+cd C/proj; WARDEN_CTR_CLI=finch D/dist/warden build -o ../out-rt-env .     # exit 0
+warden: build SUCCEEDED (output: ../out-rt-env)
+cd C/proj-cli; D/dist/warden build -o ../out-rt-cfg .                      # exit 0  (cli = "finch")
+[warden] config: .../proj-cli/warden.toml (found in the working directory)
+warden: build SUCCEEDED (output: ../out-rt-cfg)
+
+cd C/proj; D/dist/warden build --runtime podman -o ../out-rt-podman-flag . # exit 1
+[warden] ERROR: --runtime names the container runtime podman, which is not installed (not found on PATH)
+  To fix: install Podman, or pass --runtime another runtime, or leave it out
+ls -d out-rt-podman-flag             # No such file or directory
+cd C/proj; WARDEN_CTR_CLI=docker D/dist/warden build -o ../out-rt-docker-env .   # exit 1
+[warden] ERROR: WARDEN_CTR_CLI names the container runtime docker, which is not installed (not found on PATH)
+  To fix: install Docker, or set WARDEN_CTR_CLI to another runtime, or unset it
+ls -d out-rt-docker-env              # No such file or directory
+cd C/proj-cli-podman; D/dist/warden build -o ../out-rt-podman-cfg .        # exit 1  (cli = "podman")
+[warden] ERROR: [driver.container] cli in .../proj-cli-podman/warden.toml names the container runtime podman, which is not installed (not found on PATH)
+  To fix: install Podman, or set it to another runtime, or remove it
+ls -d out-rt-podman-cfg              # No such file or directory
+
+(no warden, nerdctl or driver-conformance process and `finch ps -a` empty before stopping the VM)
+finch vm stop                        # exit 0; finch vm status: Stopped
+cd C/proj-nostart; D/dist/warden build -o ../out-nostart .                 # exit 1  (start_finch_vm = false)
+[warden] ERROR: container runtime finch is installed but its VM is not running (`finch vm status`: Stopped)
+  To fix: start its VM: finch vm start; a build starts it itself when [driver.container] start_finch_vm is true, and it is false in .../proj-nostart/warden.toml
+ls -d out-nostart                    # No such file or directory; finch vm status: Stopped
+cd C/proj-nostart; D/dist/warden doctor                                    # exit 1, the same ERROR and fix
+
+cd C/proj; D/dist/warden build -o ../out-vmstart --timeout 20m .           # exit 0
+[warden] finch's VM is stopped; starting it (finch vm start), as [driver.container] start_finch_vm is true (the default)
+level=info msg="Starting existing Finch virtual machine..."
+level=info msg="Finch virtual machine started successfully"
+[warden] Build ID: 8oxdn4bc
+artifact stored: latest.yaml (3940 bytes)
+warden: build SUCCEEDED (output: ../out-vmstart)
+finch vm status                      # Running
+```
+
+### Case 7: driver conformance with finch — as expected
+
+```
+cd D; make driver-conformance DRIVER_CONFORMANCE_FLAGS="--driver-arg=--runtime=finch --base-image alpine:3.20 --skip shell" > C/conf.log 2>&1
+                                     # exit 0, 18:49:24 to 18:51:31
+dist/driver-conformance --driver dist/warden-driver-container --driver-arg=--runtime=finch --base-image alpine:3.20 --skip shell
+run: qualification; guests linux
+ok   static: describe (DRV-36) ... 17 static cases ok
+skip static: relay shapes (DRV-71): the driver declares no compatible entry
+skip static: relay keys refused (DRV-C13, DRV-C14, DRV-C15, DRV-C7): the driver lists none of the relay's keys
+skip static: ext with no request (DRV-34): ext is not listed
+ok   lifecycle[linux]: probe / sequence / success / inputs / failure / stop / end of input
+ok   lifecycle[linux]: orphaned (DRV-51)
+ok   lifecycle[linux]: kill (DRV-24, DRV-61, DRV-C10)
+ok   lifecycle[linux]: reap / diagnostics / two at once / clean
+skip lifecycle[linux]: keep (DRV-24, DRV-49): capabilities.keep is none
+skip lifecycle[linux]: shell (DRV-28, DRV-53, DRV-65, DRV-66): skipped with --skip
+ok   lifecycle[linux]: exited (DRV-48)
+ok   lifecycle[linux]: doctor (DRV-25)
+guest linux: pass (skipped with --skip: shell)
+```
+
+Every verdict run is `ok`; no `FAIL` line. The suite is the pin's (built from
+`github.com/buildwarden/buildwarden` at `v0.7.0-dev.6`), so buildwarden's new
+head does not change it.
+
+### Case 8: cases 1, 2, 4 and 6 with buildwarden's warden and driver at the pin — the same
+
+```
+cd C/proj; P/dist/warden driver list           # exit 0
+container    *  .../buildwarden/pin-848a2027/dist/warden-driver-container  beside warden
+  (and vz beside warden: the pin's make build also builds warden-driver-vz)
+cd C/proj; P/dist/warden doctor                # exit 0: container runtime: finch / ok
+
+cd C/proj; P/dist/warden build -o ../out-pin-default --timeout 20m . > ../pin-default.log 2>&1   # exit 0
+P/dist/warden inspect C/out-pin-default        # exit 0: LEDGER ... ✅, ENVIRONMENT oci-image/v1
+  payload verified, ✅ GET https://dl-cdn.alpinelinux.org/... (3940 bytes),
+  SIGNATURES: ✅ All 14 signatures valid, COMPLETENESS: ✅ All channels closed
+inputs: Containerfile build.sh; driver.json: path .../pin-848a2027/dist/warden-driver-container,
+  sha256 36a18680d16aa6cafb8e94a00fcbd1ca7868c7dbe29c8733bc45f45df93e0d1c (= its shasum),
+  found beside-warden, shadowed []
+diff <(mask default.log) <(mask pin-default.log)   # exit 0 (identical)
+  mask: the ^[warden]/^warden:/^artifact lines, build ID and output name masked
+
+cd C/proj-dev; P/dist/warden build -o ../out-pin-dev ...      # exit 0; diff with case 4's log, masked: exit 0
+cd C/proj-nopull; P/dist/warden build -o ../out-pin-nopull ... # exit 1; diff of the logs without
+  finch's level= lines, build ID and output name masked: the only differences are the
+  driver's path, the bug address (https://github.com/buildwarden/buildwarden/issues/new)
+  and finch's "resolving ... elapsed" progress lines, which the pin's run printed and
+  the moved driver's did not (timing)
+
+case 6 with P/dist/warden:
+  --runtime finch, WARDEN_CTR_CLI=finch, cli = "finch" (proj-cli): exit 0, build SUCCEEDED each
+  --runtime podman, WARDEN_CTR_CLI=docker, cli = "podman": exit 1 each; each run's whole
+    output diffed with D's same run: exit 0 (word for word); no output directory
+  finch vm stop (exit 0, Stopped), start_finch_vm = false: exit 1, output diffed with D's: exit 0;
+    no output directory; finch vm status: Stopped
+  then a default build: exit 0,
+    "[warden] finch's VM is stopped; starting it (finch vm start), as [driver.container] start_finch_vm is true (the default)",
+    warden: build SUCCEEDED (output: ../out-pin-vmstart); finch vm status: Running
+```
+
+The bug address (decision 6): `D/dist/warden-driver-container describe`:
+`"bug_url":"https://github.com/buildwarden/buildwarden-driver-container/issues/new"`;
+`P/dist/warden-driver-container describe`:
+`"bug_url":"https://github.com/buildwarden/buildwarden/issues/new"`.
+
+### Cleanup
+
+`check.sh` at the end: `finch ps -a` empty, networks `bridge`, `host`, `none`,
+no warden, driver, conformance or extra finch process, no `warden-relay`
+image, no `warden-container-*` directory. The cases built the same two holder
+images as the session below (`warden-holder:eeb72d47af81e1e7`,
+`warden-holder:f340a83f73b36c6d`); removed with `finch rmi` (exit 0), after
+which `finch images` (repository, tag, ID) is the same as before (diff exit 0).
+finch's VM was stopped twice by cases 6 and 8 and started again by their
+builds; it is left `Running`, as found (its host agent has a new pid). The
+eight `warden-test-driver-*` directories in `$TMPDIR` were there before. `C`
+is removed; the three worktrees are left, clean.
+
+---
+
+# Earlier: session macbook.attended-20261217T230655Z, buildwarden at fc7e0ceb7 (pass)
+
 Session `macbook.attended-20261217T230655Z` (attended), worker
 `host:macos-finch/macbook.attended-20261217T230655Z`, 2026-12-17 16:06 to
 16:20 PST. Mac, Apple silicon (arm64), macOS 27.2.1, `go1.26.5 darwin/arm64`,
