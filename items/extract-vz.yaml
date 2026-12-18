@@ -165,6 +165,14 @@ marks:
     by: cloud/20261218T002357Z
     when: 2026-12-18T02:21:59Z
     note: 'delta: trunk merge 828a98eb keeps both frozen-copy lines in AGENTS.md and both drivers'' pointers in drivers.md, anchors resolve; branch''s own change unchanged; notes f3, f4 stay'
+  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: f1a614798bacb366e11026e111cd9b7e3a13e918
+      buildwarden/buildwarden-driver-vz: bab3bb1c2ab90cb5f91f852a545233a607e79c60
+    by: cloud/20261218T040245Z
+    when: 2026-12-18T04:06:52Z
+    note: trunk (extract-container) merged in on Jeff's word; AGENTS.md and structure.md conflicts kept firecracker, container and vz lines; docs only
 leases:
   - step: publish
     by: cloud/20261218T002357Z
@@ -179,6 +187,3 @@ leases:
   - step: validate/macos-vz
     by: host:macos-vz/macbook.attended-20261218T023127Z
     until: 2026-12-18T22:32:12Z
-  - step: build
-    by: cloud/20261218T040245Z
-    until: 2026-12-18T06:06:47Z
