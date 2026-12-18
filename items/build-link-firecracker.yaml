@@ -96,6 +96,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 1e687c33be4ed07d45826759222314f80dc94d94
       buildwarden/buildwarden-driver-firecracker: 37b1a2630d4d5e97b1c7cb169a7b6063af6773c4
+  - id: f4
+    class: fix
+    rule: design decision 8 (completeness)
+    where: buildwarden/buildwarden-driver-firecracker:tools/build-link/main.go:175
+    text: 'Decision 8 says the native program ''ends with doctor as root sound''. The program runs no closing doctor, and restoreAll throws away the exit code of its final setup-restore. Trigger: the last restore fails. One case: an undo leaves a part setup cannot repair, so setup-restore exits non-zero after every case has passed. The run still exits 0, and the evidence has no root doctor showing the host was left sound. Suggested fix: after restoreAll, run sudo warden doctor --driver firecracker, keep it as evidence, and record a failing line (with the exit code set to match) when it is blocked or setup-restore fails.'
+    by: cloud/20261218T050146Z
+    found_at:
+      buildwarden/buildwarden: 1e687c33be4ed07d45826759222314f80dc94d94
+      buildwarden/buildwarden-driver-firecracker: 37b1a2630d4d5e97b1c7cb169a7b6063af6773c4
 marks:
   - step: design
     result: pass
