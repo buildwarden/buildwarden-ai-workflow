@@ -423,3 +423,7 @@ marks:
     by: cloud/20261218T200624Z
     when: 2026-12-18T21:02:00Z
     note: 'delta from 8e02289: f13 fixed as q5 (A); notes f14 (field pin reads the stub on Linux), f15 (guide case 2 wording)'
+leases:
+  - step: build
+    by: cloud/20261218T200624Z
+    until: 2026-12-18T23:24:01Z
