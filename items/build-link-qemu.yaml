@@ -44,6 +44,8 @@ questions:
     blocks: design
     by: cloud/20261218T105606Z
     asked_at: 2026-12-18T11:03:36Z
+    answer: '1: 1a (by construction; the backing-chain refusals: an element that is not a local file, has an external data file, or lies in a qemu work directory). 2: neither 2a nor 2b as written. Jeff, in the sitting: a host-path build takes either "script AND optional image" or "containerfile with the image path as the from statement". Then: "If the way it might be used is to keep the semantics similar in interface, then the from statement as image and script as translated containerfile makes sense and it should fail if image is also passed. However, it''s not 100% clear if this translation would work then for Windows given it''s powerscript and has different rules ... So for now, I''m leaning the simpler first approach (I.e. expected to have different files for different drivers) since it has fewer moving parts, but we can reevaluate it later as a filed idea." So: a Containerfile whose FROM is a host path uses that file as the image, with 1a''s checks exactly as --image; its RUN steps are the build script; passing --image as well as such a FROM is refused (fixable). A Containerfile is per driver: no cross-driver reuse or FROM override (the idea containerfile-across-drivers holds that). Accepted risk: the Containerfile''s author chooses the host file.'
+    answered_at: 2026-12-18T16:56:43Z
 leases:
   - step: design
     by: cloud/20261218T105606Z
