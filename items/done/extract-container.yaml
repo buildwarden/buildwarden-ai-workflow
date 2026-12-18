@@ -169,17 +169,17 @@ marks:
     by: host:container-any/macbook.attended-20261218T023127Z
     when: 2026-12-18T03:02:28Z
     note: 'finch v1.19.0 (macbook), driver 309e415bf034 with buildwarden ab495735e063: make test ok; cases 1, 2, 5 (SIGINT 130, SIGTERM 1, driver and warden killed leave nothing, warden clean), 7 (suite exit 0, orphaned and exited ok), 8 (cases 1 and 2 at the pin the same but bug address); evidence/extract-container/container-any-309e415bf034.md'
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: ab495735e063f5aca15426ecf4fa1948baf87661
+      buildwarden/buildwarden-driver-container: 309e415bf0345008fd166f077fe73158387f6d90
+    by: machine:windows-desktop/windows-desktop.20261218T030501Z
+    when: 2026-12-18T03:05:39Z
+    note: merged as buildwarden/buildwarden 246802cd7fd20044498b12e7faf5193d92baa25a, buildwarden/buildwarden-driver-container f378de3ac440f8e950b4ee6029792c52f18e54b6
 leases:
   - step: publish
     by: cloud/20261218T002357Z
     until: 2026-12-18T02:24:31Z
     released: 2026-12-18T02:22:35Z
     why: run ended
-  - step: merge
-    by: machine:windows-desktop/windows-desktop.20261218T002501Z
-    until: 2026-12-18T02:25:46Z
-    released: 2026-12-18T00:25:57Z
-    why: not merged; the next run tries again
-  - step: merge
-    by: machine:windows-desktop/windows-desktop.20261218T030501Z
-    until: 2026-12-18T05:05:30Z
