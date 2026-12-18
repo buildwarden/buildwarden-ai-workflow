@@ -7,15 +7,14 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | Item | Priority | State | Owed |
 |---|---|---|---|
 | program-land | 2 | held |  |
-| build-link-container | 3 | unknown | see Notes |
-| build-link-firecracker | 3 | unknown | see Notes |
+| build-link-container | 3 | queued | design (cloud, waits for extract-container) |
+| build-link-firecracker | 3 | queued | design (cloud) |
 | build-link-hyperv | 3 | queued | design (cloud, waits for k3-hyperv-binary) |
-| build-link-qemu | 3 | unknown | see Notes |
-| build-link-vz | 3 | unknown | see Notes |
-| extract-container | 3 | unknown | see Notes |
-| extract-firecracker | 3 | unknown | see Notes |
-| extract-qemu | 3 | unknown | see Notes |
-| extract-vz | 3 | unknown | see Notes |
+| build-link-qemu | 3 | queued | design (cloud, waits for extract-qemu) |
+| build-link-vz | 3 | queued | design (cloud, waits for extract-vz) |
+| extract-container | 3 | working | validate/macos-finch (host:macos-finch); validate/container-any (host:container-any) |
+| extract-qemu | 3 | needs-host | validate/macos-qemu (host:macos-qemu) |
+| extract-vz | 3 | working | validate/macos-vz (host:macos-vz) |
 | hyperv-service-fewer-starts | 3 | needs-host | validate/windows-hyperv (host:windows-hyperv) |
 | k3-hyperv-binary | 3 | working | build (cloud) |
 | prebuilt-artifacts | 3 | held |  |
@@ -63,8 +62,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | driver-repos-bootstrap-check | 52 | idea |  |
 | wf-failed-commit-leaves-state-write | 53 | idea |  |
 | hyperv-service-native-host-calls | 54 | idea |  |
+| loop-pr-ready-behind-trunk | 55 | idea |  |
 
-23 items have merged (`items/done/`).
+24 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -114,15 +114,12 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - driver-repos-bootstrap-check: an idea to scope: A driver moved to its own repository leaves tier 1's bootstrap-surface check (BOOT-07) behind: a change to its holder, image files or bootstrap code is tied to bootstrap.md by no check, only by the security trigger
 - wf-failed-commit-leaves-state-write: an idea to scope: A wf command whose state commit fails (here wf apply, on a git index lock held by a concurrent push) says nothing is changed but leaves its write in the state worktree, so the rerun reads it as done and refuses
 - hyperv-service-native-host-calls: an idea to scope: The Hyper-V network service calls the host natively (WMI) in place of PowerShell
+- loop-pr-ready-behind-trunk: an idea to scope: A PR-ready entry whose PR GitHub reports behind or conflicting with its trunk waits for a machine's merge forever: wf owes no build to merge the trunk in, and refuses a claim of one (extract-container #188 and extract-vz #192 after extract-firecracker merged, 2026-12-18)
 
 ## Notes
 
+- the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
+- the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- item build-link-container: no clone of buildwarden/buildwarden-driver-container: run git clone https://github.com/buildwarden/buildwarden-driver-container.git .dev/checkouts/buildwarden/buildwarden-driver-container
-- item build-link-firecracker: no clone of buildwarden/buildwarden-driver-firecracker: run git clone https://github.com/buildwarden/buildwarden-driver-firecracker.git .dev/checkouts/buildwarden/buildwarden-driver-firecracker
-- item build-link-qemu: no clone of buildwarden/buildwarden-driver-qemu: run git clone https://github.com/buildwarden/buildwarden-driver-qemu.git .dev/checkouts/buildwarden/buildwarden-driver-qemu
-- item build-link-vz: no clone of buildwarden/buildwarden-driver-vz: run git clone https://github.com/buildwarden/buildwarden-driver-vz.git .dev/checkouts/buildwarden/buildwarden-driver-vz
-- item extract-container: no clone of buildwarden/buildwarden-driver-container: run git clone https://github.com/buildwarden/buildwarden-driver-container.git .dev/checkouts/buildwarden/buildwarden-driver-container
-- item extract-firecracker: no clone of buildwarden/buildwarden-driver-firecracker: run git clone https://github.com/buildwarden/buildwarden-driver-firecracker.git .dev/checkouts/buildwarden/buildwarden-driver-firecracker
-- item extract-qemu: no clone of buildwarden/buildwarden-driver-qemu: run git clone https://github.com/buildwarden/buildwarden-driver-qemu.git .dev/checkouts/buildwarden/buildwarden-driver-qemu
-- item extract-vz: no clone of buildwarden/buildwarden-driver-vz: run git clone https://github.com/buildwarden/buildwarden-driver-vz.git .dev/checkouts/buildwarden/buildwarden-driver-vz
+- the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
+- the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
