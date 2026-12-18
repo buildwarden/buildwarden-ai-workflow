@@ -28,8 +28,6 @@ work:
     branch: feat/relay-claim-attempt-timeout
     after:
       - buildwarden/buildwarden-specs
-hosts:
-  - windows-hyperv
 questions:
   - id: q1
     text: |-

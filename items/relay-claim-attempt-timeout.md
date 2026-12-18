@@ -27,6 +27,7 @@ carries the relay's startup times to the collector.
   /healthz, one claim, timings in /v1/ready) and kind scoped: "Yes, both of these look good and we've done
   the scoping here now".
 - q1, 2026-12-18: "1b, 2b, 3a, 4a", and "implement it in the Rust version first and then have the drivers adopt it afterwards"; "the warden part split into a later item leaving this as the specs + Rust Relay". A claimant refuses a relay whose /healthz does not answer 200; the claim keeps following the proxy environment (N31 stays); the relay's work entry is after the specification's; doctor gains no check. The brief was narrowed to specs and buildwarden/buildwarden-relay in the same sitting, and warden's side became the idea relay-claim-warden-adoption.
+- 2026-12-18: held until the program ends, "since we have the scoped fix for the windows slowness on startup (ARP broadcasting). It can happen after the program"; no native host, "It no longer needs Windows as the validation host with the ARP broadcasting fix, so none".
 
 ## Decided without Jeff
 
