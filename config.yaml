@@ -51,6 +51,10 @@ repositories:
     trunks:
       - {name: program/componentization, merge: windows-desktop}
       - {name: main, merge: jeff}
+  - name: buildwarden/buildwarden-registry
+    trunks:
+      - {name: program/componentization, merge: windows-desktop}
+      - {name: main, merge: jeff}
 machines:
   - name: macbook
     hosts: [macos-vz, macos-qemu, macos-finch, qemu-any, container-any, macos-any]
@@ -72,6 +76,7 @@ machines:
       - buildwarden/buildwarden-driver-vz
       - buildwarden/buildwarden-driver-hyperv
       - buildwarden/buildwarden-driver-firecracker
+      - buildwarden/buildwarden-registry
   - name: linux-amd64-tester1
     hosts: [linux-kvm, linux-any]
     repositories:
