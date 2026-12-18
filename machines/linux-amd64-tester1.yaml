@@ -1,6 +1,6 @@
 # Written by native/native-tick.sh (session). One line of reason, no logs.
 machine: linux-amd64-tester1
-last_run: 2026-12-17T04:40:20Z
-outcome: worked
-reason: "claude exited 0"
-since: 2026-12-17T04:40:20Z
+last_run: 2026-12-18T04:40:20Z
+outcome: idle
+reason: "idle: nothing is owed to linux-amd64-tester1's hosts (linux-kvm, linux-any)"
+since: 2026-12-18T04:40:20Z
