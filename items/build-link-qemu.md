@@ -56,6 +56,7 @@ not a Windows build.
 - Built: a relative backing name is judged at the path QEMU forms (the parent's path up to its last `/`, then the name, uncleaned), resolved as the kernel does; `-h` prints the flags and exits 0, as Go's flag package did before; any other argument or flag the program does not take exits 2.
 - Built, after macos-qemu's fail: the probe is made executable with busybox's chmod where the direct-boot initramfs has none, and the probe drops only the frames the guest sent, by packet type, since QEMU gives the relay's NIC and the build VM's the same default MAC; the driver's NICs keep QEMU's default MACs.
 - Built: case 3 judges the cached image by its own line of `warden image verify`, as the design says, not by the command's exit, which a stale record of a deleted directory makes 1.
+- Built, case 2's ARP sweep: an answer is judged by the address it is for, since every qemu NIC has QEMU's default MAC: only the relay's address may be answered, by one MAC, and an answer for any other swept address fails whatever its MAC (f4).
 
 ## Merge order
 
