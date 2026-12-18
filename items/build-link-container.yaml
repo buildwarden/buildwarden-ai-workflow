@@ -74,6 +74,16 @@ questions:
     answer: '1: "We''re beginning to get into the realm of overprotective and if we believe this to be a gap that is truly hard to prove to close, it''s okay that we not be so exhaustive as to make this over-complex" (none of 1a, 1b, 1c). 2: yes, add linux-any (linux-amd64-tester1) for the Linux runtime cases. 3: container-any runs finch on macbook and podman on windows-desktop. 4: yes, buildwarden''s entry is after the driver repository''s.'
     answered_at: 2026-12-18T04:35:02Z
     applied: design
+findings:
+  - id: f1
+    class: fix
+    rule: What goes to Jeff
+    where: buildwarden/buildwarden-driver-container:internal/container/buildlink.go:226
+    text: 'The relay namespace check only compares the namespace with the dump the isolation sidecar printed right after applying its rules (isolateRelay, container.go:489, sets b.relayDump). Whatever was in the relay''s namespace before isolation is therefore taken as sound. The relay''s rules are appended with -A after the runtime''s rules, which are not flushed. Design decision 8 says the part is sound only when the namespace has exactly decision 7''s rules, and its Security note says each part is checked at every build. The guide says the same (''exactly the driver''s rules''). This narrows a security bound. The note''s ''Decided without Jeff'' records it, but it was not asked. Trigger: an OCI hook, a CNI plugin in the runtime''s network config, or a containers.conf hook adds ''iptables -A OUTPUT -j ACCEPT'' (or an ACCEPT for 192.168.0.0/16) in the relay container''s namespace when it starts. That rule comes before warden''s REJECTs, so the relay reaches the LAN, the gateway and other builds'' blocks, and the check passes because the rule is in relayDump. Fault case 4 ''relay-namespace-rule'' adds its rule only after isolation, so it never sees this. Fix: the question to Jeff. Or build what the design says: check the relay namespace against a reference, as the build namespace is checked. For example, dump it before isolation and allow only the runtime''s resolver rules (DOCKER_OUTPUT/DOCKER_POSTROUTING). Or put warden''s rules first (-I, or a chain jumped to at position 1) and refuse any filter OUTPUT rule ahead of them. Then correct the guide''s row.'
+    by: cloud/20261218T043516Z
+    found_at:
+      buildwarden/buildwarden: a5eb0e1faa1176504befd98f5600fc3cda04b788
+      buildwarden/buildwarden-driver-container: 4920c29d7e1c4f936471d97c74a8655f1608e7d4
 marks:
   - step: design
     result: pass
