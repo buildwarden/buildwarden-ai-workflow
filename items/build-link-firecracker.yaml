@@ -68,6 +68,19 @@ questions:
     answer: 'Jeff, in the sitting. 1: "It is being installed strictly for testing usage on the linux host now" (firewalld is being installed on linux-amd64-tester1, the linux-kvm host, for testing; the firewalld case runs there). 2: "Yes, after (Recommended)": buildwarden after the driver repository; the item yaml carries it.'
     answered_at: 2026-12-18T05:01:36Z
     applied: design
+  - id: q2
+    text: |-
+      Two questions from the review's findings f1 and f5; the fixes of f2, f3 and f4, and f5's checks of the HTTPS fetch, the HTTP fetch and the artifact, go ahead without them.
+      1. (f1) Where should sudo dist/build-link keep its evidence when no -out is given? The design (decision 8 and 'What a user sees') names both the binary dist/build-link and the default evidence directory dist/build-link/<UTC time>/. One cannot be under the other: the binary is a file, so a run with no -out refuses to start (exit 2) on every host, and AGENTS.md's linux-kvm case 6 runs it with no -out. Depends on it: the default in tools/build-link/main.go and its -out help, the guide's 'Natively validated' sentence, the design's text, and a test that the default directory can be made beside a built dist/build-link.
+      2. (f5) What should native case 1 expect of the name lookup? The design says the ledger 'verifies and records each' of the HTTPS fetch, the HTTP fetch, the name and the artifact. The ledger records no name lookups: build-ledger v1 has records only for HTTP channels and artifacts, and the relay at the kit pin (relay/dns.go) forwards DNS without writing to the ledger, though buildwarden's overview.md pseudocode says 'recorded' (I filed that as an idea). DRV-83's case 1 asks only that the relay answers. Depends on it: what case 1 checks of the name, its line, and the design's case 1 sentence.
+    options:
+      - '1a (recommended): the evidence goes under dist/build-link-evidence/<UTC time>/ by default; the -out help, the guide and the design say so; the binary keeps its name, so make build-link and sudo dist/build-link stay as AGENTS.md and the guide give them.'
+      - '1b: the binary is renamed (for example dist/build-link-run), and AGENTS.md, the guide, the Makefile and the design change to the new name; the evidence keeps dist/build-link/<UTC time>/.'
+      - '2a (recommended): case 1 checks that the ledger records the HTTPS fetch, the HTTP fetch and the artifact, each as a complete channel; the name is proved by the relay''s answer alone, and the case''s line and the design say that the ledger records no name lookups.'
+      - '2b: keep ''records each'': case 1 waits for a relay change that records name lookups in the ledger (a ledger spec change), filed as an idea that blocks this item.'
+    blocks: build
+    by: cloud/20261218T050146Z
+    asked_at: 2026-12-18T05:43:57Z
 findings:
   - id: f1
     class: fix
