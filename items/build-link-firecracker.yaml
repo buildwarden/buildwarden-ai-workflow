@@ -30,6 +30,21 @@ work:
     branch: feat/build-link-firecracker
 hosts:
   - linux-kvm
+questions:
+  - id: q1
+    text: |-
+      Two questions; the design is complete but for them, each gap marked (asked) q1.N, and neither changes another section.
+      1. Where does the firewalld case run? Your brief puts it on your cloud Linux machine once its host is named. That machine, linux-amd64-tester1, now serves linux-kvm, but it runs Ubuntu 24.04 without firewalld (its last linux-kvm doctor printed 'ok firewalld'), and a native session may not install or start one. The design asks firewalld itself for each upstream TAP's zone and fixes the old fix (wfc+u puts + mid-name, so it trusts no TAP). Isolation does not rest on the zone: WARDEN-FC's drops stay final whatever firewalld accepts; the zone only decides whether the relay reaches upstream, and it fails closed. Depends on it: decision 7, the guide's list of natively validated configurations, and the last line of native case 4.
+      2. Should buildwarden's entry be after the driver repository's, as for build-link-container? Its mapping row links to the guide section the driver's PR adds; the item's work entries name no order today.
+    options:
+      - '1a (recommended): the program runs the firewalld case on any host where firewalld runs; none has it now, so the guide lists firewalld hosts as not natively validated, and the zone check and its fix are unit-tested only. Costs: the fix is not seen working on a real firewalld until a machine has one; the item does not wait.'
+      - '1b: you add a firewalld KVM host (a Fedora or RHEL-family machine, or firewalld started on linux-amd64-tester1) as a new host, e.g. linux-kvm-firewalld, in config.yaml and this item''s hosts. Costs: a machine to set up; on tester1, its docker and podman for linux-any then run under firewalld too; the item waits for it.'
+      - '1c: setup and every build keep refusing any running firewalld, as today, and firecracker-firewalld-refused stays open. Costs: firewalld hosts stay unusable; the brief''s take-in is dropped.'
+      - '2a (recommended): yes, after (you add it to the item). Costs: none.'
+      - '2b: no, either order. Costs: the row''s link dangles until the driver''s PR merges.'
+    blocks: design
+    by: cloud/20261218T043516Z
+    asked_at: 2026-12-18T04:54:40Z
 leases:
   - step: design
     by: cloud/20261218T043516Z
