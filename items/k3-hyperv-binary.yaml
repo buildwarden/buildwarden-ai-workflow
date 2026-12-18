@@ -77,6 +77,8 @@ questions:
     blocks: build
     by: cloud/20261218T105606Z
     asked_at: 2026-12-18T11:06:57Z
+    answer: 'The pin moves to a new tag: "The tag v0.7.0-dev.7 is pushed." (annotated, at df101cf93381bdead772680e79325403cceba6f3 on buildwarden/buildwarden program/componentization; verified on the remote 2026-12-18). The pin stays a tag, moved by make pin-core.'
+    answered_at: 2026-12-18T17:39:10Z
 findings:
   - id: f1
     class: fix
