@@ -20,6 +20,14 @@ findings:
     by: cloud/20261218T200624Z
     found_at:
       buildwarden/buildwarden: 02b92bb6ff782afbdd946098eccb497f66951c99
+  - id: f2
+    class: note
+    rule: brief
+    where: buildwarden/buildwarden:tools/relay-vm/README.md:3
+    text: 'The brief lists ''the firecracker relay''s own init'' as unchanged, and the build mark says so, but there is no such init: the Firecracker relay boots this same tools/relay-vm/init (README.md:3; driver/relayvm/assets.go Firecracker''s x86_64 initramfs; buildwarden-driver-firecracker''s Makefile builds its relay initramfs from core''s tools/relay-vm at the kit pin), as do the qemu and VZ relays. So each of those relays will announce its upstream address too once its pin moves, unmeasured there (the research measured Hyper-V only). The diff is right to change the one shared init; the note should say this reaches every vm-mode relay, so the PR description does not claim Firecracker is untouched.'
+    by: cloud/20261218T200624Z
+    found_at:
+      buildwarden/buildwarden: 02b92bb6ff782afbdd946098eccb497f66951c99
 marks:
   - step: build
     result: pass
