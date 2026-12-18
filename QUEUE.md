@@ -8,12 +8,11 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 |---|---|---|---|
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | queued | design (cloud, waits for relay-init-announce-address) |
-| relay-init-announce-address | 2 | needs-host | validate/windows-hyperv (host:windows-hyperv) |
+| relay-init-announce-address | 2 | needs-host | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261218T222313Z) |
 | build-link-container | 3 | unknown | see Notes |
 | build-link-firecracker | 3 | unknown | see Notes |
-| build-link-hyperv | 3 | queued | design (cloud, waits for k3-hyperv-binary) |
+| build-link-hyperv | 3 | queued | design (cloud) |
 | build-link-vz | 3 | unknown | see Notes |
-| k3-hyperv-binary | 3 | pr-ready | merge (machine:windows-desktop) |
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
@@ -69,7 +68,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | shell-hold-deadlock | 62 | idea |  |
 | check-purpose-lines | 65 | idea |  |
 
-30 items have merged (`items/done/`).
+31 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
