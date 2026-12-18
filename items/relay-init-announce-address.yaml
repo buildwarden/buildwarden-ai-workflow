@@ -28,6 +28,14 @@ findings:
     by: cloud/20261218T200624Z
     found_at:
       buildwarden/buildwarden: 02b92bb6ff782afbdd946098eccb497f66951c99
+  - id: f3
+    class: note
+    rule: 'AGENTS.md Principles (explicit configuration: report or refuse)'
+    where: buildwarden/buildwarden:tools/relay-vm/init:227
+    text: 'arping''s output and errors go to /dev/null and the console line is printed regardless, so an arping that is missing from an image or fails (no packet socket, bind error) leaves ''announcing <addr> ... (gratuitous ARP x3)'' on the console (COM1 on Hyper-V) with nothing sent, and the ~60 s wait returns with no evidence why. Not reached by the images this diff builds (the research disk ran the same Alpine busybox arping); suggestion: send arping''s stderr to the console (ttyS0 on Hyper-V) instead of /dev/null.'
+    by: cloud/20261218T200624Z
+    found_at:
+      buildwarden/buildwarden: 02b92bb6ff782afbdd946098eccb497f66951c99
 marks:
   - step: build
     result: pass
