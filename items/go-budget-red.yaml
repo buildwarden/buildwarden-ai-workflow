@@ -9,3 +9,7 @@ work:
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
     branch: feat/go-budget-red
+leases:
+  - step: build
+    by: cloud/20261218T233708Z
+    until: 2026-12-19T01:41:14Z
