@@ -73,3 +73,7 @@ marks:
     by: jeff
     when: 2026-12-18T05:30:38Z
     note: 'Jeff, in the sitting: "Approved"'
+leases:
+  - step: build
+    by: cloud/20261218T052718Z
+    until: 2026-12-18T07:30:54Z
