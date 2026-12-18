@@ -26,3 +26,19 @@ carries the relay's startup times to the collector.
 - 2026-12-18: priority 2, after relay-init-announce-address; option 2 of the sitting (bounded dials,
   /healthz, one claim, timings in /v1/ready) and kind scoped: "Yes, both of these look good and we've done
   the scoping here now".
+
+## Decided without Jeff
+
+- Attempts a second apart, as Jeff's "retried every second", for a failed connect and for the health
+  check; only the health check is tried again after its connection was made, since it is idempotent.
+- A health check's answer is bounded at 2 s, so a connection accepted with nothing behind it moves on to
+  the next attempt; the tunnel's 15 s and the claim's 60 s are today's answer bounds, kept, and the claim's
+  60 s also covers the relay's ready, which the relay sends before it answers.
+- The startup times are durations on the relay's own clock, `since` its kernel's boot (vm mode) or its
+  own start (host, container): a VM's wall clock need not agree with the host's. "init ready" is the
+  relay process's start, which the init begins right after its `ready` line.
+- The ready body is a MAY (new COLLIN-38), and a collector answers 200 whatever the body: a relay that
+  predates it, the Rust relay among them, stays conformant.
+- The health answer is served while a claim is being processed too, and answers another method 405 `GET
+  or HEAD only`, as the claim endpoints answer theirs.
+- The disk collector prints the times with `--verbose` and stores them nowhere; it reads at most 4 KiB.
