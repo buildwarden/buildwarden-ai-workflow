@@ -383,3 +383,7 @@ marks:
     by: host:macos-qemu/macbook.attended-20261218T043413Z
     when: 2026-12-18T04:35:44Z
     note: all five cases as expected at driver-qemu 996557257302 (session macbook.attended-20261218T023127Z); buildwarden moved to a253df4ec2bb (AGENTS.md and docs only), its build and test rerun there, exit 0; evidence/extract-qemu/macos-qemu-996557257302.md
+leases:
+  - step: build
+    by: cloud/20261218T040245Z
+    until: 2026-12-18T06:38:43Z
