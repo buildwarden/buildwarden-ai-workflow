@@ -51,3 +51,7 @@ marks:
     by: cloud/20261218T200624Z
     when: 2026-12-18T21:17:59Z
     note: 'full pass at 02b92bb6: fix f1 (the console line and the no-address guard untested); notes f2 (the init is shared by every vm-mode relay, not hyperv''s alone), f3 (arping errors silenced)'
+leases:
+  - step: build
+    by: cloud/20261218T200624Z
+    until: 2026-12-18T23:18:28Z
