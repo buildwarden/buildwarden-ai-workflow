@@ -174,6 +174,11 @@ findings:
     found_at:
       buildwarden/buildwarden: 7f454833a867612f1290e2eb2fdade4da0915eec
       buildwarden/buildwarden-driver-qemu: a385c7e90520a4cde161bd9db0215d9b6fd52d00
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden: 7f454833a867612f1290e2eb2fdade4da0915eec
+      buildwarden/buildwarden-driver-qemu: 996557257302e84ddf84f8a1efd75afe997fa0d9
+    closed_by: cloud/20261218T002357Z
   - id: f10
     class: note
     rule: 'design (q1: the documented limits)'
