@@ -6,12 +6,12 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 | Item | Priority | State | Owed |
 |---|---|---|---|
-| go-budget-red | 1 | unknown | see Notes |
+| go-budget-red | 1 | pr-ready | merge (jeff) |
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
-| build-link-container | 3 | unknown | see Notes |
-| build-link-hyperv | 3 | working | validate/windows-hyperv (host:windows-hyperv) |
-| build-link-vz | 3 | unknown | see Notes |
+| build-link-container | 3 | needs-host | validate/linux-any (host:linux-any, leased to host:linux-any/linux-amd64-tester1.attended-20261218T213922Z) |
+| build-link-hyperv | 3 | needs-host | validate/windows-hyperv (host:windows-hyperv) |
+| build-link-vz | 3 | pr-ready | publish (cloud) |
 | prebuilt-artifacts | 3 | held |  |
 | hyperv-make-disk-refused-keeps-stamps | 4 | queued | build (cloud) |
 | workdir-in-context | 4 | held |  |
@@ -57,7 +57,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | kit-lookups-outside-warden-tree | 51 | idea |  |
 | driver-repos-bootstrap-check | 52 | idea |  |
 | hyperv-service-native-host-calls | 54 | idea |  |
-| loop-pr-ready-behind-trunk | 55 | unknown | see Notes |
 | vz-unused-linux-vm | 56 | idea |  |
 | warden-driver-failed-after-claim | 57 | idea |  |
 | podman-proxy-env-in-build | 58 | idea |  |
@@ -68,9 +67,14 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | check-purpose-lines | 65 | idea |  |
 | allow-tag-through-direct-approval | 66 | idea |  |
 | relay-claim-warden-adoption | 67 | idea |  |
-| wf-clones | 69 | unknown | see Notes |
+| wf-clones | 69 | working | build (cloud, waits for go-budget-red) |
+| relay-base-image-check-cadence | 70 | idea |  |
 
-34 items have merged (`items/done/`).
+35 items have merged (`items/done/`).
+
+## Needs Jeff, 1: only he can finish these
+
+- go-budget-red: merge: buildwarden/buildwarden-ai-workflow#30 into main
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -130,14 +134,15 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - check-purpose-lines: an idea to scope: Every scenario a validation tool checks (the build-link tools' cases and lines, and their guide entries) carries at least a one-sentence reason: what it is necessary for or what it prevents. After the componentization program completes.
 - allow-tag-through-direct-approval: an idea to scope: An agent may create a tag under Jeff's explicit approval, given as an attended action during the release
 - relay-claim-warden-adoption: an idea to scope: warden adopts relay-claim-attempt-timeout's /healthz and startup times: relaycfg's bounded dials (1 s, retried to ~120 s), the health check gating a single claim (refuse a relay without a 200 answer, keep following the proxy env), --verbose startup times, the Go relay's /healthz, then the drivers' relays; after relay-claim-attempt-timeout (Jeff, q1)
+- relay-base-image-check-cadence: an idea to scope: The container driver's relay-from-source build (container.go, FROM alpine:latest) checks the base image against Docker Hub on every build, so a build-link run makes about twenty checks and hits the anonymous pull limit (429s on linux-amd64-tester1, 2026-12-18: docker rootful cases 3 and 4, docker rootless case 4): check it at a cadence, at most once an hour (Jeff)
 
 ## Notes
 
+- the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
 - config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
 - the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
+- build-link-container: validate/linux-any: buildwarden/buildwarden-driver-container lists no native.unaffected.linux-any, so every change of its branch re-runs the host
+- build-link-container: validate/linux-any: buildwarden/buildwarden lists no native.unaffected.linux-any, so every change of its branch re-runs the host
+- the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- item go-budget-red: no clone of buildwarden/buildwarden-ai-workflow: run git clone https://github.com/buildwarden/buildwarden-ai-workflow.git .dev/checkouts/buildwarden/buildwarden-ai-workflow
-- item build-link-container: no clone of buildwarden/buildwarden-driver-container: run git clone https://github.com/buildwarden/buildwarden-driver-container.git .dev/checkouts/buildwarden/buildwarden-driver-container
-- item build-link-vz: no clone of buildwarden/buildwarden-driver-vz: run git clone https://github.com/buildwarden/buildwarden-driver-vz.git .dev/checkouts/buildwarden/buildwarden-driver-vz
-- item loop-pr-ready-behind-trunk: no clone of buildwarden/buildwarden-ai-workflow: run git clone https://github.com/buildwarden/buildwarden-ai-workflow.git .dev/checkouts/buildwarden/buildwarden-ai-workflow
-- item wf-clones: no clone of buildwarden/buildwarden-ai-workflow: run git clone https://github.com/buildwarden/buildwarden-ai-workflow.git .dev/checkouts/buildwarden/buildwarden-ai-workflow
+- the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
