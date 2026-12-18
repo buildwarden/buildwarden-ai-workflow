@@ -1,3 +1,0 @@
-item: registry-repo-in-config
-title: Add buildwarden/buildwarden-registry to the queue config.yaml (its trunk and who merges it), so the driver-registry design's items can name it as work
-priority: 68
