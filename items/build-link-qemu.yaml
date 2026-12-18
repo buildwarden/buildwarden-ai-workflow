@@ -242,3 +242,7 @@ marks:
     by: host:macos-qemu/macbook.attended-20261218T202658Z
     when: 2026-12-18T20:49:44Z
     note: 'make build-link exit 0 (432 pass, 60 relay-side, 4 n/a, 0 fail): direct cases 1-3 run and ARP passes in direct, cached, image, from-path; AGENTS.md cases 1-5 pass; evidence/build-link-qemu/macos-qemu-1790bca20772.md'
+leases:
+  - step: publish
+    by: cloud/20261218T200624Z
+    until: 2026-12-18T23:02:36Z
