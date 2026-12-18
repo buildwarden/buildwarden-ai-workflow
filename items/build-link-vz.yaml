@@ -230,6 +230,15 @@ findings:
     found_at:
       buildwarden/buildwarden: ae578bed4ad4ca3a98a0ec56bcb866386fd13c00
       buildwarden/buildwarden-driver-vz: ad17eeabb02ff30804bfcc61ea67655d09aa4759
+  - id: f12
+    class: fix
+    rule: What goes to Jeff
+    where: buildwarden/buildwarden-driver-vz:tools/build-link/platform-devices.json:27
+    text: 'Security bound (design: Security; case 2): the device line says the guest ''has no channel to the host but the NIC'', and the design''s case 2 names a socket among the channels it rules out. Jeff accepted the five platform devices in q3 while ''what each one is has not been identified'', on the reason that the line proves no such channel. macos-vz''s run at 8a4c2c0 has since identified 106b:1a0d, kept in the snapshot this delta writes, as bound by AppleVirtIOSocket: a virtio socket the virtual Mac platform brings itself (evidence/build-link-vz/macos-vz-8a4c2c059bbe.md, lines 170 and 182-188). Trigger: any macOS guest run: the line passes on a guest with a virtio socket device and prints that there is no channel but the NIC, and nothing in the branch shows that socket carries nothing a build can reach. Keeping it accepted under that wording changes the design''s security note or a security bound (What goes to Jeff, 4), so the fix is the question to Jeff: (a) keep 1a0d accepted, the design''s case 2 and Security note and the guide saying the platform brings a virtio socket and why it is no channel (for example, that the driver sets no socket listener on the host side), with what proves it; (b) the line fails on 1a0d until that is shown, so macos-vz cannot pass; or (c) the driver removes or disables the platform socket, if Virtualization.framework allows it.'
+    by: cloud/20261218T200624Z
+    found_at:
+      buildwarden/buildwarden: ae578bed4ad4ca3a98a0ec56bcb866386fd13c00
+      buildwarden/buildwarden-driver-vz: ad17eeabb02ff30804bfcc61ea67655d09aa4759
 marks:
   - step: design
     result: pass
