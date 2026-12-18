@@ -580,3 +580,7 @@ marks:
     by: cloud/20261218T193041Z
     when: 2026-12-18T19:53:36Z
     note: 'Fix round for f36 at ed42353a: the sidecar is written last, after activateBase; a download the manifest cannot record is removed; three tests that fail without it. CI 9/9 green, verified by API.; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261218T193041Z
+    until: 2026-12-18T21:53:46Z
