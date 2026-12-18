@@ -650,7 +650,10 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261218T201548Z
     when: 2026-12-18T22:17:47Z
     note: 'Round 3 at ed42353a (attended): preparation, smoke, cases 4 and 8 to 21 pass; case 8''s race fixed; service reinstalled from this head (2ef60c42); finding: a refused make-disk.sh --force leaves the disk without stamps (evidence/k3-hyperv-binary/windows-hyperv-ed42353a08fc.md)'
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: ed42353a08fc821f8ed87fdbcbf08152c5e61bc8
     by: machine:windows-desktop/windows-desktop.20261218T222503Z
-    until: 2026-12-19T00:25:45Z
+    when: 2026-12-18T22:25:55Z
+    note: merged as buildwarden/buildwarden-driver-hyperv 6aa7184682a8d40e5403c39a6c902e88b4d3ebea
