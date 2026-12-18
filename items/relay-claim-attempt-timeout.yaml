@@ -28,6 +28,26 @@ work:
     branch: feat/relay-claim-attempt-timeout
 hosts:
   - windows-hyperv
+questions:
+  - id: q1
+    text: |-
+      The design is written in full (items/relay-claim-attempt-timeout.design.md); four details are marked (asked), each written with the recommendation, and nothing else depends on them.
+      1. Should warden claim a relay whose GET /healthz answers anything but 200 (a relay that predates the check: a Hyper-V boot disk not yet rebuilt, an older relay release from the operator's relay source, the Rust relay answer 404)? The design (decision 3) goes on to the tunnel and the claim as after a 200, and says so in a --verbose line.
+      2. Should the health check, the tunnel and the claim dial the relay directly, never through the proxy the environment names? Today the claim follows HTTP_PROXY for a relay address that is not loopback (relay-claim's known divergence N31), so the claim token and the collector token go through the proxy, and a 1 s bound would bound the connect to the proxy, not the relay. The design (decision 5) dials directly and removes N31 from the spec.
+      3. Will you add after: [buildwarden/buildwarden-specs] to the item's buildwarden work entry? LOOP.md's 'A change to a seam puts its specification first' asks for it, the specs PR must merge (and be tagged) before buildwarden pins it, and the item file is yours to edit.
+      4. Is it right that warden doctor gains no check (decision 12)? doctor starts no relay, so it has none to ask; use case 2 is met by the health answer itself and relaycfg's health check, which a driver or doctor holding a waiting relay calls.
+    options:
+      - '1a (recommended): claim it, with a --verbose line ''it predates the health check (HTTP <status>)''. Costs: such a relay is not told apart from one that answers 200 until the line is read.'
+      - '1b: refuse it at once with the driver''s old-relay fix (oldRelayFix). Costs: every driver whose relay lags warden (external drivers until their pin moves, a stale Hyper-V disk, the Rust relay) stops building.'
+      - '2a (recommended): dial directly; N31 and CLAIM-17''s parenthesis go. Costs: a setup that reached its relay only through a proxy stops claiming it (the spec already forbids it).'
+      - '2b: keep following the proxy environment for the claim (and the health check). Costs: the 1 s bound is the proxy''s; the tokens keep going through the proxy; N31 stays.'
+      - '3a (recommended): yes, add the after.'
+      - '3b: no; the builder holds the order by hand.'
+      - '4a (recommended): no doctor check. Costs: none beyond the use case read as ''can ask''.'
+      - '4b: doctor gains a check. Costs: doctor would have to start a relay of its own, beyond the brief''s approach.'
+    blocks: design
+    by: cloud/20261218T223219Z
+    asked_at: 2026-12-18T22:46:27Z
 leases:
   - step: design
     by: cloud/20261218T223219Z
