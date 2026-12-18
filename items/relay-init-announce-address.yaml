@@ -76,3 +76,7 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261218T222710Z
     when: 2026-12-18T22:27:27Z
     note: '3 of 3 builds claimed 4.4-4.6 s after the relay was ready (stock init: 2 of 3 at ~62 s); relay disk built by the hyperv driver at ed42353a with the branch''s init (evidence/relay-init-announce-address/windows-hyperv-2ac25fa6c7ee.md)'
+leases:
+  - step: publish
+    by: cloud/20261218T223219Z
+    until: 2026-12-19T00:32:50Z
