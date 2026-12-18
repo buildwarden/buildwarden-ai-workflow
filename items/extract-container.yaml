@@ -137,6 +137,14 @@ marks:
     by: host:macos-finch/macbook.attended-20261217T230655Z
     when: 2026-12-18T00:18:00Z
     note: 'finch v1.19.0: cases 1-8 all as expected (shell exit 7/0 under script; SIGINT 130, SIGTERM 1, driver and warden killed leave nothing, warden clean; runtime selection and finch VM stop/start; suite exit 0 every verdict ok; pin copy the same but bug address); evidence/extract-container/macos-finch-309e415bf034.md'
+  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: ab495735e063f5aca15426ecf4fa1948baf87661
+      buildwarden/buildwarden-driver-container: 309e415bf0345008fd166f077fe73158387f6d90
+    by: cloud/20261218T002357Z
+    when: 2026-12-18T02:17:19Z
+    note: trunk (99ba30eb, extract-firecracker) merged in on Jeff's word; AGENTS.md (and for vz drivers.md) conflicts kept both drivers' frozen-copy lines; docs only
 leases:
   - step: publish
     by: cloud/20261218T002357Z
@@ -146,6 +154,3 @@ leases:
     until: 2026-12-18T02:25:46Z
     released: 2026-12-18T00:25:57Z
     why: not merged; the next run tries again
-  - step: build
-    by: cloud/20261218T002357Z
-    until: 2026-12-18T04:17:14Z
