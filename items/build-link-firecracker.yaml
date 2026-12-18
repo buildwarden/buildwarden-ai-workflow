@@ -123,6 +123,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 1e687c33be4ed07d45826759222314f80dc94d94
       buildwarden/buildwarden-driver-firecracker: 37b1a2630d4d5e97b1c7cb169a7b6063af6773c4
+  - id: f7
+    class: note
+    rule: design decision 8 (restore on interrupt)
+    where: buildwarden/buildwarden-driver-firecracker:tools/build-link/main.go:47
+    text: 'On SIGINT or SIGTERM, the handler goroutine runs restoreAll while the main goroutine keeps running the case it was in. Both change p.undo (a data race), and the main goroutine can start the next breakage or a build while the handler''s setup runs. Setup refuses while a slot is in use, and restoreAll ignores its exit code. Example: SIGTERM sent to dist/build-link alone during a case, with a build of its own in flight. The handler''s setup can be refused, and os.Exit(2) then leaves the case''s break (e.g. wfc0r off the bridge, which only setup undoes) and an orphaned warden. A timing-dependent hazard in the native tool: stop the run''s goroutine (a context or a flag checked between steps) before restoring.'
+    by: cloud/20261218T050146Z
+    found_at:
+      buildwarden/buildwarden: 1e687c33be4ed07d45826759222314f80dc94d94
+      buildwarden/buildwarden-driver-firecracker: 37b1a2630d4d5e97b1c7cb169a7b6063af6773c4
 marks:
   - step: design
     result: pass
