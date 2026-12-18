@@ -124,6 +124,11 @@ findings:
     found_at:
       buildwarden/buildwarden: a5eb0e1faa1176504befd98f5600fc3cda04b788
       buildwarden/buildwarden-driver-container: 4920c29d7e1c4f936471d97c74a8655f1608e7d4
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden: c64c6a0f92a4f41878ec42af90b1a0e4512a2b20
+      buildwarden/buildwarden-driver-container: ec7274004640e60cd7782b69b30f583169d76252
+    closed_by: cloud/20261218T141613Z
   - id: f4
     class: fix
     rule: Review
