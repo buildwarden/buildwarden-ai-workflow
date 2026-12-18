@@ -1,3 +1,5 @@
 item: relay-claim-attempt-timeout
-title: 'warden''s relay claim waits up to 60 s per attempt: an attempt sent before the relay answers holds a build about a minute (relaycfg.Claim''s http.Client Timeout 60 s; seen as 62-63 s after the relay VM started on windows-hyperv, evidence/k3-hyperv-binary/windows-hyperv-c3e22937d755.md case 1); bound the connect, not the answer, since a resent claim is refused 409 already claimed'
-priority: 63
+title: 'warden''s relay claim: a failing connect attempt lasts ~5 s on windows-hyperv before Claim retries, so even with the relay announcing itself the claim lands ~4.5 s after the relay is ready; bound the connect (1 s, retried to ~120 s) and not the answer, since a resent claim is refused 409 already claimed; a GET/HEAD health answer on :8301 as the readiness probe; and the relay''s startup timings (init ready, listening, claimed) in its first output to the collector (evidence/research/relay-claim-wait-windows-hyperv-20261218.md)'
+priority: 2
+after:
+  - relay-init-announce-address
