@@ -505,6 +505,14 @@ findings:
     by: cloud/20261218T193041Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: ed42353a08fc821f8ed87fdbcbf08152c5e61bc8
+  - id: f47
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/prepare.go:352
+    text: 'Behaviour c3e2293 already had and this delta does not cause; Jeff decides whether it becomes an item. activePrepared finds a prepared layer''s base by the manifest''s name (m.Images[p.Base]), not by the layer''s recorded base_path. When a fetch has made a base under another file name active and the command then ends without a new layer, the chain a build resolves is the new base followed by the layer prepared from the earlier one. Any prepare that fails after its fetch leaves this; ed42353 adds one more way in: image prepare --source <media under another file name> whose .sha256 cannot be written fails after the manifest already names the new base. Function unchanged since c3e2293 (git diff empty for it); the state after the sidecar failure is what TestFetchSidecarFailure asserts for the base. What Hyper-V and a build''s description do with that chain was not run.'
+    by: cloud/20261218T193041Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: ed42353a08fc821f8ed87fdbcbf08152c5e61bc8
 marks:
   - step: design
     result: pass
