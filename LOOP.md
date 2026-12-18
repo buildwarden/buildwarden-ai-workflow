@@ -402,9 +402,8 @@ and is not offered again a step it gave back.
   file and `config.yaml` from `jeff` alone.
 - **Product repositories** are clones under `.dev/checkouts/<owner>/<name>`;
   work happens in a worktree at `.scratch/<owner>/<name>/<item>`. A cloud
-  session or a sitting first clones each repository `config.yaml` lists that
-  has none (`wf clones`), so that what it reports covers every item; a native
-  machine's clones are its owner's.
+  session or sitting first clones each one `config.yaml` lists with none
+  (`wf clones`), to report every item; a native machine's are its owner's.
 - **Order** is the items' priority, then `after:`. Agents start no item past
   `limits.in_progress` in progress, a fix for a red trunk apart, and a run
   takes no more than its step cap.
