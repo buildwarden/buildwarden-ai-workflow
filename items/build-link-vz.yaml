@@ -329,6 +329,15 @@ findings:
       buildwarden/buildwarden: fc5e5e5fc954b7b86882224e8cd9dee47b53c582
       buildwarden/buildwarden-driver-vz: 11232f24bf06ac63eb178f71994552359e7bf3a0
     closed_by: cloud/20261218T224405Z
+  - id: f17
+    class: note
+    rule: The note
+    where: buildwarden/buildwarden-driver-vz:tools/build-link/judge_guest.go:195
+    text: 'The note''s ''Decided without Jeff'' line ''A VM-socket connect that ends other than by a refusal, a reset or no answer within the wait (for example "no route to host") fails case 2''s VM-socket line naming it, since it is not known to be the Mac refusing'' no longer describes the branch: since q6 (driver 11232f2) any VM socket that opens fails the line, whatever its connect does, and a refusal, a reset or no answer is kept as evidence only (judgeVsock''s VsockRefused/VsockReset/VsockTimeout/VsockConnectFailed case). The PR description carries the note, so a reader is told a rule the code no longer has. Suggested: drop the line, or reword it as superseded by q6.'
+    by: cloud/20261218T224405Z
+    found_at:
+      buildwarden/buildwarden: fc5e5e5fc954b7b86882224e8cd9dee47b53c582
+      buildwarden/buildwarden-driver-vz: 11232f24bf06ac63eb178f71994552359e7bf3a0
 marks:
   - step: design
     result: pass
