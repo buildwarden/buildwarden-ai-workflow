@@ -20,6 +20,10 @@ findings:
     by: cloud/20261218T200624Z
     found_at:
       buildwarden/buildwarden: 02b92bb6ff782afbdd946098eccb497f66951c99
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden: 2ac25fa6c7ee65aafd6259f9aa3c7b9f410259b6
+    closed_by: cloud/20261218T200624Z
   - id: f2
     class: note
     rule: brief
