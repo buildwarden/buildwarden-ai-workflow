@@ -87,3 +87,97 @@ does not declare: static relay shapes (DRV-71), relay keys (DRV-C13..), ext (DRV
 (capabilities.shell false). Lifecycle ok: probe, sequence, success, inputs, failure, stop, end of input,
 orphaned, kill, reap, diagnostics, **two at once**, clean, keep, exited, doctor. After it: no warden VM,
 no build switch. suite sha256 5d0790be... unchanged by the target's rebuild.
+
+## Case 4. A build through the unmodified pinned warden — pass
+
+Build pxudfgmu (sleeps 120 s), exit 0 SUCCEEDED. During it:
+
+    warden-relay-pxudfgmu adapters: warden-pxudfgmu ba4c9dd2-274c-4b4b-ab7f-1cb90616a346, warden-dev-nat 3f9e7635-c75f-42f8-9407-d1965b03394c
+    warden-build-pxudfgmu adapter:  warden-pxudfgmu ba4c9dd2-...; SecureBoot relay Off, build On
+    session's ensure_network --build-id pxudfgmu --network warden-dev: exit 0, build_switch_created false,
+      build_switch_id ba4c9dd2-..., nat_switch_id 3f9e7635-... (equal to each adapter's SwitchId)
+    relay.vhdx in the work directory: parent ...\k3-hyperv-binary\dist\hyperv-relay-boot.vhdx (U17)
+    seed\warden-io.exe 030457193e927182... = internal\hyperv\executor\warden-io-windows-amd64.exe
+
+`warden inspect`: exit 0, vm-disk-chain/v1 payload verified, all 7 signatures valid, all channels closed.
+The prepared layer's `prepared_by` is `warden 46525d7`: the driver that prepared it in round 1 (the store
+stays between rounds, decision 115), not this round's c3e2293. Event 10 for pxudfgmu: the build's
+ensure_network (10.077 s), the session's (8.716 s, "found: the switch"), one teardown_network (6.793 s).
+After: no switch warden-pxudfgmu; warden-dev-nat unchanged.
+
+## Case 5. The relay disk — pass
+
+Disk renamed away: doctor `Relay boot disk ... BLOCKED: not beside the driver (<dist>)` with the make-disk
+fix, exit 1; a build refused, "the relay boot disk hyperv-relay-boot.vhdx is not beside the driver", no
+VM, no switch. Stamp `WARDEN_LINK_CHANNEL=1`: refused, "holds link channel 1; this driver needs 2".
+Stamp deleted: refused, "has no link-channel stamp (<its path>)". `make-disk.sh --force` exit 0 (11.3 s)
+restored disk and stamp (=2); then `--check` exit 0 "current" (0.2 s), `--tools` exit 0 (0.2 s), `make
+relay-disk` exit 0 "relay boot disk is current" (0.2 s). (The session's first attempt at the make-disk
+steps ran inside a PowerShell function named MD, which PowerShell's `md` alias shadowed: they made empty
+directories and ran nothing; they were removed and the steps run directly, as above.)
+Recorded: the forced rebuild's disk differs byte-wise (sha256 f2a7a6d6... against 33987648... from
+preparation 3, same core and recipe): the VHDX is not reproducible bit for bit. Cases 6-8 used f2a7a6d6.
+
+## Case 6. Network configured or not — pass
+
+None configured: refused in the probe, "this host already has the NAT warden-dev-nat, and no durable
+network is configured", no event 10, Get-VMSwitch and Get-NetNat unchanged, no VM. The key in a config file
+(session.toml): build ydh7r2io SUCCEEDED. `--network nonesuch`: refused, "the durable network nonesuch has
+no NAT nonesuch-nat", fix "run warden setup --driver hyperv --network nonesuch from an elevated shell";
+the service was asked once (one event 10) and nothing was created.
+
+## Case 7. Name rule — pass
+
+`Warden_Dev` to build, doctor and setup (session, not elevated): one text from all three, "the durable
+network name "Warden_Dev" is not one the Hyper-V network service takes (1 to 32 lowercase letters, digits
+and inner hyphens; not warden-<8 characters> and not buildwarden-hyperv-service)", each exit 1; no event 10;
+switches and NATs equal before and after.
+
+## Case 8. The store and its key — FAIL
+
+Passed parts: index.json under %LOCALAPPDATA%\buildwarden\hyperv\images; `image list` the base and the
+prepared line (grace 9.0 d); `image verify` exit 0, both layers ok (hashing 10.9 GiB and 2.2 GiB, 12 s);
+cache_dir an empty scratch store: doctor `Image cache ... <scratch> ([driver.hyperv] cache_dir)`,
+`Prepared base ... none`, `image list` "No prepared images." exit 0; cache_dir "relative/store": refused,
+"is not an absolute path"; WARDEN_HYPERV_CACHE_DIR set to another folder: list and doctor unchanged
+("(default)"), the folder untouched; `image_min_grace = "11d"`: refused, "evaluation grace ends
+2026-12-27T19:40:26Z (9.0d left, less than the 11.0d minimum)", no VM, no switch;
+%LOCALAPPDATA%\warden\hyperv's listing identical before and after.
+
+**The failing part, two prepares at once.** 18:48:03 `image prepare --driver hyperv --force` (A) began a
+fresh download of the base (the force fetches again). 18:48:11, while A downloaded, a second `image
+prepare --driver hyperv` (B) did not print the two "holds this host's hyperv-prepare lock" lines: it found
+the base current, took the lock, and prepared windows-server-2025-20261218T184812Z.vhdx from the existing
+base in VM warden-prepare-20261218t184812z (exit 0, 18:51:38, sha256:70cf1744d4d5, grace ends
+2026-12-28T18:49:00Z). A finished its download at 18:51:16 and failed:
+
+    [warden] ERROR: driver "hyperv" (...\dist\warden-driver-hyperv.exe): rename ...\images\26100.1742...en-us.vhdx.part
+      ...\images\26100.1742...en-us.vhdx: Access is denied.
+      This is a bug in the driver "hyperv" ... version c3e2293
+
+Cause (read, internal/hyperv/imageprepare.go:58-75 and prepare.go:75-81): `Prepare` runs
+`FetchEvalImage` first and takes `hyperv-prepare` only inside `PrepareBase`, after the fetch. So a fetch
+holds no lock: a second prepare can take the lock and open the base as its VM's parent while the first
+replaces that file. And `downloadVerified` (evalimage.go:413-437) writes the `.sha256` sidecar before the
+rename and does not remove the `.part` when the rename fails: A left
+`images\26100.1742...en-us.vhdx.part` (11686379520 bytes) and rewrote the sidecar (here to the same value,
+2d175924..., the media being unchanged; with new media the sidecar would no longer match the base).
+
+Per the design a failed case ends the round; cases 9-20 were not run; case 21 runs.
+
+## Case 21. End state — pass, with the store's leftovers recorded
+
+Host record compared with preparation 4: equal except the service file (now 9e83d11e..., installed in
+preparation 5, which stays, decision 115) and the driver's store: index.json, layers.json and prepared\ for
+B's new layer (allowed: "whose active layer may be newer (case 8's ... prepares)"), the sidecar's write
+time, and **the `.part` left by A** (11.7 GB). No warden-prepare-* VM, no warden VM, no build switch, no
+prepare running; warden processes: WardenHyperV's warden.exe (6864) and warden-hyperv-service.exe only.
+%LOCALAPPDATA%\warden\hyperv unchanged. The `.part` is left for Jeff to decide (it is debris of the failed
+prepare, inside the driver's store).
+
+## Result
+
+**fail** at case 8: a forced prepare's download runs outside the `hyperv-prepare` lock, so a second
+prepare ran beside it and the first failed on its rename, leaving an 11.7 GB `.part`. Preparation and
+cases 1-7 pass; case 21 passes; 9-20 not run. Also recorded: the claim's 60 s per-attempt wait (case 1),
+the relay disk's non-reproducible bytes (case 5), `prepared_by` naming the preparing driver (case 4).
