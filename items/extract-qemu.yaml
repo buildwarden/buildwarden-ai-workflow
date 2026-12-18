@@ -359,7 +359,11 @@ marks:
     by: host:macos-qemu/macbook.attended-20261218T023127Z
     when: 2026-12-18T03:11:04Z
     note: all five cases as expected at 996557257302; suite passes both tiers (--guest linux); 3e run as worded (driver ends on SIGHUP) and with its group held, where clean kills the stopped run process, both QEMUs and the work dir; evidence/extract-qemu/macos-qemu-996557257302.md
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: a253df4ec2bbbcd5f2f4e956d0e7ea5cd9574f57
+      buildwarden/buildwarden-driver-qemu: 996557257302e84ddf84f8a1efd75afe997fa0d9
     by: cloud/20261218T040245Z
-    until: 2026-12-18T06:05:17Z
+    when: 2026-12-18T04:05:23Z
+    note: 'trunk (extract-container) merged in on Jeff''s word; AGENTS.md and structure.md conflicts kept firecracker, container and qemu lines; docs only; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
