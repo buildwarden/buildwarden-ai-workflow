@@ -221,3 +221,7 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-18T00:17:03Z
     note: 'f6 fixed: a unix: WARDEN_QEMU_BUILD_VNC path is made absolute like the monitor''s; TestDebugKnobPathsStayTheDrivers; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: validate/macos-qemu
+    by: host:macos-qemu/macbook.attended-20261217T230655Z
+    until: 2026-12-18T20:20:25Z
