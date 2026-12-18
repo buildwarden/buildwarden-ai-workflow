@@ -40,6 +40,8 @@ In the extracted repository, in this order: classify each configuration; fix the
 - A VM-socket connect that ends other than by a refusal, a reset or no answer within the wait (for example "no route to host") fails case 2's VM-socket line naming it, since it is not known to be the Mac refusing (q5 names refusals and failing checks, not other ends).
 - The probe reads `ioreg` three levels deep (f11), so each device's attached list is its virtio transport and the function driver above it; the snapshot's lists were written from the survey of the native run at 8a4c2c0 (each device's function driver), not copied from a run's file, which the next run's file confirms or replaces (they are listed, not judged).
 
+- 2026-12-18: program/componentization merged into feat/build-link-vz (buildwarden 0bb86367) without a claim, as Jeff chose ("Builder merges trunk"): #197 conflicted once build-link-qemu (#198) merged; the bootstrap mapping keeps the trunk's qemu rows and this item's vz row.
+
 ## Merge order
 
 1. buildwarden/buildwarden-driver-vz: the guide's "The build link" section.
