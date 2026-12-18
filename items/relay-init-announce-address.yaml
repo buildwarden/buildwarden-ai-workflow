@@ -11,6 +11,15 @@ work:
     pr: 199
 hosts:
   - windows-hyperv
+findings:
+  - id: f1
+    class: fix
+    rule: Review (completeness)
+    where: buildwarden/buildwarden:driver/relayvm/init_test.go:236
+    text: 'Two behaviours of the change have no test that fails without them: the brief''s one console line (say "announcing $addr on $NAT_IF ...", tools/relay-vm/init:228) and the note''s decision that an upstream interface with no address gets a console line and no arping (the [ -z "$addr" ] guard, init:223-226). Trigger: deleting the announcing say line, or the empty-address guard (so arping runs with an empty address, its failure discarded), leaves TestRelayInitAnnouncesUpstream and the rest of driver/relayvm passing. Fix: in TestRelayInitAnnouncesUpstream assert announce_upstream''s body has the announcing say line after the arping, and an [ -z "$addr" ] branch that says and returns before it.'
+    by: cloud/20261218T200624Z
+    found_at:
+      buildwarden/buildwarden: 02b92bb6ff782afbdd946098eccb497f66951c99
 marks:
   - step: build
     result: pass
