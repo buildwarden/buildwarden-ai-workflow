@@ -1,9 +1,12 @@
 package main
 
 import (
+	"bytes"
+	"encoding/json"
 	"flag"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -546,5 +549,96 @@ func TestOwnProfile(t *testing.T) {
 	got := p.Triggered(append([]string{"README.md", "LICENSE"}, authority...))
 	if len(got) != 1 || len(got["security"]) != len(authority) {
 		t.Fatalf("the profile's triggers for the authority paths are %v", got)
+	}
+}
+
+// TestNativeSettings: wf native -settings prints the shared settings with the
+// machine's own rules applied, and refuses a machine file that says what is
+// not so.
+func TestNativeSettings(t *testing.T) {
+	f := newFixture(t)
+	t.Chdir(f.root)
+	write(t, `{"model": "m", "permissions": {"allow": ["Bash(ls:*)"],`+
+		` "deny": ["Bash(sudo:*)", "Bash(git push*)", "WebFetch"]}}`, f.root, "native",
+		"settings.native.json")
+	type perms struct {
+		Model       string
+		Permissions struct{ Allow, Deny []string }
+	}
+	read := func() perms {
+		t.Helper()
+		var p perms
+		if err := json.Unmarshal([]byte(f.ok("native", "-machine", "mac", "-settings")), &p); err != nil {
+			t.Fatal(err)
+		}
+		return p
+	}
+	// No machine file: the shared settings, unchanged.
+	p := read()
+	if p.Model != "m" || !slices.Equal(p.Permissions.Allow, []string{"Bash(ls:*)"}) ||
+		!slices.Equal(p.Permissions.Deny, []string{"Bash(sudo:*)", "Bash(git push*)", "WebFetch"}) {
+		t.Fatalf("no machine file: %+v", p)
+	}
+
+	machine := func(text string) { write(t, text, f.root, "native", "machines", "mac.json") }
+	machine(`{"why": "a test box", "allow": ["Bash(sudo:*)", "Bash(kill:*)"],` +
+		` "lift": ["Bash(sudo:*)"], "deny": ["Bash(sudo -*)"]}`)
+	p = read()
+	if !slices.Equal(p.Permissions.Allow, []string{"Bash(ls:*)", "Bash(sudo:*)", "Bash(kill:*)"}) {
+		t.Fatalf("allow: %v", p.Permissions.Allow)
+	}
+	// The lifted rule is gone; each other Bash deny holds after sudo too.
+	if want := []string{"Bash(git push*)", "WebFetch", "Bash(sudo git push*)", "Bash(sudo -*)"}; !slices.Equal(p.Permissions.Deny, want) {
+		t.Fatalf("deny: %v, want %v", p.Permissions.Deny, want)
+	}
+
+	// Without sudo allowed, no sudo copies.
+	machine(`{"why": "w", "allow": ["Bash(kill:*)"]}`)
+	if p = read(); !slices.Equal(p.Permissions.Deny, []string{"Bash(sudo:*)", "Bash(git push*)", "WebFetch"}) {
+		t.Fatalf("deny without sudo: %v", p.Permissions.Deny)
+	}
+
+	for _, c := range []struct{ text, want string }{
+		{`{"allow": ["Bash(kill:*)"]}`, "no why"},
+		{`{"why": "w", "lift": ["Bash(curl:*)"]}`, "lift Bash(curl:*): no shared deny names it"},
+		{`{"why": "w", "allow": ["Bash(sudo:*)"]}`, "allow Bash(sudo:*): still denied; lift it"},
+		{`{"why": "w", "allows": []}`, `unknown field "allows"`},
+	} {
+		machine(c.text)
+		f.exits(1, c.want, "native", "-machine", "mac", "-settings")
+	}
+	f.exits(2, "one of them", "native", "-machine", "mac", "-settings", "-clones")
+}
+
+// TestMachineSettingsFiles: each native/machines/<machine>.json of this
+// repository applies to the shared settings, and where it allows sudo, the
+// shared denies that guard the key, the pushes and the real HOME hold after
+// sudo as well.
+func TestMachineSettingsFiles(t *testing.T) {
+	t.Chdir(filepath.Join("..", ".."))
+	files, _ := filepath.Glob(filepath.Join(nativeMachines, "*.json"))
+	if len(files) == 0 {
+		t.Fatal("no machine files")
+	}
+	for _, file := range files {
+		var out bytes.Buffer
+		machine := strings.TrimSuffix(filepath.Base(file), ".json")
+		if err := (&env{stdout: &out}).nativeSettings(machine); err != nil {
+			t.Fatal(err)
+		}
+		var p struct{ Permissions struct{ Allow, Deny []string } }
+		if err := json.Unmarshal(out.Bytes(), &p); err != nil {
+			t.Fatalf("%s: %v", machine, err)
+		}
+		if !slices.Contains(p.Permissions.Allow, sudoAll) {
+			continue
+		}
+		for _, d := range []string{"Bash(sudo git push*)", "Bash(sudo printenv:*)",
+			"Bash(sudo env)", "Bash(sudo gh api:*)", "Bash(sudo rm *$HOME*)",
+			"Bash(sudo -*)", "Bash(sudo env*)", "Bash(sudo sh*)", "Bash(sudo bash*)"} {
+			if !slices.Contains(p.Permissions.Deny, d) {
+				t.Errorf("%s allows sudo but does not deny %s", machine, d)
+			}
+		}
 	}
 }

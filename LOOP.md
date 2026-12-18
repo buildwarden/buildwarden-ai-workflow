@@ -303,7 +303,12 @@ pushed head, in a clean worktree.
   no product code. A case it could not run is neither a pass nor a fail: the
   step is given back with the reason.
 - The session changes nothing on its machine outside the loop's checkout, its
-  worktrees and the caches the product documents, and never clears those.
+  worktrees and the caches the product documents, and never clears those,
+  but what a case itself sets up there, as a driver's `setup`.
+- Its permissions are `native/settings.native.json`, the same on every
+  machine, but where `native/machines/<machine>.json` widens them for a
+  machine Jeff keeps for testing alone, as `sudo` and `kill`: there a case
+  that needs them runs.
 
 ## Review
 
@@ -438,7 +443,7 @@ it, and its review applies the **process test**:
    that only adds is a `note` finding saying so.
 
 Budgets, held by `make test`: this file 480 lines, each agent and skill file
-160, `docs/` 160 (not `docs/history/` or `docs/program/`), `wf` 6,100
+160, `docs/` 160 (not `docs/history/` or `docs/program/`), `wf` 6,250
 lines of Go outside its tests. A limit is a brake, not a target: guidance is
 never cut to fit one, and new process raises it in the same change, which
 says so.

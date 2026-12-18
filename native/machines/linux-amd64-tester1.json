@@ -1,0 +1,29 @@
+{
+  "why": "linux-amd64-tester1 runs nothing but BuildWarden's testing (Jeff, 2026-12-18): its sessions may run the cases that need root, such as firecracker's setup and root doctor, and end a build with kill. Passwordless sudo is configured on it.",
+  "allow": [
+    "Bash(sudo:*)",
+    "Bash(kill:*)"
+  ],
+  "lift": [
+    "Bash(sudo:*)"
+  ],
+  "deny": [
+    "Bash(sudo -*)",
+    "Bash(sudo env*)",
+    "Bash(sudo su*)",
+    "Bash(sudo sh*)",
+    "Bash(sudo bash*)",
+    "Bash(sudo zsh*)",
+    "Bash(sudo visudo*)",
+    "Bash(sudo passwd*)",
+    "Bash(sudo tee *sudoers*)",
+    "Bash(sudo cat *.credentials*)",
+    "Bash(sudo * .ssh*)",
+    "Bash(sudo *.ssh/*)",
+    "Bash(kill -9 1)",
+    "Bash(kill -* 1)",
+    "Bash(kill 1)",
+    "Bash(kill -1)",
+    "Bash(kill -* -1)"
+  ]
+}

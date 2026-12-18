@@ -33,6 +33,9 @@ import (
 //     repository and is clean; each profile's toolchain_check passes; each
 //     served host's native.check runs, a failure a warning (native.prepare
 //     rebuilds the asset). Nothing is cloned or installed.
+//   - -settings prints the session's Claude Code settings: the shared
+//     native/settings.native.json with the machine's own
+//     native/machines/<machine>.json, if any, applied (nativeSettings).
 func cmdNative(e *env, o *opts, _ []string) error {
 	if err := need("machine", o.machine); err != nil {
 		return err
@@ -45,15 +48,17 @@ func cmdNative(e *env, o *opts, _ []string) error {
 	if err != nil {
 		return err
 	}
-	switch fmt.Sprint(o.clones, o.prepare, o.check) {
-	case "true false false":
+	switch fmt.Sprint(o.clones, o.prepare, o.check, o.settings) {
+	case "true false false false":
 		return e.nativeClones(s, m)
-	case "false true false":
+	case "false true false false":
 		return e.nativePrepare(s, m)
-	case "false false true":
+	case "false false true false":
 		return e.nativeCheck(s, m)
+	case "false false false true":
+		return e.nativeSettings(m.Name)
 	}
-	return usagef("wf native: give -clones, -prepare or -check, one of them")
+	return usagef("wf native: give -clones, -prepare, -check or -settings, one of them")
 }
 
 // nativeClones is wf native -clones.
