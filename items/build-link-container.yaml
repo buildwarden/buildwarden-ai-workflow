@@ -188,6 +188,15 @@ findings:
     found_at:
       buildwarden/buildwarden: c64c6a0f92a4f41878ec42af90b1a0e4512a2b20
       buildwarden/buildwarden-driver-container: ec7274004640e60cd7782b69b30f583169d76252
+  - id: f10
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-driver-container:internal/container/buildlink.go:243
+    text: 'resolverRule exempts, from the rules found before isolation, any line in a table named nat (iptables-save) or ''ip nat'' (nft) that starts by matching 127.0.0.11, and structuralLine exempts every chain header and policy. In nft a table''s name is only a name, so a hook''s ''table ip nat'' can hold a base chain of any type, and nft shows docker''s DNAT as ''xt target "DNAT"'' with no destination, so a foreign DNAT of 127.0.0.11 reads the same as docker''s. I found no way through: such rules match only packets to or from 127.0.0.11, and warden''s filter OUTPUT, evaluated after nat OUTPUT, still rejects every refused destination after a DNAT. It is a looser trust than the guide''s row (''docker''s redirection of 127.0.0.11''), worth a line in the note or a narrower match (the chain names docker uses, the nat chain type).'
+    by: cloud/20261218T141613Z
+    found_at:
+      buildwarden/buildwarden: c64c6a0f92a4f41878ec42af90b1a0e4512a2b20
+      buildwarden/buildwarden-driver-container: ec7274004640e60cd7782b69b30f583169d76252
 marks:
   - step: design
     result: pass
