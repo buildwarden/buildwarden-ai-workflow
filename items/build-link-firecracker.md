@@ -20,3 +20,16 @@ that idea closes. Validating it needs a firewalld (Fedora or RHEL-family) KVM ho
 - The copy left in buildwarden is frozen and removed in a later step after the install design (the generalized K3b) (2026-12-14).
 - The Linux cases (Linux qemu, a native Linux container runtime, a firewalld KVM host) go to a dedicated cloud Linux machine Jeff is setting up, not WSL2 (2026-12-14).
 - The loop profiles of the five driver repositories land first (driver-loop-profiles), so every extraction is gated from its first build; Jeff names them in config.yaml, program/componentization first, after that item merges (2026-12-14).
+
+## Decided without Jeff
+
+- Both configurations, disk-image and direct-boot builds, are by configuration, one class: each puts the build VM's only NIC on a slot setup makes as root, reused by later builds, whose upstream TAP holds a host address; everything else on a build's paths is made per build.
+- The parts are slot interfaces, slot sysctls, slot addresses, firewalld and slot rules; every expectation comes from setup's own list, so setup and the checks cannot drift apart.
+- The per-build check runs right after acquireSlot, before staging and the relay VM, so a refusal is DRV-54's first row and fails fast; it checks only the taken slot, does not try another, and the probe checks only ip_forward, the one part that is no slot's.
+- A TAP of the taken slot already attached to a process is refused: it would be a second endpoint on the build's segment, or a holder the build cannot share.
+- doctor reports each part over every owned slot; as root it compares every rule with setupSteps', derived from the slots present, their owner and the default route; without root slot rules is skip, never sound. The FORWARD policy stays a separate host-posture line, since it is the host's routing, not the build link.
+- Setup makes each slot exactly as the parts state (removes a foreign bridge port, flushes the bridge's and the bridge TAPs' addresses, recreates a TAP another user owns), so its fix stands for every per-build refusal but firewalld's and an attached TAP's; today a slot with another user's TAPs sends that user back to a setup that changes nothing.
+- firewalld's zone is asked of firewalld itself per upstream TAP, and the fix names the TAPs one by one in a loop: today's wfc+u puts + mid-name, which no firewalld or iptables wildcard covers. The fix ends by re-running setup, since a firewalld reload can remove the slot rules.
+- The native cases are a Go program, built by make build-link and run as sudo dist/build-link: it breaks each part for real as root, one at a time, restores it, and runs builds and doctor as the sudo user; it refuses to start while a slot is in use.
+- The guide states the slots' rules itself, moved from buildwarden's Network Isolation, and stops linking there; in buildwarden, beside the mapping row, that page's firecracker heading "Topological Isolation" becomes "Isolation by Configuration" with a link to the driver's guide, since it states the class the item corrects; nothing else of the frozen copy changes.
+- The relay's upstream reaching the LAN and metadata addresses is left to relay-refuses-self-dial (out of scope); the guide says the relay records what it fetches.
