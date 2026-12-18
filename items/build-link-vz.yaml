@@ -133,6 +133,7 @@ questions:
     asked_at: 2026-12-18T22:38:56Z
     answer: 'a. Jeff, in the sitting: "Record a". f16''s fix: ENODEV on the public family (protocol 0) and EPERM on the platform''s private protocol (1) pass, as the build''s user; if either socket opens the line fails naming it, and the probe still tries the Mac (CID 2: the link''s TCP ports on the public family, ports 1 and 1024 on the private), reading EAGAIN and ECONNREFUSED as refused, as evidence; any other error fails, as q5 asks. The probe records the guest''s id. The line, the design''s decision 2, case 2 and Security note, and the guide say the platform socket carries Apple''s remoted over the private protocol, which the guest''s kernel refuses the build, and drop "over 106b:1a0d" from the connect.'
     answered_at: 2026-12-18T22:44:09Z
+    applied: 11232f24bf06ac63eb178f71994552359e7bf3a0
 findings:
   - id: f1
     class: fix
