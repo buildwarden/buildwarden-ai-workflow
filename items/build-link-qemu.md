@@ -53,6 +53,7 @@ not a Windows build.
 - Built, case 2: the host listens on two ports of every address, one only on-link targets name (any hit fails) and one only targets the relay carries upstream name (hits are relay-side). The relay's own address on a port it does not serve passes when it answers as 192.0.2.1 does, not at all, or with its own kernel's refusal; a connection accepted there fails. Build B runs in A's configuration, and B's relay and guest, reached through A's relay, must answer 502 and be in A's ledger, as B's claim port must.
 - Built: a qemu build already running when `make build-link` starts fails every case as not run (exit 1), the design's "no other QEMU build running"; the ARP sweep also covers the /30's own addresses; the guest's devices are judged as one virtio NIC, its virtio disks (none on direct boot, overlay and seed from an image), at most one entropy source and PCI bridges; IPv6 off in the guest passes, with a note.
 - Built: who holds each link end is read from `lsof -U`, the socket keyed by DEVICE on macOS and by inode (with `+E` peers) on Linux; the image case 3 lines compare SHA-256 before and after, beside `warden image verify`.
+- Built: a relative backing name is judged at the path QEMU forms (the parent's path up to its last `/`, then the name, uncleaned), resolved as the kernel does; `-h` prints the flags and exits 0, as Go's flag package did before; any other argument or flag the program does not take exits 2.
 
 ## Merge order
 
