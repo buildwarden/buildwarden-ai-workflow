@@ -30,6 +30,10 @@ In the extracted repository, in this order: classify each configuration; fix the
 - The native program follows the qemu and container programs Jeff reviewed: a case that cannot run fails, never a pass; exit 0, 1 or 2; the evidence under `dist\build-link-evidence\<UTC time>\` by default; case 1's ledger check covers the HTTPS and HTTP fetches only, since the ledger records no name lookups (Jeff's answer to build-link-firecracker q2.2).
 - The Hyper-V socket line of case 2 fails on a connection the host accepts, as vz's case 2 fails on a VM socket that opens: by construction names the channel, and the native case still shows that nothing on the validation host answers there. A refusal, a time-out or a socket family the guest cannot open passes, with the error kept as evidence.
 - `make build-link` takes the configuration from `BUILD_LINK_NETWORK` (none: the service's NAT), and its first line and the evidence name it, so that one program proves each configuration DRV-83 asks for; Jeff chose to run both in a round, swapping NATs (q2).
+- `make build-link` exits as make does: the program's own exit (0, 1 when a line fails, 2 when it cannot start) is make's "Error 1" or "Error 2" line, and make itself then exits 2; the design gave the program's codes as the target's.
+- Case 1's control plane is the probe's result posted as the artifact `result.json` through the relay: the result the program reads is the evidence that the control plane answered.
+- The round's last elevated step removes the durable network and leaves the host with no NAT: the service makes its own again at the next build, so the host's NAT is as the round found it once a build runs, not at the round's end.
+- The build VM's read-back before its start covers its COM ports as well as its integration services: a port wired to a host path refuses the start as a service that is on does.
 
 ## Merge order
 
