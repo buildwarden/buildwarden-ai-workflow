@@ -183,3 +183,7 @@ marks:
     by: host:macos-qemu/macbook.attended-20261217T230655Z
     when: 2026-12-18T00:05:35Z
     note: 'case 4: suite lifecycle[linux] fails sequence, success, stop, kill and 7 more with ''connection refused'' at the claim: under the suite''s long temp root <workdir>/vlan.sock (~124 chars) exceeds macOS''s 104-byte socket path; warden alone and the linked copy fail the same with that TMPDIR, the full suite passes with TMPDIR=/tmp/cq; cases 1, 2, 5 as expected; case 3 as expected except 3e''s run process (macOS SIGHUPs the orphaned stopped driver); evidence/extract-qemu/macos-qemu-96c5e23918bd.md'
+leases:
+  - step: build
+    by: cloud/20261216T192136Z
+    until: 2026-12-18T02:06:32Z
