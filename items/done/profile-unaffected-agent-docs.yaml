@@ -24,10 +24,14 @@ marks:
     by: cloud/20261218T050146Z
     when: 2026-12-18T05:09:09Z
     note: 'full pass at a3d97a27: diff matches the brief, entries match only the root files, nothing in the build reads them; no findings'
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: a3d97a2720839745889922fb8b0aa0526e41f89f
+    by: machine:windows-desktop/windows-desktop.20261218T051501Z
+    when: 2026-12-18T05:15:31Z
+    note: merged as buildwarden/buildwarden 250dd467887aa95eadbf1f4f975ed628e77d4b34
 leases:
   - step: publish
     by: cloud/20261218T050146Z
     until: 2026-12-18T07:12:00Z
-  - step: merge
-    by: machine:windows-desktop/windows-desktop.20261218T051501Z
-    until: 2026-12-18T07:15:23Z
