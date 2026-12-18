@@ -208,3 +208,7 @@ marks:
     by: cloud/20261218T055110Z
     when: 2026-12-18T05:56:34Z
     note: 'f1-f5 fixed with q2 applied (evidence under dist/build-link-evidence/, case 1 proves the name by the relay''s answer); driver#3 at 3e7c710a, buildwarden#196 at 1e687c33; the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261218T055110Z
+    until: 2026-12-18T07:57:51Z
