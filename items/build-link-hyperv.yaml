@@ -94,6 +94,11 @@ findings:
     found_at:
       buildwarden/buildwarden: 13f25aa78d25c8c935dc88eb1582e60df0245514
       buildwarden/buildwarden-driver-hyperv: 96b80cf2f7b3718c7020588f484b364341faa427
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden: 13f25aa78d25c8c935dc88eb1582e60df0245514
+      buildwarden/buildwarden-driver-hyperv: e4f01cfbc9b876ea1e0b03205a2fbc006f7a034d
+    closed_by: cloud/20261218T231929Z
   - id: f2
     class: note
     rule: design
