@@ -24,3 +24,7 @@ marks:
     by: cloud/20261218T050146Z
     when: 2026-12-18T05:09:09Z
     note: 'full pass at a3d97a27: diff matches the brief, entries match only the root files, nothing in the build reads them; no findings'
+leases:
+  - step: publish
+    by: cloud/20261218T050146Z
+    until: 2026-12-18T07:12:00Z
