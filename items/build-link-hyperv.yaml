@@ -38,14 +38,17 @@ triggers:
     why: 'changes the build-link boundary''s posture: build VM loses COM1 and integration services, a found build switch is refused, --image chains are checked; Hyper-V sockets and NAT occupants named in the guide, not checked'
     by: cloud/20261218T231536Z
     raised_at: 2026-12-18T23:16:22Z
+    reviewed_at: 2026-12-18T23:19:26Z
   - kind: surface
     why: run's COM1 stderr line goes; new refusal messages and fixes; the guide gains 'The build link'; make build-link with BUILD_LINK_OUT/BUILD_LINK_NETWORK and exits 0/1/2
     by: cloud/20261218T231536Z
     raised_at: 2026-12-18T23:16:22Z
+    reviewed_at: 2026-12-18T23:19:26Z
   - kind: departure
     why: brief expected classified ephemeral and durable slots with a per-build check and doctor parts; the extracted driver has no slots, both configurations are by construction (Jeff q1 1b), case 4 not applicable
     by: cloud/20261218T231536Z
     raised_at: 2026-12-18T23:16:22Z
+    reviewed_at: 2026-12-18T23:19:26Z
 questions:
   - id: q1
     text: |-
@@ -85,3 +88,8 @@ marks:
     by: cloud/20261218T231536Z
     when: 2026-12-18T23:16:22Z
     note: q1 (1b, 2a, 3a) and q2 (run both NATs) folded in; design complete
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-18T23:19:26Z
+    note: 'Jeff: Approved'
