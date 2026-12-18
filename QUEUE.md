@@ -10,7 +10,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-claim-attempt-timeout | 2 | held |  |
 | build-link-container | 3 | unknown | see Notes |
 | build-link-firecracker | 3 | unknown | see Notes |
-| build-link-hyperv | 3 | needs-jeff | design (cloud, waits for q2) |
+| build-link-hyperv | 3 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | build-link-vz | 3 | unknown | see Notes |
 | prebuilt-artifacts | 3 | held |  |
 | hyperv-make-disk-refused-keeps-stamps | 4 | queued | build (cloud) |
@@ -69,14 +69,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | check-purpose-lines | 65 | idea |  |
 | allow-tag-through-direct-approval | 66 | idea |  |
 | relay-claim-warden-adoption | 67 | idea |  |
-| registry-repo-in-config | 68 | idea |  |
 | wf-clones | 69 | unknown | see Notes |
 
 32 items have merged (`items/done/`).
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
-- build-link-hyperv: q2 (blocks design): One question; the design is complete on its recommendation, marked (asked, q2). 1. How should the native round prove the second configuration, a durable network's NAT? DRV-83 asks for cases 1 to 4 in each configuration whose class the driver states, and with your 1b both are by construction. A host has one NAT in practice: warden setup refuses a durable network beside the service's NAT, and the service will not make its own beside another. So both can run only if the round swaps them. Depends on it: decision 10, the BUILD_LINK_NETWORK variable in What a user sees and Defaults, the guide's line that both are validated natively, and the native Tests.
+- build-link-hyperv: design-review: the final design review, for security (changes the build-link boundary's posture: build VM loses COM1 and integration services, a found build switch is refused, --image chains are checked; Hyper-V sockets and NAT occupants named in the guide, not checked), surface (run's COM1 stderr line goes; new refusal messages and fixes; the guide gains 'The build link'; make build-link with BUILD_LINK_OUT/BUILD_LINK_NETWORK and exits 0/1/2), departure (brief expected classified ephemeral and durable slots with a per-build check and doctor parts; the extracted driver has no slots, both configurations are by construction (Jeff q1 1b), case 4 not applicable)
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -136,7 +135,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - check-purpose-lines: an idea to scope: Every scenario a validation tool checks (the build-link tools' cases and lines, and their guide entries) carries at least a one-sentence reason: what it is necessary for or what it prevents. After the componentization program completes.
 - allow-tag-through-direct-approval: an idea to scope: An agent may create a tag under Jeff's explicit approval, given as an attended action during the release
 - relay-claim-warden-adoption: an idea to scope: warden adopts relay-claim-attempt-timeout's /healthz and startup times: relaycfg's bounded dials (1 s, retried to ~120 s), the health check gating a single claim (refuse a relay without a 200 answer, keep following the proxy env), --verbose startup times, the Go relay's /healthz, then the drivers' relays; after relay-claim-attempt-timeout (Jeff, q1)
-- registry-repo-in-config: an idea to scope: Add buildwarden/buildwarden-registry to the queue config.yaml (its trunk and who merges it), so the driver-registry design's items can name it as work
 
 ## Notes
 
