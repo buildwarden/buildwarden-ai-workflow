@@ -238,10 +238,15 @@ marks:
     by: cloud/20261218T002357Z
     when: 2026-12-18T00:27:33Z
     note: 'delta: f6 fixed; f7 fix: absolute monitor/VNC socket paths can exceed the socket path limit or hold a comma, which QEMU refuses where the linked copy worked'
-leases:
   - step: validate/macos-qemu
+    result: pass
+    at:
+      buildwarden/buildwarden: 74f6729ddc1226e2e30b487b9c6b91c87b909482
+      buildwarden/buildwarden-driver-qemu: d0671c52af26e8eb5df8739f73dd0f638bc274fa
     by: host:macos-qemu/macbook.attended-20261217T230655Z
-    until: 2026-12-18T20:20:25Z
+    when: 2026-12-18T00:29:07Z
+    note: all five cases as expected at d0671c52af26; suite passes under its default temp root (case 4 fixed); 3e's run-process kill not settable on macOS as worded (SIGHUP to orphaned stopped group), clean removed QEMUs and work dir; evidence/extract-qemu/macos-qemu-d0671c52af26.md
+leases:
   - step: build
     by: cloud/20261218T002357Z
     until: 2026-12-18T02:28:08Z
