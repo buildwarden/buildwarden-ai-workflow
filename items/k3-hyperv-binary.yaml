@@ -481,6 +481,14 @@ findings:
     by: cloud/20261218T193041Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: ed42353a08fc821f8ed87fdbcbf08152c5e61bc8
+  - id: f44
+    class: note
+    rule: 'AGENTS principle: report or refuse; design (decision 102)'
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/evalimage.go:271
+    text: 'recordDownload ignores the errors of its three removals after an activate failure, and its error says ''the download was removed'' whatever they returned. If the file''s removal fails, the new bytes stay under a manifest entry that records the earlier file''s hash and size, which is the state f36 named, with a message that says otherwise; the refresh path would then prepare from it and record the earlier hash as the layer''s base_sha256 (prepare.go:306). Reaching it needs two failures at once (index.json cannot be saved, and the file just renamed into place cannot be deleted, for example because another process holds it open on Windows); not reproduced, Linux removes an open file. Filed as a note for that reason; f36''s own trigger, one failure, is closed. The --sha256 mismatch path has made the same unconditional statement since c3e2293 (evalimage.go:247-250). Suggested: say ''removed'' only when os.Remove returned nil or not-exist, and otherwise name the file to remove by hand.'
+    by: cloud/20261218T193041Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: ed42353a08fc821f8ed87fdbcbf08152c5e61bc8
 marks:
   - step: design
     result: pass
