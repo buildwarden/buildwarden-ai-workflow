@@ -28,9 +28,12 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/build-link-container
+    after:
+      - buildwarden/buildwarden-driver-container
 hosts:
   - macos-finch
   - container-any
+  - linux-any
 triggers:
   - kind: security
     why: 'It changes the build-link boundary (GLOBAL-06): NET_RAW dropped and no-new-privileges, no IPv6, the build-namespace and relay-egress filters, a per-build check, and remote engines refused.'
