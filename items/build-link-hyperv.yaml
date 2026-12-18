@@ -52,6 +52,7 @@ questions:
     asked_at: 2026-12-18T22:43:51Z
     answer: 1b, 2a, 3a
     answered_at: 2026-12-18T23:05:55Z
+    applied: design
 leases:
   - step: design
     by: cloud/20261218T223219Z
