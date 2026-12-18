@@ -76,10 +76,14 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261218T222710Z
     when: 2026-12-18T22:27:27Z
     note: '3 of 3 builds claimed 4.4-4.6 s after the relay was ready (stock init: 2 of 3 at ~62 s); relay disk built by the hyperv driver at ed42353a with the branch''s init (evidence/relay-init-announce-address/windows-hyperv-2ac25fa6c7ee.md)'
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: 2ac25fa6c7ee65aafd6259f9aa3c7b9f410259b6
+    by: machine:windows-desktop/windows-desktop.20261218T223503Z
+    when: 2026-12-18T22:35:40Z
+    note: merged as buildwarden/buildwarden 276730269d9f9ffbf003d226fe73eabb6a61b5b0
 leases:
   - step: publish
     by: cloud/20261218T223219Z
     until: 2026-12-19T00:32:50Z
-  - step: merge
-    by: machine:windows-desktop/windows-desktop.20261218T223503Z
-    until: 2026-12-19T00:35:33Z
