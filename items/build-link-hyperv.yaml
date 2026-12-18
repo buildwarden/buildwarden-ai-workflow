@@ -103,3 +103,7 @@ marks:
     by: cloud/20261218T231929Z
     when: 2026-12-18T23:38:12Z
     note: 'driver 96b80cf (PR 6), buildwarden 13f25aa7 (PR 200): no COM, integration services off and read back, found switch refused, --image chain check, guide, make build-link; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261218T231929Z
+    until: 2026-12-19T01:39:25Z
