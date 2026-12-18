@@ -226,10 +226,15 @@ marks:
     by: cloud/20261218T200624Z
     when: 2026-12-18T20:24:22Z
     note: 'f4 fixed at driver 1790bca: ARP answers judged by the address answered; only the relay''s address, by one MAC; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: 7910f74d437a0dc588a45d27b8d6ba53bc3bf6bd
+      buildwarden/buildwarden-driver-qemu: 1790bca20772a1179c42e5575b76e8876bad3921
     by: cloud/20261218T200624Z
-    until: 2026-12-18T22:25:39Z
+    when: 2026-12-18T20:27:12Z
+    note: 'delta pass from driver e3313cf: f4 really fixed (ARP judged by the address answered); no new findings'
+leases:
   - step: validate/macos-qemu
     by: host:macos-qemu/macbook.attended-20261218T202658Z
     until: 2026-12-19T16:27:09Z
