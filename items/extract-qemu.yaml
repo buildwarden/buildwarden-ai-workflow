@@ -297,3 +297,7 @@ marks:
     by: cloud/20261218T002357Z
     when: 2026-12-18T00:50:59Z
     note: 'q1 applied: link reverted, relative debug sockets made absolute against the driver''s directory, limits documented in docs/driver.md; f8 closed (link gone); buildwarden took the trunk (firecracker''s extraction), AGENTS.md and drivers.md conflicts kept both sides; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261218T002357Z
+    until: 2026-12-18T02:52:26Z
