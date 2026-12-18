@@ -33,6 +33,19 @@ work:
       - buildwarden/buildwarden-driver-hyperv
 hosts:
   - windows-hyperv
+triggers:
+  - kind: security
+    why: 'changes the build-link boundary''s posture: build VM loses COM1 and integration services, a found build switch is refused, --image chains are checked; Hyper-V sockets and NAT occupants named in the guide, not checked'
+    by: cloud/20261218T231536Z
+    raised_at: 2026-12-18T23:16:22Z
+  - kind: surface
+    why: run's COM1 stderr line goes; new refusal messages and fixes; the guide gains 'The build link'; make build-link with BUILD_LINK_OUT/BUILD_LINK_NETWORK and exits 0/1/2
+    by: cloud/20261218T231536Z
+    raised_at: 2026-12-18T23:16:22Z
+  - kind: departure
+    why: brief expected classified ephemeral and durable slots with a per-build check and doctor parts; the extracted driver has no slots, both configurations are by construction (Jeff q1 1b), case 4 not applicable
+    by: cloud/20261218T231536Z
+    raised_at: 2026-12-18T23:16:22Z
 questions:
   - id: q1
     text: |-
@@ -66,17 +79,9 @@ questions:
     answer: '1a: run both, swapping NATs (make build-link on the service''s NAT, then Jeff elevated swaps to a durable buildlink NAT, reruns with BUILD_LINK_NETWORK=buildlink, and restores)'
     answered_at: 2026-12-18T23:15:31Z
     applied: design
-leases:
+marks:
   - step: design
-    by: cloud/20261218T223219Z
-    until: 2026-12-19T00:34:41Z
-    released: 2026-12-18T22:44:43Z
-    why: waiting on q1
-  - step: design
-    by: cloud/20261218T230958Z
-    until: 2026-12-19T01:10:03Z
-    released: 2026-12-18T23:14:30Z
-    why: waiting on q2
-  - step: design
+    result: pass
     by: cloud/20261218T231536Z
-    until: 2026-12-19T01:15:40Z
+    when: 2026-12-18T23:16:22Z
+    note: q1 (1b, 2a, 3a) and q2 (run both NATs) folded in; design complete
