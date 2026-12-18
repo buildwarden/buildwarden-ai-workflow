@@ -15,3 +15,13 @@ In the extracted repository, in this order: classify each configuration; fix the
 - The copy left in buildwarden is frozen and removed in a later step after the install design (the generalized K3b) (2026-12-14).
 - The Linux cases (Linux qemu, a native Linux container runtime, a firewalld KVM host) go to a dedicated cloud Linux machine Jeff is setting up, not WSL2 (2026-12-14).
 - The loop profiles of the five driver repositories land first (driver-loop-profiles), so every extraction is gated from its first build; Jeff names them in config.yaml, program/componentization first, after that item merges (2026-12-14).
+
+## Decided without Jeff
+
+- Every configuration is by construction, one class for all: each build makes and removes its socket pair, its relay copy and its disk and NVRAM clones; the VM has one device to the network, that NIC, and no shared directory, NAT or other device; no setting changes it, and the driver has no shell mode.
+- With no part made by the host or the operator, there is no per-build check of one and no doctor part (DRV-82 asks them of a by-configuration configuration), doctor needs no privilege, and DRV-83's case 4 does not apply: use cases 2 and 3 and the approach's third step hold with nothing to refuse or report, and the guide says so. The existing probe and doctor checks stay as they are.
+- The one driver-side hole: neither end of the socket pair is close-on-exec, so codesign, a go build of the relay and the relay itself inherit both; the ends become close-on-exec and, once the relay has started, the relay alone holds its end and the driver, for Virtualization.framework, the build's.
+- What the build asks of the VM constructor (the clones, the platform files, the build's end, no shared directory, no NAT) is pinned by a test, since the class rests on it and image prepare shares the constructor with NAT.
+- The host-mode relay's reach of the Mac's addresses outside GUEST-46's list (a global IPv6, a CGNAT or public IPv4) is relay-side, out of the brief's scope: the guide names it as the relay's limit, and case 2 reports each such address as relay-side, neither pass nor fail, so the item's validation does not fail on what only the relay can fix.
+- The native program listens on every address of the Mac, so that what reaches the host is seen there; on the link each target must answer exactly as an address that exists nowhere does, since the relay's netstack takes every TCP connection whatever its destination.
+- The native program needs no root, runs case 2 with two builds at once (macOS's limit) on two /30s, reports a case it cannot run as not run with exit 2, and prints case 4 as not applicable.
