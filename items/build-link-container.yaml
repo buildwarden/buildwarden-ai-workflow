@@ -232,7 +232,11 @@ marks:
     by: cloud/20261218T141613Z
     when: 2026-12-18T14:38:45Z
     note: 'f1-f4 fixed, q2 applied (exit 3 when a case was not run; make build-link runs dist/build-link-cases); Windows CRLF testdata fixed; driver#3 at ec72740, buildwarden#195 at c64c6a0f; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden: c64c6a0f92a4f41878ec42af90b1a0e4512a2b20
+      buildwarden/buildwarden-driver-container: ec7274004640e60cd7782b69b30f583169d76252
     by: cloud/20261218T141613Z
-    until: 2026-12-18T16:40:55Z
+    when: 2026-12-18T14:54:27Z
+    note: 'delta pass: f1, f2, f4 fixed; f3''s exit 3 lives in dist/build-link-cases, make build-link exits 2 (f8, for Jeff); f2''s fix refuses podman-remote with no connection (f9); note f10'
