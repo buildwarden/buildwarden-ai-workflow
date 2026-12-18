@@ -52,3 +52,7 @@ marks:
     by: jeff
     when: 2026-12-18T23:37:06Z
     note: 'Jeff: approved (thread, 2026-12-18)'
+leases:
+  - step: build
+    by: cloud/20261218T233708Z
+    until: 2026-12-19T01:37:36Z
