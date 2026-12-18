@@ -24,6 +24,10 @@ findings:
     by: cloud/20261218T231409Z
     found_at:
       buildwarden/buildwarden-ai-workflow: 925080639634aeb3025ff0426e06b6317cca7761
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden-ai-workflow: a9d5b9cb8942790c6b86343ac828e7469511a2f3
+    closed_by: cloud/20261218T233708Z
   - id: f2
     class: note
     rule: 'Review: security'
