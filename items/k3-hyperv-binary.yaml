@@ -421,6 +421,14 @@ findings:
     by: cloud/20261218T193041Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: dfe382c6da52217f975c0718d320e63d32f6656a
+  - id: f37
+    class: note
+    rule: 'Review: consolidation, completeness'
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/imageprepare.go:88
+    text: 'Decision 102 as the fix words it has two parts with no test that fails without them. (1) ''holds it through ... the prepare'': releasing the lock right before s.PrepareBase (held for the fetch only) passes the whole suite (mutation run). TestPrepareBaseExclusive, which held this at c3e2293 against production code, now calls prepareBase, a helper defined in prepare_test.go that takes the lock itself, so it tests the helper; TestPrepareFetchesUnderTheLock contends the lock only during the first prepare''s download. The reason decision 102 gives for the lock (a prepare starts by removing every warden-prepare-* VM) is the part left unpinned. (2) ''before it reads the store'': taking the lock after s.status() and before the fetch also passes (mutation run). No trigger in this diff: the code as built holds the lock from line 61 to the return. The helper''s comment ''as image prepare runs it after its fetch'' no longer describes Prepare. Suggested: a test where the second Prepare starts while the first is inside its prepare VM step, and have TestPrepareBaseExclusive call Driver.Prepare.'
+    by: cloud/20261218T193041Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: dfe382c6da52217f975c0718d320e63d32f6656a
 marks:
   - step: design
     result: pass
