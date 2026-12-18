@@ -74,6 +74,15 @@ findings:
     found_at:
       buildwarden/buildwarden: bfde57bcc0026ed14ee533f67143ba50d95e1f3c
       buildwarden/buildwarden-driver-vz: dddbb29ecd1dd2c7164912c02ad1cba420146984
+  - id: f2
+    class: fix
+    rule: What goes to Jeff
+    where: buildwarden/buildwarden-driver-vz:tools/build-link/judge.go:287
+    text: 'Case 1''s ledger check does not carry the design, and the narrowing is in no line of the note. The design''s case 1: ''warden inspect verifies its ledger, which records each exchange'' (the HTTPS fetch, the HTTP fetch, the name, the control plane). judgeRelay only checks that the inspect JSON contains ''example.com'' somewhere. Trigger: a relay that records the HTTPS fetch but not the HTTP one (or the reverse) passes the line ''the ledger verifies and records the exchanges'', since both fetch example.com; the name lookup and the control plane''s /health are not checked against the ledger at all, and build-ledger v1 has no record for a name lookup (see relay-dns-not-in-ledger), so ''each exchange'' cannot be met as written. Changing what a native case expects is Jeff''s (rule 6): ask him, as build-link-firecracker''s q2.2 did (he chose there: the ledger records the HTTPS fetch and the HTTP fetch each as its own complete channel; the name is proved by the relay''s answer alone). Whatever he answers, judge each recorded exchange by its own record (scheme or channel, not a substring shared by two), with a judge_test case per exchange that fails when it is missing.'
+    by: cloud/20261218T052718Z
+    found_at:
+      buildwarden/buildwarden: bfde57bcc0026ed14ee533f67143ba50d95e1f3c
+      buildwarden/buildwarden-driver-vz: dddbb29ecd1dd2c7164912c02ad1cba420146984
 marks:
   - step: design
     result: pass
