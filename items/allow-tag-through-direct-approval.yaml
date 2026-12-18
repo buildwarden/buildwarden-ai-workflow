@@ -1,0 +1,3 @@
+item: allow-tag-through-direct-approval
+title: An agent may create a tag under Jeff's explicit approval, given as an attended action during the release
+priority: 66
