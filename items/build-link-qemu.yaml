@@ -84,6 +84,16 @@ questions:
     answer: '1a, 2a, 3a. Jeff, in the sitting: "Take the recommendations. If necessary, we should record that the intent is that the argument to ''FROM'' should be equivalent to what a user would pass via --image or in the config file to minimize behavioral differences and expectations from users." So the intent, to record: a host-path FROM argument means exactly what the same path passed as --image (or as the image in the config file) means: the same resolution, the same chain checks and refusals, the same behaviour, so a user expects nothing different from one or the other.'
     answered_at: 2026-12-18T17:30:31Z
     applied: design
+findings:
+  - id: f1
+    class: fix
+    rule: GLOBAL-06; design decision 5 (the chain check)
+    where: buildwarden/buildwarden-driver-qemu:internal/qemu/image.go:253
+    text: 'judgeFile builds a relative backing element''s path with filepath.Join(filepath.Dir(e.path), name), which cleans it lexically, while QEMU combines the parent''s directory and the name without cleaning (path_combine) and the kernel resolves ''..'' after symbolic links. Trigger: an image (from --image, or from a host-path FROM whose file and siblings the Containerfile''s author ships in the build context) whose qcow2 header names the backing file ''lnk/../evil.qcow2'', -F qcow2, where lnk is a symlink to a directory sub/deeper beside it. The judge cleans this to <dir>/evil.qcow2 and reads a harmless decoy there; QEMU (qemu-img create of the overlay, then the build QEMU) opens <dir>/sub/evil.qcow2, which can have an nbd:/http:/json: backing, an external data file, or be raw over another qemu build''s work-directory file. So the chain check is bypassed and the build can open a network endpoint or another build''s disk, which decision 5 and the guide say cannot happen (checked here: filepath.Join plus EvalSymlinks resolves to the decoy, while the kernel opens the other file). Suggested fix: keep the uncleaned path, as QEMU forms it (filepath.Dir(e.path) + string(filepath.Separator) + name), and judge that; filepath.EvalSymlinks then resolves ''..'' physically, as the kernel does. Add a refusal test for a backing name that goes through a symlinked directory and ''..'' to a file the judge would otherwise skip (for example one with an nbd: backing, beside a sound decoy).'
+    by: cloud/20261218T173033Z
+    found_at:
+      buildwarden/buildwarden: 7910f74d437a0dc588a45d27b8d6ba53bc3bf6bd
+      buildwarden/buildwarden-driver-qemu: a49050ecb6564e14c94b7e8ba50f54d42a2cbf84
 marks:
   - step: design
     result: pass
