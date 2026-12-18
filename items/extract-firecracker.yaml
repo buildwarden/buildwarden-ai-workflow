@@ -205,15 +205,11 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-17T22:39:37Z
     note: 'delta: kit pin moved to 3f4b578e (DRV-85 token), q2 applied in AGENTS.md case 5; GUEST-57 still allows the claim on 8301'
-leases:
   - step: validate/linux-kvm
-    by: host:linux-kvm/linux-amd64-tester1.20261217T230004Z
-    until: 2026-12-18T19:02:07Z
-    released: 2026-12-18T00:06:34Z
+    result: pass
     at:
       buildwarden/buildwarden: 37d95d838689fc3fc83f12feaadda1a4d4771b8d
       buildwarden/buildwarden-driver-firecracker: 49ca61b6db93342786852caabbd781c6a2d49d55
-    why: 'unattended session cannot run sudo (case 1: setup --slots 2, root doctor) or kill (case 3: six of seven ends); the rest ran as expected at 49ca61b6db93, the suite passing both tiers only with --base-image ubuntu:24.04 --exit-script (reboot -f); needs an attended session or those permissions; evidence/extract-firecracker/linux-kvm-49ca61b6db93.md'
-  - step: validate/linux-kvm
     by: host:linux-kvm/linux-amd64-tester1.attended-20261218T002002Z
-    until: 2026-12-18T20:20:37Z
+    when: 2026-12-18T00:27:57Z
+    note: 'attended: every case ran at 49ca61b6db93; case 1 setup and root doctor ok; case 3 all seven ends as designed, the kill -STOP end run under a subreaper because an orphaned process group gets the kernel''s SIGHUP (driver-sighup-skips-teardown); case 4 passes with --base-image ubuntu:24.04 --exit-script (reboot -f), flags recorded; case 5 differs only as listed; evidence/extract-firecracker/linux-kvm-49ca61b6db93.md'
