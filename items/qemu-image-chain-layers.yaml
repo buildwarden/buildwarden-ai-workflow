@@ -1,0 +1,3 @@
+item: qemu-image-chain-layers
+title: A qemu build from an --image or a host-path FROM describes in its environment (vm-disk-chain) only the image's top file, not its backing chain, so the ledger does not cover the backing files' content
+priority: 61
