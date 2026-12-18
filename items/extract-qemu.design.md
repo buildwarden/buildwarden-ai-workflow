@@ -274,7 +274,11 @@ linked driver. The differences:
 Unchanged: every flag and config key, the environment variables `WARDEN_QEMU_BUILD_VNC`
 and `WARDEN_QEMU_BUILD_MONITOR`, exit codes, the lines of setup, doctor, image prepare,
 image list and image verify, the build's output and ledger, and every command with a
-`warden` that finds no driver binary.
+`warden` that finds no driver binary. One documented difference (Jeff's answer to q1):
+a relative socket path in either debug variable reaches QEMU, which now runs in the
+work directory, made absolute against the driver's working directory, so it must fit a
+unix socket path (104 bytes on macOS, 108 on Linux) and hold no comma; `docs/driver.md`
+states both, and QEMU's own error reports a path that does not fit.
 
 ## Defaults and fallbacks
 

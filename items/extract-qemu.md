@@ -16,6 +16,7 @@ Convert and move in one step, onto the driver repository's program/componentizat
 - The Linux cases (Linux qemu, a native Linux container runtime, a firewalld KVM host) go to a dedicated cloud Linux machine Jeff is setting up, not WSL2 (2026-12-14).
 - The loop profiles of the five driver repositories land first (driver-loop-profiles), so every extraction is gated from its first build; Jeff names them in config.yaml, program/componentization first, after that item merges (2026-12-14).
 - buildwarden's work entry is after buildwarden/buildwarden-driver-qemu, so the driver's PR merges first; added to all five extract items (extract-container's q1, 2026-12-16).
+- A relative `WARDEN_QEMU_BUILD_MONITOR` or `unix:` `WARDEN_QEMU_BUILD_VNC` path is made absolute against the driver's working directory, with no link in the work directory; `docs/driver.md` documents both variables and the absolute path's limits (a unix socket path's length, 104 bytes on macOS and 108 on Linux; no comma), which QEMU's own error reports: a documented difference for these debug-only settings (q1, 2026-12-18, after review f7 and f8).
 
 ## Decided without Jeff
 
@@ -38,7 +39,6 @@ Convert and move in one step, onto the driver repository's program/componentizat
 - `docs/driver.md` also gains "Cleaning up": what `warden clean --driver qemu` now reaps and its lines, which the book never had to say.
 - On a system the driver does not look processes up on (Windows), `run` saves the state file with `tmp_root` and no `run`, so builds run as with the linked copy; reap of such a build is exit 1 at the QEMU listing, decision 8's error (review f1).
 - Both QEMUs run in the work directory and name `vlan.sock` relative to it, each with its pid file there (`relay.pid`, `build.pid`): under the suite's long temporary root the absolute socket path passed macOS's 104-byte limit and no build reached the relay (macos-qemu at 96c5e23; the linked copy has the same defect and stays frozen). The pid file keeps the work directory in each command line from its start, a direct-boot build VM's included, so reap finds both QEMUs as decision 8 says.
-- A relative socket path in `WARDEN_QEMU_BUILD_VNC` (`unix:`) or `WARDEN_QEMU_BUILD_MONITOR` stays the driver's working directory's, as when QEMU ran there, and reaches QEMU, which now runs in the work directory, as `vnc/<file>` or `monitor/<file>` through a link there to its directory: an absolute path would pass the socket path's limit from a deep directory, or split at a comma in it (review f7). An absolute path reaches QEMU as given. Where the driver cannot make a link (Windows without the right to make symbolic links), a relative path stops the build with an error that says to give the path absolute.
 
 ## Merge order
 
