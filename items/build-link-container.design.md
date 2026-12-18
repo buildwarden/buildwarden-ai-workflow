@@ -178,9 +178,10 @@ the guide's new section (Jeff, q1.4).
 - The guide's "Choosing the runtime": `DOCKER_CONTEXT` and `CONTAINER_HOST` select a
   local context or connection; a remote daemon is refused. The new section of decision 12.
 - In the repository: `make build-link [RUNTIME=<finch|docker|podman>]
-  [BUILD_LINK_OUT=<dir>]`: one line per case, `<case id> <what> : pass|fail`, the
-  evidence under `BUILD_LINK_OUT` (default `dist/build-link/<UTC time>/`), exit 0 when
-  every case passes, 1 otherwise.
+  [BUILD_LINK_OUT=<dir>]`: one line per case, `<case id> <what> : pass|fail|not run
+  (<why>)`, the evidence under `BUILD_LINK_OUT` (default `dist/build-link/<UTC time>/`),
+  exit 0 when every case passes, 1 when any case fails, 3 when no case fails but some
+  were not run, which is not a pass (Jeff, q2).
 
 ## Defaults and fallbacks
 

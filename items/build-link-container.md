@@ -19,6 +19,7 @@ In the extracted repository, in this order: classify each configuration; fix the
 - linux-any (linux-amd64-tester1) validates the Linux runtimes: docker and podman, rootful and rootless (q1.2, 2026-12-18).
 - container-any runs finch on macbook and podman machine on windows-desktop (q1.3, 2026-12-18).
 - buildwarden's entry is after the driver repository's (q1.4, 2026-12-18).
+- `make build-link` exits 0 when every case passes, 1 when any case fails, 3 when no case fails but some were not run; the lines keep "not run (<why>)" (q2, 2026-12-18).
 
 ## Decided without Jeff
 
@@ -43,6 +44,7 @@ In the extracted repository, in this order: classify each configuration; fix the
 - Build: case 2's "every address of the host the runtime shows" is the machine's IPv4 addresses and the gateway of each of the runtime's networks; the fault for docker's resolver rules adds a DNAT rule where the runtime has none, and the NET_RAW fault adds `--cap-add NET_RAW` (podman's defaults lack it).
 - Build: the design has the relay's refused addresses dropped; the build rejects them, so the relay answers a build's request for one at once with 502, as a host-mode relay does, instead of hanging until its dial times out.
 - Build: doctor checks a named runtime's engine before asking its version, so a remote engine that does not answer is refused as remote, not reported as a runtime that is not running.
+- Build: make cannot exit 3 (it exits 2 on any failed recipe), so the exit codes of q2 are the program's, `dist/build-link-cases`, which `make build-link` builds and runs instead of `go run` (which turns every failure into 1); make's `Error <code>` line names the code, and the guide says so. The program exits 2 when it cannot start.
 
 ## Merge order
 
