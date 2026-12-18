@@ -152,3 +152,7 @@ marks:
     by: cloud/20261218T231929Z
     when: 2026-12-18T23:47:35Z
     note: 'f1 fixed at driver e4f01cf (link tries aim at the listeners'' port); buildwarden 45b1b25 merged the trunk; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261218T231929Z
+    until: 2026-12-19T01:47:54Z
