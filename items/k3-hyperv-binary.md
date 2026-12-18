@@ -543,8 +543,24 @@ Build, the pin moves to v0.7.0-dev.7 (q2):
 - The design named the prepare lock and its message but not where the
   command takes it; the code took it after the fetch. It is now taken
   before the store is read and held to the end (decision 102 says so now).
-  A sidecar that cannot be written after the base is in place is removed
-  and the command fails; the base stays.
+  After a download, by what fails (ed42353; decision 102 names only the
+  sidecar's order, which holds):
+  - the rename into place: the `.part` is removed; the base, its sidecar,
+    the manifest and the layer cache are as before.
+  - recording it (the manifest cannot be read or saved): the downloaded
+    file, the sidecar under its name and its layer-cache entry are removed.
+    Under an unchanged file name the manifest then names a base file that
+    is absent, not one holding other bytes; the earlier bytes were already
+    replaced by the rename. The next fetch downloads again. The design did
+    not say what this leaves; removal is what a `--sha256` mismatch already
+    does.
+  - the sidecar, now written last: the new base is in place and the
+    manifest and layer cache record its hash, size and ETag; the sidecar is
+    removed if it can be (one that cannot be removed keeps what it held);
+    the fetch returns the error. With `--source`, `--force`, `--sha256` or
+    no base the command fails; on a refresh it prints the warning and
+    prepares from the base, which is the recorded one. Nothing reads the
+    sidecar.
 
 ## The native round after the prepare-lock fix
 
@@ -555,7 +571,10 @@ the `hyperv-prepare` lock. The fix is dfe382c. For the next round:
   `docs/driver.md`, `internal/hyperv/evalimage.go`, `imageprepare.go`,
   `prepare.go`, `reap.go` (two comments), `prepare_test.go` and the new
   `preparelock_test.go`.
-- No service reinstall. Decision 116 forces one when the diff from the head
+- The round is attended: cases 15, 18, 19 and 20 need Jeff, and an
+  unattended round cannot run them, so cannot record the pass.
+- No service reinstall in the preparation (case 20 has Jeff uninstall and
+  install the service inside the round). Decision 116 forces one when the diff from the head
   installed (c3e2293, sha256 9e83d11e) names anything under
   `internal/service/`, `cmd/warden-hyperv-service/`, `go.mod`, `go.sum` or
   the `Makefile`; it names none. Preparation step 5 is the hash check and
@@ -576,8 +595,16 @@ the `hyperv-prepare` lock. The fix is dfe382c. For the next round:
   the two lines, exits 0, downloads nothing and creates no VM; the first
   finishes and its layer becomes active.
 - The store holds a leftover of round 2's failed prepare:
-  `images\26100.1742...en-us.vhdx.part` (11686379520 bytes). No command of
-  the driver removes it; it is Jeff's to remove before the round.
+  `images\26100.1742...en-us.vhdx.part` (11686379520 bytes). While the
+  media keeps that file name, the next download creates the `.part` anew
+  over it (`os.Create` in `downloadVerified`), then renames it into place,
+  or removes it if the download fails: case 8's forced prepare consumes
+  it. Under another file name no driver command touches it. Removing it
+  before the round is harmless and not needed.
+- Since ed42353 the diff from c3e2293 also names `evalimage.go`,
+  `preparelock_test.go` and `docs/driver.md` again and none of decision
+  116's paths. Cases 1 to 3 and 5 to 7 stand on the round at c3e2293
+  (decision 121: only reachable cases rerun).
 
 ## Not built yet
 
