@@ -1,6 +1,6 @@
 # Written by native/native-tick.sh (merge). One line of reason, no logs.
 machine: windows-desktop
-last_run: 2026-12-18T22:40:02Z
+last_run: 2026-12-18T22:45:02Z
 outcome: waiting
-reason: "waiting: build-link-firecracker waits for CI on buildwarden/buildwarden#196"
+reason: "waiting: a merge was offered and not made; not merged: build-link-firecracker (wf: GitHub does not report buildwarden/buildwarden#196 mergeable, or has not worked it out yet: run wf merge again, or lo"
 since: 2026-12-18T22:40:02Z
