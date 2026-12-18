@@ -158,3 +158,6 @@ leases:
     until: 2026-12-18T02:36:10Z
     released: 2026-12-18T00:36:20Z
     why: not merged; the next run tries again
+  - step: build
+    by: cloud/20261218T002357Z
+    until: 2026-12-18T04:18:21Z
