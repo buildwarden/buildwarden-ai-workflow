@@ -351,3 +351,7 @@ marks:
     by: cloud/20261218T002357Z
     when: 2026-12-18T02:21:37Z
     note: 'delta: docs only; f9 fixed (refusal shows only with -v, else the build waits to --timeout), f10 carried (103/107 bytes); q2 carried'
+leases:
+  - step: validate/macos-qemu
+    by: host:macos-qemu/macbook.attended-20261218T023127Z
+    until: 2026-12-18T22:32:38Z
