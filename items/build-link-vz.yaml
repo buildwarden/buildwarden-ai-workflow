@@ -64,6 +64,16 @@ questions:
     answer: 'Jeff, in the sitting: "Yes, after (Recommended)": buildwarden after the driver repository; the item yaml carries it.'
     answered_at: 2026-12-18T05:27:13Z
     applied: design
+findings:
+  - id: f1
+    class: fix
+    rule: What goes to Jeff
+    where: buildwarden/buildwarden-driver-vz:tools/build-link/main.go:88
+    text: 'The default evidence directory cannot exist beside the binary. Trigger: make build-link with no BUILD_LINK_OUT (AGENTS.md''s macos-vz case 7, as written): the Makefile writes the file dist/build-link, then runs it with no -out, so start() calls MkdirAll(dist/build-link/<UTC time>), which fails with ''not a directory'', and the run exits 2 before any case, on every Mac. The design (decision 8, ''What a user sees'', ''Defaults and fallbacks'') names both the binary dist/build-link and the default dist/build-link/<UTC time>/, so either fix changes a documented default or path: the fix is the question to Jeff (as build-link-firecracker''s q2.1, which he answered ''evidence dir'' there): (a) the default evidence goes under another directory, e.g. dist/build-link-evidence/<UTC time>/, with -out''s help, the guide, the Makefile comment and the design saying so; or (b) the binary is renamed. Add a test that the default evidence directory can be made beside a built dist/build-link (the default''s computation can move out of the darwin-only file).'
+    by: cloud/20261218T052718Z
+    found_at:
+      buildwarden/buildwarden: bfde57bcc0026ed14ee533f67143ba50d95e1f3c
+      buildwarden/buildwarden-driver-vz: dddbb29ecd1dd2c7164912c02ad1cba420146984
 marks:
   - step: design
     result: pass
