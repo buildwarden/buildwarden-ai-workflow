@@ -636,7 +636,10 @@ marks:
     by: cloud/20261218T193041Z
     when: 2026-12-18T19:53:36Z
     note: 'Fix round for f36 at ed42353a: the sidecar is written last, after activateBase; a download the manifest cannot record is removed; three tests that fail without it. CI 9/9 green, verified by API.; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: ed42353a08fc821f8ed87fdbcbf08152c5e61bc8
     by: cloud/20261218T193041Z
-    until: 2026-12-18T21:53:46Z
+    when: 2026-12-18T20:07:08Z
+    note: 'Delta from dfe382c6 at ed42353a by one read-only examiner and the loop reviewer: the f36 closure holds; notes f41-f47 filed, none a fix. Ran make test, both lints, three temporary tests and three mutations in a copy; nothing ran on Windows or Hyper-V.'
