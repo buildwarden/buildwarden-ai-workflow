@@ -208,3 +208,7 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-18T00:14:55Z
     note: 'delta: socket fix sound; f6 fix: WARDEN_QEMU_BUILD_VNC unix: path now resolves in the work dir, not warden''s directory (make absolute like the monitor''s, test both)'
+leases:
+  - step: build
+    by: cloud/20261216T192136Z
+    until: 2026-12-18T02:15:30Z
