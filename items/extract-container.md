@@ -37,6 +37,7 @@ Convert and move in one step, onto the driver repository's program/componentizat
 - The moved code's comments that name buildwarden's paths (specs/driver-contract/v1.md, docs/development/bootstrap.md) are unchanged; the driver repository's AGENTS.md says they are buildwarden's, so the moved files differ from the pin only as decision 4 says.
 - The driver's guide adds "Building from source" (the make targets, the dev build's source tree and its error) and "Reporting a defect" (bug_url), and its pseudocode the dev build's source tree: the user-visible and flow changes of decisions 5 and 6 need their reference text (UX-01, FLOW-15).
 - The driver repository's history keeps the move apart: the first commit is the files as they are at the pin, with only the command's import changed, so the review's diff against the pin is the later commits.
+- After the driver's PR merged, buildwarden's program/componentization (extract-firecracker, #189) was merged into feat/extract-container, on Jeff's word (2026-12-18) and without a claim, since wf owes no build for a PR behind its trunk (the idea loop-pr-ready-behind-trunk): the conflict in AGENTS.md keeps both frozen-copy lines, the trunk's firecracker line first and the container line after it, and the book's pointers merged without conflict.
 
 ## Merge order
 
