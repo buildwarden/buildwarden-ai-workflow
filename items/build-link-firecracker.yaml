@@ -200,12 +200,11 @@ marks:
     by: cloud/20261218T050146Z
     when: 2026-12-18T05:40:25Z
     note: 'full pass: five fix findings f1-f5 (evidence dir under the binary''s path; firewall-cmd failures read as refusal; unreadable TAP carrier read as not held; no final root doctor and restore exit ignored; ledger check too loose), notes f6-f7'
-leases:
   - step: build
-    by: cloud/20261218T050146Z
-    until: 2026-12-18T07:40:47Z
-    released: 2026-12-18T05:48:00Z
-    why: waiting on q2
-  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 1e687c33be4ed07d45826759222314f80dc94d94
+      buildwarden/buildwarden-driver-firecracker: 3e7c710a5adcb816e61e12b75021ceb8a487acd4
     by: cloud/20261218T055110Z
-    until: 2026-12-18T07:51:32Z
+    when: 2026-12-18T05:56:34Z
+    note: 'f1-f5 fixed with q2 applied (evidence under dist/build-link-evidence/, case 1 proves the name by the relay''s answer); driver#3 at 3e7c710a, buildwarden#196 at 1e687c33; the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
