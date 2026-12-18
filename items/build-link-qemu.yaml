@@ -35,14 +35,17 @@ triggers:
     why: vlan.sock becomes an inherited socket pair; --image and host-path FROM chains judged before opening; VNC, monitor knobs and a Windows host refused
     by: cloud/20261218T173033Z
     raised_at: 2026-12-18T17:33:42Z
+    reviewed_at: 2026-12-18T17:48:45Z
   - kind: surface
     why: new fixable refusals; guide gains The build link and changes Watching a build VM, Cloud Images, How it works; make build-link with exit codes 0/1/2
     by: cloud/20261218T173033Z
     raised_at: 2026-12-18T17:33:42Z
+    reviewed_at: 2026-12-18T17:48:45Z
   - kind: departure
     why: no configuration has a part, so no per-build check or doctor part and case 4 not applicable; by configuration or refused built as refused else by construction; relay VM's user-network reach reported relay-side; native proof is a Go program; a FROM path not starting / or ./ keeps vm-from-host-path's silent fallback while --image takes any path
     by: cloud/20261218T173033Z
     raised_at: 2026-12-18T17:33:42Z
+    reviewed_at: 2026-12-18T17:48:45Z
 questions:
   - id: q1
     text: |-
@@ -95,3 +98,8 @@ marks:
     by: cloud/20261218T173033Z
     when: 2026-12-18T17:46:07Z
     note: Jeff's design-review changes A (a FROM starting with . or / is a host path) and B (make build-link exits 0/1/2 as container's q3) folded in; nothing else changed
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-18T17:48:45Z
+    note: 'Jeff, in the sitting: "Approve design" (with changes A and B folded in)'
