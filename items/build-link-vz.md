@@ -32,7 +32,8 @@ In the extracted repository, in this order: classify each configuration; fix the
 - The native program needs no root, runs case 2 with two builds at once (macOS's limit) on two /30s, reports a case it cannot run as not run with exit 2, and prints case 4 as not applicable.
 - The relay's end of the socket pair is handed over rather than duplicated (TakeRelayEnd): once the relay has started, the driver holds no copy of it, as decision 5 asks, and Close no longer touches it.
 - Case 3: the kept build's work directory goes under the evidence directory (`--tmpdir`) and is removed after the case, so `warden clean` is not run on the Mac's other kept builds.
-- The guest's devices pass when its virtio devices are one NIC and its disk(s) and every other PCI device is a bridge; anything else is a fail that names it, to be read against the native evidence.
+- The guest's devices pass when they are one virtio NIC, two Apple virtio block devices (0x106b:0x1a00, the disk and its NVRAM, as macOS's first run showed and QEMU's vmapple model has them) and bridges; anything else is a fail that names it with what the guest attached to it (ioreg -d2). Its other Apple platform devices wait on q3.
+- Only a running vz build keeps build B from starting: Virtualization.framework processes cannot be told Linux from macOS (finch's Linux VM stopped build B at the first run), so they are listed in the evidence, and a build whose VM macOS refuses for its limit of two macOS VMs (VZErrorDomain code 6) is reported as not run with that reason, as the design's 'room for two macOS VMs' asks.
 
 ## Merge order
 
