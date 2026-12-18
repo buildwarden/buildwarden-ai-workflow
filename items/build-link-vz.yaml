@@ -30,3 +30,7 @@ work:
     branch: feat/build-link-vz
 hosts:
   - macos-vz
+leases:
+  - step: design
+    by: cloud/20261218T050146Z
+    until: 2026-12-18T07:16:16Z
