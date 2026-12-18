@@ -167,6 +167,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 7f454833a867612f1290e2eb2fdade4da0915eec
       buildwarden/buildwarden-driver-qemu: a385c7e90520a4cde161bd9db0215d9b6fd52d00
+  - id: f10
+    class: note
+    rule: 'design (q1: the documented limits)'
+    where: buildwarden/buildwarden-driver-qemu:docs/driver.md:138
+    text: 'docs/driver.md says the absolute path ''must fit a unix socket path, 104 bytes on macOS and 108 on Linux''. Those are sun_path''s sizes, including its terminating NUL: QEMU refuses a path of 108 bytes on Linux (''Path must be less than 108 bytes'', seen here with qemu-system-x86_64) and of 104 on macOS, so the longest path that works is 103 and 107 bytes (vm_test.go''s maxSocketPath is 103 for this reason). The numbers are Jeff''s from q1; saying ''shorter than 104 bytes on macOS and 108 on Linux'' would make them exact.'
+    by: cloud/20261218T002357Z
+    found_at:
+      buildwarden/buildwarden: 7f454833a867612f1290e2eb2fdade4da0915eec
+      buildwarden/buildwarden-driver-qemu: a385c7e90520a4cde161bd9db0215d9b6fd52d00
 marks:
   - step: design
     result: pass
