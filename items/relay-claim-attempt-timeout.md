@@ -1,0 +1,28 @@
+# relay-claim-attempt-timeout
+
+## What and why
+
+On windows-hyperv a build's relay is ready about 2.5 s after its VM is made and is claimed about 1.5 s
+after a connection reaches it, yet builds waited ~62 s (2 of 3) between the two
+(`evidence/research/relay-claim-wait-windows-hyperv-20261218.md`). Most of that was the host's ARP entry
+for the relay's address, which relay-init-announce-address fixes. What is left after that fix, ~4.5 s, is
+warden's own: the collector tunnel's dial that went out before the relay was up waits out its 5 s timeout
+before the retry, and the claim POST has a 60 s client timeout, while a request that may have reached the
+relay cannot be resent (a second claim is refused 409). There is also no way to ask a relay whether it is
+ready short of claiming it, and its startup times reach only its serial console.
+
+This item bounds the dials, adds an unauthenticated readiness answer on the claim port, claims once, and
+carries the relay's startup times to the collector.
+
+## Decided by Jeff
+
+- 2026-12-18, the shape of the claim retry: "instead of a 60s http timeout, a shorter timeout (1s) but
+  then is retried every second up to 120 seconds"; refined in the sitting to bound the connect and not the
+  answer, since a resent claim is refused.
+- 2026-12-18: "allow for a health-check on its claim port (i.e. a GET/HEAD that simply responds OK instead
+  of a POST with claimant config)".
+- 2026-12-18: the relay's startup timings should reach what it sends the collector (his "timings/performance
+  data in its logs it sends to the collector on startup").
+- 2026-12-18: priority 2, after relay-init-announce-address; option 2 of the sitting (bounded dials,
+  /healthz, one claim, timings in /v1/ready) and kind scoped: "Yes, both of these look good and we've done
+  the scoping here now".
