@@ -170,7 +170,11 @@ marks:
     by: cloud/20261218T231929Z
     when: 2026-12-18T23:47:35Z
     note: 'f1 fixed at driver e4f01cf (link tries aim at the listeners'' port); buildwarden 45b1b25 merged the trunk; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: 45b1b254f39309a959ee6cc2450ec85f4ab9d760
+      buildwarden/buildwarden-driver-hyperv: e4f01cfbc9b876ea1e0b03205a2fbc006f7a034d
     by: cloud/20261218T231929Z
-    until: 2026-12-19T01:47:54Z
+    when: 2026-12-18T23:49:46Z
+    note: 'delta from driver 96b80cf: f1 fixed; notes f4 (no-link-port plan passes vacuously, unreachable today), f5 (own relay vs 192.0.2.1 likely fails natively)'
