@@ -508,3 +508,7 @@ marks:
     by: cloud/20261218T173912Z
     when: 2026-12-18T17:57:33Z
     note: 'Delta pass at c3e22937, unchanged since the last review: f33 closed as accepted by Jeff ("Carry core''s rules"), the init byte-identical to core''s at v0.7.0-dev.7 by cmp; note f35 filed. No tests run, no new code.'
+leases:
+  - step: validate/windows-hyperv
+    by: host:windows-hyperv/windows-desktop.attended-20261218T175936Z
+    until: 2026-12-19T13:59:50Z
