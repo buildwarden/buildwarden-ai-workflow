@@ -109,6 +109,8 @@ questions:
     blocks: build
     by: cloud/20261218T200624Z
     asked_at: 2026-12-18T20:26:15Z
+    answer: 'a. Jeff, in the sitting: "Option (A) for build-link-vz is my choice". So 106b:1a0d stays in the snapshot; the design (decision 2, case 2, Security) and the guide say why the platform''s own virtio socket is no channel for the build, and the native run checks a proof of it; a socket the build configures (virtio''s 1af4:1053) still fails the line.'
+    answered_at: 2026-12-18T20:26:21Z
 findings:
   - id: f1
     class: fix
