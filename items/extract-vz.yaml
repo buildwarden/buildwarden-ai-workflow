@@ -149,3 +149,7 @@ marks:
     by: host:macos-vz/macbook.attended-20261218T002932Z
     when: 2026-12-18T00:31:35Z
     note: 'every case passes at driver-vz bab3bb1c2ab9: cases 1, 2, 4, 5, 6 in macbook.attended-20261217T230655Z; case 3 here, after Jeff''s sudo image prepare refreshed the active image in place, a build from it SUCCEEDED, 14 signatures valid, layers prepared by warden dev; evidence/extract-vz/macos-vz-bab3bb1c2ab9.md'
+leases:
+  - step: publish
+    by: cloud/20261218T002357Z
+    until: 2026-12-18T02:33:23Z
