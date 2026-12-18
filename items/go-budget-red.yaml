@@ -15,6 +15,15 @@ triggers:
     why: the branch changes AGENTS.md, DESIGN.md, LOOP.md, budget/budget_test.go
     by: wf
     raised_at: 2026-12-18T23:43:29Z
+findings:
+  - id: f1
+    class: fix
+    rule: 'Changing the loop (process test: authority)'
+    where: buildwarden/buildwarden-ai-workflow:budget/budget_test.go:15
+    text: 'The branch raises a limit: the non-test Go budget held by make test goes from 6,250 to 6,300 (budget/budget_test.go:15, restated in LOOP.md:449, AGENTS.md:53, DESIGN.md:295-296). The process test counts raising a limit as an authority effect that needs Jeff''s yes, and none names it: the brief is an agent-filed red-trunk title (its ''cut or raise'' is an agent''s words, not Jeff''s), there is no answer of his on the item, and no design review. Trigger: merging PR 30 as it stands lets wf grow by 50 lines past the brake Jeff set without his decision. The rule ''new process raises it in the same change'' let PRs 27 and 28 raise it under his review of them; they did not, and this raise is a separate change he has not seen. Suggested fix: the question to Jeff, not the code: raise to 6,300 (headroom sized for wf-clones'' 24 lines), raise only to cover today''s 6,265, or cut code from PRs 27/28''s additions instead. The security trigger already owes his design-review; his pass there naming the raise closes this.'
+    by: cloud/20261218T233708Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 245f19d5c4a219243bfa8e4b00ae52072debf485
 marks:
   - step: build
     result: pass
