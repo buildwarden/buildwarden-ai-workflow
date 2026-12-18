@@ -188,7 +188,10 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261218T043558Z
     when: 2026-12-18T04:45:40Z
     note: ensure_network 9.9 s (3 starts, was 24.6 s/10), teardown_network 6.1 s (2, was 8.0/3), second of two at once 18.1 s (was 48.8); every request ok with the durable NAT's prefix and host address; in_use/not_removed/attached path run with an attached VM adapter (2 starts); k3 service restored; evidence/hyperv-service-fewer-starts/windows-hyperv-2348a174eea4.md
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: 2348a174eea41c089f8f2584622933d41111d4c6
     by: machine:windows-desktop/windows-desktop.20261218T045001Z
-    until: 2026-12-18T06:50:23Z
+    when: 2026-12-18T04:50:35Z
+    note: merged as buildwarden/buildwarden-driver-hyperv 52ff7b7187b12957a2c4e2b40dde5f1ef2e0796b
