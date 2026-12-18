@@ -97,6 +97,8 @@ questions:
     blocks: build
     by: cloud/20261218T173033Z
     asked_at: 2026-12-18T18:53:48Z
+    answer: '1a. Jeff, in the sitting, first asked why the guest''s devices are checked at all (leaning 1b); told it proves from inside the guest that the VM has no channel to the host but its NIC (no shared directory, vsock, serial or console, whose traffic would bypass the relay and the ledger), he answered: "I think 1a is then justified and it should be annotated that the list is as of a specific date. It essentially should function similar to snapshot-based testing where when it changes, we may want to easily update the list of known minimal devices in our validation testing." So: accept exactly the five virtual-Mac platform devices by vendor and device ID, each listed with what macOS binds to it; any other device, an Apple one included, fails naming it. The list is a snapshot: it is annotated with the date (and the macOS version) it was taken, kept in one place, and when a run finds a change the failure says so and updating the list is one easy, documented step (like updating a snapshot test). The line carries a one-sentence reason: it proves the VM has no channel to the host but its NIC.'
+    answered_at: 2026-12-18T19:23:56Z
 findings:
   - id: f1
     class: fix
