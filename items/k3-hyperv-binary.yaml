@@ -393,6 +393,14 @@ findings:
     by: cloud/20261218T173912Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: c3e22937d7551930d2484f4ee2b05fd36efbad3c
+  - id: f34
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/relaydisk.go:33
+    text: 'The driver accepts a relay disk by its link-channel stamp alone, and c3e2293 leaves relayBootChannel at 2 (core''s is unchanged between the tags too). A disk built at 46525d7 is therefore accepted by a driver built at this head, and its relay VM runs the earlier init and the earlier relay program: the upstream INPUT rules and the relay''s bind at its build-link address, which tools/relay-disk/README.md now describes, hold only for a disk built at this head. Only ''make relay-disk-check'' reports the earlier disk, through the source stamp the driver never reads. This is the design as written (decision 93; the stamp states the boot interface), so no change is asked; for Jeff to know when he answers on the init. The worktree''s own dist/hyperv-relay-boot.source reads core=v0.7.0-dev.6; the note''s preparation step 3 for the next round already requires ''make relay-disk''.'
+    by: cloud/20261218T173912Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: c3e22937d7551930d2484f4ee2b05fd36efbad3c
 marks:
   - step: design
     result: pass
