@@ -81,6 +81,8 @@ questions:
     blocks: build
     by: cloud/20261218T050146Z
     asked_at: 2026-12-18T05:43:57Z
+    answer: 'Jeff, in the sitting. 1: "1a evidence dir (Recommended)": evidence goes under dist/build-link-evidence/<UTC time>/ by default; the binary keeps its name. 2: "2a relay answer (Recommended)": case 1 checks the ledger for the HTTPS fetch, the HTTP fetch and the artifact as complete channels; the name is proved by the relay answer alone, and the case line and design say the ledger records no name lookups.'
+    answered_at: 2026-12-18T05:51:02Z
 findings:
   - id: f1
     class: fix
