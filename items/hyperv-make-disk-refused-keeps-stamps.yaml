@@ -1,0 +1,3 @@
+item: hyperv-make-disk-refused-keeps-stamps
+title: 'A refused make-disk.sh --force leaves a good relay disk unusable: the Hyper-V driver''s recipe removes both stamps (.link-channel, .source) before moving the new disk into place (decision 88''s order), so when the move fails because a build has the disk open ("a build is using ...; run again when no build is running", exit 1) the old disk is intact but every later build is refused for a missing link-channel stamp until the recipe is rerun; put the stamps back when the move fails (evidence/k3-hyperv-binary/windows-hyperv-ed42353a08fc.md case 12)'
+priority: 67
