@@ -473,6 +473,14 @@ findings:
     by: cloud/20261218T193041Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: ed42353a08fc821f8ed87fdbcbf08152c5e61bc8
+  - id: f43
+    class: note
+    rule: 'Review: consolidation, completeness'
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/evalimage.go:273
+    text: 'No test holds the layer-cache removal ed42353 adds: with ''_ = s.layerCache().Forget(e.Path)'' deleted from recordDownload, go test ./internal/hyperv passes (mutation run in a copy of the head). activateBase records the new hash in layers.json before it saves the manifest, so without the line the cache would keep an entry for a file that was removed. TestRefreshActivateFailureRemovesDownload checks the files and the manifest, not the layer cache. No trigger at this head: the line is there. The rest of the fix is held: dropping the file''s removal, or swallowing the sidecar error, each fails a test (both run). Suggested: assert in that test that the layer cache has no entry for the base after the failure.'
+    by: cloud/20261218T193041Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: ed42353a08fc821f8ed87fdbcbf08152c5e61bc8
 marks:
   - step: design
     result: pass
