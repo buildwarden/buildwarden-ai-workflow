@@ -164,10 +164,15 @@ marks:
     by: cloud/20261218T173033Z
     when: 2026-12-18T18:54:46Z
     note: 'full pass: fix f1 (chain check simplifies .. before symlinks, so lnk/../x judges a different file than QEMU opens), fix f2 (exit 2 untested); note f3'
+  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 7910f74d437a0dc588a45d27b8d6ba53bc3bf6bd
+      buildwarden/buildwarden-driver-qemu: bc01499c86f1cbeb7712e58e1b6767be0d2d595d
+    by: cloud/20261218T173033Z
+    when: 2026-12-18T18:59:49Z
+    note: 'f1 (chain path combined as QEMU does, symlinks before ..), f2 (exit 2 tested) and f3 fixed at driver bc01499; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
 leases:
   - step: validate/macos-qemu
     by: host:macos-qemu/macbook.attended-20261218T184928Z
     until: 2026-12-19T14:49:48Z
-  - step: build
-    by: cloud/20261218T173033Z
-    until: 2026-12-18T20:55:04Z
