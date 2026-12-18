@@ -8,3 +8,7 @@ work:
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
     branch: feat/wf-clones
+leases:
+  - step: build
+    by: cloud/20261218T231409Z
+    until: 2026-12-19T01:14:35Z
