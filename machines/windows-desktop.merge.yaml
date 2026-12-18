@@ -1,6 +1,6 @@
 # Written by native/native-tick.sh (merge). One line of reason, no logs.
 machine: windows-desktop
-last_run: 2026-12-18T00:25:01Z
+last_run: 2026-12-18T00:30:01Z
 outcome: waiting
-reason: "waiting: a merge was offered and not made; not merged: extract-container (wf: GitHub does not report buildwarden/buildwarden#188 mergeable, or has not worked it out yet: run wf merge again, or look at"
+reason: "waiting: extract-container waits for GitHub to report buildwarden/buildwarden#188 mergeable"
 since: 2026-12-18T00:25:01Z
