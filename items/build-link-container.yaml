@@ -197,12 +197,11 @@ marks:
     by: cloud/20261218T043516Z
     when: 2026-12-18T05:51:08Z
     note: 'full pass: four fix findings f1-f4 (relay namespace check misses pre-isolation rules; podman default remote connection not refused; make build-link exits 0 with cases not run; IPv6-off and stray-member refusal untested), notes f5-f7'
-leases:
   - step: build
-    by: cloud/20261218T043516Z
-    until: 2026-12-18T07:51:45Z
-    released: 2026-12-18T06:04:03Z
-    why: waiting on q2
-  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: c64c6a0f92a4f41878ec42af90b1a0e4512a2b20
+      buildwarden/buildwarden-driver-container: ec7274004640e60cd7782b69b30f583169d76252
     by: cloud/20261218T141613Z
-    until: 2026-12-18T16:16:39Z
+    when: 2026-12-18T14:38:45Z
+    note: 'f1-f4 fixed, q2 applied (exit 3 when a case was not run; make build-link runs dist/build-link-cases); Windows CRLF testdata fixed; driver#3 at ec72740, buildwarden#195 at c64c6a0f; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
