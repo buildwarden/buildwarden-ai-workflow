@@ -179,6 +179,15 @@ findings:
     found_at:
       buildwarden/buildwarden: c64c6a0f92a4f41878ec42af90b1a0e4512a2b20
       buildwarden/buildwarden-driver-container: ec7274004640e60cd7782b69b30f583169d76252
+  - id: f9
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden-driver-container:internal/container/engine.go:122
+    text: 'Decision 3: the engine is local when podman reaches it by a unix socket, and its endpoint is the one podman itself resolves. The f2 fix asks podman its mode on Linux; when podman is a client of a service (podman-remote, or containers.conf [engine] remote = true) it then looks only for a default connection in ''podman system connection list'' and, finding none, refuses the build. Podman itself, as a client with no connection configured, uses its default API socket (unix:///run/podman/podman.sock, or $XDG_RUNTIME_DIR/podman/podman.sock rootless), which is on this machine. Trigger: a Linux host with podman-remote installed as podman (or remote = true under [engine], as toolbox and flatpak setups use) and no ''podman system connection add'', the service listening on the local socket: podman info answers ServiceIsRemote true, the connection list is empty, and the probe and doctor refuse a local engine with ''build link: engine: podman has no default connection'', and the fix ''podman machine init'', which does not apply on Linux. Before this delta that host was accepted. Fix: when podman is a client and names no default connection, classify the endpoint podman itself then uses (its default socket, local), as decision 3 says; test it from the fake runtime.'
+    by: cloud/20261218T141613Z
+    found_at:
+      buildwarden/buildwarden: c64c6a0f92a4f41878ec42af90b1a0e4512a2b20
+      buildwarden/buildwarden-driver-container: ec7274004640e60cd7782b69b30f583169d76252
 marks:
   - step: design
     result: pass
