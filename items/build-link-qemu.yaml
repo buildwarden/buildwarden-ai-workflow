@@ -85,3 +85,8 @@ marks:
     by: cloud/20261218T173033Z
     when: 2026-12-18T17:33:42Z
     note: design complete with q1 and q2 folded in; no question open
+  - step: design-review
+    result: fail
+    by: jeff
+    when: 2026-12-18T17:43:21Z
+    note: 'Jeff, in the sitting: approved but for two changes. A: "if the target of the FROM statement starts with ''.'' or ''/'', it should be treated as if it''s a path. It requires explicit ''./<image>'' if it''s attempting to use one in the current directory." (no valid image reference starts with . or /; so ../x and .x are host paths too, and mean exactly what --image with that path means; a bare name such as base.qcow2 is never a path). B: "agreed on B1": make build-link exits as build-link-container''s q3 answer gives, 0 pass, 1 a case failed (a case that should run on this host but could not run fails), 2 cannot start; no exit code for "a case did not run".'
