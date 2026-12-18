@@ -149,6 +149,14 @@ marks:
     by: host:macos-vz/macbook.attended-20261218T002932Z
     when: 2026-12-18T00:31:35Z
     note: 'every case passes at driver-vz bab3bb1c2ab9: cases 1, 2, 4, 5, 6 in macbook.attended-20261217T230655Z; case 3 here, after Jeff''s sudo image prepare refreshed the active image in place, a build from it SUCCEEDED, 14 signatures valid, layers prepared by warden dev; evidence/extract-vz/macos-vz-bab3bb1c2ab9.md'
+  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 828a98eb0b5f1ed9dc4dcb1f88ce6740c2a2d716
+      buildwarden/buildwarden-driver-vz: bab3bb1c2ab90cb5f91f852a545233a607e79c60
+    by: cloud/20261218T002357Z
+    when: 2026-12-18T02:18:25Z
+    note: trunk (99ba30eb, extract-firecracker) merged in on Jeff's word; AGENTS.md (and for vz drivers.md) conflicts kept both drivers' frozen-copy lines; docs only
 leases:
   - step: publish
     by: cloud/20261218T002357Z
@@ -158,6 +166,3 @@ leases:
     until: 2026-12-18T02:36:10Z
     released: 2026-12-18T00:36:20Z
     why: not merged; the next run tries again
-  - step: build
-    by: cloud/20261218T002357Z
-    until: 2026-12-18T04:18:21Z
