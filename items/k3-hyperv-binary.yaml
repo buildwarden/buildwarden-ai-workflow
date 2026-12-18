@@ -447,3 +447,7 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261216T233317Z
     when: 2026-12-17T20:35:06Z
     note: 'case 3 qualification fails: the driver refuses the suite''s 16-character claim token (relayseed.go Validate requires 64 lowercase hex, as the relay init does), which the contract''s claim_token (string, minLength 1) allows; cases 1-2 and 21 pass, 4-20 not run; service left installed at 46525d7 (sha256 cb7ced63); evidence/k3-hyperv-binary/windows-hyperv-46525d7c88ce.md'
+leases:
+  - step: build
+    by: cloud/20261218T105606Z
+    until: 2026-12-18T13:04:33Z
