@@ -144,7 +144,11 @@ marks:
     by: cloud/20261218T231929Z
     when: 2026-12-18T23:42:25Z
     note: 'full pass at driver 96b80cf, buildwarden 13f25aa: fix f1 (link tries aim at port 9, host listeners never see a direct path); notes f2, f3'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 45b1b254f39309a959ee6cc2450ec85f4ab9d760
+      buildwarden/buildwarden-driver-hyperv: e4f01cfbc9b876ea1e0b03205a2fbc006f7a034d
     by: cloud/20261218T231929Z
-    until: 2026-12-19T01:42:38Z
+    when: 2026-12-18T23:47:35Z
+    note: 'f1 fixed at driver e4f01cf (link tries aim at the listeners'' port); buildwarden 45b1b25 merged the trunk; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
