@@ -17,7 +17,10 @@ marks:
     by: cloud/20261218T050146Z
     when: 2026-12-18T05:06:46Z
     note: AGENTS.md, CLAUDE.md, CONTRIBUTING.md, README.md added to every host's native.unaffected list; buildwarden#194 draft at a3d97a27
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: a3d97a2720839745889922fb8b0aa0526e41f89f
     by: cloud/20261218T050146Z
-    until: 2026-12-18T07:08:00Z
+    when: 2026-12-18T05:09:09Z
+    note: 'full pass at a3d97a27: diff matches the brief, entries match only the root files, nothing in the build reads them; no findings'
