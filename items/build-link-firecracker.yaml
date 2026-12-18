@@ -151,7 +151,11 @@ marks:
     by: cloud/20261218T050146Z
     when: 2026-12-18T05:32:21Z
     note: 'per-build slot check, doctor parts, slot repair and firewalld zone check; guide ''The build link''; tools/build-link and make build-link; driver#3 at 37b1a263, buildwarden#196 at 1e687c33; the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden: 1e687c33be4ed07d45826759222314f80dc94d94
+      buildwarden/buildwarden-driver-firecracker: 37b1a2630d4d5e97b1c7cb169a7b6063af6773c4
     by: cloud/20261218T050146Z
-    until: 2026-12-18T07:33:40Z
+    when: 2026-12-18T05:40:25Z
+    note: 'full pass: five fix findings f1-f5 (evidence dir under the binary''s path; firewall-cmd failures read as refusal; unreadable TAP carrier read as not held; no final root doctor and restore exit ignored; ledger check too loose), notes f6-f7'
