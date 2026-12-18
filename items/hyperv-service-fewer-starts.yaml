@@ -115,6 +115,14 @@ findings:
     by: cloud/20261217T230730Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 934c6303490126ec42b7ab734b3ba7ec43474c4b
+  - id: f11
+    class: note
+    rule: HVS-25
+    where: buildwarden/buildwarden-driver-hyperv:internal/service/operations.go:484
+    text: 'The in_use case requires removal.Failed == nil, and PowerShell.RemoveSwitchIfFree accepts a count above zero together with a FAILED line. For the output ''ATTACHED=2 / FAILED=<base64> / DONE'' with no error, teardown_network answers ok with result removed, where the count says adapters are attached and nothing was read after it; before this round the script always printed the SWITCH line there, so the same output form ended as host_failed with not_removed. No trigger: by reading scriptRemoveSwitchIfFree (powershell.go:172-186) nothing after the count line can throw when the count is above zero, so the script as written does not print that combination; the script has not run. Run in a scratch copy: a stubbed second start with that output gives result removed; changing the case to ''removal.Attached > 0'' leaves go test ./internal/service/ passing, so the Failed == nil condition is pinned by no test either way. A count above zero judged in_use whatever Failed holds, or refused by the parser together with FAILED or SWITCH lines, would end it.'
+    by: cloud/20261217T230730Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 2348a174eea41c089f8f2584622933d41111d4c6
 marks:
   - step: build
     result: pass
