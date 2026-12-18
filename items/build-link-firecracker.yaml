@@ -87,3 +87,7 @@ marks:
     by: cloud/20261218T050146Z
     when: 2026-12-18T05:32:21Z
     note: 'per-build slot check, doctor parts, slot repair and firewalld zone check; guide ''The build link''; tools/build-link and make build-link; driver#3 at 37b1a263, buildwarden#196 at 1e687c33; the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261218T050146Z
+    until: 2026-12-18T07:33:40Z
