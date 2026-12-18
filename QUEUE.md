@@ -8,7 +8,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 |---|---|---|---|
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | queued | design (cloud, waits for relay-init-announce-address) |
-| relay-init-announce-address | 2 | needs-host | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261218T222313Z) |
+| relay-init-announce-address | 2 | pr-ready | publish (cloud) |
 | build-link-container | 3 | unknown | see Notes |
 | build-link-firecracker | 3 | unknown | see Notes |
 | build-link-hyperv | 3 | queued | design (cloud) |
@@ -67,6 +67,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | qemu-image-chain-layers | 61 | idea |  |
 | shell-hold-deadlock | 62 | idea |  |
 | check-purpose-lines | 65 | idea |  |
+| allow-tag-through-direct-approval | 66 | idea |  |
 
 31 items have merged (`items/done/`).
 
@@ -127,6 +128,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - qemu-image-chain-layers: an idea to scope: A qemu build from an --image or a host-path FROM describes in its environment (vm-disk-chain) only the image's top file, not its backing chain, so the ledger does not cover the backing files' content
 - shell-hold-deadlock: an idea to scope: warden shell dies after about 90 s idle: warden-io --hold's holdForShell ends in select {}, which Go's runtime declares a deadlock once no timer is left, killing the build container (kit cmd/warden-io/initialize.go, trunk too; seen on macos-finch in build-link-container's evidence)
 - check-purpose-lines: an idea to scope: Every scenario a validation tool checks (the build-link tools' cases and lines, and their guide entries) carries at least a one-sentence reason: what it is necessary for or what it prevents. After the componentization program completes.
+- allow-tag-through-direct-approval: an idea to scope: An agent may create a tag under Jeff's explicit approval, given as an attended action during the release
 
 ## Notes
 
