@@ -22,9 +22,13 @@ warden-driver-vz warden` found neither on `PATH`. A
 15:08:01 (finch's VM, restarted before this session), is present throughout
 and is not this step's.
 
-Result: **step given back**. Cases 1, 2, 4, 5 and 6 showed what the design
-expects. Case 3 needs `sudo`, which this session cannot run; the design says
-such a session gives the step back.
+Result, first session: **step given back**. Cases 1, 2, 4, 5 and 6 showed
+what the design expects. Case 3 needs `sudo`, which that session could not
+run; the design says such a session gives the step back.
+
+Result, second session (`macbook.attended-20261218T002932Z`, below): Jeff ran
+case 3's `sudo` prepare at the Mac, and the build from the refreshed image
+passed. **Every case passes** at `bab3bb1c2ab9`.
 
 ## Case 1: build, test, lint — as expected
 
@@ -236,3 +240,63 @@ None of this step's: no `warden-driver-vz`, relay, `warden-vz-*` directory
 or VM process (pid 81976 predates the step); a final `warden clean --driver
 vz` says `Nothing to clean.`. Scratch output `C` removed at the end; the
 worktrees stay, clean.
+
+## Case 3, second session: image prepare — as expected
+
+Session `macbook.attended-20261218T002932Z` (attended), worker
+`host:macos-vz/macbook.attended-20261218T002932Z`, 2026-12-17, same worktree,
+still `bab3bb1c2ab9` = `origin/feat/extract-vz`, clean, with the `dist/` the
+first session's `make build` made (15:09). `C` here is
+`.scratch/cases-extract-vz-c3`.
+
+Jeff, at the Mac, from the driver worktree:
+
+```
+sudo ./dist/warden image prepare --driver vz        # exit 0
+[warden] config: none (no --config, no WARDEN_CONFIG, no ./warden.toml): defaults apply
+Refreshing boot agent on /Users/jeff/.cache/warden/images/macos-0181f7e0b146845c
+Hashing disk.img...
+Hashing aux-storage...
+Hashing hardware-model...
+Hashing machine-id...
+warning: the active macOS image is macOS 27.2.1 (26B131); macOS 27.3 (26C62) is available. To update (about 25 GB, 15 minutes): sudo warden image prepare --driver vz --update
+Base image ready: /Users/jeff/.cache/warden/images/macos-0181f7e0b146845c
+```
+
+The active image was refreshed in place: `disk.img` modified 16:25:01, beside a
+new `link-channel` (16:25:26); `aux-storage`, `hardware-model` and
+`machine-id` unchanged (Nov 11). `dist/warden-io-darwin-arm64` beside the
+driver: sha256 `9b7b0482af17...`.
+
+```
+W/dist/warden image list --driver vz      # exit 0
+vz      macos    .../images/macos-0181f7e0b146845c  active  UniversalMac_27.2.1_26B131_Restore.ipsw
+vz      macos    .../images/macos-a139c218a2010753  older   UniversalMac_27.2_26B123_Restore.ipsw
+W/dist/warden image verify --driver vz    # exit 0, every vz entry ok
+W/dist/warden build --driver vz --script C/proj/build.sh -o C/out C/proj    # exit 0
+ProductVersion:		27.2.1
+curl 200
+artifact stored: out.txt (6 bytes)
+warden: build SUCCEEDED (output: .../cases-extract-vz-c3/out)
+W/dist/warden inspect C/out               # exit 0
+  LEDGER  scheme=ed25519-sha512  hashes=[blake2b_256 sha256 sha1 md5]  ✅
+  ENVIRONMENT  vm-disk-chain/v1  payload verified
+    vz macos/arm64
+    disk     disk.img  64.0 GB  sha256:4f64f956c57e  prepared by warden dev from 1 input(s)
+    nvram    aux-storage  32.0 MB  sha256:24f2aa83611e  prepared by warden dev from 1 input(s)
+    platform hardware-model  132 B  sha256:976e66740c64  prepared by warden dev from 1 input(s)
+    platform machine-id  60 B  sha256:dc388cdbcd38  prepared by warden dev from 1 input(s)
+  SIGNATURES: ✅ All 14 signatures valid
+  COMPLETENESS: ✅ All channels closed
+```
+
+The disk's digest is `4f64f956c57e`, where case 2's build in the first session
+recorded `4e484df1eef9`: the prepare rewrote the disk, installing the
+`warden-io` beside the moved driver. `C/out/driver.json`: path
+`W/dist/warden-driver-vz`, sha256 `c963f83f6784...` (= `shasum -a 256` of the
+file), `found: beside-warden`. `C/proj/build.sh` runs `sw_vers`, `curl
+https://example.com/`, writes `/tmp/out.txt` and `warden-io post`s it.
+
+After: `warden clean --driver vz` says `Nothing to clean.`; the only
+`com.apple.Virtualization.VirtualMachine` process, pid 2335 (started 16:16:15),
+is finch's VM, restarted by extract-container's cases; `C` removed.
