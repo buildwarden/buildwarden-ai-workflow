@@ -85,6 +85,7 @@ questions:
     asked_at: 2026-12-18T06:03:35Z
     answer: 'Jeff, in the sitting: "3a exit 3 (Recommended)": exit 0 when every case passes, 1 when any case fails, 3 when no case fails but some were not run; lines keep "not run (<why>)".'
     answered_at: 2026-12-18T14:16:11Z
+    applied: ed04e79306bc7aea2970ae2c64a0bd3b0f8da902
 findings:
   - id: f1
     class: fix
