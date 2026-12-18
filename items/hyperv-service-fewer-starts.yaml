@@ -142,3 +142,7 @@ marks:
     by: cloud/20261217T230730Z
     when: 2026-12-18T00:22:35Z
     note: 'Fix round 1 at 2348a174: f1 fixed in Go and in the script (the script ends with the count when adapters are attached), f2 the specification restored to the trunk''s, f3 disposed of by that, docs/service.md counts reworded for f6. CI 6/6 green, verified by API.; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261217T230730Z
+    until: 2026-12-18T02:22:41Z
