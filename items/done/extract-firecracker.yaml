@@ -213,10 +213,15 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261218T002002Z
     when: 2026-12-18T00:27:57Z
     note: 'attended: every case ran at 49ca61b6db93; case 1 setup and root doctor ok; case 3 all seven ends as designed, the kill -STOP end run under a subreaper because an orphaned process group gets the kernel''s SIGHUP (driver-sighup-skips-teardown); case 4 passes with --base-image ubuntu:24.04 --exit-script (reboot -f), flags recorded; case 5 differs only as listed; evidence/extract-firecracker/linux-kvm-49ca61b6db93.md'
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: 37d95d838689fc3fc83f12feaadda1a4d4771b8d
+      buildwarden/buildwarden-driver-firecracker: 49ca61b6db93342786852caabbd781c6a2d49d55
+    by: machine:windows-desktop/windows-desktop.20261218T003501Z
+    when: 2026-12-18T00:35:53Z
+    note: merged as buildwarden/buildwarden 99ba30eb08efa81b0256a9359ef87e994149aee9, buildwarden/buildwarden-driver-firecracker 86893d187731d64fca7f50bae07600f8c20e9bda
 leases:
   - step: publish
     by: cloud/20261218T002357Z
     until: 2026-12-18T02:33:06Z
-  - step: merge
-    by: machine:windows-desktop/windows-desktop.20261218T003501Z
-    until: 2026-12-18T02:35:38Z
