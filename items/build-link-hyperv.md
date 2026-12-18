@@ -15,6 +15,7 @@ In the extracted repository, in this order: classify each configuration; fix the
 - The copy left in buildwarden is frozen and removed in a later step after the install design (the generalized K3b) (2026-12-14).
 - The Linux cases (Linux qemu, a native Linux container runtime, a firewalld KVM host) go to a dedicated cloud Linux machine Jeff is setting up, not WSL2 (2026-12-14).
 - The loop profiles of the five driver repositories land first (driver-loop-profiles), so every extraction is gated from its first build; Jeff names them in config.yaml, program/componentization first, after that item merges (2026-12-14).
+- q1, 2026-12-18: "1b, 2a, 3a". Both configurations (the service's NAT, a durable network's NAT) are by construction: the shared NAT is relay-side and Hyper-V sockets are a platform channel, each named in the guide, with no part, per-build check or doctor part for them; the build VM gets no COM port; buildwarden's entry is after the driver repository's.
 
 ## Decided without Jeff
 

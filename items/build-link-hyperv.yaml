@@ -29,6 +29,8 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/build-link-hyperv
+    after:
+      - buildwarden/buildwarden-driver-hyperv
 hosts:
   - windows-hyperv
 questions:
