@@ -1,3 +1,10 @@
 item: loop-pr-ready-behind-trunk
 title: 'A PR-ready entry whose PR GitHub reports behind or conflicting with its trunk waits for a machine''s merge forever: wf owes no build to merge the trunk in, and refuses a claim of one (extract-container #188 and extract-vz #192 after extract-firecracker merged, 2026-12-18)'
+kind: fix
 priority: 55
+brief:
+  problem: 'A PR GitHub reports behind or conflicting with its trunk (mergeable_state behind or dirty) waits for its merge forever: wf reduces mergeable_state to a yes/no, so derive owes no build and wf claim refuses one (extract-container #188, extract-vz #192, 2026-12-18). Fix: carry the behind-or-conflicting state into derive, and owe a build for such a PR on every trunk, Jeff''s included, why ''X is behind or conflicts with its trunk: merge the trunk in''; the build agent''s existing trunk merge does the rest, and marks hold since trunk changes arriving by a merge do not count. Decided with Jeff 2026-12-18.'
+work:
+  - repository: buildwarden/buildwarden-ai-workflow
+    trunk: main
+    branch: feat/loop-pr-ready-behind-trunk
