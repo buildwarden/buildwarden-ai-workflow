@@ -22,3 +22,7 @@ marks:
     by: cloud/20261218T231409Z
     when: 2026-12-18T23:21:08Z
     note: 'pushed 92508063 (PR #29): wf clones command with TestClones, repo.CloneCommand, tick Set up runs dist/wf clones | sh, LOOP.md rule; make test and make lint pass; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261218T231409Z
+    until: 2026-12-19T01:21:31Z
