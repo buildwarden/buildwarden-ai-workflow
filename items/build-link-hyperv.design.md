@@ -137,12 +137,12 @@ df101cf9) and buildwarden's `origin/program/componentization` (fdc3253a).
     cannot start (a bad flag, no `dist\warden.exe`, a host that is not Windows with
     Hyper-V). No CI job runs it. It runs in one configuration, which its first line and
     the evidence name: the service's NAT, or, with `BUILD_LINK_NETWORK=<name>`, the
-    durable network `<name>`, each build given `--network <name>` (asked, q2). A round
+    durable network `<name>`, each build given `--network <name>` (Jeff, q2). A round
     runs it in each (DRV-83, "in each configuration whose class it states"), since a
     host has one NAT: on the service's NAT; then, Jeff elevated, the service's NAT
     removed once no build runs and `warden setup --driver hyperv --network buildlink`
     run; `make build-link BUILD_LINK_NETWORK=buildlink`; then, Jeff elevated, that
-    network removed, the host's NAT left as the round found it (asked, q2). Besides
+    network removed, the host's NAT left as the round found it (Jeff, q2). Besides
     these, Jeff's elevated steps are the round's install and uninstall of the service
     (`AGENTS.md`); the program itself needs none.
 11. **The guide** (`docs/driver.md`) gains "The build link" (DRV-81): that both
@@ -213,7 +213,7 @@ whose row links to the guide's new section.
 - The guide's new section "The build link" (decision 11).
 - No per-build check, refusal or `doctor` row of a part is added (decision 9).
 - In the repository: `make build-link [BUILD_LINK_OUT=<dir>] [BUILD_LINK_NETWORK=<name>]`
-  (the second asked, q2) prints first `configuration: service NAT <nat>` or
+  (Jeff, q2) prints first `configuration: service NAT <nat>` or
   `configuration: durable network <name> (NAT <name>-nat)`, then one line per case and
   target, `<case id> <what> : <result>`, the result `pass`, `fail: <what was seen>`,
   `fail: not run (<why>)` for a case it could not run, `relay-side: <what answered>` or,
@@ -230,7 +230,7 @@ whose row links to the guide's new section.
 - `make build-link`: the evidence under `dist\build-link-evidence\<UTC time>\` unless
   `BUILD_LINK_OUT` names a directory; builds A, B and K on the build link `warden`
   resolves for each, the active prepared layer, and the service's NAT unless
-  `BUILD_LINK_NETWORK` names a durable network (asked, q2); no case is skipped, and no
+  `BUILD_LINK_NETWORK` names a durable network (Jeff, q2); no case is skipped, and no
   variable allows one.
 - Relied on, at the kit pin and the relay disk: GUEST-46's refusals and GUEST-57's
   upstream posture (decision 8).
@@ -275,7 +275,7 @@ the probe.
 Native, on **windows-hyperv** (windows-desktop), attended, in the item's worktrees at the
 pushed heads, with the service of that build installed and no other build running:
 `make build`, `make warden`, `make relay-disk`, then `make build-link` in each
-configuration (decision 10; asked, q2), which runs:
+configuration (decision 10; Jeff, q2), which runs:
 
 1. The relay answers: build A fetches over HTTPS and by HTTP, resolves a name and
    reaches the control plane; `warden inspect` verifies its ledger, which records the
