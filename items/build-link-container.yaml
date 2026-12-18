@@ -25,9 +25,11 @@ work:
   - repository: buildwarden/buildwarden-driver-container
     trunk: program/componentization
     branch: feat/build-link-container
+    pr: 3
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/build-link-container
+    pr: 195
     after:
       - buildwarden/buildwarden-driver-container
 hosts:
@@ -83,7 +85,11 @@ marks:
     by: jeff
     when: 2026-12-18T04:43:24Z
     note: 'Jeff, in the sitting: "Approve design"'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: a5eb0e1faa1176504befd98f5600fc3cda04b788
+      buildwarden/buildwarden-driver-container: 4920c29d7e1c4f936471d97c74a8655f1608e7d4
     by: cloud/20261218T043516Z
-    until: 2026-12-18T06:44:04Z
+    when: 2026-12-18T05:41:13Z
+    note: 'five parts and the per-build check, doctor lines, remote engine refused, relay egress bounded; make build-link (CI job, all cases pass under Docker rootful); guide ''The build link''; driver#3 at 4920c29d, buildwarden#195 at a5eb0e1f; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
