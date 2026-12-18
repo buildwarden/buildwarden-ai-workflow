@@ -282,6 +282,15 @@ findings:
       buildwarden/buildwarden: ae578bed4ad4ca3a98a0ec56bcb866386fd13c00
       buildwarden/buildwarden-driver-vz: a5504442aab4b61453119a1de4a4aa5981c278fc
     closed_by: cloud/20261218T200624Z
+  - id: f14
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-driver-vz:internal/vz/driver_test.go:124
+    text: 'TestBuildVMHasNoSocketDevice''s field check reflects on macOSVMConfig, which has two copies: vz_darwin_arm64.go (the bindings) and vz_stub.go (every other build). In make test on Linux (CI), where the design places this test (Tests; q5), it pins the stub''s copy, not the one passed to vz_create_macos_vm; a field added to the darwin copy alone (used only by darwin code) passes CI and fails only a native make test on a Mac (which macos-vz runs, so the item''s validation still catches it). The source check of vz_create_macos_vm runs on every host. Pinning both copies on any host (e.g. comparing the field lists parsed from both files with go/parser, or a test that the two structs agree) would make the CI half hold what the comment says.'
+    by: cloud/20261218T200624Z
+    found_at:
+      buildwarden/buildwarden: ae578bed4ad4ca3a98a0ec56bcb866386fd13c00
+      buildwarden/buildwarden-driver-vz: a5504442aab4b61453119a1de4a4aa5981c278fc
 marks:
   - step: design
     result: pass
