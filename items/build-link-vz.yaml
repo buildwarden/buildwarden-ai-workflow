@@ -41,6 +41,8 @@ questions:
     blocks: design
     by: cloud/20261218T050146Z
     asked_at: 2026-12-18T05:26:02Z
+    answer: 'Jeff, in the sitting: "Yes, after (Recommended)": buildwarden after the driver repository; the item yaml carries it.'
+    answered_at: 2026-12-18T05:27:13Z
 leases:
   - step: design
     by: cloud/20261218T050146Z
