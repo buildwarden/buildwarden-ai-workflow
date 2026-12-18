@@ -385,6 +385,14 @@ findings:
     by: cloud/20261216T210024Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 46525d7c88ce9ca27a4815fb78590e768fd7ffe7
+  - id: f33
+    class: fix
+    rule: What goes to Jeff
+    where: buildwarden/buildwarden-driver-hyperv:tools/relay-disk/init:270
+    text: 'c3e2293 takes tools/relay-disk/init again from core at v0.7.0-dev.7, which adds three INPUT rules on the relay VM''s upstream interface (lines 270-272) and their test. q2 put two options to Jeff for this file: leave this repository''s init as it is, or carry the rules in this item. His answer (''The tag v0.7.0-dev.7 is pushed'') settles the pin''s form and names neither; the note says so (''his answer names neither''). The design does not say what the copy does when the pin moves: decision 82 as Jeff reviewed it reads ''copied whole and unchanged at the pin ... From then on the copy is this repository''s to change'', and its sentence on v0.7.0-dev.7 was added with this build. The init is a security path by his answer to Q8 and its rules are the bound the design''s security note names, so choosing between the two options is his (''What goes to Jeff'', point 4), not a line under ''Decided without Jeff''. Trigger: the delta itself, at c3e2293; every relay disk built from this head carries the rules. The copy is byte-identical to core''s at the tag and its test equals core''s (compared); no defect was found in the rules by reading. Suggested fix: ask Jeff to choose between q2''s first two options as built (the init is core''s at the pin, with the rules and the test, in this item); change nothing in the file until he answers.'
+    by: cloud/20261218T173912Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: c3e22937d7551930d2484f4ee2b05fd36efbad3c
 marks:
   - step: design
     result: pass
