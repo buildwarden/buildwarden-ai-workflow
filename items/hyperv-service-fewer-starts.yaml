@@ -123,6 +123,14 @@ findings:
     by: cloud/20261217T230730Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 2348a174eea41c089f8f2584622933d41111d4c6
+  - id: f12
+    class: note
+    rule: HVS-25
+    where: buildwarden/buildwarden-driver-hyperv:internal/service/powershell.go:642
+    text: 'The comments of this round (operations.go:459-462 ''A count above zero is in_use whatever else the call returned'', host.go:66-68) and the note''s f1 line say more than the code does on two paths, both of which the trunk''s separate count call had as well, so the diff does not cause them. (1) The script printed ATTACHED=<n above 0> and DONE and the start then returned an error without the limit having ended: output() returns the lines with DONE among them, keyed() refuses DONE, and teardown_network answers host_failed ''remove the switch <name>: ... the script printed a line that is not one of its own'' with no teardown member. Run in a scratch copy with a stubbed start (out ''ATTACHED=2 / DONE'', err ''exit status 1''). When a real start returns such an error is from reading startProcess only (cmd.Run failing after a complete output). (2) The limit ending after the count is printed and before the process has exited is a timeout with no teardown member (powershell.go:640-642 discards the output once ctx has ended); the note says so only for ''before the count is printed''. By reading. The comments and the note''s line should say ''when the script''s output is used'', or the count should be read before both.'
+    by: cloud/20261217T230730Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 2348a174eea41c089f8f2584622933d41111d4c6
 marks:
   - step: build
     result: pass
