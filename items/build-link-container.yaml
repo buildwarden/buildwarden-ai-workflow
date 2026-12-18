@@ -52,6 +52,7 @@ questions:
     asked_at: 2026-12-18T04:19:09Z
     answer: '1: "We''re beginning to get into the realm of overprotective and if we believe this to be a gap that is truly hard to prove to close, it''s okay that we not be so exhaustive as to make this over-complex" (none of 1a, 1b, 1c). 2: yes, add linux-any (linux-amd64-tester1) for the Linux runtime cases. 3: container-any runs finch on macbook and podman on windows-desktop. 4: yes, buildwarden''s entry is after the driver repository''s.'
     answered_at: 2026-12-18T04:35:02Z
+    applied: design
 leases:
   - step: design
     by: cloud/20261218T040245Z
