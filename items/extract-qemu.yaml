@@ -65,6 +65,8 @@ questions:
     blocks: all
     by: wf
     asked_at: 2026-12-18T02:12:36Z
+    answer: 'Fix the docs only: docs/driver.md says QEMU''s refusal of a too-long or comma-holding debug socket path is shown only with -v, and otherwise the build waits until --timeout or an interrupt; the limits are 103 bytes on macOS and 107 on Linux (f10). No code change: watching the build QEMU''s early exit is its own change (the idea qemu-build-vm-exit-watch).'
+    answered_at: 2026-12-18T02:13:45Z
 findings:
   - id: f1
     class: fix
