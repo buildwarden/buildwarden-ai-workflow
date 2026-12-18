@@ -36,14 +36,17 @@ triggers:
     why: 'It changes the build-link boundary (GLOBAL-06): NET_RAW dropped and no-new-privileges, no IPv6, the build-namespace and relay-egress filters, a per-build check, and remote engines refused.'
     by: cloud/20261218T043516Z
     raised_at: 2026-12-18T04:40:07Z
+    reviewed_at: 2026-12-18T04:43:24Z
   - kind: surface
     why: 'It adds a fixable build link: <part> error, new doctor lines, and The build link section in the driver''s guide; DOCKER_CONTEXT and CONTAINER_HOST are refused when they point at a remote engine.'
     by: cloud/20261218T043516Z
     raised_at: 2026-12-18T04:40:07Z
+    reviewed_at: 2026-12-18T04:43:24Z
   - kind: departure
     why: The brief says reach between bridges becomes a checked part; the design (decision 8, Security) leaves it to each runtime, unchecked and not a part, following Jeff's answer to q1.1.
     by: cloud/20261218T043516Z
     raised_at: 2026-12-18T04:40:07Z
+    reviewed_at: 2026-12-18T04:43:24Z
 questions:
   - id: q1
     text: |-
@@ -72,3 +75,8 @@ marks:
     by: cloud/20261218T043516Z
     when: 2026-12-18T04:40:07Z
     note: 'design done with q1 folded in: bridge reach left to each runtime and named in the guide; linux-any added to Tests; container-any finch (macbook) and podman (windows-desktop); buildwarden after the driver'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-18T04:43:24Z
+    note: 'Jeff, in the sitting: "Approve design"'
