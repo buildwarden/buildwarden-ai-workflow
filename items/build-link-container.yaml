@@ -165,3 +165,7 @@ marks:
     by: cloud/20261218T043516Z
     when: 2026-12-18T05:51:08Z
     note: 'full pass: four fix findings f1-f4 (relay namespace check misses pre-isolation rules; podman default remote connection not refused; make build-link exits 0 with cases not run; IPv6-off and stray-member refusal untested), notes f5-f7'
+leases:
+  - step: build
+    by: cloud/20261218T043516Z
+    until: 2026-12-18T07:51:45Z
