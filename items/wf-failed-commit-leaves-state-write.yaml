@@ -14,6 +14,15 @@ triggers:
     why: the branch changes internal/store/git.go, internal/store/git_test.go
     by: wf
     raised_at: 2026-12-18T23:17:10Z
+findings:
+  - id: f1
+    class: note
+    rule: brief
+    where: buildwarden/buildwarden-ai-workflow:internal/store/git.go:230
+    text: 'discard takes any error of git cat-file blob HEAD:<path> to mean HEAD lacks the path: it removes the file and, if anything is left, offers ''git rm -qf --cached'' and ''rm -f'' for it. Where cat-file fails for another reason on a path HEAD has (git not runnable, a missing object), a tracked state file is deleted and the offered commands would stage its removal. The brief says to remove only a file HEAD lacks; telling the two apart (git cat-file -e, or ls-tree HEAD -- <path>, and on any other error leaving the file and naming it) keeps the restore to what the brief says. No ordinary trigger, so a note.'
+    by: cloud/20261218T230306Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: b54912f8b8a46b1f80d8ceb3f8766ec9ea03f54d
 marks:
   - step: build
     result: pass
