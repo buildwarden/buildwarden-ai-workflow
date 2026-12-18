@@ -157,7 +157,11 @@ marks:
     by: cloud/20261218T043516Z
     when: 2026-12-18T05:41:13Z
     note: 'five parts and the per-build check, doctor lines, remote engine refused, relay egress bounded; make build-link (CI job, all cases pass under Docker rootful); guide ''The build link''; driver#3 at 4920c29d, buildwarden#195 at a5eb0e1f; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden: a5eb0e1faa1176504befd98f5600fc3cda04b788
+      buildwarden/buildwarden-driver-container: 4920c29d7e1c4f936471d97c74a8655f1608e7d4
     by: cloud/20261218T043516Z
-    until: 2026-12-18T07:43:22Z
+    when: 2026-12-18T05:51:08Z
+    note: 'full pass: four fix findings f1-f4 (relay namespace check misses pre-isolation rules; podman default remote connection not refused; make build-link exits 0 with cases not run; IPv6-off and stray-member refusal untested), notes f5-f7'
