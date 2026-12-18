@@ -643,7 +643,10 @@ marks:
     by: cloud/20261218T193041Z
     when: 2026-12-18T20:07:08Z
     note: 'Delta from dfe382c6 at ed42353a by one read-only examiner and the loop reviewer: the f36 closure holds; notes f41-f47 filed, none a fix. Ran make test, both lints, three temporary tests and three mutations in a copy; nothing ran on Windows or Hyper-V.'
-leases:
   - step: validate/windows-hyperv
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: ed42353a08fc821f8ed87fdbcbf08152c5e61bc8
     by: host:windows-hyperv/windows-desktop.attended-20261218T201548Z
-    until: 2026-12-19T16:16:05Z
+    when: 2026-12-18T22:17:47Z
+    note: 'Round 3 at ed42353a (attended): preparation, smoke, cases 4 and 8 to 21 pass; case 8''s race fixed; service reinstalled from this head (2ef60c42); finding: a refused make-disk.sh --force leaves the disk without stamps (evidence/k3-hyperv-binary/windows-hyperv-ed42353a08fc.md)'
