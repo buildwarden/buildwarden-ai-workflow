@@ -25,9 +25,11 @@ work:
   - repository: buildwarden/buildwarden-driver-qemu
     trunk: program/componentization
     branch: feat/build-link-qemu
+    pr: 3
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/build-link-qemu
+    pr: 198
 hosts:
   - macos-qemu
 triggers:
@@ -103,7 +105,11 @@ marks:
     by: jeff
     when: 2026-12-18T17:48:45Z
     note: 'Jeff, in the sitting: "Approve design" (with changes A and B folded in)'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 7910f74d437a0dc588a45d27b8d6ba53bc3bf6bd
+      buildwarden/buildwarden-driver-qemu: a49050ecb6564e14c94b7e8ba50f54d42a2cbf84
     by: cloud/20261218T173033Z
-    until: 2026-12-18T19:49:16Z
+    when: 2026-12-18T18:47:28Z
+    note: 'first build: driver a49050e (socket-pair link, image-chain judge, refusals, tools/build-link, guide), buildwarden 7910f74d (mapping rows); native cases are macos-qemu''s; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
