@@ -126,6 +126,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 45b1b254f39309a959ee6cc2450ec85f4ab9d760
       buildwarden/buildwarden-driver-hyperv: e4f01cfbc9b876ea1e0b03205a2fbc006f7a034d
+  - id: f5
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-driver-hyperv:tools/build-link/plan.go:42
+    text: 'Not caused by this delta (port 9 behaved the same): the link''s first target is the build''s own relay address, compared with the reference like any other. At the relay disk''s init (tools/relay-vm/init:264-289) only 80/443/53 are redirected and nothing listens on the link port on the relay''s own address, and INPUT on the private side drops only ICMP and 8301; so TCP to <relay>:<port> is reset (refused) and UDP gets a port-unreachable, while 192.0.2.1 is forwarded into FORWARD DROP and times out. The ''link relay'' line then reads differently from the reference on a sound host and the native round fails there. It fails closed (no hole); the design''s ''TCP is taken by the relay (its own response)'' does not hold at this init. Worth settling before the attended round: compare the relay''s own address by what it must not do (no connection taken on the link port), not by equality with the reference.'
+    by: cloud/20261218T231929Z
+    found_at:
+      buildwarden/buildwarden: 45b1b254f39309a959ee6cc2450ec85f4ab9d760
+      buildwarden/buildwarden-driver-hyperv: e4f01cfbc9b876ea1e0b03205a2fbc006f7a034d
 marks:
   - step: design
     result: pass
