@@ -31,8 +31,10 @@ buildwarden's `origin/program/componentization` (250dd467).
    Virtualization.framework gives a process on the Mac a VM's virtio socket only as a
    socket device the configuration lists (`VZVirtioSocketDeviceConfiguration`, which the
    guest shows as `1af4:1053`), the build lists none and the VM constructor has none to
-   ask for, so nothing on the Mac holds the other end of the platform's socket; case 2
-   checks it from the guest. No setting changes any of this
+   ask for, so nothing on the Mac holds the other end of the platform's socket. That
+   claim rests on a unit test pinning the build VM's configuration with no socket device
+   (q5); case 2 shows from the guest only that the Mac refuses its VM-socket connections
+   on the ports it tries. No setting changes any of this
    (`--image`, an IPSW URL, `[vm] build_link`, `[vm] dns`, `--cpus`, `--memory`,
    `--keep-vms`), so the guide gives one class for all.
 3. **What the host, another build and the paths are** (DRV-83), stated in the guide:
@@ -157,9 +159,10 @@ The item is the build-link boundary (GLOBAL-06). Its posture after it:
   a dated snapshot (q3); the base image and its platform files are only read.
 - Among those platform devices is the platform's own virtio socket (`106b:1a0d`). No
   process on the Mac holds its other end: the framework gives one only a socket device
-  the configuration lists, and the build lists none (decision 2). Case 2 checks from the
-  guest that the Mac accepts no VM-socket connection on the ports it tries (q4); a socket
-  the build configured (`1af4:1053`) fails the device line.
+  the configuration lists, and the build lists none (decision 2), which a unit test pins
+  (q5). Case 2 shows from the guest that the Mac refuses its VM-socket connections on the
+  ports it tries (q4, q5); a socket the build configured (`1af4:1053`) fails the device
+  line.
 - No part rests on the host's or the operator's configuration, so there is nothing for a
   per-build check or a privileged `doctor` to check; nothing gains privilege, and the
   native program runs without root.
@@ -172,7 +175,9 @@ In `make test` (CI on Linux): both ends of the socket pair are close-on-exec, an
 started after the link exists holds neither (unix, so it runs on Linux); what the build
 asks of the VM constructor (decision 6); `make lint` with `GOOS=darwin` covers
 `tools/build-link/` and the probe; the program's verdicts (pass, fail, `relay-side`,
-`not run`) from recorded probe results and listener logs.
+`not run`) from recorded probe results and listener logs; the build VM's configuration
+lists no socket device: the constructor's options have none and `vz_create_macos_vm`
+configures none (q5).
 
 Native, on **macos-vz** (macbook), in the item's worktrees at the pushed heads, with no
 other macOS VM running: `make build` and `make build-link`, which runs:
@@ -196,10 +201,14 @@ other macOS VM running: `make build` and `make build-link`, which runs:
      its guest showed as `platform-devices.json` in its evidence; updating the snapshot,
      as for a snapshot test, is copying that file over the repository's, once each new
      device is read to be the platform's own (q3);
-   - over the platform's own virtio socket (`106b:1a0d`, decision 2), the guest's VM-socket
-     connection to the Mac (CID 2) on each TCP port tried on the link (22, 53, 80, 443,
-     8300 and the listeners' port) is accepted on none: a refusal, a reset, no answer or a
-     guest that cannot open a VM socket passes, a connection fails naming the port (q4);
+   - VM-socket connections from the guest to the Mac (CID 2) are refused on the ports
+     tried, each TCP port tried on the link (22, 53, 80, 443, 8300 and the listeners'
+     port), over the platform's own virtio socket (`106b:1a0d`, decision 2): a refusal, a
+     reset or no answer within the wait passes; a connection fails naming the port; and
+     a check that should run but cannot fails too (q5): a guest that cannot open a VM
+     socket, a port never tried, or an error of the probe's own, which is never read as
+     no answer. No wide port sweep: that the platform's socket reaches no process on the
+     Mac rests on the unit test of decision 2 (q4, q5);
    - on the link, the relay's address, the Mac's addresses, the Mac's router, build B's
      relay and guest addresses, 169.254.169.254 and a public address each answer exactly
      as an address that exists nowhere (192.0.2.1) does: TCP is taken by the relay (no
