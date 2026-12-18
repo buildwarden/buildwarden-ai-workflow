@@ -1,0 +1,3 @@
+item: relay-init-announce-address
+title: 'The relay init does not announce its upstream address: on windows-hyperv the host''s ARP entry for the relay''s static address, failed once because warden''s first claim attempt goes out before the relay has it, then stays Incomplete ~58 s, so 2 of 3 builds waited ~62 s for the claim; a gratuitous ARP (arping -U) after the address is set made 4 of 4 claims land within ~4.5 s (evidence/research/relay-claim-wait-windows-hyperv-20261218.md)'
+priority: 64
