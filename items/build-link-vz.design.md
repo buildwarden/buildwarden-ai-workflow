@@ -109,8 +109,8 @@ sequential builds of case 3; writes the lines and the evidence.
 
 **buildwarden/buildwarden**, `feat/build-link-vz`: the mapping row (decision 10).
 
-**Merge order** (asked): the driver repository's PR first, then buildwarden's, whose row
-links to the guide's new section.
+**Merge order:** the driver repository's PR first, then buildwarden's, whose row links
+to the guide's new section.
 
 ## What a user sees
 

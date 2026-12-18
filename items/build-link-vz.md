@@ -15,6 +15,7 @@ In the extracted repository, in this order: classify each configuration; fix the
 - The copy left in buildwarden is frozen and removed in a later step after the install design (the generalized K3b) (2026-12-14).
 - The Linux cases (Linux qemu, a native Linux container runtime, a firewalld KVM host) go to a dedicated cloud Linux machine Jeff is setting up, not WSL2 (2026-12-14).
 - The loop profiles of the five driver repositories land first (driver-loop-profiles), so every extraction is gated from its first build; Jeff names them in config.yaml, program/componentization first, after that item merges (2026-12-14).
+- buildwarden's work entry merges after the driver repository's, whose guide section its mapping row links to (q1, 2026-12-18).
 
 ## Decided without Jeff
 
@@ -25,3 +26,8 @@ In the extracted repository, in this order: classify each configuration; fix the
 - The host-mode relay's reach of the Mac's addresses outside GUEST-46's list (a global IPv6, a CGNAT or public IPv4) is relay-side, out of the brief's scope: the guide names it as the relay's limit, and case 2 reports each such address as relay-side, neither pass nor fail, so the item's validation does not fail on what only the relay can fix.
 - The native program listens on every address of the Mac, so that what reaches the host is seen there; on the link each target must answer exactly as an address that exists nowhere does, since the relay's netstack takes every TCP connection whatever its destination.
 - The native program needs no root, runs case 2 with two builds at once (macOS's limit) on two /30s, reports a case it cannot run as not run with exit 2, and prints case 4 as not applicable.
+
+## Merge order
+
+1. buildwarden/buildwarden-driver-vz: the guide's "The build link" section.
+2. buildwarden/buildwarden: the mapping row, which links to that section.
