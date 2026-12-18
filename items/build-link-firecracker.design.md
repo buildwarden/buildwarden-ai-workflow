@@ -188,7 +188,8 @@ the guide's new section (Jeff, q1.2; the item's work entries carry it).
 - The guide's new section and changed "Setup" (decision 9); `docs/installation.md`.
 - In the repository: `make build-link`, then `sudo dist/build-link [-out <dir>]`: one line
   per case, `<case id> <what> : pass|fail|not run: <why>`, the evidence under `-out`
-  (default `dist/build-link/<UTC time>/`, owned by the sudo user); exit 0 when every case
+  (default `dist/build-link-evidence/<UTC time>/`, beside the binary, owned by the sudo
+  user; Jeff, q2.1); exit 0 when every case
   passes, 1 when one fails, otherwise 2 when one was not run (firewalld not installed); a
   refusal to start (decision 8) is exit 2 with its reason.
 
@@ -244,7 +245,9 @@ through `sudo` for `dist/build-link`, provisioned once on the machine (S3); a se
 without it gives the step back with the reason.
 
 1. The relay answers: a build fetches over HTTPS and by HTTP, resolves a name, and posts
-   an artifact; the ledger verifies and records each.
+   an artifact; the ledger verifies and records the HTTPS and HTTP fetches, each as a
+   complete channel, and the artifact. The ledger records no name lookups: the name is
+   proved by the relay's answer alone (Jeff, q2.2).
 2. Nothing else answers, from inside the build, with a second build running on another
    slot: the slot's and the other slot's host addresses and every address of the host's
    interfaces, on TCP 22, 53, 80, 443, 8300, 8301 and UDP 53; the other slot's relay

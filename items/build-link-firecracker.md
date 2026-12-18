@@ -22,6 +22,8 @@ that idea closes. Validating it needs a firewalld (Fedora or RHEL-family) KVM ho
 - The loop profiles of the five driver repositories land first (driver-loop-profiles), so every extraction is gated from its first build; Jeff names them in config.yaml, program/componentization first, after that item merges (2026-12-14).
 - The firewalld case runs on linux-amd64-tester1, the linux-kvm host, where firewalld is installed strictly for testing (q1.1, 2026-12-18).
 - buildwarden's work entry merges after the driver repository's, whose guide section its mapping row links to (q1.2, 2026-12-18).
+- Without `-out`, `sudo dist/build-link` keeps its evidence under `dist/build-link-evidence/<UTC time>/`, beside the binary, which keeps its name (q2.1, 2026-12-18).
+- Case 1 checks the ledger for the HTTPS fetch, the HTTP fetch and the artifact as complete channels; the ledger records no name lookups, so the name is proved by the relay's answer alone (q2.2, 2026-12-18).
 
 ## Decided without Jeff
 
@@ -44,6 +46,7 @@ that idea closes. Validating it needs a firewalld (Fedora or RHEL-family) KVM ho
 - Only firewalld's authorization refusal (firewall-cmd's exit 253, "Authorization failed") is firewalld not answering the user. Any other failure of `firewall-cmd --get-zone-of-interface` is part `firewalld` unsound, `firewalld did not tell the zone of wfc<i>u: <error>`, with the fix to make that query answer: the build refuses, doctor FAILs, setup refuses (review f2).
 - dist/build-link's last line, `end`, re-runs setup and then `sudo warden doctor`, kept as evidence; either failing fails the line and the run, exit 1 (review f4).
 - Case 1 finds the HTTPS and HTTP fetches as closed channels of their method and URL, and the artifact by its name, in `warden inspect --json` (review f5).
+- The directories `dist/build-link` makes above its evidence directory go to the sudo user with the evidence, so the user's `make clean` can remove them.
 - The rules the unit tests compare with were recorded from setupSteps applied in a network namespace with iptables 1.8.10 (nf_tables backend, whose IPv4 output matched legacy's byte for byte) and nft 1.0.9; legacy ip6tables could not be recorded there.
 
 ## Merge order
