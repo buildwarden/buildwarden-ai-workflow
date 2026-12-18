@@ -68,6 +68,16 @@ questions:
     answer: 'Jeff, in the sitting. 1: "It is being installed strictly for testing usage on the linux host now" (firewalld is being installed on linux-amd64-tester1, the linux-kvm host, for testing; the firewalld case runs there). 2: "Yes, after (Recommended)": buildwarden after the driver repository; the item yaml carries it.'
     answered_at: 2026-12-18T05:01:36Z
     applied: design
+findings:
+  - id: f1
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden-driver-firecracker:tools/build-link/main.go:107
+    text: 'The default evidence directory cannot be made. make build-link writes the binary as the file dist/build-link (Makefile), and start() makes the default -out at dist/build-link/<UTC time>/ under it. Trigger: make build-link, then sudo dist/build-link with no -out, as AGENTS.md''s linux-kvm case 6 and the guide say to run it. os.MkdirAll fails with ''not a directory'', and the run refuses to start with exit 2, so the step is given back on every host. Both paths come from the design (decision 8, ''What a user sees''), so changing the default is Jeff''s (''What goes to Jeff'' 2 and 3). The fix is the question. Options: put the evidence somewhere else by default (e.g. dist/build-link-evidence/<UTC time>/, with the guide and AGENTS.md changed to match), or give the binary another name. Then add a test that start() makes its default directory beside a built dist/build-link.'
+    by: cloud/20261218T050146Z
+    found_at:
+      buildwarden/buildwarden: 1e687c33be4ed07d45826759222314f80dc94d94
+      buildwarden/buildwarden-driver-firecracker: 37b1a2630d4d5e97b1c7cb169a7b6063af6773c4
 marks:
   - step: design
     result: pass
