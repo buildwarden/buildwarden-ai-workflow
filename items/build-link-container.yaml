@@ -102,6 +102,15 @@ findings:
     found_at:
       buildwarden/buildwarden: a5eb0e1faa1176504befd98f5600fc3cda04b788
       buildwarden/buildwarden-driver-container: 4920c29d7e1c4f936471d97c74a8655f1608e7d4
+  - id: f4
+    class: fix
+    rule: Review
+    where: buildwarden/buildwarden-driver-container:internal/container/network.go:35
+    text: 'Completeness: two decisions have no test that would fail without them. (1) Decision 5, the build network is created with IPv6 off: networkCreate''s ''--ipv6=false'' is not exercised by any test, because network_test.go replaces networkCreate with a fake, and make build-link''s docker leaves IPv6 off by default anyway. (2) Decision 9''s ''build network'' member refusal (checkNetwork, buildlink.go:273): the design''s Tests require the check''s verdict and exact message for each part in make test, but no unit test covers this one, and case 4 matches only the ''build link: build network: '' prefix. Trigger: delete the ''--ipv6=false'' append, or the member comparison, and make test stays green. Fix: a test of networkCreate''s arguments per runtime (finch without the flag), and a checkNetwork test from a fake runtime listing a stray member that asserts the exact message and fix.'
+    by: cloud/20261218T043516Z
+    found_at:
+      buildwarden/buildwarden: a5eb0e1faa1176504befd98f5600fc3cda04b788
+      buildwarden/buildwarden-driver-container: 4920c29d7e1c4f936471d97c74a8655f1608e7d4
 marks:
   - step: design
     result: pass
