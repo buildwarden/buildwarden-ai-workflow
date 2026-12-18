@@ -113,3 +113,7 @@ marks:
     by: cloud/20261218T173033Z
     when: 2026-12-18T18:47:28Z
     note: 'first build: driver a49050e (socket-pair link, image-chain judge, refusals, tools/build-link, guide), buildwarden 7910f74d (mapping rows); native cases are macos-qemu''s; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: validate/macos-qemu
+    by: host:macos-qemu/macbook.attended-20261218T184928Z
+    until: 2026-12-19T14:49:48Z
