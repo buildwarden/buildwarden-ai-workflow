@@ -7,10 +7,10 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | Item | Priority | State | Owed |
 |---|---|---|---|
 | program-land | 2 | held |  |
-| relay-claim-attempt-timeout | 2 | held |  |
+| relay-claim-attempt-timeout | 2 | unknown | see Notes |
 | build-link-container | 3 | unknown | see Notes |
 | build-link-firecracker | 3 | unknown | see Notes |
-| build-link-hyperv | 3 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
+| build-link-hyperv | 3 | working | build (cloud, leased to cloud/20261218T231929Z) |
 | build-link-vz | 3 | unknown | see Notes |
 | prebuilt-artifacts | 3 | held |  |
 | hyperv-make-disk-refused-keeps-stamps | 4 | queued | build (cloud) |
@@ -56,9 +56,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-release-image-driver-integration | 48 | idea |  |
 | kit-lookups-outside-warden-tree | 51 | idea |  |
 | driver-repos-bootstrap-check | 52 | idea |  |
-| wf-failed-commit-leaves-state-write | 53 | unknown | see Notes |
+| wf-failed-commit-leaves-state-write | 53 | needs-jeff | design-review (jeff) |
 | hyperv-service-native-host-calls | 54 | idea |  |
-| loop-pr-ready-behind-trunk | 55 | unknown | see Notes |
+| loop-pr-ready-behind-trunk | 55 | needs-jeff | design-review (jeff) |
 | vz-unused-linux-vm | 56 | idea |  |
 | warden-driver-failed-after-claim | 57 | idea |  |
 | podman-proxy-env-in-build | 58 | idea |  |
@@ -69,18 +69,19 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | check-purpose-lines | 65 | idea |  |
 | allow-tag-through-direct-approval | 66 | idea |  |
 | relay-claim-warden-adoption | 67 | idea |  |
-| wf-clones | 69 | unknown | see Notes |
+| wf-clones | 69 | working | design-review (jeff); review (cloud, leased to cloud/20261218T231409Z) |
 
 32 items have merged (`items/done/`).
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
-- build-link-hyperv: design-review: the final design review, for security (changes the build-link boundary's posture: build VM loses COM1 and integration services, a found build switch is refused, --image chains are checked; Hyper-V sockets and NAT occupants named in the guide, not checked), surface (run's COM1 stderr line goes; new refusal messages and fixes; the guide gains 'The build link'; make build-link with BUILD_LINK_OUT/BUILD_LINK_NETWORK and exits 0/1/2), departure (brief expected classified ephemeral and durable slots with a per-build check and doctor parts; the extracted driver has no slots, both configurations are by construction (Jeff q1 1b), case 4 not applicable)
+- wf-failed-commit-leaves-state-write: design-review: the final design review, for security (the branch changes internal/store/git.go, internal/store/git_test.go)
+- loop-pr-ready-behind-trunk: design-review: the final design review, for security (the branch changes .claude/agents/build.md, DESIGN.md, LOOP.md, cmd/wf/cmd_test.go, cmd/wf/world.go, internal/derive/derive.go, internal/derive/replay_test.go, internal/gh/gh.go, internal/gh/gh_test.go)
+- wf-clones: design-review: the final design review, for security (the branch changes .claude/skills/tick/SKILL.md, DESIGN.md, LOOP.md, cmd/wf/cmd_test.go, cmd/wf/main.go, cmd/wf/status.go, internal/repo/repo.go)
 
 ## As Jeff chooses, 4: saved for scoping
 
 - program-land: q1 (a hold, resumes every program trunk has the program's last phase merged): Held until the program's end (program-north-star Decision 12): program-land lands the componentization program, so it starts only once every program trunk has the program's last phase merged. Resume then, or earlier on Jeff's word for an early landing. Recommended: resume it
-- relay-claim-attempt-timeout: q2 (a hold, resumes program-end): Jeff, 2026-12-18: postponed, since the scoped ARP-broadcasting fix (relay-init-announce-address) covers the Windows startup slowness; it can happen after the program
 - prebuilt-artifacts: q10 (a hold, resumes program-end): (q1 in the old loop) Hold (Jeff, 2026-11-21), replacing the K1 hold: until the componentization program (FLOW-20) completes. The componentization program (FLOW-20) is the north star until it completes (Jeff, 2026-11-21): work not part of the component split waits; there is no release before the program ends and usage is low, so this item is cheaper done on the post-split structure. On resume the item returns to Design once for the delta the program's structure brings (K1's and later phases': the lookup beside the driver, relaysource, what a driver binary reports for host-files.json, BOOT-02), and that delta is reviewed (FLOW-06, FLOW-19). Recommended: resume: the componentization program has completed (name the process item that retired FLOW-20); the item goes back to Design for the delta
 - workdir-in-context: q1 (a hold, resumes program-end): Hold (Jeff, 2026-11-21), replacing the K1 hold: until the componentization program (FLOW-20) completes. The componentization program (FLOW-20) is the north star until it completes (Jeff, 2026-11-21): work not part of the component split waits; there is no release before the program ends and usage is low, so this item is cheaper done on the post-split structure. On resume the item returns to Design once for the delta the program's structure brings (K1's and later phases': newRequest's refusal, the kit's work-directory backstop, the FROM check under the base image, start.base_image), and that delta is reviewed (FLOW-06, FLOW-19). Recommended: resume: the componentization program has completed (name the process item that retired FLOW-20); the item goes back to Design for the delta
 - collector-failure-fails-open: an idea to scope: A collector failure on build-script, bootstrap or cwd reaches the build as 404, so a bootstrap config that failed to load reads as no config and exclusive trust silently becomes append (fails open)
@@ -138,12 +139,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 ## Notes
 
-- config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
-- the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
 - the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- item build-link-container: no clone of buildwarden/buildwarden-driver-container: run git clone https://github.com/buildwarden/buildwarden-driver-container.git .dev/checkouts/buildwarden/buildwarden-driver-container
-- item build-link-firecracker: no clone of buildwarden/buildwarden-driver-firecracker: run git clone https://github.com/buildwarden/buildwarden-driver-firecracker.git .dev/checkouts/buildwarden/buildwarden-driver-firecracker
-- item build-link-vz: no clone of buildwarden/buildwarden-driver-vz: run git clone https://github.com/buildwarden/buildwarden-driver-vz.git .dev/checkouts/buildwarden/buildwarden-driver-vz
-- item wf-failed-commit-leaves-state-write: no clone of buildwarden/buildwarden-ai-workflow: run git clone https://github.com/buildwarden/buildwarden-ai-workflow.git .dev/checkouts/buildwarden/buildwarden-ai-workflow
-- item loop-pr-ready-behind-trunk: no clone of buildwarden/buildwarden-ai-workflow: run git clone https://github.com/buildwarden/buildwarden-ai-workflow.git .dev/checkouts/buildwarden/buildwarden-ai-workflow
-- item wf-clones: no clone of buildwarden/buildwarden-ai-workflow: run git clone https://github.com/buildwarden/buildwarden-ai-workflow.git .dev/checkouts/buildwarden/buildwarden-ai-workflow
+- the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
+- item relay-claim-attempt-timeout: no clone of buildwarden/buildwarden-specs: run git clone https://github.com/buildwarden/buildwarden-specs.git .dev/checkouts/buildwarden/buildwarden-specs
+- item build-link-container: gh api repos/buildwarden/buildwarden-driver-container/pulls/3 --jq {number: .number, base: .base.ref, head: .head.sha, branch: .head.ref, mergeable: (.mergeable_state // "unknown"), merge_commit: (if .merged then (.merge_commit_sha // "") else "" end), draft: (.draft // false), merged: (.merged // false)}: exit status 1: gh: GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to the repository you need, then retry. If add_repo answers that read access is already available and you need GitHub API or write access, call add_repo again with access:"push" to attach the repository with credentials. If this session has no add_repo tool, it cannot add a repository itself: use another way your instructions give to reach the repository if there is one, and otherwise say so in your answer and go on with whatever does not need it. (HTTP 403)
+- item build-link-firecracker: gh api repos/buildwarden/buildwarden-driver-firecracker/pulls/3 --jq {number: .number, base: .base.ref, head: .head.sha, branch: .head.ref, mergeable: (.mergeable_state // "unknown"), merge_commit: (if .merged then (.merge_commit_sha // "") else "" end), draft: (.draft // false), merged: (.merged // false)}: exit status 1: gh: GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to the repository you need, then retry. If add_repo answers that read access is already available and you need GitHub API or write access, call add_repo again with access:"push" to attach the repository with credentials. If this session has no add_repo tool, it cannot add a repository itself: use another way your instructions give to reach the repository if there is one, and otherwise say so in your answer and go on with whatever does not need it. (HTTP 403)
+- item build-link-vz: gh api repos/buildwarden/buildwarden-driver-vz/pulls/3 --jq {number: .number, base: .base.ref, head: .head.sha, branch: .head.ref, mergeable: (.mergeable_state // "unknown"), merge_commit: (if .merged then (.merge_commit_sha // "") else "" end), draft: (.draft // false), merged: (.merged // false)}: exit status 1: gh: GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to the repository you need, then retry. If add_repo answers that read access is already available and you need GitHub API or write access, call add_repo again with access:"push" to attach the repository with credentials. If this session has no add_repo tool, it cannot add a repository itself: use another way your instructions give to reach the repository if there is one, and otherwise say so in your answer and go on with whatever does not need it. (HTTP 403)
