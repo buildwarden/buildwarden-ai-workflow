@@ -17,3 +17,7 @@ marks:
     by: cloud/20261218T050146Z
     when: 2026-12-18T05:06:46Z
     note: AGENTS.md, CLAUDE.md, CONTRIBUTING.md, README.md added to every host's native.unaffected list; buildwarden#194 draft at a3d97a27
+leases:
+  - step: review
+    by: cloud/20261218T050146Z
+    until: 2026-12-18T07:08:00Z
