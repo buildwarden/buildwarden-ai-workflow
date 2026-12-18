@@ -6,10 +6,10 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 | Item | Priority | State | Owed |
 |---|---|---|---|
+| go-budget-red | 1 | working | design-review (jeff); build (cloud, waits for design-review) |
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | build-link-container | 3 | needs-host | validate/linux-any (host:linux-any, leased to host:linux-any/linux-amd64-tester1.attended-20261218T213922Z) |
-| build-link-firecracker | 3 | pr-ready | merge (machine:windows-desktop) |
 | build-link-hyperv | 3 | working | build (cloud, leased to cloud/20261218T231929Z) |
 | build-link-vz | 3 | pr-ready | publish (cloud) |
 | prebuilt-artifacts | 3 | held |  |
@@ -69,13 +69,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | check-purpose-lines | 65 | idea |  |
 | allow-tag-through-direct-approval | 66 | idea |  |
 | relay-claim-warden-adoption | 67 | idea |  |
-| wf-clones | 69 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
+| wf-clones | 69 | working | build (cloud, waits for go-budget-red) |
 
-32 items have merged (`items/done/`).
+33 items have merged (`items/done/`).
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
-- wf-clones: design-review: the final design review, for security (the branch changes .claude/skills/tick/SKILL.md, DESIGN.md, LOOP.md, cmd/wf/cmd_test.go, cmd/wf/main.go, cmd/wf/status.go, internal/repo/repo.go)
+- go-budget-red: design-review: the final design review, for security (the branch changes AGENTS.md, DESIGN.md, LOOP.md, budget/budget_test.go)
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -138,12 +138,11 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 ## Notes
 
+- the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
 - config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
 - the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
 - build-link-container: validate/linux-any: buildwarden/buildwarden-driver-container lists no native.unaffected.linux-any, so every change of its branch re-runs the host
 - build-link-container: validate/linux-any: buildwarden/buildwarden lists no native.unaffected.linux-any, so every change of its branch re-runs the host
 - the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
