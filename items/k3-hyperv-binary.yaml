@@ -457,6 +457,14 @@ findings:
     by: cloud/20261218T193041Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: dfe382c6da52217f975c0718d320e63d32f6656a
+  - id: f41
+    class: note
+    rule: design (decision 102); The note
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/evalimage.go:271
+    text: 'For Jeff to know, on the choice ed42353 records under ''Decided without Jeff'' (a download the manifest cannot record is removed). The choice is within the design, which does not say what this failure leaves, and its line is in the note. One case the note''s reason does not cover: when the bytes downloaded under the base''s unchanged file name are the same as the recorded base''s (image prepare --force, or a refresh whose resolved URL or ETag changed while the media did not) and index.json cannot be read or saved, the file removed is a base that still matched the manifest. At dfe382c and c3e2293 the same failure left that file in place and builds went on; at ed42353 the manifest is unchanged, the base and its sidecar are gone, activeImage reports no base, and builds are refused until a later prepare downloads the file again. ''The earlier bytes were already replaced by the rename'' holds only when the new bytes differ; recordDownload could tell the two apart by the sha256 the manifest holds for that path. docs/driver.md''s new clause is true and does not say that under an unchanged file name the file removed is the active base''s. Run on Linux in a copy (FetchEvalImage with Force, the same media, a directory at index.json.tmp): error ''recording the downloaded base base.vhdx: ...; the download was removed'', base.vhdx absent, manifest sha256 equal to the media''s. Not run on Windows. No rule of the design is broken and the error says what was done, so no change is asked.'
+    by: cloud/20261218T193041Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: ed42353a08fc821f8ed87fdbcbf08152c5e61bc8
 marks:
   - step: design
     result: pass
