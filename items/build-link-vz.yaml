@@ -352,7 +352,11 @@ marks:
     by: cloud/20261218T200624Z
     when: 2026-12-18T20:21:30Z
     note: 'delta from driver 8a4c2c0: f7, f8 really fixed; fix f11 (probe records only AppleVirtIOPCITransport, not the function driver), fix f12 (snapshot accepts 106b:1a0d, bound by AppleVirtIOSocket: a platform virtio socket, against ''no channel but the NIC''; the question to Jeff)'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: ae578bed4ad4ca3a98a0ec56bcb866386fd13c00
+      buildwarden/buildwarden-driver-vz: 8e02289d2f54bd75bd44df70459c71550a6edad2
     by: cloud/20261218T200624Z
-    until: 2026-12-18T22:26:39Z
+    when: 2026-12-18T20:33:52Z
+    note: 'q4 applied (platform socket 1a0d kept; guide says why; vsock probe line) at 609bcc4; f11 (ioreg -d3, function drivers in the snapshot) at 8e02289; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
