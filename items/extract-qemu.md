@@ -37,6 +37,7 @@ Convert and move in one step, onto the driver repository's program/componentizat
 - `run` makes the work directory in the root its state file records (the request's `tmpdir`, or the system's, made absolute), so that the path in QEMU's command line starts with what `reap` looks for.
 - `docs/driver.md` also gains "Cleaning up": what `warden clean --driver qemu` now reaps and its lines, which the book never had to say.
 - On a system the driver does not look processes up on (Windows), `run` saves the state file with `tmp_root` and no `run`, so builds run as with the linked copy; reap of such a build is exit 1 at the QEMU listing, decision 8's error (review f1).
+- Both QEMUs run in the work directory and name `vlan.sock` relative to it, each with its pid file there (`relay.pid`, `build.pid`): under the suite's long temporary root the absolute socket path passed macOS's 104-byte limit and no build reached the relay (macos-qemu at 96c5e23; the linked copy has the same defect and stays frozen). The pid file keeps the work directory in each command line from its start, a direct-boot build VM's included, so reap finds both QEMUs as decision 8 says.
 
 ## Merge order
 
