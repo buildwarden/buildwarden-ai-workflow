@@ -178,15 +178,23 @@ the guide's new section (Jeff, q1.4).
 - The guide's "Choosing the runtime": `DOCKER_CONTEXT` and `CONTAINER_HOST` select a
   local context or connection; a remote daemon is refused. The new section of decision 12.
 - In the repository: `make build-link [RUNTIME=<finch|docker|podman>]
-  [BUILD_LINK_OUT=<dir>]`: one line per case, `<case id> <what> : pass|fail|not run
-  (<why>)`, the evidence under `BUILD_LINK_OUT` (default `dist/build-link/<UTC time>/`),
-  exit 0 when every case passes, 1 when any case fails, 3 when no case fails but some
-  were not run, which is not a pass (Jeff, q2).
+  [BUILD_LINK_OUT=<dir>]`, the one command: one line per case, `<case id> <what> :
+  pass|fail|not run (<why>; <why it may be skipped>)`, the evidence under
+  `BUILD_LINK_OUT` (default `dist/build-link/<UTC time>/`). A case not run passes only
+  when the platform cannot run it by its nature, as the tool writes down (finch:
+  `4-engine`; Windows: `1s` and `2s`, with no `script(1)`), or when
+  `BUILD_LINK_ALLOW_SKIP` names it, CI's job's one explicit list of the cases it may
+  skip (a name that is no case stops the run); any other case not run fails, so a
+  native host that lacks what a case needs fails it. The program exits 0 when no case
+  fails (allowed skips included), 1 when one fails, 2 when it cannot start; `make
+  build-link` exits 0, or make's 2 on any failure, its `Error <code>` line naming the
+  program's code (Jeff, q2 and q3).
 
 ## Defaults and fallbacks
 
-- No setting, flag or variable is added; the product binary has no fault switch
-  (decision 11).
+- No setting, flag or variable of the driver is added; the product binary has no fault
+  switch (decision 11). `make build-link` alone reads `BUILD_LINK_ALLOW_SKIP`, unset
+  by default, which skips nothing (Jeff, q3).
 - Relied on: the endpoint each runtime resolves for its engine (decision 3); the runtime's
   default capability set, less `NET_RAW`; the resolver the runtime gives the relay
   container, reached on port 53 alone (decision 7).
@@ -219,7 +227,8 @@ each form of decision 3, from fake runtimes; the arguments of the holder, the si
 runs and the build container (decisions 4 to 7); the check's verdict and exact message for
 each part, sound and broken, from recorded inspect and rule dumps; `doctor`'s lines; the
 probe refusing a remote engine before anything is created. CI's Docker job runs `make
-build-link` on Linux with docker (rootful), with case 4's faults.
+build-link` on Linux with docker (rootful), with case 4's faults, its
+`BUILD_LINK_ALLOW_SKIP` empty: every case runs there.
 
 Native, in the item's worktrees, `make build`, `make warden`, then `make build-link`
 with the host's runtime; every case in build mode, and cases 1 and 2 also in shell mode
@@ -248,7 +257,7 @@ under `script(1)` where the machine has it:
 
 - **macos-finch**: finch on macOS, its VM running.
 - **container-any** (Jeff, q1.3): on macbook, finch; on windows-desktop, podman machine,
-  where the shell-mode cases are given back with the reason (no `script(1)`).
+  where the shell-mode cases are expected skips (no `script(1)`) and pass (Jeff, q3).
 - **linux-any** (Jeff, q1.2), on linux-amd64-tester1: four runs, docker rootful, docker
   rootless, podman rootful and podman rootless, each naming its configuration in the
   evidence.
