@@ -413,6 +413,14 @@ findings:
     by: cloud/20261218T173912Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: c3e22937d7551930d2484f4ee2b05fd36efbad3c
+  - id: f36
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/evalimage.go:436
+    text: 'dfe382c moves the sidecar write after the rename. When the rename succeeds and the write of <base>.sha256 fails, downloadVerified returns the error with the new file already in place of the base, and FetchEvalImage returns before activateBase: index.json and the layer cache keep the earlier file''s sha256, size and ETag for a file that now holds other bytes. Before this delta the same failure left the base untouched. On the refresh path (no --source, --force or --sha256; imageprepare.go:78-87) Prepare then prints ''warning: could not check the base image for new media (...); preparing the current base'' and prepares a layer from the replaced file, recording the earlier hash as its base_sha256 (prepare.go:294, :306). The note''s line for this choice, ''the command fails; the base stays'', holds on neither count there: the command goes on, and the base that stays is not the one the manifest describes. The branch has no test: ignoring the WriteFile error, or not removing the sidecar, passes the package''s tests (both mutations run). Nothing in the driver or the pinned kit reads the sidecar. Trigger: an image prepare that downloads new media under the base''s existing file name while <base>.sha256 cannot be written (a read-only or held file, a full disk). Reproduced on Linux with a temporary test through Driver.Prepare: after the warning line the manifest held the first media''s sha256 and size and the file held the second media''s bytes; not run on Windows. Suggested fix: make a base that is in place always the recorded one, for example by writing the sidecar only after activateBase has saved the manifest, so that a sidecar failure still fails the command but leaves the store describing the file it holds; add a test of the branch through FetchEvalImage or Prepare that fails without it; and correct the note''s line.'
+    by: cloud/20261218T193041Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: dfe382c6da52217f975c0718d320e63d32f6656a
 marks:
   - step: design
     result: pass
