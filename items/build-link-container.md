@@ -15,6 +15,10 @@ In the extracted repository, in this order: classify each configuration; fix the
 - The copy left in buildwarden is frozen and removed in a later step after the install design (the generalized K3b) (2026-12-14).
 - The Linux cases (Linux qemu, a native Linux container runtime, a firewalld KVM host) go to a dedicated cloud Linux machine Jeff is setting up, not WSL2 (2026-12-14).
 - The loop profiles of the five driver repositories land first (driver-loop-profiles), so every extraction is gated from its first build; Jeff names them in config.yaml, program/componentization first, after that item merges (2026-12-14).
+- Reach between bridges is left to each runtime and not made a checked part: proving the rules in force inside each runtime's VM would be over-complex for the gap; the guide names it (q1.1, 2026-12-18).
+- linux-any (linux-amd64-tester1) validates the Linux runtimes: docker and podman, rootful and rootless (q1.2, 2026-12-18).
+- container-any runs finch on macbook and podman machine on windows-desktop (q1.3, 2026-12-18).
+- buildwarden's entry is after the driver repository's (q1.4, 2026-12-18).
 
 ## Decided without Jeff
 
@@ -27,3 +31,10 @@ In the extracted repository, in this order: classify each configuration; fix the
 - The relay's namespace is isolated right after it starts, before relay-started; the per-build check runs once, after the build container is created and before it starts, so a refusal is DRV-54's fourth row (the engine's, from the probe, its first).
 - Parts made per build are reported by doctor as checked by each build, never as sound: doctor has no build to read them in.
 - The native script is a Go program run by make build-link, portable to the three systems; case 4 breaks each part through a test-only build tag, since breaking it for real would change the machine's runtime settings.
+- Reach between bridges is outside DRV-79 here: the build's and the relay's own filters keep both from every other network, so what is left (a non-build container reaching the relay) is named in the guide as a limit, not as a part doctor reports.
+- The per-build check sees every part, since the build's privilege is the runtime's engine (it already runs the privileged sidecar), so the guide names no part it cannot see and doctor needs no privilege a build lacks.
+
+## Merge order
+
+1. buildwarden/buildwarden-driver-container: the guide's "The build link" section.
+2. buildwarden/buildwarden: the mapping row, which links to that section.

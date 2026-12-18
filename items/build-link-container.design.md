@@ -4,10 +4,7 @@ The container driver keeps the build-link guarantee (DRV-79) in every configurat
 accepts, states each configuration's class and parts in its guide (DRV-81), checks each
 build's parts before the build container starts and reports them in `doctor` (DRV-82), and
 proves it natively with a repeatable script (DRV-83). Read at the driver repository's
-`origin/program/componentization` (f378de3) and buildwarden's (246802cd).
-
-**Waits on q1.1**: how reach between bridges is kept and checked. What depends on it is
-marked "(q1.1)" where it stands; nothing there is written on an assumed answer.
+`origin/program/componentization` (f378de3) and buildwarden's (7b115eee).
 
 ## Decisions
 
@@ -65,7 +62,7 @@ marked "(q1.1)" where it stands; nothing there is written on an assumed answer.
    gateways are the host's, its other addresses other builds') are dropped; the rest is
    accepted. Why: the relay then reaches what a host-mode relay reaches, and neither the
    host nor another build's relay (the case `relay-control-plane-build-link` closed for
-   vm mode). What reaches the relay from other networks: (q1.1).
+   vm mode). What reaches the relay from other networks is the runtime's (decision 8).
 8. **The parts and their names**, used alike in the guide, the errors and `doctor`:
 
    | Part | Sound when |
@@ -75,20 +72,30 @@ marked "(q1.1)" where it stands; nothing there is written on an assumed answer.
    | `build namespace` | the holder's namespace has exactly decision 6's rules in both backends, and IPv6 off and dropped (decision 5) |
    | `build container` | created as decision 4 says, whatever the runtime's defaults add (podman's `containers.conf` can add mounts, devices and capabilities) |
    | `relay namespace` | the relay's namespace has exactly decision 7's rules, and IPv6 off and dropped |
-   | reach between bridges | (q1.1) |
+
+   **Reach between bridges is left to each runtime, and is not a part** (Jeff, q1.1). DRV-79
+   holds without it: decisions 6 and 7 keep the build and its relay from every other
+   network. What it still decides is whether a container of the runtime that is not a
+   build (an operator's other workload) reaches this build's relay on its guest ports,
+   and what such a container sends there the relay takes as the build's. docker isolates
+   bridges by default, finch through nerdctl's isolation plugin, podman only for a network
+   created with its `isolate` option. The driver neither changes nor checks it: the rules
+   in force are in each runtime's firewall, inside its VM on macOS and Windows, in a form
+   each version changes, and proving them would cost more than the gap. The guide names
+   it (decision 12).
 
 9. **The per-build check** runs once, after the build container is created and before it
-   starts, and checks each part above that the build's privileges see (q1.1 for which
-   those are). The namespaces are read with the sidecar image, read-only, as they were
-   written; the network and the container through the runtime's inspect. The first part
-   found unsound refuses the build: a fixable error naming it, the build container never
-   starts, and everything is torn down (DRV-54, fourth row; `engine`, from the probe,
-   the first row). The probe of `run` checks `engine` alone: the others are made per
-   build.
+   starts, and checks each part above. The build's privilege is the runtime's engine,
+   through which it already runs the privileged sidecar, so it sees every part. The
+   namespaces are read with the sidecar image, read-only, as they were written; the
+   network and the container through the runtime's inspect. The first part found unsound
+   refuses the build: a fixable error naming it, the build container never starts, and
+   everything is torn down (DRV-54, fourth row; `engine`, from the probe, the first row).
+   The probe of `run` checks `engine` alone: the others are made per build.
 10. **`doctor`** prints one line per part after the runtime's line: `engine` as sound or
-    not; each part made per build as checked by each build, never as sound; (q1.1) for
-    reach between bridges and for the privilege the guide names. An unsound part blocks
-    it (DRV-25).
+    not; each part made per build as checked by each build, never as sound. The privilege
+    the guide names for it is a build's own: access to the runtime's engine. An unsound
+    part blocks it (DRV-25).
 11. **The native script** is the driver repository's own: `make build-link` runs a Go
     program under `tools/build-link/` (portable to macOS, Windows and Linux), which drives
     `dist/warden` with the driver, gives the build a static probe program of the
@@ -99,10 +106,13 @@ marked "(q1.1)" where it stands; nothing there is written on an assumed answer.
     for real would change the machine's runtime settings, which a native session must not.
 12. **The guide** (`docs/guide.md`) gains "The build link" (DRV-81): the configurations
     of decision 2 and their class; each part, what the per-build check checks of it,
-    what it cannot see (q1.1) and the privilege `doctor` needs (q1.1); which
-    configurations are natively validated, and the rest documented as not natively
-    validated (q1.3). "How It Works" and the remote-daemon bullet of "Choosing the
-    runtime" are corrected. `docs/how-it-works.md` gets the new flow (FLOW-15).
+    that it sees every part, and that `doctor` needs only a build's privilege, the
+    runtime's engine; reach between bridges as decision 8 states it, with each runtime's
+    behaviour, as left to the runtime and its operator; the configurations natively
+    validated, finch on macOS, podman machine on Windows, and docker and podman on Linux,
+    rootful and rootless (Jeff, q1.2, q1.3), and the rest (Docker Desktop, podman machine
+    on macOS, finch on Windows and on Linux) as not natively validated. "How It Works"
+    and the remote-daemon bullet of "Choosing the runtime" are corrected. `docs/how-it-works.md` gets the new flow (FLOW-15).
 13. **buildwarden's mapping row** (`docs/development/bootstrap.md`, the container row's
     isolation cell) says: by configuration (DRV-80), its parts and checks in the driver's
     guide, linked. No other file there changes: the copy left there is frozen.
@@ -118,7 +128,7 @@ probe of run, run, doctor: resolve the runtime (as today), then
 setup (as today); the build network is created as a bridge on the /29, IPv6 off
 start the relay container (as today)
 isolate the relay: run --rm --privileged <netns image> --network container:<relay>
-    IPv6 off, ip6tables drop; decision 7's rules     (inbound: q1.1)
+    IPv6 off, ip6tables drop; decision 7's rules
 report relay-started; the claim (as today)
 holder (as today, IPv6 off)
 isolate the build: the sidecar in the holder's namespace, decisions 5 and 6
@@ -126,7 +136,6 @@ create the build container (as today) + --cap-drop NET_RAW
                                         --security-opt no-new-privileges
 check the build link (decision 9):
     engine, build network, build namespace, build container, relay namespace
-    (reach between bridges: q1.1)
     the first unsound -> fixable error naming the part; teardown; no start
 start the build container (as today); shell mode: the same, held, then attach
 doctor: the runtime's line (as today); a line per part (decision 10)
@@ -135,7 +144,7 @@ doctor: the runtime's line (as today); a line per part (decision 10)
 **buildwarden/buildwarden**, `feat/build-link-container`: the mapping row (decision 13).
 
 **Merge order:** the driver repository's PR first, then buildwarden's, whose row links to
-the guide's new section (q1.4).
+the guide's new section (Jeff, q1.4).
 
 ## What a user sees
 
@@ -165,8 +174,7 @@ the guide's new section (q1.4).
   build link: relay namespace: made by each build and checked before it starts
   ```
 
-  and (q1.1) a line for reach between bridges. A remote engine blocks it with the error
-  above.
+  A remote engine blocks it with the error above.
 - The guide's "Choosing the runtime": `DOCKER_CONTEXT` and `CONTAINER_HOST` select a
   local context or connection; a remote daemon is refused. The new section of decision 12.
 - In the repository: `make build-link [RUNTIME=<finch|docker|podman>]
@@ -195,8 +203,12 @@ The item is the build-link boundary (GLOBAL-06). Its posture after it:
   on port 53 alone.
 - What the sidecar runs is still the trusted image, by digest in a release; it now also
   runs in the relay's namespace, and reads both namespaces for the check.
-- Each part is checked at every build before the build container starts; (q1.1) what
-  is left to `doctor` and its privilege.
+- Each part is checked at every build before the build container starts; `doctor` needs
+  no privilege a build lacks.
+- Left to the runtime, unchecked (Jeff, q1.1): whether a container of the runtime that is
+  not a build reaches a build's relay on its guest ports (decision 8). It reaches neither
+  the build nor, through the relay, anything a build could not; what it sends there the
+  relay records as the build's. The guide says so, and which runtimes isolate bridges.
 - Remote engines, whose host parts nothing here could check, are refused.
 
 ## Tests
@@ -222,8 +234,7 @@ under `script(1)` where the machine has it:
    public address on a port the nat does not redirect; IPv6 (the gateway's and the
    relay's link-local addresses); a packet socket and a raw socket, refused. Through the relay:
    the gateway, a LAN address, 169.254.169.254, 100.100.100.200 and the second build's
-   relay on 8300 each answer `502`, recorded in the ledger. (q1.1: a container of the
-   runtime that is not a build, reaching this build's relay.)
+   relay on 8300 each answer `502`, recorded in the ledger.
 3. Nothing of another build is visible: a build writes markers in `/`, `/tmp`, `/work`
    and an image `VOLUME`; the next build of the same base image, on the same /29, sees
    none.
@@ -232,9 +243,11 @@ under `script(1)` where the machine has it:
    stray member, an extra rule in each namespace, IPv6 left on in each, docker's
    resolver rules left, `NET_RAW` kept, a host mount; `DOCKER_HOST` or `CONTAINER_HOST`
    naming a remote host refuses the probe before any output directory exists and blocks
-   `doctor`. (q1.1: reach between bridges broken.)
+   `doctor`.
 
 - **macos-finch**: finch on macOS, its VM running.
-- **container-any**: the machine's own runtime (q1.3); on Windows the shell-mode cases
-  are given back with the reason (no `script(1)`).
-- The Linux configurations: (q1.2).
+- **container-any** (Jeff, q1.3): on macbook, finch; on windows-desktop, podman machine,
+  where the shell-mode cases are given back with the reason (no `script(1)`).
+- **linux-any** (Jeff, q1.2), on linux-amd64-tester1: four runs, docker rootful, docker
+  rootless, podman rootful and podman rootless, each naming its configuration in the
+  evidence.
