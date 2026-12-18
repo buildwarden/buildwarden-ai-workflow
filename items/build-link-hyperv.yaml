@@ -26,9 +26,11 @@ work:
   - repository: buildwarden/buildwarden-driver-hyperv
     trunk: program/componentization
     branch: feat/build-link-hyperv
+    pr: 6
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/build-link-hyperv
+    pr: 200
     after:
       - buildwarden/buildwarden-driver-hyperv
 hosts:
@@ -93,7 +95,11 @@ marks:
     by: jeff
     when: 2026-12-18T23:19:26Z
     note: 'Jeff: Approved'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 13f25aa78d25c8c935dc88eb1582e60df0245514
+      buildwarden/buildwarden-driver-hyperv: 96b80cf2f7b3718c7020588f484b364341faa427
     by: cloud/20261218T231929Z
-    until: 2026-12-19T01:19:32Z
+    when: 2026-12-18T23:38:12Z
+    note: 'driver 96b80cf (PR 6), buildwarden 13f25aa7 (PR 200): no COM, integration services off and read back, found switch refused, --image chain check, guide, make build-link; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
