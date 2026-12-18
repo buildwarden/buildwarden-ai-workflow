@@ -64,6 +64,25 @@ questions:
     answer: 'Jeff, in the sitting: "Yes, after (Recommended)": buildwarden after the driver repository; the item yaml carries it.'
     answered_at: 2026-12-18T05:27:13Z
     applied: design
+  - id: q2
+    text: |-
+      Four questions from the review's findings f1 to f4; what does not depend on them is pushed already (driver 6e2ac25): case 1 now finds each fetch in the ledger by its own channel (an open record of its method and URL, scheme included, that a close record ends), and case 3 fails when any marker but the one in / was not written or not tried.
+      1. (f1) Where should make build-link keep its evidence when BUILD_LINK_OUT is not given? The design (decision 8, 'What a user sees', 'Defaults and fallbacks') names both the binary dist/build-link and the default evidence directory dist/build-link/<UTC time>/. A file cannot hold a directory, so every run without BUILD_LINK_OUT, AGENTS.md's macos-vz case 7 as written, exits 2 before any case. Depends on it: the default in tools/build-link/main.go and its -out help, the Makefile's comment, the guide's sentence, the design's text, and a test that the default directory can be made beside a built dist/build-link.
+      2. (f2) What should native case 1 expect of the ledger? The design says it 'records each exchange': the HTTPS fetch, the HTTP fetch, the name and the control plane. build-ledger v1 has records only for HTTP channels and artifacts; the relay at the kit pin (d0285551) forwards DNS with no record (the idea relay-dns-not-in-ledger), and its control plane (relay/controlplane.go) answers /health itself, with no record either. Depends on it: what case 1 checks, its line's wording, the guide's case 1 and the design's case 1 sentence.
+      3. (f3) What should native case 2 expect of the guest's traffic before warden-boot? The design: the guest's NIC counters at the probe's start are not zero, 'and the relay's log and ledger show what it received of it (its DHCP lease, macOS's own requests)'. As built: the counters (out > 0) and a DHCP ACK in relay.log are judged; the ledger is kept as evidence, not judged, because what macOS sends before warden-boot varies by version and network, and mDNS, its commonest traffic, is no HTTP channel and has no ledger record. Depends on it: judgeTraffic and its test, the guide's case 2 and the design's case 2 text.
+      4. (f4) Should native case 3 keep a marker in /? The design lists markers in /, /tmp, /var/tmp, /Users/Shared and the build user's home, and an NVRAM variable. On macOS / is the sealed read-only system volume, so no build can write that marker and it tests nothing; as built, a / marker the guest cannot write is listed under the line and not failed, a choice not asked. Depends on it: report.MarkerDirs, case 3's judging and its test, the guide's case 3 and the design's case 3 text.
+    options:
+      - '1a (recommended): the evidence goes under dist/build-link-evidence/<UTC time>/ by default, as you chose for build-link-firecracker (q2.1); the -out help, the Makefile comment, the guide and the design say so; the binary keeps its name.'
+      - '1b: the binary is renamed (for example dist/build-link-run); the Makefile, AGENTS.md, the guide and the design change to the new name; the evidence keeps dist/build-link/<UTC time>/.'
+      - '2a (recommended): case 1 checks that the ledger verifies and records the HTTPS fetch and the HTTP fetch, each as its own complete channel (pushed); the name and the control plane are proved by the relay''s answer alone, and the line, the guide and the design say the ledger records no name lookup or control-plane request, as you chose for build-link-firecracker (q2.2).'
+      - '2b: keep ''records each exchange'': case 1 waits for relay changes that record name lookups and control-plane requests (a ledger spec change), filed as an idea that blocks this item.'
+      - '3a (recommended): keep it as built: the NIC''s counters and the DHCP lease in relay.log are judged, the ledger is evidence only; the design''s case 2 text and the guide say so.'
+      - '3b: judge the ledger too: it must hold at least one channel the probe did not open (one of macOS''s own requests before warden-boot); a run in which macOS makes no HTTP(S) request before warden-boot fails case 2.'
+      - '4a (recommended): drop / from the markers: case 3 writes and looks for markers in /tmp, /var/tmp, /Users/Shared and the home and the NVRAM variable, every one of which must be written; no marker is excused; the design and the guide list those.'
+      - '4b: keep / listed as built: checked when the guest writes it, listed under the line as not writable when it cannot; the design''s case 3 text and the guide say so.'
+    blocks: build
+    by: cloud/20261218T052718Z
+    asked_at: 2026-12-18T06:03:58Z
 findings:
   - id: f1
     class: fix
