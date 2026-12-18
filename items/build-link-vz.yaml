@@ -204,3 +204,7 @@ marks:
     by: cloud/20261218T163743Z
     when: 2026-12-18T16:47:29Z
     note: 'delta pass from driver dddbb29: f1-f4 each really fixed, q2 applied; no new findings'
+leases:
+  - step: validate/macos-vz
+    by: host:macos-vz/macbook.attended-20261218T174958Z
+    until: 2026-12-19T13:50:27Z
