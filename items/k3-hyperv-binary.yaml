@@ -497,6 +497,14 @@ findings:
     by: cloud/20261218T193041Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: ed42353a08fc821f8ed87fdbcbf08152c5e61bc8
+  - id: f46
+    class: note
+    rule: The note
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/clean.go:208
+    text: 'The note''s lines for ed42353 hold against the code except for two sentences. ''Under another file name no driver command touches it'' (the leftover .part) is too wide: clean with cache: true removes the cache directory whole. In the ''recording it'' case the note does not say that on a refresh the command goes on to a prepare that fails at its first disk step, nor that ''the earlier bytes were already replaced by the rename'' leaves out a download of the same bytes (both in this pass''s other notes). The three orderings, ''The round is attended'' and the same-name .part sentence match evalimage.go, imageprepare.go and f40.'
+    by: cloud/20261218T193041Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: ed42353a08fc821f8ed87fdbcbf08152c5e61bc8
 marks:
   - step: design
     result: pass
