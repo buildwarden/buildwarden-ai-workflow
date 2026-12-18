@@ -295,7 +295,11 @@ marks:
     by: host:macos-finch/macbook.attended-20261218T174958Z
     when: 2026-12-18T18:37:58Z
     note: 'make build-link RUNTIME=finch: 1s and 2s (shell mode under script(1)) fail, the probe never runs: tools/build-link shellCase writes the shell''s input before the shell is up and macOS loses it; sent after, both pass by hand; doctor, 1, 2, 3 and every 4 fault pass, 4-engine expected skip; evidence/build-link-container/macos-finch-47393fc96c53.md'
-leases:
   - step: validate/container-any
+    result: fail
+    at:
+      buildwarden/buildwarden: c64c6a0f92a4f41878ec42af90b1a0e4512a2b20
+      buildwarden/buildwarden-driver-container: 47393fc96c537296d1accec900cacbe066580ff6
     by: host:container-any/macbook.attended-20261218T174958Z
-    until: 2026-12-19T13:50:58Z
+    when: 2026-12-18T18:48:37Z
+    note: 'make build-link RUNTIME=finch (container-any is finch here): 1s and 2s (shell mode under script(1)) fail, the probe never runs: tools/build-link shellCase writes the shell''s input before the shell is up and macOS loses it; sent after, both pass by hand; doctor, 1, 2, 3 and every 4 fault pass, 4-engine expected skip; same as macos-finch; evidence/build-link-container/container-any-47393fc96c53.md'
