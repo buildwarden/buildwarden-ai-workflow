@@ -122,6 +122,15 @@ findings:
       buildwarden/buildwarden: 74f6729ddc1226e2e30b487b9c6b91c87b909482
       buildwarden/buildwarden-driver-qemu: d0671c52af26e8eb5df8739f73dd0f638bc274fa
     closed_by: cloud/20261216T192136Z
+  - id: f7
+    class: fix
+    rule: 'design (What a user sees: Unchanged, the environment variables WARDEN_QEMU_BUILD_VNC and WARDEN_QEMU_BUILD_MONITOR); brief (no change of behaviour)'
+    where: buildwarden/buildwarden-driver-qemu:internal/qemu/vm.go:233
+    text: 'absVNC now hands QEMU the unix: VNC path made absolute against the driver''s working directory, where the linked copy (QEMU run in warden''s directory) bound the relative path as given; the monitor''s path, made absolute at cba305ca, is the same and TestDebugKnobPathsStayTheDrivers now fixes both. An absolute path breaks where the relative one did not, in two ways. Trigger 1: on macOS, from a directory whose absolute path is about 95 bytes or more (sun_path is 104; Linux 108), WARDEN_QEMU_BUILD_VNC=unix:vnc.sock (or WARDEN_QEMU_BUILD_MONITOR=monitor.sock) warden build --driver qemu ...: the build QEMU refuses with ''UNIX socket path ... is too long'' and the build fails, where the linked copy binds ./vnc.sock at any depth (the same 104-byte limit the branch just fixed for vlan.sock). Trigger 2: the same from a directory whose path holds a comma: QEMU''s option parser splits the display at it (a literal comma must be doubled) and refuses the argument. Fix: keep what QEMU is given short and relative while the socket stays in the driver''s directory, e.g. a symlink in the work directory to the path''s absolute directory (unix:<link>/<name>, which bind follows), with commas doubled; test a long working directory and a comma. Or, if an absolute path with these limits is acceptable, that changes a variable the design lists as unchanged: ask Jeff.'
+    by: cloud/20261218T002357Z
+    found_at:
+      buildwarden/buildwarden: 74f6729ddc1226e2e30b487b9c6b91c87b909482
+      buildwarden/buildwarden-driver-qemu: d0671c52af26e8eb5df8739f73dd0f638bc274fa
 marks:
   - step: design
     result: pass
