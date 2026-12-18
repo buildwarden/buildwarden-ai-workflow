@@ -47,6 +47,9 @@ that idea closes. Validating it needs a firewalld (Fedora or RHEL-family) KVM ho
 - dist/build-link's last line, `end`, re-runs setup and then `sudo warden doctor`, kept as evidence; either failing fails the line and the run, exit 1 (review f4).
 - Case 1 finds the HTTPS and HTTP fetches as closed channels of their method and URL, and the artifact by its name, in `warden inspect --json` (review f5).
 - The directories `dist/build-link` makes above its evidence directory go to the sudo user with the evidence, so the user's `make clean` can remove them.
+- A killed process (a VMM, or a build's driver) counts as gone only once its whole thread group has exited: while a large guest's memory is freed its executable can no longer be read but its TAPs are still open, and reap, clean and the next build's acquireSlot took it for gone, so the next build's check found its slot's TAPs held (linux-kvm, the suite after its kill case). Each kill now waits for that, reapWait (10 s) at most, acquireSlot's too (it waited 5 s).
+- dist/build-link runs the holder build as warden itself, with the user's credentials and its own process group, not under runuser, which passes no SIGINT on, so its warden outlived case 2; case 2 fails when the holder ended before the case did.
+- The probe waits 4 minutes for a request the relay carries upstream: the slot rules drop the relay's packets to the host and the other slots, and the relay's dial has no timeout of its own, so its 502 comes only when the relay VM's kernel gives up the connect (about 127 s).
 - The rules the unit tests compare with were recorded from setupSteps applied in a network namespace with iptables 1.8.10 (nf_tables backend, whose IPv4 output matched legacy's byte for byte) and nft 1.0.9; legacy ip6tables could not be recorded there.
 
 ## Merge order
