@@ -68,6 +68,15 @@ questions:
     asked_at: 2026-12-16T23:16:23Z
     answer: 'Jeff, 2026-12-16: "Fix f28 and retry" — said to the proposal: one more round limited to f28 with its test and the reference row; no other notes touched.'
     answered_at: 2026-12-16T23:20:40Z
+  - id: q2
+    text: 'The windows-hyperv round at 46525d7 failed qualification: the pinned suite (v0.7.0-dev.6) sends a 16-character claim token, and the relay disk''s init (copied unchanged at the pin, decision 82) and the driver''s RelaySeed.Validate accept only 64 lowercase hex digits. suite-claim-token-relay-vm fixed this in core (DRV-85, merged 3f4b578e), but no tag holds it: program/componentization is at df101cf9 = v0.7.0-dev.6-30. The design says the pin is a tag (decision 6, yours), moves only by make pin-core with a tag (10, 11: module-check refuses a pseudo-version), and that the builder stops if the pin would move. extract-firecracker moved its pin to a pseudo-version instead. The same range also changes tools/relay-vm/init (26bf70e3, GUEST-57: the upstream interface accepts only the claim port, written for relays sharing the Hyper-V NAT) and cmd/relay (binds the build link alone). Nothing more can be built for case 3 until the pin''s form is decided; the trunk is merged in and pushed at 53177568. How does the pin move?'
+    options:
+      - You tag v0.7.0-dev.7 at program/componentization's head; I move the pin with make pin-core CORE_TAG=v0.7.0-dev.7 and leave this repository's init as it is (GUEST-57's init rules filed as their own item); the round runs again
+      - You tag v0.7.0-dev.7; I move the pin with make pin-core and also carry GUEST-57's INPUT rules into tools/relay-disk/init with its recipe test, in this item
+      - 'Pin a pseudo-version of program/componentization''s head, as extract-firecracker did: make pin-core and module-check accept a pseudo-version of core (reverses decisions 6, 10 and 11), no tag'
+    blocks: build
+    by: cloud/20261218T105606Z
+    asked_at: 2026-12-18T11:06:57Z
 findings:
   - id: f1
     class: fix
