@@ -569,3 +569,7 @@ marks:
     by: cloud/20261218T193041Z
     when: 2026-12-18T19:47:20Z
     note: 'Delta from c3e22937 at dfe382c6 by one read-only examiner and the loop reviewer: fix f36 (a sidecar write that fails after the rename leaves the new file in place while the manifest keeps the earlier file''s hash; no test), notes f37-f40. Ran make test, both lints, -race on the touched tests, five mutations and a temporary reproduction in a copy; nothing ran on Windows.'
+leases:
+  - step: build
+    by: cloud/20261218T193041Z
+    until: 2026-12-18T21:47:25Z
