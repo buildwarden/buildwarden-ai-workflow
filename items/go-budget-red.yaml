@@ -9,7 +9,17 @@ work:
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
     branch: feat/go-budget-red
-leases:
+    pr: 30
+triggers:
+  - kind: security
+    why: the branch changes AGENTS.md, DESIGN.md, LOOP.md, budget/budget_test.go
+    by: wf
+    raised_at: 2026-12-18T23:43:29Z
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: 245f19d5c4a219243bfa8e4b00ae52072debf485
     by: cloud/20261218T233708Z
-    until: 2026-12-19T01:41:14Z
+    when: 2026-12-18T23:43:29Z
+    note: 'pushed 245f19d5 (PR #30): Go budget 6,250 -> 6,300 in budget test, LOOP.md, AGENTS.md, DESIGN.md; make test and make lint pass; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
