@@ -47,6 +47,22 @@ questions:
     answer: '1: 1a (by construction; the backing-chain refusals: an element that is not a local file, has an external data file, or lies in a qemu work directory). 2: neither 2a nor 2b as written. Jeff, in the sitting: a host-path build takes either "script AND optional image" or "containerfile with the image path as the from statement". Then: "If the way it might be used is to keep the semantics similar in interface, then the from statement as image and script as translated containerfile makes sense and it should fail if image is also passed. However, it''s not 100% clear if this translation would work then for Windows given it''s powerscript and has different rules ... So for now, I''m leaning the simpler first approach (I.e. expected to have different files for different drivers) since it has fewer moving parts, but we can reevaluate it later as a filed idea." So: a Containerfile whose FROM is a host path uses that file as the image, with 1a''s checks exactly as --image; its RUN steps are the build script; passing --image as well as such a FROM is refused (fixable). A Containerfile is per driver: no cross-driver reuse or FROM override (the idea containerfile-across-drivers holds that). Accepted risk: the Containerfile''s author chooses the host file.'
     answered_at: 2026-12-18T16:56:43Z
     applied: design
+  - id: q2
+    text: |-
+      q1 is folded in (decision 5): --image and a host-path FROM are by construction, their chains judged, and --image with a host-path FROM is refused. The design is complete but for three details of decision 5, each written with the recommendation and marked (asked). Nothing else depends on them.
+      1. Should --image beside a FROM that is a catalog name (FROM alpine:3.21) still override it, as today, so that only a host-path FROM is refused beside --image? Your answer says 'no ... FROM override' about a host-path FROM; today --image always wins over any FROM (linuxguest.RequestImage), and the guide's own example passes --image with a context that may hold a Containerfile.
+      2. Should a host-path FROM be the image whatever runs as the script? warden translates a Containerfile's RUN steps only for a Linux guest without --script: with --script, or for a Windows guest (where it runs build.ps1 or --script and never translates), the FROM still reaches the driver while its RUN steps do not run. That is a third form beside your two (script with optional image; Containerfile with FROM as image).
+      3. Is it within the accepted risk that a host-path FROM's chain, judged exactly as --image's, may end in a raw element that is any file the user can read (an SSH key, a credentials file)? The build then reads it as its disk and can send it upstream through its relay, which records it. With --image the operator chooses that; with FROM the build context's author does.
+    options:
+      - '1a (recommended): keep the override of a catalog FROM, as today. Costs: two rules for --image beside a FROM (a catalog one is overridden, a host path is refused); the override question stays with containerfile-across-drivers.'
+      - '1b: refuse --image beside any FROM but scratch. Costs: one rule, but a qemu build with --image and a Containerfile that has a FROM stops building, beyond the build link.'
+      - '2a (recommended): the FROM is the image whatever the script; which script runs stays warden''s, as today. Costs: the third form stays, and a Windows Containerfile''s RUN steps are ignored while its FROM is used (warden''s staging, not this item''s).'
+      - '2b: refuse a host-path FROM when the script is not that Containerfile''s translated RUN steps (--script, or a Windows guest), fix: pass the file with --image. Costs: a host-path FROM differs from a catalog FROM, which --script and Windows keep using; one more refusal.'
+      - '3a (recommended): within the accepted risk, as answered (''exactly as --image''); the guide names it. Costs: a build context can make a build read any file the user can read.'
+      - '3b: for a host-path FROM only, refuse a raw element (qcow2 only). Costs: a FROM image over a raw base must be passed with --image instead; a qcow2 the user owns can still be named.'
+    blocks: design
+    by: cloud/20261218T165651Z
+    asked_at: 2026-12-18T17:04:04Z
 leases:
   - step: design
     by: cloud/20261218T105606Z
