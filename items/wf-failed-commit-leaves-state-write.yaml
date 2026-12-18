@@ -39,7 +39,10 @@ marks:
     by: cloud/20261218T230306Z
     when: 2026-12-18T23:17:10Z
     note: 'fix built; make test and make lint pass (lint with golangci-lint v2.16.0, the image''s v2.5.0 cannot load go 1.26 config); the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: b54912f8b8a46b1f80d8ceb3f8766ec9ea03f54d
     by: cloud/20261218T230306Z
-    until: 2026-12-19T01:19:42Z
+    when: 2026-12-18T23:23:26Z
+    note: full pass; notes f1 (cat-file error read as absent), f2 (API.md Change line)
