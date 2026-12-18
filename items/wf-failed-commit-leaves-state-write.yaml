@@ -46,3 +46,7 @@ marks:
     by: cloud/20261218T230306Z
     when: 2026-12-18T23:23:26Z
     note: full pass; notes f1 (cat-file error read as absent), f2 (API.md Change line)
+leases:
+  - step: merge
+    by: cloud/20261218T234510Z
+    until: 2026-12-19T01:47:09Z
