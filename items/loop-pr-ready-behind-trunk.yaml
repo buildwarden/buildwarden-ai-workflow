@@ -38,3 +38,7 @@ marks:
     by: cloud/20261218T230306Z
     when: 2026-12-18T23:23:31Z
     note: full pass; note f1 (LOOP.md overstates marks standing after a conflicting merge)
+leases:
+  - step: merge
+    by: cloud/20261218T234510Z
+    until: 2026-12-19T01:50:16Z
