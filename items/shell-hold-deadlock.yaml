@@ -1,0 +1,3 @@
+item: shell-hold-deadlock
+title: 'warden shell dies after about 90 s idle: warden-io --hold''s holdForShell ends in select {}, which Go''s runtime declares a deadlock once no timer is left, killing the build container (kit cmd/warden-io/initialize.go, trunk too; seen on macos-finch in build-link-container''s evidence)'
+priority: 62
