@@ -31,3 +31,7 @@ work:
     branch: feat/build-link-hyperv
 hosts:
   - windows-hyperv
+leases:
+  - step: design
+    by: cloud/20261218T223219Z
+    until: 2026-12-19T00:34:41Z
