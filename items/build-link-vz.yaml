@@ -146,3 +146,7 @@ marks:
     by: cloud/20261218T052718Z
     when: 2026-12-18T05:59:50Z
     note: 'full pass: four fix findings f1-f4, each for Jeff (evidence dir under the binary''s path; case 1 ledger check too loose; case 2 pre-boot traffic no longer judged on the ledger; case 3 excuses any unwritten marker), notes f5-f6'
+leases:
+  - step: build
+    by: cloud/20261218T052718Z
+    until: 2026-12-18T08:00:22Z
