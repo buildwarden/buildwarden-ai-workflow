@@ -36,6 +36,8 @@ In the extracted repository, in this order: classify each configuration; fix the
 - Case 3: the kept build's work directory goes under the evidence directory (`--tmpdir`) and is removed after the case, so `warden clean` is not run on the Mac's other kept builds.
 - The guest's build devices are one virtio NIC, two Apple virtio block devices (0x106b:0x1a00, the disk and its NVRAM, as macOS's first run showed and QEMU's vmapple model has them) and bridges, judged by count, not by the snapshot; the snapshot holds only what the guest shows beside them, so a run's evidence file can replace it as it is.
 - Only a running vz build keeps build B from starting: Virtualization.framework processes cannot be told Linux from macOS (finch's Linux VM stopped build B at the first run), so they are listed in the evidence, and a build whose VM macOS refuses for its limit of two macOS VMs (VZErrorDomain code 6) is reported as not run with that reason, as the design's 'room for two macOS VMs' asks.
+- The proof of q4 is a VM-socket connection from the guest to the Mac (CID 2) on each TCP port case 2 tries on the link; a refusal, a reset, no answer or a guest that cannot open a VM socket passes, since each leaves the build no channel, and only an accepted connection fails.
+- The probe reads `ioreg` three levels deep (f11), so each device's attached list is its virtio transport and the function driver above it; the snapshot's lists were written from the survey of the native run at 8a4c2c0 (each device's function driver), not copied from a run's file, which the next run's file confirms or replaces (they are listed, not judged).
 
 ## Merge order
 
