@@ -86,6 +86,17 @@ questions:
     answer: 'Jeff, in the sitting. 1: "can it not use a temp directory in the host''s native temp location? If not then I agree with the recommended option." (so: by default the evidence goes in a directory under the host''s native temp location if it can; only if it cannot, 1a, dist/build-link-evidence/<UTC time>/). 2-4: "The recommendations are approved." (2a, 3a, 4a).'
     answered_at: 2026-12-18T16:37:41Z
     applied: f8f8557dccc7a8923f5ec80486135a049ac66342
+  - id: q3
+    text: |-
+      One question, from validate/macos-vz's fail at driver f8f8557 (evidence/build-link-vz/macos-vz-f8f8557dccc7.md). What does not depend on it is pushed with it: the guest's disk is recognised (Apple's virtio block ID 0x106b:0x1a00, two of them: the disk and its NVRAM, as QEMU's vmapple model of Virtualization.framework has them, so the judge's '0 block devices' was its own mistake); the probe records what macOS binds to each PCI device; and finch's Linux VM no longer stops build B (only a running vz build does; macOS refusing a third macOS VM, VZErrorDomain code 6, is reported as not run).
+      1. What should case 2's line 'the guest's devices are its disk and that NIC alone' accept of the five other Apple PCI devices the guest shows? The design (case 2; Security) says: its disk and that NIC alone, no directory share, socket, serial, console or other device; the VM has no device but its per-build disk and NVRAM clones and that NIC. Found: the build configures only the disk and the NIC (vz_create_macos_vm: no graphics, input, console, serial, socket or entropy), yet the guest shows five more Apple-vendor (0x106b) devices, which come with the virtual Mac platform (VZMacPlatformConfiguration) and no setting removes: 0x1a01 (class 0x0c03fe, a USB device), 0x1a08, 0x1a0c and 0x1a11 (class 0xff0000, unassigned) and 0x1a0d (class 0x078000, communication, other). What each one is has not been identified. Depends on it: judgeDevices and its test, the guide's case 2, the design's case 2 text and Security note, and whether macos-vz can pass.
+    options:
+      - '1a (recommended): accept exactly these five, by vendor and device ID, as the virtual Mac''s own platform devices, each listed under the line with what macOS binds to it; any other device, an Apple one included, fails naming it. The design''s case 2 and Security note and the guide say the VM has no device the build configures but its disk and NVRAM clones and the NIC, beside the platform devices every virtual Mac has. Costs: a macOS release that adds a platform device fails the line until the list is extended.'
+      - '1b: judge only what the build configures (one virtio NIC, the two Apple virtio block devices, bridges) and list every other Apple-vendor device under the line, not judged; the design and the guide say so. Costs: a device Virtualization.framework adds later passes unread.'
+      - '1c: keep the case as written (no device but the disk, its NVRAM and the NIC): the line fails on every macOS guest until the five are identified from the next run''s evidence (the probe now records what macOS binds to each) and this is asked again. Costs: macos-vz cannot pass until then.'
+    blocks: build
+    by: cloud/20261218T173033Z
+    asked_at: 2026-12-18T18:53:48Z
 findings:
   - id: f1
     class: fix
