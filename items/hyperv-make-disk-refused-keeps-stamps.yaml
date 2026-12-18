@@ -1,3 +1,12 @@
 item: hyperv-make-disk-refused-keeps-stamps
 title: 'A refused make-disk.sh --force leaves a good relay disk unusable: the Hyper-V driver''s recipe removes both stamps (.link-channel, .source) before moving the new disk into place (decision 88''s order), so when the move fails because a build has the disk open ("a build is using ...; run again when no build is running", exit 1) the old disk is intact but every later build is refused for a missing link-channel stamp until the recipe is rerun; put the stamps back when the move fails (evidence/k3-hyperv-binary/windows-hyperv-ed42353a08fc.md case 12)'
-priority: 67
+kind: fix
+priority: 4
+brief:
+  problem: 'tools/relay-disk/make-disk.sh removes both stamps (dist/hyperv-relay-boot.link-channel and .source) before it moves the new disk into place (decision 88 of k3-hyperv-binary). When the move fails because a build has the disk open, the script prints ''a build is using <disk>; run again when no build is running'' and exits 1 with the old disk intact but unstamped, so every later build and doctor refuse it (''no link-channel stamp'') until the recipe is run again (seen in k3-hyperv-binary''s round 3, case 12). The fix: keep the old stamps until the move has succeeded, or write them back when it fails, so a refused install leaves dist/ exactly as it was; a run stopped between the move and the stamps still leaves a disk with no stamp, which the driver refuses and the recipe rebuilds. Exit 1 and the message are unchanged. A test of the recipe covers the refused move (the old disk and both stamps unchanged). The design''s decision 88 text and docs/driver.md, if it states the order, follow the change. Unchanged: the build itself, the stamps'' content, the driver''s check of them, the core init. Native round on windows-hyperv: make-disk.sh --force while a build holds the disk exits 1 with the message and leaves dist/ unchanged (both stamps and the disk by sha256), then a build passes; make-disk.sh --force with no build running installs and stamps the disk.'
+work:
+  - repository: buildwarden/buildwarden-driver-hyperv
+    trunk: program/componentization
+    branch: feat/hyperv-make-disk-refused-keeps-stamps
+hosts:
+  - windows-hyperv
