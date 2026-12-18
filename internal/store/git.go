@@ -133,7 +133,9 @@ func (g stateGit) fetch() error {
 // closed, commits those paths only and pushes. On a rejected push it takes
 // its commit back, brings the checkout to origin/queue and runs fn again on
 // the state that won, Tries times in all. It pushes or changes nothing: on
-// any failure the checkout is left without the change. fn's first error
+// any failure the checkout is left without the change, and where a failed
+// commit's change cannot be taken back the error names what is left and
+// how to clear it, never "nothing is changed". fn's first error
 // commits nothing and is returned as it is; a later one is a CommitError
 // with Code 4. A change that leaves every item as it was commits nothing.
 func Change(dir, worker, message string, fn func(*State) error) error {
@@ -152,7 +154,9 @@ func Change(dir, worker, message string, fn func(*State) error) error {
 			return err
 		}
 		if err := g.commit(worker, message, paths); err != nil {
-			g.discard(paths)
+			if left := g.discard(paths); left != "" {
+				return fmt.Errorf("%w; %s", err, left)
+			}
 			return fmt.Errorf("%w; nothing is changed", err)
 		}
 		rejected, err := g.push()
@@ -214,14 +218,46 @@ func (g stateGit) apply(fn func(*State) error) ([]string, error) {
 }
 
 // discard takes the paths' uncommitted changes back, after a commit of
-// them failed.
-func (g stateGit) discard(paths []string) {
-	_, _ = g.run(append([]string{"reset", "-q", "--"}, paths...)...)
+// them failed, without the index, which another git process may hold
+// locked: each file is written back from HEAD, or removed where HEAD has
+// none, and unstaging is a best effort. It returns "" when the paths stand
+// as HEAD has them, and otherwise what is left and how to clear it.
+func (g stateGit) discard(paths []string) string {
+	var tracked, added []string
 	for _, p := range paths {
-		if _, err := g.run("checkout", "-q", "--", p); err != nil {
-			_, _ = g.run("clean", "-fq", "--", p)
+		file := filepath.Join(g.dir, filepath.FromSlash(p))
+		if blob, err := g.run("cat-file", "blob", "HEAD:"+p); err == nil {
+			tracked = append(tracked, p)
+			_ = os.WriteFile(file, []byte(blob), 0o644)
+		} else {
+			added = append(added, p)
+			_ = os.Remove(file)
 		}
 	}
+	_, _ = g.run(append([]string{"reset", "-q", "--"}, paths...)...)
+	status, err := g.lines(append([]string{"--no-optional-locks", "status", "--porcelain",
+		"--untracked-files=all", "--"}, paths...)...)
+	if err == nil && len(status) == 0 {
+		return ""
+	}
+	left := []string{fmt.Sprintf("whether any is left is not known (%v)", err)}
+	if err == nil {
+		left = left[:0]
+		for _, l := range status { // "XY <path>"
+			left = append(left, strings.TrimSpace(l[2:]))
+		}
+	}
+	var clear []string
+	if len(tracked) > 0 {
+		clear = append(clear, "git checkout HEAD -- "+strings.Join(tracked, " "))
+	}
+	if len(added) > 0 {
+		clear = append(clear, "git rm -qf --cached --ignore-unmatch -- "+
+			strings.Join(added, " "), "rm -f -- "+strings.Join(added, " "))
+	}
+	return fmt.Sprintf("the change is left in %s (%s), where the command run again "+
+		"reads it as made: clear it there with %s", g.dir, strings.Join(left, ", "),
+		strings.Join(clear, "; "))
 }
 
 // forward brings the checkout to origin/queue, by fast-forward only.
