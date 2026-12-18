@@ -58,6 +58,8 @@ questions:
     blocks: all
     by: wf
     asked_at: 2026-12-18T00:35:00Z
+    answer: 'Absolute, documented: go back to f6''s behaviour. A relative WARDEN_QEMU_BUILD_MONITOR or unix: WARDEN_QEMU_BUILD_VNC path is made absolute against the driver''s working directory, and docs/driver.md states the limits (socket path 104 bytes on macOS, 108 on Linux; no commas), with QEMU''s own error explaining a refusal. Drop the work-directory link; f7 is accepted as a documented difference for these debug-only settings, and f8 goes with the link.'
+    answered_at: 2026-12-18T00:38:48Z
 findings:
   - id: f1
     class: fix
