@@ -137,3 +137,7 @@ marks:
     by: host:macos-finch/macbook.attended-20261217T230655Z
     when: 2026-12-18T00:18:00Z
     note: 'finch v1.19.0: cases 1-8 all as expected (shell exit 7/0 under script; SIGINT 130, SIGTERM 1, driver and warden killed leave nothing, warden clean; runtime selection and finch VM stop/start; suite exit 0 every verdict ok; pin copy the same but bug address); evidence/extract-container/macos-finch-309e415bf034.md'
+leases:
+  - step: publish
+    by: cloud/20261218T002357Z
+    until: 2026-12-18T02:24:31Z
