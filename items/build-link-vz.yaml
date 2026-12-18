@@ -212,3 +212,7 @@ marks:
     by: host:macos-vz/macbook.attended-20261218T174958Z
     when: 2026-12-18T17:59:19Z
     note: 'make build-link exits 1: case 2 ''the guest''s devices are its disk and that NIC alone'' fails (0 virtio block devices; 7 Apple 0x106b PCI devices incl. two 0x1a00 storage unaccounted for); build B lines not run as finch''s Linux VM counts as another VM; cases 1, rest of 2, 3 kept, 4 as expected; evidence/build-link-vz/macos-vz-f8f8557dccc7.md'
+leases:
+  - step: build
+    by: cloud/20261218T173033Z
+    until: 2026-12-18T20:49:31Z
