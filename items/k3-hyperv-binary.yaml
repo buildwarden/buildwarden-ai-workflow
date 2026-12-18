@@ -437,6 +437,14 @@ findings:
     by: cloud/20261218T193041Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: dfe382c6da52217f975c0718d320e63d32f6656a
+  - id: f39
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/evalimage.go:432
+    text: 'Behaviour c3e2293 already had and this delta does not cause, around the line it reorders; Jeff decides whether any becomes an item. (1) The download is renamed over the active base before anything else is checked. When a VM has the base open as a parent (a running build, a --keep-vms build, a kept prepare VM; builds do not take hyperv-prepare), a forced or same-name fetch fails at the rename after the whole download, as round 2''s evidence shows for the second prepare''s VM, and the error is reported as not fixable. The delta now removes the .part there. Decision 102 and native case 8 cover two prepares only. (2) With --sha256, the digest is compared after that rename; on a mismatch FetchEvalImage removes the file and its sidecar (evalimage.go:245-247), which under an unchanged file name is the active base the manifest still names. Read at both heads; not run. (3) docs/driver.md now says ''A download that fails leaves no partial file in the cache'': that holds for a download that returns an error; a prepare whose process is ended mid-download leaves its .part, which the next download of the same file name overwrites.'
+    by: cloud/20261218T193041Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: dfe382c6da52217f975c0718d320e63d32f6656a
 marks:
   - step: design
     result: pass
