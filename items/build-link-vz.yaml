@@ -101,6 +101,15 @@ findings:
     found_at:
       buildwarden/buildwarden: bfde57bcc0026ed14ee533f67143ba50d95e1f3c
       buildwarden/buildwarden-driver-vz: dddbb29ecd1dd2c7164912c02ad1cba420146984
+  - id: f5
+    class: note
+    rule: UX-01
+    where: buildwarden/buildwarden-driver-vz:docs/guide.md:221
+    text: '''Network Architecture'' still says ''The host relay process creates a socketpair and attaches one end to the VM'', directly under the new paragraph that links to ''The build link'', which says (correctly) that the driver makes the pair, hands the relay its end as fd 3 and gives the build''s end to Virtualization.framework. The bullet is the trunk''s, not caused by the diff; the guide now states both.'
+    by: cloud/20261218T052718Z
+    found_at:
+      buildwarden/buildwarden: bfde57bcc0026ed14ee533f67143ba50d95e1f3c
+      buildwarden/buildwarden-driver-vz: dddbb29ecd1dd2c7164912c02ad1cba420146984
 marks:
   - step: design
     result: pass
