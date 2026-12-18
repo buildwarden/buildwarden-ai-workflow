@@ -515,3 +515,7 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261218T175936Z
     when: 2026-12-18T18:52:53Z
     note: 'case 8: image prepare --force fetches the base before taking the hyperv-prepare lock (imageprepare.go Prepare: FetchEvalImage, then PrepareBase''s TryHostLock), so a second prepare ran beside it, and the first failed on its rename (Access is denied), leaving an 11.7 GB .part (downloadVerified keeps it on a failed rename and writes the sidecar before it). Preparation and cases 1-7 pass (qualification exit 0, timing all inside limits), 21 pass, 9-20 not run; service 9e83d11e at c3e22937 left installed; evidence/k3-hyperv-binary/windows-hyperv-c3e22937d755.md'
+leases:
+  - step: build
+    by: cloud/20261218T193041Z
+    until: 2026-12-18T21:30:47Z
