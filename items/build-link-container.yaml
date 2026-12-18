@@ -219,6 +219,15 @@ findings:
     found_at:
       buildwarden/buildwarden: c64c6a0f92a4f41878ec42af90b1a0e4512a2b20
       buildwarden/buildwarden-driver-container: ec7274004640e60cd7782b69b30f583169d76252
+  - id: f11
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-driver-container:tools/build-link/main.go:9
+    text: 'The package comment still gives each line as ''<case id> <what> : pass|fail|not run (<why>)''. Since q3, report prints a skipped case as ''not run (<why>; <why it may be skipped>)'', as the design''s ''What a user sees'', the guide''s make build-link row and the paragraph just below it say. The comment''s format line is stale and should match.'
+    by: cloud/20261218T165651Z
+    found_at:
+      buildwarden/buildwarden: c64c6a0f92a4f41878ec42af90b1a0e4512a2b20
+      buildwarden/buildwarden-driver-container: 47393fc96c537296d1accec900cacbe066580ff6
 marks:
   - step: design
     result: pass
