@@ -103,6 +103,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 13f25aa78d25c8c935dc88eb1582e60df0245514
       buildwarden/buildwarden-driver-hyperv: 96b80cf2f7b3718c7020588f484b364341faa427
+  - id: f3
+    class: note
+    rule: 'Consolidation: duplication'
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/imagechain.go:86
+    text: inWorkDir re-parses the work-directory name warden-hyperv-<id>-* that clean.go (lines 272-281) already parses inline, and workDirPrefix in removal.go names; one helper beside workDirPrefix would serve both. In tools/build-link, validID repeats protocol.ValidBuildID, keyValues repeats internal/hyperv's, and relayTarget is declared in both plan.go and probe/main.go (result could hold it).
+    by: cloud/20261218T231929Z
+    found_at:
+      buildwarden/buildwarden: 13f25aa78d25c8c935dc88eb1582e60df0245514
+      buildwarden/buildwarden-driver-hyperv: 96b80cf2f7b3718c7020588f484b364341faa427
 marks:
   - step: design
     result: pass
