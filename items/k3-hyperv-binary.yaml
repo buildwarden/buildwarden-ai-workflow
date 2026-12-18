@@ -466,3 +466,7 @@ marks:
     by: cloud/20261218T173912Z
     when: 2026-12-18T17:44:45Z
     note: 'Pin moved to v0.7.0-dev.7 by make pin-core at c3e22937 (q2 applied): go.mod, go.sum, tools/relay-disk/init now core''s at the tag with core''s test ported, README. No driver Go code changed. CI 9/9 green, verified by API.; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261218T173912Z
+    until: 2026-12-18T19:44:57Z
