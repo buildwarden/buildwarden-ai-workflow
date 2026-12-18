@@ -291,6 +291,15 @@ findings:
     found_at:
       buildwarden/buildwarden: ae578bed4ad4ca3a98a0ec56bcb866386fd13c00
       buildwarden/buildwarden-driver-vz: a5504442aab4b61453119a1de4a4aa5981c278fc
+  - id: f15
+    class: note
+    rule: UX-01
+    where: buildwarden/buildwarden-driver-vz:docs/guide.md:333
+    text: 'Case 2''s VM-socket sentence in the guide, ''(a refusal, a reset or no answer; a guest that cannot open a VM socket, or a port not tried, fails the line, since the check did not run)'', does not say that the first three pass, and lists only two of the ways the line fails as a check that did not run: the design''s case 2 (q5) also names an error of the probe''s own (judgeVsock: ''not tried: the probe failed at ...''), and the note''s line a connect that ends any other way (''..., not a refusal''). A reader who sees either failure finds neither in the guide. Suggested wording: a refusal, a reset or no answer within the wait passes; a connection fails naming the port; a guest that cannot open a VM socket, a port not tried, an error of the probe''s own or a connect that ends any other way fails the line.'
+    by: cloud/20261218T200624Z
+    found_at:
+      buildwarden/buildwarden: ae578bed4ad4ca3a98a0ec56bcb866386fd13c00
+      buildwarden/buildwarden-driver-vz: a5504442aab4b61453119a1de4a4aa5981c278fc
 marks:
   - step: design
     result: pass
