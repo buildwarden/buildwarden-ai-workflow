@@ -171,7 +171,8 @@ func (w *world) PR(k item.Work) (derive.PR, error) {
 			k.Trunk)
 	}
 	pr := derive.PR{Head: g.Head, MergeCommit: g.MergeCommit, Draft: g.Draft,
-		Merged: g.Merged, Mergeable: gh.Mergeable(g.Mergeable)}
+		Merged: g.Merged, Mergeable: gh.Mergeable(g.Mergeable),
+		Behind: gh.Behind(g.Mergeable)}
 	if !g.Merged {
 		if pr.CI, _, err = w.e.gh.CI(k.Repository, g.Base, g.Head); err != nil {
 			return derive.PR{}, err
