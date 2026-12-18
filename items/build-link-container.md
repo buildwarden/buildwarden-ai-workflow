@@ -15,3 +15,15 @@ In the extracted repository, in this order: classify each configuration; fix the
 - The copy left in buildwarden is frozen and removed in a later step after the install design (the generalized K3b) (2026-12-14).
 - The Linux cases (Linux qemu, a native Linux container runtime, a firewalld KVM host) go to a dedicated cloud Linux machine Jeff is setting up, not WSL2 (2026-12-14).
 - The loop profiles of the five driver repositories land first (driver-loop-profiles), so every extraction is gated from its first build; Jeff names them in config.yaml, program/componentization first, after that item merges (2026-12-14).
+
+## Decided without Jeff
+
+- Every configuration (finch, docker and podman on each host system, rootful and rootless) is by configuration, one class for all: the build network is a bridge the runtime makes on its host, with the host's gateway address, and DRV-79 holds by the namespaces' rules and the runtime's settings.
+- A remote engine is one the runtime reaches other than by a unix socket, a named pipe, or ssh or tcp to a loopback address (podman machine's connection), as the runtime itself resolves it; run (its probe included) and doctor refuse it, clean, reap and attach do not, so leftovers on one can still be removed.
+- The build container drops NET_RAW and runs with no-new-privileges, as the brief lists: a packet socket bypasses netfilter, and no-new-privileges costs nothing since translation refuses USER and the script runs as root.
+- IPv6 is disabled and dropped in the build's and the relay's namespaces, and the build network is created with IPv6 off: both, so a runtime that ignores one is still caught by the check.
+- The build namespace accepts the relay on its guest ports alone (UDP 53, TCP 53, 80, 443, 8300), drops 127.0.0.11 on every port, removes the runtime's rules in both netfilter backends, and drops inbound but loopback and replies: nothing from the host reaches the build unasked.
+- The relay's egress refuses GUEST-46's host-mode list and 100.64.87.0/24 (every build's block: its gateways are the host's), and accepts port 53 to its container's own nameservers: the container relay then reaches what a host-mode relay does, and its own name resolution keeps the runtime's resolver.
+- The relay's namespace is isolated right after it starts, before relay-started; the per-build check runs once, after the build container is created and before it starts, so a refusal is DRV-54's fourth row (the engine's, from the probe, its first).
+- Parts made per build are reported by doctor as checked by each build, never as sound: doctor has no build to read them in.
+- The native script is a Go program run by make build-link, portable to the three systems; case 4 breaks each part through a test-only build tag, since breaking it for real would change the machine's runtime settings.
