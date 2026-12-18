@@ -55,6 +55,10 @@ findings:
     by: cloud/20261217T230730Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: 934c6303490126ec42b7ab734b3ba7ec43474c4b
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden-driver-hyperv: 2348a174eea41c089f8f2584622933d41111d4c6
+    closed_by: cloud/20261217T230730Z
   - id: f4
     class: note
     rule: Native validation
