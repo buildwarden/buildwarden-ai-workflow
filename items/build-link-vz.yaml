@@ -37,14 +37,17 @@ triggers:
     why: 'the build-link boundary: both ends of the socket pair become close-on-exec so no child of the driver inherits the build''s end; a test pins the build VM''s device set'
     by: cloud/20261218T052718Z
     raised_at: 2026-12-18T05:28:16Z
+    reviewed_at: 2026-12-18T05:30:38Z
   - kind: surface
     why: guide 'The build link', how-it-works and AGENTS.md change; make build-link with BUILD_LINK_OUT, per-case output lines, exit codes 0/1/2
     by: cloud/20261218T052718Z
     raised_at: 2026-12-18T05:28:16Z
+    reviewed_at: 2026-12-18T05:30:38Z
   - kind: departure
     why: no host- or operator-made part, so no per-build check or doctor part and case 4 not applicable (brief's use cases 2, 3); Mac addresses outside GUEST-46 reported relay-side; a Go program not a script
     by: cloud/20261218T052718Z
     raised_at: 2026-12-18T05:28:16Z
+    reviewed_at: 2026-12-18T05:30:38Z
 questions:
   - id: q1
     text: |-
@@ -65,3 +68,8 @@ marks:
     by: cloud/20261218T052718Z
     when: 2026-12-18T05:28:16Z
     note: design complete with q1 folded in (buildwarden after the driver)
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-18T05:30:38Z
+    note: 'Jeff, in the sitting: "Approved"'
