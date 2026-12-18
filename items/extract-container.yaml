@@ -164,3 +164,6 @@ leases:
     until: 2026-12-18T02:25:46Z
     released: 2026-12-18T00:25:57Z
     why: not merged; the next run tries again
+  - step: validate/macos-finch
+    by: host:macos-finch/macbook.attended-20261218T023127Z
+    until: 2026-12-18T22:32:21Z
