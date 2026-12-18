@@ -213,7 +213,11 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-18T00:14:55Z
     note: 'delta: socket fix sound; f6 fix: WARDEN_QEMU_BUILD_VNC unix: path now resolves in the work dir, not warden''s directory (make absolute like the monitor''s, test both)'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 74f6729ddc1226e2e30b487b9c6b91c87b909482
+      buildwarden/buildwarden-driver-qemu: d0671c52af26e8eb5df8739f73dd0f638bc274fa
     by: cloud/20261216T192136Z
-    until: 2026-12-18T02:15:30Z
+    when: 2026-12-18T00:17:03Z
+    note: 'f6 fixed: a unix: WARDEN_QEMU_BUILD_VNC path is made absolute like the monitor''s; TestDebugKnobPathsStayTheDrivers; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
