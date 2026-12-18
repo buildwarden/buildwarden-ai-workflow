@@ -405,6 +405,14 @@ findings:
     by: cloud/20261218T173912Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: c3e22937d7551930d2484f4ee2b05fd36efbad3c
+  - id: f35
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-driver-hyperv:tools/relay-disk/init:270
+    text: 'Two sentences of the item''s files predate Jeff''s answer on f33 (''Carry core''s rules'', 2026-12-18) and do not point to it. The design''s decision 82 still carries the copy taken again at v0.7.0-dev.7 under its [mine] mark, with no [Jeff] line for his answer. The note''s build section ''Build, the pin moves to v0.7.0-dev.7 (q2)'' still reads ''q2 offered leaving this repository''s init as it was or carrying core''s new rules; his answer names neither'', which is true of q2''s answer and is now settled by the line under ''Decided by Jeff''. Neither sentence contradicts what is built: tools/relay-disk/init at c3e2293 is byte-identical to core''s tools/relay-vm/init at the tag (blob 80c1d3dc in both). Suggested, at the next change to these files: mark the sentence of decision 82 as his, and add ''settled by his answer on f33'' to the build section''s line.'
+    by: cloud/20261218T173912Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: c3e22937d7551930d2484f4ee2b05fd36efbad3c
 marks:
   - step: design
     result: pass
