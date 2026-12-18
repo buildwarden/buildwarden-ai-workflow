@@ -399,15 +399,15 @@ marks:
     by: cloud/20261218T040245Z
     when: 2026-12-18T04:41:00Z
     note: 'delta: trunk merge 3cad918b (extract-vz) keeps firecracker, container, vz and qemu lines and anchors in AGENTS.md, structure.md, drivers.md; driver unchanged; notes f3-f5, f10 stay'
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: 76086290650e4c3a4a3017795199ef7f980595fd
+      buildwarden/buildwarden-driver-qemu: 996557257302e84ddf84f8a1efd75afe997fa0d9
+    by: machine:windows-desktop/windows-desktop.20261218T061001Z
+    when: 2026-12-18T06:11:05Z
+    note: merged as buildwarden/buildwarden df101cf93381bdead772680e79325403cceba6f3, buildwarden/buildwarden-driver-qemu 7216c61606f942d0dbd7f50a46b396d3ff89efde
 leases:
   - step: publish
     by: cloud/20261218T050146Z
     until: 2026-12-18T07:16:08Z
-  - step: merge
-    by: machine:windows-desktop/windows-desktop.20261218T052001Z
-    until: 2026-12-18T07:20:20Z
-    released: 2026-12-18T05:20:31Z
-    why: not merged; the next run tries again
-  - step: merge
-    by: machine:windows-desktop/windows-desktop.20261218T061001Z
-    until: 2026-12-18T08:10:55Z
