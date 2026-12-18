@@ -304,3 +304,7 @@ marks:
     by: cloud/20261218T200624Z
     when: 2026-12-18T20:17:44Z
     note: 'f7 (tests read the embedded snapshot; a run''s file copies over cleanly) and f8 (guide names the file, not its contents) fixed at driver ad17eea; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261218T200624Z
+    until: 2026-12-18T22:18:57Z
