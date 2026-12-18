@@ -150,6 +150,11 @@ findings:
     found_at:
       buildwarden/buildwarden: 1e687c33be4ed07d45826759222314f80dc94d94
       buildwarden/buildwarden-driver-firecracker: 37b1a2630d4d5e97b1c7cb169a7b6063af6773c4
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden: 1e687c33be4ed07d45826759222314f80dc94d94
+      buildwarden/buildwarden-driver-firecracker: 3e7c710a5adcb816e61e12b75021ceb8a487acd4
+    closed_by: cloud/20261218T055110Z
   - id: f6
     class: note
     rule: 'design (What a user sees: doctor)'
