@@ -92,6 +92,15 @@ findings:
     found_at:
       buildwarden/buildwarden: bfde57bcc0026ed14ee533f67143ba50d95e1f3c
       buildwarden/buildwarden-driver-vz: dddbb29ecd1dd2c7164912c02ad1cba420146984
+  - id: f4
+    class: fix
+    rule: What goes to Jeff
+    where: buildwarden/buildwarden-driver-vz:tools/build-link/judge_guest.go:140
+    text: 'Case 3 excuses every marker the first build could not write, not only the one the design cannot have. The note''s line names the read-only system volume at ''/''; judgeMarkers lists any unwritable marker under the line and fails only when none was written. Trigger: ''nvram buildlink-marker=...'' fails in the guest (or /Users/Shared, /tmp, /var/tmp or the home is not writable): case 3 passes with the NVRAM (auxiliary-storage clone) or that directory never tested, though the design lists each as a marker and the class rests on the per-build NVRAM clone. Two parts: (1) code: fail when a marker other than ''/'' was not written, with a judge_test case for an unwritten nvram marker; (2) excusing ''/'' at all changes what a native case expects (What goes to Jeff, 6) and was not asked: put it to Jeff with the design''s case 3 text (e.g. drop ''/'' from the markers, or keep it listed as not writable).'
+    by: cloud/20261218T052718Z
+    found_at:
+      buildwarden/buildwarden: bfde57bcc0026ed14ee533f67143ba50d95e1f3c
+      buildwarden/buildwarden-driver-vz: dddbb29ecd1dd2c7164912c02ad1cba420146984
 marks:
   - step: design
     result: pass
