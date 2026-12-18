@@ -117,6 +117,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 13f25aa78d25c8c935dc88eb1582e60df0245514
       buildwarden/buildwarden-driver-hyperv: 96b80cf2f7b3718c7020588f484b364341faa427
+  - id: f4
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-driver-hyperv:tools/build-link/probe/main.go:77
+    text: 'The new guard for a plan with no link port gives every link address, the reference 192.0.2.1 included, the same answer ''error: the plan names no link port'', so case2Link (lines.go:266) finds each equal to the reference and passes every link line with nothing tried, against decision 10''s ''a case it cannot run fails with the reason, never a pass''; TestNoLinkPort checks only the probe''s side. The program cannot produce such a plan today (Listen always includes 127.0.0.1, so ls.Port is set), hence a note: either let case2Link fail a link line whose reference answer is an ''error:'' (as not run), or drop the guard and its test as a state the program never makes.'
+    by: cloud/20261218T231929Z
+    found_at:
+      buildwarden/buildwarden: 45b1b254f39309a959ee6cc2450ec85f4ab9d760
+      buildwarden/buildwarden-driver-hyperv: e4f01cfbc9b876ea1e0b03205a2fbc006f7a034d
 marks:
   - step: design
     result: pass
