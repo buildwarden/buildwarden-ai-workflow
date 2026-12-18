@@ -120,6 +120,15 @@ findings:
     found_at:
       buildwarden/buildwarden: a5eb0e1faa1176504befd98f5600fc3cda04b788
       buildwarden/buildwarden-driver-container: 4920c29d7e1c4f936471d97c74a8655f1608e7d4
+  - id: f6
+    class: note
+    rule: Review
+    where: buildwarden/buildwarden-driver-container:internal/container/command.go:252
+    text: 'Duplication: for a named runtime, doctor resolves and classifies the engine twice, in doctorRuntime (runtime.go:177) and again in doctor (command.go:252). That runs ''docker context inspect'' or ''podman system connection list'' twice. doctorRuntime could return the engine it checked.'
+    by: cloud/20261218T043516Z
+    found_at:
+      buildwarden/buildwarden: a5eb0e1faa1176504befd98f5600fc3cda04b788
+      buildwarden/buildwarden-driver-container: 4920c29d7e1c4f936471d97c74a8655f1608e7d4
 marks:
   - step: design
     result: pass
