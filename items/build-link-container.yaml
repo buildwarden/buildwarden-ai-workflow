@@ -287,10 +287,15 @@ marks:
     by: cloud/20261218T165651Z
     when: 2026-12-18T17:34:37Z
     note: 'delta pass from driver ec72740: f8 and f9 really fixed, q3 applied; note f11 (stale line format in a package comment)'
-leases:
   - step: validate/macos-finch
+    result: fail
+    at:
+      buildwarden/buildwarden: c64c6a0f92a4f41878ec42af90b1a0e4512a2b20
+      buildwarden/buildwarden-driver-container: 47393fc96c537296d1accec900cacbe066580ff6
     by: host:macos-finch/macbook.attended-20261218T174958Z
-    until: 2026-12-19T13:50:43Z
+    when: 2026-12-18T18:37:58Z
+    note: 'make build-link RUNTIME=finch: 1s and 2s (shell mode under script(1)) fail, the probe never runs: tools/build-link shellCase writes the shell''s input before the shell is up and macOS loses it; sent after, both pass by hand; doctor, 1, 2, 3 and every 4 fault pass, 4-engine expected skip; evidence/build-link-container/macos-finch-47393fc96c53.md'
+leases:
   - step: validate/container-any
     by: host:container-any/macbook.attended-20261218T174958Z
     until: 2026-12-19T13:50:58Z
