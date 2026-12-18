@@ -216,7 +216,11 @@ marks:
     by: cloud/20261218T055110Z
     when: 2026-12-18T06:01:13Z
     note: 'delta pass from driver 37b1a263: f1-f5 each really fixed, q2 applied; no new findings'
-leases:
   - step: validate/linux-kvm
+    result: fail
+    at:
+      buildwarden/buildwarden: 1e687c33be4ed07d45826759222314f80dc94d94
+      buildwarden/buildwarden-driver-firecracker: 3e7c710a5adcb816e61e12b75021ceb8a487acd4
     by: host:linux-kvm/linux-amd64-tester1.attended-20261218T175739Z
-    until: 2026-12-19T13:58:09Z
+    when: 2026-12-18T18:51:10Z
+    note: 'case 4: the suite''s lifecycle cases after kill and reap fail at the per-build check, slot 0''s TAPs held by reap''s VMMs that outlive the case; case 6: build-link''s holder build outlives its case (holder.stop signals runuser, not warden), cascading cases 3, 4.x and the end; case 2''s via-relay host:8300 targets time out under ufw''s dropping INPUT instead of 502; case 1: setup --slots 2 leaves 14 slots without rules, which the root doctor reports; evidence/build-link-firecracker/linux-kvm-3e7c710a5adc.md'
