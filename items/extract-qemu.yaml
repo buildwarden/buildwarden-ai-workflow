@@ -359,3 +359,7 @@ marks:
     by: host:macos-qemu/macbook.attended-20261218T023127Z
     when: 2026-12-18T03:11:04Z
     note: all five cases as expected at 996557257302; suite passes both tiers (--guest linux); 3e run as worded (driver ends on SIGHUP) and with its group held, where clean kills the stopped run process, both QEMUs and the work dir; evidence/extract-qemu/macos-qemu-996557257302.md
+leases:
+  - step: build
+    by: cloud/20261218T040245Z
+    until: 2026-12-18T06:05:17Z
