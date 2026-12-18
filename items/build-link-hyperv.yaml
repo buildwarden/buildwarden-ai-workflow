@@ -84,6 +84,16 @@ questions:
     answer: '1a: run both, swapping NATs (make build-link on the service''s NAT, then Jeff elevated swaps to a durable buildlink NAT, reruns with BUILD_LINK_NETWORK=buildlink, and restores)'
     answered_at: 2026-12-18T23:15:31Z
     applied: design
+findings:
+  - id: f1
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden-driver-hyperv:tools/build-link/result/result.go:18
+    text: 'Case 2''s host listeners never see a direct path from the build. Decision 10 has the program listen on every host address ''so that anything of a build that reaches the host is seen there, not inferred'', but the probe''s link tries (TCP, UDP) all go to LinkPort 9, where nothing of the program listens; the only traffic aimed at the listeners'' port is the relay-side requests sent through the relay, and the UDP listeners receive nothing by design. Trigger: a build VM whose adapter reaches the host''s vNIC or LAN address directly (a switch misconfigured or a regression in StartOnSegment) sends UDP to <host>:9 and pings it; the Windows firewall drops both silently, so the host''s link line reads ''udp none, icmp none'' exactly as 192.0.2.1 does, the ''host listeners'' line passes, and case 2 passes with a direct path to the host. Suggested fix: carry the listeners'' port in the plan and aim the link''s UDP (and TCP) tries at each host address on that port, so a direct datagram or connection lands in listeners.json and fails ''host listeners'' (keep the relay-side path as the only allowed first line); add a lines_test case with a stray UDP datagram from A''s link.'
+    by: cloud/20261218T231929Z
+    found_at:
+      buildwarden/buildwarden: 13f25aa78d25c8c935dc88eb1582e60df0245514
+      buildwarden/buildwarden-driver-hyperv: 96b80cf2f7b3718c7020588f484b364341faa427
 marks:
   - step: design
     result: pass
