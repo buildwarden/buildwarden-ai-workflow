@@ -1,6 +1,6 @@
 # Written by native/native-tick.sh (merge). One line of reason, no logs.
 machine: windows-desktop
-last_run: 2026-12-18T00:35:01Z
-outcome: merged
-reason: "merged: extract-firecracker; not merged: extract-vz (wf: GitHub does not report buildwarden/buildwarden#192 mergeable, or has not worked it out yet: run wf merge again, or look at the pull request)"
-since: 2026-12-18T00:35:01Z
+last_run: 2026-12-18T00:40:01Z
+outcome: waiting
+reason: "waiting: extract-container waits for GitHub to report buildwarden/buildwarden#188 mergeable, extract-vz waits for GitHub to report buildwarden/buildwarden#192 mergeable"
+since: 2026-12-18T00:40:01Z
