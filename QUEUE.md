@@ -7,6 +7,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | Item | Priority | State | Owed |
 |---|---|---|---|
 | program-land | 2 | held |  |
+| relay-claim-attempt-timeout | 2 | idea |  |
+| relay-init-announce-address | 2 | idea |  |
 | build-link-container | 3 | unknown | see Notes |
 | build-link-firecracker | 3 | unknown | see Notes |
 | build-link-hyperv | 3 | queued | design (cloud, waits for k3-hyperv-binary) |
@@ -65,12 +67,16 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-dns-not-in-ledger | 59 | idea |  |
 | containerfile-across-drivers | 60 | idea |  |
 | qemu-image-chain-layers | 61 | idea |  |
+| shell-hold-deadlock | 62 | idea |  |
+| check-purpose-lines | 65 | idea |  |
 
 29 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
 - program-land: q1 (a hold, resumes every program trunk has the program's last phase merged): Held until the program's end (program-north-star Decision 12): program-land lands the componentization program, so it starts only once every program trunk has the program's last phase merged. Resume then, or earlier on Jeff's word for an early landing. Recommended: resume it
+- relay-claim-attempt-timeout: an idea to scope: warden's relay claim: a failing connect attempt lasts ~5 s on windows-hyperv before Claim retries, so even with the relay announcing itself the claim lands ~4.5 s after the relay is ready; bound the connect (1 s, retried to ~120 s) and not the answer, since a resent claim is refused 409 already claimed; a GET/HEAD health answer on :8301 as the readiness probe; and the relay's startup timings (init ready, listening, claimed) in its first output to the collector (evidence/research/relay-claim-wait-windows-hyperv-20261218.md)
+- relay-init-announce-address: an idea to scope: The relay init does not announce its upstream address: on windows-hyperv the host's ARP entry for the relay's static address, failed once because warden's first claim attempt goes out before the relay has it, then stays Incomplete ~58 s, so 2 of 3 builds waited ~62 s for the claim; a gratuitous ARP (arping -U) after the address is set made 4 of 4 claims land within ~4.5 s (evidence/research/relay-claim-wait-windows-hyperv-20261218.md)
 - prebuilt-artifacts: q10 (a hold, resumes program-end): (q1 in the old loop) Hold (Jeff, 2026-11-21), replacing the K1 hold: until the componentization program (FLOW-20) completes. The componentization program (FLOW-20) is the north star until it completes (Jeff, 2026-11-21): work not part of the component split waits; there is no release before the program ends and usage is low, so this item is cheaper done on the post-split structure. On resume the item returns to Design once for the delta the program's structure brings (K1's and later phases': the lookup beside the driver, relaysource, what a driver binary reports for host-files.json, BOOT-02), and that delta is reviewed (FLOW-06, FLOW-19). Recommended: resume: the componentization program has completed (name the process item that retired FLOW-20); the item goes back to Design for the delta
 - workdir-in-context: q1 (a hold, resumes program-end): Hold (Jeff, 2026-11-21), replacing the K1 hold: until the componentization program (FLOW-20) completes. The componentization program (FLOW-20) is the north star until it completes (Jeff, 2026-11-21): work not part of the component split waits; there is no release before the program ends and usage is low, so this item is cheaper done on the post-split structure. On resume the item returns to Design once for the delta the program's structure brings (K1's and later phases': newRequest's refusal, the kit's work-directory backstop, the FROM check under the base image, start.base_image), and that delta is reviewed (FLOW-06, FLOW-19). Recommended: resume: the componentization program has completed (name the process item that retired FLOW-20); the item goes back to Design for the delta
 - collector-failure-fails-open: an idea to scope: A collector failure on build-script, bootstrap or cwd reaches the build as 404, so a bootstrap config that failed to load reads as no config and exclusive trust silently becomes append (fails open)
@@ -123,6 +129,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - relay-dns-not-in-ledger: an idea to scope: buildwarden's overview.md says the relay records the build's DNS lookups, but the relay writes no ledger record for them and build-ledger v1 has none
 - containerfile-across-drivers: an idea to scope: One Containerfile across drivers: a local-development Containerfile whose script release builds reuse, with the image overridden or a driver-specific FROM (today a Containerfile is per driver; Windows' PowerShell rules may differ)
 - qemu-image-chain-layers: an idea to scope: A qemu build from an --image or a host-path FROM describes in its environment (vm-disk-chain) only the image's top file, not its backing chain, so the ledger does not cover the backing files' content
+- shell-hold-deadlock: an idea to scope: warden shell dies after about 90 s idle: warden-io --hold's holdForShell ends in select {}, which Go's runtime declares a deadlock once no timer is left, killing the build container (kit cmd/warden-io/initialize.go, trunk too; seen on macos-finch in build-link-container's evidence)
+- check-purpose-lines: an idea to scope: Every scenario a validation tool checks (the build-link tools' cases and lines, and their guide entries) carries at least a one-sentence reason: what it is necessary for or what it prevents. After the componentization program completes.
 
 ## Notes
 
