@@ -629,3 +629,21 @@ https://example.com/`, writes `/tmp/out.txt` and `warden-io post`s it.
 
 Result of the third session: **every case shows what the design expects at
 driver `bab3bb1c2ab9` with buildwarden `828a98eb0b5f`**.
+
+### buildwarden moved to `f1a614798bac` during the session — its checks rerun
+
+While this session ran, the cloud merged `program/componentization` into
+buildwarden `feat/extract-vz` again: `828a98eb0b5f` → `f1a614798bac`
+(`246802cd`, extract-container's merge). The diff is `AGENTS.md` and seven
+`docs/book` files only; `git diff --stat 828a98eb0 f1a614798 -- '*.go' go.mod
+go.sum Makefile tools cmd` is empty. The vz cases use the driver
+repository's `W/dist/warden` (kit pin `d02855517fb2`), which this does not
+touch. buildwarden's own checks for the host, at the new head:
+
+```
+git -C B checkout --detach f1a614798bac
+make -C B build                       # exit 0
+Signed warden-driver-vz with virtualization entitlement (identity: -)
+codesign -d --entitlements - B/dist/warden-driver-vz | grep com.apple.security.virtualization   # 1 match
+GOFLAGS=-count=1 make -C B test       # exit 0, every package ok
+```
