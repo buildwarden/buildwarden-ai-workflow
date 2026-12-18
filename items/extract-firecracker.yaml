@@ -214,3 +214,6 @@ leases:
       buildwarden/buildwarden: 37d95d838689fc3fc83f12feaadda1a4d4771b8d
       buildwarden/buildwarden-driver-firecracker: 49ca61b6db93342786852caabbd781c6a2d49d55
     why: 'unattended session cannot run sudo (case 1: setup --slots 2, root doctor) or kill (case 3: six of seven ends); the rest ran as expected at 49ca61b6db93, the suite passing both tiers only with --base-image ubuntu:24.04 --exit-script (reboot -f); needs an attended session or those permissions; evidence/extract-firecracker/linux-kvm-49ca61b6db93.md'
+  - step: validate/linux-kvm
+    by: host:linux-kvm/linux-amd64-tester1.attended-20261218T002002Z
+    until: 2026-12-18T20:20:37Z
