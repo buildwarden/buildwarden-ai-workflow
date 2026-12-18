@@ -131,7 +131,11 @@ marks:
     by: cloud/20261218T231929Z
     when: 2026-12-18T23:38:12Z
     note: 'driver 96b80cf (PR 6), buildwarden 13f25aa7 (PR 200): no COM, integration services off and read back, found switch refused, --image chain check, guide, make build-link; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden: 13f25aa78d25c8c935dc88eb1582e60df0245514
+      buildwarden/buildwarden-driver-hyperv: 96b80cf2f7b3718c7020588f484b364341faa427
     by: cloud/20261218T231929Z
-    until: 2026-12-19T01:39:25Z
+    when: 2026-12-18T23:42:25Z
+    note: 'full pass at driver 96b80cf, buildwarden 13f25aa: fix f1 (link tries aim at port 9, host listeners never see a direct path); notes f2, f3'
