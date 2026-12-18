@@ -489,6 +489,14 @@ findings:
     by: cloud/20261218T193041Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: ed42353a08fc821f8ed87fdbcbf08152c5e61bc8
+  - id: f45
+    class: note
+    rule: design (decision 97)
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/evalimage.go:277
+    text: 'Consequence of the sidecar now being written last, for Jeff to know; no change asked. After a sidecar write fails, nothing writes it later: the next prepare finds the base current (unchangedRemote) and activates without a download, so recordDownload is not reached. The base then stays without its .sha256, or, when the earlier one could be neither written nor removed, beside one holding the previous media''s hash, until new media arrives. The refresh that met the failure ends as a success after its warning. Run on Linux in a copy (a non-empty directory at base.vhdx.sha256): the first prepare warned and took the new base, the second printed ''is current'' and left the path as it was. The note states both and that nothing reads the sidecar, which holds for the driver and the pinned kit (read). Decision 97''s layout line (''a downloaded base, with <file>.sha256 beside it'') has this exception, and docs/driver.md never mentions the file its error names.'
+    by: cloud/20261218T193041Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: ed42353a08fc821f8ed87fdbcbf08152c5e61bc8
 marks:
   - step: design
     result: pass
