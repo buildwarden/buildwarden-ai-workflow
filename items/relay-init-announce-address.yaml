@@ -10,3 +10,7 @@ work:
     branch: feat/relay-init-announce-address
 hosts:
   - windows-hyperv
+leases:
+  - step: build
+    by: cloud/20261218T200624Z
+    until: 2026-12-18T23:07:52Z
