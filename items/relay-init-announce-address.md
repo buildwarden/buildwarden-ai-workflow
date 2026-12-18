@@ -17,5 +17,9 @@ change claimed 4 of 4 builds within ~4.5 s of the relay being ready.
 - The address announced is the one read back from the upstream interface
   (`ip -4 addr show`), one path for static and DHCP, rather than `nat_ip` or
   the lease's value; an interface with none gets a console line and no arping.
+- The brief keeps "the firecracker relay's own init" unchanged, but there is
+  none: Firecracker, qemu and VZ relays boot this same `tools/relay-vm/init`,
+  so each announces its upstream address too once its pin moves (measured
+  on Hyper-V only). The one shared init is changed, not forked.
 - No asset stamp changes: a relay boot disk built before this keeps working,
   with the old wait, until `refresh-cache.sh` rebuilds it.
