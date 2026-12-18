@@ -40,6 +40,7 @@ Convert and move in one step, onto the driver repository's program/componentizat
 - `docs/driver.md` also gains "Cleaning up": what `warden clean --driver qemu` now reaps and its lines, which the book never had to say.
 - On a system the driver does not look processes up on (Windows), `run` saves the state file with `tmp_root` and no `run`, so builds run as with the linked copy; reap of such a build is exit 1 at the QEMU listing, decision 8's error (review f1).
 - Both QEMUs run in the work directory and name `vlan.sock` relative to it, each with its pid file there (`relay.pid`, `build.pid`): under the suite's long temporary root the absolute socket path passed macOS's 104-byte limit and no build reached the relay (macos-qemu at 96c5e23; the linked copy has the same defect and stays frozen). The pid file keeps the work directory in each command line from its start, a direct-boot build VM's included, so reap finds both QEMUs as decision 8 says.
+- buildwarden's program/componentization was merged into feat/extract-qemu again (a253df4e) on Jeff's word ("Builders, both now", 2026-12-18), without a claim, after extract-container (#188) merged and put #190 in conflict: AGENTS.md keeps every frozen-copy line in merge order (firecracker, container, qemu), and structure.md takes the trunk's container line and this branch's qemu line, in the list's own order.
 
 ## Merge order
 
