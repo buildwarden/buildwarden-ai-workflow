@@ -1,0 +1,3 @@
+item: relay-claim-warden-adoption
+title: 'warden adopts relay-claim-attempt-timeout''s /healthz and startup times: relaycfg''s bounded dials (1 s, retried to ~120 s), the health check gating a single claim (refuse a relay without a 200 answer, keep following the proxy env), --verbose startup times, the Go relay''s /healthz, then the drivers'' relays; after relay-claim-attempt-timeout (Jeff, q1)'
+priority: 67
