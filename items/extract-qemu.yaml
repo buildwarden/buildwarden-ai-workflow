@@ -60,6 +60,11 @@ questions:
     asked_at: 2026-12-18T00:35:00Z
     answer: 'Absolute, documented: go back to f6''s behaviour. A relative WARDEN_QEMU_BUILD_MONITOR or unix: WARDEN_QEMU_BUILD_VNC path is made absolute against the driver''s working directory, and docs/driver.md states the limits (socket path 104 bytes on macOS, 108 on Linux; no commas), with QEMU''s own error explaining a refusal. Drop the work-directory link; f7 is accepted as a documented difference for these debug-only settings, and f8 goes with the link.'
     answered_at: 2026-12-18T00:38:48Z
+  - id: q2
+    text: 'review failed 4 times in a row; the last time: delta: q1 carried, f8 fixed; f9 fix: docs say a too-long debug socket stops the build with QEMU''s error, but QEMU''s stderr is discarded without -v and nothing watches the build QEMU exit, so the build waits to --timeout; f10 note: limits are 103/107 usable bytes. What changes before it is tried again?'
+    blocks: all
+    by: wf
+    asked_at: 2026-12-18T02:12:36Z
 findings:
   - id: f1
     class: fix
@@ -315,7 +320,11 @@ marks:
     by: cloud/20261218T002357Z
     when: 2026-12-18T00:50:59Z
     note: 'q1 applied: link reverted, relative debug sockets made absolute against the driver''s directory, limits documented in docs/driver.md; f8 closed (link gone); buildwarden took the trunk (firecracker''s extraction), AGENTS.md and drivers.md conflicts kept both sides; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden: 7f454833a867612f1290e2eb2fdade4da0915eec
+      buildwarden/buildwarden-driver-qemu: a385c7e90520a4cde161bd9db0215d9b6fd52d00
     by: cloud/20261218T002357Z
-    until: 2026-12-18T02:52:26Z
+    when: 2026-12-18T02:12:36Z
+    note: 'delta: q1 carried, f8 fixed; f9 fix: docs say a too-long debug socket stops the build with QEMU''s error, but QEMU''s stderr is discarded without -v and nothing watches the build QEMU exit, so the build waits to --timeout; f10 note: limits are 103/107 usable bytes'
