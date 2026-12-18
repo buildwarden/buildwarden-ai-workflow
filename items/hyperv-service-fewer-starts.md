@@ -85,8 +85,9 @@ as far as its count-and-remove rule (HVS-25) allows.
     to 2; absent or refused 1 to 1. Rollback: each removal with its read 2 to
     1; a thing whose creating call failed stays one read.
   - `teardown_network` is two starts, not one: the read of the name, judged
-    in Go, then one script that counts, removes by Id and reads the host's
-    switches again (HVS-25's "same host call that counted", "read again").
+    in Go, then one script that counts and, for a count of zero, removes by
+    Id and reads the host's switches again (HVS-25's "same host call that
+    counted", "read again").
     One start would move the judging of the name, the type and the count of
     switches into the script.
   - The read script prints every switch of the host with how the host
@@ -106,6 +107,21 @@ as far as its count-and-remove rule (HVS-25) allows.
     lookup runs for every switch of the NAT's name inside the one script.
   - `tools/native/service-timing.ps1` is new, for the round; it was written
     without a Windows host and has not been run.
+
+- From the fix round after the first review (2026-12-18):
+  - f1: `teardown_network` judges the count first: a count above zero is
+    `in_use`, `not_removed` and `attached` whatever else the counting call
+    returned. Two changes carry it. The script ends with the count when it
+    is above zero and takes no second read of the switches (the first build
+    read again there too), so no read can fail or run out of time after the
+    count; and `RemoveSwitchIfFree` returns a count the script printed
+    beside the script's error. A call the limit ends before the count is
+    printed is still a timeout.
+  - f2, f3: `specs/hyperv-service/v3.md` is the trunk's again (Jeff's
+    "Docs only"). `docs/service.md` carries the starts of each path as
+    `TestHostCallsOfEachPath` pins them, and says which calls each
+    `host_failed` step text belongs to; it makes no statement about how
+    output is checked.
 
 ## The native round (attended, windows-desktop)
 
