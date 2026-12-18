@@ -136,6 +136,15 @@ findings:
       buildwarden/buildwarden: 74f6729ddc1226e2e30b487b9c6b91c87b909482
       buildwarden/buildwarden-driver-qemu: 69c60caf818049a2fc4f12f7910183c8ee2b2952
     closed_by: cloud/20261218T002357Z
+  - id: f8
+    class: fix
+    rule: 'brief (no change of behaviour); design (What a user sees: Unchanged, the environment variables WARDEN_QEMU_BUILD_VNC and WARDEN_QEMU_BUILD_MONITOR); What goes to Jeff (5)'
+    where: buildwarden/buildwarden-driver-qemu:internal/qemu/vm.go:254
+    text: 'f7''s fix reaches a relative debug socket through os.Symlink in the work directory, and where the link cannot be made it refuses the build; the note lists that under Decided without Jeff, but it changes a variable the design lists as unchanged and the brief rules out any change of behaviour, so it is Jeff''s (the same test f7 applied to the absolute path). Trigger: on a Windows host with QEMU on PATH (builds run there with the linked copy, and f1 kept them running), as a user without the symbolic-link privilege and without Developer Mode (Windows'' default; Go''s os.Symlink needs one of them), WARDEN_QEMU_BUILD_MONITOR=monitor.sock (or WARDEN_QEMU_BUILD_VNC=unix:vnc.sock) warden build --driver qemu ... with warden-driver-qemu beside warden: the relay boots and is claimed, then the build fails with ''starting build VM: WARDEN_QEMU_BUILD_MONITOR: reaching monitor.sock from the work directory: symlink ...: A required privilege is not held by the client. (give the socket an absolute path)'', where the linked copy, QEMU in warden''s directory, bound ./monitor.sock. Nothing tests the refusal, and docs/driver.md does not state it. Fix: a mechanism that needs no privilege where a symlink is refused (on Windows a directory junction, which any user can make), with a test of that path; or, if refusing a relative path there is acceptable, ask Jeff, since it changes a variable the design lists as unchanged.'
+    by: cloud/20261218T002357Z
+    found_at:
+      buildwarden/buildwarden: 74f6729ddc1226e2e30b487b9c6b91c87b909482
+      buildwarden/buildwarden-driver-qemu: 69c60caf818049a2fc4f12f7910183c8ee2b2952
 marks:
   - step: design
     result: pass
