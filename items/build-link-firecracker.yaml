@@ -263,7 +263,11 @@ marks:
     by: cloud/20261218T210534Z
     when: 2026-12-18T21:18:37Z
     note: 'delta from driver 3e7c710: q3 (1a) applied, reap waits for full exit, holder runs warden itself; note f8 (design''s ''What a user sees'' still says setup''s output is unchanged)'
-leases:
   - step: validate/linux-kvm
+    result: pass
+    at:
+      buildwarden/buildwarden: e14b64b233804851ab4e9435a139de3ef99ed9eb
+      buildwarden/buildwarden-driver-firecracker: 74172946f6cdf9a33ad1a650a5f7d6cb5ddefba7
     by: host:linux-kvm/linux-amd64-tester1.attended-20261218T213922Z
-    until: 2026-12-19T17:39:36Z
+    when: 2026-12-18T22:06:00Z
+    note: 'attended: every case ran at driver 74172946f6cd; case 1 setup --slots 2 leaves exactly 2 (removed 14), both doctors sound; case 3''s seven ends as designed (kill -STOP under a subreaper); case 4 suite passes both tiers with --base-image ubuntu:24.04 --exit-script (reboot -f); case 5 differs only as listed plus q3''s setup line; case 6 build-link passes all 20 lines incl. firewalld 4.13 and the end; host restored to 16 slots; evidence/build-link-firecracker/linux-kvm-74172946f6cd.md'
