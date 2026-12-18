@@ -261,6 +261,15 @@ findings:
       buildwarden/buildwarden: ae578bed4ad4ca3a98a0ec56bcb866386fd13c00
       buildwarden/buildwarden-driver-vz: 8e02289d2f54bd75bd44df70459c71550a6edad2
     closed_by: cloud/20261218T200624Z
+  - id: f13
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden-driver-vz:tools/build-link/judge_guest.go:165
+    text: 'Security bound (design: Security; case 2), and f12 not fully closed: q4''s answer keeps 106b:1a0d on condition that ''the native run checks a proof'' that the platform''s virtio socket is no channel for the build. judgeVsock prints the line ''the virtual Mac''s own virtio socket reaches no process on the Mac, so it is no channel for the build'' as pass on two paths that prove nothing of it. Trigger 1: the probe''s socket(AF_VSOCK) fails in the guest (the build user lacks the permission, or macOS serves userland VM sockets only through a configured 1af4:1053): every target is ''no VM socket'', nothing is tried over 1a0d, and the line passes. Trigger 2: something on the Mac (the framework''s own VirtualMachine process included) accepts on the platform socket at any VM-socket port but the six tried, which are the link''s TCP ports (22, 53, 80, 443, 8300, the listener''s), numbers with no meaning for VM sockets: the line passes. (Likewise a probe-side error such as SetNonblock''s shows as ''error: <errno>'', which noAnswer passes without a connect.) Suggested fix: a guest that cannot open a VM socket, or a target whose connect was never attempted, makes the line not run (the proof did not run), not pass; and either try a range that supports the claim (a VM-socket connect to a port with no listener is reset at once, so a sweep of e.g. 1-65535 with a short wait is cheap), or word the line as what it checks (no connection accepted on the ports tried) and put to Jeff whether a sample is the proof q4 asked for, since passing on it changes a security bound (What goes to Jeff, 4). Tests: judge_test cases for ''no VM socket'' and an untried connect giving not run.'
+    by: cloud/20261218T200624Z
+    found_at:
+      buildwarden/buildwarden: ae578bed4ad4ca3a98a0ec56bcb866386fd13c00
+      buildwarden/buildwarden-driver-vz: 8e02289d2f54bd75bd44df70459c71550a6edad2
 marks:
   - step: design
     result: pass
