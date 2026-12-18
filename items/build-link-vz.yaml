@@ -439,3 +439,7 @@ marks:
     by: cloud/20261218T200624Z
     when: 2026-12-18T21:26:27Z
     note: 'delta from buildwarden ae578bed: the trunk merge 0bb86367 keeps the trunk''s qemu rows and this item''s vz row; driver unchanged; no findings'
+leases:
+  - step: validate/macos-vz
+    by: host:macos-vz/macbook.attended-20261218T213825Z
+    until: 2026-12-19T17:38:45Z
