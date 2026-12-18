@@ -296,7 +296,11 @@ marks:
     by: host:macos-vz/macbook.attended-20261218T200506Z
     when: 2026-12-18T20:13:42Z
     note: 'make build, test, lint (4 GOOS), driver-conformance and make build-link exit 0 with finch''s VM up: cases 1-3 pass (device line matches the 2026-12-18 platform snapshot, build B/lsof/A-vs-B ran), case 4 not applicable; evidence/build-link-vz/macos-vz-8a4c2c059bbe.md'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: ae578bed4ad4ca3a98a0ec56bcb866386fd13c00
+      buildwarden/buildwarden-driver-vz: ad17eeabb02ff30804bfcc61ea67655d09aa4759
     by: cloud/20261218T200624Z
-    until: 2026-12-18T22:13:36Z
+    when: 2026-12-18T20:17:44Z
+    note: 'f7 (tests read the embedded snapshot; a run''s file copies over cleanly) and f8 (guide names the file, not its contents) fixed at driver ad17eea; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
