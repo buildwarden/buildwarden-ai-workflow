@@ -55,7 +55,10 @@ marks:
     by: cloud/20261218T200624Z
     when: 2026-12-18T21:17:59Z
     note: 'full pass at 02b92bb6: fix f1 (the console line and the no-address guard untested); notes f2 (the init is shared by every vm-mode relay, not hyperv''s alone), f3 (arping errors silenced)'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 2ac25fa6c7ee65aafd6259f9aa3c7b9f410259b6
     by: cloud/20261218T200624Z
-    until: 2026-12-18T23:18:28Z
+    when: 2026-12-18T21:20:50Z
+    note: 'f1 fixed at 2ac25fa6: the console line and the no-address guard are tested; f2 recorded in the note (the shared init reaches every vm-mode relay)'
