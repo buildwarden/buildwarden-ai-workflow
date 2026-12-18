@@ -86,6 +86,15 @@ questions:
     answer: 'Jeff, in the sitting: "3a exit 3 (Recommended)": exit 0 when every case passes, 1 when any case fails, 3 when no case fails but some were not run; lines keep "not run (<why>)".'
     answered_at: 2026-12-18T14:16:11Z
     applied: ed04e79306bc7aea2970ae2c64a0bd3b0f8da902
+  - id: q3
+    text: 'Finding f8: which command carries q2''s exit codes, since make cannot exit 3? The design (''What a user sees'') and your q2 answer give make build-link exit 0 when every case passes, 1 when a case fails and 3 when none fails but a case was not run. GNU make exits 2 on any failed recipe, so make build-link can never exit 1 or 3. The branch puts the codes in the program make build-link builds and runs, dist/build-link-cases (go run would turn each into 1), and adds a fourth code the design does not give: 2 when the program cannot start (a bad flag, no dist/warden). make build-link then exits 2 for a fail, a give-back and a run that could not start alike, with make''s ''Error <code>'' line naming the program''s code. A native session (macos-finch, where 4-engine is not run; windows-desktop''s podman, with no script(1)) and CI''s build-link job read the exit. f9 is fixed and pushed; nothing else waits. Depends on it: the Makefile''s build-link target, the guide''s make build-link row, the design''s ''What a user sees'' and Tests, and the CI job''s command.'
+    options:
+      - '1 (recommended): the program is the entry point. make build-link-cases builds dist/build-link-cases, which a native session and CI run directly (dist/build-link-cases [-runtime <rt>] [-out <dir>]) and whose exit is 0, 1, 3, or 2 when it cannot start; make build-link stays as a shortcut that builds and runs it, documented as failing (make''s 2) on anything but a pass. Costs: a second command name; the design''s and the guide''s rows change.'
+      - '2: keep the branch: make build-link is the one entry point and exits 2 on anything but a pass; the program''s code (1, 3, or 2 when it cannot start) is read from make''s ''Error <code>'' line, as the guide says. Costs: a reader of make''s exit alone cannot tell a give-back from a fail, which 3a was chosen to avoid.'
+      - '3: make build-link runs the program and always exits 0 once it has started, its last line naming the verdict (pass, fail, not run) and the program''s code. Costs: CI''s job and any caller must read the line, and a failed run exits 0.'
+    blocks: build
+    by: cloud/20261218T141613Z
+    asked_at: 2026-12-18T15:00:12Z
 findings:
   - id: f1
     class: fix
