@@ -12,7 +12,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | build-link-hyperv | 3 | queued | design (cloud, waits for k3-hyperv-binary) |
 | build-link-qemu | 3 | unknown | see Notes |
 | build-link-vz | 3 | unknown | see Notes |
-| k3-hyperv-binary | 3 | working | build (cloud) |
+| k3-hyperv-binary | 3 | needs-host | validate/windows-hyperv (host:windows-hyperv) |
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
