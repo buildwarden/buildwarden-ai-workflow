@@ -397,3 +397,7 @@ marks:
     by: cloud/20261218T200624Z
     when: 2026-12-18T20:57:41Z
     note: 'q5 (A) applied: the vsock line fails when its check cannot run, reworded to refused-on-ports-tried; TestBuildVMHasNoSocketDevice pins no socket device; f13 fixed; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261218T200624Z
+    until: 2026-12-18T22:59:15Z
