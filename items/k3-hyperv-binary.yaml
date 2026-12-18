@@ -459,12 +459,10 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261216T233317Z
     when: 2026-12-17T20:35:06Z
     note: 'case 3 qualification fails: the driver refuses the suite''s 16-character claim token (relayseed.go Validate requires 64 lowercase hex, as the relay init does), which the contract''s claim_token (string, minLength 1) allows; cases 1-2 and 21 pass, 4-20 not run; service left installed at 46525d7 (sha256 cb7ced63); evidence/k3-hyperv-binary/windows-hyperv-46525d7c88ce.md'
-leases:
   - step: build
-    by: cloud/20261218T105606Z
-    until: 2026-12-18T13:04:33Z
-    released: 2026-12-18T11:07:13Z
-    why: waiting on q2
-  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: c3e22937d7551930d2484f4ee2b05fd36efbad3c
     by: cloud/20261218T173912Z
-    until: 2026-12-18T19:39:16Z
+    when: 2026-12-18T17:44:45Z
+    note: 'Pin moved to v0.7.0-dev.7 by make pin-core at c3e22937 (q2 applied): go.mod, go.sum, tools/relay-disk/init now core''s at the tag with core''s test ported, README. No driver Go code changed. CI 9/9 green, verified by API.; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
