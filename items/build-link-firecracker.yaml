@@ -263,3 +263,7 @@ marks:
     by: cloud/20261218T210534Z
     when: 2026-12-18T21:18:37Z
     note: 'delta from driver 3e7c710: q3 (1a) applied, reap waits for full exit, holder runs warden itself; note f8 (design''s ''What a user sees'' still says setup''s output is unchanged)'
+leases:
+  - step: validate/linux-kvm
+    by: host:linux-kvm/linux-amd64-tester1.attended-20261218T213922Z
+    until: 2026-12-19T17:39:36Z
