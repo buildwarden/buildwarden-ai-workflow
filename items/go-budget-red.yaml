@@ -56,3 +56,7 @@ marks:
     by: cloud/20261218T234956Z
     when: 2026-12-18T23:52:20Z
     note: 'pushed ba3b5b19 (PR #30): Go budget 6,500 as Jeff approved, f1 closed; make test and make lint pass; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261218T234956Z
+    until: 2026-12-19T01:53:59Z
