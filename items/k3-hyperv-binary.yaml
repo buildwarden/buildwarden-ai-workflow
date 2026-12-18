@@ -643,3 +643,7 @@ marks:
     by: cloud/20261218T193041Z
     when: 2026-12-18T20:07:08Z
     note: 'Delta from dfe382c6 at ed42353a by one read-only examiner and the loop reviewer: the f36 closure holds; notes f41-f47 filed, none a fix. Ran make test, both lints, three temporary tests and three mutations in a copy; nothing ran on Windows or Hyper-V.'
+leases:
+  - step: validate/windows-hyperv
+    by: host:windows-hyperv/windows-desktop.attended-20261218T201548Z
+    until: 2026-12-19T16:16:05Z
