@@ -33,6 +33,7 @@ Convert and move in one step, onto the driver repository's program/componentizat
 - The installation page's "VZ driver" prerequisites are folded into the guide's "Requirements", and the guide gains "Building from source" (what `make build` writes here), rather than a second "VZ driver" heading.
 - The describe test checks the literal `bug_url` rather than the constant, so the address of decision 6 is pinned by a test.
 - On Jeff's word (2026-12-18), with no claim, buildwarden/buildwarden#192 merged `program/componentization` in after extract-firecracker made it conflict: `AGENTS.md` keeps both frozen-copy lines (firecracker's, then vz's), and the drivers guide's "Where a driver comes from" keeps the vz pointer to its repository and the frozen firecracker sentence, with both anchors.
+- On Jeff's word (2026-12-18), with no claim, buildwarden/buildwarden#192 merged `program/componentization` in again after extract-container (#188) made it conflict: `AGENTS.md` keeps the three frozen-copy lines in the trunk's order (firecracker's, container's, then vz's), and `structure.md` keeps both frozen marks, container's from the trunk and vz's from the branch, in its tree and in its package list.
 
 ## Merge order
 
