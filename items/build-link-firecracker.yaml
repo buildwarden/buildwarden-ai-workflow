@@ -30,3 +30,7 @@ work:
     branch: feat/build-link-firecracker
 hosts:
   - linux-kvm
+leases:
+  - step: design
+    by: cloud/20261218T043516Z
+    until: 2026-12-18T06:44:22Z
