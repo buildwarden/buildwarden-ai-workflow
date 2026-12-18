@@ -25,6 +25,7 @@ test -d .dev/queue || git worktree add -B queue .dev/queue origin/queue
 git -C .dev/queue status --porcelain; git -C .dev/queue log --oneline origin/queue..
 git -C .dev/queue merge --ff-only origin/queue
 dist/wf validate
+dist/wf clones | sh
 ```
 
 - HEAD is not `origin/main`; or `.dev/queue` lists a changed file or an
@@ -32,8 +33,10 @@ dist/wf validate
   it, never reset it): stop, change nothing, report that alone.
 - `wf validate` prints a line: it goes in the digest. Repair nothing by hand.
   Then set `W=cloud/<UTC timestamp>`, once, for the whole run.
-- `wf` fetches each clone itself and never clones: run the clone command it
-  prints. A repository it cannot fetch blocks its items only: say so.
+- `wf` fetches each clone itself and never clones: `wf clones` prints the
+  command for each repository `config.yaml` lists that has no clone, and `sh`
+  runs them, so that `QUEUE.md` sees every item, not only this run's. A clone
+  that fails, or a repository `wf` cannot fetch, blocks its items only: say so.
 
 ## The run
 
