@@ -187,6 +187,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 1e687c33be4ed07d45826759222314f80dc94d94
       buildwarden/buildwarden-driver-firecracker: 37b1a2630d4d5e97b1c7cb169a7b6063af6773c4
+  - id: f8
+    class: note
+    rule: Questions
+    where: buildwarden/buildwarden-driver-firecracker:internal/firecracker/setup.go:198
+    text: 'q3''s answer adds a line to setup''s output (''  slots numbered N and up removed: K''), which the branch prints and the guide describes, and decision 6 of the design carries it. The design''s ''What a user sees'' still says of setup ''Its output is unchanged.'' (design.md line 170), so the design text contradicts the branch and Jeff''s answer there. Nothing in the code is wrong; the design''s sentence should name the new line.'
+    by: cloud/20261218T210534Z
+    found_at:
+      buildwarden/buildwarden: e14b64b233804851ab4e9435a139de3ef99ed9eb
+      buildwarden/buildwarden-driver-firecracker: 74172946f6cdf9a33ad1a650a5f7d6cb5ddefba7
 marks:
   - step: design
     result: pass
