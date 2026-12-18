@@ -399,3 +399,7 @@ marks:
     by: cloud/20261218T040245Z
     when: 2026-12-18T04:41:00Z
     note: 'delta: trunk merge 3cad918b (extract-vz) keeps firecracker, container, vz and qemu lines and anchors in AGENTS.md, structure.md, drivers.md; driver unchanged; notes f3-f5, f10 stay'
+leases:
+  - step: publish
+    by: cloud/20261218T050146Z
+    until: 2026-12-18T07:16:08Z
