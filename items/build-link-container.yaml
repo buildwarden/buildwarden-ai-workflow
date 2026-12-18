@@ -95,6 +95,8 @@ questions:
     blocks: build
     by: cloud/20261218T141613Z
     asked_at: 2026-12-18T15:00:12Z
+    answer: 'Jeff, in the sitting, none of 1-3 as written: "When run via GH Actions during CI, expected skips should pass by default. This could be by having an explicit environment variable on CI for allowing it. When run by a native host during validation, if it shouldn''t be skipped on the platform but is missing some capability, it should fail." Read back and confirmed ("Record both"): each platform''s expected skips are written down in the tool (finch: 4-engine; Windows podman: the shell cases with no script(1)) and pass; the CI job allows its skips only through one explicit environment variable naming the cases it may skip, and without it nothing is skipped silently; on a native host a case that should run on that platform but lacks a capability fails. Exit codes: 0 pass (allowed skips included), 1 fail, 2 cannot start; no exit 3. make build-link stays the single command and exits 0 or 2 (make''s code for any failure).'
+    answered_at: 2026-12-18T16:56:39Z
 findings:
   - id: f1
     class: fix
