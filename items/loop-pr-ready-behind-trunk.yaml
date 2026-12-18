@@ -1,0 +1,3 @@
+item: loop-pr-ready-behind-trunk
+title: 'A PR-ready entry whose PR GitHub reports behind or conflicting with its trunk waits for a machine''s merge forever: wf owes no build to merge the trunk in, and refuses a claim of one (extract-container #188 and extract-vz #192 after extract-firecracker merged, 2026-12-18)'
+priority: 55
