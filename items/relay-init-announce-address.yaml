@@ -75,3 +75,6 @@ leases:
     until: 2026-12-19T18:23:26Z
     released: 2026-12-18T22:26:49Z
     why: attended session closed
+  - step: validate/windows-hyperv
+    by: host:windows-hyperv/windows-desktop.attended-20261218T222710Z
+    until: 2026-12-19T18:27:23Z
