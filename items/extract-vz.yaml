@@ -176,3 +176,6 @@ leases:
     until: 2026-12-18T02:36:10Z
     released: 2026-12-18T00:36:20Z
     why: not merged; the next run tries again
+  - step: validate/macos-vz
+    by: host:macos-vz/macbook.attended-20261218T023127Z
+    until: 2026-12-18T22:32:12Z
