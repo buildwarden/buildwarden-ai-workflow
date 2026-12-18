@@ -256,6 +256,11 @@ findings:
     found_at:
       buildwarden/buildwarden: ae578bed4ad4ca3a98a0ec56bcb866386fd13c00
       buildwarden/buildwarden-driver-vz: ad17eeabb02ff30804bfcc61ea67655d09aa4759
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden: ae578bed4ad4ca3a98a0ec56bcb866386fd13c00
+      buildwarden/buildwarden-driver-vz: 8e02289d2f54bd75bd44df70459c71550a6edad2
+    closed_by: cloud/20261218T200624Z
 marks:
   - step: design
     result: pass
