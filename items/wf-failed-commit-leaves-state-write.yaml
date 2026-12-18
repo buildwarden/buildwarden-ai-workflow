@@ -1,3 +1,10 @@
 item: wf-failed-commit-leaves-state-write
 title: A wf command whose state commit fails (here wf apply, on a git index lock held by a concurrent push) says nothing is changed but leaves its write in the state worktree, so the rerun reads it as done and refuses
+kind: fix
 priority: 53
+brief:
+  problem: 'A wf command whose state commit fails (wf apply, on an index.lock held by a concurrent git process) says nothing is changed but leaves its write: store''s discard undoes it with git reset and git checkout, which need the same index lock (both exit 128, reproduced), ignores their errors, and git clean leaves a tracked file; the rerun then reads the write as done and refuses. Fix: restore each path from HEAD without the index (git cat-file its blob, or remove a file HEAD lacks), unstage as a best effort, and say nothing is changed only when that is true; otherwise name what is left and the command that clears it. Decided with Jeff 2026-12-18.'
+work:
+  - repository: buildwarden/buildwarden-ai-workflow
+    trunk: main
+    branch: feat/wf-failed-commit-leaves-state-write
