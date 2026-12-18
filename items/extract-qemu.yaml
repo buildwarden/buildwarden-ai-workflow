@@ -259,3 +259,7 @@ marks:
     by: cloud/20261218T002357Z
     when: 2026-12-18T00:31:54Z
     note: 'f7 fixed: a relative debug socket (monitor, unix: VNC) is reached through a link in the work dir, short and comma-free; absolute paths unchanged; Windows without symlink rights stops with an error naming the fix; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261218T002357Z
+    until: 2026-12-18T02:32:36Z
