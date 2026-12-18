@@ -174,7 +174,10 @@ marks:
     by: cloud/20261217T230730Z
     when: 2026-12-18T00:22:35Z
     note: 'Fix round 1 at 2348a174: f1 fixed in Go and in the script (the script ends with the count when adapters are attached), f2 the specification restored to the trunk''s, f3 disposed of by that, docs/service.md counts reworded for f6. CI 6/6 green, verified by API.; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: 2348a174eea41c089f8f2584622933d41111d4c6
     by: cloud/20261217T230730Z
-    until: 2026-12-18T02:22:41Z
+    when: 2026-12-18T00:29:39Z
+    note: 'Delta from 934c6303 at 2348a174 by one read-only examiner and the loop reviewer: closures f1, f2, f3 hold; notes f11-f14 filed. Ran make test, make lint, GOOS=windows make lint, a 20-case probe and six mutations in a copy; nothing ran in PowerShell or on Windows.'
