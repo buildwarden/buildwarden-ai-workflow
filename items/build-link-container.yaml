@@ -303,3 +303,7 @@ marks:
     by: host:container-any/macbook.attended-20261218T174958Z
     when: 2026-12-18T18:48:37Z
     note: 'make build-link RUNTIME=finch (container-any is finch here): 1s and 2s (shell mode under script(1)) fail, the probe never runs: tools/build-link shellCase writes the shell''s input before the shell is up and macOS loses it; sent after, both pass by hand; doctor, 1, 2, 3 and every 4 fault pass, 4-engine expected skip; same as macos-finch; evidence/build-link-container/container-any-47393fc96c53.md'
+leases:
+  - step: build
+    by: cloud/20261218T173033Z
+    until: 2026-12-18T20:49:14Z
