@@ -25,6 +25,8 @@ not a Windows build.
 - An operator --image is by construction: before anything is created the driver reads the image's backing chain and refuses, fixably, an element that is not a local file, has an external data file or lies in a qemu build's work directory; no part, no per-build check of one, no doctor line, case 4 not applicable (q1, 2026-12-18).
 - A Containerfile whose FROM is a host path uses that file as the image, with the same checks as --image; its RUN steps are the build script; --image as well as such a FROM is refused, fixably. A Containerfile is per driver: no cross-driver reuse or FROM override (the idea containerfile-across-drivers holds that). Accepted risk: the Containerfile's author chooses the host file (q1, 2026-12-18).
 - A host-path FROM means exactly what the same path given as --image (or an image in the config file) means: the same resolution, the same chain checks and refusals, the same behaviour, so a user expects nothing different from one or the other. So: --image beside a catalog FROM still wins, as today, and only a host-path FROM is refused beside --image; a host-path FROM is the image whatever runs as the script (--script, a Windows guest), which stays warden's; a raw chain element that is any file the user can read is within the accepted risk, as with --image, and the guide names it (q2, 2026-12-18).
+- A `FROM` whose argument starts with `.` or `/` is a host path (`/x`, `./x`, `../x`, `.x`), since no valid image reference starts with either, and means exactly what `--image` with that path means; a file in the current directory needs an explicit `./<file>`, and a bare name such as `base.qcow2` is never a path (design review, 2026-12-18).
+- `make build-link` exits as build-link-container's q3 answer gives: the program 0 when no case fails, 1 when one fails (a case that should run on this host but could not run fails), 2 when it cannot start; no code for a case that did not run; `make build-link` the one command, exiting 0 or make's 2 (design review, "B1", 2026-12-18).
 
 ## Decided without Jeff
 
@@ -40,8 +42,10 @@ not a Windows build.
 - A chain element must be qcow2 or raw: other formats (a vmdk's extents) name files outside the backing chain that the check of q1 would not see.
 - The driver reads each element as a file itself, not with qemu-img info, which has opened a qcow2's data file in some QEMU versions: the check connects nowhere before it judges a name.
 - The work-directory refusal covers qemu builds' work directories, as Jeff's answer reads; another driver's files are the host's (decision 8).
-- A ./ FROM path is still taken against the directory warden runs in, now documented in the guide; a FROM that does not parse or resolve still boots as if there were none, vm-from-host-path's.
-- Which FROM is a host path is unchanged (one starting with / or ./): the q2 intent binds what a host-path FROM means, and a FROM naming a file another way (../base.qcow2) stays vm-from-host-path's fallback, which this design already kept; the guide says which forms are host paths and that --image takes any path. qemu reads no image from the config file, so the intent adds nothing there.
+- A relative host-path FROM is taken against the directory warden runs in, as a relative --image is, now documented in the guide; a FROM that does not parse or resolve (a bare base.qcow2 among them) still boots as if there were none, vm-from-host-path's.
+- qemu reads no image from the config file, so the q2 intent adds nothing there.
+- The driver decides which FROM is a host path itself, before the kit's linuxguest resolution, whose / and ./ test is left as it is: the kit is shared with firecracker and out of scope.
+- From build-link-container's q3 answer, qemu takes the exit codes (0, 1, 2; make's 0 or 2) and that a case that could not run fails. It takes no expected skips: every case runs in every configuration on macOS and Linux, and Windows cannot start (exit 2). It takes no BUILD_LINK_ALLOW_SKIP: no CI job runs make build-link here. `relay-side` and case 4's `not applicable` lines are verdicts Jeff passed, not skips, and do not fail.
 - The native program runs cases 1 to 4 in the image and from-path configurations as well as direct and cached (DRV-83: each configuration whose class the guide states), and each refusal as a refuse line.
 
 ## Merge order

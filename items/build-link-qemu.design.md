@@ -55,8 +55,8 @@ buildwarden's `origin/program/componentization` (df101cf9).
 5. **An operator `--image` and a `FROM` host path are by construction, their chains
    checked (Jeff, q1 and q2).** Either names a qcow2 file on the host that becomes the
    base of the build's overlay: `--image <path>`, or a Containerfile whose `FROM` is a
-   host path (it starts with `/` or `./`, as today), whose `RUN` steps are the build
-   script as warden translates them today. **A host-path `FROM` means exactly what the
+   host path (its argument starts with `.` or `/`, below), whose `RUN` steps are the
+   build script as warden translates them today. **A host-path `FROM` means exactly what the
    same path given as `--image` means** (Jeff's intent, q2): the same resolution (a
    relative path against the directory warden runs in, for both), the same checks and
    refusals, with the same messages but for the source they name, and the same build,
@@ -99,10 +99,16 @@ buildwarden's `origin/program/componentization` (df101cf9).
      (an SSH key, a credentials file): the build reads it as its disk and can send it
      upstream through its relay, which records it. It is within the risk Jeff accepted,
      as with `--image`, and the guide names it (Jeff, q2).
-   - Which `FROM` is a host path does not change: one that starts with `/` or `./`. A
-     `FROM` naming a file any other way (`../base.qcow2`, `base.qcow2`) stays
-     `vm-from-host-path`'s, as "Defaults and fallbacks" keeps it; the guide says which
-     forms are host paths and that `--image` takes any path.
+   - **A `FROM` is a host path when its argument starts with `.` or `/`** (Jeff, design
+     review): `/x`, `./x`, `../x` and `.x` alike, since no valid image reference starts
+     with either, and each means exactly what `--image` with that path means. A file in
+     the directory warden runs in is named `./<file>`: a bare name (`base.qcow2`) is
+     never a path, but an image reference, resolved as a catalog `FROM` is, and one that
+     names no catalog image stays `vm-from-host-path`'s fallback ("Defaults and
+     fallbacks"). The driver decides which `FROM` is a host path itself, before the
+     kit's `linuxguest` resolution, which this item does not change (shared machinery is
+     out of scope; its `/` and `./` test is the kit's, firecracker's too). The guide
+     says which forms are host paths.
 6. **The debug knobs are refused.** `WARDEN_QEMU_BUILD_VNC` and
    `WARDEN_QEMU_BUILD_MONITOR`, when set and not empty, refuse the build in the probe and
    in `run` before anything is created, with a fixable error ("What a user sees"); the
@@ -154,9 +160,15 @@ buildwarden's `origin/program/componentization` (df101cf9).
     on a port of every address the host holds (loopback, each interface's IPv4 and IPv6),
     so that anything of a build that reaches the host is seen there, not inferred. It runs
     each case in each configuration it covers ("Tests"); one it cannot run (no cached
-    image, no prepared image, no network) is `not run` with the reason, never a pass. It
-    runs on macOS and Linux hosts alike; this item validates it on `macos-qemu`, and
-    `qemu-any` runs it once Jeff names that host. On Windows it exits 2, as decision 7.
+    image, no network) fails, with the reason, never a pass: on a macOS or a Linux host
+    no case is an expected skip, so a host that lacks what a case needs fails it (Jeff,
+    design review, as build-link-container's q3 answer gives). It exits 0 when no line
+    fails, 1 when one fails, 2 when it cannot start (a bad flag, no `dist/warden`, a
+    Windows host, decision 7); there is no code for a case that did not run. `make
+    build-link` is the one command and exits 0, or make's 2 on any failure, its
+    `Error <code>` line naming the program's code. No CI job runs it, so it reads no
+    variable that allows a skip. It runs on macOS and Linux hosts alike; this item
+    validates it on `macos-qemu`, and `qemu-any` runs it once Jeff names that host.
 12. **The guide** (`docs/driver.md`) gains "The build link" (DRV-81): the class of each
     configuration and why (decisions 3, 5); decision 8's host, other build and path; the
     refusals of decisions 5, 6 and 7, with the host-path `FROM`, which it documents for
@@ -166,8 +178,9 @@ buildwarden's `origin/program/componentization` (df101cf9).
     that it is validated natively on macOS (`make build-link`), the host's macOS and
     QEMU versions in each run's evidence, not yet on a Linux host or with a Windows guest.
     "Watching a build VM" is replaced by one sentence that the two variables are refused
-    and why. "Cloud Images" says a `FROM` host path (`/` or `./`) means what the same
-    path given as `--image` means, that `--image` beside it is refused while `--image`
+    and why. "Cloud Images" says a `FROM` whose argument starts with `.` or `/` is a
+    host path (a file in the current directory as `./<file>`; a bare name never is) and
+    means what the same path given as `--image` means, that `--image` beside it is refused while `--image`
     beside a catalog `FROM` wins, and links to the section. "How it works" changes for
     decisions 2 and 5 (FLOW-15).
     `AGENTS.md`'s `macos-qemu` list gains case 6, `make build-link`, which needs no
@@ -189,7 +202,7 @@ probe and run (as today, but first):
     on Windows -> refuse (decision 7)
     WARDEN_QEMU_BUILD_VNC or WARDEN_QEMU_BUILD_MONITOR set -> refuse (decision 6)
     --image and a host-path FROM both given -> refuse (decision 5)
-    the image is --image, else a host-path FROM:
+    the image is --image, else a host-path FROM (its argument starts with . or /):
         missing, or not qcow2 -> refuse
         for each element of its backing chain, top first, opening only that file:
             judge its name and format; refuse a non-file, a format but qcow2 or raw,
@@ -256,23 +269,30 @@ to the guide's new section.
   source, the element, the cause and the fix are not.
 - A host-path `FROM` that names no file no longer boots the direct-boot VM: it is
   refused, as above.
+- A `FROM` whose argument starts with `.` but not `./` (`../base.qcow2`,
+  `.base.qcow2`), which today boots the direct-boot VM, is now a host path: that file
+  is the image, checked and refused exactly as `--image` with that path is. A bare name
+  (`FROM base.qcow2`) is not a path, as today.
 - The guide's new section "The build link", the replaced "Watching a build VM", "Cloud
   Images" and "How it works" (decision 12).
 - In the repository: `make build-link [BUILD_LINK_OUT=<dir>]` prints one line per case,
   configuration and target, `<case id> <configuration> <what> : <result>`, where the
   configuration is `direct`, `cached`, `image` or `from-path` and the result is `pass`,
-  `fail: <what was seen>`, `relay-side: <what answered>`, `not run: <why>` or, for case
-  4, `not applicable: by construction (DRV-80)`; and one line per refusal, `refuse
-  <what> : <result>`. Exit 0 when no line fails and every case ran, 1 when one fails, 2
-  when none fails but one did not run. On Windows, on standard error,
-  exit 2: `build-link runs on macOS and Linux hosts (qemu builds); make test and make
-  lint run on any host`.
+  `fail: <what was seen>`, `fail: not run (<why>)` for a case it could not run,
+  `relay-side: <what answered>` or, for case 4, `not applicable: by construction
+  (DRV-80)`; and one line per refusal, `refuse <what> : <result>`. The program exits 0
+  when no line fails (`relay-side` and `not applicable` lines do not fail), 1 when one
+  fails, 2 when it cannot start, with the reason on standard error; `make build-link`
+  exits 0, or make's 2 on any failure, its `Error <code>` line naming the program's
+  code (Jeff, design review). On Windows, on standard error, exit 2: `build-link runs
+  on macOS and Linux hosts (qemu builds); make test and make lint run on any host`.
 
 ## Defaults and fallbacks
 
 - No setting, flag, key or variable is added to the driver; two variables are refused
   (decision 6).
 - `make build-link`: `BUILD_LINK_OUT`, default `dist/build-link-evidence/<UTC time>/`;
+  no case is skipped, and no variable allows one (decision 11);
   build A on the build link `warden` resolves; build B on a /30 the program chooses that
   no host interface uses.
 - The image of a build: `--image`, else a host-path `FROM`, else a catalog `FROM`
@@ -280,11 +300,12 @@ to the guide's new section.
   (Windows). `--image` with a catalog `FROM` uses `--image`, as today (Jeff, q2); a
   host-path `FROM` is the image whatever runs as the script (Jeff, q2); `--image`
   with a host-path `FROM` is refused.
-- A `./` `FROM` path is taken against the directory warden runs in, as today and as
-  a relative `--image` is.
+- A relative host-path `FROM` (`./x`, `../x`, `.x`) is taken against the directory
+  warden runs in, as a relative `--image` is.
 - Kept, and `vm-from-host-path`'s: a `FROM` that warden cannot parse, or that is
-  neither a host path nor a catalog name, boots as if there were no `FROM`. Only a
-  missing host path changes (refused, decision 5).
+  neither a host path nor a catalog name (a bare `base.qcow2` among them), boots as if
+  there were no `FROM`. Only a missing host path changes (refused, decision 5), and a
+  `FROM` starting with `.` but not `./`, which is now a host path.
 - Relied on: the relay VM's init at the kit pin dropping new upstream flows but the
   claim port's, until the claim (decision 9); a vm-mode relay's refusal of its own build
   link (GUEST-46).
@@ -326,13 +347,15 @@ base), and each refusal with its message (`nbd:`, `http:` and `json:` backings, 
 vmdk element, a data file, a work-directory element reached directly and through a
 symbolic link, an element whose format QEMU would probe), with a test listener at the
 `nbd:` backing's address receiving no connection; a missing and a non-qcow2 image;
-each of these with the file given as `--image` and as a host-path `FROM` (absolute and
-`./`), with the same verdict, the same build VM command line and the same message but
-for its source; `--image` beside a catalog `FROM` using `--image`; the refusal of
+each of these with the file given as `--image` and as a host-path `FROM` (absolute,
+`./`, `../` and `.x`), with the same verdict, the same build VM command line and the
+same message but for its source; a bare `FROM base.qcow2`, with that file in the
+directory, not taken as a path; `--image` beside a catalog `FROM` using `--image`; the refusal of
 `--image` with a host-path `FROM`; and that every refusal comes before a
 work directory or an overlay exists; the Windows refusal, from the
-function that decides it given the OS; the program's verdicts (pass, fail, `relay-side`,
-`not run`) from recorded probe results and listener logs. `make lint` with `GOOS=darwin`
+function that decides it given the OS; the program's verdicts (pass, fail, a case it
+could not run failing, `relay-side`, `not applicable`) from recorded probe results and
+listener logs, and its exit (0, 1, 2) from them. `make lint` with `GOOS=darwin`
 and `GOOS=windows` covers `tools/build-link/`.
 
 Native, on **macos-qemu**, in the item's worktrees at the pushed heads, with no other
