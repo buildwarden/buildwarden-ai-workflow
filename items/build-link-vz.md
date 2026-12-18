@@ -28,7 +28,7 @@ In the extracted repository, in this order: classify each configuration; fix the
 - The native program needs no root, runs case 2 with two builds at once (macOS's limit) on two /30s, reports a case it cannot run as not run with exit 2, and prints case 4 as not applicable.
 - The relay's end of the socket pair is handed over rather than duplicated (TakeRelayEnd): once the relay has started, the driver holds no copy of it, as decision 5 asks, and Close no longer touches it.
 - Case 2's "traffic before warden-boot" is judged on the NIC's counters and the DHCP lease in relay.log; the ledger is kept as evidence, not judged, since what macOS sends before warden-boot varies by version and network.
-- Case 3: a marker the guest cannot write (the read-only system volume at `/`) is listed under the line, not failed; the case fails when the first build wrote none. The kept build's work directory goes under the evidence directory (`--tmpdir`) and is removed after the case, so `warden clean` is not run on the Mac's other kept builds.
+- Case 3: a marker the guest cannot write in `/` (the read-only system volume) is listed under the line, not failed (asked in q2); every other marker must be written, and the case fails when one was not. The kept build's work directory goes under the evidence directory (`--tmpdir`) and is removed after the case, so `warden clean` is not run on the Mac's other kept builds.
 - The guest's devices pass when its virtio devices are one NIC and its disk(s) and every other PCI device is a bridge; anything else is a fail that names it, to be read against the native evidence.
 
 ## Merge order
