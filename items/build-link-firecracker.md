@@ -40,6 +40,10 @@ that idea closes. Validating it needs a firewalld (Fedora or RHEL-family) KVM ho
 - doctor does not report a TAP held by a process: held is unsound only at a build's start, and between builds a `--keep-vms` build holds its TAPs rightly; the per-build check refuses it.
 - Setup also takes `wfc<i>u` off any bridge and remakes a `wfc<i>b` that is not a bridge, so its fix covers every interface refusal.
 - dist/build-link judges the relay's own ports on every address it probes: port 80 by the relay's 502, port 443 by a certificate the build's relay CA signed, port 53 as the relay's by its redirect; every other port must not answer, not even with a refusal.
+- A TAP that is down, or whose carrier cannot be read, refuses the build at its start with setup's fix (`<tap> is down`, `<tap>'s carrier cannot be read: <error>`): the kernel refuses a down TAP's carrier, so whether a process holds it is unknown, and setup sets every slot link up. doctor does not report it, as for a held TAP (review f3).
+- Only firewalld's authorization refusal (firewall-cmd's exit 253, "Authorization failed") is firewalld not answering the user. Any other failure of `firewall-cmd --get-zone-of-interface` is part `firewalld` unsound, `firewalld did not tell the zone of wfc<i>u: <error>`, with the fix to make that query answer: the build refuses, doctor FAILs, setup refuses (review f2).
+- dist/build-link's last line, `end`, re-runs setup and then `sudo warden doctor`, kept as evidence; either failing fails the line and the run, exit 1 (review f4).
+- Case 1 finds the HTTPS and HTTP fetches as closed channels of their method and URL, and the artifact by its name, in `warden inspect --json` (review f5).
 - The rules the unit tests compare with were recorded from setupSteps applied in a network namespace with iptables 1.8.10 (nf_tables backend, whose IPv4 output matched legacy's byte for byte) and nft 1.0.9; legacy ip6tables could not be recorded there.
 
 ## Merge order
