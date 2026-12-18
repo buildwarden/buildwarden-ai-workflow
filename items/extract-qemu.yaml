@@ -52,6 +52,12 @@ triggers:
     by: cloud/20261216T192136Z
     raised_at: 2026-12-16T20:57:58Z
     reviewed_at: 2026-12-16T20:59:39Z
+questions:
+  - id: q1
+    text: 'review failed 3 times in a row; the last time: delta: f7 fixed; f8 fix: the debug-socket link needs the symlink right on Windows (off by default), so a relative debug path now refuses the build where the linked copy worked; untested and undocumented. What changes before it is tried again?'
+    blocks: all
+    by: wf
+    asked_at: 2026-12-18T00:35:00Z
 findings:
   - id: f1
     class: fix
@@ -268,7 +274,11 @@ marks:
     by: cloud/20261218T002357Z
     when: 2026-12-18T00:31:54Z
     note: 'f7 fixed: a relative debug socket (monitor, unix: VNC) is reached through a link in the work dir, short and comma-free; absolute paths unchanged; Windows without symlink rights stops with an error naming the fix; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden: 74f6729ddc1226e2e30b487b9c6b91c87b909482
+      buildwarden/buildwarden-driver-qemu: 69c60caf818049a2fc4f12f7910183c8ee2b2952
     by: cloud/20261218T002357Z
-    until: 2026-12-18T02:32:36Z
+    when: 2026-12-18T00:35:00Z
+    note: 'delta: f7 fixed; f8 fix: the debug-socket link needs the symlink right on Windows (off by default), so a relative debug path now refuses the build where the linked copy worked; untested and undocumented'
