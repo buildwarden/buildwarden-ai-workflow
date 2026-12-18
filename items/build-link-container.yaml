@@ -319,10 +319,15 @@ marks:
     by: cloud/20261218T173033Z
     when: 2026-12-18T19:03:35Z
     note: 'delta pass from driver 47393fc: shellCase waits for the prompt, fails safe; f11 addressed; no new findings'
-leases:
   - step: validate/macos-finch
+    result: pass
+    at:
+      buildwarden/buildwarden: c64c6a0f92a4f41878ec42af90b1a0e4512a2b20
+      buildwarden/buildwarden-driver-container: db739755f951a6024eeb4fbc10664b03d2731abd
     by: host:macos-finch/macbook.attended-20261218T200506Z
-    until: 2026-12-19T16:05:27Z
+    when: 2026-12-18T20:19:59Z
+    note: 'make build-link RUNTIME=finch exit 0 at driver db739755f951: doctor, 1, 1s, 2, 2s (shell mode under script(1), line sent after the prompt), 3 and every 4 fault pass, 4-engine expected skip; make test, make lint green; idle-shell 89 s kill (kit, trunk) did not touch 1s/2s; evidence/build-link-container/macos-finch-db739755f951.md'
+leases:
   - step: validate/container-any
     by: host:container-any/macbook.attended-20261218T200506Z
     until: 2026-12-19T16:05:37Z
