@@ -22,3 +22,19 @@ not a Windows build.
 - The copy left in buildwarden is frozen and removed in a later step after the install design (the generalized K3b) (2026-12-14).
 - The Linux cases (Linux qemu, a native Linux container runtime, a firewalld KVM host) go to a dedicated cloud Linux machine Jeff is setting up, not WSL2 (2026-12-14).
 - The loop profiles of the five driver repositories land first (driver-loop-profiles), so every extraction is gated from its first build; Jeff names them in config.yaml, program/componentization first, after that item merges (2026-12-14).
+
+## Decided without Jeff
+
+- The link is an unnamed socket pair, both ends close-on-exec, each QEMU inheriting its end by descriptor and the driver closing it once that QEMU has started; the netdev and socket type are the builder's within the QEMU versions the driver runs on today.
+- Direct boot, a cached cloud image and a Windows build from the prepared layer are by construction: every path is made per build and the bases, kernel, initramfs and firmware are only read; with no part there is no per-build check or doctor part for them, and doctor needs no privilege.
+- The build VM's device set (disks, seed, one NIC, a console the driver only reads, virtio-rng from QEMU's built-in source) is kept and pinned by a test, since the class rests on it.
+- WARDEN_QEMU_BUILD_VNC and WARDEN_QEMU_BUILD_MONITOR are refused, fixably, in the probe and run: each is a host endpoint acting on the build VM that any process of the user can reach, so no configuration of it is sound and DRV-80 leaves only refusing.
+- A Windows host is refused in run, its probe and doctor: no inherited socket can be handed to a child there, and the guide already names Windows as no supported host.
+- The relay VM's reach through QEMU's user network (10.0.2.2, the host's loopback; the LAN; metadata) is relay-side, left to relay-refuses-self-dial and named in the guide; another build's forwarded claim port is expected to answer 502 once that build is claimed, by the relay VM init at the kit pin, and the window before its claim is named, as Jeff passed for the shared Hyper-V switch.
+- The native program follows build-link-vz and build-link-firecracker as Jeff answered them there: evidence under dist/build-link-evidence/<UTC time>/, and case 1 judges the HTTPS and HTTP fetches each as its own complete channel, the name and control plane by the relay's answer alone.
+- buildwarden's work entry merges after the driver repository's, whose guide section its mapping row links to, as Jeff answered for build-link-vz (q1).
+
+## Merge order
+
+1. buildwarden/buildwarden-driver-qemu: the guide's "The build link" section.
+2. buildwarden/buildwarden: the mapping row, which links to that section.
