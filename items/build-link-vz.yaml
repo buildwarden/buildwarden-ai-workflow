@@ -83,6 +83,15 @@ findings:
     found_at:
       buildwarden/buildwarden: bfde57bcc0026ed14ee533f67143ba50d95e1f3c
       buildwarden/buildwarden-driver-vz: dddbb29ecd1dd2c7164912c02ad1cba420146984
+  - id: f3
+    class: fix
+    rule: What goes to Jeff
+    where: buildwarden/buildwarden-driver-vz:tools/build-link/judge_guest.go:78
+    text: 'Case 2''s ''traffic before warden-boot'' no longer expects what the design says, decided without Jeff. The design''s case 2: the guest''s NIC counters are not zero ''and the relay''s log and ledger show what it received of it (its DHCP lease, macOS''s own requests)''; the brief: the guest''s own services (launchd, mDNS, softwareupdate) send traffic before warden-boot, all of it to the relay. judgeTraffic passes on out-packets > 0 and ''DHCP ACK'' in relay.log; the ledger is not judged (the note''s line: kept as evidence, since what macOS sends varies). Trigger: a run in which macOS''s own requests before warden-boot reach nothing the relay records (or are not carried at all) passes the line. The note''s reason may well be right, but changing what a native case expects is Jeff''s (What goes to Jeff, 6), and his design review came before the build: the fix is the question (keep the ledger as evidence only, as built; or judge it, e.g. at least one record before the probe''s first request), with the design''s case 2 text updated to his answer.'
+    by: cloud/20261218T052718Z
+    found_at:
+      buildwarden/buildwarden: bfde57bcc0026ed14ee533f67143ba50d95e1f3c
+      buildwarden/buildwarden-driver-vz: dddbb29ecd1dd2c7164912c02ad1cba420146984
 marks:
   - step: design
     result: pass
