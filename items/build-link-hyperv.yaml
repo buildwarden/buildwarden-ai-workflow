@@ -31,6 +31,23 @@ work:
     branch: feat/build-link-hyperv
 hosts:
   - windows-hyperv
+questions:
+  - id: q1
+    text: |-
+      Three questions; the design is written up to them (each gap is marked (q1.N)), and 1 changes what follows.
+      1. What class are the driver's two configurations, the service's NAT and a durable network's NAT? The extracted driver has no slots and no network of its own, so the brief's "ephemeral" and "durable slots" do not exist here; every build gets a Private switch made for it, whose only other adapter is its relay's. By construction (DRV-80) needs every part of the paths made for the build and attached to nothing of the host. Two things the driver cannot make per build: (i) the NAT's Internal switch, which every relay's upstream adapter shares with the host's vNIC and every other build's relay, kept ones running; another build's relay answers nothing only because its relay disk's init drops new upstream flows (GUEST-57), which a relay from an older disk (the linked copy's, sharing a NAT) or any other VM on that switch need not do; (ii) Hyper-V sockets: every VM can connect to a service the host registers (HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Virtualization\GuestCommunicationServices) whenever a host process listens on it, a hypervisor channel outside the relay that no VM setting removes. Hyper-V's management (VMConnect, the synthetic keyboard) is named in the guide as the build user's own control of its VMs whichever you choose. Depends on it: the parts, the per-build check, doctor's rows and privilege, case 4, the guide's class and the mapping row.
+      2. Should the build VM keep its COM1 pipe? It is wired to \\.\pipe\warden-build-<id>, which the driver never opens: any host process that opens it first reads what the guest writes and can write back, a host endpoint on a path of the build. The guest's COM1 writes are best effort (the kit's winguest), so a build runs the same without it. Depends on it: decision 4, run's stderr line, the VM test and case 2's device lines.
+      3. Should buildwarden's entry be after the driver repository's, as for build-link-firecracker and build-link-container? Its mapping row links to the guide section the driver's PR adds; the item's entries name no order today.
+    options:
+      - '1a (recommended): both by configuration, one class, two parts: "NAT neighbours" (every other VM adapter on the NAT''s switch is a relay VM of this driver, booted from a relay disk of its link channel) and "Hyper-V socket services" (the host registers none, beyond any Windows registers itself, a dated list taken in the native round). The per-build check reads both with the build''s privileges (a Hyper-V Administrator reads every VM''s adapters and disks; the key is readable by every user, confirmed natively) and refuses fixably; doctor reports both and needs no more privilege than a build; case 4 puts a VM that is not a relay on the NAT and registers a socket service (your elevated step). Costs: a host with its own VMs on the NAT, or with software that registers a socket service (Docker Desktop''s Hyper-V backend, for one), refuses builds until changed; the Windows list is kept like a snapshot.'
+      - '1b: both by construction: the NAT is the relay''s upstream (relay-side, as qemu''s user network) and Hyper-V sockets are a channel every Hyper-V VM has (as vz''s platform devices), each named in the guide; no part, no per-build check, no doctor part; case 2 tries the parent''s sockets from the guest on the services registered. Costs: an older relay or another VM on the NAT, or a host process listening on a registered socket service, can answer a build with nothing checked or refused.'
+      - '2a (recommended): the build VM gets no COM port, and run''s line "warden: build VM ... COM1 -> <pipe> (attach a serial reader to observe guest boot)" goes. Costs: a Windows boot can no longer be watched from the host; a failed boot is read from build-output.log and the disk kept with --keep-vms.'
+      - '2b: the driver opens the pipe itself as the VM starts and copies it to diagnostics_dir (output the driver only reads, DRV-79), refusing the build if another client holds it. Costs: more code, a race at start to settle, and it rests on the pipe admitting one client, shown natively.'
+      - '3a (recommended): yes, after (you add it to the item). Costs: none.'
+      - '3b: no, either order. Costs: the row''s link dangles until the driver''s PR merges.'
+    blocks: design
+    by: cloud/20261218T223219Z
+    asked_at: 2026-12-18T22:43:51Z
 leases:
   - step: design
     by: cloud/20261218T223219Z
