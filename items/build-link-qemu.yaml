@@ -218,7 +218,11 @@ marks:
     by: cloud/20261218T200624Z
     when: 2026-12-18T20:21:48Z
     note: 'delta from driver bc01499: fix f4 (ARP judged by MAC alone, but every qemu NIC shares the default MAC, so build B''s guest answering would pass)'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 7910f74d437a0dc588a45d27b8d6ba53bc3bf6bd
+      buildwarden/buildwarden-driver-qemu: 1790bca20772a1179c42e5575b76e8876bad3921
     by: cloud/20261218T200624Z
-    until: 2026-12-18T22:22:05Z
+    when: 2026-12-18T20:24:22Z
+    note: 'f4 fixed at driver 1790bca: ARP answers judged by the address answered; only the relay''s address, by one MAC; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
