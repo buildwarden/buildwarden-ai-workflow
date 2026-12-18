@@ -1,3 +1,12 @@
 item: relay-init-announce-address
 title: 'The relay init does not announce its upstream address: on windows-hyperv the host''s ARP entry for the relay''s static address, failed once because warden''s first claim attempt goes out before the relay has it, then stays Incomplete ~58 s, so 2 of 3 builds waited ~62 s for the claim; a gratuitous ARP (arping -U) after the address is set made 4 of 4 claims land within ~4.5 s (evidence/research/relay-claim-wait-windows-hyperv-20261218.md)'
+kind: fix
 priority: 2
+brief:
+  problem: 'The relay init sets its upstream address but never announces it. On windows-hyperv warden''s first claim attempt reaches the relay''s static address before it exists, the host''s ARP lookup fails, and Windows then leaves the entry Incomplete for ~58 s although the relay is up: 2 of 3 stock builds waited ~62 s between the relay being ready and its claim (evidence/research/relay-claim-wait-windows-hyperv-20261218.md). The fix: core''s tools/relay-vm/init, right after the upstream address is set (static and DHCP), runs a gratuitous ARP in the background (arping -U -c 3 on the upstream interface for its address), with one console line; nothing waits on it. Measured in a research disk: 4 of 4 builds claimed within ~4.5 s of the relay being ready. Unchanged: the firecracker relay''s own init (DHCP only, not measured), host networking, the claim and the tunnel, any driver; the Hyper-V driver takes it by a core tag and its pin move after this merges, as k3-hyperv-binary did. Native round on windows-hyperv: the research again, three builds in a row through a relay disk built from this branch, each claimed within ~5 s of its relay being ready.'
+work:
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/relay-init-announce-address
+hosts:
+  - windows-hyperv
