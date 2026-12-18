@@ -31,6 +31,25 @@ work:
 hosts:
   - macos-finch
   - container-any
+questions:
+  - id: q1
+    text: |-
+      Four questions; the design is written up to them (each gap is marked (q1.N)), and 1 changes what follows.
+      1. How is reach between bridges kept and checked? Found: with the driver's own filters (the build namespace's, and the relay's egress, decisions 6 and 7), a build reaches no other network. What reach between bridges still decides is what reaches this build's relay from other networks: a container of the runtime that is not a build (an operator's other workload) can reach the relay's guest ports, 8300 among them (/v1/output, /v1/complete), unless the runtime isolates bridges. docker does by default, finch by nerdctl's isolation plugin, podman only with a network option. The rules in force live in the runtime host's firewall, which on macOS and Windows is inside finch's, Docker Desktop's or podman's VM, in a form each runtime changes between versions. Depends on it: the parts list, the per-build check, doctor's privilege, the guide's gap, native case 4.
+      2. Should the item name linux-any (linux-amd64-tester1) as a host, for the Linux runtime cases? Your note says they go to the cloud Linux machine once its host is named; the machine now serves linux-any and has this repository. Depends on it: the Tests section and the guide's list of natively validated configurations.
+      3. Which runtime does container-any run on macbook and on windows-desktop (Docker Desktop, podman machine)? The guide names the configurations that are natively validated, and the rest as not.
+      4. Should buildwarden's entry be after the driver repository's, as for extract-container? Its mapping row links to the guide section the driver's PR adds.
+    options:
+      - '1a (recommended): the driver keeps it itself, departing from the brief''s ''left to each runtime'': the relay''s namespace accepts its guest ports from the build''s address alone and the claim port from anything but the build. No runtime host part remains: every part is made and checked per build, and doctor needs no privilege beyond the runtime''s. Costs: reverses your choice; a foreign container still reaches the claim port, which the token guards.'
+      - '1b: left to the runtime and checked per build: the engine is the build''s privilege (each build already runs a privileged sidecar through it), so the driver reads the isolation rules with the trusted sidecar image, read-only, in the runtime host''s network namespace; doctor checks the same. Costs: a third privileged container per build, now in the host''s namespace; parsing docker''s (iptables and nftables), netavark''s and nerdctl''s rules, which upgrades rename: builds are refused until the driver learns the new form.'
+      - '1c: left to the runtime; the per-build check reads only the runtime''s declared setting through its API (podman''s isolate option, docker''s and nerdctl''s defaults), and doctor run as root on the runtime''s host reads the rules in force. Costs: on macOS and Windows that host is the VM, which doctor reaches only by each runtime''s VM shell, and Docker Desktop has none, so its doctor falls back to 1b''s container.'
+      - '2a (recommended): yes, you add linux-any to the item''s hosts and docker and podman (rootful and rootless) to that machine. Costs: the item waits for that machine''s session.'
+      - '2b: no; the Linux configurations are documented as not natively validated, CI''s Docker job their run, until a later item. Costs: rootless and Linux podman are proven nowhere.'
+      - '3: name the runtime on each machine (one line).'
+      - '4a (recommended): yes, after. Costs: none. 4b: no, either order: the row''s link dangles until the driver''s PR merges.'
+    blocks: design
+    by: cloud/20261218T040245Z
+    asked_at: 2026-12-18T04:19:09Z
 leases:
   - step: design
     by: cloud/20261218T040245Z
