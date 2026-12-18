@@ -1,6 +1,6 @@
 # Written by native/native-tick.sh (merge). One line of reason, no logs.
 machine: windows-desktop
-last_run: 2026-12-18T04:55:01Z
-outcome: idle
-reason: "idle: no merge owed"
-since: 2026-12-18T04:55:01Z
+last_run: 2026-12-18T05:10:01Z
+outcome: waiting
+reason: "waiting: profile-unaffected-agent-docs waits for CI on buildwarden/buildwarden#194"
+since: 2026-12-18T05:10:01Z
