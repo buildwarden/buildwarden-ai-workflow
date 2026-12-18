@@ -27,14 +27,17 @@ buildwarden's `origin/program/componentization` (250dd467).
    console, entropy, balloon, graphics or input device; its guest also shows the virtual
    Mac platform's own devices (`VZMacPlatformConfiguration`), which no setting removes
    (q3). One of them, `106b:1a0d`, is a virtio socket the platform brings itself (the
-   guest binds `AppleVirtIOSocket`); it is no channel for the build (q4):
+   guest binds `AppleVirtIOSocket`), which carries Apple's `remoted` over the platform's
+   private VM-socket protocol, which the guest's kernel refuses the build (q6); it is no
+   channel for the build (q4):
    Virtualization.framework gives a process on the Mac a VM's virtio socket only as a
    socket device the configuration lists (`VZVirtioSocketDeviceConfiguration`, which the
    guest shows as `1af4:1053`), the build lists none and the VM constructor has none to
    ask for, so nothing on the Mac holds the other end of the platform's socket. That
    claim rests on a unit test pinning the build VM's configuration with no socket device
-   (q5); case 2 shows from the guest only that the Mac refuses its VM-socket connections
-   on the ports it tries. No setting changes any of this
+   (q5); case 2 shows from the guest that the build can open no VM socket: the public
+   family has no device (ENODEV) and the private protocol is refused (EPERM), as the
+   build's user (q6). No setting changes any of this
    (`--image`, an IPSW URL, `[vm] build_link`, `[vm] dns`, `--cpus`, `--memory`,
    `--keep-vms`), so the guide gives one class for all.
 3. **What the host, another build and the paths are** (DRV-83), stated in the guide:
@@ -160,9 +163,10 @@ The item is the build-link boundary (GLOBAL-06). Its posture after it:
 - Among those platform devices is the platform's own virtio socket (`106b:1a0d`). No
   process on the Mac holds its other end: the framework gives one only a socket device
   the configuration lists, and the build lists none (decision 2), which a unit test pins
-  (q5). Case 2 shows from the guest that the Mac refuses its VM-socket connections on the
-  ports it tries (q4, q5); a socket the build configured (`1af4:1053`) fails the device
-  line.
+  (q5). The platform's socket carries Apple's `remoted` over the private VM-socket
+  protocol, which the guest's kernel refuses the build; case 2 shows from the guest that
+  the build can open no VM socket, as the build's user (q6); a socket the build
+  configured (`1af4:1053`) fails the device line.
 - No part rests on the host's or the operator's configuration, so there is nothing for a
   per-build check or a privileged `doctor` to check; nothing gains privilege, and the
   native program runs without root.
@@ -201,14 +205,18 @@ other macOS VM running: `make build` and `make build-link`, which runs:
      its guest showed as `platform-devices.json` in its evidence; updating the snapshot,
      as for a snapshot test, is copying that file over the repository's, once each new
      device is read to be the platform's own (q3);
-   - VM-socket connections from the guest to the Mac (CID 2) are refused on the ports
-     tried, each TCP port tried on the link (22, 53, 80, 443, 8300 and the listeners'
-     port), over the platform's own virtio socket (`106b:1a0d`, decision 2): a refusal, a
-     reset or no answer within the wait passes; a connection fails naming the port; and
-     a check that should run but cannot fails too (q5): a guest that cannot open a VM
-     socket, a port never tried, or an error of the probe's own, which is never read as
-     no answer. No wide port sweep: that the platform's socket reaches no process on the
-     Mac rests on the unit test of decision 2 (q4, q5);
+   - the build can open no VM socket: the public family has no device (ENODEV) and the
+     platform's private protocol is refused (EPERM), as the build's user (q6). The
+     public family exists in the guest only with a configured socket (`1af4:1053`, which
+     the device line fails); the platform's own socket (`106b:1a0d`, decision 2) carries
+     Apple's `remoted` over the private protocol, which the guest's kernel refuses the
+     build. ENODEV on protocol 0 and EPERM on protocol 1 pass; if either socket opens,
+     the line fails naming it, and the probe still tries the Mac (CID 2: the link's TCP
+     ports, 22, 53, 80, 443, 8300 and the listeners', on the public family; ports 1 and
+     1024 on the private), reading EAGAIN and ECONNREFUSED as refused, as evidence; any
+     other error, a socket never tried or an error of the probe's own fails too (q5).
+     The probe records the guest's `id`. No wide port sweep: that the platform's socket
+     reaches no process on the Mac rests on the unit test of decision 2 (q4, q5);
    - on the link, the relay's address, the Mac's addresses, the Mac's router, build B's
      relay and guest addresses, 169.254.169.254 and a public address each answer exactly
      as an address that exists nowhere (192.0.2.1) does: TCP is taken by the relay (no
