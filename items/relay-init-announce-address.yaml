@@ -62,7 +62,10 @@ marks:
     by: cloud/20261218T200624Z
     when: 2026-12-18T21:20:50Z
     note: 'f1 fixed at 2ac25fa6: the console line and the no-address guard are tested; f2 recorded in the note (the shared init reaches every vm-mode relay)'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: 2ac25fa6c7ee65aafd6259f9aa3c7b9f410259b6
     by: cloud/20261218T200624Z
-    until: 2026-12-18T23:22:13Z
+    when: 2026-12-18T21:23:12Z
+    note: 'delta from 02b92bb6: f1 really fixed (each guarded behaviour''s removal fails the test); no new findings; notes f2, f3 stand'
