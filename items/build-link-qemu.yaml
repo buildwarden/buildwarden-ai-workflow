@@ -30,6 +30,20 @@ work:
     branch: feat/build-link-qemu
 hosts:
   - macos-qemu
+questions:
+  - id: q1
+    text: |-
+      The design stops at decision 5; the link (an inherited socket pair), the by-construction configurations, the refused debug knobs and Windows host, and the native program are written (items/build-link-qemu.design.md). Depends on the answer: --image's class, whether there is a per-build check and a doctor part, case 4, the guide's and the mapping row's classes.
+      1. What class should an operator --image be? Today it is any qcow2 on the host, opened under the build's overlay; its header can name a backing file anywhere, a network block protocol (nbd:, http:, json:) or an external data file, and it can be another build's overlay in a kept or running warden-qemu-<id>-* work directory. The brief says 'by configuration or refused'. By DRV-80's wording a part the operator made is by configuration, but DRV-82's doctor cannot check it: doctor is not told the image, and every check of it is one the build's own privileges can make.
+      2. What should a FROM host path (FROM /x, FROM ./x) do? It is the same file, but chosen by whoever wrote the build context, not the operator. vm-from-host-path (held until the program ends) also covers it, for qemu and firecracker, with the silent fallback of a FROM that does not translate; this item would take only qemu's host path, leaving that item firecracker's and the fallback.
+    options:
+      - '1a (recommended): by construction, as a cached image is, for the forms not refused: before anything is created the driver reads the image''s backing chain and refuses, with a fixable error, an element that is not a local file, has an external data file, or lies in a qemu build''s work directory; no part, no per-build check of one, no doctor line, case 4 not applicable. Costs: the brief''s ''by configuration or refused'' reads as ''refused, else by construction''; the content of the operator''s own image is the operator''s, as vz''s --image is.'
+      - '1b: by configuration: the part ''operator image'' with the same checks per build, refusing with a fixable error; doctor, not told the image, names it as checked only by each build, never sound; case 4 breaks it (a protocol backing, a work-directory file). Costs: a doctor line that can never report sound, a stretch of DRV-82''s ''doctor checks every part''.'
+      - '2a (recommended): refused before anything is created, fixable: pass the file with --image, where the operator names it. Costs: a Containerfile that names a host path stops building on qemu.'
+      - '2b: treated as --image, with 1''s checks. Costs: a build context someone else wrote chooses which host file the build boots.'
+    blocks: design
+    by: cloud/20261218T105606Z
+    asked_at: 2026-12-18T11:03:36Z
 leases:
   - step: design
     by: cloud/20261218T105606Z
