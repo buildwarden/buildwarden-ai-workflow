@@ -1,5 +1,18 @@
 item: relay-claim-attempt-timeout
 title: 'warden''s relay claim: a failing connect attempt lasts ~5 s on windows-hyperv before Claim retries, so even with the relay announcing itself the claim lands ~4.5 s after the relay is ready; bound the connect (1 s, retried to ~120 s) and not the answer, since a resent claim is refused 409 already claimed; a GET/HEAD health answer on :8301 as the readiness probe; and the relay''s startup timings (init ready, listening, claimed) in its first output to the collector (evidence/research/relay-claim-wait-windows-hyperv-20261218.md)'
+kind: scoped
 priority: 2
 after:
   - relay-init-announce-address
+  - relay-init-announce-address
+brief:
+  problem: 'After the relay is ready, warden''s claim still lands ~4.5 s late on windows-hyperv: the collector tunnel''s dial (relaycfg.OpenTunnel, net.Dialer Timeout 5 s) that went out before the relay was up must time out before the 250 ms retry, and the claim POST''s client has a 60 s timeout. Retrying a whole request is unsafe once it may have reached the relay, which takes one claim and refuses a second with 409 already claimed. There is also no way to ask a relay whether it is ready short of claiming it, and the relay''s startup times (init ready, listening, claimed) reach only its serial console, which no one reads (evidence/research/relay-claim-wait-windows-hyperv-20261218.md).'
+work:
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/relay-claim-attempt-timeout
+  - repository: buildwarden/buildwarden-specs
+    trunk: program/componentization
+    branch: feat/relay-claim-attempt-timeout
+hosts:
+  - windows-hyperv
