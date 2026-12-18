@@ -170,3 +170,92 @@ driver binary only.
 
 Not compared: the kit's error prefix, the fix texts and the bug URL, which need a failing
 driver; the fix text for missing boot assets was seen at c43614a83db1 and not again here.
+
+---
+
+# Attended session linux-amd64-tester1.attended-20261218T002002Z, 2026-12-18
+
+Jeff asked for the cases the unattended session could not run. Same machine, same heads:
+`$D` at 49ca61b6db93342786852caabbd781c6a2d49d55 and buildwarden at
+37d95d838689fc3fc83f12feaadda1a4d4771b8d, both worktrees clean at `origin/feat/extract-firecracker`.
+`make -C $D build` exit 0 and `make -C $D assets` exit 0 again (the `kernel.config` change
+restored with `git checkout --` at the end). `$L/warden` is byte-identical to the fresh
+`$D/dist/warden` (`cmp`). Cases 2, 4 and the rest of 5 stand from the session above, at
+these commits; `--keep-vms` was run again here.
+
+**Result: pass.** Every case has now run at the pushed heads. Case 3's `kill -STOP` end
+needed one thing about how it is set up, described below; what it checks held.
+
+## Case 1: setup and doctor
+
+| Command (from `$D`) | Exit | Seen |
+|---|---|---|
+| `sudo dist/warden setup --driver firecracker --slots 2 --color never` | 0 | `firecracker: 2 slot(s) for jeff (uid 1000), uplink eth0 (mtu 1500)`, `interfaces created: 0, verified: 8`, `bridge table warden_fc and the WARDEN-FC chains (re)loaded; net.ipv4.ip_forward=1`; slots 2 to 15 left as they were (64 `wfc` interfaces before and after) |
+| `sudo dist/warden doctor --driver firecracker --color never` | 0 | `ok /dev/kvm`, `ok firecracker`, `ok boot assets`, `ok disk-image builds`, `ok network slots owned by this user: 16 (wfc0 to wfc15)`, `ok slot sysctls`, `ok bridge table and WARDEN-FC rules`, `ok host firewall posture`, `ok upstream DNS for the relay`, `skip reflink copies ... (probing them as root would write into jeff's cache: run doctor without sudo)`, `ok orphaned VMMs`, final `ok` |
+| `dist/warden doctor --driver firecracker --color never` | 0 | as in the session above; `warn reflink copies` (ext4), `ok orphaned VMMs`, final `ok` |
+| `dist/warden driver list --color never` | 0 | `firecracker  .../$D/dist/warden-driver-firecracker  beside warden`, `shadows the driver linked into warden` |
+
+## Case 3: ends
+
+Script `case3.sh` (the session's, outside the worktrees): each build runs `$S/long/build.sh`
+(`echo NATIVE-MARKER`, `sleep 900`) with `dist/warden build --driver firecracker --script`,
+and each signal is sent once the marker is in the log. After each: `pgrep -x firecracker`,
+the driver's process, `/tmp/warden-firecracker-*` and `~/.cache/warden/firecracker/work`.
+Log: `$S/logs/case3-attended.log`.
+
+| End | warden exit | Seen | After |
+|---|---|---|---|
+| `kill -INT <warden>` | 130 | `Interrupted, cleaning up...`, `warden: build interrupted` | nothing left |
+| `kill -TERM <warden>` | 1 | `warden: build terminated (SIGTERM)` | nothing left |
+| `kill -9 <both VMMs>` | 1 | `the relay exited: the relay VM stopped; last relay console lines: ...`, the bug URL | nothing left |
+| `kill -9 <warden>` | 137 (the shell's) | - | after 20 s nothing left: the driver tore down at the end of its input |
+| `kill -9 <driver>` | 1 | `This is a bug in the driver "firecracker" (.../warden-driver-firecracker) version dev; report it at https://github.com/buildwarden/buildwarden-driver-firecracker/issues/new` | nothing left: warden reaped |
+| `--keep-vms` (`$S/direct`), then `clean` twice | 0, 0, 0 | `left the relay VM running ... (pid 256922)`, `left the build VM running ... (pid 256929)`, `build SUCCEEDED`; both VMMs live; clean: `Killed 2 VMM(s) on firecracker slot 0`, `Removed firecracker work dir`, `Removed 3 resource(s).`; again: `Nothing to clean.` | nothing left |
+
+### `kill -STOP` of the driver, `kill -9` of warden, then clean
+
+Run as the design states it, from the shell (`kill -STOP <driver>`, `kill -9 <warden>`), the
+driver does not stay stopped: 1 s later the driver and both VMMs were gone and only the work
+directory `/tmp/warden-firecracker-2xmevi6e-2215731829` was left. `clean` exit 0: `Removed
+firecracker work dir`, `Removed 3 resource(s).`; a second `clean` exit 0, `Nothing to clean.`
+
+Why, as a fact, from the kernel's `signal:signal_generate` tracepoint (filter
+`sig==1 || sig==18 || sig==9`, enabled for the run and disabled after):
+
+```
+bash-257364     signal_generate: sig=9  code=0   comm=warden          pid=257369   (kill -9 of warden)
+warden-257371   signal_generate: sig=1  code=128 comm=warden-driver-f pid=257390   (SIGHUP from the kernel)
+warden-257371   signal_generate: sig=18 code=128 comm=warden-driver-f pid=257390   (SIGCONT from the kernel)
+warden-driver-f-257394 signal_generate: sig=1 code=-6 ...                          (Go re-raising SIGHUP)
+warden-driver-f-257390 signal_generate: sig=9 comm=firecracker pid=257412/257399   (the VMMs' Pdeathsig)
+```
+
+warden starts the driver in its own process group (`Setpgid`); when warden dies the driver
+is re-parented outside the session, its group becomes an orphaned process group with a
+stopped member, and the kernel sends it SIGHUP then SIGCONT (POSIX). The driver ends on the
+SIGHUP without teardown and its VMMs die by `Pdeathsig`. That is the open item
+`driver-sighup-skips-teardown` (seen there on vz); here too nothing but the work directory was
+left, and clean removed it.
+
+So that the case checks what it is for (clean reaping a live, stopped run process and its
+VMMs), it was run again with warden started under a subreaper in the same session
+(`subreaper.py`, the session's: `prctl(PR_SET_CHILD_SUBREAPER)`, then runs the build), so
+the driver's group is not orphaned. No product code or expectation changed.
+
+| Command | Exit | Seen |
+|---|---|---|
+| `python3 -I subreaper.py <pidfile> dist/warden build --driver firecracker --color never --script $S/long/build.sh -o $S/e-stop5 $S/long` | (warden: killed, status 9) | warden 257482, driver 257501, VMMs 257509 257524 |
+| `kill -STOP 257501; kill -9 257482`, 5 s | - | driver 257501 parent 257478 (the subreaper), state `Tl`; both VMMs live; work dir `/tmp/warden-firecracker-3lgtd0u5-1946834360` |
+| `dist/warden clean --driver firecracker --color never` | 0 | `Cleaning up after build 3lgtd0u5 (firecracker)`, `Killed the firecracker driver of build 3lgtd0u5 (pid 257501)`, `Removed firecracker work dir: /tmp/warden-firecracker-3lgtd0u5-1946834360`, `Removed 3 resource(s).` |
+| after it | - | no driver, `pgrep -x firecracker` nothing, no work dirs, cache work empty |
+| the same clean again | 0 | `Nothing to clean.` |
+
+## Case 5: setup and root doctor against the linked copy
+
+| Command | `$W` / `$L` exit | Seen |
+|---|---|---|
+| `sudo <warden> setup --driver firecracker --slots 2 --color never` | 0 / 0 | identical output |
+| `sudo <warden> doctor --driver firecracker --color never`, diffed | 0 / 0 | one difference: `$W`'s final `ok` (listed) |
+
+Nothing is left on the machine: 16 slots as before, no `firecracker` or driver process, no
+work directory; both worktrees clean.
