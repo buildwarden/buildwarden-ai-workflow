@@ -48,6 +48,8 @@ questions:
     blocks: design
     by: cloud/20261218T223219Z
     asked_at: 2026-12-18T22:46:27Z
+    answer: 1b, 2b, 3a, 4a. Implement it in the Rust relay first and have the drivers adopt it afterwards; the warden part is split into a later item, leaving this item as the specs and the Rust relay.
+    answered_at: 2026-12-18T23:06:13Z
 leases:
   - step: design
     by: cloud/20261218T223219Z
