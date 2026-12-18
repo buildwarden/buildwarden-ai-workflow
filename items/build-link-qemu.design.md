@@ -8,9 +8,6 @@ and a repeatable program proves it natively (DRV-83). Read at the driver reposit
 `origin/program/componentization` (7216c61), its kit pin (buildwarden 3f4b578e) and
 buildwarden's `origin/program/componentization` (df101cf9).
 
-**Waits on q2:** three details of decision 5, each written with its recommendation and
-marked "(asked)"; nothing else depends on them.
-
 ## Decisions
 
 1. **The brief's approach, unchanged.** "In the extracted repository, in this order:
@@ -56,14 +53,19 @@ marked "(asked)"; nothing else depends on them.
    test pins each build VM command line's device set (decision 2's descriptor among it),
    since the class rests on it.
 5. **An operator `--image` and a `FROM` host path are by construction, their chains
-   checked (Jeff, q1).** Either names a qcow2 file on the host that becomes the base of
-   the build's overlay: `--image <path>`, or a Containerfile whose `FROM` is a host path
-   (it starts with `/` or `./`, the second taken against the directory warden runs in,
-   as today), whose `RUN` steps are the build script as warden translates them today.
-   In the probe and in `run`, before anything is created, the driver reads the file's
-   backing chain element by element, each in the format QEMU will open it in (its named
-   backing format, else what its header is), and refuses the build with a fixable error
-   ("What a user sees") when an element:
+   checked (Jeff, q1 and q2).** Either names a qcow2 file on the host that becomes the
+   base of the build's overlay: `--image <path>`, or a Containerfile whose `FROM` is a
+   host path (it starts with `/` or `./`, as today), whose `RUN` steps are the build
+   script as warden translates them today. **A host-path `FROM` means exactly what the
+   same path given as `--image` means** (Jeff's intent, q2): the same resolution (a
+   relative path against the directory warden runs in, for both), the same checks and
+   refusals, with the same messages but for the source they name, and the same build,
+   so that a user expects nothing different from one or the other. The intent covers
+   an image named in the config file as well; qemu reads none from it today, so nothing
+   here adds one. In the probe and in `run`, before anything is created, the driver
+   reads the file's backing chain element by element, each in the format QEMU will open
+   it in (its named backing format, else what its header is), and refuses the build
+   with a fixable error ("What a user sees") when an element:
    - is not a regular file on the host named by a plain path (a network block protocol
      such as `nbd:` or `http:`, a `json:` description, a device), or is in a format
      other than qcow2 or raw, the two whose only references to other files are a
@@ -75,27 +77,32 @@ marked "(asked)"; nothing else depends on them.
    Reading an element opens that one file, as a file: the check connects nowhere and
    opens no element before it has judged its name (`qemu-img info` has opened a
    qcow2's data file in some QEMU versions, so it is not how an element is read). A
-   file that is missing or is not qcow2 is refused as well, fixably: today a missing
-   `FROM` path silently boots the direct-boot VM. With `--image` and a host-path `FROM`
-   both given, the build is refused, fixably. A Containerfile is per driver: its `FROM`
-   is not overridden and it is not reused across drivers (`containerfile-across-drivers`
+   file that is missing or is not qcow2 is refused as well, fixably, from either
+   source: today a missing `--image` is refused but a missing `FROM` path silently
+   boots the direct-boot VM. With `--image` and a host-path `FROM` both given, the
+   build is refused, fixably. A Containerfile is per driver: its host-path `FROM` is
+   not overridden and it is not reused across drivers (`containerfile-across-drivers`
    holds that). Past the check the file and its chain are only read, as a cached image
    is, and everything else is decision 3's, so the class is decision 3's; there is no
-   part. Why: Jeff's answer to q1; a chain of plain local files outside any qemu build's
-   work directory gives the build no endpoint and nothing of another build, and the
-   image's content is the operator's, or the Containerfile author's, which is the risk
-   Jeff accepted.
+   part. Why: Jeff's answers to q1 and q2; a chain of plain local files outside any
+   qemu build's work directory gives the build no endpoint and nothing of another
+   build, and the image's content is the operator's, or the Containerfile author's,
+   which is the risk Jeff accepted.
    - `--image` with a `FROM` that is not a host path (a catalog name such as
      `alpine:3.21`): `--image` is the image and the `FROM` is not used, as today; only a
-     host-path `FROM` is refused beside `--image` (asked, q2.1).
+     host-path `FROM` is refused beside `--image` (Jeff, q2).
    - A host-path `FROM` is the image whatever runs as the script: also with `--script`,
      and for a Windows guest, whose Containerfile warden does not translate (it runs
      `--script` or the context's `build.ps1`); which script runs stays warden's, as
-     today (asked, q2.2).
+     today (Jeff, q2).
    - A raw element of a host-path `FROM`'s chain can be any file the user can read
      (an SSH key, a credentials file): the build reads it as its disk and can send it
-     upstream through its relay, which records it. Kept, as "with 1a's checks exactly
-     as `--image`", and named in the guide as part of the accepted risk (asked, q2.3).
+     upstream through its relay, which records it. It is within the risk Jeff accepted,
+     as with `--image`, and the guide names it (Jeff, q2).
+   - Which `FROM` is a host path does not change: one that starts with `/` or `./`. A
+     `FROM` naming a file any other way (`../base.qcow2`, `base.qcow2`) stays
+     `vm-from-host-path`'s, as "Defaults and fallbacks" keeps it; the guide says which
+     forms are host paths and that `--image` takes any path.
 6. **The debug knobs are refused.** `WARDEN_QEMU_BUILD_VNC` and
    `WARDEN_QEMU_BUILD_MONITOR`, when set and not empty, refuse the build in the probe and
    in `run` before anything is created, with a fixable error ("What a user sees"); the
@@ -159,8 +166,10 @@ marked "(asked)"; nothing else depends on them.
     that it is validated natively on macOS (`make build-link`), the host's macOS and
     QEMU versions in each run's evidence, not yet on a Linux host or with a Windows guest.
     "Watching a build VM" is replaced by one sentence that the two variables are refused
-    and why. "Cloud Images" says a `FROM` host path is an image, as `--image` is, and
-    links to the section. "How it works" changes for decisions 2 and 5 (FLOW-15).
+    and why. "Cloud Images" says a `FROM` host path (`/` or `./`) means what the same
+    path given as `--image` means, that `--image` beside it is refused while `--image`
+    beside a catalog `FROM` wins, and links to the section. "How it works" changes for
+    decisions 2 and 5 (FLOW-15).
     `AGENTS.md`'s `macos-qemu` list gains case 6, `make build-link`, which needs no
     `sudo`, and case 5's list of differences from the linked copy gains the knobs' and
     the image chain's refusals.
@@ -237,10 +246,11 @@ to the guide's new section.
   with the other causes `... is in vmdk format, and only qcow2 and raw are accepted`,
   `... has an external data file (<path>)` and `... is in a qemu build's work directory
   (<dir>)`, each with that fix (for the last, the new file outside any work
-  directory); a missing file, `build image <path> (FROM): no such file`, `fix: correct
-  the path (a ./ path is taken against the directory warden runs in)`; a file that is
-  not qcow2, `fix: qemu-img convert -O qcow2 <path> <new file>`. With `--image` and a
-  host-path `FROM` both given: `--image /a.qcow2 and the Containerfile's FROM /b.qcow2
+  directory); a missing file, `build image <path> (FROM): no such file` (or
+  `(--image)`), `fix: correct the path (a relative path is taken against the directory
+  warden runs in)`; a file that is not qcow2, `fix: qemu-img convert -O qcow2 <path>
+  <new file>`. Each refusal reads the same from either source but for `(--image)` or
+  `(FROM)`. With `--image` and a host-path `FROM` both given: `--image /a.qcow2 and the Containerfile's FROM /b.qcow2
   both name the build's image`, `fix: drop --image, or the host path from the FROM
   line`. The wording is the builder's within the kit's fixable form; the image, its
   source, the element, the cause and the fix are not.
@@ -267,10 +277,11 @@ to the guide's new section.
   no host interface uses.
 - The image of a build: `--image`, else a host-path `FROM`, else a catalog `FROM`
   resolved and cached as today, else direct boot (Linux) or the prepared layer
-  (Windows). `--image` with a catalog `FROM` uses `--image`, as today (asked, q2.1); a
-  host-path `FROM` is the image whatever runs as the script (asked, q2.2); `--image`
+  (Windows). `--image` with a catalog `FROM` uses `--image`, as today (Jeff, q2); a
+  host-path `FROM` is the image whatever runs as the script (Jeff, q2); `--image`
   with a host-path `FROM` is refused.
-- A `./` `FROM` path is taken against the directory warden runs in, as today.
+- A `./` `FROM` path is taken against the directory warden runs in, as today and as
+  a relative `--image` is.
 - Kept, and `vm-from-host-path`'s: a `FROM` that warden cannot parse, or that is
   neither a host path nor a catalog name, boots as if there were no `FROM`. Only a
   missing host path changes (refused, decision 5).
@@ -295,7 +306,7 @@ The item is the build-link boundary (GLOBAL-06). Its posture after it:
   qcow2 or raw files, none with a data file, none in a qemu build's work directory. So
   it reaches no endpoint and holds nothing of another qemu build. Its content is the
   operator's, or the Containerfile author's: the risk Jeff accepted, which reaches any
-  file the user can read through a raw backing element (asked, q2.3). An element
+  file the user can read through a raw backing element (q2). An element
   changed between the check and QEMU's open is changed by the host, as a cached image
   can be.
 - Named, relay-side and unchanged: a vm-mode relay reaches the host's loopback through
@@ -314,8 +325,11 @@ made in the test: a sound chain of two (relative and absolute backing names, a r
 base), and each refusal with its message (`nbd:`, `http:` and `json:` backings, a
 vmdk element, a data file, a work-directory element reached directly and through a
 symbolic link, an element whose format QEMU would probe), with a test listener at the
-`nbd:` backing's address receiving no connection; a missing and a non-qcow2 image; the
-refusal of `--image` with a host-path `FROM`; and that every refusal comes before a
+`nbd:` backing's address receiving no connection; a missing and a non-qcow2 image;
+each of these with the file given as `--image` and as a host-path `FROM` (absolute and
+`./`), with the same verdict, the same build VM command line and the same message but
+for its source; `--image` beside a catalog `FROM` using `--image`; the refusal of
+`--image` with a host-path `FROM`; and that every refusal comes before a
 work directory or an overlay exists; the Windows refusal, from the
 function that decides it given the OS; the program's verdicts (pass, fail, `relay-side`,
 `not run`) from recorded probe results and listener logs. `make lint` with `GOOS=darwin`
@@ -358,6 +372,7 @@ cached image, a chain of two) and `from-path` (the same file named by an absolut
 The program also runs each refusal, as a `refuse` line: either knob set; an `--image`
 whose chain has an `nbd:` backing at an address one of its listeners holds (which
 receives nothing), a `json:` backing, a data file, and build B's overlay as its backing
-while B runs; `--image` with a host-path `FROM`; a host-path `FROM` that names no file.
+while B runs; the data-file image named by a host-path `FROM` instead, refused as with
+`--image`; `--image` with a host-path `FROM`; a host-path `FROM` that names no file.
 Each is refused with its message, exit 1, no QEMU started and no work directory left.
 The evidence names the host's macOS and QEMU versions and the images used.
