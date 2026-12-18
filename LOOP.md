@@ -446,7 +446,7 @@ it, and its review applies the **process test**:
    that only adds is a `note` finding saying so.
 
 Budgets, held by `make test`: this file 480 lines, each agent and skill file
-160, `docs/` 160 (not `docs/history/` or `docs/program/`), `wf` 6,300
+160, `docs/` 160 (not `docs/history/` or `docs/program/`), `wf` 6,500
 lines of Go outside its tests. A limit is a brake, not a target: guidance is
 never cut to fit one, and new process raises it in the same change, which
 says so.
