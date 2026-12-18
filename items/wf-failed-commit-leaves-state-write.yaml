@@ -23,6 +23,14 @@ findings:
     by: cloud/20261218T230306Z
     found_at:
       buildwarden/buildwarden-ai-workflow: b54912f8b8a46b1f80d8ceb3f8766ec9ea03f54d
+  - id: f2
+    class: note
+    rule: repository standards (API.md)
+    where: buildwarden/buildwarden-ai-workflow:API.md:118
+    text: 'API.md''s line for Change still says ''it pushes or changes nothing'', which the branch makes untrue where a failed commit''s write cannot be taken back (the doc comment on Change in internal/store/git.go was updated, API.md was not). Suggest the same clause there: where a failed commit''s change cannot be taken back, the error names what is left and how to clear it.'
+    by: cloud/20261218T230306Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: b54912f8b8a46b1f80d8ceb3f8766ec9ea03f54d
 marks:
   - step: build
     result: pass
