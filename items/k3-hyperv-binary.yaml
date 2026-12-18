@@ -465,6 +465,14 @@ findings:
     by: cloud/20261218T193041Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: ed42353a08fc821f8ed87fdbcbf08152c5e61bc8
+  - id: f42
+    class: note
+    rule: 'design (decision 100: a failed re-check only warns); UX-01'
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/imageprepare.go:85
+    text: 'The refresh''s warning line was not changed while ed42353 gave it two new causes. (1) After a download under the base''s unchanged file name that the manifest cannot record, Prepare prints ''warning: could not check the base image for new media (recording the downloaded base base.vhdx: ...; the download was removed); preparing the current base'' and goes on to PrepareBase with a base whose file was just removed: it reaps leftovers, builds the seed and asks for a differencing disk on the absent parent, and the command ends with that step''s error, not the fetch''s. Run on Linux in a copy through Driver.Prepare with a fake whose CreateDiffDisk stats the parent: the warning, then err ''stat .../base.vhdx: no such file or directory'' and no path. On Windows the failing step is New-VHD with an absent parent, expected to fail and not run. This confirms the builder''s statement; the last clause of the warning is untrue there. With the manifest unsaveable the prepare could not have recorded its layer either, so the command fails earlier than before, which is why this is a note. (2) After a sidecar failure the media was checked, downloaded and activated, and ''the current base'' is the new one; the text in parentheses says so. TestRefreshActivateFailureRemovesDownload does not hold what Prepare does next: its fake fails CreateDiffDisk always and the test discards the parent and the error. In that state only a build reports the absent base (''prepared Hyper-V image chain is incomplete: ... is missing'', with the right fix); image list prints the base and prepared lines as usual, and doctor''s store rows skip a file that is absent (doctor.go:186-192, read). List and doctor did the same for a missing base before the delta.'
+    by: cloud/20261218T193041Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: ed42353a08fc821f8ed87fdbcbf08152c5e61bc8
 marks:
   - step: design
     result: pass
