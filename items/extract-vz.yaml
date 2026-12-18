@@ -141,15 +141,11 @@ marks:
     by: cloud/20261216T192136Z
     when: 2026-12-17T21:21:59Z
     note: 'delta: f1 (lint override removed) and f2 (CI checks make build''s refusal) fixed; notes f3, f4 stay'
-leases:
   - step: validate/macos-vz
-    by: host:macos-vz/macbook.attended-20261217T230655Z
-    until: 2026-12-18T19:09:08Z
-    released: 2026-12-17T23:17:44Z
+    result: pass
     at:
       buildwarden/buildwarden: 43a8ad4aa175141d3089554270b2f48e124ba04d
       buildwarden/buildwarden-driver-vz: bab3bb1c2ab90cb5f91f852a545233a607e79c60
-    why: case 3 (sudo warden image prepare --driver vz) needs sudo, which this session cannot run; cases 1, 2, 4, 5, 6 as expected at driver-vz bab3bb1c2ab9 / buildwarden 43a8ad4aa175; evidence/extract-vz/macos-vz-bab3bb1c2ab9.md
-  - step: validate/macos-vz
     by: host:macos-vz/macbook.attended-20261218T002932Z
-    until: 2026-12-18T20:29:54Z
+    when: 2026-12-18T00:31:35Z
+    note: 'every case passes at driver-vz bab3bb1c2ab9: cases 1, 2, 4, 5, 6 in macbook.attended-20261217T230655Z; case 3 here, after Jeff''s sudo image prepare refreshed the active image in place, a build from it SUCCEEDED, 14 signatures valid, layers prepared by warden dev; evidence/extract-vz/macos-vz-bab3bb1c2ab9.md'
