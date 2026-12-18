@@ -1,0 +1,3 @@
+item: podman-proxy-env-in-build
+title: Under podman the container driver's build container inherits the host's HTTP_PROXY and HTTPS_PROXY (podman's --http-proxy defaults to true), so a build's HTTP clients aim at a proxy the build namespace cannot reach instead of the relay
+priority: 58
