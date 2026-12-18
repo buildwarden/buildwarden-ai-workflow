@@ -108,6 +108,15 @@ findings:
     found_at:
       buildwarden/buildwarden: d24388791f2012a40b7d9acce39006a38d314ccd
       buildwarden/buildwarden-driver-qemu: 6f70c3592b8031081c08c4e295175f61185137ef
+  - id: f6
+    class: fix
+    rule: 'design (What a user sees: Unchanged, the environment variables WARDEN_QEMU_BUILD_VNC and WARDEN_QEMU_BUILD_MONITOR); brief (no change of behaviour)'
+    where: buildwarden/buildwarden-driver-qemu:internal/qemu/vm.go:213
+    text: 'The delta runs both QEMUs with the work directory as their working directory (qemuCommand, cmd.Dir = workDir) and makes WARDEN_QEMU_BUILD_MONITOR''s path absolute so that it keeps resolving against the driver''s working directory, but passes WARDEN_QEMU_BUILD_VNC to -vnc as it is. Trigger: WARDEN_QEMU_BUILD_VNC=unix:vnc.sock warden build --driver qemu ... (QEMU''s -vnc takes unix:<path>): the build VM''s VNC socket is now made in <tmp_root>/warden-qemu-<id>-XXXX/ and removed with it, where with the linked copy and this branch at 96c5e23 it was ./vnc.sock in the directory warden ran from; the design lists the variable as unchanged. Neither knob''s relative path has a test. Fix: resolve the path of a unix: VNC value as the monitor''s is (filepath.Abs), and add a test that a relative monitor path and a relative unix: VNC path reach QEMU''s command line absolute, against the driver''s working directory.'
+    by: cloud/20261216T192136Z
+    found_at:
+      buildwarden/buildwarden: 74f6729ddc1226e2e30b487b9c6b91c87b909482
+      buildwarden/buildwarden-driver-qemu: cba305ca642f232a1a11dfb3c896b5f235789fe6
 marks:
   - step: design
     result: pass
