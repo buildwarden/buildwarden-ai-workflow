@@ -83,6 +83,8 @@ questions:
     blocks: build
     by: cloud/20261218T052718Z
     asked_at: 2026-12-18T06:03:58Z
+    answer: 'Jeff, in the sitting. 1: "can it not use a temp directory in the host''s native temp location? If not then I agree with the recommended option." (so: by default the evidence goes in a directory under the host''s native temp location if it can; only if it cannot, 1a, dist/build-link-evidence/<UTC time>/). 2-4: "The recommendations are approved." (2a, 3a, 4a).'
+    answered_at: 2026-12-18T16:37:41Z
 findings:
   - id: f1
     class: fix
