@@ -282,3 +282,6 @@ leases:
     until: 2026-12-19T00:35:55Z
     released: 2026-12-18T22:36:06Z
     why: not merged; the next run tries again
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261218T234002Z
+    until: 2026-12-19T01:40:47Z
