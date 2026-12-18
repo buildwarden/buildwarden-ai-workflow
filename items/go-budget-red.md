@@ -3,14 +3,11 @@
 ## What and why
 
 main's `TestGo` failed: 6,265 non-test Go lines over the 6,250 budget after
-PRs 27 and 28. The budget is raised where it is stated, leaving room for
-wf-clones' 24 lines.
+PRs 27 and 28. The budget is raised to 6,500 where it is stated (budget test,
+`LOOP.md`, `DESIGN.md`, `AGENTS.md`), as Jeff approved in the design review:
+tools add cost to the development setup, not to the application.
 
 ## Decided without Jeff
 
-- Raised the budget to 6,300 rather than cutting code: PRs 27 and 28 added
-  process (a PR behind its trunk owing a build; a failed state commit taken
-  back), and LOOP.md says new process raises the limit in the same change.
-  6,300 holds today's 6,265 plus wf-clones' 24, with 11 to spare, so the
-  brake stays tight. Changed in `budget/budget_test.go`, `LOOP.md`,
-  `DESIGN.md` (its count and reason updated) and `AGENTS.md`.
+- `DESIGN.md`'s reason for the raise names Jeff's decision and its why,
+  replacing the earlier wording that tied it to PRs 27 and 28.
