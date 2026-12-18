@@ -62,3 +62,7 @@ marks:
     by: cloud/20261218T200624Z
     when: 2026-12-18T21:20:50Z
     note: 'f1 fixed at 2ac25fa6: the console line and the no-address guard are tested; f2 recorded in the note (the shared init reaches every vm-mode relay)'
+leases:
+  - step: review
+    by: cloud/20261218T200624Z
+    until: 2026-12-18T23:22:13Z
