@@ -1,0 +1,10 @@
+item: wf-clones
+title: wf clones prints the clone commands for every missing repository, and every session's Set up runs it
+kind: fix
+priority: 69
+brief:
+  problem: 'QUEUE.md shows items as ''unknown | see Notes'' (build-link-container, -firecracker, -vz on 2026-12-18) whenever the session that last ran wf status -o had no clone of a repository config.yaml lists. Every cloud session can read every product repository, but only the scheduled tick''s prompt tells a run to clone what wf names as missing; the tick skill does not, so the tick that ends a sitting clones only what its one item needs and then rewrites QUEUE.md for every item. Shape Jeff chose on 2026-12-18: the tick skill''s Set up clones every repository config.yaml lists that has no clone, plus one LOOP.md line; and wf gets a command that prints the missing clone commands, so the skill runs one line instead of parsing Notes, with its tests. Sittings set up as the tick does, so they inherit it.'
+work:
+  - repository: buildwarden/buildwarden-ai-workflow
+    trunk: main
+    branch: feat/wf-clones
