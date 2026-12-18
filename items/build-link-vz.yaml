@@ -28,6 +28,8 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/build-link-vz
+    after:
+      - buildwarden/buildwarden-driver-vz
 hosts:
   - macos-vz
 questions:
