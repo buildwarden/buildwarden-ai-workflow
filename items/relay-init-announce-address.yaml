@@ -8,9 +8,14 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/relay-init-announce-address
+    pr: 199
 hosts:
   - windows-hyperv
-leases:
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 02b92bb6ff782afbdd946098eccb497f66951c99
     by: cloud/20261218T200624Z
-    until: 2026-12-18T23:07:52Z
+    when: 2026-12-18T21:12:56Z
+    note: 'first build at buildwarden 02b92bb6 (#199): relay-vm init announces its upstream address with a background arping -U -c 3 after it is set (static and DHCP), one console line; firecracker''s relay init unchanged'
