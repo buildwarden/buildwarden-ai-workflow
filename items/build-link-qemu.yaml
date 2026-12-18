@@ -30,6 +30,19 @@ work:
     branch: feat/build-link-qemu
 hosts:
   - macos-qemu
+triggers:
+  - kind: security
+    why: vlan.sock becomes an inherited socket pair; --image and host-path FROM chains judged before opening; VNC, monitor knobs and a Windows host refused
+    by: cloud/20261218T173033Z
+    raised_at: 2026-12-18T17:33:42Z
+  - kind: surface
+    why: new fixable refusals; guide gains The build link and changes Watching a build VM, Cloud Images, How it works; make build-link with exit codes 0/1/2
+    by: cloud/20261218T173033Z
+    raised_at: 2026-12-18T17:33:42Z
+  - kind: departure
+    why: no configuration has a part, so no per-build check or doctor part and case 4 not applicable; by configuration or refused built as refused else by construction; relay VM's user-network reach reported relay-side; native proof is a Go program; a FROM path not starting / or ./ keeps vm-from-host-path's silent fallback while --image takes any path
+    by: cloud/20261218T173033Z
+    raised_at: 2026-12-18T17:33:42Z
 questions:
   - id: q1
     text: |-
@@ -66,17 +79,9 @@ questions:
     answer: '1a, 2a, 3a. Jeff, in the sitting: "Take the recommendations. If necessary, we should record that the intent is that the argument to ''FROM'' should be equivalent to what a user would pass via --image or in the config file to minimize behavioral differences and expectations from users." So the intent, to record: a host-path FROM argument means exactly what the same path passed as --image (or as the image in the config file) means: the same resolution, the same chain checks and refusals, the same behaviour, so a user expects nothing different from one or the other.'
     answered_at: 2026-12-18T17:30:31Z
     applied: design
-leases:
+marks:
   - step: design
-    by: cloud/20261218T105606Z
-    until: 2026-12-18T12:57:13Z
-    released: 2026-12-18T11:04:03Z
-    why: waiting on q1
-  - step: design
-    by: cloud/20261218T165651Z
-    until: 2026-12-18T18:57:17Z
-    released: 2026-12-18T17:04:27Z
-    why: waiting on q2
-  - step: design
+    result: pass
     by: cloud/20261218T173033Z
-    until: 2026-12-18T19:30:47Z
+    when: 2026-12-18T17:33:42Z
+    note: design complete with q1 and q2 folded in; no question open
