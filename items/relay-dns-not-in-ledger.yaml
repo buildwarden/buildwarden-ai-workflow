@@ -1,0 +1,3 @@
+item: relay-dns-not-in-ledger
+title: buildwarden's overview.md says the relay records the build's DNS lookups, but the relay writes no ledger record for them and build-ledger v1 has none
+priority: 59
