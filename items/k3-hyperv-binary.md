@@ -540,27 +540,44 @@ Build, the pin moves to v0.7.0-dev.7 (q2):
   version, so a disk built before is reported stale.
 - The design file carries the new pin in decision 6, decision 82, the
   defaults table and native case 2.
+- The design named the prepare lock and its message but not where the
+  command takes it; the code took it after the fetch. It is now taken
+  before the store is read and held to the end (decision 102 says so now).
+  A sidecar that cannot be written after the base is in place is removed
+  and the command fails; the base stays.
 
-## The native round after the pin move
+## The native round after the prepare-lock fix
 
-The round at 46525d7 failed at case 3; this one starts from the beginning,
-attended, as a first pass (decision 118's order), with these differences:
+Round 2 at c3e2293 failed at case 8: a forced prepare's download ran outside
+the `hyperv-prepare` lock. The fix is dfe382c. For the next round:
 
-- Preparation step 3: `make relay-disk` builds a new disk (the stamp of the
-  one in `dist\` no longer matches); its SHA-256 is recorded anew.
-- Preparation step 5: Jeff reinstalls the service from this head
-  (`dist\warden-hyperv-service.exe install`). Decision 116 requires it:
-  `go.mod`, `go.sum` and, by the trunk merged in at 5317756, files under
-  `internal/service/` differ from the head installed (46525d7, sha256
-  cb7ced63).
-- Case 2 expects `v0.7.0-dev.7` in `go version -m dist\warden.exe`, in
-  `warden version` and in doctor's executor row.
-- Case 3 (qualification) is the case that failed; cases 4 to 20 have not
-  run at any head.
-- New to this round, with no case of its own: the relay VM's init sets its
-  upstream INPUT rules before the relay starts. Every build of the round
-  claims its relay through them; a build that reaches `relay-started`
-  shows the claim port answers.
+- Changed since c3e2293 (`git diff --name-only c3e2293 dfe382c`):
+  `docs/driver.md`, `internal/hyperv/evalimage.go`, `imageprepare.go`,
+  `prepare.go`, `reap.go` (two comments), `prepare_test.go` and the new
+  `preparelock_test.go`.
+- No service reinstall. Decision 116 forces one when the diff from the head
+  installed (c3e2293, sha256 9e83d11e) names anything under
+  `internal/service/`, `cmd/warden-hyperv-service/`, `go.mod`, `go.sum` or
+  the `Makefile`; it names none. Preparation step 5 is the hash check and
+  `request ping`.
+- Not a full first round: decision 122's "full first round" is the round
+  after a reinstall, and there is none. By decision 121 this is a fix
+  round: the preparation, `make conformance-smoke`, case 4, case 21 and
+  each case the fix can reach. The fix reaches case 8 (two prepares at
+  once), case 13 (the detached refresh: a build's check now finds the lock
+  held during a fetch too) and case 12 where it cleans the cache (kept
+  while a prepare fetches). The timing record does not rerun under 121: no
+  code of the probe, standup, teardown or reap changed.
+- Cases 9 to 20 have run at no head, so each still owes its first run; the
+  design has no rule that counts them from an earlier round. Cases 15, 18,
+  19 and 20 are attended (A).
+- Case 8, as fixed: `image prepare --force` takes the lock before its
+  download; a second `image prepare` started during the download prints
+  the two lines, exits 0, downloads nothing and creates no VM; the first
+  finishes and its layer becomes active.
+- The store holds a leftover of round 2's failed prepare:
+  `images\26100.1742...en-us.vhdx.part` (11686379520 bytes). No command of
+  the driver removes it; it is Jeff's to remove before the round.
 
 ## Not built yet
 

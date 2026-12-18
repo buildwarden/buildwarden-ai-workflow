@@ -1175,7 +1175,11 @@ Tests) that a native case or CI settles.
      VM (`reap.go:12`, `:20-33`). The lock may therefore be held by the other copy's
      prepare, whose result lands in the other store, so the message when it is held does
      not promise a result (What a user sees). The command still returns an empty path
-     and exits 0 (DRV-26, `v1.md:300-303`). A build's refresh check that finds the lock
+     and exits 0 (DRV-26, `v1.md:300-303`). `image-prepare` takes the lock before it
+     reads the store and holds it through the fetch of the base and the prepare, so a
+     second prepare started during a download gets the same message and downloads
+     nothing; a download that fails leaves no `.part`, and the `.sha256` sidecar is
+     written only after the base is in place. A build's refresh check that finds the lock
      held starts nothing, as today (`freshness.go:34`).
 103. **[mine]** `image-list` prints today's three kinds of line (`base`, `prepared`, each
      `older`; `image.go:476-487`) for the driver's own store on standard output and
