@@ -24,7 +24,10 @@ marks:
     by: cloud/20261219T233413Z
     when: 2026-12-19T23:36:54Z
     note: 'driver ac6b42d (PR 7): stamps renamed aside before the move, restored on a refused move; recipe_test case with a stub mv; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: ac6b42dafcd5ce15dd4ebd62c36d086424cd0409
     by: cloud/20261219T233413Z
-    until: 2026-12-20T01:37:10Z
+    when: 2026-12-19T23:38:12Z
+    note: 'full pass at driver ac6b42d: no findings'
