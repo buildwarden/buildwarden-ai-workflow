@@ -63,12 +63,16 @@ marks:
     by: cloud/20261218T234956Z
     when: 2026-12-18T23:55:35Z
     note: 'delta pass from 245f19d5 at ba3b5b19: f1 fixed (6,500 everywhere, as Jeff approved); no new findings'
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: ba3b5b192664c2dd4bf5818497623359f87fffe0
+    by: cloud/20261219T232550Z
+    when: 2026-12-19T23:26:22Z
+    note: merged as buildwarden/buildwarden-ai-workflow 94101043ef1243ed82b9e9aa1980e330c810b0c7
 leases:
   - step: publish
     by: cloud/20261218T234956Z
     until: 2026-12-19T01:57:42Z
     released: 2026-12-18T23:58:05Z
     why: run ended
-  - step: merge
-    by: cloud/20261219T232550Z
-    until: 2026-12-20T01:26:19Z
