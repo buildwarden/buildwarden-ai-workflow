@@ -509,7 +509,11 @@ marks:
     by: host:macos-vz/macbook.attended-20261218T225417Z
     when: 2026-12-18T22:59:04Z
     note: 'every case passes at driver 11232f24bf06: the VM-socket line passes on ENODEV (public) and EPERM (private) as root, f16 fixed; 113 pass, 0 fail; evidence/build-link-vz/macos-vz-11232f24bf06.md'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 9ca46e5d27faaec7cdb7356286c128ed1363c5da
+      buildwarden/buildwarden-driver-vz: 11232f24bf06ac63eb178f71994552359e7bf3a0
     by: cloud/20261219T105656Z
-    until: 2026-12-19T13:05:19Z
+    when: 2026-12-19T11:07:21Z
+    note: 'merged program/componentization into buildwarden#197 (9ca46e5d), no conflicts; gates green; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
