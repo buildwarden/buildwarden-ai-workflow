@@ -34,6 +34,8 @@ In the extracted repository, in this order: classify each configuration; fix the
 - Case 1's control plane is the probe's result posted as the artifact `result.json` through the relay: the result the program reads is the evidence that the control plane answered.
 - The round's last elevated step removes the durable network and leaves the host with no NAT: the service makes its own again at the next build, so the host's NAT is as the round found it once a build runs, not at the round's end.
 - The build VM's read-back before its start covers its COM ports as well as its integration services: a port wired to a host path refuses the start as a service that is on does.
+- The probe asks every through-relay and relay-side URL at the relay's port 80, with the target's address and port in its Host, all at once within 180 s, as vz's probe does: dialled directly, as first built, only port 80 reached the relay and the first native round read no 502 (design: "through the relay ... each answer 502").
+- The link's TCP try is an HTTP request on port 80 for a name that resolves nowhere, which the relay takes on every address, its own included, so each answers with the relay's own response as the design says; the UDP try stays on the listeners' port (f1). On the listeners' port the relay's own address refused where 192.0.2.1 timed out (f5), and a direct path now differs from the reference's answer however the host drops it.
 
 ## Merge order
 
