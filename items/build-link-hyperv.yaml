@@ -178,3 +178,7 @@ marks:
     by: cloud/20261218T231929Z
     when: 2026-12-18T23:49:46Z
     note: 'delta from driver 96b80cf: f1 fixed; notes f4 (no-link-port plan passes vacuously, unreachable today), f5 (own relay vs 192.0.2.1 likely fails natively)'
+leases:
+  - step: validate/windows-hyperv
+    by: host:windows-hyperv/windows-desktop.attended-20261219T233145Z
+    until: 2026-12-20T19:32:12Z
