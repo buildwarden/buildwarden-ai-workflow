@@ -186,10 +186,15 @@ marks:
     by: cloud/20261219T233852Z
     when: 2026-12-19T23:40:45Z
     note: 'merged program/componentization (build-link-vz #197) into buildwarden at d0ea2d86; driver unchanged; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+  - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: d0ea2d86a1f94e7e84a787c8483aa94b9c2c6749
+      buildwarden/buildwarden-driver-hyperv: e4f01cfbc9b876ea1e0b03205a2fbc006f7a034d
+    by: cloud/20261219T233852Z
+    when: 2026-12-19T23:42:35Z
+    note: 'delta from buildwarden 45b1b25: trunk merge d0ea2d86, bootstrap.md rows resolved correctly; no new findings'
 leases:
   - step: validate/windows-hyperv
     by: host:windows-hyperv/windows-desktop.attended-20261219T233145Z
     until: 2026-12-20T19:32:12Z
-  - step: review
-    by: cloud/20261219T233852Z
-    until: 2026-12-20T01:42:01Z
