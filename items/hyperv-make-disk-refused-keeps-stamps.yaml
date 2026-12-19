@@ -16,6 +16,7 @@ triggers:
     why: the branch changes tools/relay-disk/README.md, tools/relay-disk/make-disk.sh, tools/relay-disk/recipe_test.sh
     by: wf
     raised_at: 2026-12-19T23:36:54Z
+    reviewed_at: 2026-12-19T23:41:50Z
 marks:
   - step: build
     result: pass
@@ -31,3 +32,8 @@ marks:
     by: cloud/20261219T233413Z
     when: 2026-12-19T23:38:12Z
     note: 'full pass at driver ac6b42d: no findings'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-19T23:41:50Z
+    note: 'Jeff: pass'
