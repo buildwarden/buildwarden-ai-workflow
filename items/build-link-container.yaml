@@ -339,3 +339,6 @@ leases:
   - step: validate/linux-any
     by: host:linux-any/linux-amd64-tester1.attended-20261218T213922Z
     until: 2026-12-19T18:06:47Z
+  - step: build
+    by: cloud/20261219T105656Z
+    until: 2026-12-19T12:57:35Z
