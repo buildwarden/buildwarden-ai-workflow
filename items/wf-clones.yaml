@@ -56,14 +56,10 @@ marks:
     by: jeff
     when: 2026-12-18T23:37:06Z
     note: 'Jeff: approved (thread, 2026-12-18)'
-leases:
   - step: build
-    by: cloud/20261218T233708Z
-    until: 2026-12-19T01:37:36Z
-    released: 2026-12-18T23:40:35Z
+    result: pass
     at:
-      buildwarden/buildwarden-ai-workflow: a9d5b9cb8942790c6b86343ac828e7469511a2f3
-    why: 'waits on go-budget-red: main is red on the Go budget'
-  - step: build
+      buildwarden/buildwarden-ai-workflow: 861871b1ab5eee894660144929f5d7530a20da16
     by: cloud/20261219T232550Z
-    until: 2026-12-20T01:26:54Z
+    when: 2026-12-19T23:28:51Z
+    note: 'pushed 861871b1 (PR #29): merged main with the 6,500 Go budget; make test and make lint pass; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
