@@ -37,7 +37,10 @@ marks:
     by: jeff
     when: 2026-12-19T23:41:50Z
     note: 'Jeff: pass'
-leases:
   - step: validate/windows-hyperv
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: ac6b42dafcd5ce15dd4ebd62c36d086424cd0409
     by: host:windows-hyperv/windows-desktop.attended-20261219T233145Z
-    until: 2026-12-20T19:47:21Z
+    when: 2026-12-19T23:53:20Z
+    note: refused --force under a kept build exits 1 with dist/ unchanged by sha256 (no .old left); a build then passes; --force with no build installs and stamps, and a build passes on it; evidence/hyperv-make-disk-refused-keeps-stamps/windows-hyperv-ac6b42dafcd5.md
