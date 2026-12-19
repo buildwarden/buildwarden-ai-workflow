@@ -63,3 +63,7 @@ marks:
     by: cloud/20261219T232550Z
     when: 2026-12-19T23:28:51Z
     note: 'pushed 861871b1 (PR #29): merged main with the 6,500 Go budget; make test and make lint pass; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261219T232550Z
+    until: 2026-12-20T01:30:33Z
