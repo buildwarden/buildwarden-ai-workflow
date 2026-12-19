@@ -509,3 +509,7 @@ marks:
     by: host:macos-vz/macbook.attended-20261218T225417Z
     when: 2026-12-18T22:59:04Z
     note: 'every case passes at driver 11232f24bf06: the VM-socket line passes on ENODEV (public) and EPERM (private) as root, f16 fixed; 113 pass, 0 fail; evidence/build-link-vz/macos-vz-11232f24bf06.md'
+leases:
+  - step: build
+    by: cloud/20261219T105656Z
+    until: 2026-12-19T13:05:19Z
