@@ -178,10 +178,15 @@ marks:
     by: cloud/20261218T231929Z
     when: 2026-12-18T23:49:46Z
     note: 'delta from driver 96b80cf: f1 fixed; notes f4 (no-link-port plan passes vacuously, unreachable today), f5 (own relay vs 192.0.2.1 likely fails natively)'
+  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: d0ea2d86a1f94e7e84a787c8483aa94b9c2c6749
+      buildwarden/buildwarden-driver-hyperv: e4f01cfbc9b876ea1e0b03205a2fbc006f7a034d
+    by: cloud/20261219T233852Z
+    when: 2026-12-19T23:40:45Z
+    note: 'merged program/componentization (build-link-vz #197) into buildwarden at d0ea2d86; driver unchanged; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
 leases:
   - step: validate/windows-hyperv
     by: host:windows-hyperv/windows-desktop.attended-20261219T233145Z
     until: 2026-12-20T19:32:12Z
-  - step: build
-    by: cloud/20261219T233852Z
-    until: 2026-12-20T01:38:59Z
