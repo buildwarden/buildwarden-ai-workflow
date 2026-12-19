@@ -37,3 +37,7 @@ marks:
     by: jeff
     when: 2026-12-19T23:41:50Z
     note: 'Jeff: pass'
+leases:
+  - step: validate/windows-hyperv
+    by: host:windows-hyperv/windows-desktop.attended-20261219T233145Z
+    until: 2026-12-20T19:47:21Z
