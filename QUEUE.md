@@ -11,7 +11,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-claim-attempt-timeout | 2 | held |  |
 | build-link-container | 3 | needs-host | validate/linux-any (host:linux-any, leased to host:linux-any/linux-amd64-tester1.attended-20261218T213922Z) |
 | build-link-hyperv | 3 | needs-host | validate/windows-hyperv (host:windows-hyperv) |
-| build-link-vz | 3 | pr-ready | publish (cloud) |
+| build-link-vz | 3 | working |  |
 | prebuilt-artifacts | 3 | held |  |
 | hyperv-make-disk-refused-keeps-stamps | 4 | queued | build (cloud) |
 | workdir-in-context | 4 | held |  |
