@@ -2,6 +2,7 @@
 
 Session windows-desktop.attended-20261219T233145Z, attended (Jeff at the machine), 2026-12-19. Worktrees at the pushed heads:
 buildwarden-driver-hyperv e4f01cf (origin/feat/build-link-hyperv), buildwarden 45b1b25.
+During the round buildwarden's branch moved to d0ea2d86, a trunk merge changing only docs/development/bootstrap.md (the vz row); its worktree was brought to that head before the mark. No binary of the round comes from it.
 
 ## Result: fail (case 2), one configuration run
 
