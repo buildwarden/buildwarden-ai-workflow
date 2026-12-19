@@ -10,3 +10,7 @@ work:
     branch: feat/hyperv-make-disk-refused-keeps-stamps
 hosts:
   - windows-hyperv
+leases:
+  - step: build
+    by: cloud/20261219T233413Z
+    until: 2026-12-20T01:34:33Z
