@@ -345,5 +345,5 @@ marks:
     note: 'merged program/componentization into buildwarden#195 (61bb89c0), no conflicts; gates green; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
 leases:
   - step: validate/linux-any
-    by: host:linux-any/linux-amd64-tester1.attended-20261218T213922Z
-    until: 2026-12-19T18:06:47Z
+    by: host:linux-any/linux-amd64-tester1.attended-20261219T232615Z
+    until: 2026-12-20T19:26:27Z
