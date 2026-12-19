@@ -9,9 +9,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | build-link-container | 3 | unknown | see Notes |
-| build-link-hyperv | 3 | working | build (cloud) |
+| build-link-hyperv | 3 | working | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261219T233145Z) |
 | prebuilt-artifacts | 3 | held |  |
-| hyperv-make-disk-refused-keeps-stamps | 4 | needs-host | design-review (jeff); validate/windows-hyperv (host:windows-hyperv) |
+| hyperv-make-disk-refused-keeps-stamps | 4 | needs-host | validate/windows-hyperv (host:windows-hyperv) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
 | m5-truststore-endpoints | 6 | idea |  |
@@ -69,10 +69,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-base-image-check-cadence | 70 | idea |  |
 
 37 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- hyperv-make-disk-refused-keeps-stamps: design-review: the final design review, for security (the branch changes tools/relay-disk/README.md, tools/relay-disk/make-disk.sh, tools/relay-disk/recipe_test.sh)
 
 ## As Jeff chooses, 4: saved for scoping
 
