@@ -64,3 +64,6 @@ leases:
     at:
       buildwarden/buildwarden-ai-workflow: a9d5b9cb8942790c6b86343ac828e7469511a2f3
     why: 'waits on go-budget-red: main is red on the Go budget'
+  - step: build
+    by: cloud/20261219T232550Z
+    until: 2026-12-20T01:26:54Z
