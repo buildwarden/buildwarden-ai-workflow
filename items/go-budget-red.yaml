@@ -69,3 +69,6 @@ leases:
     until: 2026-12-19T01:57:42Z
     released: 2026-12-18T23:58:05Z
     why: run ended
+  - step: merge
+    by: cloud/20261219T232550Z
+    until: 2026-12-20T01:26:19Z
