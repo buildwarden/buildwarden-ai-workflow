@@ -517,3 +517,7 @@ marks:
     by: cloud/20261219T105656Z
     when: 2026-12-19T11:07:21Z
     note: 'merged program/componentization into buildwarden#197 (9ca46e5d), no conflicts; gates green; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: publish
+    by: cloud/20261219T233037Z
+    until: 2026-12-20T01:31:17Z
