@@ -1057,12 +1057,14 @@ Tests) that a native case or CI settles.
 88. **[mine]** The output is always the repository's `dist/`, where `make build` writes the
     driver, so the two sit beside each other. There is no output option: putting the
     files elsewhere is a copy, and how an operator without a checkout gets them is the
-    install design's. Install order: remove both stamps, move the new disk into place
-    from a temporary name in `dist/`, write `.link-channel`, write `.source`. A run that
-    stops midway leaves a disk with no stamp, which the driver refuses and the recipe
-    rebuilds. No `.prev` copies are kept (today's `refresh-cache.sh:73-75`). If the disk
-    is open, the move fails and the script reports `a build is using <path>; run again
-    when no build is running` and exits 1 (inferred, U20).
+    install design's. Install order: set both stamps aside, move the new disk into place
+    from a temporary name in `dist/`, drop the set-aside stamps, write `.link-channel`,
+    write `.source`. A run that stops midway leaves a disk with no stamp, which the driver
+    refuses and the recipe rebuilds. No `.prev` copies are kept (today's
+    `refresh-cache.sh:73-75`). If the disk is open, the move fails, the stamps set aside
+    are put back (`dist/` is left as it was) and the script reports `a build is using
+    <path>; run again when no build is running` and exits 1 (inferred, U20; the
+    put-back is hyperv-make-disk-refused-keeps-stamps).
 89. **[mine]** `make relay-disk` runs `make-disk.sh`; `make relay-disk-check` runs it with
     `--check`. `make build` does not build the disk: the fast gate and the Linux worker
     need no Alpine download and no WSL.
