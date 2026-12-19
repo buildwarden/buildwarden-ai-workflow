@@ -6,12 +6,11 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 | Item | Priority | State | Owed |
 |---|---|---|---|
-| go-budget-red | 1 | pr-ready | merge (jeff) |
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
-| build-link-container | 3 | needs-host | validate/linux-any (host:linux-any, leased to host:linux-any/linux-amd64-tester1.attended-20261218T213922Z) |
+| build-link-container | 3 | unknown | see Notes |
 | build-link-hyperv | 3 | needs-host | validate/windows-hyperv (host:windows-hyperv) |
-| build-link-vz | 3 | working |  |
+| build-link-vz | 3 | pr-ready | merge (machine:windows-desktop) |
 | prebuilt-artifacts | 3 | held |  |
 | hyperv-make-disk-refused-keeps-stamps | 4 | queued | build (cloud) |
 | workdir-in-context | 4 | held |  |
@@ -67,14 +66,10 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | check-purpose-lines | 65 | idea |  |
 | allow-tag-through-direct-approval | 66 | idea |  |
 | relay-claim-warden-adoption | 67 | idea |  |
-| wf-clones | 69 | working | build (cloud, waits for go-budget-red) |
+| wf-clones | 69 | unknown | see Notes |
 | relay-base-image-check-cadence | 70 | idea |  |
 
-35 items have merged (`items/done/`).
-
-## Needs Jeff, 1: only he can finish these
-
-- go-budget-red: merge: buildwarden/buildwarden-ai-workflow#30 into main
+36 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -138,11 +133,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 ## Notes
 
-- the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
 - config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
 - the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
-- build-link-container: validate/linux-any: buildwarden/buildwarden-driver-container lists no native.unaffected.linux-any, so every change of its branch re-runs the host
-- build-link-container: validate/linux-any: buildwarden/buildwarden lists no native.unaffected.linux-any, so every change of its branch re-runs the host
-- the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
+- item build-link-container: no clone of buildwarden/buildwarden-driver-container: run git clone https://github.com/buildwarden/buildwarden-driver-container.git .dev/checkouts/buildwarden/buildwarden-driver-container
+- item wf-clones: no clone of buildwarden/buildwarden-ai-workflow: run git clone https://github.com/buildwarden/buildwarden-ai-workflow.git .dev/checkouts/buildwarden/buildwarden-ai-workflow
