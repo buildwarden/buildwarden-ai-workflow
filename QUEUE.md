@@ -8,7 +8,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 |---|---|---|---|
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
-| build-link-container | 3 | unknown | see Notes |
+| build-link-container | 3 | working | build (cloud) |
 | build-link-hyperv | 3 | working | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261219T233145Z) |
 | prebuilt-artifacts | 3 | held |  |
 | hyperv-make-disk-refused-keeps-stamps | 4 | needs-host | validate/windows-hyperv (host:windows-hyperv) |
@@ -65,10 +65,14 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | check-purpose-lines | 65 | idea |  |
 | allow-tag-through-direct-approval | 66 | idea |  |
 | relay-claim-warden-adoption | 67 | idea |  |
-| wf-clones | 69 | unknown | see Notes |
+| wf-clones | 69 | pr-ready | merge (jeff) |
 | relay-base-image-check-cadence | 70 | idea |  |
 
 37 items have merged (`items/done/`).
+
+## Needs Jeff, 1: only he can finish these
+
+- wf-clones: merge: buildwarden/buildwarden-ai-workflow#29 into main
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -134,6 +138,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 - config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
 - the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
+- build-link-container: validate/linux-any: buildwarden/buildwarden-driver-container lists no native.unaffected.linux-any, so every change of its branch re-runs the host
+- build-link-container: validate/linux-any: buildwarden/buildwarden lists no native.unaffected.linux-any, so every change of its branch re-runs the host
+- the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- item build-link-container: no clone of buildwarden/buildwarden-driver-container: run git clone https://github.com/buildwarden/buildwarden-driver-container.git .dev/checkouts/buildwarden/buildwarden-driver-container
-- item wf-clones: no clone of buildwarden/buildwarden-ai-workflow: run git clone https://github.com/buildwarden/buildwarden-ai-workflow.git .dev/checkouts/buildwarden/buildwarden-ai-workflow
+- the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
