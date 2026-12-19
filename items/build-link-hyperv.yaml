@@ -202,3 +202,7 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261219T233145Z
     when: 2026-12-19T23:46:43Z
     note: 'case 2 fails closed on 9 lines (warden-dev config): link relay differs from 192.0.2.1 (f5); through-relay to B/K relays gives no 502 (80 client timeout, 443 cert without IP SAN, 8300/8301 dial timeout); cases 1, 3, 4 pass; service-NAT config not run; evidence/build-link-hyperv/windows-hyperv-e4f01cfbc9b8.md'
+leases:
+  - step: build
+    by: cloud/20261219T235355Z
+    until: 2026-12-20T01:54:53Z
