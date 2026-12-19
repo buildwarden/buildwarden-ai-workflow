@@ -70,3 +70,7 @@ marks:
     by: cloud/20261219T232550Z
     when: 2026-12-19T23:32:25Z
     note: 'delta pass from 92508063 at 861871b1: f1 fixed (native attended Set up skips wf clones); no new findings'
+leases:
+  - step: publish
+    by: cloud/20261219T232550Z
+    until: 2026-12-20T01:33:57Z
