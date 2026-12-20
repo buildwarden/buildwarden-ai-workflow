@@ -91,7 +91,10 @@ marks:
     by: cloud/20261220T042858Z
     when: 2026-12-20T04:53:51Z
     note: 'full pass at db4f258: fix f1 (push config can redirect native-run.sh''s feat push to a trunk); notes f2, f3'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: 5184eab748a47b026c49b6f5ae1f4de58e54e52f
     by: cloud/20261220T042858Z
-    until: 2026-12-20T06:54:11Z
+    when: 2026-12-20T04:56:56Z
+    note: 'f1 fixed at 5184eab: native-run.sh refuses push config and pushes the full feat refspec with no hooks, tags or force; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
