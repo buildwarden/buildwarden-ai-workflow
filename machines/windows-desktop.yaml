@@ -1,6 +1,6 @@
 # Written by native/native-tick.sh (session). One line of reason, no logs.
 machine: windows-desktop
-last_run: 2026-12-19T00:10:03Z
+last_run: 2026-12-20T00:10:03Z
 outcome: failed
 reason: "stop: no clone of buildwarden/buildwarden-registry at .dev/checkouts/buildwarden/buildwarden-registry (its owner clones it; see install check)"
 since: 2026-12-19T00:10:03Z
