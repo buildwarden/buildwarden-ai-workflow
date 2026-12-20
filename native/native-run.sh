@@ -31,7 +31,11 @@
 # contains /tools/ ("*" spans spaces and slashes). The checks below are on the
 # command's literal text and the worktree's index; they keep sessions on forms
 # the evidence can show as the real command. They are not a sandbox: make, go
-# and powershell already run anything.
+# and powershell already run anything. The push form likewise guards against
+# a session's mistakes, not a hostile session, which can run those and holds
+# write credentials: the limit on what a native session can push is GitHub's,
+# the repositories' rulesets on trunks, queue and tags (LOOP.md, "Native
+# validation").
 #
 # Every refusal is one line on stderr and exit 2, before anything runs;
 # otherwise the command is exec'd, so its output and exit status are its own.

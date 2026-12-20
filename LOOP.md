@@ -328,9 +328,12 @@ pushed head, in a clean worktree.
   but what a case itself sets up there, as a driver's `setup`.
 - Its permissions are `native/settings.native.json`, the same on every
   machine: it pushes only the item's branch, through `native/native-run.sh`,
-  never a trunk, `queue` or a tag, never forced. Where
-  `native/machines/<machine>.json` widens them for a machine Jeff keeps for
-  testing alone, as `sudo` and `kill`, a case that needs them runs there.
+  never a trunk, `queue` or a tag, never forced. That script guards against
+  mistakes, not a hostile session, which can run `make` and `go` and holds
+  write credentials: the limit is GitHub's rulesets on trunks, `queue` and
+  tags. Where `native/machines/<machine>.json` widens them for a machine Jeff
+  keeps for testing alone, as `sudo` and `kill`, a case that needs them runs
+  there.
 
 ## Review
 
