@@ -11,8 +11,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| m3-relay-host-mode | 5 | needs-host | validate/linux-kvm (host:linux-kvm, leased to host:linux-kvm/linux-amd64-tester1.attended-20261220T202444Z); validate/macos-vz (host:macos-vz) |
-| m5-truststore-endpoints | 6 | needs-jeff | build (cloud, waits for q1) |
+| m3-relay-host-mode | 5 | working | validate/linux-kvm (host:linux-kvm); validate/macos-vz (host:macos-vz) |
+| m5-truststore-endpoints | 6 | working | build (cloud, leased to cloud/20261220T203414Z) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
 | runtime-former-values-removal | 8 | held |  |
@@ -67,10 +67,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | native-tick-removes-leased-worktree | 71 | idea |  |
 
 42 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- m5-truststore-endpoints: q1 (blocks build): The design says the relay's pin of buildwarden-specs moves to the new release, and the relay passes the guest suite against it. No release of relay-guest-api or of the harness carries GUEST-58 to GUEST-60 yet (the harness head, conformance v0.3.0-dev.3, is untagged), and cargo xtask conformance refuses any pin that names a commit except 3619a2c, the one interim commit you allowed for buildwarden-specs#18 (xtask/src/conformance.rs, INTERIM). Built locally with the relay-guest-api pin at specs#20's head (b5e12a1), the Rust relay passes the new suite in container and vm mode (58 and 64 passed, 0 failed). Everything else is pushed: specs#20 and relay#14, gates green. What waits is the relay's conformance/relay-guest-api pin (go.mod, go.sum, README) and whatever xtask change the answer needs. How should relay#14 pin the suite that carries the truststores?
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -136,13 +132,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 - config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
 - the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
-- validate/macos-finch: the profile of buildwarden/buildwarden at main lists no native.checks.macos-finch, so a round after any change of the branch re-runs the whole suite
-- validate/macos-vz: the profile of buildwarden/buildwarden at main lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
-- validate/windows-hyperv: the profile of buildwarden/buildwarden at main lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
-- validate/qemu-any: the profile of buildwarden/buildwarden at main lists no native.checks.qemu-any, so a round after any change of the branch re-runs the whole suite
 - m3-relay-host-mode: validate/linux-kvm: buildwarden/buildwarden-relay lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
 - m3-relay-host-mode: validate/macos-vz: buildwarden/buildwarden-relay lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
 - m3-relay-host-mode: validate/linux-kvm: buildwarden/buildwarden-specs lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
 - m3-relay-host-mode: validate/macos-vz: buildwarden/buildwarden-specs lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
-- validate/linux-kvm: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
-- validate/macos-vz: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
