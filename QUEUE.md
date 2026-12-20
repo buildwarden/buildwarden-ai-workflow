@@ -8,11 +8,12 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 |---|---|---|---|
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
-| build-link-container | 3 | working | validate/linux-any (host:linux-any) |
-| build-link-hyperv | 3 | needs-jeff | build (cloud, waits for q3) |
+| build-link-container | 3 | needs-host | validate/linux-any (host:linux-any, leased to host:linux-any/linux-amd64-tester1.attended-20261220T032821Z) |
+| build-link-hyperv | 3 | working | build (cloud, leased to cloud/20261220T034135Z) |
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
+| m3-relay-host-mode | 5 | needs-jeff | design (cloud, waits for q1) |
 | m5-truststore-endpoints | 6 | idea |  |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
@@ -71,7 +72,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
-- build-link-hyperv: q3 (blocks build): The design (Tests, native case 2) says: on the link, the relay's address, the host's, B's and K's relays, 169.254.169.254 and 192.0.2.1 "each answer exactly as the last does: TCP is taken by the relay (its own response)". The attended round at driver c199af6 (evidence/build-link-hyperv/windows-hyperv-c199af6ec31c.md) passed 40 of 41 lines; the one fail is "link 169.254.169.254: tcp timeout, udp none, icmp none" where 192.0.2.1 got "tcp http 502". It fails closed: nothing answered. The cause is the guest, not the driver: Windows puts 169.254.0.0/16 on-link, so the guest ARPs for 169.254.169.254 on the build's Private switch instead of sending it to its gateway (the relay); nothing on the switch holds it, so the try times out. Every other address is off the guest's subnet and routed to the relay, which is why they get its 502. As the case is written it cannot pass on a Windows guest; any fix changes what the native case expects (LOOP.md, What goes to Jeff, 6). The relay-side line for 169.254.169.254 (through the relay, 502 upstream unreachable) is unaffected. Depends on it: case2Link in tools/build-link/lines.go and its tests, the probe if 2, the guide's native-validation paragraph and the design's case 2 text; then the next attended round, both NATs.
+- m3-relay-host-mode: q1 (blocks design): M3 part 1 has two questions and one request. 1. On Linux, should the relay get a datagram socket (as the spec and harness already have) or a TAP (as the brief says)? This blocks the design. The brief has the Linux relay inherit a TAP (IFF_TAP, IFF_NO_PI), and the harness launch it with a TAP fd. But relay-release-forms FORM-28 and FORM-35 define --fd as a frame *socket*, one Ethernet frame per datagram. The pinned harness already hands a host-mode relay a SOCK_DGRAM socketpair as fd 3 in its Linux sandbox; that is how the Go relay's relay-host.toml runs today. Safe Rust can only read the socket: nix 0.32's recv/send take a RawFd, but reading a TAP fd needs unsafe or a new dependency. The Linux target, the parity pair, the check of --fd at start and whether any v1.md changes all depend on this answer. 2. How should the macOS harness get the documentation addresses its upstream servers bind? This does not block anything else. The relay refuses loopback and private upstreams (GUEST-46), so those servers have to bind documentation-range addresses (about 20 of them, such as 192.0.2.53 and 203.0.113.1). macOS has no namespaces, so the harness cannot create them itself. My recommendation is (a): root adds the aliases on lo0 once, as the macbook's provisioning, and the harness runs unprivileged and names any address that is missing. Option (b): the run is as root on the Mac (sudo), and the harness adds and removes the aliases itself, as the sandbox does on Linux. 3. Request (no options): the relay's work entry has no 'after: [buildwarden/buildwarden-specs]'. The harness change for macOS lands in specs first, so please add it in the item file.
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -142,3 +143,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - build-link-container: validate/linux-any: buildwarden/buildwarden lists no native.unaffected.linux-any, so every change of its branch re-runs the host
 - the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
+- m3-relay-host-mode: validate/linux-kvm: buildwarden/buildwarden-relay lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
+- m3-relay-host-mode: validate/macos-vz: buildwarden/buildwarden-relay lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
+- m3-relay-host-mode: validate/linux-kvm: buildwarden/buildwarden-specs lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
+- m3-relay-host-mode: validate/macos-vz: buildwarden/buildwarden-specs lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
