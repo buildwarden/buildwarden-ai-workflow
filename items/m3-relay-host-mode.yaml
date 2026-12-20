@@ -220,7 +220,11 @@ marks:
     by: cloud/20261220T203953Z
     when: 2026-12-20T20:46:20Z
     note: 'linux-kvm fail fixed: collector client took a complete early reply to a sized body as a failure (race); regression test added; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 6eae5136d69a6d77f6f31b5b58a394b86bf5e294
+      buildwarden/buildwarden-specs: 0d4db46267bccee3d2a32aa046b25e3face9ec00
     by: cloud/20261220T203953Z
-    until: 2026-12-20T22:46:43Z
+    when: 2026-12-20T20:48:29Z
+    note: 'delta pass: collector-client race fix, no findings'
