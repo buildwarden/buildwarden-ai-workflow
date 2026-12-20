@@ -14,3 +14,7 @@ work:
 hosts:
   - linux-kvm
   - macos-vz
+leases:
+  - step: design
+    by: jeff
+    until: 2026-12-20T05:36:55Z
