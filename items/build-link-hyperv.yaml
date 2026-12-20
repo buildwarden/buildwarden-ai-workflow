@@ -93,6 +93,8 @@ questions:
     blocks: build
     by: cloud/20261220T032038Z
     asked_at: 2026-12-20T03:26:52Z
+    answer: 'Silence passes for link-local only: a link line for a 169.254.0.0/16 target also passes when nothing answers on any protocol (the guest treats it as on-link), and says why; every other link address must still answer exactly as the reference'
+    answered_at: 2026-12-20T03:41:23Z
 findings:
   - id: f1
     class: fix
