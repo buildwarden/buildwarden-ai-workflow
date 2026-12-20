@@ -208,3 +208,8 @@ leases:
   - step: validate/linux-kvm
     by: host:linux-kvm/linux-amd64-tester1.20261220T202051Z
     until: 2026-12-21T16:21:36Z
+    released: 2026-12-20T20:22:50Z
+    at:
+      buildwarden/buildwarden-relay: 1b1c58c9e3e12e853693e75bdcdc1a00f3567b03
+      buildwarden/buildwarden-specs: 0d4db46267bccee3d2a32aa046b25e3face9ec00
+    why: 'could not run: no case ran. The relay''s linux-kvm cases start with ''cargo xtask conformance build'' and ''cargo xtask parity build'', and an unattended native session cannot run cargo: native/settings.native.json has no allow rule for it (''cargo --version'' was refused), native-run.sh accepts no cargo form and the relay has no tools/ script. The root runs are documented as ''sudo env PATH=... target/debug/xtask ... run'', and native/machines/linux-amd64-tester1.json denies ''sudo env*''. Jeff: allow cargo for native sessions and give a root form this machine permits, or validate attended. Worktrees are at relay 1b1c58c9e3e1 and specs 0d4db46267bc, untouched.'
