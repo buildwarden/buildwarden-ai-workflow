@@ -1,4 +1,4 @@
-# An attended native session may build, bound by the item's behavioural scopes
+# A native session may build, bound by the item's behavioural scopes
 
 ## What and why
 
@@ -14,3 +14,12 @@ A native round that fails on something only the machine can see goes back to a c
 - 2026-12-20, design 4 and 5 apply to every builder, cloud ones included: "rules 4 and 5 apply to all builders as it also helps to record the initial intent of the cloud builder in what it put together initially" (every delta review judges that no check's intent is violated and none removed; every builder comments non-obvious edits and new tests whose names do not say their intent).
 - 2026-12-20, design part 3: "it is allowed to only re-run the cases affected by its update. If the change is to the test itself, then that's all it needs to run, but if a change was made to the application code, then validation should rerun the suite to ensure it's solid".
 - 2026-12-20, design parts 1 and 2: "yes, that sounds reasonable" (the host whose round failed is offered the build first, the cloud when it gives it back; native settings allow pushing feat/* branches only).
+
+## Decided without Jeff
+
+- The push (design 7): `settings.native.json` is unchanged, and still denies every `git push` the session types. The item's branch is pushed through a new form of `native/native-run.sh`, `git -C <wt> push origin feat/<item>` word for word, because a permission rule's `*` spans any text: no allow rule takes `feat/x` without `feat/x:main`, `--force` or `:feat/x` too. A trunk, `queue`, a tag, a forced or deleting refspec and any flag are refused (tested in `native/run_test.go`).
+- Carried cases (design 3) are named by a new flag, `wf mark ITEM validate/<host> -carries CASE` (repeatable); the mark's note gains `carries <cases> from its round at <heads>`. "The same session" is the worker of the step's latest mark; "the changed paths" are each entry's own delta since that mark, as for staleness.
+- The host keeps the build it claimed after its push: the push makes build's pass stale, so `wf` then derives the build as the cloud's, but the host's lease stands and `wf mark` checks the lease, as for every builder.
+- "No `native.checks.<host>`" is reported in `wf status`'s notes beside the profile's other defaults.
+- Budgets: `LOOP.md` raised from 480 to 510 lines for these rules; the native skill is at 160 of its 160.
+- Saves: a native fail the host can fix no longer costs a cloud build that guesses, and a full re-run of the host's suite when only the host's checks changed.
