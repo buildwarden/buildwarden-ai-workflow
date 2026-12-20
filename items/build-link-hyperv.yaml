@@ -255,3 +255,7 @@ marks:
     by: cloud/20261220T034135Z
     when: 2026-12-20T03:44:34Z
     note: 'q3 applied at driver f33ce3d: a link-local link line passes on silence (on-link to a Windows guest); TestLinkLocalSilent; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261220T034135Z
+    until: 2026-12-20T05:44:56Z
