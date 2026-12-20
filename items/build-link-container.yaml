@@ -351,3 +351,7 @@ marks:
     by: host:linux-any/linux-amd64-tester1.attended-20261219T232615Z
     when: 2026-12-20T03:20:10Z
     note: 'attended: all 17 build-link lines pass at driver db739755f951 in each of podman rootless, podman rootful, docker rootless, docker rootful; rootful reruns with a temporary ufw allow for 100.64.87.0/24 (host default-deny dropped bridge-to-host traffic), docker rootful with Jeff''s Docker Hub login plus mirror.gcr.io for that run (anonymous 429s; idea relay-base-image-check-cadence); evidence/build-link-container/linux-any-db739755f951.md'
+leases:
+  - step: build
+    by: cloud/20261220T032038Z
+    until: 2026-12-20T05:20:55Z
