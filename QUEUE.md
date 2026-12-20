@@ -9,7 +9,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | build-link-container | 3 | needs-host | validate/linux-any (host:linux-any, leased to host:linux-any/linux-amd64-tester1.attended-20261220T032821Z) |
-| build-link-hyperv | 3 | working | build (cloud, leased to cloud/20261220T034135Z) |
+| build-link-hyperv | 3 | needs-host | validate/windows-hyperv (host:windows-hyperv) |
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
