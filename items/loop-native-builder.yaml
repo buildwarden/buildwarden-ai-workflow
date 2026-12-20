@@ -55,6 +55,14 @@ findings:
     by: cloud/20261220T042858Z
     found_at:
       buildwarden/buildwarden-ai-workflow: db4f258f820c7c4f92ebea103fdb1dd1de00df0b
+  - id: f3
+    class: note
+    rule: Native validation
+    where: buildwarden/buildwarden-ai-workflow:internal/derive/derive.go:510
+    text: 'The build after a host''s fail waits for that host until one of its workers releases it: a session that ends after its fail without claiming and giving back (time up, a crash before the claim), on a machine that does not run again soon, leaves build owed to host:<host> with the cloud idle. The design accepts this (decision 1) and the skill tells the session to give it back at once, so no fix; worth a line in the note under ''Decided without Jeff'' or a follow-up if machines go quiet for days. Related: native-run.sh pushes the feat branch of any item with a worktree on the machine, not only one whose build the session holds; Jeff''s approval was feat/* only, so this is within it.'
+    by: cloud/20261220T042858Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: db4f258f820c7c4f92ebea103fdb1dd1de00df0b
 marks:
   - step: design
     result: pass
