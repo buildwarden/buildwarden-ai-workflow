@@ -26,16 +26,24 @@ triggers:
     why: a native machine gains the build step and push of feat/* branches; LOOP.md, wf and native settings are the loop's authority paths
     by: jeff
     raised_at: 2026-12-20T04:12:59Z
+    reviewed_at: 2026-12-20T04:28:56Z
   - kind: surface
     why: wf next/status offer build to a host; a new profile key native.checks.<host>; a new refusal for carried cases
     by: jeff
     raised_at: 2026-12-20T04:12:59Z
+    reviewed_at: 2026-12-20T04:28:56Z
   - kind: departure
     why: 'What goes to Jeff rule 6 changes: an expectation change that keeps a check''s intent, commented, is the builder''s; LOOP.md''s ''the session fixes no product code'' goes'
     by: jeff
     raised_at: 2026-12-20T04:12:59Z
+    reviewed_at: 2026-12-20T04:28:56Z
 marks:
   - step: design
     result: pass
     by: jeff
     when: 2026-12-20T04:12:59Z
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-20T04:28:56Z
+    note: 'Jeff: Yes'
