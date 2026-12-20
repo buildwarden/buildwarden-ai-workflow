@@ -243,3 +243,7 @@ marks:
     by: cloud/20261220T193214Z
     when: 2026-12-20T19:32:42Z
     note: empty delta from 1be78be; f8 accepted by Jeff, no open findings
+leases:
+  - step: merge
+    by: cloud/20261220T193448Z
+    until: 2026-12-20T21:34:54Z
