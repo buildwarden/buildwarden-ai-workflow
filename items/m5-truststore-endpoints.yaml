@@ -24,9 +24,11 @@ work:
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
     branch: feat/m5-truststore-endpoints
+    pr: 20
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/m5-truststore-endpoints
+    pr: 14
     after:
       - buildwarden/buildwarden-specs
 triggers:
@@ -40,6 +42,10 @@ triggers:
     by: jeff
     raised_at: 2026-12-20T20:01:01Z
     reviewed_at: 2026-12-20T20:01:05Z
+  - kind: security
+    why: the branch changes .github/workflows/ci.yml, Cargo.lock, crates/relay-core/src/lib.rs, crates/relay-core/src/proxy/reserved.rs, crates/relay-core/src/proxy/tests.rs, crates/relay-core/src/start.rs, crates/relay-core/src/truststore.rs, crates/relay-core/src/truststore/tests.rs, xtask/Cargo.toml, xtask/src/conformance.rs, xtask/tests/truststore.rs
+    by: wf
+    raised_at: 2026-12-20T20:49:37Z
 questions:
   - id: q1
     text: 'The design says the relay''s pin of buildwarden-specs moves to the new release, and the relay passes the guest suite against it. No release of relay-guest-api or of the harness carries GUEST-58 to GUEST-60 yet (the harness head, conformance v0.3.0-dev.3, is untagged), and cargo xtask conformance refuses any pin that names a commit except 3619a2c, the one interim commit you allowed for buildwarden-specs#18 (xtask/src/conformance.rs, INTERIM). Built locally with the relay-guest-api pin at specs#20''s head (b5e12a1), the Rust relay passes the new suite in container and vm mode (58 and 64 passed, 0 failed). Everything else is pushed: specs#20 and relay#14, gates green. What waits is the relay''s conformance/relay-guest-api pin (go.mod, go.sum, README) and whatever xtask change the answer needs. How should relay#14 pin the suite that carries the truststores?'
@@ -61,12 +67,11 @@ marks:
     result: pass
     by: jeff
     when: 2026-12-20T20:01:05Z
-leases:
   - step: build
-    by: cloud/20261220T200116Z
-    until: 2026-12-20T22:01:20Z
-    released: 2026-12-20T20:33:19Z
-    why: waiting on q1
-  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 70f2d2b341e09b3c5b38e90e795475528017294d
+      buildwarden/buildwarden-specs: b5e12a1f5e78039afc4e78caa187ac5103b6e5bf
     by: cloud/20261220T203414Z
-    until: 2026-12-20T22:34:23Z
+    when: 2026-12-20T20:49:37Z
+    note: 'specs#20 b5e12a1; relay#14 70f2d2b with interim pin (q1); gates green, guest suite passes on container and vm; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
