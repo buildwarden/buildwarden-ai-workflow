@@ -212,7 +212,11 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261220T202444Z
     when: 2026-12-20T20:39:28Z
     note: 'attended: COLLIN-29 (collector-inputs, context path) fails against relay-host in 2 of 4 conformance runs: the relay logs ''the collector answered 200 before the body ended'' for /v1/context/<file> and serves the build 404; every other relay-host case and parity''s host pair pass; relay-oci not run (no image: docker build needs the docker group); evidence/m3-relay-host-mode/linux-kvm-1b1c58c9e3e1.md'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 6eae5136d69a6d77f6f31b5b58a394b86bf5e294
+      buildwarden/buildwarden-specs: 0d4db46267bccee3d2a32aa046b25e3face9ec00
     by: cloud/20261220T203953Z
-    until: 2026-12-20T22:41:20Z
+    when: 2026-12-20T20:46:20Z
+    note: 'linux-kvm fail fixed: collector client took a complete early reply to a sized body as a failure (race); regression test added; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
