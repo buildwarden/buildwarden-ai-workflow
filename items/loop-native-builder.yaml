@@ -38,6 +38,15 @@ triggers:
     by: jeff
     raised_at: 2026-12-20T04:12:59Z
     reviewed_at: 2026-12-20T04:28:56Z
+findings:
+  - id: f1
+    class: fix
+    rule: Native validation
+    where: buildwarden/buildwarden-ai-workflow:native/native-run.sh:151
+    text: 'The push form is checked word for word, but git takes the destination, the URL and the force from the shared clone''s config, which the native session can write (settings.native.json allows ''git -C .scratch/*'' and Edit/Write, and denies only ''git -C * push*''). Trigger: the session runs ''git -C .scratch/o/r/i config remote.origin.push +refs/heads/feat/i:refs/heads/main'' (or sets remote.origin.pushurl / url.*.pushInsteadOf), then ''native/native-run.sh -- git -C .scratch/o/r/i push origin feat/i'': git maps the refspec through remote.origin.push and updates main, forced (reproduced with git: ''feat/i -> main''). So the script''s and LOOP.md''s bound ''never a trunk, queue or a tag, never forced'' does not hold. Suggested fix: have the script, not the argument, set the refspec in full and neutralise config: exec git -C "$wt" -c remote.origin.push= -c remote.origin.mirror=false push --no-verify <the clone''s expected URL> refs/heads/feat/<item>:refs/heads/feat/<item> (or refuse when remote.origin.push, pushurl, mirror or any pushInsteadOf is set), and add a TestNativeRunPush case that sets remote.origin.push to a trunk and checks origin''s main is untouched.'
+    by: cloud/20261220T042858Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: db4f258f820c7c4f92ebea103fdb1dd1de00df0b
 marks:
   - step: design
     result: pass
