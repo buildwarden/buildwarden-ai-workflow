@@ -65,6 +65,8 @@ questions:
     blocks: all
     by: wf
     asked_at: 2026-12-20T19:22:38Z
+    answer: 'One org ruleset for all repos: Jeff adds an organization ruleset on main, program/** and queue in every buildwarden repository, so new repositories are covered too; LOOP.md''s text stays; one more review'
+    answered_at: 2026-12-20T19:24:45Z
 findings:
   - id: f1
     class: fix
