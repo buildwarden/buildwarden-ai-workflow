@@ -135,6 +135,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 45b1b254f39309a959ee6cc2450ec85f4ab9d760
       buildwarden/buildwarden-driver-hyperv: e4f01cfbc9b876ea1e0b03205a2fbc006f7a034d
+  - id: f6
+    class: note
+    rule: 'Consolidation: completeness'
+    where: buildwarden/buildwarden-driver-hyperv:tools/build-link/probe/main.go:245
+    text: viaRelayAll is tested only with no relay address (TestViaRelayNoRelay); its one path that sends a URL to the relay's port 80 with the target in its Host has no unit test, since it hard-codes port 80 and the tests' stand-in relay listens on a free port (TestAskThroughRelay tests ask alone). A regression that asked each URL at its own address again, as the first native round did, would pass make test and show only natively. Taking the relay's host:port (or the port) as a parameter would let a test run viaRelayAll against the stand-in relay and check every URL's Host and the answers' order.
+    by: cloud/20261219T235355Z
+    found_at:
+      buildwarden/buildwarden: d0ea2d86a1f94e7e84a787c8483aa94b9c2c6749
+      buildwarden/buildwarden-driver-hyperv: c199af6ec31c85891ef402c738ec1b821b934674
 marks:
   - step: design
     result: pass
