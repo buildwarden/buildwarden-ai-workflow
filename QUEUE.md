@@ -14,7 +14,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| m3-relay-host-mode | 5 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
+| m3-relay-host-mode | 5 | working | build (cloud) |
 | m5-truststore-endpoints | 6 | idea |  |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
@@ -74,7 +74,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
 - loop-native-builder: design-review: the final design review, for security (a native machine gains the build step and push of feat/* branches; LOOP.md, wf and native settings are the loop's authority paths), surface (wf next/status offer build to a host; a new profile key native.checks.<host>; a new refusal for carried cases), departure (What goes to Jeff rule 6 changes: an expectation change that keeps a check's intent, commented, is the builder's; LOOP.md's 'the session fixes no product code' goes)
-- m3-relay-host-mode: design-review: the final design review, for seam (the conformance harness in buildwarden-specs gains a darwin start for an exec relay on a frames link (decision 12)), security (relay runs its own TCP/IP stack (smoltcp, new relay-core dependency) on build frames as a host process; GUEST-46 upstream refusals are the boundary), surface (new --fd, refusals, exit-1 cases, claim refusal, log lines, per-OS usage and a Windows message in docs/running.md; a darwin harness error), departure (decision 5 serves TCP on every port dispatched by port (GUEST-6) and DNS on 53/tcp, where the brief says TCP 80/443 and udp/53)
 
 ## As Jeff chooses, 4: saved for scoping
 
