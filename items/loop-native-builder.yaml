@@ -60,6 +60,11 @@ questions:
     asked_at: 2026-12-20T19:03:41Z
     answer: 'I add a queue ruleset: a ruleset on refs/heads/queue with only restrict deletions and block force pushes (no PR, no checks, since wf pushes fast-forward commits); LOOP.md''s text stays; one more delta review'
     answered_at: 2026-12-20T19:19:57Z
+  - id: q4
+    text: 'review failed 6 times in a row; the last time: empty delta from 1be78be: f7 holds here; fix f8 (main has no ruleset in driver-container, -hyperv, -vz, which machines push). What changes before it is tried again?'
+    blocks: all
+    by: wf
+    asked_at: 2026-12-20T19:22:38Z
 findings:
   - id: f1
     class: fix
@@ -218,7 +223,10 @@ marks:
     by: cloud/20261220T185712Z
     when: 2026-12-20T19:03:41Z
     note: 'delta from a8bac5d: f6 fixed; fix f7 (LOOP.md says rulesets cover queue; none does): Jeff adds one, or the text names only what they cover'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden-ai-workflow: 1be78be287f6a723d62c7cb90579c39f0e637eff
     by: cloud/20261220T192104Z
-    until: 2026-12-20T21:21:17Z
+    when: 2026-12-20T19:22:38Z
+    note: 'empty delta from 1be78be: f7 holds here; fix f8 (main has no ruleset in driver-container, -hyperv, -vz, which machines push)'
