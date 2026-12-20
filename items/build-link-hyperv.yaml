@@ -263,3 +263,7 @@ marks:
     by: cloud/20261220T034135Z
     when: 2026-12-20T03:45:45Z
     note: 'delta from driver c199af6: q3 carried as answered (link-local silence passes, others exact); no findings'
+leases:
+  - step: validate/windows-hyperv
+    by: host:windows-hyperv/windows-desktop.attended-20261220T034616Z
+    until: 2026-12-20T23:46:24Z
