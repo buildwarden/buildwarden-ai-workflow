@@ -34,12 +34,18 @@ triggers:
     why: relay-guest-api v1 gains GET /ca.jks and /ca.p12 (GUEST-57 to 59) and GUEST-31/32/50 change
     by: jeff
     raised_at: 2026-12-20T20:01:01Z
+    reviewed_at: 2026-12-20T20:01:05Z
   - kind: surface
     why: builds see two new endpoints on artifacts, with their content types
     by: jeff
     raised_at: 2026-12-20T20:01:01Z
+    reviewed_at: 2026-12-20T20:01:05Z
 marks:
   - step: design
     result: pass
     by: jeff
     when: 2026-12-20T20:01:01Z
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-20T20:01:05Z
