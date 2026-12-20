@@ -11,8 +11,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| m3-relay-host-mode | 5 | needs-host | validate/linux-kvm (host:linux-kvm, leased to host:linux-kvm/linux-amd64-tester1.attended-20261220T204901Z); validate/macos-vz (host:macos-vz) |
-| m5-truststore-endpoints | 6 | pr-ready | merge (machine:windows-desktop) |
+| m3-relay-host-mode | 5 | working | build (cloud) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
 | runtime-former-values-removal | 8 | held |  |
@@ -66,7 +65,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-base-image-check-cadence | 70 | idea |  |
 | native-tick-removes-leased-worktree | 71 | idea |  |
 
-42 items have merged (`items/done/`).
+43 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
