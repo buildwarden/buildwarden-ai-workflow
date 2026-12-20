@@ -95,6 +95,10 @@ findings:
     by: cloud/20261220T042858Z
     found_at:
       buildwarden/buildwarden-ai-workflow: a8bac5d09a6e4830ecc51146127bacff01e7ff71
+    closed: accepted
+    closed_at:
+      buildwarden/buildwarden-ai-workflow: a8bac5d09a6e4830ecc51146127bacff01e7ff71
+    closed_by: jeff
 marks:
   - step: design
     result: pass
