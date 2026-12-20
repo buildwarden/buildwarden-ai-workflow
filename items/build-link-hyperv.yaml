@@ -227,3 +227,7 @@ marks:
     by: cloud/20261219T235355Z
     when: 2026-12-20T00:04:11Z
     note: 'delta from driver e4f01cf: case 2 asks through the relay''s :80 by Host, f5 addressed; note f6 (via-relay path has no unit test)'
+leases:
+  - step: validate/windows-hyperv
+    by: host:windows-hyperv/windows-desktop.attended-20261220T000501Z
+    until: 2026-12-20T20:05:08Z
