@@ -64,6 +64,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-claim-warden-adoption | 67 | idea |  |
 | relay-base-image-check-cadence | 70 | idea |  |
 | native-tick-removes-leased-worktree | 71 | idea |  |
+| relay-vm-bootcfg-second-fetch-unrecorded | 72 | idea |  |
 
 43 items have merged (`items/done/`).
 
@@ -126,6 +127,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - relay-claim-warden-adoption: an idea to scope: warden adopts relay-claim-attempt-timeout's /healthz and startup times: relaycfg's bounded dials (1 s, retried to ~120 s), the health check gating a single claim (refuse a relay without a 200 answer, keep following the proxy env), --verbose startup times, the Go relay's /healthz, then the drivers' relays; after relay-claim-attempt-timeout (Jeff, q1)
 - relay-base-image-check-cadence: an idea to scope: The container driver's relay-from-source build (container.go, FROM alpine:latest) checks the base image against Docker Hub on every build, so a build-link run makes about twenty checks and hits the anonymous pull limit (429s on linux-amd64-tester1, 2026-12-18: docker rootful cases 3 and 4, docker rootless case 4): check it at a cadence, at most once an hour (Jeff)
 - native-tick-removes-leased-worktree: an idea to scope: native-tick.sh's clean_worktrees removes every clean detached worktree under .scratch, whatever its item, so a scheduled tick deletes the worktree an attended native session is validating in (it checks out origin/<branch> detached, as the native skill says) while that session's lease is live: at 2026-12-20T00:10Z the windows-desktop tick removed .scratch/buildwarden/buildwarden-driver-hyperv/build-link-hyperv mid-round, leased to host:windows-hyperv/windows-desktop.attended-20261220T000501Z until 20:05Z; keep a detached worktree whose item is open, or whose item's step a live lease holds
+- relay-vm-bootcfg-second-fetch-unrecorded: an idea to scope: relay-vm intermittently records only one of two /bootstrap fetches as a 200 body (BOOTCFG-1/2 conformance, 1 of 6 runs at relay 6eae5136d69a on linux-amd64-tester1, 2026-12-20; evidence/m3-relay-host-mode/linux-kvm-6eae5136d69a.md)
 
 ## Notes
 
