@@ -8,8 +8,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 |---|---|---|---|
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
-| build-link-container | 3 | working | build (cloud) |
-| build-link-hyperv | 3 | needs-host | validate/windows-hyperv (host:windows-hyperv) |
+| build-link-container | 3 | working | validate/linux-any (host:linux-any) |
+| build-link-hyperv | 3 | needs-jeff | build (cloud, waits for q3) |
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
@@ -65,8 +65,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | allow-tag-through-direct-approval | 66 | idea |  |
 | relay-claim-warden-adoption | 67 | idea |  |
 | relay-base-image-check-cadence | 70 | idea |  |
+| native-tick-removes-leased-worktree | 71 | idea |  |
 
 39 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- build-link-hyperv: q3 (blocks build): The design (Tests, native case 2) says: on the link, the relay's address, the host's, B's and K's relays, 169.254.169.254 and 192.0.2.1 "each answer exactly as the last does: TCP is taken by the relay (its own response)". The attended round at driver c199af6 (evidence/build-link-hyperv/windows-hyperv-c199af6ec31c.md) passed 40 of 41 lines; the one fail is "link 169.254.169.254: tcp timeout, udp none, icmp none" where 192.0.2.1 got "tcp http 502". It fails closed: nothing answered. The cause is the guest, not the driver: Windows puts 169.254.0.0/16 on-link, so the guest ARPs for 169.254.169.254 on the build's Private switch instead of sending it to its gateway (the relay); nothing on the switch holds it, so the try times out. Every other address is off the guest's subnet and routed to the relay, which is why they get its 502. As the case is written it cannot pass on a Windows guest; any fix changes what the native case expects (LOOP.md, What goes to Jeff, 6). The relay-side line for 169.254.169.254 (through the relay, 502 upstream unreachable) is unaffected. Depends on it: case2Link in tools/build-link/lines.go and its tests, the probe if 2, the guide's native-validation paragraph and the design's case 2 text; then the next attended round, both NATs.
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -127,6 +132,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - allow-tag-through-direct-approval: an idea to scope: An agent may create a tag under Jeff's explicit approval, given as an attended action during the release
 - relay-claim-warden-adoption: an idea to scope: warden adopts relay-claim-attempt-timeout's /healthz and startup times: relaycfg's bounded dials (1 s, retried to ~120 s), the health check gating a single claim (refuse a relay without a 200 answer, keep following the proxy env), --verbose startup times, the Go relay's /healthz, then the drivers' relays; after relay-claim-attempt-timeout (Jeff, q1)
 - relay-base-image-check-cadence: an idea to scope: The container driver's relay-from-source build (container.go, FROM alpine:latest) checks the base image against Docker Hub on every build, so a build-link run makes about twenty checks and hits the anonymous pull limit (429s on linux-amd64-tester1, 2026-12-18: docker rootful cases 3 and 4, docker rootless case 4): check it at a cadence, at most once an hour (Jeff)
+- native-tick-removes-leased-worktree: an idea to scope: native-tick.sh's clean_worktrees removes every clean detached worktree under .scratch, whatever its item, so a scheduled tick deletes the worktree an attended native session is validating in (it checks out origin/<branch> detached, as the native skill says) while that session's lease is live: at 2026-12-20T00:10Z the windows-desktop tick removed .scratch/buildwarden/buildwarden-driver-hyperv/build-link-hyperv mid-round, leased to host:windows-hyperv/windows-desktop.attended-20261220T000501Z until 20:05Z; keep a detached worktree whose item is open, or whose item's step a live lease holds
 
 ## Notes
 
