@@ -100,3 +100,27 @@ Earlier runs, kept for the record: `logs/first-rootful/` (ufw), and
 `logs/docker-rootless.ratelimited.log`, `logs/docker-rootful.ratelimited*.log`
 (Docker Hub). In every earlier run, each case that reached its check passed, apart
 from the ufw drops above.
+
+## Rerun at buildwarden 980d78894b35 (2026-12-20)
+
+The trunk merge into buildwarden/buildwarden#195 (`980d78894b35bf59faba29697fdf34141df15dc1`,
+docs only) made this pass stale, and the step was claimed again as `linux-amd64-tester1.attended-20261220T032821Z`. Worktrees
+clean, driver at `db739755f951` (unchanged), buildwarden at `980d78894b35`. `make build`,
+`make warden`, `make test` and the case program's build all exit 0
+(`.scratch/session-build-link-container-2/logs/build.log`).
+
+**All four configurations pass all 17 lines, exit 0, with 0 containers and 0 extra networks left**,
+run one at a time in the order docker rootless, podman rootless, docker rootful, podman rootful.
+Commands as above, with `$S` = `.scratch/session-build-link-container-2`.
+
+Host changes for this run, each removed after (`logs/mirror.log`, `logs/ufw.log`):
+- the temporary `ufw allow in from 100.64.87.0/24` for the two rootful runs, as above;
+- `mirror.gcr.io` as docker.io's mirror on every engine: `/etc/docker/daemon.json`,
+  `~/.config/docker/daemon.json` (rootless docker), and
+  `/etc/containers/registries.conf.d/99-buildwarden-temp-mirror.conf` (podman). Both docker
+  daemons were restarted on each side, and `warden-firecracker.service` stayed active with
+  all slots. An earlier attempt with Jeff's Docker Hub login and no mirror hit that
+  account's limit too ("pull rate limit for Docker Personal": docker rootful from case 3,
+  and podman rootful's pull of `alpine:3.20`). Its rootless runs never started, because
+  the rootful runs had left root-owned files in `dist/build-link-fault`. That ordering
+  error was the session's, not the product's. Logs are in `logs/first/`.
