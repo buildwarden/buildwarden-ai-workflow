@@ -106,6 +106,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: f466b5d5a102bee42a374f5575c9184806807583
       buildwarden/buildwarden-specs: 0d4db46267bccee3d2a32aa046b25e3face9ec00
+  - id: f2
+    class: fix
+    rule: 'Review: completeness (design decision 2, q3)'
+    where: buildwarden/buildwarden-relay:crates/relay-native/src/unix/frames.rs:45
+    text: 'Jeff''s q3 answer and decision 2 have host mode refuse at start, exit 1, a --fd that is not an open AF_UNIX SOCK_DGRAM socket, with ''relay: --fd=<n> is not a datagram socket: ... (<reason>)'' (docs/running.md, exit statuses). No test would fail without it: frames.rs tests check() on given values alone, and no test calls open() or runs the binary with a bad descriptor (the smoke refusals in xtask/src/relay.rs are exit-2 cases only; relay-release-forms is unpinned). Trigger: delete the check(...) call in open(), or the getsockname mapping, or the exit in unix::serve; cargo xtask gate and the conformance suites still pass, and a SOCK_STREAM or closed fd 3 is then served or fails later. Fix: a test of open() on a closed descriptor, a non-socket (a pipe), a SOCK_STREAM socketpair end and a SOCK_DGRAM one, asserting each reason; and a smoke case that runs the staged binary with --fd=3 and no fd 3 and expects exit 1 and the line.'
+    by: cloud/20261220T191812Z
+    found_at:
+      buildwarden/buildwarden-relay: f466b5d5a102bee42a374f5575c9184806807583
+      buildwarden/buildwarden-specs: 0d4db46267bccee3d2a32aa046b25e3face9ec00
 marks:
   - step: design
     result: pass
