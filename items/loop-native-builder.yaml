@@ -53,6 +53,11 @@ questions:
     asked_at: 2026-12-20T15:39:03Z
     answer: 'Yes, carry q1 into LOOP.md: the builder rewords LOOP.md''s native push bullet and native-run.sh''s header to say the script guards against mistakes, not a hostile session, and GitHub rulesets are the limit (f6); then one delta review'
     answered_at: 2026-12-20T18:57:10Z
+  - id: q3
+    text: 'review failed 5 times in a row; the last time: delta from a8bac5d: f6 fixed; fix f7 (LOOP.md says rulesets cover queue; none does): Jeff adds one, or the text names only what they cover. What changes before it is tried again?'
+    blocks: all
+    by: wf
+    asked_at: 2026-12-20T19:03:41Z
 findings:
   - id: f1
     class: fix
@@ -192,7 +197,10 @@ marks:
     by: cloud/20261220T185712Z
     when: 2026-12-20T18:59:52Z
     note: 'f6 fixed at 1be78be: LOOP.md and native-run.sh call the push form a guard; GitHub rulesets are the limit; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden-ai-workflow: 1be78be287f6a723d62c7cb90579c39f0e637eff
     by: cloud/20261220T185712Z
-    until: 2026-12-20T21:01:29Z
+    when: 2026-12-20T19:03:41Z
+    note: 'delta from a8bac5d: f6 fixed; fix f7 (LOOP.md says rulesets cover queue; none does): Jeff adds one, or the text names only what they cover'
