@@ -6,11 +6,10 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 | Item | Priority | State | Owed |
 |---|---|---|---|
-| loop-native-builder | 2 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
+| loop-native-builder | 2 | needs-jeff |  |
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
-| build-link-container | 3 | needs-host | validate/linux-any (host:linux-any, leased to host:linux-any/linux-amd64-tester1.attended-20261220T032821Z) |
-| build-link-hyperv | 3 | needs-host | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261220T034616Z) |
+| build-link-hyperv | 3 | working | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261220T034616Z) |
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
@@ -69,11 +68,11 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-base-image-check-cadence | 70 | idea |  |
 | native-tick-removes-leased-worktree | 71 | idea |  |
 
-39 items have merged (`items/done/`).
+40 items have merged (`items/done/`).
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
-- loop-native-builder: design-review: the final design review, for security (a native machine gains the build step and push of feat/* branches; LOOP.md, wf and native settings are the loop's authority paths), surface (wf next/status offer build to a host; a new profile key native.checks.<host>; a new refusal for carried cases), departure (What goes to Jeff rule 6 changes: an expectation change that keeps a check's intent, commented, is the builder's; LOOP.md's 'the session fixes no product code' goes)
+- loop-native-builder: q1 (blocks all): review failed 3 times in a row; the last time: delta from 5184eab: f4 not fully closed; fix f5 (remote.origin.receivepack and similar config still redirect the push). What changes before it is tried again?
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -141,9 +140,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
 - config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
 - the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
-- build-link-container: validate/linux-any: buildwarden/buildwarden-driver-container lists no native.unaffected.linux-any, so every change of its branch re-runs the host
-- build-link-container: validate/linux-any: buildwarden/buildwarden lists no native.unaffected.linux-any, so every change of its branch re-runs the host
-- the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - m3-relay-host-mode: validate/linux-kvm: buildwarden/buildwarden-relay lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
 - m3-relay-host-mode: validate/macos-vz: buildwarden/buildwarden-relay lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
