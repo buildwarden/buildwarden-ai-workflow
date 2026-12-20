@@ -68,6 +68,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: 70f2d2b341e09b3c5b38e90e795475528017294d
       buildwarden/buildwarden-specs: b5e12a1f5e78039afc4e78caa187ac5103b6e5bf
+  - id: f2
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-relay:xtask/tests/truststore.rs:7
+    text: 'The design says the keytool tests are ''skipped with a message, not passed'' where no JDK is found, and the module doc says the same. But a Rust test that prints ''skipped:'' and returns is reported ''ok'' by libtest. On macos-15, windows-2025 and ubuntu-24.04-arm (no RELAY_REQUIRE_TRUSTSTORE_TOOLS), a run without the tools shows both tests as passed. On ubuntu-24.04 the variable makes a missing tool fail, so the CI requirement holds. The note has no line on this. Suggested: say in the doc comment that a skip shows as a pass with a stderr line, and list it under ''Decided without Jeff'', or mark the tests #[ignore] when the tools are absent.'
+    by: cloud/20261220T203414Z
+    found_at:
+      buildwarden/buildwarden-relay: 70f2d2b341e09b3c5b38e90e795475528017294d
+      buildwarden/buildwarden-specs: b5e12a1f5e78039afc4e78caa187ac5103b6e5bf
 marks:
   - step: design
     result: pass
