@@ -19,6 +19,7 @@ A native round that fails on something only the machine can see goes back to a c
 - q3, 2026-12-20 (f7, LOOP.md said rulesets cover queue and none did): "I add a queue ruleset", with only restrict deletions and block force pushes, since wf only fast-forwards queue; LOOP.md's text stays. Jeff added a main ruleset the same day, copying program/**'s rules.
 - f7 accepted, 2026-12-20: the queue ruleset (restrict deletions, block force pushes) is active, so LOOP.md's claim that GitHub's rulesets cover trunks, queue and tags holds as written.
 - q4, 2026-12-20 (f8, main unprotected in the driver repositories machines push): "One org ruleset for all repos": an organization ruleset on main, program/** and queue in every buildwarden repository, new ones included; LOOP.md's text stays.
+- f8 accepted, 2026-12-20: organization rulesets need a paid plan, so Jeff copied each repository's program trunk ruleset onto main (a "main" ruleset, active, same rules including required status checks) with copy-main-ruleset.sh. Verified on buildwarden, driver-container, driver-hyperv and driver-vz; the other repositories were not readable from the cloud session. Queue has a ruleset only in ai-workflow, the one repository that has a queue branch.
 
 ## Decided without Jeff
 
