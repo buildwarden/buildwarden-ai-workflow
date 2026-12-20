@@ -67,6 +67,14 @@ findings:
     by: cloud/20261220T042858Z
     found_at:
       buildwarden/buildwarden-ai-workflow: db4f258f820c7c4f92ebea103fdb1dd1de00df0b
+  - id: f4
+    class: fix
+    rule: Native validation
+    where: buildwarden/buildwarden-ai-workflow:native/native-run.sh:173
+    text: 'The f1 fix refuses remote.origin.pushurl and url.*.pushInsteadOf because they send the push elsewhere, but url.*.insteadOf and remote.origin.url send it elsewhere the same way and pass the check, so the push can still leave the item''s repository (LOOP.md: it pushes only the item''s branch). Trigger: the session runs ''git -C .scratch/o/r/i config url.<other repo URL>.insteadOf <origin URL>'' (or ''config remote.origin.url <other repo>''), then ''native/native-run.sh -- git -C .scratch/o/r/i push origin feat/i'': the config check finds no key and git pushes feat/i to the other repository (reproduced with git: a clone of a.git with url.b.git.insteadOf a.git pushed refs/heads/feat/i to b.git). Suggested fix: compare ''git -C "$wt" remote get-url --push origin'' with the repository the worktree path names (<owner>/<name>), or refuse while any url.*.insteadOf is set and check remote.origin.url, and add both to the TestNativeRunPush config cases.'
+    by: cloud/20261220T042858Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 5184eab748a47b026c49b6f5ae1f4de58e54e52f
 marks:
   - step: design
     result: pass
