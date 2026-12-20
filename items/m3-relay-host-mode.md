@@ -92,6 +92,11 @@ adopt the Rust relay in M6, and the frame stack is what the Hermit unikernel
 - `xtask conformance build` stages `aarch64-apple-darwin` on macOS, builds
   the image only on Linux, and checks each system's launch refusals.
 - The parity driver gains the frame-link build side, for the host pair.
+- The collector client takes a reply that came after a whole body (empty
+  or of known length) was sent, even before `finish`, as the reply; only a
+  streamed body's earlier reply is "answered before the body ended". The
+  trunk's client read it as early, a race a host-mode relay on loopback
+  lost now and then (COLLIN-29 at validate/linux-kvm, 1b1c58c).
 - The suites' pins move to buildwarden-specs PR #19's head (0d4db46) as the
   interim pin, relaxed; they move to its tag once it merges and is tagged.
 
