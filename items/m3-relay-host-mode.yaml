@@ -93,6 +93,7 @@ questions:
     asked_at: 2026-12-20T11:11:15Z
     answer: 'One named unsafe line (Jeff, 2026-12-20): relay-native adopts the --fd descriptor with OwnedFd::from_raw_fd once at start, after argument parsing and before any thread starts or file opens, then uses tokio''s safe UnixDatagram (full async I/O) and refuses at start, exit 1, a descriptor that is not an AF_UNIX SOCK_DGRAM socket. The unsafe is I/O safety only (fd 3 open and owned by nothing else), which the launcher''s contract (FORM-35) and the call''s position guarantee; nix''s raw-fd recv would carry the same hazard unlabelled. docs/invariants.md states the exception and the source scan allows exactly that one site, with a fixture proving any other unsafe still fails. Jeff''s general principle, for the invariants doc: unsafe is acceptable where our own code guards what the compiler cannot check, and the guarded unsafe line is a notable simplification over the safe alternative, because lower complexity is easier to maintain long term; each such site is named, justified in a comment, and allowed individually.'
     answered_at: 2026-12-20T19:17:18Z
+    applied: e276c0f4ed3a1c57640c8909842494dae8f39b16
 marks:
   - step: design
     result: pass
