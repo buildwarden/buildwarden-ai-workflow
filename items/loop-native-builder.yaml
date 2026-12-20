@@ -8,3 +8,7 @@ work:
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
     branch: feat/loop-native-builder
+leases:
+  - step: design
+    by: jeff
+    until: 2026-12-20T05:59:05Z
