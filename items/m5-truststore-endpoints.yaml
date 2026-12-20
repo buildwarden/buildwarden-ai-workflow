@@ -29,7 +29,17 @@ work:
     branch: feat/m5-truststore-endpoints
     after:
       - buildwarden/buildwarden-specs
-leases:
-  - step: design
+triggers:
+  - kind: seam
+    why: relay-guest-api v1 gains GET /ca.jks and /ca.p12 (GUEST-57 to 59) and GUEST-31/32/50 change
     by: jeff
-    until: 2026-12-20T21:47:55Z
+    raised_at: 2026-12-20T20:01:01Z
+  - kind: surface
+    why: builds see two new endpoints on artifacts, with their content types
+    by: jeff
+    raised_at: 2026-12-20T20:01:01Z
+marks:
+  - step: design
+    result: pass
+    by: jeff
+    when: 2026-12-20T20:01:01Z
