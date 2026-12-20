@@ -28,6 +28,17 @@ adopt the Rust relay in M6, and the frame stack is what the Hermit unikernel
   reboot); the harness runs unprivileged. This is test setup only: no
   BuildWarden user runs sudo or adds aliases for host mode. The relay's
   work entry waits for buildwarden-specs.
+- 2026-12-20 (q2): relay-core takes smoltcp 0.14.0, and `deny.toml` admits
+  bitflags 1.3.2, its dependency, by one named skip whose comment says why
+  the 2021 release is safe to keep. nix and netlink-packet-route are not
+  moved back to match; every other crate stays at one version.
+- 2026-12-20 (q3): one named `unsafe` line. relay-native adopts the `--fd`
+  descriptor with `OwnedFd::from_raw_fd` once at start, before any thread
+  or descriptor, then uses tokio's safe `UnixDatagram`, and refuses a
+  descriptor that is not an `AF_UNIX` `SOCK_DGRAM` socket. The invariants
+  state the exception and its rule: `unsafe` where our own code guards what
+  the compiler cannot check and the guarded line is a notable
+  simplification, each site named, justified and allowed individually.
 
 ## Decided without Jeff
 
@@ -38,8 +49,6 @@ adopt the Rust relay in M6, and the frame stack is what the Hermit unikernel
 - The link layer copies the Go relay's: MAC 02:bd:00:00:00:01, MTU 1500,
   IPv4 only, and gratuitous ARP every 500 ms for 60 s, here counted from the
   claim. A host-mode binary has no link before the claim.
-- The fd is taken through nix's `RawFd` socket calls and tokio's `AsyncFd`,
-  both already admitted, so no `unsafe` and no new invariant exception.
 - `--fd` accepts 3 to 2147483647. 0, 1 and 2 are the launcher's streams and
   the relay's log.
 - The frame stack has a bounded connection pool, and a RST answers anything
@@ -52,8 +61,7 @@ adopt the Rust relay in M6, and the frame stack is what the Hermit unikernel
   as on the kernel path".
 - At start the relay checks that `--fd` is an open `AF_UNIX` `SOCK_DGRAM`
   socket and exits 1 naming why if not (an environment fault, FORM-35, not
-  a malformed argument). Tokio's `AsyncFd` is `AsFd`, so nix's `getsockopt`
-  reads the type with no `unsafe`.
+  a malformed argument).
 - The harness README lists the Mac's alias addresses and the launchd job,
   and a test keeps that list equal to the `upstream` package's set.
 - No VZ VM is booted in this item's tests. The harness's socket pair has the

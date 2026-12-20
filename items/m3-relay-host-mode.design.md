@@ -16,19 +16,33 @@
    socket as fd 3, so Linux needs no spec or harness change. A driver that
    would hand over a TAP is its own spec item. (Jeff, q1.) At start the
    relay checks that `--fd` is an open `AF_UNIX` socket of type
-   `SOCK_DGRAM`, and exits 1 if not, before it serves anything. Tokio's
-   `AsyncFd` implements `AsFd`, so nix's `getsockopt` reads the type
-   without `unsafe`.
+   `SOCK_DGRAM`, and exits 1 if not, before it serves anything: nix's
+   `getsockname` on the number first, then, once the descriptor is
+   adopted (decision 4), `getsockopt` for its type. (Jeff, q3.)
 3. **On macOS the descriptor is an `AF_UNIX` `SOCK_DGRAM` socket**, the
    shape `VZFileHandleNetworkDeviceAttachment` takes. (The brief.)
-4. **No `unsafe`, and no change to an invariant.** relay-native takes an
-   inherited socket through APIs that are already admitted and safe: nix
-   0.32's `recv`, `send` and `getsockname` take a `RawFd`, and tokio's
-   `AsyncFd` (feature `net`, which relay-native already has) waits on it.
-   relay-core gains one dependency, smoltcp (0BSD, pure Rust). It must build
-   on the Hermit channel for both Hermit targets, as all of relay-core does.
-   If the builder finds no safe way, that is a question for Jeff, not an
-   exception.
+4. **One named `unsafe` line, and one admitted second version.**
+   relay-native adopts the `--fd` descriptor with `OwnedFd::from_raw_fd`
+   once, at start, after the arguments are read and before any thread
+   starts or descriptor opens, then uses tokio's safe `UnixDatagram` (full
+   async I/O). The `unsafe` is I/O safety alone (the descriptor open and
+   owned by nothing else), which the launcher's contract (FORM-35) and the
+   call's position guarantee; nix's raw-fd `recv` would carry the same
+   hazard unlabelled, and tokio 1.54's `AsyncFd::new` is deprecated as
+   unsound. `docs/invariants.md` states the exception and the rule behind
+   it: `unsafe` is acceptable where the relay's own code guards what the
+   compiler cannot check and the guarded line is a notable simplification
+   over the safe alternative; each such site is named, justified in a
+   comment and allowed individually. relay-native's lints hold
+   `unsafe_code` at deny, not forbid; the source scan allows exactly that
+   one site, and a fixture proves any other `unsafe` still fails. (Jeff,
+   q3.) relay-core gains one dependency, smoltcp 0.14.0 (0BSD, pure Rust),
+   which brings bitflags 1.3.2 beside nix's bitflags 2: `deny.toml` admits
+   that one version by a named skip whose comment says why the 2021 release
+   is safe to keep, and every other crate stays at one version; nix and
+   netlink-packet-route are not moved back. (Jeff, q2.) smoltcp must build
+   on the Hermit channel for both Hermit targets, as all of relay-core
+   does.
 5. **The services are dispatched by destination port alone, as GUEST-6
    requires.** A TCP connection to any address and any port is accepted:
    443 goes to TLS interception, 8300 to the control plane, 53 to DNS over
@@ -236,8 +250,10 @@ The build reaches the relay's own TCP/IP stack, which parses untrusted
 frames. Host mode runs on the host's network, not in a VM or a namespace.
 The posture holds for these reasons:
 
-- The relay code has no `unsafe`, and the invariants do not change
-  (decision 4). smoltcp is a pure-Rust dependency that cargo-deny admits.
+- The relay code has one `unsafe` call, the frame socket's adoption, named
+  and guarded, and no other (decision 4). smoltcp is a pure-Rust dependency
+  that cargo-deny admits, with bitflags 1.3.2 as the one crate at a second
+  version.
   A change to `crates/`, `Cargo.toml` or `Cargo.lock` raises the security
   trigger.
 - On the frame link, only ARP, IPv4, udp/53, udp/67 and TCP are answered.
