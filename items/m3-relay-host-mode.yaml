@@ -1,0 +1,16 @@
+item: m3-relay-host-mode
+title: 'M3 part 1: the relay''s frame path and host mode on Linux and macOS'
+kind: scoped
+priority: 5
+brief:
+  problem: The Rust relay runs only on the kernel path (vm and container mode). Host mode, where the relay reads a build VM's Ethernet frames from a file descriptor and runs its own TCP/IP stack, exists only in the Go relay on vz. Without it vz cannot adopt the Rust relay in M6, and the Hermit unikernel (M3 part 2) has no frame stack to reuse.
+work:
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/m3-relay-host-mode
+  - repository: buildwarden/buildwarden-specs
+    trunk: program/componentization
+    branch: feat/m3-relay-host-mode
+hosts:
+  - linux-kvm
+  - macos-vz
