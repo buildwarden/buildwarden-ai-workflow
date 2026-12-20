@@ -219,10 +219,35 @@ func TestNativeRunPush(t *testing.T) {
 	} {
 		t.Run(name, func(t *testing.T) { refused(t, repo, launcher, "accepted:", args...) })
 	}
+	// The right words with config that would turn them into another push:
+	// each is refused, and origin gets no branch at all.
+	clone := filepath.Join(repo, ".dev", "checkouts", "w", "r")
+	for key, value := range map[string]string{
+		"remote.origin.push":                    "+refs/heads/feat/i:refs/heads/main",
+		"remote.origin.pushurl":                 t.TempDir(),
+		"remote.origin.mirror":                  "true",
+		"url." + t.TempDir() + ".pushInsteadOf": origin,
+	} {
+		t.Run(key, func(t *testing.T) {
+			git(t, clone, "config", key, value)
+			defer git(t, clone, "config", "--unset", key)
+			refused(t, repo, launcher, "git config sets", push(i, "push", "origin", "feat/i")...)
+			if refs := git(t, origin, "for-each-ref"); refs != "" {
+				t.Fatalf("origin has %q after a refused push", refs)
+			}
+		})
+	}
+	// Config the script overrides rather than refuses: an annotated tag on
+	// the head stays behind although push.followTags asks for it.
+	git(t, clone, "config", "push.followTags", "true")
+	git(t, wt, "tag", "-a", "-m", "t", "v1")
 	if out, stderr, code := run(t, repo, launcher, push(i, "push", "origin", "feat/i")...); code != 0 {
 		t.Fatalf("the item's branch: exit %d, %s%s", code, out, stderr)
 	}
 	if got, want := git(t, origin, "rev-parse", "feat/i"), git(t, wt, "rev-parse", "HEAD"); got != want {
 		t.Fatalf("origin's feat/i is %s, the worktree's head %s", got, want)
+	}
+	if refs := git(t, origin, "for-each-ref", "--format=%(refname)"); refs != "refs/heads/feat/i" {
+		t.Fatalf("origin has %q, want refs/heads/feat/i alone", refs)
 	}
 }

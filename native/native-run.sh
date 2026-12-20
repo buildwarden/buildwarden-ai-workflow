@@ -17,7 +17,10 @@
 #     git push the session would type itself, because no allow rule can take
 #     "push origin feat/x" without "feat/x:main", "--force" or ":feat/x" too;
 #     here a trunk, queue, a tag, a forced or deleting refspec and any other
-#     flag are refused, since the one word after origin must be feat/<item>.
+#     flag are refused, since the one word after origin must be feat/<item>,
+#     and so is any git config that would map, mirror or redirect the push
+#     (remote.origin.push, .pushurl, .mirror, url.*.pushInsteadOf). The
+#     script runs the push itself, with the refspec in full.
 #
 # Why it exists: settings.native.json allows native/*, so this script needs
 # no allow rule of its own. The Claude Code matcher does not match an allow
@@ -162,6 +165,20 @@ git)
 	# Whole-word equality: "+feat/i", "feat/i:main" and ":feat/i" are not it.
 	[ "$w6" = "feat/$item" ] || refuse "$w6 is not feat/$item, the item's branch"
 	git -C "$wt" show-ref --verify --quiet "refs/heads/$w6" || refuse "$wt has no branch $w6"
+	# The words are not the whole push: git maps a bare branch name through
+	# remote.origin.push (feat/i:main, forced by a "+"), mirror pushes every
+	# ref, and pushurl or a pushInsteadOf sends it elsewhere; the session can
+	# set each with git config, in any scope or an included file. Refuse while
+	# any is set; the exec below also names the refspec in full.
+	set_keys=$(git -C "$wt" config --get-regexp \
+		'^(remote\.origin\.(push|pushurl|mirror)|url\..*\.pushinsteadof)$' 2>/dev/null |
+		sed 's/ .*//' | sort -u | tr '\n' ' ')
+	[ -z "$set_keys" ] || refuse "git config sets ${set_keys}which can turn this push into another"
+	# Full names on both sides, no "+": only the item's branch, to the same
+	# name, fast-forward only. No hook runs, no tag follows (push.followTags)
+	# and no submodule is pushed (push.recurseSubmodules), whatever the config.
+	exec git -C "$wt" -c push.followTags=false -c push.recurseSubmodules=no \
+		push --no-verify origin "refs/heads/$w6:refs/heads/$w6"
 	;;
 *)
 	[ "$nassign" -gt 0 ] || refuse "$cmd needs no launcher without a WARDEN_* assignment"
