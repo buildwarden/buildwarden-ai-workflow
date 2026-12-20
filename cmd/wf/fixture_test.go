@@ -48,6 +48,8 @@ native:
   unaffected:
     qemu-any: [driver/hyperv/, docs/]
     windows-hyperv: [driver/qemu/, docs/]
+  checks:
+    windows-hyperv: [tools/native/hyperv/]
 triggers:
   seam: [specs/]
 `

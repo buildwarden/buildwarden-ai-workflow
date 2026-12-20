@@ -184,3 +184,106 @@ func TestNativeRunGo(t *testing.T) {
 		})
 	}
 }
+
+// TestNativeRunPush: the one push a native session makes is the item's
+// branch, git -C <wt> push origin feat/<item>, word for word. Every other
+// shape is refused before git runs, so a trunk, queue, a tag, a forced or
+// deleting refspec and any flag stay out of the session's reach.
+func TestNativeRunPush(t *testing.T) {
+	repo := newLoopCheckout(t)
+	launcher := script(t, "native-run.sh")
+	const i = ".scratch/w/r/i"
+	// origin's path ends in w/r.git, the repository .scratch/w/r names, as
+	// github.com/<owner>/<name>.git does; elsewhere is w/x.git, another
+	// repository a push could be sent to by config.
+	remotes := t.TempDir()
+	git(t, remotes, "init", "-q", "--bare", "w/r.git")
+	git(t, remotes, "init", "-q", "--bare", "w/x.git")
+	origin := filepath.ToSlash(filepath.Join(remotes, "w", "r.git"))
+	elsewhere := filepath.ToSlash(filepath.Join(remotes, "w", "x.git"))
+	git(t, filepath.Join(repo, ".dev", "checkouts", "w", "r"), "remote", "add", "origin", origin)
+	wt := filepath.Join(repo, i)
+	git(t, wt, "switch", "-q", "-c", "feat/i")
+	push := func(words ...string) []string {
+		return append([]string{"--", "git", "-C"}, words...)
+	}
+	for name, args := range map[string][]string{
+		"a trunk":               push(i, "push", "origin", "main"),
+		"another feat branch":   push(i, "push", "origin", "feat/x"),
+		"forced by a flag":      push(i, "push", "--force", "origin", "feat/i"),
+		"forced by a refspec":   push(i, "push", "origin", "+feat/i"),
+		"onto a trunk":          push(i, "push", "origin", "feat/i:main"),
+		"a remote branch gone":  push(i, "push", "origin", ":feat/i"),
+		"two refspecs":          push(i, "push", "origin", "feat/i", "main"),
+		"a flag after":          push(i, "push", "origin", "feat/i", "--tags"),
+		"another remote":        push(i, "push", "upstream", "feat/i"),
+		"not a push":            push(i, "fetch", "origin", "feat/i"),
+		"not a worktree path":   push("..", "push", "origin", "feat/i"),
+		"another repository":    push(".scratch/w/r/j", "push", "origin", "feat/j"),
+		"with an assignment":    append([]string{"WARDEN_A=1"}, push(i, "push", "origin", "feat/i")...),
+		"from the loop's clone": push(".dev/checkouts/w/r", "push", "origin", "feat/i"),
+	} {
+		t.Run(name, func(t *testing.T) { refused(t, repo, launcher, "accepted:", args...) })
+	}
+	// The right words with config that would turn them into another push:
+	// each is refused, and origin gets no branch at all.
+	clone := filepath.Join(repo, ".dev", "checkouts", "w", "r")
+	for key, value := range map[string]string{
+		"remote.origin.push":                    "+refs/heads/feat/i:refs/heads/main",
+		"remote.origin.pushurl":                 t.TempDir(),
+		"remote.origin.mirror":                  "true",
+		"url." + t.TempDir() + ".pushInsteadOf": origin,
+	} {
+		t.Run(key, func(t *testing.T) {
+			git(t, clone, "config", key, value)
+			defer git(t, clone, "config", "--unset", key)
+			refused(t, repo, launcher, "git config sets", push(i, "push", "origin", "feat/i")...)
+			if refs := git(t, origin, "for-each-ref"); refs != "" {
+				t.Fatalf("origin has %q after a refused push", refs)
+			}
+		})
+	}
+	// Config that leads the push to another repository through origin's URL
+	// rather than a push key: the URL itself, or an insteadOf that rewrites
+	// it. Each is refused, and neither repository gets a branch.
+	for name, config := range map[string][]string{
+		"remote.origin.url": {"remote.origin.url", elsewhere},
+		"url.*.insteadOf":   {"url." + elsewhere + ".insteadOf", origin},
+		// git pushes to every URL of the remote, so one wrong one is enough.
+		"a second push URL": {"--add", "remote.origin.url", elsewhere},
+	} {
+		t.Run(name, func(t *testing.T) {
+			key := config[len(config)-2]
+			git(t, clone, append([]string{"config"}, config...)...)
+			defer func() {
+				git(t, clone, "config", "--unset-all", key)
+				if key == "remote.origin.url" {
+					git(t, clone, "config", key, origin)
+				}
+			}()
+			refused(t, repo, launcher, "is not w/r's", push(i, "push", "origin", "feat/i")...)
+			for _, r := range []string{origin, elsewhere} {
+				if refs := git(t, r, "for-each-ref"); refs != "" {
+					t.Fatalf("%s has %q after a refused push", r, refs)
+				}
+			}
+		})
+	}
+	// An insteadOf that leads to the same repository, as a machine's https to
+	// ssh rewrite does, is not refused: only where the push lands is judged.
+	git(t, clone, "config", "url."+origin+".insteadOf", "https://example.test/w/r")
+	git(t, clone, "config", "remote.origin.url", "https://example.test/w/r")
+	// Config the script overrides rather than refuses: an annotated tag on
+	// the head stays behind although push.followTags asks for it.
+	git(t, clone, "config", "push.followTags", "true")
+	git(t, wt, "tag", "-a", "-m", "t", "v1")
+	if out, stderr, code := run(t, repo, launcher, push(i, "push", "origin", "feat/i")...); code != 0 {
+		t.Fatalf("the item's branch: exit %d, %s%s", code, out, stderr)
+	}
+	if got, want := git(t, origin, "rev-parse", "feat/i"), git(t, wt, "rev-parse", "HEAD"); got != want {
+		t.Fatalf("origin's feat/i is %s, the worktree's head %s", got, want)
+	}
+	if refs := git(t, origin, "for-each-ref", "--format=%(refname)"); refs != "refs/heads/feat/i" {
+		t.Fatalf("origin has %q, want refs/heads/feat/i alone", refs)
+	}
+}

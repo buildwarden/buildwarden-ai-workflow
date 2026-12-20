@@ -44,7 +44,7 @@ smallest item is build, review, merge: no step is added for a special case.
 |---|---|---|
 | `design`, scoped items only | the sitting with Jeff, then the `design` agent | "Design" |
 | `design-review`, only on a trigger | Jeff | "The final design review" |
-| `build` | the `build` agent | "Build" |
+| `build` | the `build` agent; first, after a host's fail, that host's native session | "Build", "Native validation" |
 | `validate/<host>`, only the item's hosts | a native session | "Native validation" |
 | `review` | a fresh `review` agent | "Review" |
 | `publish` | the tick | "PR ready, publish and merge" |
@@ -191,7 +191,9 @@ needs more than its brief gives, it is **Jeff's** when resolving it would:
    and the design does not name;
 4. change the design's security note or a security bound;
 5. reverse an option Jeff chose: the brief, an answer, a design review;
-6. change what an existing test of approved behaviour or a native case expects.
+6. remove an existing test of approved behaviour or a native case, or weaken
+   the intent it protects. Changing what one expects while keeping its intent,
+   with a comment saying why the intent holds, is the builder's ("Build").
 
 The agent changes none of these. It asks, by "Questions", giving what the
 design says, what it found and the options.
@@ -281,6 +283,10 @@ same change, the trunk merged in, and a draft PR to the entry's trunk.
 - It applies every answered question before any other work, and fixes every
   open `fix` finding, closing each with `wf close-finding ... -fixed`. A
   finding it disputes, or whose fix is a question, it asks Jeff about.
+- It writes its intent in the code, as every builder does, cloud or native:
+  a non-obvious edit carries a comment or doc string saying why, and a new
+  test a comment when its function and variable names do not say what it
+  protects. That is how the review, and Jeff, read what an edit meant.
 - It merges the trunk in, never rebases ("Pushing, branches and cleanup").
   A PR GitHub reports behind or conflicting with its trunk owes a build for
   that, on every trunk: the marks stand, as the trunk arrives by a merge.
@@ -301,16 +307,33 @@ pushed head, in a clean worktree.
 - The cases are the product's: its `AGENTS.md` says how a host validates.
 - Pass or fail, the mark's note names the evidence, kept under
   `evidence/<item>/` on the state branch: the commands and what was seen.
-- A fail is recorded with what failed, and reopens build: the session fixes
-  no product code. A case it could not run is neither a pass nor a fail: the
-  step is given back with the reason.
+- A fail is recorded with what failed, and reopens build. A case it could not
+  run is neither a pass nor a fail: the step is given back with the reason.
+- **The host that failed builds first.** When its fail is the only reason
+  build is owed, `wf` offers the build to that host. Its session, attended or
+  not, may take it and build by "Build", product code included: it edits,
+  tests on the host, pushes the item's branch and marks build, whose gates
+  `wf` runs on the machine. Or it claims the build and gives it back with the
+  reason, and the cloud builds; nothing waits for the host. Its edits are
+  reviewed by the cloud's delta review like any other ("Review").
+- **After its own build it re-runs what the change reaches.** When the
+  branch changed since its round only under the profile's
+  `native.checks.<host>` (the host's validation program and its tests), the
+  session re-runs the cases those changes reach and carries the others from
+  its round at the previous head (`wf mark -carries`, which `wf` refuses
+  otherwise). Any other change, application code, re-runs the whole suite.
+  The evidence names what ran at the new head and what was carried.
 - The session changes nothing on its machine outside the loop's checkout, its
   worktrees and the caches the product documents, and never clears those,
   but what a case itself sets up there, as a driver's `setup`.
 - Its permissions are `native/settings.native.json`, the same on every
-  machine, but where `native/machines/<machine>.json` widens them for a
-  machine Jeff keeps for testing alone, as `sudo` and `kill`: there a case
-  that needs them runs.
+  machine: it pushes only the item's branch, through `native/native-run.sh`,
+  never a trunk, `queue` or a tag, never forced. That script guards against
+  mistakes, not a hostile session, which can run `make` and `go` and holds
+  write credentials: the limit is GitHub's rulesets on trunks, `queue` and
+  tags. Where `native/machines/<machine>.json` widens them for a machine Jeff
+  keeps for testing alone, as `sudo` and `kill`, a case that needs them runs
+  there.
 
 ## Review
 
@@ -330,6 +353,13 @@ valid on the final diff: any change to the branch makes its mark stale.
   consolidation checks: no dead code left by the change, no duplication of
   what the repository already has, and every use case and decision of the
   brief and the design built and tested.
+- **It guards the checks**, on every pass, whoever built: the diff violates
+  no check's intent (what a test, a case or an assertion protects, as
+  relay-or-fail: nothing but the build's relay answers the build) and
+  removes none. A check removed, or one loosened without a comment saying
+  why its intent holds, is a `fix` finding whose fix is the question to Jeff.
+  An edit or a new test that does not say its intent as "Build" asks is a
+  `fix` finding too.
 - **It applies the process test** when the diff touches this repository's
   authority paths ("Changing the loop").
 - **It fixes nothing**: it files findings and never approves, merges or pushes.
@@ -447,7 +477,7 @@ it, and its review applies the **process test**:
    interaction with Jeff that decided nothing, a repeated step, text? A change
    that only adds is a `note` finding saying so.
 
-Budgets, held by `make test`: this file 480 lines, each agent and skill file
+Budgets, held by `make test`: this file 510 lines, each agent and skill file
 160, `docs/` 160 (not `docs/history/` or `docs/program/`), `wf` 6,500
 lines of Go outside its tests. A limit is a brake, not a target: guidance is
 never cut to fit one, and new process raises it in the same change, which

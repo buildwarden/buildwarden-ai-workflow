@@ -202,15 +202,22 @@ func TestScopedItem(t *testing.T) {
 		"the service is reported as not installed; evidence/scoped-b/windows-hyperv.md")
 	f.exits(3, "nothing is owed to mac's hosts", "gate", "-machine", "mac")
 
-	// The failed host reopens build, and only build.
-	f.wantNext(cloud1, "scoped-b build")
-	f.wantNext(win)
+	// The failed host reopens build, and only build, which that host is
+	// offered first: the Windows session builds the fix in place.
+	f.wantNext(win, "scoped-b build")
+	f.exits(3, "", "next", "-worker", cloud1)
+	if out := f.wantState("scoped-b", "needs-host"); !strings.Contains(out,
+		"build (host:windows-hyperv)") {
+		t.Fatalf("wf status does not owe build to the host that failed:\n%s", out)
+	}
 	reviewed := f.item("scoped-b").Last("review").At["o/r"]
 
 	// The fix touches only the hyperv driver, which cannot reach qemu-any.
-	f.take(cloud1, "scoped-b", "build")
+	// The host holds the build while its push makes it the cloud's, and its
+	// mark runs the gates as a cloud builder's does.
+	f.take(win, "scoped-b", "build")
 	f.push("scoped-b", "main", "driver/hyperv/h.go")
-	f.ok("mark", "scoped-b", "build", "pass", "-worker", cloud1)
+	f.ok("mark", "scoped-b", "build", "pass", "-worker", win)
 	f.wantNext(win, "scoped-b validate/windows-hyperv")
 	f.wantNext(mac)
 	f.wantNext(cloud2, "scoped-b review")
@@ -382,6 +389,10 @@ func TestAFailThatIsNotTheCodes(t *testing.T) {
 	f.take(mac, "fl", "validate/qemu-any")
 	f.ok("mark", "fl", "validate/qemu-any", "fail", "-worker", mac, "-note",
 		"the machine's disk was full; evidence/fl/qemu-any.md")
+	// The build is the host's first; it gives it back, and the cloud builds.
+	f.wantNext(mac, "fl build")
+	f.take(mac, "fl", "build")
+	f.ok("release", "fl", "build", "-worker", mac, "-why", "not the code's: the disk")
 	f.wantNext(mac)
 	f.wantNext(cloud1, "fl build")
 	f.take(cloud1, "fl", "build")
@@ -421,4 +432,88 @@ func TestAFindingWhoseFixIsAQuestion(t *testing.T) {
 	f.take("cloud/s4", "pc", "review")
 	f.ok("mark", "pc", "review", "pass", "-worker", "cloud/s4")
 	f.wantState("pc", "pr-ready")
+}
+
+// TestACarriedCase: a host that fixed its own validation program re-runs only
+// the cases the fix reaches and carries the rest from its round at the
+// previous head. wf takes the carry only from the session that ran the
+// round, and only when the branch changed nothing outside the host's
+// native.checks: application code re-runs the whole suite.
+func TestACarriedCase(t *testing.T) {
+	f := newFixture(t)
+	f.file("cc", "-title", "T", "-kind", "fix", "-problem", "P", "-repository", "o/r",
+		"-host", "windows-hyperv")
+	f.take(cloud1, "cc", "build")
+	f.push("cc", "main", "driver/hyperv/h.go")
+	f.github.open("cc", "main")
+	f.ok("mark", "cc", "build", "pass", "-worker", cloud1)
+	f.exits(1, "-carries goes with a validate step", "mark", "cc", "build", "pass",
+		"-worker", cloud1, "-carries", "case 1")
+	f.take(win, "cc", "validate/windows-hyperv")
+	f.ok("mark", "cc", "validate/windows-hyperv", "fail", "-worker", win, "-note",
+		"case 3 expected 169.254/16 to be refused; evidence/cc/windows-hyperv.md")
+
+	// The session changes only case 3, under native.checks.windows-hyperv.
+	f.take(win, "cc", "build")
+	f.push("cc", "main", "tools/native/hyperv/case3.ps1")
+	f.ok("mark", "cc", "build", "pass", "-worker", win)
+
+	// Another session did not run the round, so it carries nothing from it.
+	other := "host:windows-hyperv/win.r2"
+	f.take(other, "cc", "validate/windows-hyperv")
+	f.exits(1, "validate/windows-hyperv has no earlier round by "+other, "mark", "cc",
+		"validate/windows-hyperv", "pass", "-worker", other, "-note", "case 3; evidence",
+		"-carries", "case 1")
+	f.ok("release", "cc", "validate/windows-hyperv", "-worker", other, "-why", "not mine")
+	f.take(win, "cc", "validate/windows-hyperv")
+	f.ok("mark", "cc", "validate/windows-hyperv", "pass", "-worker", win, "-note",
+		"ran case 3; evidence/cc/windows-hyperv-2.md", "-carries", "case 1", "-carries",
+		"case 2")
+	if note := f.item("cc").Last("validate/windows-hyperv").Note; !strings.Contains(note,
+		"; carries case 1, case 2 from its round at o/r ") {
+		t.Fatalf("the mark's note does not name what it carries: %s", note)
+	}
+
+	// A fix in application code re-runs the whole suite.
+	f.take(cloud2, "cc", "review")
+	f.ok("find", "cc", "-class", "fix", "-rule", "design", "-where", "o/r:driver/hyperv/h.go",
+		"-text", "the driver drops the error", "-worker", cloud2)
+	f.ok("mark", "cc", "review", "fail", "-worker", cloud2, "-note", "f1")
+	f.take(cloud1, "cc", "build")
+	f.push("cc", "main", "driver/hyperv/h.go", "tools/native/hyperv/case3.ps1")
+	f.ok("close-finding", "cc", "f1", "-fixed", "-worker", cloud1)
+	f.ok("mark", "cc", "build", "pass", "-worker", cloud1)
+	f.take(win, "cc", "validate/windows-hyperv")
+	f.exits(1, "the branch changed driver/hyperv/h.go, outside "+
+		"native.checks.windows-hyperv: run the whole suite", "mark", "cc",
+		"validate/windows-hyperv", "pass", "-worker", win, "-note", "case 3; evidence",
+		"-carries", "case 1")
+	f.ok("mark", "cc", "validate/windows-hyperv", "pass", "-worker", win, "-note",
+		"all cases; evidence/cc/windows-hyperv-3.md")
+}
+
+// TestNoChecksListed: with no native.checks entry for a host, every change
+// re-runs its whole suite, wf status says so, and a carry is refused.
+func TestNoChecksListed(t *testing.T) {
+	f := newFixture(t)
+	f.file("nc", "-title", "T", "-kind", "fix", "-problem", "P", "-repository", "o/r",
+		"-host", "qemu-any")
+	f.take(cloud1, "nc", "build")
+	f.push("nc", "main", "driver/qemu/q.go")
+	f.github.open("nc", "main")
+	f.ok("mark", "nc", "build", "pass", "-worker", cloud1)
+	if out := f.wantState("nc", "working"); !strings.Contains(out, "lists no "+
+		"native.checks.qemu-any, so a round after any change of the branch re-runs the "+
+		"whole suite") {
+		t.Fatalf("wf status does not report the default:\n%s", out)
+	}
+	f.take(mac, "nc", "validate/qemu-any")
+	f.ok("mark", "nc", "validate/qemu-any", "fail", "-worker", mac, "-note", "case 2; evidence")
+	f.take(mac, "nc", "build")
+	f.push("nc", "main", "tools/native/qemu/case2.sh")
+	f.ok("mark", "nc", "build", "pass", "-worker", mac)
+	f.take(mac, "nc", "validate/qemu-any")
+	f.exits(1, "lists no native.checks.qemu-any, so every change re-runs the whole suite",
+		"mark", "nc", "validate/qemu-any", "pass", "-worker", mac, "-note", "case 2; evidence",
+		"-carries", "case 1")
 }

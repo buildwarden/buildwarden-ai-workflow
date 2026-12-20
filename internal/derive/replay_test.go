@@ -125,14 +125,19 @@ func TestReplayHypervRelayPerBuildChannel(t *testing.T) {
 	s.expect(derive.NeedsHost, vHyperv)
 
 	// Native failure 1 (976ae9f). A fail that stands owes build, and only
-	// build. Its fix is confined to driver/hyperv: build, a delta review and
+	// build, to the host that failed first: the Windows session fixes it in
+	// place. Its fix is confined to driver/hyperv: build, a delta review and
 	// windows-hyperv are owed again, and neither other host.
 	s.mark(vHyperv, item.Fail, windows)
-	v = s.expect(derive.Working, "build")
+	v = s.expect(derive.NeedsHost, "build")
 	has(t, "build's reason", []string{v.Owed[0].Why}, vHyperv+" failed at the head")
+	if v.Owed[0].Who != "host:"+hyperv {
+		t.Errorf("the build after a host's fail is owed to %s", v.Owed[0].Who)
+	}
+	s.claim(item.Build, windows)
 	s.commit("driver/hyperv/winseed_windows.go")
 	s.expect(derive.Working, "build")
-	s.mark(item.Build, item.Pass, builder)
+	s.mark(item.Build, item.Pass, windows)
 	v = s.expect(derive.Working, vHyperv+" review:delta")
 	if !v.Passes[vQemu] || !v.Passes[vVz] || v.Passes[vHyperv] || v.Passes[item.Review] {
 		t.Errorf("after a fix under driver/hyperv: passes %v", v.Passes)
@@ -140,9 +145,12 @@ func TestReplayHypervRelayPerBuildChannel(t *testing.T) {
 	s.mark(item.Review, item.Pass, reviewer)
 	s.expect(derive.NeedsHost, vHyperv)
 
-	// Native failure 2 (59d7440). Its fix touches driver/hostutil.go and
+	// Native failure 2 (59d7440). The Windows session gives the build back,
+	// and the cloud builds it. Its fix touches driver/hostutil.go and
 	// cmd/warden, which every host is reached by: all three are owed again.
 	s.mark(vHyperv, item.Fail, windows)
+	s.expect(derive.NeedsHost, "build")
+	s.giveBack(item.Build, windows, "the fix is in code every host shares")
 	s.expect(derive.Working, "build")
 	s.commit("driver/hostutil.go", "cmd/warden/setupslots.go")
 	s.mark(item.Build, item.Pass, builder)
@@ -162,8 +170,12 @@ func TestReplayHypervRelayPerBuildChannel(t *testing.T) {
 	v = s.expect(derive.NeedsJeff, "")
 	has(t, "Jeff's list", jeffs(v), "q2 (blocks all): validate/windows-hyperv failed 3 times")
 	s.answer("q2", "go on: the range check belongs before the platform refusal")
-	v = s.expect(derive.Working, "build")
+	v = s.expect(derive.NeedsHost, "build")
 	has(t, "build's reason", []string{v.Owed[0].Why}, vHyperv+" failed at the head")
+	// The give-back of failure 2 came before this fail: the host is offered
+	// the build again, and gives it back again.
+	s.giveBack(item.Build, windows, "Jeff's answer is for the cloud builder")
+	s.expect(derive.Working, "build")
 	c5 := s.commit("driver/hyperv/setupslots_windows.go", "docs/book/src/guide/windows.md")
 	s.mark(item.Build, item.Pass, builder)
 	s.expect(derive.Working, vHyperv+" review:delta")
@@ -568,9 +580,10 @@ func TestAFailGoesStaleOnAnyChange(t *testing.T) {
 	s.mark(item.Review, item.Pass, reviewer)
 	s.mark(vQemu, item.Pass, macQemu)
 	s.mark(vHyperv, item.Fail, windows) // the guide's command was wrong, not the code
-	s.expect(derive.Working, "build")
+	s.expect(derive.NeedsHost, "build")
+	s.claim(item.Build, windows)
 	s.commit("docs/book/src/guide/windows.md")
-	s.mark(item.Build, item.Pass, builder)
+	s.mark(item.Build, item.Pass, windows)
 	s.expect(derive.Working, vHyperv+" review:delta")
 }
 

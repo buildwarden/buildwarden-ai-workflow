@@ -139,6 +139,26 @@ func (w *world) defaults(it *item.Item) []string {
 		if note := unlisted(k, p); note != "" && !slices.Contains(out, note) {
 			out = append(out, note)
 		}
+		out = append(out, unchecked(k, p, it.Hosts)...)
+	}
+	return out
+}
+
+// unchecked is the default taken for each host the entry's profile lists no
+// native.checks for: a round of it after any change re-runs its whole suite.
+// A repository with no profile has none, which unlisted reports.
+func unchecked(k item.Work, p *profile.Profile, hosts []string) []string {
+	if p == nil {
+		return nil
+	}
+	var out []string
+	for _, host := range hosts {
+		if _, mapped := p.Native.Checks[host]; !mapped {
+			out = append(out, fmt.Sprintf("validate/%s: the profile of %s at %s "+
+				"lists no native.checks.%s, so a round after any change of the "+
+				"branch re-runs the whole suite", host, k.Repository, k.Trunk,
+				host))
+		}
 	}
 	return out
 }

@@ -19,6 +19,8 @@ native:
   check: {qemu-any: [[qemu-system-aarch64, --version]]}
   unaffected:
     qemu-any: [driver/hyperv/, docs/]
+  checks:
+    windows-hyperv: [tools/native/hyperv/]
 triggers:
   seam: [specs/, docs/book/src/concepts/seams.md]
   security: [relay/, .github/workflows/]
@@ -42,7 +44,8 @@ func TestParse(t *testing.T) {
 		!reflect.DeepEqual(p.ToolchainCheck, []string{"go", "version"}) ||
 		p.Native.Prepare["windows-hyperv"][0][0] != "tools/relay-vm/hyperv/refresh-cache.sh" ||
 		p.Native.Check["qemu-any"][0][1] != "--version" ||
-		len(p.Native.Unaffected["qemu-any"]) != 2 || len(p.Triggers.Security) != 2 {
+		len(p.Native.Unaffected["qemu-any"]) != 2 || len(p.Triggers.Security) != 2 ||
+		!reflect.DeepEqual(p.Native.Checks["windows-hyperv"], []string{"tools/native/hyperv/"}) {
 		t.Errorf("parsed %+v", p)
 	}
 }
@@ -72,6 +75,7 @@ func TestParseRefuses(t *testing.T) {
 		"version: 1\nplatform_gate: {goos: [linux]}":           "both goos and command",
 		"version: 1\ntriggers: {seam: [/specs/]}":              "triggers.seam",
 		"version: 1\nnative: {unaffected: {qemu-any: [\"\"]}}": "native.unaffected.qemu-any",
+		"version: 1\nnative: {checks: {qemu-any: [/tools/]}}":  "native.checks.qemu-any",
 		"version: [1\n": "p.yaml",
 	} {
 		_, err := Parse("p.yaml", []byte(text))
@@ -136,6 +140,27 @@ func TestReaches(t *testing.T) {
 	q := parse(t, "version: 1\nnative: {unaffected: {macos-vz: []}}\n")
 	if reached, mapped = q.Reaches("macos-vz", changed); !mapped || len(reached) != 3 {
 		t.Errorf("an empty entry: %v, %v", reached, mapped)
+	}
+}
+
+// TestOutside: a change only under a host's checks is inside them, so a
+// round of the host may re-run just the cases it reaches; any other changed
+// path is outside, and a host with no entry has every path outside and is
+// reported unmapped.
+func TestOutside(t *testing.T) {
+	p := parse(t, design)
+	checks := []string{"tools/native/hyperv/case3.ps1", "tools/native/hyperv/lib_test.go"}
+	if outside, mapped := p.Outside("windows-hyperv", checks); !mapped || outside != nil {
+		t.Errorf("checks only: %v, %v", outside, mapped)
+	}
+	app := append(checks, "driver/hyperv/vm.go")
+	outside, mapped := p.Outside("windows-hyperv", app)
+	if !mapped || !reflect.DeepEqual(outside, []string{"driver/hyperv/vm.go"}) {
+		t.Errorf("with application code: %v, %v", outside, mapped)
+	}
+	if outside, mapped = p.Outside("qemu-any", checks); mapped ||
+		!reflect.DeepEqual(outside, checks) {
+		t.Errorf("qemu-any, no entry: %v, %v", outside, mapped)
 	}
 }
 
