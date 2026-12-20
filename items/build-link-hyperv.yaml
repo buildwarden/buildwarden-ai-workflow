@@ -202,7 +202,11 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261219T233145Z
     when: 2026-12-19T23:46:43Z
     note: 'case 2 fails closed on 9 lines (warden-dev config): link relay differs from 192.0.2.1 (f5); through-relay to B/K relays gives no 502 (80 client timeout, 443 cert without IP SAN, 8300/8301 dial timeout); cases 1, 3, 4 pass; service-NAT config not run; evidence/build-link-hyperv/windows-hyperv-e4f01cfbc9b8.md'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: d0ea2d86a1f94e7e84a787c8483aa94b9c2c6749
+      buildwarden/buildwarden-driver-hyperv: c199af6ec31c85891ef402c738ec1b821b934674
     by: cloud/20261219T235355Z
-    until: 2026-12-20T01:54:53Z
+    when: 2026-12-20T00:00:35Z
+    note: 'driver c199af6: case 2 probe asks through the relay''s :80 by Host (502 recorded), link TCP try is HTTP to build-link.invalid (f5); trunk merged; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
