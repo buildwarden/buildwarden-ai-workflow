@@ -96,6 +96,16 @@ questions:
     answer: 'One named unsafe line (Jeff, 2026-12-20): relay-native adopts the --fd descriptor with OwnedFd::from_raw_fd once at start, after argument parsing and before any thread starts or file opens, then uses tokio''s safe UnixDatagram (full async I/O) and refuses at start, exit 1, a descriptor that is not an AF_UNIX SOCK_DGRAM socket. The unsafe is I/O safety only (fd 3 open and owned by nothing else), which the launcher''s contract (FORM-35) and the call''s position guarantee; nix''s raw-fd recv would carry the same hazard unlabelled. docs/invariants.md states the exception and the source scan allows exactly that one site, with a fixture proving any other unsafe still fails. Jeff''s general principle, for the invariants doc: unsafe is acceptable where our own code guards what the compiler cannot check, and the guarded unsafe line is a notable simplification over the safe alternative, because lower complexity is easier to maintain long term; each such site is named, justified in a comment, and allowed individually.'
     answered_at: 2026-12-20T19:17:18Z
     applied: e276c0f4ed3a1c57640c8909842494dae8f39b16
+findings:
+  - id: f1
+    class: fix
+    rule: What goes to Jeff
+    where: buildwarden/buildwarden-relay:crates/relay-native/src/args.rs:230
+    text: 'A documented refusal changes other than as the design gives it (What goes to Jeff, 2), and was not asked. The design''s ''New and changed refusals'' lists the --mode=<v> lines and the --fd and --build-if lines, but not ''relay: --mode is missing: give --mode=container or --mode=vm'', which the branch rewords to ''give --mode=container, --mode=host or --mode=vm'' on Linux and ''give --mode=host'' on macOS (docs/running.md, xtask/src/relay.rs smoke). The note records it under ''Decided without Jeff'' (''the design listed only the others''). Trigger: run relay with no --mode, e.g. ''relay --claim-addr=127.0.0.1:1 --build-if=eth0''; stderr carries the new wording. Fix: the question to Jeff, recommending the branch''s wording (it lists the system''s modes as the --mode=<v> refusal does); the code stays as it is if he agrees.'
+    by: cloud/20261220T191812Z
+    found_at:
+      buildwarden/buildwarden-relay: f466b5d5a102bee42a374f5575c9184806807583
+      buildwarden/buildwarden-specs: 0d4db46267bccee3d2a32aa046b25e3face9ec00
 marks:
   - step: design
     result: pass
