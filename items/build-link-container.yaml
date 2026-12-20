@@ -375,3 +375,7 @@ marks:
     by: host:linux-any/linux-amd64-tester1.attended-20261220T032821Z
     when: 2026-12-20T04:36:43Z
     note: 'attended rerun after buildwarden#195''s trunk merge (980d78894b35): all 17 build-link lines pass at driver db739755f951 in each of docker rootless, podman rootless, docker rootful, podman rootful; rootful with a temporary ufw allow for 100.64.87.0/24, every engine with mirror.gcr.io for docker.io (Docker Hub limits), both removed after; evidence/build-link-container/linux-any-db739755f951.md'
+leases:
+  - step: publish
+    by: cloud/20261220T042858Z
+    until: 2026-12-20T06:50:02Z
