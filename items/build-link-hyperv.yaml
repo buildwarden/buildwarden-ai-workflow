@@ -235,3 +235,7 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261220T000501Z
     when: 2026-12-20T03:24:08Z
     note: 'case 2 fails closed on one line (warden-dev config): link 169.254.169.254 tcp timeout vs 192.0.2.1 tcp http 502 (likely the Windows guest''s on-link 169.254/16, ARP on the build switch); round 1''s fails fixed; 40 of 41 lines pass; service-NAT config not run; evidence/build-link-hyperv/windows-hyperv-c199af6ec31c.md'
+leases:
+  - step: build
+    by: cloud/20261220T032038Z
+    until: 2026-12-20T05:25:50Z
