@@ -170,7 +170,11 @@ marks:
     by: cloud/20261220T191812Z
     when: 2026-12-20T20:06:42Z
     note: 'frame path on smoltcp, host mode Linux+macOS, q2 and q3 applied; relay gate green; relay-host suites and parity pass; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden-relay: f466b5d5a102bee42a374f5575c9184806807583
+      buildwarden/buildwarden-specs: 0d4db46267bccee3d2a32aa046b25e3face9ec00
     by: cloud/20261220T191812Z
-    until: 2026-12-20T22:07:07Z
+    when: 2026-12-20T20:12:18Z
+    note: 'full pass: f1 (reworded --mode refusal needs Jeff''s word), f2 (no test of the --fd exit-1 refusal) open; f3-f6 notes'
