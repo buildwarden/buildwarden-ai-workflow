@@ -124,3 +124,7 @@ marks:
     by: cloud/20261220T042858Z
     when: 2026-12-20T05:03:23Z
     note: 'f4 fixed at a8bac5d: every push URL of origin must name the worktree''s repository; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261220T042858Z
+    until: 2026-12-20T07:05:02Z
