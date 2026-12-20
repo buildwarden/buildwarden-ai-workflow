@@ -118,6 +118,14 @@ findings:
     closed_at:
       buildwarden/buildwarden-ai-workflow: 1be78be287f6a723d62c7cb90579c39f0e637eff
     closed_by: cloud/20261220T185712Z
+  - id: f7
+    class: fix
+    rule: What goes to Jeff
+    where: buildwarden/buildwarden-ai-workflow:LOOP.md:333
+    text: 'The f6 rewording states a limit that does not exist for queue: LOOP.md (Native validation, lines 331-333) and native-run.sh''s header (lines 34-38) say the limit on what a native session can push is GitHub''s rulesets on trunks, queue and tags, but buildwarden/buildwarden-ai-workflow has rulesets only on refs/heads/main, refs/heads/program/** and tags (gh api .../rulesets: ''main'', ''program trunk'', ''release tags reserved'', ''tags immutable''); none covers refs/heads/queue. Jeff''s q1/q2 answers named the rulesets as the limit and a new one on main, not one on queue. Trigger: a native session holding write credentials (the case q1 describes) runs git push --force origin <x>:queue or deletes queue outside native-run.sh; nothing on GitHub refuses it, while LOOP.md tells readers the rulesets stop it. Suggested fix: the question to Jeff, whether he adds a ruleset on queue (deletion and non_fast_forward, if wf never force-pushes it) so the text holds; otherwise reword both places to name only what the rulesets cover (trunks and tags) and say queue has no ruleset.'
+    by: cloud/20261220T185712Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 1be78be287f6a723d62c7cb90579c39f0e637eff
 marks:
   - step: design
     result: pass
