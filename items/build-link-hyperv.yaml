@@ -263,10 +263,15 @@ marks:
     by: cloud/20261220T034135Z
     when: 2026-12-20T03:45:45Z
     note: 'delta from driver c199af6: q3 carried as answered (link-local silence passes, others exact); no findings'
+  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 3d9c5769023b6613f65aef65f0c4b8fa3444b0c0
+      buildwarden/buildwarden-driver-hyperv: f33ce3dacc0f96ef16950c1607928d88b6dac148
+    by: cloud/20261220T050725Z
+    when: 2026-12-20T05:09:27Z
+    note: 'merged program/componentization (build-link-container #195) into buildwarden at 3d9c5769; driver unchanged; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
 leases:
   - step: validate/windows-hyperv
     by: host:windows-hyperv/windows-desktop.attended-20261220T034616Z
     until: 2026-12-20T23:46:24Z
-  - step: build
-    by: cloud/20261220T050725Z
-    until: 2026-12-20T07:07:44Z
