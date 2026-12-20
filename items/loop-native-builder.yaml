@@ -46,6 +46,11 @@ questions:
     asked_at: 2026-12-20T05:06:56Z
     answer: 'GitHub rules; script is a guard: LOOP.md says native-run.sh''s push form guards against mistakes, not a hostile session (which may run make and go and already holds write credentials); the limit is GitHub''s rulesets, and Jeff adds one on main as program/** has; f5 is accepted with that reason; build resumes'
     answered_at: 2026-12-20T15:37:42Z
+  - id: q2
+    text: 'review failed 4 times in a row; the last time: empty delta from a8bac5d: fix f6 (LOOP.md still presents native-run.sh as the limit; q1 says guard, GitHub rules the limit). What changes before it is tried again?'
+    blocks: all
+    by: wf
+    asked_at: 2026-12-20T15:39:03Z
 findings:
   - id: f1
     class: fix
@@ -159,7 +164,10 @@ marks:
     by: cloud/20261220T042858Z
     when: 2026-12-20T05:06:56Z
     note: 'delta from 5184eab: f4 not fully closed; fix f5 (remote.origin.receivepack and similar config still redirect the push)'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden-ai-workflow: a8bac5d09a6e4830ecc51146127bacff01e7ff71
     by: cloud/20261220T153751Z
-    until: 2026-12-20T17:38:31Z
+    when: 2026-12-20T15:39:03Z
+    note: 'empty delta from a8bac5d: fix f6 (LOOP.md still presents native-run.sh as the limit; q1 says guard, GitHub rules the limit)'
