@@ -11,14 +11,14 @@ removed check to Jeff. Read at `origin/main` 9410104.
 
 ## Decisions
 
-1. **The host that failed builds first** (pending Jeff's yes, design part 1). A
+1. **The host that failed builds first** (Jeff, part 1). A
    `validate/<host>` fail at the heads makes the next build owed to `host:<host>`;
    the native session that recorded the fail may claim it at once. When a host
    worker gives that build back (`wf release ... -why`), it is owed to the cloud as
    today. Any other build (no mark, an open `fix` finding, a stale pass, a trunk
    merge) stays the cloud's. No new step: the build step's `Who` is derived from
    the last host fail at the heads.
-2. **What a native builder does** (pending Jeff's yes, design part 2): the native
+2. **What a native builder does** (Jeff, part 2): the native
    skill gains a "Build" section, procedure only: work on the item's branch in
    its worktree, edit, test on the host, commit, push the feature branch, `wf mark
    build pass|fail` (wf runs the profile's gates on the machine, as for a cloud
