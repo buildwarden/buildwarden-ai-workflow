@@ -51,6 +51,8 @@ questions:
     blocks: all
     by: wf
     asked_at: 2026-12-20T15:39:03Z
+    answer: 'Yes, carry q1 into LOOP.md: the builder rewords LOOP.md''s native push bullet and native-run.sh''s header to say the script guards against mistakes, not a hostile session, and GitHub rulesets are the limit (f6); then one delta review'
+    answered_at: 2026-12-20T18:57:10Z
 findings:
   - id: f1
     class: fix
