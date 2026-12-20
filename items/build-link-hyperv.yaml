@@ -219,7 +219,11 @@ marks:
     by: cloud/20261219T235355Z
     when: 2026-12-20T00:00:35Z
     note: 'driver c199af6: case 2 probe asks through the relay''s :80 by Host (502 recorded), link TCP try is HTTP to build-link.invalid (f5); trunk merged; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: d0ea2d86a1f94e7e84a787c8483aa94b9c2c6749
+      buildwarden/buildwarden-driver-hyperv: c199af6ec31c85891ef402c738ec1b821b934674
     by: cloud/20261219T235355Z
-    until: 2026-12-20T02:01:00Z
+    when: 2026-12-20T00:04:11Z
+    note: 'delta from driver e4f01cf: case 2 asks through the relay''s :80 by Host, f5 addressed; note f6 (via-relay path has no unit test)'
