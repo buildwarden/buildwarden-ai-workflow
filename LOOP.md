@@ -401,7 +401,9 @@ and is not offered again a step it gave back.
   note, the design, evidence, `QUEUE.md`) go through `wf commit`, an item's
   file and `config.yaml` from `jeff` alone.
 - **Product repositories** are clones under `.dev/checkouts/<owner>/<name>`;
-  work happens in a worktree at `.scratch/<owner>/<name>/<item>`.
+  work happens in a worktree at `.scratch/<owner>/<name>/<item>`. A cloud
+  session or sitting first clones each one `config.yaml` lists with none
+  (`wf clones`), to report every item; a native machine's are its owner's.
 - **Order** is the items' priority, then `after:`. Agents start no item past
   `limits.in_progress` in progress, a fix for a red trunk apart, and a run
   takes no more than its step cap.

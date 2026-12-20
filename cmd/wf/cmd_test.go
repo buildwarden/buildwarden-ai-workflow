@@ -518,6 +518,26 @@ func TestNative(t *testing.T) {
 		"-machine", "mac", "-check")
 }
 
+// TestClones: the clone command of each listed repository with no clone,
+// and nothing once every clone is there.
+func TestClones(t *testing.T) {
+	f := newFixture(t)
+	if out := f.ok("clones"); out != "" {
+		t.Fatalf("wf clones with every clone there printed %q", out)
+	}
+	write(t, strings.Replace(configText, "repositories:\n", "repositories:\n"+
+		"  - {name: o/s, trunks: [{name: main}]}\n", 1), f.state(), "config.yaml")
+	if err := os.RemoveAll(filepath.Join(f.root, "checkouts", "o", "r")); err != nil {
+		t.Fatal(err)
+	}
+	checkouts := filepath.ToSlash(filepath.Join(f.root, "checkouts"))
+	want := "git clone https://github.com/o/s.git " + checkouts + "/o/s\n" +
+		"git clone https://github.com/o/r.git " + checkouts + "/o/r\n"
+	if out := f.ok("clones"); out != want {
+		t.Fatalf("wf clones printed %q, want %q", out, want)
+	}
+}
+
 // TestInterpreter: on Windows a script runs through its #! line's
 // interpreter; elsewhere, and for anything else, the command is unchanged.
 func TestInterpreter(t *testing.T) {

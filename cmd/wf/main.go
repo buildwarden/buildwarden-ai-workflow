@@ -123,6 +123,7 @@ var commands = []command{
 	{"hold", "ITEM -why T -resumes WHEN -worker jeff", "why resumes worker", 1, cmdHold},
 	{"commit", "-worker W -m MSG PATH...", "worker m", -1, cmdCommit},
 	{"rounds", "[-top N]", "top", 0, cmdRounds},
+	{"clones", "", "", 0, cmdClones},
 	{"gate", "-machine M", "machine", 0, cmdGate},
 	{"native", "-machine M -clones|-prepare|-check|-settings",
 		"machine clones prepare check settings", 0,
