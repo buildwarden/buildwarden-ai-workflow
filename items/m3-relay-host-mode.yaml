@@ -33,3 +33,8 @@ leases:
   - step: design
     by: jeff
     until: 2026-12-20T05:36:55Z
+    released: 2026-12-20T03:37:13Z
+    at:
+      buildwarden/buildwarden-relay: ""
+      buildwarden/buildwarden-specs: ""
+    why: handed off
