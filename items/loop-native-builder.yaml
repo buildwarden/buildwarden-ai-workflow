@@ -47,3 +47,7 @@ marks:
     by: jeff
     when: 2026-12-20T04:28:56Z
     note: 'Jeff: Yes'
+leases:
+  - step: build
+    by: cloud/20261220T042858Z
+    until: 2026-12-20T06:29:18Z
