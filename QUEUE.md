@@ -11,8 +11,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| m3-relay-host-mode | 5 | working | validate/linux-kvm (host:linux-kvm); validate/macos-vz (host:macos-vz) |
-| m5-truststore-endpoints | 6 | working | build (cloud, leased to cloud/20261220T203414Z) |
+| m3-relay-host-mode | 5 | working | validate/linux-kvm (host:linux-kvm, leased to host:linux-kvm/linux-amd64-tester1.attended-20261220T204901Z); validate/macos-vz (host:macos-vz) |
+| m5-truststore-endpoints | 6 | working | design-review (jeff) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
 | runtime-former-values-removal | 8 | held |  |
@@ -67,6 +67,10 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | native-tick-removes-leased-worktree | 71 | idea |  |
 
 42 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- m5-truststore-endpoints: design-review: the final design review, for security (the branch changes .github/workflows/ci.yml, Cargo.lock, crates/relay-core/src/lib.rs, crates/relay-core/src/proxy/reserved.rs, crates/relay-core/src/proxy/tests.rs, crates/relay-core/src/start.rs, crates/relay-core/src/truststore.rs, crates/relay-core/src/truststore/tests.rs, xtask/Cargo.toml, xtask/src/conformance.rs, xtask/tests/truststore.rs)
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -132,7 +136,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 - config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
 - the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
+- validate/macos-finch: the profile of buildwarden/buildwarden at main lists no native.checks.macos-finch, so a round after any change of the branch re-runs the whole suite
+- validate/macos-vz: the profile of buildwarden/buildwarden at main lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
+- validate/windows-hyperv: the profile of buildwarden/buildwarden at main lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
+- validate/qemu-any: the profile of buildwarden/buildwarden at main lists no native.checks.qemu-any, so a round after any change of the branch re-runs the whole suite
 - m3-relay-host-mode: validate/linux-kvm: buildwarden/buildwarden-relay lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
 - m3-relay-host-mode: validate/macos-vz: buildwarden/buildwarden-relay lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
 - m3-relay-host-mode: validate/linux-kvm: buildwarden/buildwarden-specs lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
 - m3-relay-host-mode: validate/macos-vz: buildwarden/buildwarden-specs lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
+- validate/linux-kvm: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
+- validate/macos-vz: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
