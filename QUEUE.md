@@ -9,9 +9,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | build-link-container | 3 | working | build (cloud) |
-| build-link-hyperv | 3 | working | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261219T233145Z) |
+| build-link-hyperv | 3 | working | validate/windows-hyperv (host:windows-hyperv); review (cloud, leased to cloud/20261219T235355Z) |
 | prebuilt-artifacts | 3 | held |  |
-| hyperv-make-disk-refused-keeps-stamps | 4 | needs-host | validate/windows-hyperv (host:windows-hyperv) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
 | m5-truststore-endpoints | 6 | idea |  |
@@ -65,14 +64,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | check-purpose-lines | 65 | idea |  |
 | allow-tag-through-direct-approval | 66 | idea |  |
 | relay-claim-warden-adoption | 67 | idea |  |
-| wf-clones | 69 | pr-ready | merge (jeff) |
 | relay-base-image-check-cadence | 70 | idea |  |
 
-37 items have merged (`items/done/`).
-
-## Needs Jeff, 1: only he can finish these
-
-- wf-clones: merge: buildwarden/buildwarden-ai-workflow#29 into main
+39 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -142,4 +136,3 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - build-link-container: validate/linux-any: buildwarden/buildwarden lists no native.unaffected.linux-any, so every change of its branch re-runs the host
 - the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
