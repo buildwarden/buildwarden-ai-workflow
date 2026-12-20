@@ -16,6 +16,7 @@ A native round that fails on something only the machine can see goes back to a c
 - 2026-12-20, design parts 1 and 2: "yes, that sounds reasonable" (the host whose round failed is offered the build first, the cloud when it gives it back; native settings allow pushing feat/* branches only).
 - q1, 2026-12-20 (after three review fails on push-config redirects): "GitHub rules; script is a guard". native-run.sh's push form guards against mistakes, not a hostile session, which may run make and go and already holds write credentials; the limit is GitHub's rulesets (Jeff adds one on main as program/** has). f5 (remote.origin.receivepack and similar config can still redirect the push) is accepted for that reason.
 - q2, 2026-12-20: "Yes, carry q1 into LOOP.md". LOOP.md's native push bullet and native-run.sh's header now say the push form guards against mistakes, not a hostile session, and that GitHub's rulesets on trunks, `queue` and tags are the limit (f6).
+- q3, 2026-12-20 (f7, LOOP.md said rulesets cover queue and none did): "I add a queue ruleset", with only restrict deletions and block force pushes, since wf only fast-forwards queue; LOOP.md's text stays. Jeff added a main ruleset the same day, copying program/**'s rules.
 
 ## Decided without Jeff
 
