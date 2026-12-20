@@ -6,7 +6,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 | Item | Priority | State | Owed |
 |---|---|---|---|
-| loop-native-builder | 2 | pr-ready | merge (jeff) |
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
@@ -67,11 +66,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-base-image-check-cadence | 70 | idea |  |
 | native-tick-removes-leased-worktree | 71 | idea |  |
 
-41 items have merged (`items/done/`).
-
-## Needs Jeff, 1: only he can finish these
-
-- loop-native-builder: merge: buildwarden/buildwarden-ai-workflow#31 into main
+42 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -136,7 +131,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 ## Notes
 
-- the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
 - config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
 - the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
 - m3-relay-host-mode: validate/linux-kvm: buildwarden/buildwarden-relay lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
