@@ -137,6 +137,14 @@ findings:
     closed_at:
       buildwarden/buildwarden-ai-workflow: 1be78be287f6a723d62c7cb90579c39f0e637eff
     closed_by: jeff
+  - id: f8
+    class: fix
+    rule: What goes to Jeff
+    where: buildwarden/buildwarden-ai-workflow:LOOP.md:333
+    text: 'LOOP.md (Native validation, lines 331-334) and native-run.sh''s header (lines 34-37) say the limit on what a native session can push is the repositories'' GitHub rulesets on trunks, queue and tags, and the note''s f7 line says that claim now holds as written. It does not for every repository a native machine pushes: config.yaml gives buildwarden-driver-container, -driver-hyperv and -driver-vz the trunk main (merge: jeff), and on GitHub their main has no ruleset and no branch protection (gh api repos/buildwarden/<repo>/rules/branches/main: []; branches/main: protected false); only program trunk and the two tag rulesets exist there. buildwarden-relay, -specs, -driver-qemu, -driver-firecracker and -registry, also on machines'' repository lists, could not be read from this session. f7 checked buildwarden-ai-workflow alone; this is the same claim on other repositories. Trigger: the windows-desktop session, holding write credentials for buildwarden-driver-hyperv (the case q1 names), runs git push --force origin <x>:main, or deletes main, outside native-run.sh; nothing on GitHub refuses it, while LOOP.md says the rulesets stop it. Suggested fix: the question to Jeff, whether he adds a main ruleset (as program/** has) on every repository a machine''s list names, or the text names the repositories and refs the rulesets cover.'
+    by: cloud/20261220T192104Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 1be78be287f6a723d62c7cb90579c39f0e637eff
 marks:
   - step: design
     result: pass
