@@ -271,7 +271,11 @@ marks:
     by: cloud/20261220T050725Z
     when: 2026-12-20T05:09:27Z
     note: 'merged program/componentization (build-link-container #195) into buildwarden at 3d9c5769; driver unchanged; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: validate/windows-hyperv
+    result: pass
+    at:
+      buildwarden/buildwarden: 3d9c5769023b6613f65aef65f0c4b8fa3444b0c0
+      buildwarden/buildwarden-driver-hyperv: f33ce3dacc0f96ef16950c1607928d88b6dac148
     by: host:windows-hyperv/windows-desktop.attended-20261220T034616Z
-    until: 2026-12-20T23:46:24Z
+    when: 2026-12-20T19:22:10Z
+    note: 'service NAT at f33ce3d: every line passes (exit 0); warden-dev at c199af6: 40/41 pass, the link-local line answered nothing, which f33ce3d''s q3 verdict passes (warden-dev rerun skipped at Jeff''s wish); NATs swapped and warden-dev restored as found; evidence/build-link-hyperv/windows-hyperv-f33ce3dacc0f.md'
