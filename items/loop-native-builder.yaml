@@ -236,3 +236,7 @@ marks:
     by: cloud/20261220T192104Z
     when: 2026-12-20T19:22:38Z
     note: 'empty delta from 1be78be: f7 holds here; fix f8 (main has no ruleset in driver-container, -hyperv, -vz, which machines push)'
+leases:
+  - step: review
+    by: cloud/20261220T193214Z
+    until: 2026-12-20T21:32:21Z
