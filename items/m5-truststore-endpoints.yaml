@@ -49,6 +49,8 @@ questions:
     blocks: build
     by: cloud/20261220T200116Z
     asked_at: 2026-12-20T20:32:51Z
+    answer: 'Interim pin at specs#20''s head: allow that commit as a second interim commit beside 3619a2c (xtask INTERIM becomes a list, with its test) and pin relay-guest-api there now, so relay#14''s CI runs the truststore cases during review.'
+    answered_at: 2026-12-20T20:34:12Z
 marks:
   - step: design
     result: pass
