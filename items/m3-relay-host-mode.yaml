@@ -115,6 +115,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: f466b5d5a102bee42a374f5575c9184806807583
       buildwarden/buildwarden-specs: 0d4db46267bccee3d2a32aa046b25e3face9ec00
+  - id: f3
+    class: note
+    rule: 'standards: comments match the code'
+    where: buildwarden/buildwarden-relay:crates/relay-native/Cargo.toml:19
+    text: 'Two comments describe the approach q3 replaced: line 19 says tokio''s ''net'' brings AsyncFd, ''which host mode''s frame socket is waited on through'', and line 25 that nix reads and writes the frame socket''s datagrams ''by descriptor number''. The code adopts the descriptor once and uses tokio''s UnixDatagram; nix serves getsockname and getsockopt(SO_TYPE) only. Suggest: ''net brings UnixDatagram, host mode''s frame socket'' and ''its family and type checked at start''.'
+    by: cloud/20261220T191812Z
+    found_at:
+      buildwarden/buildwarden-relay: f466b5d5a102bee42a374f5575c9184806807583
+      buildwarden/buildwarden-specs: 0d4db46267bccee3d2a32aa046b25e3face9ec00
 marks:
   - step: design
     result: pass
