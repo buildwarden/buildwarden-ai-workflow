@@ -1,0 +1,10 @@
+item: loop-native-builder
+title: 'An attended native session may build: edit, test on the host, push and mark build and validate at the new head, bound by the item''s behavioural scopes, with the cloud delta review judging each edit against them'
+kind: scoped
+priority: 2
+brief:
+  problem: 'A native round that fails on something only the machine can see (a tester''s known condition, such as Windows treating 169.254/16 as on-link) goes back to a cloud builder that guesses without hands-on data, and the host then re-runs the whole round: build-link-hyperv''s q3 cost a full build, review and validation cycle for an edit the Windows session could have made and checked in minutes. The native session today fixes no product code, pushes no branch and takes no build step.'
+work:
+  - repository: buildwarden/buildwarden-ai-workflow
+    trunk: main
+    branch: feat/loop-native-builder
