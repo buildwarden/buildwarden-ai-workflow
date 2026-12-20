@@ -4,6 +4,19 @@ kind: scoped
 priority: 2
 brief:
   problem: 'A native round that fails on something only the machine can see (a tester''s known condition, such as Windows treating 169.254/16 as on-link) goes back to a cloud builder that guesses without hands-on data, and the host then re-runs the whole round: build-link-hyperv''s q3 cost a full build, review and validation cycle for an edit the Windows session could have made and checked in minutes. The native session today fixes no product code, pushes no branch and takes no build step.'
+  use_cases:
+    - 'Jeff, at the Windows machine in an attended round, sees one line fail because the case expected something the host shows to be wrong; he gives his word, the session changes the case, re-runs it there, pushes, and the host passes at the new head with no cloud build or full re-run.'
+    - 'An attended session finds a small product defect the round exposes (a driver behaviour only visible on the host), fixes and tests it locally, and the item moves on with only the cloud delta review left.'
+    - 'The cloud reviewer reads each native edit with the behavioural scope it names (for example relay-or-fail: nothing but the build''s relay answers the build) and why it still holds, and fails the edit if a scope is weakened.'
+  out_of_scope:
+    - 'Unattended native building: nobody is at the machine to give the word an expectation change needs.'
+    - 'Starting development on the native host (designing or building items there from the start).'
+    - 'Filling in purpose lines on checks already approved: check-purpose-lines, the retroactive fill-in; this rule is for edits going forward.'
+  approach: 'An attended native session (Jeff at the machine) may act as the builder on the item''s branch, product code included: it edits, tests on the host, pushes, and records build pass (wf runs the gates) and validate/<host> at the new head. It is bound by the item''s behavioural scopes, the guarantees its checks protect (as relay-or-fail), and may not weaken one; each edit names in the note the scope it bears on and why it still holds (for q3: an on-link 169.254 address that nothing answers does not violate relay-or-fail, and case 1 still proves the normal HTTPS paths through the relay). A change to a case''s expectation stays Jeff''s word, given at the machine. The cloud delta review still follows, independent, and judges each native edit against the scopes it names.'
+  alternatives:
+    - 'Jeff carries the host mark: a wf command records a host pass at the new head citing the failed round''s evidence; turned down for the native session fixing in place, where the hands-on data is.'
+    - 'Re-judge saved evidence: the host step stays owed but only re-runs the verdicts; turned down, it needs each product''s program to support it and still routes the edit through the cloud.'
+    - 'The native session edits only the native program''s expectations, never product code: turned down by Jeff, who is fine with the native session being a builder, bounded by behavioural scopes rather than by files.'
 work:
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
