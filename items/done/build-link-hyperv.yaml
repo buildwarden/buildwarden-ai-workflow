@@ -279,6 +279,14 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261220T034616Z
     when: 2026-12-20T19:22:10Z
     note: 'service NAT at f33ce3d: every line passes (exit 0); warden-dev at c199af6: 40/41 pass, the link-local line answered nothing, which f33ce3d''s q3 verdict passes (warden-dev rerun skipped at Jeff''s wish); NATs swapped and warden-dev restored as found; evidence/build-link-hyperv/windows-hyperv-f33ce3dacc0f.md'
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: 3d9c5769023b6613f65aef65f0c4b8fa3444b0c0
+      buildwarden/buildwarden-driver-hyperv: f33ce3dacc0f96ef16950c1607928d88b6dac148
+    by: machine:windows-desktop/windows-desktop.20261220T192502Z
+    when: 2026-12-20T19:25:36Z
+    note: merged as buildwarden/buildwarden 4c4d01d40315897249c45c52e7f5cb350274c52a, buildwarden/buildwarden-driver-hyperv 395504a913a052126d7fedda0ea0e453cd933967
 leases:
   - step: publish
     by: cloud/20261220T192104Z
@@ -288,6 +296,3 @@ leases:
       buildwarden/buildwarden: 3d9c5769023b6613f65aef65f0c4b8fa3444b0c0
       buildwarden/buildwarden-driver-hyperv: f33ce3dacc0f96ef16950c1607928d88b6dac148
     why: published
-  - step: merge
-    by: machine:windows-desktop/windows-desktop.20261220T192502Z
-    until: 2026-12-20T21:25:21Z
