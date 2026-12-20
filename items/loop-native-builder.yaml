@@ -21,6 +21,7 @@ work:
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
     branch: feat/loop-native-builder
+    pr: 31
 triggers:
   - kind: security
     why: a native machine gains the build step and push of feat/* branches; LOOP.md, wf and native settings are the loop's authority paths
@@ -47,7 +48,10 @@ marks:
     by: jeff
     when: 2026-12-20T04:28:56Z
     note: 'Jeff: Yes'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: db4f258f820c7c4f92ebea103fdb1dd1de00df0b
     by: cloud/20261220T042858Z
-    until: 2026-12-20T06:29:18Z
+    when: 2026-12-20T04:47:57Z
+    note: 'db4f258 (PR 31): host that failed builds first, native.checks and -carries, native-run.sh feat/* push, LOOP.md rules for comments and check intent; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
