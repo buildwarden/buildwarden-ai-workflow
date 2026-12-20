@@ -204,3 +204,7 @@ marks:
     by: cloud/20261220T191812Z
     when: 2026-12-20T20:17:05Z
     note: 'delta pass: f2 fixed, no new findings'
+leases:
+  - step: validate/linux-kvm
+    by: host:linux-kvm/linux-amd64-tester1.20261220T202051Z
+    until: 2026-12-21T16:21:36Z
