@@ -86,6 +86,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: 70f2d2b341e09b3c5b38e90e795475528017294d
       buildwarden/buildwarden-specs: b5e12a1f5e78039afc4e78caa187ac5103b6e5bf
+  - id: f4
+    class: note
+    rule: 'Review: consolidation (dead code)'
+    where: buildwarden/buildwarden-relay:crates/relay-core/src/truststore.rs:19
+    text: 'relay-core''s truststore module exports ALIAS, MAC_ITERATIONS, jks_digest, mac and mac_salt as pub, but only the module and its own unit tests use them. xtask''s test uses jks, pkcs12 and PASSWORD. Suggested: make them private or pub(crate) so the crate''s public surface is only what the relay and xtask use.'
+    by: cloud/20261220T203414Z
+    found_at:
+      buildwarden/buildwarden-relay: 70f2d2b341e09b3c5b38e90e795475528017294d
+      buildwarden/buildwarden-specs: b5e12a1f5e78039afc4e78caa187ac5103b6e5bf
 marks:
   - step: design
     result: pass
