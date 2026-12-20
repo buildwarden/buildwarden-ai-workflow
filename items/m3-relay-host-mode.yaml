@@ -124,6 +124,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: f466b5d5a102bee42a374f5575c9184806807583
       buildwarden/buildwarden-specs: 0d4db46267bccee3d2a32aa046b25e3face9ec00
+  - id: f4
+    class: note
+    rule: docs/invariants.md, No unsafe
+    where: buildwarden/buildwarden-relay:xtask/src/sources.rs:388
+    text: 'invariants.md says lint-sources allows ''one allow(unsafe_code) over'' the adoption block, but the scan accepts the one allow(unsafe_code) anywhere in unix/frames.rs: an inner #![allow(unsafe_code)] at the file''s top, or one on another item, passes alongside the adoption block. Every literal unsafe keyword is still reported, so I can name no input that gets a second unsafe through the gate today; the rustc lint, the backstop for unsafe the scan cannot see, is then lowered for the whole file instead of one fn. Suggest: accept the allow only as the outer attribute of the fn whose body is the adoption block alone, and add a fixture with #![allow(unsafe_code)] in that file.'
+    by: cloud/20261220T191812Z
+    found_at:
+      buildwarden/buildwarden-relay: f466b5d5a102bee42a374f5575c9184806807583
+      buildwarden/buildwarden-specs: 0d4db46267bccee3d2a32aa046b25e3face9ec00
 marks:
   - step: design
     result: pass
