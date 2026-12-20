@@ -58,3 +58,12 @@ adopt the Rust relay in M6, and the frame stack is what the Hermit unikernel
   and a test keeps that list equal to the `upstream` package's set.
 - No VZ VM is booted in this item's tests. The harness's socket pair has the
   same shape, and VZ itself belongs to M6.
+- On darwin the harness requires every host address of the three
+  documentation ranges (.1 to .254, `upstream.HostAddresses`) as `lo0`
+  aliases, not a list of about 20: the cases choose their addresses
+  freely, and one a case dials with nothing behind it (192.0.2.71) must be
+  local too. The README's command and launchd job add all 762, and a test
+  holds the command to that set.
+- The refusal for a missing `--mode` lists the system's modes as the other
+  mode refusals do (`give --mode=container, --mode=host or --mode=vm` on
+  Linux, `give --mode=host` on macOS); the design listed only the others.
