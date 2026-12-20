@@ -133,6 +133,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: f466b5d5a102bee42a374f5575c9184806807583
       buildwarden/buildwarden-specs: 0d4db46267bccee3d2a32aa046b25e3face9ec00
+  - id: f5
+    class: note
+    rule: design decision 10 (bounded resources)
+    where: buildwarden/buildwarden-relay:crates/relay-native/src/unix/frames.rs:97
+    text: 'Each frame read allocates and zeroes a 64 KiB Vec, and truncate keeps that capacity, so each frame queued in relay-core''s inbox (frames.rs:353, up to INBOX = 1024) holds 64 KiB: up to 64 MiB while the stack lags behind a burst, and a 64 KiB memset per frame on the read path. Bounded, so no defect; worth fixing before M3 part 2 measures throughput: read into one reused buffer and push frame[..n].to_vec().'
+    by: cloud/20261220T191812Z
+    found_at:
+      buildwarden/buildwarden-relay: f466b5d5a102bee42a374f5575c9184806807583
+      buildwarden/buildwarden-specs: 0d4db46267bccee3d2a32aa046b25e3face9ec00
 marks:
   - step: design
     result: pass
