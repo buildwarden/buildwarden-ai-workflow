@@ -4,6 +4,21 @@ kind: scoped
 priority: 5
 brief:
   problem: The Rust relay runs only on the kernel path (vm and container mode). Host mode, where the relay reads a build VM's Ethernet frames from a file descriptor and runs its own TCP/IP stack, exists only in the Go relay on vz. Without it vz cannot adopt the Rust relay in M6, and the Hermit unikernel (M3 part 2) has no frame stack to reuse.
+  use_cases:
+    - The conformance harness launches relay-native --mode=host --fd=N on Linux with a TAP file descriptor, and the pinned relay suites pass.
+    - The same binary on macOS takes a datagram socketpair, the shape vz's file-handle network attachment gives, and the suites pass.
+    - A build behind host mode takes its lease by DHCP, resolves names through the relay and fetches over HTTP and HTTPS, every byte recorded exactly as on the kernel path.
+  out_of_scope:
+    - The Hermit unikernel and throughput measurement (M3 part 2, scoped once this works).
+    - Host mode on Windows (a3; nothing on Windows hands a host process a VM's frames).
+    - Any driver change; vz adopts host mode in M6, and a Linux driver moving off its relay VM onto host mode would be its own item.
+    - A non-TCP claim endpoint (S4, left out by Jeff 2026-12-19).
+  approach: 'The frame path in relay-core on smoltcp, over a one-Ethernet-frame-per-read trait: ARP, the DHCP server, DNS on udp/53 and TCP 80/443 accepted into the existing proxy, recorder and ledger unchanged. relay-native owns the descriptor: a TAP (IFF_TAP, IFF_NO_PI) on Linux, a datagram socketpair on macOS. The launch interface follows seam 8: explicit --mode=host --fd=N, no detection or defaults; the claim stays HTTP/1.1 on loopback TCP. A relay-host conformance target: on Linux a TAP in a network namespace (the linux-kvm tester); on macOS how the harness plays the build side is for the design. The program design''s S4 removal (seam 1, the S4 row, wave 3) goes with M3 part 2, not here.'
+  alternatives:
+    - 'Hermit''s or the host kernel''s stack: Decision 12 puts host mode and the unikernel on the relay''s own stack over frames, and Hermit''s stack serves one interface addressed at boot.'
+    - 'Only a kernel TAP interface on Linux: that is the kernel path again, and carries to neither macOS nor the unikernel.'
+    - 'One M3 item with the unikernel: too large to review, and the unikernel reuses this frame path (Jeff: two parts).'
+    - 'Linux left out, since no Linux driver needs host mode: Jeff kept it in; it is near-free and the cheap way to test the frame path in CI and on the Linux tester.'
 work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
