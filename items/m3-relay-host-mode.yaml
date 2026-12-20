@@ -23,11 +23,13 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/m3-relay-host-mode
+    pr: 13
     after:
       - buildwarden/buildwarden-specs
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
     branch: feat/m3-relay-host-mode
+    pr: 19
 hosts:
   - linux-kvm
   - macos-vz
@@ -105,12 +107,11 @@ marks:
     by: jeff
     when: 2026-12-20T04:27:42Z
     note: Jeff approved the design in the thread, 2026-12-19 (DNS on 53/tcp and udp confirmed)
-leases:
   - step: build
-    by: cloud/20261220T105626Z
-    until: 2026-12-20T12:56:47Z
-    released: 2026-12-20T11:15:01Z
-    why: waiting on q2
-  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: f466b5d5a102bee42a374f5575c9184806807583
+      buildwarden/buildwarden-specs: 0d4db46267bccee3d2a32aa046b25e3face9ec00
     by: cloud/20261220T191812Z
-    until: 2026-12-20T21:18:28Z
+    when: 2026-12-20T20:06:42Z
+    note: 'frame path on smoltcp, host mode Linux+macOS, q2 and q3 applied; relay gate green; relay-host suites and parity pass; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
