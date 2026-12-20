@@ -106,7 +106,10 @@ marks:
     by: cloud/20261220T042858Z
     when: 2026-12-20T04:56:56Z
     note: 'f1 fixed at 5184eab: native-run.sh refuses push config and pushes the full feat refspec with no hooks, tags or force; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden-ai-workflow: 5184eab748a47b026c49b6f5ae1f4de58e54e52f
     by: cloud/20261220T042858Z
-    until: 2026-12-20T06:58:29Z
+    when: 2026-12-20T04:59:54Z
+    note: 'delta from db4f258: f1 closed; fix f4 (insteadOf or remote url can send the feat push to another repository)'
