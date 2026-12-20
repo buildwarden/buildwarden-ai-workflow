@@ -6,10 +6,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 | Item | Priority | State | Owed |
 |---|---|---|---|
-| loop-native-builder | 2 | needs-jeff |  |
+| loop-native-builder | 2 | pr-ready | merge (jeff) |
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
-| build-link-hyperv | 3 | pr-ready | merge (machine:windows-desktop) |
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
@@ -68,11 +67,11 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-base-image-check-cadence | 70 | idea |  |
 | native-tick-removes-leased-worktree | 71 | idea |  |
 
-40 items have merged (`items/done/`).
+41 items have merged (`items/done/`).
 
-## Needs Jeff, 2: past scoping, and needing a round with him
+## Needs Jeff, 1: only he can finish these
 
-- loop-native-builder: q4 (blocks all): review failed 6 times in a row; the last time: empty delta from 1be78be: f7 holds here; fix f8 (main has no ruleset in driver-container, -hyperv, -vz, which machines push). What changes before it is tried again?
+- loop-native-builder: merge: buildwarden/buildwarden-ai-workflow#31 into main
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -140,7 +139,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
 - config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
 - the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
-- the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - m3-relay-host-mode: validate/linux-kvm: buildwarden/buildwarden-relay lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
 - m3-relay-host-mode: validate/macos-vz: buildwarden/buildwarden-relay lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
 - m3-relay-host-mode: validate/linux-kvm: buildwarden/buildwarden-specs lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
