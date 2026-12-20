@@ -71,6 +71,15 @@ questions:
     answer: 'Option 1 (Jeff, 2026-12-19): 1. a datagram socket on Linux too, one descriptor shape on both systems, no spec or harness change for Linux; the brief''s TAP was the scoping session''s wording, not a requirement. 2(a): the Mac test addresses come from lo0 aliases added by root as the macbook''s one-time provisioning (a launchd job, since aliases do not survive a reboot); the harness runs unprivileged. This is test setup only: no BuildWarden user runs sudo or adds aliases for host mode. 3. Yes: the relay''s work entry waits for buildwarden-specs.'
     answered_at: 2026-12-20T04:18:05Z
     applied: design
+  - id: q2
+    text: 'May relay-core take smoltcp when that adds a second version of bitflags, which the relay''s dependency rules forbid? Decisions 1 and 4 of the design put the frame path on smoltcp, with no change to an invariant, and say that if the builder finds no safe way, the question comes to you. smoltcp 0.14.0, its newest release, depends on bitflags 1.3.2 unconditionally (its DNS, DHCP and NDISC wire types). relay-native''s nix 0.32 and netlink-packet-route depend on bitflags 2.13.2. deny.toml has multiple-versions = "deny" (docs/invariants.md, ''Dependencies are locked and admitted'': one version of each crate), and cargo deny check fails on bitflags alone; advisories, licences (smoltcp is 0BSD) and sources pass. smoltcp also builds on the Hermit channel for x86_64-unknown-hermit with -Zbuild-std. No relay crate gets a build script and no unsafe is added. The frame path (relay-core''s link on the stack, its tests, and host mode serving the build) depends on the answer. The rest goes on meanwhile: the buildwarden-specs darwin start, relay-native''s --mode=host and --fd arguments and descriptor check, the macOS build, the GUEST-46 refusals, the docs and the target files.'
+    options:
+      - 'Admit bitflags 1.3.2 as the one exception: a skip entry in deny.toml naming that version and smoltcp as its reason, and docs/invariants.md naming it, until a smoltcp release moves to bitflags 2. The frame path is built on smoltcp as the design says. Costs: a second, small, pure-Rust macro crate in the graph, and an exception to a rule that has had none.'
+      - 'No exception: relay-core gets a frame stack of its own, without smoltcp: ARP, IPv4, UDP and a TCP written and tested here. Costs: a TCP implementation to write and review, much larger than this item, and decision 1 of the design changes.'
+      - 'Wait: the frame path waits for a smoltcp release on bitflags 2 (none is announced); the item holds after the parts that do not depend on it.'
+    blocks: build
+    by: cloud/20261220T105626Z
+    asked_at: 2026-12-20T11:01:52Z
 marks:
   - step: design
     result: pass
