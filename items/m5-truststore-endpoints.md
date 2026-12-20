@@ -2,9 +2,12 @@
 
 ## What and why
 
-Saved for scoping (2026-12-03). The componentization program's S2 phase is folded in
-here: Java truststore generation moves from the executor into the relay as part of the
-Rust rewrite, not as a separate change to the Go relay.
+The relay serves its per-build CA only as PEM, so whatever needs another format
+converts it: today the executor writes `certs.jks`. M5 has the relay serve its CA
+in the formats in common use, JKS and PKCS12 now, as a `/ca.<format>` family on
+`artifacts`, specified first in buildwarden-specs (relay-guest-api v1, in place)
+and then served by relay-core, unrecorded, with `keytool` integration tests. The
+componentization program's S2 phase is folded in here (2026-12-03).
 
 ## Decided by Jeff
 
@@ -26,6 +29,14 @@ Rust rewrite, not as a separate change to the Go relay.
   it does not meaningfully alter a security boundary. Here: the truststore is public
   data derived only from the CA certificate the relay already serves, and unrecorded
   like it.
+- 2026-12-20 (scoping): the point is that the CA certificate is available in the
+  common formats in use, so neither the executor nor native build tools convert it;
+  new formats are added as they become standard practice. Paths `/ca.jks` and
+  `/ca.p12` on `artifacts` only; added to relay-guest-api v1 in place (v0.x), no
+  v2.md and no version query (the first consumer's item decides that); no executor
+  change in M5; no native host.
+- 2026-12-20: no wait on `m3-relay-host-mode`: it is separate from host mode, so it
+  may start now and merge the trunk in once host mode ships.
 
 ## From the old loop's observations (2026-12-09)
 

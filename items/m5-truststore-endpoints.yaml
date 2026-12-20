@@ -4,6 +4,22 @@ kind: scoped
 priority: 6
 brief:
   problem: 'The relay serves its per-build CA only as PEM, so anything that needs another format converts it itself: today the executor writes certs.jks, and a build tool or another executor would each need their own converter. The relay should serve its CA in the formats in common use (JKS and PKCS12 now, more as they become standard practice), so nothing downstream converts.'
+  use_cases:
+    - A build step fetches http://artifacts/ca.p12 or /ca.jks for a JVM or .NET tool, with no conversion of its own.
+    - An integrator's own executor fetches the truststore from the relay instead of implementing JKS.
+    - At the end of M6, BuildWarden's executor fetches the truststore instead of generating it (that switch is M6's work).
+  out_of_scope:
+    - Any executor change; INIT-27 and the removal of cmd/warden-io/jks.go belong to the end of M6.
+    - The Go relay (it never serves them), the drivers, and the ledger format.
+    - Serving the formats on the host-side control plane; it has no Java consumer.
+    - A way to ask the relay guest API's version; it goes to the first item that consumes these files, which can refuse plainly on a 404.
+    - Native hosts; relay-core is platform-neutral and the keytool tests run in relay CI.
+    - Formats beyond JKS and PKCS12, added later as they become standard practice.
+  approach: 'Specs first: relay-guest-api v1.md, edited in place while v0.x, states that the relay serves its CA in the formats in common use, as one family of paths /ca.<format> on artifacts, so a new standard format is one more requirement: GET /ca.jks and GET /ca.p12 now, unrecorded by extending GUEST-50. The bytes are deterministic from the CA: JKS as INIT-27 states it today (alias warden, password changeit, NotBefore as the creation time); PKCS12 with alias warden, password changeit, an unencrypted certificate bag, Java''s trusted-certificate attribute and a deterministic MAC. Conformance cases in the relay-guest-api suite. Then relay-core serves them, written by hand on its existing sha1 and sha2, with keytool integration tests in relay CI (ubuntu, with a JDK). Work on it may start before m3-relay-host-mode merges; it merges the trunk in once host mode ships.'
+  alternatives:
+    - 'A relay-guest-api v2.md with GET /version now: doubles the document and adds a seam nothing consumes yet.'
+    - 'JKS only: PKCS12 is the JDK''s default keystore type and more tools read it.'
+    - 'Switching the executor in M5: the Go relay never serves these, so the executor cannot fetch them until the Go relay is retired (end of M6).'
 work:
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
@@ -11,6 +27,8 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/m5-truststore-endpoints
+    after:
+      - buildwarden/buildwarden-specs
 leases:
   - step: design
     by: jeff
