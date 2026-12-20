@@ -82,3 +82,7 @@ marks:
     by: jeff
     when: 2026-12-20T04:27:42Z
     note: Jeff approved the design in the thread, 2026-12-19 (DNS on 53/tcp and udp confirmed)
+leases:
+  - step: build
+    by: cloud/20261220T105626Z
+    until: 2026-12-20T12:56:47Z
