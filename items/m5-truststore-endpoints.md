@@ -43,6 +43,36 @@ componentization program's S2 phase is folded in here (2026-12-03).
   artifacts (uploads are `POST`, the formats `GET`), so `ca.jks` and `ca.p12` stay
   valid artifact names; the existing fixed paths are left as they are.
 
+## Decided without Jeff
+
+- Requirement IDs are GUEST-58 to GUEST-60, not 57 to 59 as the design's
+  trigger line says: GUEST-57 was taken by `relay-control-plane-build-link`
+  before this build, and Decision 2 puts new IDs after the last one.
+- The Go relay's missing truststores are a Known divergence G1 in
+  relay-guest-api v1.md (D and N numbers belong to the seam-specs design);
+  G1 is that document's own number.
+- The harness gains `conformance/truststore`, the writer its relay serves the
+  stores with; the suite reads each store with its own reader (digest, MAC,
+  alias, attributes) and holds the bytes to that writer, since GUEST-59 and
+  GUEST-60 fix every byte. The writer's test has keytool and OpenSSL read
+  both where they run.
+- GUEST-46's list of endpoints that go on after a ledger failure names the
+  truststores, since they are unrecorded like `/ca.pem`.
+- relay-core writes HMAC-SHA256 and the RFC 7292 key derivation by hand: no
+  new crate. Its tests hold both stores byte for byte to vectors from the
+  executor's `writeJKS` and the harness writer.
+- The keytool and OpenSSL test is in `xtask/tests/truststore.rs`, with
+  relay-core as xtask's dev-dependency: relay code may not spawn a process,
+  and xtask may. It is required on CI's ubuntu-24.04 test job
+  (`RELAY_REQUIRE_TRUSTSTORE_TOOLS=1`), with that runner image's JDK and
+  OpenSSL; nothing is installed, so `pins.toml` gains no tool.
+
+## Merge order
+
+1. buildwarden/buildwarden-specs#20.
+2. buildwarden/buildwarden-relay#14, its pin of the relay-guest-api suite
+   moved as q1 says.
+
 ## From the old loop's observations (2026-12-09)
 
 The fold of S2 into M5 did not carry S2's executor half: observations N1, N3, N4 and N28 to
