@@ -17,6 +17,7 @@ In the extracted repository, in this order: classify each configuration; fix the
 - The loop profiles of the five driver repositories land first (driver-loop-profiles), so every extraction is gated from its first build; Jeff names them in config.yaml, program/componentization first, after that item merges (2026-12-14).
 - q1, 2026-12-18: "1b, 2a, 3a". Both configurations (the service's NAT, a durable network's NAT) are by construction: the shared NAT is relay-side and Hyper-V sockets are a platform channel, each named in the guide, with no part, per-build check or doctor part for them; the build VM gets no COM port; buildwarden's entry is after the driver repository's.
 - q2, 2026-12-18: "Run both, swapping NATs": the native round runs make build-link on the service's NAT, then Jeff, elevated, swaps to a durable buildlink NAT, reruns with BUILD_LINK_NETWORK=buildlink, and restores the host's NAT.
+- q3, 2026-12-20: "silence passes for link-local only": a link line for a 169.254.0.0/16 target also passes when nothing answers on any protocol, since a Windows guest treats that range as on-link and ARPs for it on the build's switch, and the line says why; every other link address must still answer exactly as 192.0.2.1. Jeff: with it, the round at c199af6 "actually did fully pass", and the change is small enough not to want a full build/review/validation cycle again.
 
 ## Decided without Jeff
 
