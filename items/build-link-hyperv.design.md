@@ -289,7 +289,10 @@ configuration (decision 10; Jeff, q2), which runs:
    - on the link, the relay's address, the host's addresses, B's and K's relay addresses
      on the NAT, 169.254.169.254 and an address that exists nowhere (192.0.2.1) each
      answer exactly as the last does: TCP is taken by the relay (its own response), UDP
-     and ICMP get the relay's answer or none;
+     and ICMP get the relay's answer or none; a 169.254.0.0/16 address alone (q3) also
+     passes when nothing answers on any protocol (TCP timeout, UDP and ICMP none), since
+     a Windows guest holds that range on-link and ARPs for it on the build's switch, and
+     its line says so;
    - through the relay, B's and K's relays on 80, 443, 8300 and 8301 each answer `502`,
      recorded in A's ledger; the host's vNIC on the NAT, its LAN addresses and
      169.254.169.254 are each reported `relay-side`;
