@@ -38,3 +38,6 @@ leases:
       buildwarden/buildwarden-relay: ""
       buildwarden/buildwarden-specs: ""
     why: handed off
+  - step: design
+    by: cloud/20261220T033726Z
+    until: 2026-12-20T05:37:42Z
