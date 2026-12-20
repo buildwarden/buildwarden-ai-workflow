@@ -5,11 +5,11 @@ priority: 2
 brief:
   problem: 'A native round that fails on something only the machine can see (a tester''s known condition, such as Windows treating 169.254/16 as on-link) goes back to a cloud builder that guesses without hands-on data, and the host then re-runs the whole round: build-link-hyperv''s q3 cost a full build, review and validation cycle for an edit the Windows session could have made and checked in minutes. The native session today fixes no product code, pushes no branch and takes no build step.'
   use_cases:
-    - 'A native round (attended or not) on the Windows machine sees one line fail because the case expected something the host shows to be wrong; the session changes the case with a comment saying why its intent still holds, re-runs it there, pushes, and the host passes at the new head with no cloud build or full re-run.'
-    - 'A native session finds a small product defect the round exposes (a driver behaviour only visible on the host), fixes and tests it locally, and the item moves on with only the cloud delta review left.'
+    - A native round (attended or not) on the Windows machine sees one line fail because the case expected something the host shows to be wrong; the session changes the case with a comment saying why its intent still holds, re-runs it there, pushes, and the host passes at the new head with no cloud build or full re-run.
+    - A native session finds a small product defect the round exposes (a driver behaviour only visible on the host), fixes and tests it locally, and the item moves on with only the cloud delta review left.
     - 'The cloud reviewer reads the native delta, with its comments and doc strings explaining each non-obvious edit, judges that no check''s intent (for example relay-or-fail: nothing but the build''s relay answers the build) is violated and none is removed, and escalates a removed check to Jeff.'
   out_of_scope:
-    - 'Starting development on the native host (designing or building items there from the start).'
+    - Starting development on the native host (designing or building items there from the start).
     - 'Filling in purpose lines on checks already approved: check-purpose-lines, the retroactive fill-in; this rule is for edits going forward.'
   approach: 'A native session, attended or unattended, may act as the builder on the item''s branch, product code included: it edits, tests on the host, pushes, and records build pass (wf runs the gates) and validate/<host> at the new head. Its edits must not violate the intent of any check (the behavioural scope it protects, as relay-or-fail) nor remove one. The edit communicates through the code itself: comments and doc strings on any non-obvious edit, and a comment on a new test whose intent its function and variable names do not make obvious (for q3: why an on-link 169.254 address that nothing answers does not violate relay-or-fail, while case 1 still proves the normal HTTPS paths through the relay). A follow-up cloud delta review, independent, judges that the diff violates no check''s intent and removes none; a check simply removed is escalated to Jeff from the review.'
   alternatives:
@@ -21,7 +21,21 @@ work:
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
     branch: feat/loop-native-builder
-leases:
-  - step: design
+triggers:
+  - kind: security
+    why: a native machine gains the build step and push of feat/* branches; LOOP.md, wf and native settings are the loop's authority paths
     by: jeff
-    until: 2026-12-20T05:59:05Z
+    raised_at: 2026-12-20T04:12:59Z
+  - kind: surface
+    why: wf next/status offer build to a host; a new profile key native.checks.<host>; a new refusal for carried cases
+    by: jeff
+    raised_at: 2026-12-20T04:12:59Z
+  - kind: departure
+    why: 'What goes to Jeff rule 6 changes: an expectation change that keeps a check''s intent, commented, is the builder''s; LOOP.md''s ''the session fixes no product code'' goes'
+    by: jeff
+    raised_at: 2026-12-20T04:12:59Z
+marks:
+  - step: design
+    result: pass
+    by: jeff
+    when: 2026-12-20T04:12:59Z
