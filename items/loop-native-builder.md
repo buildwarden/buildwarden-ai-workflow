@@ -14,6 +14,7 @@ A native round that fails on something only the machine can see goes back to a c
 - 2026-12-20, design 4 and 5 apply to every builder, cloud ones included: "rules 4 and 5 apply to all builders as it also helps to record the initial intent of the cloud builder in what it put together initially" (every delta review judges that no check's intent is violated and none removed; every builder comments non-obvious edits and new tests whose names do not say their intent).
 - 2026-12-20, design part 3: "it is allowed to only re-run the cases affected by its update. If the change is to the test itself, then that's all it needs to run, but if a change was made to the application code, then validation should rerun the suite to ensure it's solid".
 - 2026-12-20, design parts 1 and 2: "yes, that sounds reasonable" (the host whose round failed is offered the build first, the cloud when it gives it back; native settings allow pushing feat/* branches only).
+- q1, 2026-12-20 (after three review fails on push-config redirects): "GitHub rules; script is a guard". native-run.sh's push form guards against mistakes, not a hostile session, which may run make and go and already holds write credentials; the limit is GitHub's rulesets (Jeff adds one on main as program/** has). f5 (remote.origin.receivepack and similar config can still redirect the push) is accepted for that reason.
 
 ## Decided without Jeff
 
