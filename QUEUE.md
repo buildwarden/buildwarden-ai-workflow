@@ -6,14 +6,15 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 | Item | Priority | State | Owed |
 |---|---|---|---|
+| loop-native-builder | 2 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | build-link-container | 3 | needs-host | validate/linux-any (host:linux-any, leased to host:linux-any/linux-amd64-tester1.attended-20261220T032821Z) |
-| build-link-hyperv | 3 | needs-host | validate/windows-hyperv (host:windows-hyperv) |
+| build-link-hyperv | 3 | needs-host | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261220T034616Z) |
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| m3-relay-host-mode | 5 | needs-jeff | design (cloud, waits for q1) |
+| m3-relay-host-mode | 5 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | m5-truststore-endpoints | 6 | idea |  |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
@@ -72,7 +73,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
-- m3-relay-host-mode: q1 (blocks design): M3 part 1 has two questions and one request. 1. On Linux, should the relay get a datagram socket (as the spec and harness already have) or a TAP (as the brief says)? This blocks the design. The brief has the Linux relay inherit a TAP (IFF_TAP, IFF_NO_PI), and the harness launch it with a TAP fd. But relay-release-forms FORM-28 and FORM-35 define --fd as a frame *socket*, one Ethernet frame per datagram. The pinned harness already hands a host-mode relay a SOCK_DGRAM socketpair as fd 3 in its Linux sandbox; that is how the Go relay's relay-host.toml runs today. Safe Rust can only read the socket: nix 0.32's recv/send take a RawFd, but reading a TAP fd needs unsafe or a new dependency. The Linux target, the parity pair, the check of --fd at start and whether any v1.md changes all depend on this answer. 2. How should the macOS harness get the documentation addresses its upstream servers bind? This does not block anything else. The relay refuses loopback and private upstreams (GUEST-46), so those servers have to bind documentation-range addresses (about 20 of them, such as 192.0.2.53 and 203.0.113.1). macOS has no namespaces, so the harness cannot create them itself. My recommendation is (a): root adds the aliases on lo0 once, as the macbook's provisioning, and the harness runs unprivileged and names any address that is missing. Option (b): the run is as root on the Mac (sudo), and the harness adds and removes the aliases itself, as the sandbox does on Linux. 3. Request (no options): the relay's work entry has no 'after: [buildwarden/buildwarden-specs]'. The harness change for macOS lands in specs first, so please add it in the item file.
+- loop-native-builder: design-review: the final design review, for security (a native machine gains the build step and push of feat/* branches; LOOP.md, wf and native settings are the loop's authority paths), surface (wf next/status offer build to a host; a new profile key native.checks.<host>; a new refusal for carried cases), departure (What goes to Jeff rule 6 changes: an expectation change that keeps a check's intent, commented, is the builder's; LOOP.md's 'the session fixes no product code' goes)
+- m3-relay-host-mode: design-review: the final design review, for seam (the conformance harness in buildwarden-specs gains a darwin start for an exec relay on a frames link (decision 12)), security (relay runs its own TCP/IP stack (smoltcp, new relay-core dependency) on build frames as a host process; GUEST-46 upstream refusals are the boundary), surface (new --fd, refusals, exit-1 cases, claim refusal, log lines, per-OS usage and a Windows message in docs/running.md; a darwin harness error), departure (decision 5 serves TCP on every port dispatched by port (GUEST-6) and DNS on 53/tcp, where the brief says TCP 80/443 and udp/53)
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -137,6 +139,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 ## Notes
 
+- the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
 - config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
 - the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
 - build-link-container: validate/linux-any: buildwarden/buildwarden-driver-container lists no native.unaffected.linux-any, so every change of its branch re-runs the host
