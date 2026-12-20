@@ -279,3 +279,7 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261220T034616Z
     when: 2026-12-20T19:22:10Z
     note: 'service NAT at f33ce3d: every line passes (exit 0); warden-dev at c199af6: 40/41 pass, the link-local line answered nothing, which f33ce3d''s q3 verdict passes (warden-dev rerun skipped at Jeff''s wish); NATs swapped and warden-dev restored as found; evidence/build-link-hyperv/windows-hyperv-f33ce3dacc0f.md'
+leases:
+  - step: publish
+    by: cloud/20261220T192104Z
+    until: 2026-12-20T21:22:55Z
