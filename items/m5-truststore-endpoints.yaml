@@ -77,6 +77,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: 70f2d2b341e09b3c5b38e90e795475528017294d
       buildwarden/buildwarden-specs: b5e12a1f5e78039afc4e78caa187ac5103b6e5bf
+  - id: f3
+    class: note
+    rule: 'Review: consolidation (completeness)'
+    where: buildwarden/buildwarden-relay:crates/relay-core/src/proxy/tests.rs:719
+    text: 'relay-guest-api v1.md now lists ''the truststore paths'' among what keeps answering after a ledger failure (the GUEST-46 paragraph, a line in the note). No case in the suite and no relay-core test checks it: after_a_ledger_reset_recordable_requests_get_503_and_the_rest_still_answers checks /heartbeat and /exit only. If the GET /ca.jks|/ca.p12 branch in reserved.rs moved behind the gates, nothing would fail. The trunk has the same gap for /ca.pem and /ca.crl, which this diff does not cause. Suggested: add GET /ca.jks (and /ca.pem) with the expected 200 to that test''s table.'
+    by: cloud/20261220T203414Z
+    found_at:
+      buildwarden/buildwarden-relay: 70f2d2b341e09b3c5b38e90e795475528017294d
+      buildwarden/buildwarden-specs: b5e12a1f5e78039afc4e78caa187ac5103b6e5bf
 marks:
   - step: design
     result: pass
