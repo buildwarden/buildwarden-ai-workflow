@@ -97,8 +97,10 @@ adopt the Rust relay in M6, and the frame stack is what the Hermit unikernel
   streamed body's earlier reply is "answered before the body ended". The
   trunk's client read it as early, a race a host-mode relay on loopback
   lost now and then (COLLIN-29 at validate/linux-kvm, 1b1c58c).
-- The suites' pins move to buildwarden-specs PR #19's head (0d4db46) as the
-  interim pin, relaxed; they move to its tag once it merges and is tagged.
+- The suites' pins move to buildwarden-specs PR #19's head (fff38b4, its
+  merge of #20's truststore cases) as the interim pin, relaxed, added to the
+  trunk's list of interim commits beside #18's and #20's; they move to its
+  tag once it merges and is tagged.
 
 ## Merge order
 
