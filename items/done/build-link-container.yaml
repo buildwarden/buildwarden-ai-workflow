@@ -375,6 +375,14 @@ marks:
     by: host:linux-any/linux-amd64-tester1.attended-20261220T032821Z
     when: 2026-12-20T04:36:43Z
     note: 'attended rerun after buildwarden#195''s trunk merge (980d78894b35): all 17 build-link lines pass at driver db739755f951 in each of docker rootless, podman rootless, docker rootful, podman rootful; rootful with a temporary ufw allow for 100.64.87.0/24, every engine with mirror.gcr.io for docker.io (Docker Hub limits), both removed after; evidence/build-link-container/linux-any-db739755f951.md'
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: 980d78894b35bf59faba29697fdf34141df15dc1
+      buildwarden/buildwarden-driver-container: db739755f951a6024eeb4fbc10664b03d2731abd
+    by: machine:windows-desktop/windows-desktop.20261220T045502Z
+    when: 2026-12-20T04:55:44Z
+    note: merged as buildwarden/buildwarden f7231a04c4ee779170cf354348151cbe16d21b6f, buildwarden/buildwarden-driver-container 6959845badf8c167374344e28885635c5e87a9a1
 leases:
   - step: publish
     by: cloud/20261220T042858Z
@@ -384,6 +392,3 @@ leases:
       buildwarden/buildwarden: 980d78894b35bf59faba29697fdf34141df15dc1
       buildwarden/buildwarden-driver-container: db739755f951a6024eeb4fbc10664b03d2731abd
     why: published
-  - step: merge
-    by: machine:windows-desktop/windows-desktop.20261220T045502Z
-    until: 2026-12-20T06:55:27Z
