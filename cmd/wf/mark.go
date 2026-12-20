@@ -53,8 +53,9 @@ func cmdMark(e *env, o *opts, words []string) error {
 		if err != nil {
 			return err
 		}
-		m := &marking{e: e, s: s, w: w, it: it, v: v, mark: item.Mark{Step: step,
-			Result: result, By: o.worker, When: e.now(), Note: o.note}, carries: o.carries}
+		m := &marking{e: e, s: s, w: w, it: it, v: v, carries: o.carries,
+			mark: item.Mark{Step: step, Result: result, By: o.worker, When: e.now(),
+				Note: o.note}}
 		if err := m.check(o.trigger); err != nil {
 			return fmt.Errorf("%s of %s is not marked: %w", step, name, err)
 		}
@@ -153,11 +154,8 @@ func (m *marking) check(triggers []string) error {
 		return err
 	}
 	switch host, isHost := item.HostOf(step); {
-	case isHost && !m.v.Passes[item.Build]:
-		return fmt.Errorf("build does not pass at the heads, so there is nothing to " +
-			"validate: wf release the step")
-	case isHost && len(m.carries) > 0:
-		return m.carried(host)
+	case isHost:
+		return m.validate(host)
 	case step == item.Build && pass:
 		return m.build()
 	case step == item.Review && pass != (blocking(m.it) == ""):
@@ -168,6 +166,19 @@ func (m *marking) check(triggers []string) error {
 		return fmt.Errorf("no fix finding is open: a review fails by filing one (wf find)")
 	}
 	return nil
+}
+
+// validate is a host's row: build passes at the heads, and the cases the
+// mark carries may be carried.
+func (m *marking) validate(host string) error {
+	if !m.v.Passes[item.Build] {
+		return fmt.Errorf("build does not pass at the heads, so there is nothing to " +
+			"validate: wf release the step")
+	}
+	if len(m.carries) == 0 {
+		return nil
+	}
+	return m.carried(host)
 }
 
 // carried checks the cases a host's mark carries from an earlier round
@@ -190,8 +201,8 @@ func (m *marking) carried(host string) error {
 			continue
 		}
 		if from == "" {
-			return fmt.Errorf("it carries %s, but the round it carries them from names "+
-				"no commit of %s: run the whole suite", cases, k.Repository)
+			return fmt.Errorf("it carries %s, but the round it carries them from "+
+				"names no commit of %s: run the whole suite", cases, k.Repository)
 		}
 		changed, err := m.w.OwnDelta(k, from, to)
 		if err != nil {

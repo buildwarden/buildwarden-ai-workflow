@@ -55,7 +55,9 @@ In this order:
    the build mark at the same head sends that host again.
 4. **The work itself**, held to the brief and the design: the code, its tests,
    and every document the repository's standards require in the same change
-   (reference, guide, pseudocode, examples). A `fix` item does what its
+   (reference, guide, pseudocode, examples). Comment each non-obvious edit,
+   each changed expectation (why the check's intent holds) and each new test
+   whose names do not say its intent (`LOOP.md`, "Build"). A `fix` item does what its
    problem line says and no more; a fix for a red trunk, what its title says.
    Fix the cause properly on either, with the tests the standards ask for:
    the `red_main` numbers in the item's file are what its filer guessed

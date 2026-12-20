@@ -103,7 +103,8 @@ func TestSettingsRules(t *testing.T) {
 		if strings.HasPrefix(r, "Bash(.scratch/*/tools") {
 			t.Errorf("allow rule %q admits a branch's scripts unchecked", r)
 		}
-		// The session pushes nothing itself: wf pushes the state branch.
+		// No rule lets the session type a push: wf pushes the state branch,
+		// and native-run.sh the item's branch, which it checks word for word.
 		if strings.HasPrefix(r, "Bash(git push") || strings.Contains(r, " push ") ||
 			strings.HasSuffix(r, " push)") {
 			t.Errorf("allow rule %q allows a push", r)
@@ -297,11 +298,12 @@ func TestRealHomeDenies(t *testing.T) {
 	}
 }
 
-// TestPushAndCloneRules: every push the session would run itself is denied,
-// so wf, which pushes the state branch, is the only route: a native session
-// pushes no branch and no tag (LOOP.md, "Never"). In a product clone it runs
-// only fetch and worktree, and no rule lets it run the wrapper or an
-// installer.
+// TestPushAndCloneRules: every push the session would type itself is denied,
+// so wf, which pushes the state branch, and native-run.sh, which pushes the
+// item's branch a session built and nothing else (TestNativeRunPush), are the
+// only routes: a native session pushes no trunk, no other branch and no tag
+// (LOOP.md, "Never"). In a product clone it runs only fetch and worktree, and
+// no rule lets it run the wrapper or an installer.
 func TestPushAndCloneRules(t *testing.T) {
 	allow, deny := settings(t)
 	for _, c := range []struct {
@@ -312,6 +314,8 @@ func TestPushAndCloneRules(t *testing.T) {
 		{"git push origin feat/x --force", false, true},
 		{"git push origin :feat/other", false, true},
 		{"git -C .scratch/o/r/x push origin feat/x:main", true, true},
+		{"git -C .scratch/o/r/x push origin feat/x", true, true},
+		{"native/native-run.sh -- git -C .scratch/o/r/x push origin feat/x", true, false},
 		{"git -C .dev/queue push origin queue", true, true},
 		{"git -C .dev/checkouts/o/r push origin refs/tags/v1:refs/tags/v1", false, true},
 		{"git -C .dev/checkouts/o/r push --force origin feat/x", false, true},

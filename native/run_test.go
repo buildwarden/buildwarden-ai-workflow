@@ -184,3 +184,45 @@ func TestNativeRunGo(t *testing.T) {
 		})
 	}
 }
+
+// TestNativeRunPush: the one push a native session makes is the item's
+// branch, git -C <wt> push origin feat/<item>, word for word. Every other
+// shape is refused before git runs, so a trunk, queue, a tag, a forced or
+// deleting refspec and any flag stay out of the session's reach.
+func TestNativeRunPush(t *testing.T) {
+	repo := newLoopCheckout(t)
+	launcher := script(t, "native-run.sh")
+	const i = ".scratch/w/r/i"
+	origin := t.TempDir()
+	git(t, origin, "init", "-q", "--bare")
+	git(t, filepath.Join(repo, ".dev", "checkouts", "w", "r"), "remote", "add", "origin", origin)
+	wt := filepath.Join(repo, i)
+	git(t, wt, "switch", "-q", "-c", "feat/i")
+	push := func(words ...string) []string {
+		return append([]string{"--", "git", "-C"}, words...)
+	}
+	for name, args := range map[string][]string{
+		"a trunk":               push(i, "push", "origin", "main"),
+		"another feat branch":   push(i, "push", "origin", "feat/x"),
+		"forced by a flag":      push(i, "push", "--force", "origin", "feat/i"),
+		"forced by a refspec":   push(i, "push", "origin", "+feat/i"),
+		"onto a trunk":          push(i, "push", "origin", "feat/i:main"),
+		"a remote branch gone":  push(i, "push", "origin", ":feat/i"),
+		"two refspecs":          push(i, "push", "origin", "feat/i", "main"),
+		"a flag after":          push(i, "push", "origin", "feat/i", "--tags"),
+		"another remote":        push(i, "push", "upstream", "feat/i"),
+		"not a push":            push(i, "fetch", "origin", "feat/i"),
+		"not a worktree path":   push("..", "push", "origin", "feat/i"),
+		"another repository":    push(".scratch/w/r/j", "push", "origin", "feat/j"),
+		"with an assignment":    append([]string{"WARDEN_A=1"}, push(i, "push", "origin", "feat/i")...),
+		"from the loop's clone": push(".dev/checkouts/w/r", "push", "origin", "feat/i"),
+	} {
+		t.Run(name, func(t *testing.T) { refused(t, repo, launcher, "accepted:", args...) })
+	}
+	if out, stderr, code := run(t, repo, launcher, push(i, "push", "origin", "feat/i")...); code != 0 {
+		t.Fatalf("the item's branch: exit %d, %s%s", code, out, stderr)
+	}
+	if got, want := git(t, origin, "rev-parse", "feat/i"), git(t, wt, "rev-parse", "HEAD"); got != want {
+		t.Fatalf("origin's feat/i is %s, the worktree's head %s", got, want)
+	}
+}

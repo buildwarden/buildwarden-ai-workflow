@@ -64,10 +64,17 @@ standards are what you judge.
    - *completeness*: every use case of the brief and every decision of the
      design is built and has a test that would fail without it. Name each
      one that is missing.
-4. **Security**, wherever the diff touches a path under the profile's
+4. **The checks**, on every pass, whoever built (a native session too): for
+   each test, native case or assertion the diff changes, name what it
+   protects (its comment, its name, the design) and judge that the change
+   keeps that intent. A check removed, or one loosened with no comment saying
+   why its intent holds, is a `fix` whose fix is the question to Jeff. A
+   non-obvious edit, or a new test whose names do not say its intent, with
+   no comment saying why, is a `fix` (`LOOP.md`, "Build").
+5. **Security**, wherever the diff touches a path under the profile's
    `triggers.security`: an unsafe default, trust, fallback or input handling
    is a finding even where the trunk has the same.
-5. **The process test**, below, when it applies.
+6. **The process test**, below, when it applies.
 
 Whether the loop was followed (leases, marks, pushes) is `wf`'s to check and
 is no finding.

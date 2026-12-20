@@ -1,6 +1,7 @@
 #!/bin/sh
 # native-run.sh: the one route by which an unattended native session runs a
-# branch's own script or sets a WARDEN_* variable (the native skill).
+# branch's own script or sets a WARDEN_* variable, and by which any native
+# session pushes the branch it built (the native skill).
 #
 #   native/native-run.sh [WARDEN_X=value ...] -- <command> [args]
 #
@@ -10,7 +11,13 @@
 #   - <wt>/tools/<path>, with or without assignments: a tracked file of the
 #     worktree, outside its tools/workflow/;
 #   - with at least one assignment, also <wt>/dist/warden*, go test ... and
-#     go -C <wt> test ...
+#     go -C <wt> test ...;
+#   - with none, git -C <wt> push origin feat/<item>, exactly: the item's
+#     branch to the same name, never forced. settings.native.json denies every
+#     git push the session would type itself, because no allow rule can take
+#     "push origin feat/x" without "feat/x:main", "--force" or ":feat/x" too;
+#     here a trunk, queue, a tag, a forced or deleting refspec and any other
+#     flag are refused, since the one word after origin must be feat/<item>.
 #
 # Why it exists: settings.native.json allows native/*, so this script needs
 # no allow rule of its own. The Claude Code matcher does not match an allow
@@ -24,7 +31,7 @@
 # Every refusal is one line on stderr and exit 2, before anything runs;
 # otherwise the command is exec'd, so its output and exit status are its own.
 
-shapes='accepted: [WARDEN_X=value ...] -- <wt>/tools/<path> [args]; WARDEN_X=value ... -- <wt>/dist/warden*|go test ...|go -C <wt> test ...; <wt> is .scratch/<owner>/<name>/<item>'
+shapes='accepted: [WARDEN_X=value ...] -- <wt>/tools/<path> [args]; WARDEN_X=value ... -- <wt>/dist/warden*|go test ...|go -C <wt> test ...; -- git -C <wt> push origin feat/<item>; <wt> is .scratch/<owner>/<name>/<item>'
 
 refuse() {
 	echo "native-run.sh: $1; $shapes" >&2
@@ -81,6 +88,8 @@ cmd=
 w2=
 w3=
 w4=
+w5=
+w6=
 i=0
 for a in "$@"; do
 	if [ -n "$dashdash" ]; then
@@ -90,6 +99,8 @@ for a in "$@"; do
 		2) w2=$a ;;
 		3) w3=$a ;;
 		4) w4=$a ;;
+		5) w5=$a ;;
+		6) w6=$a ;;
 		esac
 		continue
 	fi
@@ -136,6 +147,21 @@ case $cmd in
 	worktree "$name"
 	# Literal, so an untracked "x*" does not match a tracked x.sh as a glob.
 	git -C "$wt" --literal-pathspecs ls-files --error-unmatch -- "tools/$path" >/dev/null 2>&1 || refuse "tools/$path is not tracked in $wt"
+	;;
+git)
+	# The push of the branch the session built: six words, no more, so no
+	# flag (--force, --delete, --tags, -o) and no second refspec gets in.
+	[ "$nassign" -eq 0 ] || refuse "git push takes no assignment"
+	if [ "$i" -ne 6 ] || [ "$w2" != -C ] || [ "$w4" != push ] || [ "$w5" != origin ]; then
+		refuse "git is accepted only as git -C <wt> push origin feat/<item>"
+	fi
+	case $w3 in
+	.scratch/*) worktree "${w3#.scratch/}" ;;
+	*) refuse "git -C $w3: not <wt>" ;;
+	esac
+	# Whole-word equality: "+feat/i", "feat/i:main" and ":feat/i" are not it.
+	[ "$w6" = "feat/$item" ] || refuse "$w6 is not feat/$item, the item's branch"
+	git -C "$wt" show-ref --verify --quiet "refs/heads/$w6" || refuse "$wt has no branch $w6"
 	;;
 *)
 	[ "$nassign" -gt 0 ] || refuse "$cmd needs no launcher without a WARDEN_* assignment"
