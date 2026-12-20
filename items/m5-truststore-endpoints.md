@@ -37,6 +37,11 @@ componentization program's S2 phase is folded in here (2026-12-03).
   change in M5; no native host.
 - 2026-12-20: no wait on `m3-relay-host-mode`: it is separate from host mode, so it
   may start now and merge the trunk in once host mode ships.
+- 2026-12-20 (design): PKCS12 under `changeit` with an HMAC-SHA256 MAC, salted from
+  the certificate; JKS identical to INIT-27's.
+- 2026-12-20 (design): reserve no names. The method tells the truststores from
+  artifacts (uploads are `POST`, the formats `GET`), so `ca.jks` and `ca.p12` stay
+  valid artifact names; the existing fixed paths are left as they are.
 
 ## From the old loop's observations (2026-12-09)
 

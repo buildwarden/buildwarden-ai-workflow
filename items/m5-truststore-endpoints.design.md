@@ -28,7 +28,7 @@
    (RFC 7292) holding one unencrypted `certBag`, the X.509 certificate, with
    `friendlyName` `warden` and Oracle's trusted-key-usage attribute
    (`2.16.840.1.113894.746875.1.1` = `anyExtendedKeyUsage`), so that `keytool`
-   and the JDK see a trusted-certificate entry, not a bare certificate. (asked)
+   and the JDK see a trusted-certificate entry, not a bare certificate.
    It carries a MAC under the password `changeit`: HMAC-SHA256, with the key
    derived by RFC 7292 Appendix B, 10000 iterations and a salt taken from the
    certificate (the first 20 bytes of the SHA-256 of its DER), so the bytes
@@ -36,10 +36,14 @@
    1.1 and later, and .NET.
 6. **Not recorded.** GUEST-50 extends from `/ca.pem` and `/ca.crl` to every
    `/ca.<format>`: they are the relay's own trust material.
-7. **Reserved names.** GUEST-30 and GUEST-31 list `/ca.jks` and `/ca.p12`
-   with the other fixed paths: `GET` is required, and a `POST` to either is
-   not an upload. Only the names served are reserved, not the whole `ca.*`
-   pattern. (asked)
+7. **No name is reserved: the method tells them apart.** Artifacts are only
+   uploaded (`POST`), and a `GET` to a path that is not fixed is a `404`
+   (GUEST-32), so `GET /ca.<format>` takes nothing from uploads. The new paths
+   are served for `GET` alone; a `POST` to `/ca.jks` or `/ca.p12` is an
+   upload like any other name. GUEST-30's list of names that cannot be
+   artifacts does not grow, and GUEST-32 says a `GET` to a served
+   `/ca.<format>` is that path's request. The existing fixed paths keep their
+   reservation; this item does not change them. (Jeff, 2026-12-20)
 8. **`artifacts` only.** The control plane (GUEST-37) is unchanged. A
    `/ca.jks` on it is a `404` under GUEST-40.
 9. **Versioning.** The "Versioning" paragraph stops promising that the
@@ -60,7 +64,7 @@
 **buildwarden-specs** (merges first). `relay-guest-api/v1.md`:
 - the `artifacts` table gains the two rows;
 - GUEST-57 (the family), GUEST-58 (JKS) and GUEST-59 (PKCS12) are added;
-- GUEST-30, GUEST-31 and GUEST-50 name the new paths;
+- GUEST-31, GUEST-32 and GUEST-50 name the new paths, `GET` only; GUEST-30's list is unchanged;
 - the Versioning paragraph changes as Decision 9 says;
 - `CHANGELOG.md` gets an entry.
 
@@ -69,7 +73,7 @@ The suite gains cases in `artifacts.go`:
 - each parses to exactly the claim reply's `ca_cert`, under alias `warden`;
 - two `GET`s give the same bytes;
 - the ledger holds no record of either;
-- a `POST` to either is not stored as an artifact.
+- a `POST` to either is stored as an artifact of that name, and the `GET` still answers the keystore.
 
 Parsing a keystore in the suite is the builder's choice: a small reader in
 the suite, or a Go library that reads trusted-certificate entries and
@@ -80,8 +84,8 @@ trunk in once `m3-relay-host-mode` ships):
 - a `truststore` module in relay-core: `jks(cert_der, not_before_ms) -> Vec<u8>`
   and `pkcs12(cert_der) -> Vec<u8>`;
 - the claim builds both beside `ca_pem`;
-- `reserved.rs`'s `FIXED` gains the two `GET` paths, served like `/ca.pem`,
-  unrecorded;
+- `reserved.rs` serves `GET /ca.jks` and `GET /ca.p12` like `/ca.pem`,
+  unrecorded, and leaves a `POST` to them to the artifact path;
 - the pin of buildwarden-specs moves to the new release, and the relay
   passes the guest suite against it.
 
@@ -93,8 +97,8 @@ From inside a build:
 - `GET http://artifacts/ca.p12`: `200`, `application/x-pkcs12`, the PKCS12
   of Decision 5.
 
-Both are also served by interception on port 443. An artifact can no longer
-be uploaded under the name `ca.jks` or `ca.p12`. Nothing else changes: no
+Both are also served by interception on port 443. Uploads are unchanged: an
+artifact may still be named `ca.jks` or `ca.p12`. Nothing else changes: no
 flag, configuration, exit code or log line.
 
 ## Defaults and fallbacks
