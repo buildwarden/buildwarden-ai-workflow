@@ -177,7 +177,10 @@ marks:
     by: cloud/20261220T153751Z
     when: 2026-12-20T15:39:03Z
     note: 'empty delta from a8bac5d: fix f6 (LOOP.md still presents native-run.sh as the limit; q1 says guard, GitHub rules the limit)'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: 1be78be287f6a723d62c7cb90579c39f0e637eff
     by: cloud/20261220T185712Z
-    until: 2026-12-20T20:57:27Z
+    when: 2026-12-20T18:59:52Z
+    note: 'f6 fixed at 1be78be: LOOP.md and native-run.sh call the push form a guard; GitHub rulesets are the limit; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
