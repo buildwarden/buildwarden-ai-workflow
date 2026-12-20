@@ -36,18 +36,22 @@ triggers:
     why: the conformance harness in buildwarden-specs gains a darwin start for an exec relay on a frames link (decision 12)
     by: cloud/20261220T041812Z
     raised_at: 2026-12-20T04:20:28Z
+    reviewed_at: 2026-12-20T04:27:42Z
   - kind: security
     why: relay runs its own TCP/IP stack (smoltcp, new relay-core dependency) on build frames as a host process; GUEST-46 upstream refusals are the boundary
     by: cloud/20261220T041812Z
     raised_at: 2026-12-20T04:20:28Z
+    reviewed_at: 2026-12-20T04:27:42Z
   - kind: surface
     why: new --fd, refusals, exit-1 cases, claim refusal, log lines, per-OS usage and a Windows message in docs/running.md; a darwin harness error
     by: cloud/20261220T041812Z
     raised_at: 2026-12-20T04:20:28Z
+    reviewed_at: 2026-12-20T04:27:42Z
   - kind: departure
     why: decision 5 serves TCP on every port dispatched by port (GUEST-6) and DNS on 53/tcp, where the brief says TCP 80/443 and udp/53
     by: cloud/20261220T041812Z
     raised_at: 2026-12-20T04:20:28Z
+    reviewed_at: 2026-12-20T04:27:42Z
 questions:
   - id: q1
     text: |-
@@ -73,3 +77,8 @@ marks:
     by: cloud/20261220T041812Z
     when: 2026-12-20T04:20:28Z
     note: design complete; q1 folded in
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-20T04:27:42Z
+    note: Jeff approved the design in the thread, 2026-12-19 (DNS on 53/tcp and udp confirmed)
