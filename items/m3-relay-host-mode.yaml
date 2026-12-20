@@ -228,3 +228,7 @@ marks:
     by: cloud/20261220T203953Z
     when: 2026-12-20T20:48:29Z
     note: 'delta pass: collector-client race fix, no findings'
+leases:
+  - step: validate/linux-kvm
+    by: host:linux-kvm/linux-amd64-tester1.attended-20261220T204901Z
+    until: 2026-12-21T16:49:05Z
