@@ -47,6 +47,14 @@ findings:
     by: cloud/20261220T042858Z
     found_at:
       buildwarden/buildwarden-ai-workflow: db4f258f820c7c4f92ebea103fdb1dd1de00df0b
+  - id: f2
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-ai-workflow:internal/derive/derive.go:491
+    text: When two hosts failed at the heads, builder() offers the build to the one that failed last. Design decision 1 names one host's fail only; the tie-break is reasonable and in DESIGN.md, but the note's 'Decided without Jeff' has no line for it.
+    by: cloud/20261220T042858Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: db4f258f820c7c4f92ebea103fdb1dd1de00df0b
 marks:
   - step: design
     result: pass
