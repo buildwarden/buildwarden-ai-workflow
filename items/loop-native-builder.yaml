@@ -58,6 +58,8 @@ questions:
     blocks: all
     by: wf
     asked_at: 2026-12-20T19:03:41Z
+    answer: 'I add a queue ruleset: a ruleset on refs/heads/queue with only restrict deletions and block force pushes (no PR, no checks, since wf pushes fast-forward commits); LOOP.md''s text stays; one more delta review'
+    answered_at: 2026-12-20T19:19:57Z
 findings:
   - id: f1
     class: fix
