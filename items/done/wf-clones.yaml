@@ -70,12 +70,16 @@ marks:
     by: cloud/20261219T232550Z
     when: 2026-12-19T23:32:25Z
     note: 'delta pass from 92508063 at 861871b1: f1 fixed (native attended Set up skips wf clones); no new findings'
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: 861871b1ab5eee894660144929f5d7530a20da16
+    by: cloud/20261220T000049Z
+    when: 2026-12-20T00:01:12Z
+    note: merged as buildwarden/buildwarden-ai-workflow 8568dbe75cba1ba0299fe212c510b4e96ab1637b
 leases:
   - step: publish
     by: cloud/20261219T232550Z
     until: 2026-12-20T01:33:57Z
     released: 2026-12-19T23:34:21Z
     why: run ended
-  - step: merge
-    by: cloud/20261220T000049Z
-    until: 2026-12-20T02:01:09Z
