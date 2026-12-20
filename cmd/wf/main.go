@@ -46,7 +46,7 @@ func (e *env) flush() {
 type opts struct {
 	worker, why, note, text, class, rule, where, title, kind, problem string
 	resumes, blocks, at, machine, session, m, o, redmain              string
-	option, trigger, repository, host, after                          list
+	option, trigger, repository, host, after, carries                 list
 	priority, top                                                     int
 	all, fixed, accepted, stale, clones, prepare, check, settings     bool
 }
@@ -65,7 +65,8 @@ func (o *opts) register(fs *flag.FlagSet, names string) {
 		"blocks": &o.blocks, "at": &o.at, "machine": &o.machine, "session": &o.session,
 		"m": &o.m, "o": &o.o, "redmain": &o.redmain}
 	lists := map[string]*list{"option": &o.option, "trigger": &o.trigger,
-		"repository": &o.repository, "host": &o.host, "after": &o.after}
+		"repository": &o.repository, "host": &o.host, "after": &o.after,
+		"carries": &o.carries}
 	ints := map[string]*int{"priority": &o.priority, "top": &o.top}
 	bools := map[string]*bool{"all": &o.all, "fixed": &o.fixed, "accepted": &o.accepted,
 		"stale": &o.stale, "clones": &o.clones, "prepare": &o.prepare, "check": &o.check,
@@ -101,8 +102,8 @@ var commands = []command{
 	{"release", "ITEM STEP -worker W -why T | -session S -why T | " +
 		"-stale -machine M -session S", "worker why session stale machine", -2,
 		cmdRelease},
-	{"mark", "ITEM STEP pass|fail -worker W [-note T] [-trigger KIND=WHY]...",
-		"worker note trigger", 3, cmdMark},
+	{"mark", "ITEM STEP pass|fail -worker W [-note T] [-trigger KIND=WHY]... " +
+		"[-carries CASE]...", "worker note trigger carries", 3, cmdMark},
 	{"merge", "ITEM -worker W", "worker", 1, cmdMerge},
 	{"ask", "ITEM -blocks STEP|all -text T [-option T]... -worker W",
 		"blocks text option worker", 1, cmdAsk},

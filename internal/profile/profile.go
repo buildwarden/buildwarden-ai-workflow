@@ -1,5 +1,6 @@
 // Package profile reads a product repository's loop profile: its gates, its
-// native commands, the paths that cannot reach each host and the paths
+// native commands, the paths that cannot reach each host, the paths of each
+// host's own checks, and the paths
 // whose change requires Jeff's final design review (DESIGN.md,
 // "Configuration"). A key the file leaves out is none: its field is the zero
 // value, never a default taken from another repository.
@@ -53,6 +54,11 @@ type Native struct {
 	// Unaffected lists, for a host, the paths that cannot reach it. A host
 	// with no entry is reached by every change.
 	Unaffected map[string][]string `yaml:"unaffected"`
+	// Checks lists, for a host, the paths of its validation program and the
+	// program's tests: a round after a change only under them may re-run
+	// just the cases the change reaches. A host with no entry re-runs the
+	// whole suite after any change.
+	Checks map[string][]string `yaml:"checks"`
 }
 
 // Triggers lists, for each kind, the paths whose change requires Jeff's
@@ -121,6 +127,9 @@ func (p *Profile) check() error {
 	for host, ps := range p.Native.Unaffected {
 		paths["native.unaffected."+host] = ps
 	}
+	for host, ps := range p.Native.Checks {
+		paths["native.checks."+host] = ps
+	}
 	for key, ps := range paths {
 		for _, e := range ps {
 			if e == "" || strings.HasPrefix(e, "/") {
@@ -166,6 +175,19 @@ func (p *Profile) Reaches(host string, changed []string) (reached []string, mapp
 		}
 	}
 	return reached, mapped
+}
+
+// Outside returns the changed paths outside the host's native.checks: those
+// that make a round of the host re-run its whole suite. mapped is false when
+// the profile has no entry for the host; every change is then outside it.
+func (p *Profile) Outside(host string, changed []string) (outside []string, mapped bool) {
+	checks, mapped := p.Native.Checks[host]
+	for _, c := range changed {
+		if !Match(checks, c) {
+			outside = append(outside, c)
+		}
+	}
+	return outside, mapped
 }
 
 // Triggered returns, for each trigger kind whose paths the change touches,

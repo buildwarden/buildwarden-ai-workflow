@@ -240,6 +240,8 @@ native:
   check: {qemu-any: [[qemu-system-aarch64, --version]]}                   # at install
   unaffected:                 # per host, the paths that cannot reach it
     qemu-any: [driver/hyperv/, docs/]
+  checks:                     # per host, its validation program and that program's tests
+    windows-hyperv: [tools/native/hyperv/]
 triggers:                     # the paths whose change requires Jeff's final design review
   seam: [specs/, docs/book/src/concepts/seams.md]
   security: [relay/, .github/workflows/]

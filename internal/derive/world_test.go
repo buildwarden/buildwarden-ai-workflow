@@ -419,6 +419,23 @@ func (s *scenario) claim(step, by string) {
 		Until: s.tick().Add(2 * time.Hour)})
 }
 
+// holds reports whether the worker claimed the step and has not released it.
+func (s *scenario) holds(step, by string) bool {
+	return slices.ContainsFunc(s.it.Leases, func(l item.Lease) bool {
+		return l.Step == step && l.By == by && l.Released == nil
+	})
+}
+
+// giveBack is wf claim and wf release: the worker took the step and gave it
+// back without a mark.
+func (s *scenario) giveBack(step, by, why string) {
+	s.t.Helper()
+	s.owes(step, by)
+	released := s.tick()
+	s.it.Leases = append(s.it.Leases, item.Lease{Step: step, By: by,
+		Until: released.Add(time.Hour), Released: &released, Why: why})
+}
+
 // mark is wf mark, and wf merge for the merge step. The step must be one the
 // derivation owes and lets start: a replay that marked anything else would
 // not be a replay of this loop. It records the heads, and does wf mark's
@@ -449,8 +466,10 @@ func (s *scenario) reviewFails(where, text string) string {
 	return id
 }
 
-// owes fails the test unless the step is owed to the worker's kind and can
-// start, and returns the view it was owed in.
+// owes fails the test unless the step is owed to the worker's kind, or
+// leased to the worker as wf mark requires, and can start, and returns the
+// view it was owed in. A host that claimed the build its fail reopened and
+// pushed its fix still holds it, though the build is the cloud's by then.
 func (s *scenario) owes(step, by string) *derive.View {
 	s.t.Helper()
 	v := s.view()
@@ -460,7 +479,7 @@ func (s *scenario) owes(step, by string) *derive.View {
 		s.t.Fatalf("%s is marked, and is not owed: owed [%s], %s", step, owedLine(v), v.State)
 	case v.Owed[i].Blocked != "":
 		s.t.Fatalf("%s is marked while it waits for %s", step, v.Owed[i].Blocked)
-	case v.Owed[i].Who != item.Kind(by):
+	case v.Owed[i].Who != item.Kind(by) && !s.holds(step, by):
 		s.t.Fatalf("%s is marked by %s, and is owed to %s", step, by, v.Owed[i].Who)
 	}
 	return v

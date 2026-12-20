@@ -18,15 +18,17 @@ import (
 
 // marking is one wf mark: the item, its view and the mark being made. over
 // is set when the mark is the first build pass of a fix for a red trunk that
-// came out over its limit: what was measured.
+// came out over its limit: what was measured. carries is the cases a host's
+// mark takes from the session's earlier round instead of running them again.
 type marking struct {
-	e    *env
-	s    *store.State
-	w    *world
-	it   *item.Item
-	v    *derive.View
-	mark item.Mark
-	over string
+	e       *env
+	s       *store.State
+	w       *world
+	it      *item.Item
+	v       *derive.View
+	mark    item.Mark
+	over    string
+	carries []string
 }
 
 // errOver ends a mark that is not made because the fix is over its limit.
@@ -52,7 +54,7 @@ func cmdMark(e *env, o *opts, words []string) error {
 			return err
 		}
 		m := &marking{e: e, s: s, w: w, it: it, v: v, mark: item.Mark{Step: step,
-			Result: result, By: o.worker, When: e.now(), Note: o.note}}
+			Result: result, By: o.worker, When: e.now(), Note: o.note}, carries: o.carries}
 		if err := m.check(o.trigger); err != nil {
 			return fmt.Errorf("%s of %s is not marked: %w", step, name, err)
 		}
@@ -121,6 +123,9 @@ func markable(name, step, result string, o *opts) error {
 	case (result == item.Fail || isHost) && o.note == "":
 		return fmt.Errorf("a fail says what failed, and a host's mark names its " +
 			"evidence: add -note")
+	case len(o.carries) > 0 && !isHost:
+		return fmt.Errorf("-carries goes with a validate step: it names the cases a " +
+			"host's round takes from the session's round at an earlier head")
 	case len(o.trigger) > 0 && (step != item.Design || result != item.Pass):
 		return fmt.Errorf("-trigger goes with design pass: later, wf mark build " +
 			"raises a trigger from the changed paths, and a departure is a question " +
@@ -147,10 +152,12 @@ func (m *marking) check(triggers []string) error {
 	if err := m.atHeads(); err != nil {
 		return err
 	}
-	switch _, isHost := item.HostOf(step); {
+	switch host, isHost := item.HostOf(step); {
 	case isHost && !m.v.Passes[item.Build]:
 		return fmt.Errorf("build does not pass at the heads, so there is nothing to " +
 			"validate: wf release the step")
+	case isHost && len(m.carries) > 0:
+		return m.carried(host)
 	case step == item.Build && pass:
 		return m.build()
 	case step == item.Review && pass != (blocking(m.it) == ""):
@@ -160,6 +167,57 @@ func (m *marking) check(triggers []string) error {
 		}
 		return fmt.Errorf("no fix finding is open: a review fails by filing one (wf find)")
 	}
+	return nil
+}
+
+// carried checks the cases a host's mark carries from an earlier round
+// instead of running them again (LOOP.md, "Native validation"). The round is
+// the step's latest mark, and was this worker's, in this session; and in
+// every entry the branch itself changed since only paths under the profile's
+// native.checks.<host>, the host's validation program and its tests. Any
+// other change, application code included, re-runs the whole suite. The
+// mark's note then names the carried cases and the round they come from.
+func (m *marking) carried(host string) error {
+	cases, step := strings.Join(m.carries, ", "), m.mark.Step
+	prev := m.it.Last(step)
+	if prev == nil || prev.By != m.mark.By {
+		return fmt.Errorf("it carries %s, but %s has no earlier round by %s: run the "+
+			"whole suite", cases, step, m.mark.By)
+	}
+	for _, k := range m.it.Work {
+		from, to := prev.At[k.Repository], m.mark.At[k.Repository]
+		if from == to {
+			continue
+		}
+		if from == "" {
+			return fmt.Errorf("it carries %s, but the round it carries them from names "+
+				"no commit of %s: run the whole suite", cases, k.Repository)
+		}
+		changed, err := m.w.OwnDelta(k, from, to)
+		if err != nil {
+			return err
+		}
+		p, err := m.w.profile(k)
+		if err != nil {
+			return err
+		}
+		outside, mapped := changed, false
+		if p != nil {
+			outside, mapped = p.Outside(host, changed)
+		}
+		switch {
+		case len(outside) == 0:
+		case !mapped:
+			return fmt.Errorf("it carries %s, but the profile of %s lists no "+
+				"native.checks.%s, so every change re-runs the whole suite", cases,
+				k.Repository, host)
+		default:
+			return fmt.Errorf("it carries %s, but the branch changed %s, outside "+
+				"native.checks.%s: run the whole suite", cases, outside[0], host)
+		}
+	}
+	m.mark.Note += fmt.Sprintf("; carries %s from its round at %s", cases,
+		headsLine(prev.At))
 	return nil
 }
 

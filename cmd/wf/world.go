@@ -139,6 +139,16 @@ func (w *world) defaults(it *item.Item) []string {
 		if note := unlisted(k, p); note != "" && !slices.Contains(out, note) {
 			out = append(out, note)
 		}
+		for _, host := range it.Hosts {
+			if p == nil {
+				break // unlisted said so: no profile, no native.checks
+			}
+			if _, mapped := p.Native.Checks[host]; !mapped {
+				out = append(out, fmt.Sprintf("validate/%s: the profile of %s at %s lists "+
+					"no native.checks.%s, so a round after any change of the branch "+
+					"re-runs the whole suite", host, k.Repository, k.Trunk, host))
+			}
+		}
 	}
 	return out
 }

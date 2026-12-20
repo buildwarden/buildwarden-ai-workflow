@@ -137,12 +137,13 @@ func TestCorners(t *testing.T) {
 				it.Ask(item.Question{Blocks: item.Review, Text: "Keep the flag?", By: "cloud/s",
 					AskedAt: when, Answer: "keep it", AnsweredAt: &when})
 			}, derive.Working, "build", "the answer to q1 is not applied", ""},
-		// The fail is not the code's: build passes again at the same head, and
-		// that sends the host again. Nothing else repeats.
+		// The build a host's fail reopens is that host's first.
 		{"a host failed at the head", func(it *item.Item, _ *fake) {
 			it.AddMark(item.Mark{Step: vQemu, Result: item.Fail, By: macQemu, When: when,
 				At: item.Heads{product: "h1"}})
-		}, derive.Working, "build", "validate/qemu-any does not pass: it failed at the head", ""},
+		}, derive.NeedsHost, "build", "validate/qemu-any does not pass: it failed at the head", ""},
+		// The fail is not the code's: build passes again at the same head, and
+		// that sends the host again. Nothing else repeats.
 		{"a host failed at the head and build passed again there", func(it *item.Item, _ *fake) {
 			for _, m := range []item.Mark{{Step: vQemu, Result: item.Fail, By: macQemu},
 				{Step: item.Build, Result: item.Pass, By: "cloud/s"}} {
@@ -391,4 +392,63 @@ type counting struct {
 func (c *counting) OwnDelta(k item.Work, from, to string) ([]string, error) {
 	c.deltas++
 	return c.World.OwnDelta(k, from, to)
+}
+
+// TestTheHostThatFailedBuildsFirst: a host's fail at the heads owes the build
+// to that host, the one that failed last when two did, so that the session
+// with the machine's data fixes it in place. Any other reason for the build,
+// or the host giving the build back after its fail, leaves it the cloud's.
+func TestTheHostThatFailedBuildsFirst(t *testing.T) {
+	later := when.Add(time.Hour)
+	fail := func(it *item.Item, step, by string, at time.Time) {
+		it.AddMark(item.Mark{Step: step, Result: item.Fail, By: by, When: at,
+			At: item.Heads{product: "h1"}, Note: "a case failed"})
+	}
+	gaveBack := func(it *item.Item, by string, at time.Time) {
+		it.Leases = append(it.Leases, item.Lease{Step: item.Build, By: by,
+			Until: at.Add(time.Hour), Released: &at, Why: "not a host fix"})
+	}
+	for _, c := range []struct {
+		name, who string
+		change    func(*item.Item)
+	}{
+		{"a host failed", "host:" + qemu, func(it *item.Item) {
+			fail(it, vQemu, macQemu, when)
+		}},
+		{"two hosts failed", "host:" + vz, func(it *item.Item) {
+			it.Hosts = append(it.Hosts, vz)
+			it.AddMark(item.Mark{Step: vVz, Result: item.Pass, By: macVz, When: when,
+				At: item.Heads{product: "h1"}})
+			fail(it, vQemu, macQemu, when)
+			fail(it, vVz, macVz, later)
+		}},
+		{"a fix finding is open too", derive.Cloud, func(it *item.Item) {
+			fail(it, vQemu, macQemu, when)
+			it.AddFinding(item.Finding{Class: item.Fix, Rule: "r", Where: product + ":a.go",
+				Text: "t", By: reviewer, FoundAt: item.Heads{product: "h1"}})
+		}},
+		{"the host gave the build back", derive.Cloud, func(it *item.Item) {
+			fail(it, vQemu, macQemu, when)
+			gaveBack(it, macQemu, later)
+		}},
+		{"another host gave a build back", "host:" + qemu, func(it *item.Item) {
+			fail(it, vQemu, macQemu, when)
+			gaveBack(it, macVz, later)
+		}},
+		{"the host gave back an earlier build", "host:" + qemu, func(it *item.Item) {
+			gaveBack(it, macQemu, when)
+			fail(it, vQemu, macQemu, later)
+		}},
+		{"a cloud worker gave the build back", "host:" + qemu, func(it *item.Item) {
+			fail(it, vQemu, macQemu, when)
+			gaveBack(it, builder, later)
+		}},
+	} {
+		it, f := passed()
+		c.change(it)
+		v := derivePure(t, it, f)
+		if len(v.Owed) == 0 || v.Owed[0].Name != item.Build || v.Owed[0].Who != c.who {
+			t.Errorf("%s: owed %+v, want build to %s", c.name, v.Owed, c.who)
+		}
+	}
 }

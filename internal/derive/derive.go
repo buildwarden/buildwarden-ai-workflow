@@ -488,6 +488,37 @@ func (d *deriving) buildWhy() []string {
 	return why
 }
 
+// builder is who the owed build is offered to, given how many reasons it is
+// owed for (rule 2.4). It is the host whose validate fail at the heads is
+// every reason, the one that failed last when two did: the machine's session
+// has the hands-on data to fix it in place. It is the cloud for any other
+// reason, and once a worker of that host gave the build back after the fail.
+func (d *deriving) builder(reasons int) string {
+	var last *item.Mark
+	fails := 0
+	for _, host := range d.it.Hosts {
+		step := item.ValidateStep(host)
+		if !d.fails[step] {
+			continue
+		}
+		fails++
+		if m := d.it.Last(step); last == nil || m.When.After(last.When) {
+			last = m
+		}
+	}
+	if fails == 0 || fails != reasons {
+		return Cloud
+	}
+	host, _ := item.HostOf(last.Step)
+	for _, l := range d.it.Leases {
+		if l.Step == item.Build && l.Released != nil && item.Kind(l.By) == "host:"+host &&
+			!l.Released.Before(last.When) {
+			return Cloud
+		}
+	}
+	return "host:" + host
+}
+
 // allSettled reports whether every entry's pull request has merged.
 func (d *deriving) allSettled() bool {
 	for _, e := range d.entries {
@@ -524,7 +555,7 @@ func (d *deriving) owed() ([]Step, error) {
 		steps = append(steps, d.step(item.DesignReview, Jeff, triggerLine(trs)))
 	}
 	if why := d.buildWhy(); len(why) > 0 {
-		build := d.step(item.Build, Cloud, strings.Join(why, "; "))
+		build := d.step(item.Build, d.builder(len(why)), strings.Join(why, "; "))
 		if build.Blocked == "" {
 			build.Blocked = waits
 		}
