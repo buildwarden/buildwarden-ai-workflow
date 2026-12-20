@@ -9,6 +9,8 @@ adopt the Rust relay in M6, and the frame stack is what the Hermit unikernel
 
 ## Decided by Jeff
 
+- 2026-12-20: the reworded "--mode is missing" refusal is accepted as the branch has it (Linux: give --mode=container, --mode=host or --mode=vm; macOS: give --mode=host), closing f1.
+
 - 2026-12-19: M3 is split in two; this is part 1, part 2 (the unikernel on
   qemu, firecracker and vz, with throughput) is scoped once this works.
 - 2026-12-19: Linux stays in, though no Linux driver needs host mode: it is
