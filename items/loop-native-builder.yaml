@@ -113,3 +113,7 @@ marks:
     by: cloud/20261220T042858Z
     when: 2026-12-20T04:59:54Z
     note: 'delta from db4f258: f1 closed; fix f4 (insteadOf or remote url can send the feat push to another repository)'
+leases:
+  - step: build
+    by: cloud/20261220T042858Z
+    until: 2026-12-20T07:00:08Z
