@@ -151,3 +151,7 @@ marks:
     by: cloud/20261220T042858Z
     when: 2026-12-20T05:06:56Z
     note: 'delta from 5184eab: f4 not fully closed; fix f5 (remote.origin.receivepack and similar config still redirect the push)'
+leases:
+  - step: review
+    by: cloud/20261220T153751Z
+    until: 2026-12-20T17:38:31Z
