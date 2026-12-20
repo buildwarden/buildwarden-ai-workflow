@@ -66,12 +66,17 @@ componentization program's S2 phase is folded in here (2026-12-03).
   and xtask may. It is required on CI's ubuntu-24.04 test job
   (`RELAY_REQUIRE_TRUSTSTORE_TOOLS=1`), with that runner image's JDK and
   OpenSSL; nothing is installed, so `pins.toml` gains no tool.
+- q1 asked to pin relay-guest-api at buildwarden-specs#20's head; every
+  conformance pin and `parity/driver` moved there with it, since `check-pins`
+  holds them all to one harness, and the four other specifications are the
+  same at `3619a2c` and `b5e12a1`. A module's pseudo-versions must all name
+  one of the interim commits.
 
 ## Merge order
 
 1. buildwarden/buildwarden-specs#20.
-2. buildwarden/buildwarden-relay#14, its pin of the relay-guest-api suite
-   moved as q1 says.
+2. buildwarden/buildwarden-relay#14, its pins at buildwarden-specs#20's head
+   (`b5e12a1`, an interim commit, q1) until the specifications' tags are made.
 
 ## From the old loop's observations (2026-12-09)
 
