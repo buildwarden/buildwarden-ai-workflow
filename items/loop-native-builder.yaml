@@ -184,3 +184,7 @@ marks:
     by: cloud/20261220T185712Z
     when: 2026-12-20T18:59:52Z
     note: 'f6 fixed at 1be78be: LOOP.md and native-run.sh call the push form a guard; GitHub rulesets are the limit; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261220T185712Z
+    until: 2026-12-20T21:01:29Z
