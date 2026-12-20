@@ -367,3 +367,7 @@ marks:
     by: cloud/20261220T032038Z
     when: 2026-12-20T03:27:11Z
     note: 'delta from buildwarden c64c6a0: two trunk merges, bootstrap rows resolved; no findings'
+leases:
+  - step: validate/linux-any
+    by: host:linux-any/linux-amd64-tester1.attended-20261220T032821Z
+    until: 2026-12-20T23:28:28Z
