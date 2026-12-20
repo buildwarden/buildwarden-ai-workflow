@@ -20,6 +20,14 @@ adopt the Rust relay in M6, and the frame stack is what the Hermit unikernel
   program design's S4 removal rides with M3 part 2.
 - 2026-12-19: priority 5; buildwarden-specs added to the macbook's
   repositories so macos-vz can validate this item.
+- 2026-12-19 (q1): the descriptor is an `AF_UNIX` datagram socket on Linux
+  too, one shape on both systems, with no spec or harness change for Linux;
+  the brief's TAP was the scoping session's wording, not a requirement. The
+  Mac's test addresses are `lo0` aliases that root adds once as the
+  macbook's provisioning (a launchd job, since aliases do not survive a
+  reboot); the harness runs unprivileged. This is test setup only: no
+  BuildWarden user runs sudo or adds aliases for host mode. The relay's
+  work entry waits for buildwarden-specs.
 
 ## Decided without Jeff
 
@@ -42,5 +50,11 @@ adopt the Rust relay in M6, and the frame stack is what the Hermit unikernel
   addresses. The brief left this to the design.
 - Parity gains a host-mode pair (Go vs Rust), which checks "recorded exactly
   as on the kernel path".
+- At start the relay checks that `--fd` is an open `AF_UNIX` `SOCK_DGRAM`
+  socket and exits 1 naming why if not (an environment fault, FORM-35, not
+  a malformed argument). Tokio's `AsyncFd` is `AsFd`, so nix's `getsockopt`
+  reads the type with no `unsafe`.
+- The harness README lists the Mac's alias addresses and the launchd job,
+  and a test keeps that list equal to the `upstream` package's set.
 - No VZ VM is booted in this item's tests. The harness's socket pair has the
   same shape, and VZ itself belongs to M6.

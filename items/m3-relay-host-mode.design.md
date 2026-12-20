@@ -1,8 +1,5 @@
 # M3 part 1: design
 
-The design stops at q1 (the Linux descriptor). What depends on it is marked
-"waiting on q1" and is not written yet.
-
 ## Decisions
 
 1. **The frame path is in relay-core, on smoltcp, over a frame trait.** The
@@ -12,11 +9,16 @@ The design stops at q1 (the Linux descriptor). What depends on it is marked
    owns the descriptor. The launch interface follows seam 8 exactly:
    `--mode=host --fd=N`, nothing detected or defaulted. The claim stays
    HTTP/1.1 on loopback TCP. (The brief.)
-2. **The descriptor on Linux: waiting on q1.** The brief says a TAP
-   (`IFF_TAP`, `IFF_NO_PI`). `relay-release-forms` FORM-28 and FORM-35 say
-   a frame *socket*, one frame per datagram. The pinned harness already gives
-   a host-mode relay a datagram socket pair as fd 3 in its Linux sandbox,
-   which is how the Go relay's `relay-host.toml` runs.
+2. **On Linux too the descriptor is an `AF_UNIX` `SOCK_DGRAM` socket, one
+   Ethernet frame per datagram, not a TAP.** One descriptor shape on both
+   systems, as `relay-release-forms` FORM-28 and FORM-35 already say. The
+   pinned harness's Linux sandbox already hands a host-mode relay such a
+   socket as fd 3, so Linux needs no spec or harness change. A driver that
+   would hand over a TAP is its own spec item. (Jeff, q1.) At start the
+   relay checks that `--fd` is an open `AF_UNIX` socket of type
+   `SOCK_DGRAM`, and exits 1 if not, before it serves anything. Tokio's
+   `AsyncFd` implements `AsFd`, so nix's `getsockopt` reads the type
+   without `unsafe`.
 3. **On macOS the descriptor is an `AF_UNIX` `SOCK_DGRAM` socket**, the
    shape `VZFileHandleNetworkDeviceAttachment` takes. (The brief.)
 4. **No `unsafe`, and no change to an invariant.** relay-native takes an
@@ -77,23 +79,32 @@ The design stops at q1 (the Linux descriptor). What depends on it is marked
     host's own: the `upstream` package already puts every server on a
     documentation-range address, which the relay does not refuse. The
     harness's build environment runs in-process on its end of the socket
-    (`buildenv`, `netstack`, `dhcp`), as it does on Linux. How those
-    addresses come to be on the Mac is part 2 of q1 (asked).
+    (`buildenv`, `netstack`, `dhcp`), as it does on Linux. The harness
+    runs unprivileged and adds no address: those addresses are aliases on
+    `lo0` that root adds once, as the test machine's provisioning, with a
+    launchd job that adds them again at each boot, since aliases do not
+    survive a reboot. A missing one is an error that names it. This is test
+    setup only: no BuildWarden user runs sudo or adds aliases for host
+    mode. (Jeff, q1.) The README's darwin section lists the addresses and
+    the launchd job, and a test keeps that list equal to the `upstream`
+    package's.
 13. **One target file serves both systems.** It is `conformance/targets/
-    relay-host.toml` in the relay, with `os` naming linux and darwin; its
-    Linux link waits on q1. The `relay-release-forms` suite stays unpinned
-    here, as it is today.
+    relay-host.toml` in the relay, with `os` naming linux and darwin, an
+    `exec` launcher, `relay.link = "frames"` and argv `--mode=host
+    --claim-addr={claim} --fd=3`. On Linux the sandbox runs it; on darwin
+    decision 12's start does. The `relay-release-forms` suite stays
+    unpinned here, as it is today.
 14. **The parity run gains a host-mode pair.** `parity/targets/go-host.toml`
     and `rust-host.toml` run the existing scenario through the harness on
     Linux, so that "recorded exactly as on the kernel path" is checked
-    against the Go relay in the same mode. The Go relay's host target is a
-    frames link, so this pair also waits on q1.
+    against the Go relay in the same mode. Both are frames links in the
+    Linux sandbox; the Go side takes its flags as buildwarden's own
+    `relay-host.toml` gives them.
 
 ## How it works
 
 **buildwarden-specs** merges first. Its harness change, decision 12, gets a
-`conformance` pre-release tag. It changes no `v1.md` requirement unless
-q1's answer is option 2.
+`conformance` pre-release tag. It changes no `v1.md` requirement.
 
 - `conformance/launch`: on `darwin`, an `exec` relay target on a frames link
   starts as a host process. The steps are the ones `releaseAttachment.run`
@@ -115,7 +126,7 @@ relay-native main
   parse args (FORM-28/29), per OS:
     linux: container | host | vm        macos: host        else: refuse at start
   host mode:
-    check --fd names a frame descriptor     (waiting on q1: what is checked)
+    check --fd is an open AF_UNIX SOCK_DGRAM socket, else exit 1
     serve the claim endpoint at --claim-addr (unchanged)
     on a claim with build_link:
       frames = FrameIo(fd)           # relay-core's frame trait: recv/send one frame
@@ -136,7 +147,7 @@ reuses it, so it does not depend on relay-native.
 
 ## What a user sees
 
-`docs/running.md` changes as follows. Lines that depend on q1 are marked.
+`docs/running.md` changes as follows.
 
 Launch:
 
@@ -175,8 +186,8 @@ On macOS the usage block has the host line only.
 
 Exit status 1, new cases:
 
-- At start, `--fd` does not name a usable descriptor. The message waits on
-  q1.
+- At start, `--fd` does not name an open datagram socket:
+  `relay: --fd=<n> is not a datagram socket: host mode takes the build link's frame socket (<reason>)`.
 - While serving, the frame descriptor fails (decision 11).
 
 Log:
@@ -245,9 +256,10 @@ The posture holds for these reasons:
 - The relay adopts only the descriptor `--fd` names.
 
 On macOS the relay is an unsandboxed host process, as the Go relay is on vz
-today. Harness side: the macOS run is a process of the host, and the only
-network it changes is the set of documentation-range addresses that part 2
-of q1 covers.
+today. Harness side: the macOS run is an unprivileged process of the host
+and changes no network. The documentation-range aliases on `lo0` are the
+test machine's provisioning (decision 12); they are not routed beyond the
+machine, and no BuildWarden user needs them.
 
 ## Tests
 
@@ -267,14 +279,14 @@ of q1 covers.
   per OS through cfg.
 - **Conformance, Linux:** the five pinned suites against `relay-host.toml`,
   in CI's `conformance` job and on **linux-kvm** with `cargo xtask
-  conformance run` as root. The link kind waits on q1.
+  conformance run` as root, on the sandbox's frames link.
 - **Parity, Linux:** the scenario on the host-mode pair (decision 14), in
-  CI's `parity` job and on **linux-kvm**. This waits on q1.
+  CI's `parity` job and on **linux-kvm**.
 - **Conformance, macOS (macos-vz):** `cargo xtask conformance build` and
   `run` on the macbook. They build relay-native for `aarch64-apple-darwin`
   and run the five pinned suites against `relay-host.toml` through decision
-  12's darwin start, unprivileged, with the provisioning from q1 part 2
-  done. Every case passes, the DHCP, DNS, HTTP and HTTPS ones included.
+  12's darwin start, unprivileged, with the `lo0` aliases' launchd job
+  installed once by root, as the harness README says. Every case passes, the DHCP, DNS, HTTP and HTTPS ones included.
   That is use cases 2 and 3 on macOS. No VZ VM is booted: the harness's
   socket pair has the attachment's shape, and VZ itself is M6's.
 - **buildwarden-specs:** the darwin start has its own `go test`, against
