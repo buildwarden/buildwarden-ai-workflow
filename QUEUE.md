@@ -9,11 +9,11 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | loop-native-builder | 2 | needs-jeff |  |
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
-| build-link-hyperv | 3 | needs-host | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261220T034616Z) |
+| build-link-hyperv | 3 | pr-ready | merge (machine:windows-desktop) |
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| m3-relay-host-mode | 5 | needs-jeff | build (cloud, waits for q2) |
+| m3-relay-host-mode | 5 | working | build (cloud, leased to cloud/20261220T191812Z) |
 | m5-truststore-endpoints | 6 | idea |  |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
@@ -72,9 +72,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
-- loop-native-builder: q1 (blocks all): review failed 3 times in a row; the last time: delta from 5184eab: f4 not fully closed; fix f5 (remote.origin.receivepack and similar config still redirect the push). What changes before it is tried again?
-- m3-relay-host-mode: q2 (blocks build): May relay-core take smoltcp when that adds a second version of bitflags, which the relay's dependency rules forbid? Decisions 1 and 4 of the design put the frame path on smoltcp, with no change to an invariant, and say that if the builder finds no safe way, the question comes to you. smoltcp 0.14.0, its newest release, depends on bitflags 1.3.2 unconditionally (its DNS, DHCP and NDISC wire types). relay-native's nix 0.32 and netlink-packet-route depend on bitflags 2.13.2. deny.toml has multiple-versions = "deny" (docs/invariants.md, 'Dependencies are locked and admitted': one version of each crate), and cargo deny check fails on bitflags alone; advisories, licences (smoltcp is 0BSD) and sources pass. smoltcp also builds on the Hermit channel for x86_64-unknown-hermit with -Zbuild-std. No relay crate gets a build script and no unsafe is added. The frame path (relay-core's link on the stack, its tests, and host mode serving the build) depends on the answer. The rest goes on meanwhile: the buildwarden-specs darwin start, relay-native's --mode=host and --fd arguments and descriptor check, the macOS build, the GUEST-46 refusals, the docs and the target files.
-- m3-relay-host-mode: q3 (blocks build): How should relay-native adopt the frame socket that --fd names, now that tokio no longer offers a safe way? Decisions 2 and 4 of the design say: no unsafe; nix 0.32's recv, send and getsockname take the RawFd; tokio's AsyncFd waits on it; and because AsyncFd is AsFd, nix's getsockopt reads the socket's type (SOCK_DGRAM) with no unsafe, and the relay exits 1 at start if it is not an AF_UNIX SOCK_DGRAM socket. In the pinned tokio 1.54.1, AsyncFd::new and try_new are deprecated as unsound (tokio PR 8587), and their replacement AsyncFd::register is an unsafe fn. The gate runs clippy with -D warnings, so the deprecated call fails it, and the source scan forbids an allow of a lint. Without AsyncFd there is no safe AsFd for a bare descriptor number: BorrowedFd::borrow_raw and OwnedFd::from_raw_fd are unsafe, and nix's getsockopt, poll and dup all take AsFd. What stays safe: nix's recv, send and getsockname on the number. So a dedicated thread can read frames with a blocking recv and hand them to the runtime, sends can use MSG_DONTWAIT and drop on EAGAIN or ENOBUFS as decision 11 says, and getsockname can confirm an open AF_UNIX socket. But nothing safe can read SO_TYPE, so a SOCK_STREAM socket would not be refused at start. Host mode's adoption of the descriptor, its check at start, and docs/running.md's exit-1 line depend on the answer. The argument parsing, the claim and egress changes, and the buildwarden-specs harness change do not.
+- loop-native-builder: q4 (blocks all): review failed 6 times in a row; the last time: empty delta from 1be78be: f7 holds here; fix f8 (main has no ruleset in driver-container, -hyperv, -vz, which machines push). What changes before it is tried again?
 
 ## As Jeff chooses, 4: saved for scoping
 
