@@ -31,6 +31,23 @@ work:
 hosts:
   - linux-kvm
   - macos-vz
+triggers:
+  - kind: seam
+    why: the conformance harness in buildwarden-specs gains a darwin start for an exec relay on a frames link (decision 12)
+    by: cloud/20261220T041812Z
+    raised_at: 2026-12-20T04:20:28Z
+  - kind: security
+    why: relay runs its own TCP/IP stack (smoltcp, new relay-core dependency) on build frames as a host process; GUEST-46 upstream refusals are the boundary
+    by: cloud/20261220T041812Z
+    raised_at: 2026-12-20T04:20:28Z
+  - kind: surface
+    why: new --fd, refusals, exit-1 cases, claim refusal, log lines, per-OS usage and a Windows message in docs/running.md; a darwin harness error
+    by: cloud/20261220T041812Z
+    raised_at: 2026-12-20T04:20:28Z
+  - kind: departure
+    why: decision 5 serves TCP on every port dispatched by port (GUEST-6) and DNS on 53/tcp, where the brief says TCP 80/443 and udp/53
+    by: cloud/20261220T041812Z
+    raised_at: 2026-12-20T04:20:28Z
 questions:
   - id: q1
     text: |-
@@ -50,20 +67,9 @@ questions:
     answer: 'Option 1 (Jeff, 2026-12-19): 1. a datagram socket on Linux too, one descriptor shape on both systems, no spec or harness change for Linux; the brief''s TAP was the scoping session''s wording, not a requirement. 2(a): the Mac test addresses come from lo0 aliases added by root as the macbook''s one-time provisioning (a launchd job, since aliases do not survive a reboot); the harness runs unprivileged. This is test setup only: no BuildWarden user runs sudo or adds aliases for host mode. 3. Yes: the relay''s work entry waits for buildwarden-specs.'
     answered_at: 2026-12-20T04:18:05Z
     applied: design
-leases:
+marks:
   - step: design
-    by: jeff
-    until: 2026-12-20T05:36:55Z
-    released: 2026-12-20T03:37:13Z
-    at:
-      buildwarden/buildwarden-relay: ""
-      buildwarden/buildwarden-specs: ""
-    why: handed off
-  - step: design
-    by: cloud/20261220T033726Z
-    until: 2026-12-20T05:37:42Z
-    released: 2026-12-20T03:43:36Z
-    why: waiting on q1
-  - step: design
+    result: pass
     by: cloud/20261220T041812Z
-    until: 2026-12-20T06:18:31Z
+    when: 2026-12-20T04:20:28Z
+    note: design complete; q1 folded in
