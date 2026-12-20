@@ -44,6 +44,8 @@ questions:
     blocks: all
     by: wf
     asked_at: 2026-12-20T05:06:56Z
+    answer: 'GitHub rules; script is a guard: LOOP.md says native-run.sh''s push form guards against mistakes, not a hostile session (which may run make and go and already holds write credentials); the limit is GitHub''s rulesets, and Jeff adds one on main as program/** has; f5 is accepted with that reason; build resumes'
+    answered_at: 2026-12-20T15:37:42Z
 findings:
   - id: f1
     class: fix
