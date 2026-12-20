@@ -183,3 +183,7 @@ marks:
     by: cloud/20261220T191812Z
     when: 2026-12-20T20:12:18Z
     note: 'full pass: f1 (reworded --mode refusal needs Jeff''s word), f2 (no test of the --fd exit-1 refusal) open; f3-f6 notes'
+leases:
+  - step: build
+    by: cloud/20261220T191812Z
+    until: 2026-12-20T22:13:33Z
