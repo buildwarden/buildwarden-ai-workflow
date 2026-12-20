@@ -117,7 +117,10 @@ marks:
     by: cloud/20261220T042858Z
     when: 2026-12-20T04:59:54Z
     note: 'delta from db4f258: f1 closed; fix f4 (insteadOf or remote url can send the feat push to another repository)'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: a8bac5d09a6e4830ecc51146127bacff01e7ff71
     by: cloud/20261220T042858Z
-    until: 2026-12-20T07:00:08Z
+    when: 2026-12-20T05:03:23Z
+    note: 'f4 fixed at a8bac5d: every push URL of origin must name the worktree''s repository; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
