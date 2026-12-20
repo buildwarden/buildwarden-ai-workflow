@@ -212,3 +212,7 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261220T202444Z
     when: 2026-12-20T20:39:28Z
     note: 'attended: COLLIN-29 (collector-inputs, context path) fails against relay-host in 2 of 4 conformance runs: the relay logs ''the collector answered 200 before the body ended'' for /v1/context/<file> and serves the build 404; every other relay-host case and parity''s host pair pass; relay-oci not run (no image: docker build needs the docker group); evidence/m3-relay-host-mode/linux-kvm-1b1c58c9e3e1.md'
+leases:
+  - step: build
+    by: cloud/20261220T203953Z
+    until: 2026-12-20T22:41:20Z
