@@ -79,6 +79,14 @@ findings:
     closed_at:
       buildwarden/buildwarden-ai-workflow: a8bac5d09a6e4830ecc51146127bacff01e7ff71
     closed_by: cloud/20261220T042858Z
+  - id: f5
+    class: fix
+    rule: Native validation
+    where: buildwarden/buildwarden-ai-workflow:native/native-run.sh:186
+    text: 'f4 is not fixed: the new check judges the URL git resolves, but other config the session can write sends the push to another repository with that URL unchanged, so ''it pushes only the item''s branch'' to <owner>/<name> still does not hold. Trigger: ''git -C .scratch/o/r/i config remote.origin.receivepack "git receive-pack /path/o/x.git #"'' with a file or local origin (reproduced: get-url --push prints .../w/r.git, and the exact push the script execs, push --no-verify origin refs/heads/feat/i:refs/heads/feat/i, created feat/i in w/x.git and nothing in w/r.git); over ssh, core.sshCommand (a wrapper that runs ssh with another path) or remote.origin.vcs with protocol.ext.allow does the same. Suggested fix: neutralise rather than enumerate on the exec, e.g. -c remote.origin.receivepack=git-receive-pack -c core.sshCommand=ssh -c remote.origin.vcs= -c protocol.allow=never -c protocol.https.allow=always -c protocol.ssh.allow=always (the file transport stays for the test or gets its own allow), and refuse while any of these keys is set; add receivepack and sshCommand cases to TestNativeRunPush. If the script cannot be a bound because make and go already run anything, the note should say the bound is the remote''s branch protection and ask Jeff, rather than LOOP.md claiming it.'
+    by: cloud/20261220T042858Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: a8bac5d09a6e4830ecc51146127bacff01e7ff71
 marks:
   - step: design
     result: pass
