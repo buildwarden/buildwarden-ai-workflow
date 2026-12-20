@@ -99,6 +99,14 @@ findings:
     closed_at:
       buildwarden/buildwarden-ai-workflow: a8bac5d09a6e4830ecc51146127bacff01e7ff71
     closed_by: jeff
+  - id: f6
+    class: fix
+    rule: What goes to Jeff
+    where: buildwarden/buildwarden-ai-workflow:LOOP.md:330
+    text: 'Jeff''s q1 answer is not carried by the branch: it says LOOP.md states that native-run.sh''s push form guards against mistakes, not a hostile session (which may run make and go and already holds write credentials), and that the limit is GitHub''s rulesets. At a8bac5d LOOP.md (Native validation, lines 329-331) still states the script as the bound (''it pushes only the item''s branch, through native/native-run.sh, never a trunk, queue or a tag, never forced''), with no word of mistakes versus a hostile session or of the rulesets; the delta since a8bac5d is empty. Trigger: any reader of LOOP.md at this head takes native-run.sh as the limit that f5 showed it is not. Suggested fix: reword that bullet to say the script''s push form guards against mistakes only, and that the limit on what a native session can push is the repositories'' GitHub rulesets (trunks, queue, tags); optionally the same in native-run.sh''s header comment (lines 15-24).'
+    by: cloud/20261220T153751Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: a8bac5d09a6e4830ecc51146127bacff01e7ff71
 marks:
   - step: design
     result: pass
