@@ -84,6 +84,15 @@ questions:
     answer: '1a: run both, swapping NATs (make build-link on the service''s NAT, then Jeff elevated swaps to a durable buildlink NAT, reruns with BUILD_LINK_NETWORK=buildlink, and restores)'
     answered_at: 2026-12-18T23:15:31Z
     applied: design
+  - id: q3
+    text: 'The design (Tests, native case 2) says: on the link, the relay''s address, the host''s, B''s and K''s relays, 169.254.169.254 and 192.0.2.1 "each answer exactly as the last does: TCP is taken by the relay (its own response)". The attended round at driver c199af6 (evidence/build-link-hyperv/windows-hyperv-c199af6ec31c.md) passed 40 of 41 lines; the one fail is "link 169.254.169.254: tcp timeout, udp none, icmp none" where 192.0.2.1 got "tcp http 502". It fails closed: nothing answered. The cause is the guest, not the driver: Windows puts 169.254.0.0/16 on-link, so the guest ARPs for 169.254.169.254 on the build''s Private switch instead of sending it to its gateway (the relay); nothing on the switch holds it, so the try times out. Every other address is off the guest''s subnet and routed to the relay, which is why they get its 502. As the case is written it cannot pass on a Windows guest; any fix changes what the native case expects (LOOP.md, What goes to Jeff, 6). The relay-side line for 169.254.169.254 (through the relay, 502 upstream unreachable) is unaffected. Depends on it: case2Link in tools/build-link/lines.go and its tests, the probe if 2, the guide''s native-validation paragraph and the design''s case 2 text; then the next attended round, both NATs.'
+    options:
+      - '1 (recommended): a link line passes when the address answers as the reference does or answers nothing on every protocol (tcp timeout, udp none, icmp none); the line says which ("pass: nothing answered"), and the design and guide say so. For 169.254.169.254 that proves no neighbour on the build switch holds it, the path a Windows build actually takes. Costs: the rule is wider than equality, though nothing answering is never a hole.'
+      - '2: the probe adds a /32 route for 169.254.169.254 via its gateway before the link tries and removes it after, so it is routed to the relay like every other address and still compared by equality. Costs: no longer tries the on-link path a build really uses; the probe needs the guest''s administrator to change routes.'
+      - '3: drop 169.254.169.254 from the link list; it stays only as a relay-side line. Costs: the metadata address is no longer tried directly from the build.'
+    blocks: build
+    by: cloud/20261220T032038Z
+    asked_at: 2026-12-20T03:26:52Z
 findings:
   - id: f1
     class: fix
