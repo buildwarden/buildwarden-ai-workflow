@@ -142,6 +142,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: f466b5d5a102bee42a374f5575c9184806807583
       buildwarden/buildwarden-specs: 0d4db46267bccee3d2a32aa046b25e3face9ec00
+  - id: f6
+    class: note
+    rule: 'Review: duplication'
+    where: buildwarden/buildwarden-specs:conformance/launch/host.go:118
+    text: 'hostRelay.Start re-implements what release.go already has: the token is newToken() written out again (make 16 bytes, rand.Read, hex), and the start (framePair, exec.Command with ExtraFiles, the log, the Wait goroutine, closing relayEnd) repeats releaseAttachment.run. Suggest calling newToken() and sharing one start helper between the two.'
+    by: cloud/20261220T191812Z
+    found_at:
+      buildwarden/buildwarden-relay: f466b5d5a102bee42a374f5575c9184806807583
+      buildwarden/buildwarden-specs: 0d4db46267bccee3d2a32aa046b25e3face9ec00
 marks:
   - step: design
     result: pass
