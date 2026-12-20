@@ -1,3 +1,13 @@
 item: m5-truststore-endpoints
 title: 'M5: truststore endpoints, JKS and PKCS12, specified in buildwarden-specs first and served by the Rust relay from relay-core, unrecorded, with keytool integration tests (absorbs S2)'
+kind: scoped
 priority: 6
+brief:
+  problem: 'The relay serves its per-build CA only as PEM, so anything that needs another format converts it itself: today the executor writes certs.jks, and a build tool or another executor would each need their own converter. The relay should serve its CA in the formats in common use (JKS and PKCS12 now, more as they become standard practice), so nothing downstream converts.'
+work:
+  - repository: buildwarden/buildwarden-specs
+    trunk: program/componentization
+    branch: feat/m5-truststore-endpoints
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/m5-truststore-endpoints
