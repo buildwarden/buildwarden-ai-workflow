@@ -1,0 +1,3 @@
+item: relay-vm-bootcfg-second-fetch-unrecorded
+title: relay-vm intermittently records only one of two /bootstrap fetches as a 200 body (BOOTCFG-1/2 conformance, 1 of 6 runs at relay 6eae5136d69a on linux-amd64-tester1, 2026-12-20; evidence/m3-relay-host-mode/linux-kvm-6eae5136d69a.md)
+priority: 72
