@@ -86,8 +86,10 @@ trunk in once `m3-relay-host-mode` ships):
 - the claim builds both beside `ca_pem`;
 - `reserved.rs` serves `GET /ca.jks` and `GET /ca.p12` like `/ca.pem`,
   unrecorded, and leaves a `POST` to them to the artifact path;
-- the pin of buildwarden-specs moves to the new release, and the relay
-  passes the guest suite against it.
+- the pin of the relay-guest-api suite moves to buildwarden-specs#20's head
+  as a second interim commit beside `3619a2c` (xtask's `INTERIM` becomes a
+  list, with its test), and the relay passes the guest suite against it in
+  CI during review; the tags replace it later (q1, Jeff, 2026-12-20).
 
 ## What a user sees
 
