@@ -236,7 +236,11 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261220T204901Z
     when: 2026-12-20T21:15:05Z
     note: 'attended: relay-host every case of the five pinned suites passes in 6 of 6 conformance runs at relay 6eae5136d69a (COLLIN-29 fixed), parity''s vm and host pairs pass; relay-vm missed BOOTCFG-1/2 once in 6 runs, outside this host''s cases, filed as relay-vm-bootcfg-second-fetch-unrecorded; relay-oci not run (no image: docker group); evidence/m3-relay-host-mode/linux-kvm-6eae5136d69a.md'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: eae3ce647c5c64e94135aee4b39c091838b3a345
+      buildwarden/buildwarden-specs: fff38b4c4d0eab551392ccadc7e93ad4be3bf168
     by: cloud/20261220T211534Z
-    until: 2026-12-20T23:15:38Z
+    when: 2026-12-20T21:26:17Z
+    note: 'trunks merged in (m5); pins to specs fff38b4; relay gate green; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
