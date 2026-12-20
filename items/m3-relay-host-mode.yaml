@@ -49,6 +49,7 @@ questions:
     asked_at: 2026-12-20T03:43:14Z
     answer: 'Option 1 (Jeff, 2026-12-19): 1. a datagram socket on Linux too, one descriptor shape on both systems, no spec or harness change for Linux; the brief''s TAP was the scoping session''s wording, not a requirement. 2(a): the Mac test addresses come from lo0 aliases added by root as the macbook''s one-time provisioning (a launchd job, since aliases do not survive a reboot); the harness runs unprivileged. This is test setup only: no BuildWarden user runs sudo or adds aliases for host mode. 3. Yes: the relay''s work entry waits for buildwarden-specs.'
     answered_at: 2026-12-20T04:18:05Z
+    applied: design
 leases:
   - step: design
     by: jeff
