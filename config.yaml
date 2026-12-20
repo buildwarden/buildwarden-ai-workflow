@@ -61,6 +61,7 @@ machines:
     repositories:
       - buildwarden/buildwarden
       - buildwarden/buildwarden-relay
+      - buildwarden/buildwarden-specs
       - buildwarden/buildwarden-driver-container
       - buildwarden/buildwarden-driver-qemu
       - buildwarden/buildwarden-driver-vz
