@@ -252,7 +252,11 @@ marks:
     by: cloud/20261220T211534Z
     when: 2026-12-20T21:28:02Z
     note: 'delta pass: trunk merges and pin moves only, no findings'
-leases:
   - step: validate/linux-kvm
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: eae3ce647c5c64e94135aee4b39c091838b3a345
+      buildwarden/buildwarden-specs: fff38b4c4d0eab551392ccadc7e93ad4be3bf168
     by: host:linux-kvm/linux-amd64-tester1.attended-20261220T221559Z
-    until: 2026-12-21T18:16:03Z
+    when: 2026-12-20T22:32:53Z
+    note: 'attended: relay-host every case of the five pinned suites passes in 6 of 6 conformance runs at relay eae3ce647c5c, specs fff38b4c4d0e; relay-vm and relay-container pass too; parity''s vm and host pairs pass; relay-oci not run (no image: docker group); evidence/m3-relay-host-mode/linux-kvm-eae3ce647c5c.md'
