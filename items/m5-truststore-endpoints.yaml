@@ -58,6 +58,16 @@ questions:
     answer: 'Interim pin at specs#20''s head: allow that commit as a second interim commit beside 3619a2c (xtask INTERIM becomes a list, with its test) and pin relay-guest-api there now, so relay#14''s CI runs the truststore cases during review.'
     answered_at: 2026-12-20T20:34:12Z
     applied: 70f2d2b341e09b3c5b38e90e795475528017294d
+findings:
+  - id: f1
+    class: note
+    rule: 'Review: consolidation (duplication)'
+    where: buildwarden/buildwarden-specs:relay-guest-api/cases/truststore.go:143
+    text: 'readJKS recomputes the JKS integrity digest by hand (sha1 over the UTF-16BE password, ''Mighty Aphrodite'' and the body), which the harness exports as truststore.JKSDigest; bmp() at the end of the file repeats the harness''s bmpBytes. The reader is not independent of the harness anyway: readPKCS12 checks the MAC with truststore.MAC. JKSDigest is exported but nothing outside the package calls it. Suggested: call truststore.JKSDigest(body, truststore.Password) in readJKS (or unexport it), and drop the second BMP encoder.'
+    by: cloud/20261220T203414Z
+    found_at:
+      buildwarden/buildwarden-relay: 70f2d2b341e09b3c5b38e90e795475528017294d
+      buildwarden/buildwarden-specs: b5e12a1f5e78039afc4e78caa187ac5103b6e5bf
 marks:
   - step: design
     result: pass
