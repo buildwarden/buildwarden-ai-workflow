@@ -75,3 +75,25 @@ adopt the Rust relay in M6, and the frame stack is what the Hermit unikernel
 - The refusal for a missing `--mode` lists the system's modes as the other
   mode refusals do (`give --mode=container, --mode=host or --mode=vm` on
   Linux, `give --mode=host` on macOS); the design listed only the others.
+- The stack runs smoltcp on `Medium::Ip` with `any_ip`, behind a hand-written
+  Ethernet and ARP layer; DHCP (67) and DNS over UDP (53, relay address
+  only) are answered outside it. After the first frame from the guest, every
+  frame, the lease's replies included, goes to its learned MAC (GUEST-4).
+- The pool holds 256 connections with 64 KiB buffers each way. A connection
+  the relay has closed lingers up to 60 s, so the guest gets its FIN and
+  data rather than a reset.
+- The proxy now flushes each reply before reading the next request and
+  before it returns. The kernel path hid the missing flush; the frame path
+  lost the end of large replies (GUEST-49). A test holds it.
+- The kernel path's code (bind, container, vm sockets) moves to a
+  Linux-only module, so a macOS build carries only host mode.
+- `xtask conformance build` stages `aarch64-apple-darwin` on macOS, builds
+  the image only on Linux, and checks each system's launch refusals.
+- The parity driver gains the frame-link build side, for the host pair.
+- The suites' pins move to buildwarden-specs PR #19's head (0d4db46) as the
+  interim pin, relaxed; they move to its tag once it merges and is tagged.
+
+## Merge order
+
+1. buildwarden-specs #19 (the darwin start for a frames-link relay).
+2. buildwarden-relay #13, after its pins move to the specs tag.
