@@ -20,3 +20,27 @@ adopt the Rust relay in M6, and the frame stack is what the Hermit unikernel
   program design's S4 removal rides with M3 part 2.
 - 2026-12-19: priority 5; buildwarden-specs added to the macbook's
   repositories so macos-vz can validate this item.
+
+## Decided without Jeff
+
+- The frame link dispatches TCP by port alone, as GUEST-6 requires (443 TLS,
+  8300 control, 53 DNS over TCP, anything else the proxy). The brief's "TCP
+  80/443" means this, and the pinned suites hold it. 53/tcp as DNS matches
+  the kernel path.
+- The link layer copies the Go relay's: MAC 02:bd:00:00:00:01, MTU 1500,
+  IPv4 only, and gratuitous ARP every 500 ms for 60 s, here counted from the
+  claim. A host-mode binary has no link before the claim.
+- The fd is taken through nix's `RawFd` socket calls and tokio's `AsyncFd`,
+  both already admitted, so no `unsafe` and no new invariant exception.
+- `--fd` accepts 3 to 2147483647. 0, 1 and 2 are the launcher's streams and
+  the relay's log.
+- The frame stack has a bounded connection pool, and a RST answers anything
+  past it. A transient send failure drops the frame; any other descriptor
+  failure exits 1, as a dying listener does on the kernel path.
+- On macOS the harness's exec launcher runs a frames-link relay as a host
+  process: its claim on loopback, its upstream at the documentation
+  addresses. The brief left this to the design.
+- Parity gains a host-mode pair (Go vs Rust), which checks "recorded exactly
+  as on the kernel path".
+- No VZ VM is booted in this item's tests. The harness's socket pair has the
+  same shape, and VZ itself belongs to M6.
