@@ -38,6 +38,12 @@ triggers:
     by: jeff
     raised_at: 2026-12-20T04:12:59Z
     reviewed_at: 2026-12-20T04:28:56Z
+questions:
+  - id: q1
+    text: 'review failed 3 times in a row; the last time: delta from 5184eab: f4 not fully closed; fix f5 (remote.origin.receivepack and similar config still redirect the push). What changes before it is tried again?'
+    blocks: all
+    by: wf
+    asked_at: 2026-12-20T05:06:56Z
 findings:
   - id: f1
     class: fix
@@ -132,7 +138,10 @@ marks:
     by: cloud/20261220T042858Z
     when: 2026-12-20T05:03:23Z
     note: 'f4 fixed at a8bac5d: every push URL of origin must name the worktree''s repository; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden-ai-workflow: a8bac5d09a6e4830ecc51146127bacff01e7ff71
     by: cloud/20261220T042858Z
-    until: 2026-12-20T07:05:02Z
+    when: 2026-12-20T05:06:56Z
+    note: 'delta from 5184eab: f4 not fully closed; fix f5 (remote.origin.receivepack and similar config still redirect the push)'
