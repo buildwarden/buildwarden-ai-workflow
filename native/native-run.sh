@@ -19,8 +19,10 @@
 #     here a trunk, queue, a tag, a forced or deleting refspec and any other
 #     flag are refused, since the one word after origin must be feat/<item>,
 #     and so is any git config that would map, mirror or redirect the push
-#     (remote.origin.push, .pushurl, .mirror, url.*.pushInsteadOf). The
-#     script runs the push itself, with the refspec in full.
+#     (remote.origin.push, .pushurl, .mirror, url.*.pushInsteadOf), and any
+#     push URL, after remote.origin.url and url.*.insteadOf, that does not
+#     end in <owner>/<name>. The script runs the push itself, with the
+#     refspec in full.
 #
 # Why it exists: settings.native.json allows native/*, so this script needs
 # no allow rule of its own. The Claude Code matcher does not match an allow
@@ -174,6 +176,23 @@ git)
 		'^(remote\.origin\.(push|pushurl|mirror)|url\..*\.pushinsteadof)$' 2>/dev/null |
 		sed 's/ .*//' | sort -u | tr '\n' ' ')
 	[ -z "$set_keys" ] || refuse "git config sets ${set_keys}which can turn this push into another"
+	# remote.origin.url and a url.*.insteadOf send the push elsewhere too, but
+	# a machine may set an insteadOf for its own reasons (https to ssh), so
+	# these are judged by where they lead: every URL git would push to, as git
+	# resolves it, must name the worktree's repository, <owner>/<name> as its
+	# last two components (".git" and a trailing "/" aside). The host is not
+	# checked: the clone's URL is the session's to write, so nothing on the
+	# machine records the right one.
+	push_urls=$(git -C "$wt" remote get-url --push --all origin 2>/dev/null) || refuse "$wt has no remote origin"
+	[ -n "$push_urls" ] || refuse "$wt has no push URL for origin"
+	printf '%s\n' "$push_urls" | while IFS= read -r u; do
+		u=${u%/}
+		u=${u%.git}
+		case $u in
+		*/"$owner/$r" | *:"$owner/$r" | "$owner/$r") ;;
+		*) exit 1 ;;
+		esac
+	done || refuse "origin's push URL is not $owner/$r's (git remote get-url --push --all origin: $(printf '%s' "$push_urls" | tr '\n' ' '))"
 	# Full names on both sides, no "+": only the item's branch, to the same
 	# name, fast-forward only. No hook runs, no tag follows (push.followTags)
 	# and no submodule is pushed (push.recurseSubmodules), whatever the config.

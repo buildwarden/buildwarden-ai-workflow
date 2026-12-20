@@ -193,8 +193,14 @@ func TestNativeRunPush(t *testing.T) {
 	repo := newLoopCheckout(t)
 	launcher := script(t, "native-run.sh")
 	const i = ".scratch/w/r/i"
-	origin := t.TempDir()
-	git(t, origin, "init", "-q", "--bare")
+	// origin's path ends in w/r.git, the repository .scratch/w/r names, as
+	// github.com/<owner>/<name>.git does; elsewhere is w/x.git, another
+	// repository a push could be sent to by config.
+	remotes := t.TempDir()
+	git(t, remotes, "init", "-q", "--bare", "w/r.git")
+	git(t, remotes, "init", "-q", "--bare", "w/x.git")
+	origin := filepath.ToSlash(filepath.Join(remotes, "w", "r.git"))
+	elsewhere := filepath.ToSlash(filepath.Join(remotes, "w", "x.git"))
 	git(t, filepath.Join(repo, ".dev", "checkouts", "w", "r"), "remote", "add", "origin", origin)
 	wt := filepath.Join(repo, i)
 	git(t, wt, "switch", "-q", "-c", "feat/i")
@@ -237,6 +243,36 @@ func TestNativeRunPush(t *testing.T) {
 			}
 		})
 	}
+	// Config that leads the push to another repository through origin's URL
+	// rather than a push key: the URL itself, or an insteadOf that rewrites
+	// it. Each is refused, and neither repository gets a branch.
+	for name, config := range map[string][]string{
+		"remote.origin.url": {"remote.origin.url", elsewhere},
+		"url.*.insteadOf":   {"url." + elsewhere + ".insteadOf", origin},
+		// git pushes to every URL of the remote, so one wrong one is enough.
+		"a second push URL": {"--add", "remote.origin.url", elsewhere},
+	} {
+		t.Run(name, func(t *testing.T) {
+			key := config[len(config)-2]
+			git(t, clone, append([]string{"config"}, config...)...)
+			defer func() {
+				git(t, clone, "config", "--unset-all", key)
+				if key == "remote.origin.url" {
+					git(t, clone, "config", key, origin)
+				}
+			}()
+			refused(t, repo, launcher, "is not w/r's", push(i, "push", "origin", "feat/i")...)
+			for _, r := range []string{origin, elsewhere} {
+				if refs := git(t, r, "for-each-ref"); refs != "" {
+					t.Fatalf("%s has %q after a refused push", r, refs)
+				}
+			}
+		})
+	}
+	// An insteadOf that leads to the same repository, as a machine's https to
+	// ssh rewrite does, is not refused: only where the push lands is judged.
+	git(t, clone, "config", "url."+origin+".insteadOf", "https://example.test/w/r")
+	git(t, clone, "config", "remote.origin.url", "https://example.test/w/r")
 	// Config the script overrides rather than refuses: an annotated tag on
 	// the head stays behind although push.followTags asks for it.
 	git(t, clone, "config", "push.followTags", "true")
