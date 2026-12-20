@@ -47,6 +47,10 @@ findings:
     by: cloud/20261220T042858Z
     found_at:
       buildwarden/buildwarden-ai-workflow: db4f258f820c7c4f92ebea103fdb1dd1de00df0b
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden-ai-workflow: 5184eab748a47b026c49b6f5ae1f4de58e54e52f
+    closed_by: cloud/20261220T042858Z
   - id: f2
     class: note
     rule: design
