@@ -252,3 +252,7 @@ marks:
     by: cloud/20261220T211534Z
     when: 2026-12-20T21:28:02Z
     note: 'delta pass: trunk merges and pin moves only, no findings'
+leases:
+  - step: validate/linux-kvm
+    by: host:linux-kvm/linux-amd64-tester1.attended-20261220T221559Z
+    until: 2026-12-21T18:16:03Z
