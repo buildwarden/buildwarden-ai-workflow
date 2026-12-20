@@ -112,7 +112,11 @@ marks:
     by: cloud/20261220T203414Z
     when: 2026-12-20T20:49:37Z
     note: 'specs#20 b5e12a1; relay#14 70f2d2b with interim pin (q1); gates green, guest suite passes on container and vm; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 70f2d2b341e09b3c5b38e90e795475528017294d
+      buildwarden/buildwarden-specs: b5e12a1f5e78039afc4e78caa187ac5103b6e5bf
     by: cloud/20261220T203414Z
-    until: 2026-12-20T22:50:12Z
+    when: 2026-12-20T20:54:23Z
+    note: full pass at specs b5e12a1, relay 70f2d2b; 4 note findings, no fix
