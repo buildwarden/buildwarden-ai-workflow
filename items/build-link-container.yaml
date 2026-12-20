@@ -359,3 +359,7 @@ marks:
     by: cloud/20261220T032038Z
     when: 2026-12-20T03:25:02Z
     note: 'merged program/componentization (build-link-vz #197) into buildwarden at 980d7889; driver unchanged; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261220T032038Z
+    until: 2026-12-20T05:25:41Z
