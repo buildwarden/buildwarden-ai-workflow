@@ -40,6 +40,15 @@ triggers:
     by: jeff
     raised_at: 2026-12-20T20:01:01Z
     reviewed_at: 2026-12-20T20:01:05Z
+questions:
+  - id: q1
+    text: 'The design says the relay''s pin of buildwarden-specs moves to the new release, and the relay passes the guest suite against it. No release of relay-guest-api or of the harness carries GUEST-58 to GUEST-60 yet (the harness head, conformance v0.3.0-dev.3, is untagged), and cargo xtask conformance refuses any pin that names a commit except 3619a2c, the one interim commit you allowed for buildwarden-specs#18 (xtask/src/conformance.rs, INTERIM). Built locally with the relay-guest-api pin at specs#20''s head (b5e12a1), the Rust relay passes the new suite in container and vm mode (58 and 64 passed, 0 failed). Everything else is pushed: specs#20 and relay#14, gates green. What waits is the relay''s conformance/relay-guest-api pin (go.mod, go.sum, README) and whatever xtask change the answer needs. How should relay#14 pin the suite that carries the truststores?'
+    options:
+      - Allow specs#20's head commit as a second interim commit beside 3619a2c (xtask's INTERIM becomes a list, with its test), and pin relay-guest-api there now, so CI runs the new cases while the item is reviewed
+      - Leave the pin until you tag conformance/v0.3.0-dev.3 and relay-guest-api/v0.2.0-dev.1 after specs#20 merges, then pin those tags (relay#14's CI does not run the new cases before then)
+    blocks: build
+    by: cloud/20261220T200116Z
+    asked_at: 2026-12-20T20:32:51Z
 marks:
   - step: design
     result: pass
