@@ -244,7 +244,11 @@ marks:
     by: cloud/20261220T211534Z
     when: 2026-12-20T21:26:17Z
     note: 'trunks merged in (m5); pins to specs fff38b4; relay gate green; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: eae3ce647c5c64e94135aee4b39c091838b3a345
+      buildwarden/buildwarden-specs: fff38b4c4d0eab551392ccadc7e93ad4be3bf168
     by: cloud/20261220T211534Z
-    until: 2026-12-20T23:26:42Z
+    when: 2026-12-20T21:28:02Z
+    note: 'delta pass: trunk merges and pin moves only, no findings'
