@@ -95,7 +95,14 @@ adopt the Rust relay in M6, and the frame stack is what the Hermit unikernel
   streamed body's earlier reply is "answered before the body ended". The
   trunk's client read it as early, a race a host-mode relay on loopback
   lost now and then (COLLIN-29 at validate/linux-kvm, 1b1c58c).
-- The suites' pins move to buildwarden-specs PR #19's head (ff005cc, after
+- Pending q4 (Jeff): on darwin, where an unprivileged process binds a port
+  below 1024 on the wildcard address only, the upstream servers on such a
+  port share its wildcard socket and each is given only what is sent to its
+  own alias (`attach.Shared`, specs 83525ec). Decision 12 had each bind its
+  alias. Run through that path on Linux, it fails GUEST-16 (a Failing
+  resolver can no longer refuse UDP) and GUEST-57 (127.0.0.1:80 and :443
+  answer), so q4 asks which fix replaces it.
+- The suites' pins move to buildwarden-specs PR #19's head (83525ec, after
   its merge of #20's truststore cases) as the interim pin, relaxed, added to the
   trunk's list of interim commits beside #18's and #20's; they move to its
   tag once it merges and is tagged.
