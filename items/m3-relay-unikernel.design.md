@@ -1,18 +1,15 @@
 # M3 part 2: the relay as a Hermit unikernel, on qemu: design
 
-Three points wait on q1. "(asked)" marks the two that nothing else rests on,
-written here as recommended. The third, the kernel fork's commit, is left
-open in "The image".
-
 ## Decisions
 
 1. **relay-hermit runs relay-core** on M3 part 1's frame path over the raw
    build-link NIC (Hermit's packet socket). Upstream and the claim are TCP on
-   Hermit's own stack and NIC. The images, for x86_64 and aarch64, are
-   reproducible and built from the pinned Hermit forks. Each architecture has
-   a qemu conformance target. TLS stays on graviola; a run-time failure under
-   Hermit stops the work and goes to Jeff. Throughput is measured with one
-   repeatable workload and recorded as evidence. (The brief.)
+   Hermit's own stack and NIC. The images, for x86_64 and aarch64, are built
+   from the pinned Hermit forks and are not reproducible yet (q1). Each
+   architecture has a qemu conformance target. TLS stays on graviola; a
+   run-time failure under Hermit stops the work and goes to Jeff. Throughput
+   is measured with one repeatable workload and recorded as evidence. (The
+   brief.)
 2. **It is a vm-mode relay.** The unikernel is a VM with a build NIC and an
    upstream NIC, as the appliance is, so it follows CLAIM-36 to CLAIM-38 and
    refuses upstream only what vm mode refuses, the build link's own prefix
@@ -34,7 +31,7 @@ open in "The image".
    returns. The reactor waits without one and is woken; every deadline is
    tokio's, which was seen to fire. The kernel bug is its own idea,
    `hermit-poll-timeout`.
-6. **One function in relay-hermit holds `unsafe`** (asked): it opens the
+6. **One function in relay-hermit holds `unsafe`** (Jeff, q1): it opens the
    packet socket (`hermit_abi::socket`) and adopts the descriptor
    (`OwnedFd::from_raw_fd`), once, before the reactor starts. Reads and writes
    then go through safe std and mio types. No safe API opens a packet socket
@@ -49,9 +46,9 @@ open in "The image".
    chooses DHCP or static when the kernel is built, and the harness gives
    static addresses. An image that takes DHCP is left to the item whose
    launcher needs one.
-9. **An entropy source is required** (asked): the processor's `RDSEED` or the
-   virtio entropy device. With neither, the kernel fails closed and the relay
-   does not start. This is FORM-33's rule. The harness always gives the
+9. **An entropy source is required** (Jeff, q1): the processor's `RDSEED` or
+   the virtio entropy device. With neither, the kernel fails closed and the
+   relay does not start. This is FORM-33's rule. The harness always gives the
    device.
 10. **The token stays out of the console.** The kernel and the loader print
     the command line at their default log level, so both are built at `warn`.
@@ -104,15 +101,14 @@ relay:   relay-hermit, release, -Zbuild-std, linked with libhermit.a
 write target/unikernel/<arch>/{loader,relay}
 ```
 
-Every cargo command uses the lock file as committed, `SOURCE_DATE_EPOCH` is
-fixed, and the environment variables the kernel would compile in as addresses
-(`HERMIT_IP` and its like) are cleared.
+Every cargo command uses the lock file as committed, and the environment
+variables the kernel would compile in as addresses (`HERMIT_IP` and its like)
+are cleared.
 
-**Open, on q1 part 1.** The kernel embeds its build time through a macro that
-ignores `SOURCE_DATE_EPOCH`, so two builds differ. With that one line changed,
-the kernel and the linked image were byte-identical across rebuilds, and from
-another directory. Where the line changes, the pin that follows, and whether
-CI's build job compares two builds, wait for the answer.
+Two builds of the same source differ, because the kernel embeds its build
+time (Jeff, q1). The forks stay at the commits `pins.toml` has, xtask changes
+nothing in their checkouts, and no check compares two builds.
+docs/running.md says that the image is not reproducible.
 
 ### relay-hermit
 
@@ -213,7 +209,9 @@ hangs (spike report).
 - `qemu.initrd_addr`, optional, is the guest address at which qemu's
   `guest-loader` places `initrd`. aarch64 needs it: qemu ignores `-initrd` for
   a kernel that is not Linux's.
-- A `qemu` relay's `relay.link` may be `frames`.
+- A `qemu` relay's `relay.link` may be `frames`, and it then declares
+  `pre_claim_address = false`, as on an `ip` link. For the other launchers
+  that key stays an `ip` link's.
 - On darwin a `qemu` relay on an `ip` link is an error: `<file>: on darwin the
   qemu launcher starts a relay on a frames link only`. The existing darwin
   error for the `exec` launcher keeps its words for `exec` and `oci`.
@@ -254,7 +252,8 @@ harness's package comments change with what they describe.
 - **Supply chain.** The kernel's and loader's dependencies are linked into the
   image and are outside `deny.toml`'s graph. What holds them is the forks'
   commits in `pins.toml` and the lock files in those commits.
-  docs/invariants.md says so.
+  docs/invariants.md says so. Since the image is not reproducible, nobody can
+  confirm one by rebuilding it; none is released (decision 13).
 - mio and hermit-abi become direct dependencies of relay-hermit, from
   crates.io.
 
