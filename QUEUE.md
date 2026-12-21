@@ -11,7 +11,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| m3-relay-host-mode | 5 | working | build (cloud, waits for q4) |
+| m3-relay-host-mode | 5 | working | validate/linux-kvm (host:linux-kvm); validate/macos-vz (host:macos-vz) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
 | runtime-former-values-removal | 8 | held |  |
@@ -68,10 +68,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | specs-netstack-reused-port-flake | 73 | idea |  |
 
 43 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- m3-relay-host-mode: q4 (blocks build): How should the macOS harness serve the upstream ports below 1024 (DNS 53, origins 80 and 443), now that binding 0.0.0.0 and filtering by address is shown not to work? Decision 12 has the darwin harness run unprivileged on lo0 aliases; validate/macos-vz at relay 36b92f2 failed because macOS lets an unprivileged process bind a port below 1024 only on the wildcard address (evidence/m3-relay-host-mode/macos-vz-36b92f2e3248.md). I built the wildcard-and-filter fix on specs #19 (83525ec: attach.Shared, each server on 0.0.0.0:<port> given only what is sent to its own alias, replies from it) and ran relay-guest-api against relay-host through that darwin path on Linux, with the 12 aliases in a network namespace: 67 pass, 2 fail, and both failures are inherent to the shared wildcard socket, not fixable in the harness. 1) GUEST-16 (when no resolver answers, SERVFAIL): a resolver set Failing can no longer refuse UDP, since only the kernel sends ICMP port unreachable and the wildcard socket still holds port 53 for the other resolvers; the datagram is dropped, the relay waits 5 s per resolver, and the build's 10 s DNS limit expires first. GUEST-15's refused-resolver case passes, but only through the 5 s timeout, not the refusal it is meant to test. 2) GUEST-57 (nothing answers at the claim address 127.0.0.1): the origins' wildcard listeners on 80 and 443 accept connections to 127.0.0.1 too, so the probe sees TCP 80 and 443 answered. The darwin start, the Mac's provisioning in the specs README, and whether macos-vz can pass depend on the answer; the relay is not implicated (on Linux relay-host passes every case at 83525ec).
 
 ## As Jeff chooses, 4: saved for scoping
 
