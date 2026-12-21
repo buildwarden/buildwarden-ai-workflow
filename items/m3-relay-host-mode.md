@@ -54,6 +54,11 @@ adopt the Rust relay in M6, and the frame stack is what the Hermit unikernel
 
 ## Decided without Jeff
 
+- Native build on the macbook after validate/macos-vz failed at relay aaeb801: the relay's
+  connected resolver socket now sends with send, not send_to, which macOS refuses
+  (EISCONN), with a test (relay 5a27dac); the darwin harness's frame pair gets 4 MiB
+  buffers, as the Linux sandbox's pair has, since darwin's 4 KiB default dropped bursts
+  of frames (specs c7eeae3); the relay's interim pins move to c7eeae3. No check changed.
 - The frame link dispatches TCP by port alone, as GUEST-6 requires (443 TLS,
   8300 control, 53 DNS over TCP, anything else the proxy). The brief's "TCP
   80/443" means this, and the pinned suites hold it. 53/tcp as DNS matches
