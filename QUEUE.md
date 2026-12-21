@@ -11,7 +11,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| m3-relay-unikernel | 5 | needs-jeff | design (cloud, waits for q1) |
+| m3-relay-unikernel | 5 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | m3-unikernel-firecracker-vz | 5 | queued | design (cloud, waits for m3-relay-unikernel) |
 | program-doc-s4-left-out | 5 | pr-ready | merge (jeff) |
 | vm-from-host-path | 6 | held |  |
@@ -69,6 +69,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-vm-bootcfg-second-fetch-unrecorded | 72 | idea |  |
 | specs-netstack-reused-port-flake | 73 | idea |  |
 | hermit-poll-timeout | 74 | idea |  |
+| unikernel-image-reproducible | 75 | idea |  |
 
 44 items have merged (`items/done/`).
 
@@ -78,7 +79,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
-- m3-relay-unikernel: q1 (blocks design): Three answers finish the design; the rest of it is written. A test program booted on the pinned forks under emulated qemu, x86_64 and aarch64: graviola works on both, so TLS stays on it. 1. Where should the one-line kernel change go that makes the image reproducible? The brief asks for reproducible images, but the carried hermit-kernel embeds its build time (src/fs/mod.rs, build_time_utc!) and ignores SOURCE_DATE_EPOCH, so two builds differ. With that line changed, rebuilds were byte-identical, from another directory too. The image build, the pins and a CI check that compares two builds depend on this. (a) Recommended: a commit on the fork, bw/v0.13.2, where every other deviation lives. It costs you some setup: hermit-kernel in config.yaml and in this item's work, write access for the cloud session, and a tag, v0.13.2-bw.2. You could also push the commit and tag yourself. (b) xtask changes the line in its checkout before building. No setup, but a deviation then lives outside the fork. (c) Leave the image unreproducible for now, which drops that part of the brief. 2. May relay-hermit have one function with unsafe code? It opens the build link's packet socket and adopts its descriptor, once, at start. Nothing safe opens a packet socket on Hermit; reads and writes afterwards are safe code. This is a second named exception under the rule you set for host mode. (a) Recommended: yes, that one function, named in docs/invariants.md and allowed by the checks individually. (b) No: a safe wrapper is published to crates.io as a crate of its own. The same unsafe code moves there, with a crate to maintain. 3. Is a processor's RDSEED enough as the entropy source when the VM has no entropy device? The brief says no start without an entropy device. The kernel tries RDSEED first on x86_64, then the device, and fails only with neither, so an x86_64 VM without the device still starts. aarch64 always needs the device. (a) Recommended: yes. It is what the relay-release-forms spec allows (FORM-33), and it needs no change. (b) No: the device is required everywhere, as the brief reads. It needs another commit on the kernel fork.
+- m3-relay-unikernel: design-review: the final design review, for seam (the harness's target format and qemu launcher change in specs (frames build link, darwin, new keys and placeholders, modern-only virtio devices); relay gains targets and moves its pins; no v1.md changes), security (a new relay form on the trust boundary: one new unsafe site with changed lint and scan rules, a raw build-link NIC, the claim token on the kernel command line, kernel and loader dependencies outside deny.toml), surface (new kernel command line words, refusals, console output, xtask commands (unikernel build, bench), target files and target-format keys)
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -142,6 +143,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - relay-vm-bootcfg-second-fetch-unrecorded: an idea to scope: relay-vm intermittently records only one of two /bootstrap fetches as a 200 body (BOOTCFG-1/2 conformance, 1 of 6 runs at relay 6eae5136d69a on linux-amd64-tester1, 2026-12-20; evidence/m3-relay-host-mode/linux-kvm-6eae5136d69a.md)
 - specs-netstack-reused-port-flake: an idea to scope: buildwarden-specs conformance/netstack TestCaptureTakesAReusedSourcePort failed once in CI (connection 2 from port 40000 refused) at 83525ec, a commit that does not touch netstack, and passes 20 of 20 locally: find why a reconnection from a reused source port is sometimes refused
 - hermit-poll-timeout: an idea to scope: The carried Hermit kernel's poll() with a timeout never returns when idle: block_on passes start plus timeout as a relative futex wait, so connect_timeout and any timed poll hang (the relay avoids it by never using one)
+- unikernel-image-reproducible: an idea to scope: The relay's unikernel image is not reproducible: the carried Hermit kernel embeds its build time (build_time_utc!) and ignores SOURCE_DATE_EPOCH; one changed line made rebuilds byte-identical (left out of m3-relay-unikernel by Jeff, q1)
 
 ## Notes
 
