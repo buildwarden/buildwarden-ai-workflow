@@ -11,6 +11,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
+| m3-relay-unikernel | 5 | needs-jeff | design (cloud, waits for q1) |
+| m3-unikernel-firecracker-vz | 5 | queued | design (cloud, waits for m3-relay-unikernel) |
+| program-doc-s4-left-out | 5 | pr-ready | merge (jeff) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
 | runtime-former-values-removal | 8 | held |  |
@@ -65,8 +68,17 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | native-tick-removes-leased-worktree | 71 | idea |  |
 | relay-vm-bootcfg-second-fetch-unrecorded | 72 | idea |  |
 | specs-netstack-reused-port-flake | 73 | idea |  |
+| hermit-poll-timeout | 74 | idea |  |
 
 44 items have merged (`items/done/`).
+
+## Needs Jeff, 1: only he can finish these
+
+- program-doc-s4-left-out: merge: buildwarden/buildwarden-ai-workflow#32 into main
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- m3-relay-unikernel: q1 (blocks design): Three answers finish the design; the rest of it is written. A test program booted on the pinned forks under emulated qemu, x86_64 and aarch64: graviola works on both, so TLS stays on it. 1. Where should the one-line kernel change go that makes the image reproducible? The brief asks for reproducible images, but the carried hermit-kernel embeds its build time (src/fs/mod.rs, build_time_utc!) and ignores SOURCE_DATE_EPOCH, so two builds differ. With that line changed, rebuilds were byte-identical, from another directory too. The image build, the pins and a CI check that compares two builds depend on this. (a) Recommended: a commit on the fork, bw/v0.13.2, where every other deviation lives. It costs you some setup: hermit-kernel in config.yaml and in this item's work, write access for the cloud session, and a tag, v0.13.2-bw.2. You could also push the commit and tag yourself. (b) xtask changes the line in its checkout before building. No setup, but a deviation then lives outside the fork. (c) Leave the image unreproducible for now, which drops that part of the brief. 2. May relay-hermit have one function with unsafe code? It opens the build link's packet socket and adopts its descriptor, once, at start. Nothing safe opens a packet socket on Hermit; reads and writes afterwards are safe code. This is a second named exception under the rule you set for host mode. (a) Recommended: yes, that one function, named in docs/invariants.md and allowed by the checks individually. (b) No: a safe wrapper is published to crates.io as a crate of its own. The same unsafe code moves there, with a crate to maintain. 3. Is a processor's RDSEED enough as the entropy source when the VM has no entropy device? The brief says no start without an entropy device. The kernel tries RDSEED first on x86_64, then the device, and fails only with neither, so an x86_64 VM without the device still starts. aarch64 always needs the device. (a) Recommended: yes. It is what the relay-release-forms spec allows (FORM-33), and it needs no change. (b) No: the device is required everywhere, as the brief reads. It needs another commit on the kernel fork.
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -129,6 +141,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - native-tick-removes-leased-worktree: an idea to scope: native-tick.sh's clean_worktrees removes every clean detached worktree under .scratch, whatever its item, so a scheduled tick deletes the worktree an attended native session is validating in (it checks out origin/<branch> detached, as the native skill says) while that session's lease is live: at 2026-12-20T00:10Z the windows-desktop tick removed .scratch/buildwarden/buildwarden-driver-hyperv/build-link-hyperv mid-round, leased to host:windows-hyperv/windows-desktop.attended-20261220T000501Z until 20:05Z; keep a detached worktree whose item is open, or whose item's step a live lease holds
 - relay-vm-bootcfg-second-fetch-unrecorded: an idea to scope: relay-vm intermittently records only one of two /bootstrap fetches as a 200 body (BOOTCFG-1/2 conformance, 1 of 6 runs at relay 6eae5136d69a on linux-amd64-tester1, 2026-12-20; evidence/m3-relay-host-mode/linux-kvm-6eae5136d69a.md)
 - specs-netstack-reused-port-flake: an idea to scope: buildwarden-specs conformance/netstack TestCaptureTakesAReusedSourcePort failed once in CI (connection 2 from port 40000 refused) at 83525ec, a commit that does not touch netstack, and passes 20 of 20 locally: find why a reconnection from a reused source port is sometimes refused
+- hermit-poll-timeout: an idea to scope: The carried Hermit kernel's poll() with a timeout never returns when idle: block_on passes start plus timeout as a relative futex wait, so connect_timeout and any timed poll hang (the relay avoids it by never using one)
 
 ## Notes
 
@@ -138,3 +151,15 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/macos-vz: the profile of buildwarden/buildwarden at main lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at main lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
 - validate/qemu-any: the profile of buildwarden/buildwarden at main lists no native.checks.qemu-any, so a round after any change of the branch re-runs the whole suite
+- m3-relay-unikernel: validate/linux-kvm: buildwarden/buildwarden-relay lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
+- m3-relay-unikernel: validate/macos-qemu: buildwarden/buildwarden-relay lists no native.unaffected.macos-qemu, so every change of its branch re-runs the host
+- m3-relay-unikernel: validate/linux-kvm: buildwarden/buildwarden-specs lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
+- m3-relay-unikernel: validate/macos-qemu: buildwarden/buildwarden-specs lists no native.unaffected.macos-qemu, so every change of its branch re-runs the host
+- validate/linux-kvm: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
+- validate/macos-qemu: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-qemu, so a round after any change of the branch re-runs the whole suite
+- m3-unikernel-firecracker-vz: validate/linux-kvm: buildwarden/buildwarden-relay lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
+- m3-unikernel-firecracker-vz: validate/macos-vz: buildwarden/buildwarden-relay lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
+- m3-unikernel-firecracker-vz: validate/linux-kvm: buildwarden/buildwarden-specs lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
+- m3-unikernel-firecracker-vz: validate/macos-vz: buildwarden/buildwarden-specs lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
+- validate/macos-vz: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
+- the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
