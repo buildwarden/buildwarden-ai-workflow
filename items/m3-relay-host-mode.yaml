@@ -191,6 +191,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: aaeb80156a3d034691907d6fe9ecc02db2ac4ecc
       buildwarden/buildwarden-specs: 67ad4fe4db4255a9cc5e19c8efb62e1ff93d88c8
+  - id: f9
+    class: note
+    rule: 'standards: formatting'
+    where: buildwarden/buildwarden-relay:conformance/targets/relay-host.toml:5
+    text: 'The edited comment was not rewrapped: line 5 is 110 characters, where the rest of the block wraps near 76.'
+    by: cloud/20261221T210919Z
+    found_at:
+      buildwarden/buildwarden-relay: aaeb80156a3d034691907d6fe9ecc02db2ac4ecc
+      buildwarden/buildwarden-specs: 67ad4fe4db4255a9cc5e19c8efb62e1ff93d88c8
 marks:
   - step: design
     result: pass
