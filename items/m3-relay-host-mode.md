@@ -9,6 +9,10 @@ adopt the Rust relay in M6, and the frame stack is what the Hermit unikernel
 
 ## Decided by Jeff
 
+- 2026-12-21: on darwin the harness needs only the 12 documentation
+  addresses the suites and the harness use as `lo0` aliases
+  (`upstream.HostAddresses`), not all 762: that many aliases hung the
+  Mac's mDNSResponder. A test fails if a case names an address not listed.
 - 2026-12-20: the reworded "--mode is missing" refusal is accepted as the branch has it (Linux: give --mode=container, --mode=host or --mode=vm; macOS: give --mode=host), closing f1.
 
 - 2026-12-19: M3 is split in two; this is part 1, part 2 (the unikernel on
@@ -68,12 +72,6 @@ adopt the Rust relay in M6, and the frame stack is what the Hermit unikernel
   and a test keeps that list equal to the `upstream` package's set.
 - No VZ VM is booted in this item's tests. The harness's socket pair has the
   same shape, and VZ itself belongs to M6.
-- On darwin the harness requires every host address of the three
-  documentation ranges (.1 to .254, `upstream.HostAddresses`) as `lo0`
-  aliases, not a list of about 20: the cases choose their addresses
-  freely, and one a case dials with nothing behind it (192.0.2.71) must be
-  local too. The README's command and launchd job add all 762, and a test
-  holds the command to that set.
 - The refusal for a missing `--mode` lists the system's modes as the other
   mode refusals do (`give --mode=container, --mode=host or --mode=vm` on
   Linux, `give --mode=host` on macOS); the design listed only the others.
@@ -97,8 +95,8 @@ adopt the Rust relay in M6, and the frame stack is what the Hermit unikernel
   streamed body's earlier reply is "answered before the body ended". The
   trunk's client read it as early, a race a host-mode relay on loopback
   lost now and then (COLLIN-29 at validate/linux-kvm, 1b1c58c).
-- The suites' pins move to buildwarden-specs PR #19's head (fff38b4, its
-  merge of #20's truststore cases) as the interim pin, relaxed, added to the
+- The suites' pins move to buildwarden-specs PR #19's head (ff005cc, after
+  its merge of #20's truststore cases) as the interim pin, relaxed, added to the
   trunk's list of interim commits beside #18's and #20's; they move to its
   tag once it merges and is tagged.
 

@@ -101,7 +101,9 @@
     setup only: no BuildWarden user runs sudo or adds aliases for host
     mode. (Jeff, q1.) The README's darwin section lists the addresses and
     the launchd job, and a test keeps that list equal to the `upstream`
-    package's.
+    package's. That list is only the 12 documentation addresses the suites
+    and the harness use, and a test fails if a case names one it lacks
+    (Jeff, 2026-12-21: aliasing all 762 hung the Mac's mDNSResponder).
 13. **One target file serves both systems.** It is `conformance/targets/
     relay-host.toml` in the relay, with `os` naming linux and darwin, an
     `exec` launcher, `relay.link = "frames"` and argv `--mode=host
