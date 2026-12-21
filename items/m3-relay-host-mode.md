@@ -59,6 +59,10 @@ adopt the Rust relay in M6, and the frame stack is what the Hermit unikernel
   (EISCONN), with a test (relay 5a27dac); the darwin harness's frame pair gets 4 MiB
   buffers, as the Linux sandbox's pair has, since darwin's 4 KiB default dropped bursts
   of frames (specs c7eeae3); the relay's interim pins move to c7eeae3. No check changed.
+- f11: the darwin frame pair's buffers are not optional. A refusal of the 4 MiB
+  SO_SNDBUF or SO_RCVBUF stops the start, naming the option and the size, rather than
+  running on darwin's 4 KiB default, where the suites fail at the relay's bodies with
+  no cause named (specs a97e5c2); the relay's interim pins move to a97e5c2.
 - The frame link dispatches TCP by port alone, as GUEST-6 requires (443 TLS,
   8300 control, 53 DNS over TCP, anything else the proxy). The brief's "TCP
   80/443" means this, and the pinned suites hold it. 53/tcp as DNS matches
