@@ -296,6 +296,14 @@ marks:
     by: host:macos-vz/macbook.attended-20261221T203102Z
     when: 2026-12-21T20:33:23Z
     note: 'Conformance, macOS: 1 pass, 142 fail; every fail is the harness''s upstream resolver unable to bind udp/53 on 192.0.2.53 or 203.0.113.10 unprivileged (bind: permission denied): macOS lets an unprivileged process bind a port below 1024 on the wildcard address only, so decision 12''s unprivileged darwin start cannot serve the suites'' low ports on the lo0 aliases; the relay is not implicated; evidence/m3-relay-host-mode/macos-vz-36b92f2e3248.md'
+  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: aaeb80156a3d034691907d6fe9ecc02db2ac4ecc
+      buildwarden/buildwarden-specs: 67ad4fe4db4255a9cc5e19c8efb62e1ff93d88c8
+    by: cloud/20261221T210919Z
+    when: 2026-12-21T21:27:04Z
+    note: 'q4 applied: pf redirect (53/80/443 to 10053/10080/10443) replaces the shared socket; relay pins to specs 67ad4fe; gate and relay-host suites green; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
 leases:
   - step: validate/linux-kvm
     by: host:linux-kvm/linux-amd64-tester1.attended-20261221T203312Z
@@ -305,19 +313,3 @@ leases:
       buildwarden/buildwarden-relay: 36b92f2e32480fcb37b267ba412f2e5e576f7a2d
       buildwarden/buildwarden-specs: 83525ec2503a8eacfc3dc75e9138e3e8311ed30e
     why: every linux-kvm case passed at relay 36b92f2e3248, specs ff005cc47987 (evidence/m3-relay-host-mode/linux-kvm-36b92f2e3248.md), but specs feat/m3-relay-host-mode moved to 83525ec2503a during the run and build is owed again, so the pass could not be marked; rerun at the new heads
-  - step: build
-    by: host:macos-vz/macbook.attended-20261221T203102Z
-    until: 2026-12-22T16:33:36Z
-    released: 2026-12-21T20:33:41Z
-    at:
-      buildwarden/buildwarden-relay: 36b92f2e32480fcb37b267ba412f2e5e576f7a2d
-      buildwarden/buildwarden-specs: ff005cc47987826837b22695bedc5ed08df2afc9
-    why: 'the fix is in buildwarden-specs'' harness and changes decision 12''s premise (an unprivileged darwin start serving ports 53/80/443 on lo0 aliases, which macOS forbids): binding the wildcard and filtering by address, running the harness as root, or moving the suites'' ports are design choices for the cloud and Jeff, not a host-only defect'
-  - step: build
-    by: cloud/20261221T203426Z
-    until: 2026-12-21T22:34:35Z
-    released: 2026-12-21T21:00:33Z
-    why: waiting on q4
-  - step: build
-    by: cloud/20261221T210919Z
-    until: 2026-12-21T23:09:28Z
