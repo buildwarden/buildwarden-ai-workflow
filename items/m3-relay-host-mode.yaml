@@ -440,6 +440,14 @@ marks:
     by: cloud/20261221T215806Z
     when: 2026-12-21T22:06:47Z
     note: 'delta pass: f11 fixed, no new findings'
+  - step: validate/macos-vz
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 7208597e29d20349df00ec2d02f8f2761e8b8ab6
+      buildwarden/buildwarden-specs: a97e5c2c083efe17e7d4f9802aedaa0d98a63b93
+    by: host:macos-vz/macbook.attended-20261221T220719Z
+    when: 2026-12-21T22:09:58Z
+    note: 'Conformance, macOS: 143 pass, 0 fail, 8 n/a, unprivileged, after a reboot restored the aliases and pf rules; gate and the specs darwin start''s go test pass; network unchanged; evidence/m3-relay-host-mode/macos-vz-7208597e29d2.md'
 leases:
   - step: validate/linux-kvm
     by: host:linux-kvm/linux-amd64-tester1.attended-20261221T203312Z
@@ -460,6 +468,3 @@ leases:
   - step: validate/linux-kvm
     by: host:linux-kvm/linux-amd64-tester1.attended-20261221T220716Z
     until: 2026-12-22T18:07:20Z
-  - step: validate/macos-vz
-    by: host:macos-vz/macbook.attended-20261221T220719Z
-    until: 2026-12-22T18:07:26Z
