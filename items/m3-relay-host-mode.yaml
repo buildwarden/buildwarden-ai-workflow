@@ -276,10 +276,15 @@ marks:
     by: cloud/20261221T202237Z
     when: 2026-12-21T20:32:25Z
     note: 'delta pass: 12-address alias set, double Stop fix, pin move; no findings'
-leases:
   - step: validate/macos-vz
+    result: fail
+    at:
+      buildwarden/buildwarden-relay: 36b92f2e32480fcb37b267ba412f2e5e576f7a2d
+      buildwarden/buildwarden-specs: ff005cc47987826837b22695bedc5ed08df2afc9
     by: host:macos-vz/macbook.attended-20261221T203102Z
-    until: 2026-12-22T16:31:11Z
+    when: 2026-12-21T20:33:23Z
+    note: 'Conformance, macOS: 1 pass, 142 fail; every fail is the harness''s upstream resolver unable to bind udp/53 on 192.0.2.53 or 203.0.113.10 unprivileged (bind: permission denied): macOS lets an unprivileged process bind a port below 1024 on the wildcard address only, so decision 12''s unprivileged darwin start cannot serve the suites'' low ports on the lo0 aliases; the relay is not implicated; evidence/m3-relay-host-mode/macos-vz-36b92f2e3248.md'
+leases:
   - step: validate/linux-kvm
     by: host:linux-kvm/linux-amd64-tester1.attended-20261221T203312Z
     until: 2026-12-22T16:33:16Z
