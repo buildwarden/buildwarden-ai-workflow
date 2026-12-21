@@ -200,6 +200,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: aaeb80156a3d034691907d6fe9ecc02db2ac4ecc
       buildwarden/buildwarden-specs: 67ad4fe4db4255a9cc5e19c8efb62e1ff93d88c8
+  - id: f10
+    class: note
+    rule: design decision 12
+    where: buildwarden/buildwarden-specs:README.md:224
+    text: 'The README says the new job com.buildwarden.conformance replaces the aliases-only job, but not to remove the old one (sudo launchctl bootout system/com.buildwarden.conformance-aliases and deleting its plist); the Mac already has it installed. Harmless (an alias added twice is a no-op), but both jobs then run at each boot. Also unverified by any run: whether, at boot, Apple''s own pf load of /etc/pf.conf can run after this job and drop the com.apple/buildwarden-conformance anchor; the harness''s probe would then fail the run once, naming the command, so it is loud, not silent. Worth one reboot of the Mac before the item is ready.'
+    by: cloud/20261221T210919Z
+    found_at:
+      buildwarden/buildwarden-relay: aaeb80156a3d034691907d6fe9ecc02db2ac4ecc
+      buildwarden/buildwarden-specs: 67ad4fe4db4255a9cc5e19c8efb62e1ff93d88c8
 marks:
   - step: design
     result: pass
