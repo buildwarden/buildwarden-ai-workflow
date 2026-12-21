@@ -13,7 +13,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | collector-failure-fails-open | 5 | idea |  |
 | m3-relay-unikernel | 5 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | m3-unikernel-firecracker-vz | 5 | queued | design (cloud, waits for m3-relay-unikernel) |
-| program-doc-s4-left-out | 5 | pr-ready | merge (jeff) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
 | runtime-former-values-removal | 8 | held |  |
@@ -71,11 +70,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | hermit-poll-timeout | 74 | idea |  |
 | unikernel-image-reproducible | 75 | idea |  |
 
-44 items have merged (`items/done/`).
-
-## Needs Jeff, 1: only he can finish these
-
-- program-doc-s4-left-out: merge: buildwarden/buildwarden-ai-workflow#32 into main
+45 items have merged (`items/done/`).
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
@@ -164,4 +159,3 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - m3-unikernel-firecracker-vz: validate/linux-kvm: buildwarden/buildwarden-specs lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
 - m3-unikernel-firecracker-vz: validate/macos-vz: buildwarden/buildwarden-specs lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
 - validate/macos-vz: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
-- the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
