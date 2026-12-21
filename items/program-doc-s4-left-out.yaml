@@ -22,3 +22,7 @@ marks:
     by: cloud/20261221T223513Z
     when: 2026-12-21T23:05:07Z
     note: 'S4 left out of seam 1''s row, the S4 row and wave 3, recorded as an amendment; make test and make lint pass; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261221T223513Z
+    until: 2026-12-22T01:07:16Z
