@@ -448,23 +448,11 @@ marks:
     by: host:macos-vz/macbook.attended-20261221T220719Z
     when: 2026-12-21T22:09:58Z
     note: 'Conformance, macOS: 143 pass, 0 fail, 8 n/a, unprivileged, after a reboot restored the aliases and pf rules; gate and the specs darwin start''s go test pass; network unchanged; evidence/m3-relay-host-mode/macos-vz-7208597e29d2.md'
-leases:
   - step: validate/linux-kvm
-    by: host:linux-kvm/linux-amd64-tester1.attended-20261221T203312Z
-    until: 2026-12-22T16:33:16Z
-    released: 2026-12-21T20:51:53Z
+    result: pass
     at:
-      buildwarden/buildwarden-relay: 36b92f2e32480fcb37b267ba412f2e5e576f7a2d
-      buildwarden/buildwarden-specs: 83525ec2503a8eacfc3dc75e9138e3e8311ed30e
-    why: every linux-kvm case passed at relay 36b92f2e3248, specs ff005cc47987 (evidence/m3-relay-host-mode/linux-kvm-36b92f2e3248.md), but specs feat/m3-relay-host-mode moved to 83525ec2503a during the run and build is owed again, so the pass could not be marked; rerun at the new heads
-  - step: validate/linux-kvm
-    by: host:linux-kvm/linux-amd64-tester1.attended-20261221T213458Z
-    until: 2026-12-22T17:35:02Z
-    released: 2026-12-21T21:51:33Z
-    at:
-      buildwarden/buildwarden-relay: aaeb80156a3d034691907d6fe9ecc02db2ac4ecc
-      buildwarden/buildwarden-specs: c7eeae3764012e1e99decd391427ef7effa37e43
-    why: every linux-kvm case passed at relay aaeb80156a3d, specs f0fa619ec99c (evidence/m3-relay-host-mode/linux-kvm-aaeb80156a3d.md), but specs moved to c7eeae3 (conformance/launch/frames_unix.go, built on Linux too) during the run and build is owed again; rerun at the new heads
-  - step: validate/linux-kvm
+      buildwarden/buildwarden-relay: 7208597e29d20349df00ec2d02f8f2761e8b8ab6
+      buildwarden/buildwarden-specs: a97e5c2c083efe17e7d4f9802aedaa0d98a63b93
     by: host:linux-kvm/linux-amd64-tester1.attended-20261221T220716Z
-    until: 2026-12-22T18:07:20Z
+    when: 2026-12-21T22:24:17Z
+    note: 'attended: relay-host every case of the five pinned suites passes in 6 of 6 conformance runs at relay 7208597e29d2, specs a97e5c2c083e; relay-vm and relay-container pass too; parity''s vm and host pairs pass; relay-oci not run (no image: docker group); evidence/m3-relay-host-mode/linux-kvm-7208597e29d2.md'
