@@ -223,6 +223,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: 5a27dacf90ee5d61cfbc999288e0edf56c10284e
       buildwarden/buildwarden-specs: c7eeae3764012e1e99decd391427ef7effa37e43
+  - id: f12
+    class: note
+    rule: 'Review: duplication'
+    where: buildwarden/buildwarden-specs:conformance/launch/frames_unix.go:29
+    text: The buffer sizing (4 MiB SO_SNDBUF and SO_RCVBUF on both ends, errors ignored) repeats conformance/sandbox/ns_linux.go socketPair's loop, which the trunk has. One frame-pair helper (or a shared constant and setter) would keep the two sizes from drifting; the ignored errors there are the trunk's behaviour, not this diff's.
+    by: cloud/20261221T215806Z
+    found_at:
+      buildwarden/buildwarden-relay: 5a27dacf90ee5d61cfbc999288e0edf56c10284e
+      buildwarden/buildwarden-specs: c7eeae3764012e1e99decd391427ef7effa37e43
 marks:
   - step: design
     result: pass
