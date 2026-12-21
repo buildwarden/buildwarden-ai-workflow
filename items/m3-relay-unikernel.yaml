@@ -1,0 +1,16 @@
+item: m3-relay-unikernel
+title: 'M3 part 2: the relay as a Hermit unikernel, on qemu, with throughput compared across the relay''s forms'
+kind: scoped
+priority: 5
+brief:
+  problem: 'relay-hermit is an empty main: the relay has no unikernel form, although the spike proved Hermit boots with a raw build-link NIC, an upstream NIC and entropy, and M3 part 1 gave relay-core the frame path that NIC needs. Nor does anyone know how the relay''s forms compare in throughput.'
+work:
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/m3-relay-unikernel
+  - repository: buildwarden/buildwarden-specs
+    trunk: program/componentization
+    branch: feat/m3-relay-unikernel
+hosts:
+  - linux-kvm
+  - macos-qemu
