@@ -260,7 +260,11 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261220T221559Z
     when: 2026-12-20T22:32:53Z
     note: 'attended: relay-host every case of the five pinned suites passes in 6 of 6 conformance runs at relay eae3ce647c5c, specs fff38b4c4d0e; relay-vm and relay-container pass too; parity''s vm and host pairs pass; relay-oci not run (no image: docker group); evidence/m3-relay-host-mode/linux-kvm-eae3ce647c5c.md'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 36b92f2e32480fcb37b267ba412f2e5e576f7a2d
+      buildwarden/buildwarden-specs: ff005cc47987826837b22695bedc5ed08df2afc9
     by: cloud/20261221T202237Z
-    until: 2026-12-21T22:22:55Z
+    when: 2026-12-21T20:30:17Z
+    note: 'relay pins to specs ff005cc (12 darwin aliases, Jeff 2026-12-21); gate and relay-host suites green; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
