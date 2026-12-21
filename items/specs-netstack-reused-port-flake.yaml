@@ -1,0 +1,3 @@
+item: specs-netstack-reused-port-flake
+title: 'buildwarden-specs conformance/netstack TestCaptureTakesAReusedSourcePort failed once in CI (connection 2 from port 40000 refused) at 83525ec, a commit that does not touch netstack, and passes 20 of 20 locally: find why a reconnection from a reused source port is sometimes refused'
+priority: 73
