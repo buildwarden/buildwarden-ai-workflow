@@ -14,6 +14,13 @@ suites, and compares the throughput of the relay's forms.
   the forms, to get an idea of them.
 - 2026-12-21: no driver changes; TLS stays on graviola and a run-time failure
   under Hermit comes back to him; the claim stays on TCP.
+- 2026-12-21 (q1): reproducible images are skipped for now: the kernel
+  embeds its build time, so two builds differ.
+- 2026-12-21 (q1): one named `unsafe` function in relay-hermit opens the build
+  link's packet socket.
+- 2026-12-21 (q1): RDSEED or the entropy device is enough to start; with
+  neither the relay refuses. Our qemu, firecracker and vz drivers all give
+  the device.
 
 ## Decided without Jeff
 
