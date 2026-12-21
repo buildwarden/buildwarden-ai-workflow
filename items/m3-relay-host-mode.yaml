@@ -173,6 +173,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: f466b5d5a102bee42a374f5575c9184806807583
       buildwarden/buildwarden-specs: 0d4db46267bccee3d2a32aa046b25e3face9ec00
+  - id: f7
+    class: fix
+    rule: 'Review: completeness (design decision 12, q4)'
+    where: buildwarden/buildwarden-specs:conformance/launch/host.go:171
+    text: 'Decision 12 (Jeff, q4) has the harness probe every pf redirect before any case, so that a machine without them fails once, naming it and the command. probeRedirect, the only code that detects a missing redirect, has no test: every test passes a fake probe (redirected, missing, all, udp53), and launch.go is the only caller of the real one. Trigger: make probeRedirect return nil, or drop the UDP read and its comparison, or accept on the wrong listener; go test ./conformance/... still passes, and the Mac (whose redirects are in place) passes too, so a machine without them is no longer refused at start and fails in every case instead. Fix: a test of probeRedirect on 127.0.0.1 for tcp and udp: with from == to (a free port: what is sent reaches the listener) it returns nil; with from a free port nothing listens on (no redirect) it returns an error, within probeLimit.'
+    by: cloud/20261221T210919Z
+    found_at:
+      buildwarden/buildwarden-relay: aaeb80156a3d034691907d6fe9ecc02db2ac4ecc
+      buildwarden/buildwarden-specs: 67ad4fe4db4255a9cc5e19c8efb62e1ff93d88c8
 marks:
   - step: design
     result: pass
