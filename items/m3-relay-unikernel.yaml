@@ -4,6 +4,21 @@ kind: scoped
 priority: 5
 brief:
   problem: 'relay-hermit is an empty main: the relay has no unikernel form, although the spike proved Hermit boots with a raw build-link NIC, an upstream NIC and entropy, and M3 part 1 gave relay-core the frame path that NIC needs. Nor does anyone know how the relay''s forms compare in throughput.'
+  use_cases:
+  - The conformance harness boots the relay's unikernel under qemu, x86_64 on linux-kvm and aarch64 on the Mac, and the pinned relay suites pass.
+  - A build behind the unikernel takes its lease, resolves names and fetches over HTTP and HTTPS, every byte recorded as in the relay's other forms.
+  - Jeff reads one table of throughput for the relay's forms, taken with the same workload on the same machine, and gets an idea of what each form costs.
+  out_of_scope:
+  - 'firecracker and vz: m3-unikernel-firecracker-vz.'
+  - 'Any driver change: drivers adopt the unikernel after M6.'
+  - A claim endpoint that is not TCP, vsock included (S4, left out by Jeff 2026-12-19).
+  - 'A throughput floor: the numbers are evidence, not a gate.'
+  - Raising anything with hermit-os (Decision 15).
+  approach: 'relay-hermit runs relay-core: M3 part 1''s frame path on the raw build-link NIC (the spike''s packet sockets), upstream and the claim over TCP on Hermit''s own NIC, and no start without an entropy device. Reproducible images for x86_64 and aarch64, built from BuildWarden''s pinned Hermit forks. A qemu conformance target per architecture. TLS stays on graviola: if it fails at run time under Hermit (its x86_64 AVX check is unverified there), the design or build stops and asks Jeff about relay-tls-aws-lc-rs. Throughput is measured with one repeatable workload for the unikernel, host mode, the kernel path and the appliance, with the Go relay as the baseline where it runs, and recorded as evidence with the machine, the versions and the spread.'
+  alternatives:
+  - 'One item for all three hypervisors: too large to review, and firecracker''s MMIO virtio is a risk of its own (Jeff agreed the split).'
+  - 'A pass/fail throughput bar: Jeff wants comparable numbers first, with no hard bar.'
+  - 'aws-lc-rs from the start: a C toolchain and a Hermit cross-build nobody has tried, for a problem not yet seen.'
 work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
