@@ -11,7 +11,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| m3-relay-host-mode | 5 | working | validate/linux-kvm (host:linux-kvm); validate/macos-vz (host:macos-vz, leased to host:macos-vz/macbook.attended-20261221T203102Z) |
+| m3-relay-host-mode | 5 | working | build (cloud, waits for q4) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
 | runtime-former-values-removal | 8 | held |  |
@@ -65,8 +65,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-base-image-check-cadence | 70 | idea |  |
 | native-tick-removes-leased-worktree | 71 | idea |  |
 | relay-vm-bootcfg-second-fetch-unrecorded | 72 | idea |  |
+| specs-netstack-reused-port-flake | 73 | idea |  |
 
 43 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- m3-relay-host-mode: q4 (blocks build): How should the macOS harness serve the upstream ports below 1024 (DNS 53, origins 80 and 443), now that binding 0.0.0.0 and filtering by address is shown not to work? Decision 12 has the darwin harness run unprivileged on lo0 aliases; validate/macos-vz at relay 36b92f2 failed because macOS lets an unprivileged process bind a port below 1024 only on the wildcard address (evidence/m3-relay-host-mode/macos-vz-36b92f2e3248.md). I built the wildcard-and-filter fix on specs #19 (83525ec: attach.Shared, each server on 0.0.0.0:<port> given only what is sent to its own alias, replies from it) and ran relay-guest-api against relay-host through that darwin path on Linux, with the 12 aliases in a network namespace: 67 pass, 2 fail, and both failures are inherent to the shared wildcard socket, not fixable in the harness. 1) GUEST-16 (when no resolver answers, SERVFAIL): a resolver set Failing can no longer refuse UDP, since only the kernel sends ICMP port unreachable and the wildcard socket still holds port 53 for the other resolvers; the datagram is dropped, the relay waits 5 s per resolver, and the build's 10 s DNS limit expires first. GUEST-15's refused-resolver case passes, but only through the 5 s timeout, not the refusal it is meant to test. 2) GUEST-57 (nothing answers at the claim address 127.0.0.1): the origins' wildcard listeners on 80 and 443 accept connections to 127.0.0.1 too, so the probe sees TCP 80 and 443 answered. The darwin start, the Mac's provisioning in the specs README, and whether macos-vz can pass depend on the answer; the relay is not implicated (on Linux relay-host passes every case at 83525ec).
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -128,6 +133,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - relay-base-image-check-cadence: an idea to scope: The container driver's relay-from-source build (container.go, FROM alpine:latest) checks the base image against Docker Hub on every build, so a build-link run makes about twenty checks and hits the anonymous pull limit (429s on linux-amd64-tester1, 2026-12-18: docker rootful cases 3 and 4, docker rootless case 4): check it at a cadence, at most once an hour (Jeff)
 - native-tick-removes-leased-worktree: an idea to scope: native-tick.sh's clean_worktrees removes every clean detached worktree under .scratch, whatever its item, so a scheduled tick deletes the worktree an attended native session is validating in (it checks out origin/<branch> detached, as the native skill says) while that session's lease is live: at 2026-12-20T00:10Z the windows-desktop tick removed .scratch/buildwarden/buildwarden-driver-hyperv/build-link-hyperv mid-round, leased to host:windows-hyperv/windows-desktop.attended-20261220T000501Z until 20:05Z; keep a detached worktree whose item is open, or whose item's step a live lease holds
 - relay-vm-bootcfg-second-fetch-unrecorded: an idea to scope: relay-vm intermittently records only one of two /bootstrap fetches as a 200 body (BOOTCFG-1/2 conformance, 1 of 6 runs at relay 6eae5136d69a on linux-amd64-tester1, 2026-12-20; evidence/m3-relay-host-mode/linux-kvm-6eae5136d69a.md)
+- specs-netstack-reused-port-flake: an idea to scope: buildwarden-specs conformance/netstack TestCaptureTakesAReusedSourcePort failed once in CI (connection 2 from port 40000 refused) at 83525ec, a commit that does not touch netstack, and passes 20 of 20 locally: find why a reconnection from a reused source port is sometimes refused
 
 ## Notes
 
