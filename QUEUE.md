@@ -11,7 +11,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| m3-relay-host-mode | 5 | pr-ready | merge (machine:windows-desktop) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
 | runtime-former-values-removal | 8 | held |  |
@@ -67,7 +66,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-vm-bootcfg-second-fetch-unrecorded | 72 | idea |  |
 | specs-netstack-reused-port-flake | 73 | idea |  |
 
-43 items have merged (`items/done/`).
+44 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -139,9 +138,3 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/macos-vz: the profile of buildwarden/buildwarden at main lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at main lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
 - validate/qemu-any: the profile of buildwarden/buildwarden at main lists no native.checks.qemu-any, so a round after any change of the branch re-runs the whole suite
-- m3-relay-host-mode: validate/linux-kvm: buildwarden/buildwarden-relay lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
-- m3-relay-host-mode: validate/macos-vz: buildwarden/buildwarden-relay lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
-- m3-relay-host-mode: validate/linux-kvm: buildwarden/buildwarden-specs lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
-- m3-relay-host-mode: validate/macos-vz: buildwarden/buildwarden-specs lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
-- validate/linux-kvm: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
-- validate/macos-vz: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
