@@ -347,7 +347,7 @@ specification and a black-box conformance suite in the specs repository; seam
 
 | # | Seam | Between | Written today | Change in the program |
 |---|---|---|---|---|
-| 1 | Claim protocol (`relay-claim`) | Claimant (`warden`'s session) and relay | No | Written down. The claimant opens the connection at an endpoint the driver reports (TCP in K1; other transports are what remains of S4). |
+| 1 | Claim protocol (`relay-claim`) | Claimant (`warden`'s session) and relay | No | Written down. The claimant opens the connection at an endpoint the driver reports (TCP; any other transport is left out of the program, S4). *Amended 2026-12-21.* |
 | 2 | Collector protocol (`collector`) | Relay and collector | A package comment in `collector/collector.go` | Written down, with a suite that runs against any collector as well as any relay (a1). |
 | 3 | Relay guest API (`relay-guest-api`) | Relay and executor | No | Written down. Truststore endpoints added. |
 | 4 | Ledger format and schemas (`ledger-format`) | Relay and every reader | Yes, `specs/` | Moves to the specs repository at M6, with RELAY-01 to RELAY-08. |
@@ -377,7 +377,7 @@ no M4.
 | S1 | Create the specs repository. Write seams 1, 2, 3, 5 and 6. Build the conformance harness so it runs against any relay binary or image, and against any collector. Link the book and the specs both ways. Fill `seams` in `tools/tier1/rules.yaml`. | The suites pass against the Go relay and the disk collector. |
 | S2 | Folded into M5 (Decision 9). | M5's done-when. |
 | S3 | The build-link guarantee in the driver contract: the guarantee; the two classes and how a driver declares its class; what a by-configuration driver checks before each build; and what each driver's own native validation must prove. Each driver's own item (`build-link-<driver>`) applies them. | The driver contract states them. |
-| S4 | Mostly absorbed into K1, which settles that `warden` claims at an endpoint the driver reports. What remains: the claim specification's transport section, and a claim endpoint that is not TCP. | A relay reachable only over a non-TCP endpoint is claimed without a driver-side forward. |
+| S4 | Left out of the program. K1 absorbed most of it: `warden` claims at an endpoint the driver reports. The rest, a claim endpoint that is not TCP, is scoped only when a supported driver needs it or a feature request is filed. *Amended 2026-12-21.* | Nothing: no phase waits for it. *Amended 2026-12-21.* |
 
 **Track K, kit and drivers**
 
@@ -409,7 +409,7 @@ no M4.
 | 0 | The queue drain, then P0 | P0 merged; the freeze starts |
 | 1 | P1, S1, M1 | The one queue works across repositories; suites pass on the Go relay |
 | 2 | S3, K1, M2 | `warden` runs a driver binary; the suite passes |
-| 3 | K2 and K3, the five extractions side by side, each driver's `build-link-<driver>` after its own extraction; M3; S4 (amended 2026-12-14) | Every driver runs as a binary from its own repository and proves the build-link guarantee there; unikernel and host mode pass the suites (amended 2026-12-14) |
+| 3 | K2 and K3, the five extractions side by side, each driver's `build-link-<driver>` after its own extraction; M3 (amended 2026-12-14, 2026-12-21) | Every driver runs as a binary from its own repository and proves the build-link guarantee there; unikernel and host mode pass the suites (amended 2026-12-14) |
 | 4 | M5 (amended 2026-12-14) | The Rust relay serves the truststores (amended 2026-12-14) |
 | 5 | M6 per driver (amended 2026-12-14) | Go relay retired |
 | 6 | K5 | Driver index live |
@@ -952,6 +952,27 @@ the wording each had:
 
 This entry does not amend the **Archive summary**, whose "ended by Jeff no
 earlier than wave 4 (14, a4)" records a4 as it was approved.
+
+**2026-12-21, by `program-doc-s4-left-out`**, on a decision Jeff took on
+2026-12-19. S4, a claim endpoint that is not TCP, is left out of the program:
+it is scoped only when a supported driver needs it or a feature request is
+filed. No supported driver needs it today: each one reports a TCP claim
+endpoint, qemu by forwarding its relay VM's port to host loopback. The claim
+specification needs nothing for it either: it already defines the claim over
+a byte stream the claimant opens, with TCP as its one binding (CLAIM-1,
+CLAIM-2). Amended in place, with the wording each had:
+
+- Seam 1's row of **The seams**, its change: "... at an endpoint the driver
+  reports (TCP in K1; other transports are what remains of S4)."
+- The S4 row: "Mostly absorbed into K1, which settles that `warden` claims at
+  an endpoint the driver reports. What remains: the claim specification's
+  transport section, and a claim endpoint that is not TCP.", done when "A
+  relay reachable only over a non-TCP endpoint is claimed without a
+  driver-side forward."
+- **Order**, wave 3: "...; M3; S4 (amended 2026-12-14)".
+
+This entry does not amend the **Archive summary**, which lists S4 among the
+phases as it was approved.
 
 ## Consolidation
 
