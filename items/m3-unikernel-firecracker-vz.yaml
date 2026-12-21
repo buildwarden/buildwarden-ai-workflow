@@ -1,0 +1,18 @@
+item: m3-unikernel-firecracker-vz
+title: 'M3 part 2: the unikernel on firecracker and vz, with throughput'
+kind: scoped
+priority: 5
+after:
+  - m3-relay-unikernel
+brief:
+  problem: 'The relay''s unikernel is to run on firecracker and vz as well as qemu, and the conformance harness can launch neither: nothing shows that the image boots, passes the suites or performs there.'
+work:
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/m3-unikernel-firecracker-vz
+  - repository: buildwarden/buildwarden-specs
+    trunk: program/componentization
+    branch: feat/m3-unikernel-firecracker-vz
+hosts:
+  - linux-kvm
+  - macos-vz
