@@ -449,3 +449,6 @@ leases:
       buildwarden/buildwarden-relay: aaeb80156a3d034691907d6fe9ecc02db2ac4ecc
       buildwarden/buildwarden-specs: c7eeae3764012e1e99decd391427ef7effa37e43
     why: every linux-kvm case passed at relay aaeb80156a3d, specs f0fa619ec99c (evidence/m3-relay-host-mode/linux-kvm-aaeb80156a3d.md), but specs moved to c7eeae3 (conformance/launch/frames_unix.go, built on Linux too) during the run and build is owed again; rerun at the new heads
+  - step: review
+    by: cloud/20261221T215806Z
+    until: 2026-12-22T00:05:41Z
