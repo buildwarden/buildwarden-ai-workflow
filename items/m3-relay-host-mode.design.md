@@ -104,6 +104,16 @@
     package's. That list is only the 12 documentation addresses the suites
     and the harness use, and a test fails if a case names one it lacks
     (Jeff, 2026-12-21: aliasing all 762 hung the Mac's mDNSResponder).
+    macOS lets an unprivileged process bind a port below 1024 on the
+    wildcard address only, so on darwin the harness's upstream servers on
+    53, 80 and 443 bind that port plus 10000 on their own alias, and the
+    same launchd job loads `pf` rules (anchor
+    `com.apple/buildwarden-conformance`) that redirect each alias's 53, 80
+    and 443 to them on the same alias. Every case keeps its behaviour: a
+    closed port is refused by the kernel and 127.0.0.1 is untouched. The
+    harness probes every redirect before any case, and a missing one is an
+    error that names it and the command. The README gives the aliases and
+    the `pf` rules as one command and one launchd job. (Jeff, q4.)
 13. **One target file serves both systems.** It is `conformance/targets/
     relay-host.toml` in the relay, with `os` naming linux and darwin, an
     `exec` launcher, `relay.link = "frames"` and argv `--mode=host
@@ -275,9 +285,10 @@ The posture holds for these reasons:
 
 On macOS the relay is an unsandboxed host process, as the Go relay is on vz
 today. Harness side: the macOS run is an unprivileged process of the host
-and changes no network. The documentation-range aliases on `lo0` are the
-test machine's provisioning (decision 12); they are not routed beyond the
-machine, and no BuildWarden user needs them.
+and changes no network. The documentation-range aliases on `lo0` and the
+`pf` redirect of their ports 53, 80 and 443 are the test machine's
+provisioning (decision 12); they touch only those addresses, are not
+routed beyond the machine, and no BuildWarden user needs them.
 
 ## Tests
 
@@ -303,8 +314,8 @@ machine, and no BuildWarden user needs them.
 - **Conformance, macOS (macos-vz):** `cargo xtask conformance build` and
   `run` on the macbook. They build relay-native for `aarch64-apple-darwin`
   and run the five pinned suites against `relay-host.toml` through decision
-  12's darwin start, unprivileged, with the `lo0` aliases' launchd job
-  installed once by root, as the harness README says. Every case passes, the DHCP, DNS, HTTP and HTTPS ones included.
+  12's darwin start, unprivileged, with the launchd job of the `lo0`
+  aliases and the `pf` redirect installed once by root, as the harness README says. Every case passes, the DHCP, DNS, HTTP and HTTPS ones included.
   That is use cases 2 and 3 on macOS. No VZ VM is booted: the harness's
   socket pair has the attachment's shape, and VZ itself is M6's.
 - **buildwarden-specs:** the darwin start has its own `go test`, against

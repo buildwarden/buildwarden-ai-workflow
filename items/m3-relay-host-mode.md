@@ -9,6 +9,12 @@ adopt the Rust relay in M6, and the frame stack is what the Hermit unikernel
 
 ## Decided by Jeff
 
+- 2026-12-21 (q4): on darwin the harness's upstream servers on 53, 80 and
+  443 bind that port plus 10000 on their own `lo0` alias, unprivileged, and
+  `pf`, loaded by the same one-time root launchd job as the aliases,
+  redirects each alias's low ports to them. It replaces the shared wildcard
+  socket (`attach.Shared`), which could not refuse a Failing resolver's UDP
+  (GUEST-16) and answered 127.0.0.1 on 80 and 443 (GUEST-57).
 - 2026-12-21: on darwin the harness needs only the 12 documentation
   addresses the suites and the harness use as `lo0` aliases
   (`upstream.HostAddresses`), not all 762: that many aliases hung the
@@ -95,14 +101,14 @@ adopt the Rust relay in M6, and the frame stack is what the Hermit unikernel
   streamed body's earlier reply is "answered before the body ended". The
   trunk's client read it as early, a race a host-mode relay on loopback
   lost now and then (COLLIN-29 at validate/linux-kvm, 1b1c58c).
-- Pending q4 (Jeff): on darwin, where an unprivileged process binds a port
-  below 1024 on the wildcard address only, the upstream servers on such a
-  port share its wildcard socket and each is given only what is sent to its
-  own alias (`attach.Shared`, specs 83525ec). Decision 12 had each bind its
-  alias. Run through that path on Linux, it fails GUEST-16 (a Failing
-  resolver can no longer refuse UDP) and GUEST-57 (127.0.0.1:80 and :443
-  answer), so q4 asks which fix replaces it.
-- The suites' pins move to buildwarden-specs PR #19's head (83525ec, after
+- The `pf` rules go into the anchor `com.apple/buildwarden-conformance`,
+  which macOS's own `/etc/pf.conf` already evaluates, so `pf.conf` is not
+  edited; the high ports are the low ones plus 10000 (10053, 10080, 10443);
+  and the harness probes every redirect (TCP on 53, 80 and 443, UDP on 53,
+  at each alias) before any case, so a machine without them fails once,
+  naming the command. The README's job is `com.buildwarden.conformance`,
+  and replaces an aliases-only job.
+- The suites' pins move to buildwarden-specs PR #19's head (67ad4fe, after
   its merge of #20's truststore cases) as the interim pin, relaxed, added to the
   trunk's list of interim commits beside #18's and #20's; they move to its
   tag once it merges and is tagged.
