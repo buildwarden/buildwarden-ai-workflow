@@ -377,6 +377,14 @@ marks:
     by: host:macos-vz/macbook.attended-20261221T213505Z
     when: 2026-12-21T21:40:10Z
     note: 'Conformance, macOS: 101 pass, 42 fail (the low-port fail is gone). Cause 1, a relay defect on macOS: the resolver''s UDP socket is connected, then sent to with send_to, which BSD refuses (EISCONN, ''Socket is already connected (os error 56)'', crates/relay-native/src/unix/net.rs Udp::send), so every DNS case and every named upstream or collector fails. Cause 2, not yet explained: some bodies from the relay to the build stall on the frames link (i/o timeout after the headers). Gate passes; network unchanged; evidence/m3-relay-host-mode/macos-vz-aaeb80156a3d.md'
+  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 5a27dacf90ee5d61cfbc999288e0edf56c10284e
+      buildwarden/buildwarden-specs: c7eeae3764012e1e99decd391427ef7effa37e43
+    by: host:macos-vz/macbook.attended-20261221T213505Z
+    when: 2026-12-21T21:54:49Z
+    note: 'the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
 leases:
   - step: validate/linux-kvm
     by: host:linux-kvm/linux-amd64-tester1.attended-20261221T203312Z
@@ -394,6 +402,3 @@ leases:
       buildwarden/buildwarden-relay: aaeb80156a3d034691907d6fe9ecc02db2ac4ecc
       buildwarden/buildwarden-specs: c7eeae3764012e1e99decd391427ef7effa37e43
     why: every linux-kvm case passed at relay aaeb80156a3d, specs f0fa619ec99c (evidence/m3-relay-host-mode/linux-kvm-aaeb80156a3d.md), but specs moved to c7eeae3 (conformance/launch/frames_unix.go, built on Linux too) during the run and build is owed again; rerun at the new heads
-  - step: build
-    by: host:macos-vz/macbook.attended-20261221T213505Z
-    until: 2026-12-22T17:40:26Z
