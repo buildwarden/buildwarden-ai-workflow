@@ -268,10 +268,15 @@ marks:
     by: cloud/20261221T202237Z
     when: 2026-12-21T20:30:17Z
     note: 'relay pins to specs ff005cc (12 darwin aliases, Jeff 2026-12-21); gate and relay-host suites green; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 36b92f2e32480fcb37b267ba412f2e5e576f7a2d
+      buildwarden/buildwarden-specs: ff005cc47987826837b22695bedc5ed08df2afc9
     by: cloud/20261221T202237Z
-    until: 2026-12-21T22:30:37Z
+    when: 2026-12-21T20:32:25Z
+    note: 'delta pass: 12-address alias set, double Stop fix, pin move; no findings'
+leases:
   - step: validate/macos-vz
     by: host:macos-vz/macbook.attended-20261221T203102Z
     until: 2026-12-22T16:31:11Z
