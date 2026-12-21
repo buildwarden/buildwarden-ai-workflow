@@ -1,0 +1,3 @@
+item: hermit-poll-timeout
+title: 'The carried Hermit kernel''s poll() with a timeout never returns when idle: block_on passes start plus timeout as a relative futex wait, so connect_timeout and any timed poll hang (the relay avoids it by never using one)'
+priority: 74
