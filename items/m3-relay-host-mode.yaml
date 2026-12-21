@@ -340,6 +340,14 @@ marks:
     by: cloud/20261221T210919Z
     when: 2026-12-21T21:27:04Z
     note: 'q4 applied: pf redirect (53/80/443 to 10053/10080/10443) replaces the shared socket; relay pins to specs 67ad4fe; gate and relay-host suites green; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
+  - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden-relay: aaeb80156a3d034691907d6fe9ecc02db2ac4ecc
+      buildwarden/buildwarden-specs: 67ad4fe4db4255a9cc5e19c8efb62e1ff93d88c8
+    by: cloud/20261221T210919Z
+    when: 2026-12-21T21:30:20Z
+    note: 'delta: f7 (probeRedirect untested) open; f8-f10 notes'
 leases:
   - step: validate/linux-kvm
     by: host:linux-kvm/linux-amd64-tester1.attended-20261221T203312Z
@@ -349,6 +357,3 @@ leases:
       buildwarden/buildwarden-relay: 36b92f2e32480fcb37b267ba412f2e5e576f7a2d
       buildwarden/buildwarden-specs: 83525ec2503a8eacfc3dc75e9138e3e8311ed30e
     why: every linux-kvm case passed at relay 36b92f2e3248, specs ff005cc47987 (evidence/m3-relay-host-mode/linux-kvm-36b92f2e3248.md), but specs feat/m3-relay-host-mode moved to 83525ec2503a during the run and build is owed again, so the pass could not be marked; rerun at the new heads
-  - step: review
-    by: cloud/20261221T210919Z
-    until: 2026-12-21T23:27:28Z
