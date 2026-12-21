@@ -182,6 +182,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: aaeb80156a3d034691907d6fe9ecc02db2ac4ecc
       buildwarden/buildwarden-specs: 67ad4fe4db4255a9cc5e19c8efb62e1ff93d88c8
+  - id: f8
+    class: note
+    rule: 'Review: checks'
+    where: buildwarden/buildwarden-specs:conformance/launch/host_test.go:135
+    text: TestHostRelayUpstreamListensAtTheRedirectPorts skips on any Listen error, saying 127.0.0.1:10443 is taken. If hostRelay.Network(Upstream) lost its redirect (attach.Host in place of HostRedirected), the listen on 127.0.0.1:443 fails with permission denied for a non-root user (the Mac, or Linux with ip_unprivileged_port_start at 1024) and the test skips instead of failing; as root, as in the cloud, it fails as meant. Suggest skipping only on EADDRINUSE (errors.Is(err, syscall.EADDRINUSE)) and failing on anything else.
+    by: cloud/20261221T210919Z
+    found_at:
+      buildwarden/buildwarden-relay: aaeb80156a3d034691907d6fe9ecc02db2ac4ecc
+      buildwarden/buildwarden-specs: 67ad4fe4db4255a9cc5e19c8efb62e1ff93d88c8
 marks:
   - step: design
     result: pass
