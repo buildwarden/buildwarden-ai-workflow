@@ -107,6 +107,7 @@ questions:
     asked_at: 2026-12-21T20:52:10Z
     answer: 'Option 1 (Jeff, 2026-12-21): a pf redirect added by the same one-time root launchd job; each alias''s 53, 80 and 443 go to a high port on the same alias, which the harness binds unprivileged. Every case keeps its exact behaviour and Mac runs stay unattended. Replace the shared wildcard socket (attach.Shared) with this; the specs README gives the provisioning (aliases plus the pf anchor) as one launchd job.'
     answered_at: 2026-12-21T21:09:15Z
+    applied: 67ad4fe4db4255a9cc5e19c8efb62e1ff93d88c8
 findings:
   - id: f1
     class: fix
