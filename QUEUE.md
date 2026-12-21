@@ -11,7 +11,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| m3-relay-host-mode | 5 | working | validate/linux-kvm (host:linux-kvm); validate/macos-vz (host:macos-vz) |
+| m3-relay-host-mode | 5 | pr-ready | merge (machine:windows-desktop) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
 | runtime-former-values-removal | 8 | held |  |
