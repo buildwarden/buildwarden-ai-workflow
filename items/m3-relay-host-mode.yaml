@@ -411,6 +411,14 @@ marks:
     by: host:macos-vz/macbook.attended-20261221T213505Z
     when: 2026-12-21T21:57:41Z
     note: 'Conformance, macOS: 143 pass, 0 fail, 8 n/a, unprivileged, with the 12 lo0 aliases and the pf redirect; gate passes; the specs darwin start''s go test passes; network unchanged at every step; evidence/m3-relay-host-mode/macos-vz-5a27dacf90ee.md'
+  - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden-relay: 5a27dacf90ee5d61cfbc999288e0edf56c10284e
+      buildwarden/buildwarden-specs: c7eeae3764012e1e99decd391427ef7effa37e43
+    by: cloud/20261221T215806Z
+    when: 2026-12-21T22:00:17Z
+    note: 'delta: f11 (darwin framePair ignores setsockopt errors) open; f12 note'
 leases:
   - step: validate/linux-kvm
     by: host:linux-kvm/linux-amd64-tester1.attended-20261221T203312Z
@@ -428,6 +436,3 @@ leases:
       buildwarden/buildwarden-relay: aaeb80156a3d034691907d6fe9ecc02db2ac4ecc
       buildwarden/buildwarden-specs: c7eeae3764012e1e99decd391427ef7effa37e43
     why: every linux-kvm case passed at relay aaeb80156a3d, specs f0fa619ec99c (evidence/m3-relay-host-mode/linux-kvm-aaeb80156a3d.md), but specs moved to c7eeae3 (conformance/launch/frames_unix.go, built on Linux too) during the run and build is owed again; rerun at the new heads
-  - step: review
-    by: cloud/20261221T215806Z
-    until: 2026-12-21T23:58:17Z
