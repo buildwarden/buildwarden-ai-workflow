@@ -456,6 +456,14 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261221T220716Z
     when: 2026-12-21T22:24:17Z
     note: 'attended: relay-host every case of the five pinned suites passes in 6 of 6 conformance runs at relay 7208597e29d2, specs a97e5c2c083e; relay-vm and relay-container pass too; parity''s vm and host pairs pass; relay-oci not run (no image: docker group); evidence/m3-relay-host-mode/linux-kvm-7208597e29d2.md'
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 7208597e29d20349df00ec2d02f8f2761e8b8ab6
+      buildwarden/buildwarden-specs: a97e5c2c083efe17e7d4f9802aedaa0d98a63b93
+    by: cloud/20261221T222901Z
+    when: 2026-12-21T22:29:19Z
+    note: merged as buildwarden/buildwarden-relay 758f482469bd0e5966b8ec4f810cc5fe12a936d8, buildwarden/buildwarden-specs c6f1d6fc30da3a70c50bbef84535efcefffae6b0
 leases:
   - step: publish
     by: cloud/20261221T222438Z
@@ -465,6 +473,3 @@ leases:
       buildwarden/buildwarden-relay: 7208597e29d20349df00ec2d02f8f2761e8b8ab6
       buildwarden/buildwarden-specs: a97e5c2c083efe17e7d4f9802aedaa0d98a63b93
     why: published
-  - step: merge
-    by: cloud/20261221T222901Z
-    until: 2026-12-22T00:29:14Z
