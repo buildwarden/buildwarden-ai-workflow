@@ -29,6 +29,19 @@ work:
 hosts:
   - linux-kvm
   - macos-qemu
+triggers:
+  - kind: seam
+    why: the harness's target format and qemu launcher change in specs (frames build link, darwin, new keys and placeholders, modern-only virtio devices); relay gains targets and moves its pins; no v1.md changes
+    by: cloud/20261221T231226Z
+    raised_at: 2026-12-21T23:14:01Z
+  - kind: security
+    why: 'a new relay form on the trust boundary: one new unsafe site with changed lint and scan rules, a raw build-link NIC, the claim token on the kernel command line, kernel and loader dependencies outside deny.toml'
+    by: cloud/20261221T231226Z
+    raised_at: 2026-12-21T23:14:01Z
+  - kind: surface
+    why: new kernel command line words, refusals, console output, xtask commands (unikernel build, bench), target files and target-format keys
+    by: cloud/20261221T231226Z
+    raised_at: 2026-12-21T23:14:01Z
 questions:
   - id: q1
     text: |-
@@ -57,20 +70,9 @@ questions:
     answer: '1c, 2a, 3a, each picked on its own card on 2026-12-21. 1: skip reproducible images for now; two builds of the same source will differ, which drops that part of the brief. 2: yes, that one unsafe function, run once at start, named in docs/invariants.md, and allowed alone by the checks. 3: yes, either source is enough: RDSEED or the entropy device; with neither the relay refuses to start.'
     answered_at: 2026-12-21T23:12:04Z
     applied: design
-leases:
+marks:
   - step: design
-    by: jeff
-    until: 2026-12-22T00:34:46Z
-    released: 2026-12-21T22:35:10Z
-    at:
-      buildwarden/buildwarden-relay: ""
-      buildwarden/buildwarden-specs: ""
-    why: handed off
-  - step: design
-    by: cloud/20261221T223513Z
-    until: 2026-12-22T00:35:18Z
-    released: 2026-12-21T23:05:02Z
-    why: waiting on q1
-  - step: design
+    result: pass
     by: cloud/20261221T231226Z
-    until: 2026-12-22T01:12:34Z
+    when: 2026-12-21T23:14:01Z
+    note: design complete, q1 applied
