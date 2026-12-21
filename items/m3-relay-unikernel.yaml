@@ -34,14 +34,17 @@ triggers:
     why: the harness's target format and qemu launcher change in specs (frames build link, darwin, new keys and placeholders, modern-only virtio devices); relay gains targets and moves its pins; no v1.md changes
     by: cloud/20261221T231226Z
     raised_at: 2026-12-21T23:14:01Z
+    reviewed_at: 2026-12-21T23:15:56Z
   - kind: security
     why: 'a new relay form on the trust boundary: one new unsafe site with changed lint and scan rules, a raw build-link NIC, the claim token on the kernel command line, kernel and loader dependencies outside deny.toml'
     by: cloud/20261221T231226Z
     raised_at: 2026-12-21T23:14:01Z
+    reviewed_at: 2026-12-21T23:15:56Z
   - kind: surface
     why: new kernel command line words, refusals, console output, xtask commands (unikernel build, bench), target files and target-format keys
     by: cloud/20261221T231226Z
     raised_at: 2026-12-21T23:14:01Z
+    reviewed_at: 2026-12-21T23:15:56Z
 questions:
   - id: q1
     text: |-
@@ -76,3 +79,8 @@ marks:
     by: cloud/20261221T231226Z
     when: 2026-12-21T23:14:01Z
     note: design complete, q1 applied
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-21T23:15:56Z
+    note: approved on the decision card, 2026-12-21
