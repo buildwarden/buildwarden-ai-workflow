@@ -8,3 +8,7 @@ work:
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
     branch: feat/program-doc-s4-left-out
+leases:
+  - step: build
+    by: cloud/20261221T223513Z
+    until: 2026-12-22T00:35:31Z
