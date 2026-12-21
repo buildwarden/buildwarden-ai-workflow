@@ -214,6 +214,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: aaeb80156a3d034691907d6fe9ecc02db2ac4ecc
       buildwarden/buildwarden-specs: 67ad4fe4db4255a9cc5e19c8efb62e1ff93d88c8
+  - id: f11
+    class: fix
+    rule: design (a fallback the design does not name); What goes to Jeff, 3
+    where: buildwarden/buildwarden-specs:conformance/launch/frames_unix.go:30
+    text: 'framePair discards both setsockopt errors and goes on with darwin''s default 4 KiB buffers, a fallback the design does not name. Its comment calls that default ''slower but still correct'', but this commit''s own message and the 21:40 validate/macos-vz fail show the default makes bodies stall past the cases'' 10 s: 42 cases failed with i/o timeouts that named no cause. Trigger: a Mac whose kern.ipc.maxsockbuf (or a sandbox limit) refuses 4 MiB, so SO_SNDBUF/SO_RCVBUF return ENOBUFS; the harness starts every frames-link relay silently on 4 KiB buffers and the suites fail case by case at the relay''s bodies, pointing at the relay, not the harness. Fix: return the error from framePair (close both fds), naming the option and the size, as a failure that stops and says what failed; correct the comment. Optionally a launch test that reads SO_RCVBUF back from framePair''s ends, since today only the macos-vz run would notice the loop removed.'
+    by: cloud/20261221T215806Z
+    found_at:
+      buildwarden/buildwarden-relay: 5a27dacf90ee5d61cfbc999288e0edf56c10284e
+      buildwarden/buildwarden-specs: c7eeae3764012e1e99decd391427ef7effa37e43
 marks:
   - step: design
     result: pass
