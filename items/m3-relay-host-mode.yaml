@@ -182,6 +182,11 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: aaeb80156a3d034691907d6fe9ecc02db2ac4ecc
       buildwarden/buildwarden-specs: 67ad4fe4db4255a9cc5e19c8efb62e1ff93d88c8
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden-relay: aaeb80156a3d034691907d6fe9ecc02db2ac4ecc
+      buildwarden/buildwarden-specs: f0fa619ec99c60e5a5a848511e6346cfc37790b3
+    closed_by: cloud/20261221T210919Z
   - id: f8
     class: note
     rule: 'Review: checks'
