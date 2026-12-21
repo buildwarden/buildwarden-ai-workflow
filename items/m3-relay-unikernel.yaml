@@ -29,6 +29,31 @@ work:
 hosts:
   - linux-kvm
   - macos-qemu
+questions:
+  - id: q1
+    text: |-
+      Three answers finish the design; the rest of it is written. A test program booted on the pinned forks under emulated qemu, x86_64 and aarch64: graviola works on both, so TLS stays on it.
+
+      1. Where should the one-line kernel change go that makes the image reproducible? The brief asks for reproducible images, but the carried hermit-kernel embeds its build time (src/fs/mod.rs, build_time_utc!) and ignores SOURCE_DATE_EPOCH, so two builds differ. With that line changed, rebuilds were byte-identical, from another directory too. The image build, the pins and a CI check that compares two builds depend on this.
+      (a) Recommended: a commit on the fork, bw/v0.13.2, where every other deviation lives. It costs you some setup: hermit-kernel in config.yaml and in this item's work, write access for the cloud session, and a tag, v0.13.2-bw.2. You could also push the commit and tag yourself.
+      (b) xtask changes the line in its checkout before building. No setup, but a deviation then lives outside the fork.
+      (c) Leave the image unreproducible for now, which drops that part of the brief.
+
+      2. May relay-hermit have one function with unsafe code? It opens the build link's packet socket and adopts its descriptor, once, at start. Nothing safe opens a packet socket on Hermit; reads and writes afterwards are safe code. This is a second named exception under the rule you set for host mode.
+      (a) Recommended: yes, that one function, named in docs/invariants.md and allowed by the checks individually.
+      (b) No: a safe wrapper is published to crates.io as a crate of its own. The same unsafe code moves there, with a crate to maintain.
+
+      3. Is a processor's RDSEED enough as the entropy source when the VM has no entropy device? The brief says no start without an entropy device. The kernel tries RDSEED first on x86_64, then the device, and fails only with neither, so an x86_64 VM without the device still starts. aarch64 always needs the device.
+      (a) Recommended: yes. It is what the relay-release-forms spec allows (FORM-33), and it needs no change.
+      (b) No: the device is required everywhere, as the brief reads. It needs another commit on the kernel fork.
+    options:
+      - '1a, 2a, 3a (recommended): a commit on the hermit-kernel fork; one named unsafe function in relay-hermit; RDSEED or the device counts as the entropy source'
+      - '1b, 2a, 3a: as above, but xtask edits the kernel line in its checkout, so no fork, config or access change is needed now'
+      - '1c, 2a, 3a: as above, but the image is not byte-for-byte reproducible in this item'
+      - '3b with any of these: a missing entropy device stops the boot even where the processor has RDSEED, which needs a second commit on the kernel fork'
+    blocks: design
+    by: cloud/20261221T223513Z
+    asked_at: 2026-12-21T23:04:15Z
 leases:
   - step: design
     by: jeff
