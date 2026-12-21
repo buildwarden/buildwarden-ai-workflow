@@ -296,3 +296,6 @@ leases:
       buildwarden/buildwarden-relay: 36b92f2e32480fcb37b267ba412f2e5e576f7a2d
       buildwarden/buildwarden-specs: ff005cc47987826837b22695bedc5ed08df2afc9
     why: 'the fix is in buildwarden-specs'' harness and changes decision 12''s premise (an unprivileged darwin start serving ports 53/80/443 on lo0 aliases, which macOS forbids): binding the wildcard and filtering by address, running the harness as root, or moving the suites'' ports are design choices for the cloud and Jeff, not a host-only defect'
+  - step: build
+    by: cloud/20261221T203426Z
+    until: 2026-12-21T22:34:35Z
