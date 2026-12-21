@@ -1,0 +1,10 @@
+item: program-doc-s4-left-out
+title: The program design leaves S4 out
+kind: fix
+priority: 5
+brief:
+  problem: 'docs/program/componentization.md still names S4 (a claim endpoint that is not TCP) in seam 1''s row, the S4 row and wave 3, but Jeff left it out of the program on 2026-12-19: it is scoped only when a supported driver needs it or a feature request is filed. The fix amends those rows in place and records the amendment and its reasons with the others; nothing else changes.'
+work:
+  - repository: buildwarden/buildwarden-ai-workflow
+    trunk: main
+    branch: feat/program-doc-s4-left-out
