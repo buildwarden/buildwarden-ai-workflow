@@ -280,3 +280,6 @@ leases:
   - step: validate/macos-vz
     by: host:macos-vz/macbook.attended-20261221T203102Z
     until: 2026-12-22T16:31:11Z
+  - step: validate/linux-kvm
+    by: host:linux-kvm/linux-amd64-tester1.attended-20261221T203312Z
+    until: 2026-12-22T16:33:16Z
