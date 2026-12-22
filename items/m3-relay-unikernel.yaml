@@ -73,6 +73,26 @@ questions:
     answer: '1c, 2a, 3a, each picked on its own card on 2026-12-21. 1: skip reproducible images for now; two builds of the same source will differ, which drops that part of the brief. 2: yes, that one unsafe function, run once at start, named in docs/invariants.md, and allowed alone by the checks. 3: yes, either source is enough: RDSEED or the entropy device; with neither the relay refuses to start.'
     answered_at: 2026-12-21T23:12:04Z
     applied: design
+  - id: q2
+    text: |-
+      Two conformance cases need a change before the unikernel can pass every suite, and the harness already has one you should know of. The design changes the harness's launcher and target format, not its cases, so these are yours. No v1.md changes in any of them.
+
+      1. CLAIM-37's case (relay-claim) opens a DHCP socket on the build side's kernel interface. On a frame link there is none, so it always fails against relay-unikernel-x86_64-frames, and would on the Mac's target. On a frame link the harness has already taken a lease from the relay, to serve on the link at all. The change, written and not pushed: there, check that lease (the same fields).
+
+      2. GUEST-16's case (relay-guest-api) has one silent resolver and one whose port is closed, and gives the build 10 s for the SERVFAIL. Linux learns of the closed port at once from the ICMP error. Hermit's stack reports no ICMP error to a UDP socket, so the unikernel waits the 5 s GUEST-15 allows for each, and answers just past 10 s: the case passes on some runs and fails on others. GUEST-15 allows that wait, so the case is stricter than the spec.
+      (a) Recommended: this case's lookups wait 15 s. The answer expected stays SERVFAIL.
+      (b) A commit on the hermit-kernel fork that reports the error. It also makes a real build fail over at once, and needs the fork in config.yaml, access and a tag.
+
+      3. Already pushed in buildwarden-specs: the harness's Linux bridges no longer send frames of their own (multicast snooping and their IPv6 address are off). A bridge's IGMP frame was the first on the build link, and the relay, as GUEST-4 says, took its MAC for the build environment's and answered nobody. This hides that weakness from every target of the harness, so docs/running.md tells an operator to keep the build link's segment quiet. The alternative is to undo it and change GUEST-4.
+
+      What waits on this: the case changes, the pins' last move to them, and a full pass of the suites. The rest is built and pushed.
+    options:
+      - '1 yes, 2a, 3 keep (recommended): both cases change as described, and the harness''s bridges stay quiet'
+      - '1 yes, 2b, 3 keep: CLAIM-37''s case changes; GUEST-16''s stays, and the kernel fork gets a commit that reports ICMP errors to UDP sockets'
+      - '1 yes, 2a, 3 undo: both cases change; the bridges go back to how they were, and GUEST-4 is changed so that a bridge''s own frame is not taken for the build environment''s'
+    blocks: build
+    by: cloud/20261221T231559Z
+    asked_at: 2026-12-22T00:26:41Z
 marks:
   - step: design
     result: pass
