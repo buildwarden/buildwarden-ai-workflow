@@ -27,13 +27,20 @@ triggers:
     why: a new release workflow whose publish job holds a write token
     by: jeff
     raised_at: 2026-12-22T19:26:05Z
+    reviewed_at: 2026-12-22T19:26:08Z
   - kind: surface
     why: the first GitHub pre-release, the relay's start line gives its version, two xtask release commands
     by: jeff
     raised_at: 2026-12-22T19:26:05Z
+    reviewed_at: 2026-12-22T19:26:08Z
 marks:
   - step: design
     result: pass
     by: jeff
     when: 2026-12-22T19:26:05Z
     note: designed in the sitting
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-22T19:26:08Z
+    note: 'Jeff, 2026-12-22: looks good and correct on all of the choices'
