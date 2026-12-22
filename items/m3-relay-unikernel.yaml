@@ -108,6 +108,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: 4fb54691792360c1314775ff37dd92346fb67c83
       buildwarden/buildwarden-specs: f945ba0bc020e9e36d167816d8e15786e814f320
+  - id: f2
+    class: fix
+    rule: What goes to Jeff
+    where: buildwarden/buildwarden-specs:conformance/launch/qemu.go:211
+    text: 'The harness''s qemu launcher (a conformance path, What goes to Jeff 1) changes for every qemu target in ways neither the design nor an answer gives: under TCG the x86_64 CPU becomes ''max,-sha-ni'' (emulatedCPU, line 211), and the NICs are pinned to PCI slots 1 and 3 and the entropy device to slot 2 (lines 266, 276). Each hides a Hermit kernel weakness (lazy vector-register switching under qemu''s SHA emulation; edge-triggered PCI lines; no interrupt past slot 3 on aarch64 virt) from every target of the harness, the appliance''s included, the same kind of change as the quiet bridges the builder rightly asked Jeff in q2 (3). They are listed in the note under ''Decided without Jeff'' but were not asked. Trigger: any qemu target run by this harness release gets the changed command line. Fix: the question to Jeff, with the options (keep them in the harness, as running.md tells operators; or keep the launcher''s command line as designed and carry the weaknesses as the ideas hermit-pci-level-interrupts, hermit-aarch64-pci-slots and a lazy-FPU one, with the unikernel''s targets failing or giving the devices on their own).'
+    by: cloud/20261222T105716Z
+    found_at:
+      buildwarden/buildwarden-relay: 4fb54691792360c1314775ff37dd92346fb67c83
+      buildwarden/buildwarden-specs: f945ba0bc020e9e36d167816d8e15786e814f320
 marks:
   - step: design
     result: pass
