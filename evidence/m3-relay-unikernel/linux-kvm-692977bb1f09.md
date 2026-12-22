@@ -2,7 +2,7 @@
 
 ## Session
 
-Attended, as `linux-amd64-tester1.attended-20261222T190942Z`, 2026-12-22, 19:10 to 22:20 UTC.
+Attended, as `linux-amd64-tester1.attended-20261222T190942Z`, 2026-12-22, 19:10 to 22:00 UTC.
 Machine linux-amd64-tester1: DigitalOcean droplet, DO-Premium-Intel, 2 vCPUs, Linux
 6.8.0-155-generic x86_64, /dev/kvm, qemu 8.2.2. Worktrees, detached and clean before and after,
 at the pushed heads:
