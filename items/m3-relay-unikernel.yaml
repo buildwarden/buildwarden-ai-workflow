@@ -178,6 +178,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: 2f929637cec29b407a439bf271ceb530f7ef8c3c
       buildwarden/buildwarden-specs: ba5e6cda2ce0dec1d14fe47bdeea3c28504be187
+  - id: f6
+    class: note
+    rule: brief
+    where: buildwarden/buildwarden-relay:crates/relay-hermit/src/net.rs:552
+    text: 'No automated test holds the kernel''s half of f1''s fix (q3, 1a: connect on a non-blocking socket does not wait). an_unanswered_dial_gives_its_place_back runs on Linux''s sockets, net.rs says what Hermit alone does is held by the suites, and a search of the suites found no case that dials a TCP address that never answers. A later kernel fork that lost d831a24 would pass them all, while such a dial would then block the relay''s one tokio thread. The review checked it by hand on an image linked with ab3cfd1 (qemu 8.2.2, TCG, qemu''s own slots): a claim whose collector drops SYNs got its 500 at 10 s, with the attempt ended by a RST. One dial was tried, not 256.'
+    by: cloud/20261222T175456Z
+    found_at:
+      buildwarden/buildwarden-relay: 2f929637cec29b407a439bf271ceb530f7ef8c3c
+      buildwarden/buildwarden-specs: ba5e6cda2ce0dec1d14fe47bdeea3c28504be187
 marks:
   - step: design
     result: pass
