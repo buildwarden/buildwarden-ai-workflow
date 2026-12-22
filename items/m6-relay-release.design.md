@@ -89,10 +89,14 @@ which the release does not carry, so publishing does not wait for it.
 ## Security
 
 The relay's own boundary is unchanged. What is new is a workflow that can publish: a
-pull request can never reach the publish job, which runs only on a tag; tags are Jeff's,
-and the repository's rulesets reserve and freeze them; the write token is in one job that
-runs no repository code; the build restores no cache a pull request or trunk wrote. The
+pull request can never reach the publish job, which runs only on a tag; the write token
+is in one job that runs no repository code; the build restores no cache a pull request or trunk wrote. The
 digests are information, not a trust root (GLOBAL-12, FORM-5).
+
+Whoever can push a tag can publish. No tag can be moved or deleted, and only a `vX.Y.Z`
+is reserved: the ruleset leaves `-dev.N` and `-rc.N` open to anyone with write access,
+since the old loop pushed them. The loop's rule, not GitHub, keeps agents from making
+one. This item changes no ruleset.
 
 ## Tests
 
