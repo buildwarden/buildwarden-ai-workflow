@@ -98,6 +98,27 @@ questions:
     answer: '1 yes, 2a, 3 keep, each picked on a card on 2026-12-21: both cases change as described (CLAIM-37''s checks the lease already taken on a frame link; GUEST-16''s lookups wait 15 s), and the harness''s bridges stay quiet. Also picked by Jeff, on the Hermit investigation''s card: patch the hermit-kernel fork and return the relay to event-driven I/O. The fork is at tag v0.13.2-bw.2, commit 55528fa58dcfd086bbc8127f07946abfe03176b8, which Jeff tagged.'
     answered_at: 2026-12-22T06:10:18Z
     applied: 86b5c4e84d606ea1502eb3c0354f09112981137d
+  - id: q3
+    text: |-
+      Two of the review's findings need your choice; nothing else of the build waits.
+
+      1. (f1) An upstream connection to an address that never answers keeps one of the unikernel's 256 connection places for the relay's life. The design bounds the relay's connections at once; it says nothing of one that never ends. Hermit's connect blocks whatever the socket's mode, and smoltcp retries a SYN for ever, since the kernel sets no timeout on the socket (smoltcp 0.14 gives up only by set_timeout) and offers no option to set one. Nothing in the relay can end that call: returning the place at relay-core's 10 s CONNECT_TIME would leave the thread and the kernel's 128 KiB buffers held, so the bound on the kernel's memory would go. After 256 such attempts in one build (a firewalled mirror, a dead A record, a silent resolver over TCP) every dial waits and fails, the collector's included. Should the kernel fork bound it?
+      (a) Recommended: a commit on hermit-kernel, bw/v0.13.2, that honours O_NONBLOCK in connect (EINPROGRESS, then poll for the outcome). The relay then connects without a thread, through its reactor, and closes the socket at CONNECT_TIME, so the place comes back. It needs the fork in this item's work, or you to push the commit and tag v0.13.2-bw.3.
+      (b) Keep it as it is: docs/running.md says an unanswered attempt keeps its place for the relay's life, and the fix is an idea for later.
+
+      2. (f2) The harness's qemu launcher changes for every qemu target, the appliance's included, in three ways the design and your answers do not give, each hiding a Hermit weakness: under TCG the x86_64 CPU is max,-sha-ni (qemu runs SHA instructions without the fault Hermit's lazy register switching waits for, and TLS fails at random); the NICs sit in PCI slots 1 and 3 (q35's slots 2 and 3 share a line, which Hermit takes as edge-triggered, and the build link stops being read); the entropy device sits in slot 2 (past slot 3 of aarch64's virt Hermit gives a device no interrupt). They are in the note under Decided without Jeff, but are the same kind of change as the quiet bridges of q2. Should they stay in the harness?
+      (a) Recommended: keep them in the launcher for every target, as built; docs/running.md tells operators the same, and the kernel's fixes stay the ideas hermit-pci-level-interrupts and hermit-aarch64-pci-slots, plus a new one for eager vector-register switching.
+      (b) The launcher goes back to the designed command line for every target, and the target format gains keys for the CPU under TCG and the devices' slots, set only by the unikernel's targets. More format surface, but other targets are untouched.
+      (c) The launcher goes back to the designed command line and nothing replaces it: the unikernel's targets fail where the weaknesses bite (TLS under TCG, the build link under KVM, the claim on aarch64), which drops brief use case 1 for now.
+    options:
+      - '1a, 2a (recommended): the kernel fork honours a non-blocking connect and the relay closes an unanswered one at CONNECT_TIME; the launcher''s CPU and PCI slots stay for every qemu target'
+      - '1a, 2b: as above, but the CPU and slots become target-format keys that only the unikernel''s targets set'
+      - '1b, 2a: no kernel change, running.md states that an unanswered connection keeps its place; the launcher stays as built'
+      - '1b, 2b: no kernel change, running.md states the bound as it is; the CPU and slots become target-format keys'
+      - '2c with either 1: the launcher goes back to the designed command line and the unikernel''s targets fail where Hermit''s weaknesses bite'
+    blocks: build
+    by: cloud/20261222T105716Z
+    asked_at: 2026-12-22T11:31:10Z
 findings:
   - id: f1
     class: fix
