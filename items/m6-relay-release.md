@@ -14,3 +14,6 @@ native binaries and their manifest, tests those exact files and publishes them.
   custom driver may build its own; it is simply not necessary.
 - 2026-12-22: the brief as filed: no Windows binary, no images, no signing, no
   real-driver test before publishing; published by a tag, not by every merge.
+- 2026-12-22: the design as written, in his final review: the version from the tag, the
+  tested file is the published file, one publish job that runs no repository code, and
+  the dry run on a pull request labelled `release`. The tag rulesets stay as they are.
