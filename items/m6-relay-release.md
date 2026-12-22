@@ -35,3 +35,8 @@ native binaries and their manifest, tests those exact files and publishes them.
 - A draft that a failed publish left behind is deleted and made again. A published release
   is refused, as designed.
 - The local OCI image's version label follows `RELAY_VERSION` too. It is never pushed.
+- Tried, as the design asks: every suite passes in host mode on GitHub's `macos-15`
+  runner with the README's `lo0` aliases and `pf` redirect, unprivileged. GitHub was short
+  of those runners that day: five attempts got none within 15 minutes, the sixth passed.
+- When m3-relay-unikernel is merged in: `relay-release-forms` moves with the other pins,
+  and the unikernel's start line takes `relay_core::VERSION` too.
