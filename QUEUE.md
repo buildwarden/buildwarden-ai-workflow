@@ -11,7 +11,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| m3-relay-unikernel | 5 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
+| m3-relay-unikernel | 5 | needs-jeff | build (cloud, waits for q3) |
 | m3-unikernel-firecracker-vz | 5 | queued | design (cloud, waits for m3-relay-unikernel) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
@@ -69,12 +69,16 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | specs-netstack-reused-port-flake | 73 | idea |  |
 | hermit-poll-timeout | 74 | idea |  |
 | unikernel-image-reproducible | 75 | idea |  |
+| guest-4-first-frame-source | 76 | idea |  |
+| hermit-timed-wait-wakeup | 76 | idea |  |
+| hermit-pci-level-interrupts | 77 | idea |  |
+| hermit-aarch64-pci-slots | 78 | idea |  |
 
 45 items have merged (`items/done/`).
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
-- m3-relay-unikernel: design-review: the final design review, for seam (the harness's target format and qemu launcher change in specs (frames build link, darwin, new keys and placeholders, modern-only virtio devices); relay gains targets and moves its pins; no v1.md changes), security (a new relay form on the trust boundary: one new unsafe site with changed lint and scan rules, a raw build-link NIC, the claim token on the kernel command line, kernel and loader dependencies outside deny.toml), surface (new kernel command line words, refusals, console output, xtask commands (unikernel build, bench), target files and target-format keys)
+- m3-relay-unikernel: q3 (blocks build): Two of the review's findings need your choice; nothing else of the build waits. 1. (f1) An upstream connection to an address that never answers keeps one of the unikernel's 256 connection places for the relay's life. The design bounds the relay's connections at once; it says nothing of one that never ends. Hermit's connect blocks whatever the socket's mode, and smoltcp retries a SYN for ever, since the kernel sets no timeout on the socket (smoltcp 0.14 gives up only by set_timeout) and offers no option to set one. Nothing in the relay can end that call: returning the place at relay-core's 10 s CONNECT_TIME would leave the thread and the kernel's 128 KiB buffers held, so the bound on the kernel's memory would go. After 256 such attempts in one build (a firewalled mirror, a dead A record, a silent resolver over TCP) every dial waits and fails, the collector's included. Should the kernel fork bound it? (a) Recommended: a commit on hermit-kernel, bw/v0.13.2, that honours O_NONBLOCK in connect (EINPROGRESS, then poll for the outcome). The relay then connects without a thread, through its reactor, and closes the socket at CONNECT_TIME, so the place comes back. It needs the fork in this item's work, or you to push the commit and tag v0.13.2-bw.3. (b) Keep it as it is: docs/running.md says an unanswered attempt keeps its place for the relay's life, and the fix is an idea for later. 2. (f2) The harness's qemu launcher changes for every qemu target, the appliance's included, in three ways the design and your answers do not give, each hiding a Hermit weakness: under TCG the x86_64 CPU is max,-sha-ni (qemu runs SHA instructions without the fault Hermit's lazy register switching waits for, and TLS fails at random); the NICs sit in PCI slots 1 and 3 (q35's slots 2 and 3 share a line, which Hermit takes as edge-triggered, and the build link stops being read); the entropy device sits in slot 2 (past slot 3 of aarch64's virt Hermit gives a device no interrupt). They are in the note under Decided without Jeff, but are the same kind of change as the quiet bridges of q2. Should they stay in the harness? (a) Recommended: keep them in the launcher for every target, as built; docs/running.md tells operators the same, and the kernel's fixes stay the ideas hermit-pci-level-interrupts and hermit-aarch64-pci-slots, plus a new one for eager vector-register switching. (b) The launcher goes back to the designed command line for every target, and the target format gains keys for the CPU under TCG and the devices' slots, set only by the unikernel's targets. More format surface, but other targets are untouched. (c) The launcher goes back to the designed command line and nothing replaces it: the unikernel's targets fail where the weaknesses bite (TLS under TCG, the build link under KVM, the claim on aarch64), which drops brief use case 1 for now.
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -139,6 +143,10 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - specs-netstack-reused-port-flake: an idea to scope: buildwarden-specs conformance/netstack TestCaptureTakesAReusedSourcePort failed once in CI (connection 2 from port 40000 refused) at 83525ec, a commit that does not touch netstack, and passes 20 of 20 locally: find why a reconnection from a reused source port is sometimes refused
 - hermit-poll-timeout: an idea to scope: The carried Hermit kernel's poll() with a timeout never returns when idle: block_on passes start plus timeout as a relative futex wait, so connect_timeout and any timed poll hang (the relay avoids it by never using one)
 - unikernel-image-reproducible: an idea to scope: The relay's unikernel image is not reproducible: the carried Hermit kernel embeds its build time (build_time_utc!) and ignores SOURCE_DATE_EPOCH; one changed line made rebuilds byte-identical (left out of m3-relay-unikernel by Jeff, q1)
+- guest-4-first-frame-source: an idea to scope: GUEST-4 lets a bridge's own frame pass for the build environment's: the relay takes the first sender's MAC on the build link and then answers nobody else
+- hermit-timed-wait-wakeup: an idea to scope: Hermit's kernel panics when a timed futex wait is woken as it expires, and an eventfd write wakes a waiter whose wait is over
+- hermit-pci-level-interrupts: an idea to scope: Hermit's kernel takes PCI interrupt lines as edge-triggered, so two devices that share a line can stop being served
+- hermit-aarch64-pci-slots: an idea to scope: Hermit's aarch64 kernel finds no interrupt for a PCI device past slot 3 of qemu's virt machine, since it does not apply the devicetree's interrupt-map-mask (the harness and running.md keep the NICs in slots 1 and 3)
 
 ## Notes
 
