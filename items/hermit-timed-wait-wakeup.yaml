@@ -1,0 +1,3 @@
+item: hermit-timed-wait-wakeup
+title: Hermit's kernel panics when a timed futex wait is woken as it expires, and an eventfd write wakes a waiter whose wait is over
+priority: 76
