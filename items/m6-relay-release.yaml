@@ -1,0 +1,10 @@
+item: m6-relay-release
+title: 'M6: the relay''s first release: a tag builds the native binaries and relay-release.json, tests those exact files and publishes them as a pre-release'
+kind: scoped
+priority: 5
+brief:
+  problem: 'The drivers are to move to the Rust relay at M6, and there is no Rust relay for them to fetch: relay-release-forms says what a release is, but buildwarden-relay has no workflow that makes one, and no release.'
+work:
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/m6-relay-release
