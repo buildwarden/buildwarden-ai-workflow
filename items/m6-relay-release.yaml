@@ -4,6 +4,20 @@ kind: scoped
 priority: 5
 brief:
   problem: 'The drivers are to move to the Rust relay at M6, and there is no Rust relay for them to fetch: relay-release-forms says what a release is, but buildwarden-relay has no workflow that makes one, and no release.'
+  use_cases:
+    - A stock driver fetches the relay binary for its platform by version when it moves to the Rust relay.
+    - An operator mirrors the release internally, or publishes their own build of the relay in the same format.
+    - Jeff pushes a tag, and a pre-release appears only if its tests pass.
+  out_of_scope:
+    - 'Windows: the relay refuses to run there, and Hyper-V runs the Linux binary in a VM.'
+    - 'Container, VM and unikernel images (shapes): at M6 each driver builds its relay''s environment around the binary.'
+    - 'Testing under a real driver before publishing: no driver can run this relay yet, so each driver''s move proves it. The idea relay-release-image-driver-integration stays open.'
+    - 'Signing: the manifest carries digests, and a launcher checks nothing unless its operator asks (FORM-24).'
+    - 'Any driver or kit change: reading and fetching a release is its own item.'
+  approach: 'Jeff''s tag on the program trunk starts a workflow in buildwarden-relay that builds the native binaries (linux/amd64 and linux/arm64 in all three modes, darwin/arm64 in host mode), writes relay-release.json, runs the pinned conformance suites on those exact files, the relay-release-forms suite among them, which the relay does not run yet, and publishes them as a GitHub pre-release. The manifest names released specifications, so Jeff first pushes the specification tags the relay''s pins need, once m3-relay-unikernel has merged; design and build do not wait for it.'
+  alternatives:
+    - 'The stock drivers build the relay from source at a pinned commit: not necessary (Jeff). A custom driver is free to do it; the stock drivers use the released relay.'
+    - 'Publish on every merge: no tagging, but a driver would have no deliberate version to pin.'
 work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
