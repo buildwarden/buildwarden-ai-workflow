@@ -38,7 +38,9 @@ suites, and compares the throughput of the relay's forms.
   lines as level-triggered; and applies aarch64's interrupt-map-mask. The
   harness's launcher then keeps qemu's own CPU and device slots for every
   target. bw/v0.13.2 is at ab3cfd1142ec9b36b8ae7155148c95d3223aefd3;
-  he tags it once CI has proved it on KVM.
+  he tags it once the hosts have validated it. The head moved from 96285735,
+  which q3's answer names: under KVM that one panicked in its first FPU
+  switch.
 
 ## Decided without Jeff
 
