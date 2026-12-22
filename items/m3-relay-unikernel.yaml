@@ -23,9 +23,11 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/m3-relay-unikernel
+    pr: 15
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
     branch: feat/m3-relay-unikernel
+    pr: 21
 hosts:
   - linux-kvm
   - macos-qemu
@@ -107,12 +109,11 @@ marks:
     by: jeff
     when: 2026-12-21T23:15:56Z
     note: approved on the decision card, 2026-12-21
-leases:
   - step: build
-    by: cloud/20261221T231559Z
-    until: 2026-12-22T01:16:02Z
-    released: 2026-12-22T01:04:06Z
-    why: waiting on q2
-  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 4fb54691792360c1314775ff37dd92346fb67c83
+      buildwarden/buildwarden-specs: f945ba0bc020e9e36d167816d8e15786e814f320
     by: cloud/20261222T105716Z
-    until: 2026-12-22T12:57:24Z
+    when: 2026-12-22T11:22:20Z
+    note: 'complete at relay 4fb5469 / specs f945ba0; relay fast gate green; draft PRs relay#15, specs#21; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
