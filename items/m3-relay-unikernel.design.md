@@ -26,11 +26,11 @@
    sources, which `deny.toml` refuses. mio 1.2 supports Hermit from
    crates.io. relay-hermit implements relay-core's `io` traits on it;
    relay-core does not change for this.
-5. **No deadline rests on a Hermit `poll` timeout.** The carried kernel adds
-   the wall clock to a relative timeout, so an idle `poll` with a timeout never
-   returns. The reactor waits without one and is woken; every deadline is
-   tokio's, which was seen to fire. The kernel bug is its own idea,
-   `hermit-poll-timeout`.
+5. **No deadline rests on a Hermit `poll` timeout.** The reactor waits
+   without one and is woken; every deadline is tokio's. The kernel fork is at
+   `v0.13.2-bw.2` (Jeff, q2): it fixes the event descriptor's lost wake-ups,
+   without which the reactor hangs, the timeout that never ended an idle
+   `poll`, and the panic of a timed wait woken as it expires.
 6. **One function in relay-hermit holds `unsafe`** (Jeff, q1): it opens the
    packet socket (`hermit_abi::socket`) and adopts the descriptor
    (`OwnedFd::from_raw_fd`), once, before the reactor starts. Reads and writes
@@ -106,7 +106,8 @@ variables the kernel would compile in as addresses (`HERMIT_IP` and its like)
 are cleared.
 
 Two builds of the same source differ, because the kernel embeds its build
-time (Jeff, q1). The forks stay at the commits `pins.toml` has, xtask changes
+time (Jeff, q1). The kernel fork moves to `v0.13.2-bw.2` (Jeff, q2), the other
+forks stay at the commits `pins.toml` has, xtask changes
 nothing in their checkouts, and no check compares two builds.
 docs/running.md says that the image is not reproducible.
 
