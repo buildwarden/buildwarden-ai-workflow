@@ -117,3 +117,7 @@ marks:
     by: cloud/20261222T105716Z
     when: 2026-12-22T11:22:20Z
     note: 'complete at relay 4fb5469 / specs f945ba0; relay fast gate green; draft PRs relay#15, specs#21; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
+leases:
+  - step: review
+    by: cloud/20261222T105716Z
+    until: 2026-12-22T13:22:48Z
