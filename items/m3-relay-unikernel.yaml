@@ -196,12 +196,11 @@ marks:
     by: cloud/20261222T105716Z
     when: 2026-12-22T11:28:57Z
     note: 'full pass: fix f1 (dial holds a MAX_DIALED place for ever), fix f2 (qemu CPU/PCI-slot changes not asked of Jeff); notes f3, f4'
-leases:
   - step: build
-    by: cloud/20261222T105716Z
-    until: 2026-12-22T13:29:11Z
-    released: 2026-12-22T11:31:34Z
-    why: waiting on q3
-  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 2f929637cec29b407a439bf271ceb530f7ef8c3c
+      buildwarden/buildwarden-specs: ba5e6cda2ce0dec1d14fe47bdeea3c28504be187
     by: cloud/20261222T175456Z
-    until: 2026-12-22T19:55:01Z
+    when: 2026-12-22T18:49:28Z
+    note: 'q3 applied; hermit-kernel ab3cfd1; images job green on KVM with both NICs on qemu''s own slots; relay gate green; macOS CI job waits for a runner; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
