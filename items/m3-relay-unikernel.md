@@ -27,9 +27,12 @@ suites, and compares the throughput of the relay's forms.
 - The unikernel is a vm-mode relay, as the appliance is: it refuses the build
   link's prefix upstream, and not private addresses, which only a relay on the
   host's own network refuses (GUEST-46).
-- The runtime is tokio's timers with a small mio reactor in relay-hermit,
-  since tokio's `net` does not compile for Hermit from crates.io. No deadline
-  uses Hermit's `poll` timeout, which never fires when idle.
+- The runtime is tokio's timers, with threads that make each socket's
+  blocking calls. The design had a mio reactor: built, it hung, since every
+  wait leaves a waker behind in Hermit's eventfd and a write wakes the oldest.
+  The runtime waits on a bell with no deadline, because a timed futex wait
+  woken as it expires panics the kernel. Cost: 100 wake-ups a second when
+  idle, and timers up to 10 ms late. mio is not a dependency.
 - xtask builds the Hermit kernel and links it, instead of the `hermit` crate,
   so the dependency and build-script rules stand unchanged.
 - Upstream addressing is static: Hermit chooses DHCP or static at build time,
@@ -43,6 +46,21 @@ suites, and compares the throughput of the relay's forms.
 - The throughput table groups its rows by the client's network stack, with
   the unikernel in both groups; it is taken on linux-kvm only.
 - The unikernel is not released: that needs a shape specification (FORM-15).
+- Two forks are fetched, not three: the kernel is linked without hermit-rs.
+- With no entropy source std stops before `main`, so the kernel's line is the
+  only one, and the VM stays up, idle, without the start line. The relay's own
+  check could never run and is not there.
+- At most 256 upstream connections and 64 resolver exchanges at once, since
+  each holds threads and kernel buffers. A netmask of 0.0.0.0 is refused.
+- relay-core: a TLS write now ends once the record is through to the stream
+  below. Without it a response could wait for ever in rustls on a slow
+  stream. It changes every form of the relay.
+- The harness's Linux bridges send no frames of their own; q2 asks about it.
+- `-smoke` runs the unikernel on its kernel interface only. CI's `appliance`
+  job is now `images` and builds and runs both.
+- executor-initialize gets a v0.2.0 heading: the harness's new import changes
+  its go.mod. No requirement changes.
+- A malformed `env=` address may be reported by the kernel's panic alone.
 
 ## Merge order
 
