@@ -117,6 +117,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: 4fb54691792360c1314775ff37dd92346fb67c83
       buildwarden/buildwarden-specs: f945ba0bc020e9e36d167816d8e15786e814f320
+  - id: f3
+    class: note
+    rule: What goes to Jeff
+    where: buildwarden/buildwarden-specs:executor-initialize/CHANGELOG.md:7
+    text: executor-initialize, a specification the design does not name, moves its harness requirement from conformance v0.1.0 to v0.3.0-dev.3 and gains a v0.2.0 heading with no requirement change. It reads as the mechanical consequence of the harness change Jeff reviewed (the module must require the harness whose new imports its go.sum lists, and the directory's rule gives every change a version), and the note lists it; it is a new release of a specification all the same, which Jeff sees at the merge.
+    by: cloud/20261222T105716Z
+    found_at:
+      buildwarden/buildwarden-relay: 4fb54691792360c1314775ff37dd92346fb67c83
+      buildwarden/buildwarden-specs: f945ba0bc020e9e36d167816d8e15786e814f320
 marks:
   - step: design
     result: pass
