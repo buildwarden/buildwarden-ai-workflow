@@ -141,6 +141,11 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: 4fb54691792360c1314775ff37dd92346fb67c83
       buildwarden/buildwarden-specs: f945ba0bc020e9e36d167816d8e15786e814f320
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden-relay: 29110cf2a8a7e4387ccc4bbf8669ad9be3e6a615
+      buildwarden/buildwarden-specs: ba5e6cda2ce0dec1d14fe47bdeea3c28504be187
+    closed_by: cloud/20261222T175456Z
   - id: f3
     class: note
     rule: What goes to Jeff
