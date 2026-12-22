@@ -22,6 +22,7 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/m6-relay-release
+    pr: 16
 triggers:
   - kind: security
     why: a new release workflow whose publish job holds a write token
@@ -33,6 +34,10 @@ triggers:
     by: jeff
     raised_at: 2026-12-22T19:26:05Z
     reviewed_at: 2026-12-22T19:26:08Z
+  - kind: seam
+    why: the branch changes conformance/README.md, conformance/relay-release-forms/go.mod, conformance/relay-release-forms/go.sum, conformance/targets/README.md
+    by: wf
+    raised_at: 2026-12-22T21:06:12Z
 marks:
   - step: design
     result: pass
@@ -44,7 +49,10 @@ marks:
     by: jeff
     when: 2026-12-22T19:26:08Z
     note: 'Jeff, 2026-12-22: looks good and correct on all of the choices'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: ffaf661177881fde9d8a3891fc66b032022ceb5c
     by: cloud/20261222T192611Z
-    until: 2026-12-22T23:05:46Z
+    when: 2026-12-22T21:06:12Z
+    note: 'ffaf661, draft PR 16; gate green, ci-ok green, dry run 51151223432 green on three platforms; pins still at interim commits by design; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
