@@ -260,10 +260,15 @@ marks:
     by: cloud/20261222T175456Z
     when: 2026-12-22T19:08:33Z
     note: 'delta pass at relay 692977b, specs ba5e6cd: f5 fixed; notes f3, f4, f6, f7 open'
-leases:
   - step: validate/macos-qemu
+    result: fail
+    at:
+      buildwarden/buildwarden-relay: 692977bb1f0915c32ebbaacccabc15c5cc2889b5
+      buildwarden/buildwarden-specs: ba5e6cda2ce0dec1d14fe47bdeea3c28504be187
     by: host:macos-qemu/macbook.attended-20261222T190934Z
-    until: 2026-12-23T15:09:38Z
+    when: 2026-12-22T19:16:45Z
+    note: 'relay-unikernel-aarch64 under HVF, unprivileged: 51 pass, 91 fail, 9 n/a; every fail is the harness''s ''an origin on 192.0.2.80:80 / 203.0.113.10:80: bind: port is in use'' after the first case whose relay connects to an upstream origin, and each such case passes alone; likely the darwin shared harness stack''s gonet.ListenTCP without address reuse (TIME_WAIT), not tested; the relay is not implicated; GUEST-38''s 256 MiB case alone passes in 74 s; unikernel build and gate pass; evidence/m3-relay-unikernel/macos-qemu-692977bb1f09.md'
+leases:
   - step: validate/linux-kvm
     by: host:linux-kvm/linux-amd64-tester1.attended-20261222T190942Z
     until: 2026-12-23T15:09:48Z
