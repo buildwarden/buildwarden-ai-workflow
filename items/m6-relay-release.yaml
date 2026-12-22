@@ -60,6 +60,10 @@ findings:
     by: cloud/20261222T192611Z
     found_at:
       buildwarden/buildwarden-relay: f1c416e77d8f8b5f0572dca1e5ef1127b7c3bfca
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden-relay: 4e64e5c5c4afa4d8b0de70b6200033fca403b6c9
+    closed_by: cloud/20261222T192611Z
 marks:
   - step: design
     result: pass
