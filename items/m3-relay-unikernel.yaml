@@ -162,3 +162,7 @@ marks:
     by: cloud/20261222T105716Z
     when: 2026-12-22T11:28:57Z
     note: 'full pass: fix f1 (dial holds a MAX_DIALED place for ever), fix f2 (qemu CPU/PCI-slot changes not asked of Jeff); notes f3, f4'
+leases:
+  - step: build
+    by: cloud/20261222T105716Z
+    until: 2026-12-22T13:29:11Z
