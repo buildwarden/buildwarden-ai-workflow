@@ -121,6 +121,7 @@ questions:
     asked_at: 2026-12-22T11:31:10Z
     answer: 'Each picked on a card on 2026-12-22. 1a: the kernel fork honours a non-blocking connect, so the relay connects through its reactor and closes an unanswered attempt at CONNECT_TIME. 2: neither kept in the launcher nor made a format key: Hermit is fixed instead. The launcher goes back to the designed command line (-cpu max under TCG, qemu''s own device slots) for every target, and the kernel fork carries the fixes: vector registers switched with the thread on x86_64, legacy PCI lines level-triggered, and aarch64''s interrupt-map-mask. All are on hermit-kernel bw/v0.13.2 at 96285735fceaff41de5276c78f0254077bfbd949, to be tagged v0.13.2-bw.3 by Jeff once CI has proved it on KVM.'
     answered_at: 2026-12-22T17:54:49Z
+    applied: 29110cf2a8a7e4387ccc4bbf8669ad9be3e6a615
 findings:
   - id: f1
     class: fix
