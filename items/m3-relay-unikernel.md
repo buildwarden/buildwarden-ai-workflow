@@ -66,7 +66,6 @@ suites, and compares the throughput of the relay's forms.
 - relay-core: a TLS write now ends once the record is through to the stream
   below. Without it a response could wait for ever in rustls on a slow
   stream. It changes every form of the relay.
-- The harness's Linux bridges send no frames of their own; q2 asks about it.
 - The harness puts a qemu guest's NICs in slots 1 and 3. In 2 and 3 they
   share an interrupt line on q35, which Hermit takes as edge-triggered: under
   KVM the build link stopped being read. Past slot 3 of aarch64's virt, Hermit
