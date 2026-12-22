@@ -64,6 +64,14 @@ findings:
     closed_at:
       buildwarden/buildwarden-relay: 4e64e5c5c4afa4d8b0de70b6200033fca403b6c9
     closed_by: cloud/20261222T192611Z
+  - id: f3
+    class: note
+    rule: Build
+    where: buildwarden/buildwarden-relay:xtask/src/release.rs:499
+    text: 'The fixture guards its own git calls against a GIT_DIR a git hook has set (--git-dir=.git), but check_tag, which the three tests then call, does not: its merge-base reads the repository GIT_DIR names. So with GIT_DIR set, as in a pre-push hook that runs the gate, the three new tests fail with ''cannot tell whether the tag ... Not a valid object name''. Seen by running the release tests with GIT_DIR set. It fails loudly, nothing is written to the real repository, no test passes wrongly, and this repository ships no such hook, so it blocks nothing. If wanted, the comment could say that the tests themselves need GIT_DIR unset.'
+    by: cloud/20261222T192611Z
+    found_at:
+      buildwarden/buildwarden-relay: 4e64e5c5c4afa4d8b0de70b6200033fca403b6c9
 marks:
   - step: design
     result: pass
