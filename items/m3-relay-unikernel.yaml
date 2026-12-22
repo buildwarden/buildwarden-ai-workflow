@@ -231,7 +231,11 @@ marks:
     by: cloud/20261222T175456Z
     when: 2026-12-22T18:49:28Z
     note: 'q3 applied; hermit-kernel ab3cfd1; images job green on KVM with both NICs on qemu''s own slots; relay gate green; macOS CI job waits for a runner; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden-relay: 2f929637cec29b407a439bf271ceb530f7ef8c3c
+      buildwarden/buildwarden-specs: ba5e6cda2ce0dec1d14fe47bdeea3c28504be187
     by: cloud/20261222T175456Z
-    until: 2026-12-22T20:50:12Z
+    when: 2026-12-22T18:57:57Z
+    note: 'delta pass: fix f5 (a kernel pin move alone does not relink the image); notes f6, f7; f1, f2 fixed; kernel 497bce24..ab3cfd1 judged, no defect'
