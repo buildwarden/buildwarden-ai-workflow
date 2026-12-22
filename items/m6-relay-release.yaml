@@ -93,3 +93,7 @@ marks:
     by: cloud/20261222T192611Z
     when: 2026-12-22T22:01:02Z
     note: 'full pass at f1c416e: f1 fix, no test fails when check_tag stops refusing; f2 note'
+leases:
+  - step: build
+    by: cloud/20261222T192611Z
+    until: 2026-12-23T00:01:16Z
