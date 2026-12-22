@@ -17,3 +17,21 @@ native binaries and their manifest, tests those exact files and publishes them.
 - 2026-12-22: the design as written, in his final review: the version from the tag, the
   tested file is the published file, one publish job that runs no repository code, and
   the dry run on a pull request labelled `release`. The tag rulesets stay as they are.
+
+## Decided without Jeff
+
+- A third command, `cargo xtask release check-tag <tag>`: the design gives the tag's
+  checks but not where they live, and asks for their unit tests. Only the workflow uses it.
+- `cargo xtask release check` also takes an https base location: the design checks the
+  published release by its URL after the first tag.
+- A `-dev.N` or `-rc.N` tag must be on the program trunk itself; `N` starts at 1, as in
+  buildwarden-specs.
+- `RELAY_VERSION` is letters, digits and `.-+_`. Set but empty, it is refused rather than
+  taken as `dev`, so a broken workflow expression cannot release an unnamed version.
+- `release manifest` accepts fewer than the three binaries, for an operator's build of one
+  platform. The workflow itself requires all three.
+- `conformance build` also starts the staged relay and checks the version in its start
+  line, so a release's version is checked on the bytes that are published.
+- A draft that a failed publish left behind is deleted and made again. A published release
+  is refused, as designed.
+- The local OCI image's version label follows `RELAY_VERSION` too. It is never pushed.
