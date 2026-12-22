@@ -201,6 +201,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: 2f929637cec29b407a439bf271ceb530f7ef8c3c
       buildwarden/buildwarden-specs: ba5e6cda2ce0dec1d14fe47bdeea3c28504be187
+  - id: f8
+    class: note
+    rule: Build
+    where: buildwarden/buildwarden-relay:conformance/README.md:38
+    text: 'The example pin lines (38 and 40) name the pseudo-version 20261222192429-6bffa3ee400c, which does not exist: it is 045cfbde400c''s date and tail with 6bffa3e''s first digits. The commit is 6bffa3e02f69 and every go.mod has 20261222204443-6bffa3e02f69. Copied as they stand, the lines do not resolve, and xtask refuses the commit. No check reads them. Put the go.mod''s own two lines there.'
+    by: cloud/20261222T232420Z
+    found_at:
+      buildwarden/buildwarden-relay: 9859c3d293257b1a65f5bdaf5372061f3b6512fd
+      buildwarden/buildwarden-specs: 6bffa3e02f691bb27ff908724f25a4cb5d9168de
 marks:
   - step: design
     result: pass
