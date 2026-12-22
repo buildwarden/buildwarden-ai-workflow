@@ -126,6 +126,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: 4fb54691792360c1314775ff37dd92346fb67c83
       buildwarden/buildwarden-specs: f945ba0bc020e9e36d167816d8e15786e814f320
+  - id: f4
+    class: note
+    rule: Build
+    where: buildwarden/buildwarden-relay:crates/relay-core/src/start.rs:154
+    text: 'The doc comment of relay_core::start::random says an entry point whose machine may have no random source asks for some before it serves and does not start without them (FORM-33). No entry point does: the unikernel relies on the kernel''s own refusal (the note: the relay''s check could never run), and random''s only callers are the ledger key, the first resolver ID and relay-hermit''s bind_udp. The comment describes a use that is not there; say what it is (the random source''s bytes, for every caller).'
+    by: cloud/20261222T105716Z
+    found_at:
+      buildwarden/buildwarden-relay: 4fb54691792360c1314775ff37dd92346fb67c83
+      buildwarden/buildwarden-specs: f945ba0bc020e9e36d167816d8e15786e814f320
 marks:
   - step: design
     result: pass
