@@ -45,15 +45,11 @@ suites, and compares the throughput of the relay's forms.
 - The unikernel is a vm-mode relay, as the appliance is: it refuses the build
   link's prefix upstream, and not private addresses, which only a relay on the
   host's own network refuses (GUEST-46).
-- The reactor still makes some calls on small threads, since Hermit blocks in
-  them whatever the socket's mode: connecting, and closing a TCP connection
-  its peer has not closed. tokio looks at its timers after every task
+- The reactor still closes a TCP connection its peer has not closed on a small
+  thread, since Hermit blocks in that whatever the socket's mode. Connecting
+  needs none: an unanswered attempt ends when relay-core gives it up, at 10 s,
+  and its place comes back (q3). tokio looks at its timers after every task
   (`event_interval(1)`), so that load does not hold a deadline up.
-- The harness's emulated x86_64 CPU is `max` without the SHA extensions. qemu
-  8.2.2 runs their instructions without the fault Hermit's lazy register
-  switching waits for: a test program lost 1,604 of 12,558 SHA states with
-  them, and none on a kernel that switches eagerly. Under KVM and HVF the CPU
-  is the host's, as before.
 - The harness gains `buildenv.Env.ExchangeWithin`, a lookup with a time limit
   of the case's own, for GUEST-16's 15 s; every other lookup keeps 10 s.
 - xtask builds the Hermit kernel and links it, instead of the `hermit` crate,
@@ -78,13 +74,6 @@ suites, and compares the throughput of the relay's forms.
 - relay-core: a TLS write now ends once the record is through to the stream
   below. Without it a response could wait for ever in rustls on a slow
   stream. It changes every form of the relay.
-- The harness puts a qemu guest's NICs in slots 1 and 3. In 2 and 3 they
-  share an interrupt line on q35, which Hermit takes as edge-triggered: under
-  KVM the build link stopped being read. Past slot 3 of aarch64's virt, Hermit
-  gives a device no interrupt: with a NIC in slot 4, as an earlier commit had
-  it, the aarch64 relay never answered its claim. running.md tells an operator
-  the same; the kernel's fixes are the ideas hermit-pci-level-interrupts and
-  hermit-aarch64-pci-slots.
 - `-smoke` runs the unikernel on its kernel interface only. CI's `appliance`
   job is now `images` and builds and runs both.
 - executor-initialize gets a v0.2.0 heading: the harness's new import changes

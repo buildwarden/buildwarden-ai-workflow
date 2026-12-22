@@ -28,9 +28,12 @@
    relay-core does not change for this.
 5. **No deadline rests on a Hermit `poll` timeout.** The reactor waits
    without one and is woken; every deadline is tokio's. The kernel fork is at
-   `v0.13.2-bw.2` (Jeff, q2): it fixes the event descriptor's lost wake-ups,
-   without which the reactor hangs, the timeout that never ended an idle
-   `poll`, and the panic of a timed wait woken as it expires.
+   `v0.13.2-bw.3` (Jeff, q2 and q3): it fixes the event descriptor's lost
+   wake-ups, without which the reactor hangs, the timeout that never ended an
+   idle `poll`, and the panic of a timed wait woken as it expires. Its connect
+   on a non-blocking socket does not wait: the relay connects through its
+   reactor, and closes an attempt not answered within relay-core's
+   `CONNECT_TIME`, so that its place among the upstream connections comes back.
 6. **One function in relay-hermit holds `unsafe`** (Jeff, q1): it opens the
    packet socket (`hermit_abi::socket`) and adopts the descriptor
    (`OwnedFd::from_raw_fd`), once, before the reactor starts. Reads and writes
@@ -79,6 +82,11 @@ No `v1.md` changes.
 - Every virtio device of the `qemu` launcher is modern only
   (`disable-legacy=on`), which Hermit requires: it skips transitional ones.
   This applies to the appliance targets too.
+- The launcher's command line hides no weakness of a guest's kernel: qemu
+  chooses the devices' slots, and the CPU under TCG is `max`, for every target
+  (Jeff, q3). What Hermit could not work on there is fixed in its fork: vector
+  registers are switched with the thread on x86_64, PCI interrupt lines are
+  level-triggered, and aarch64's `interrupt-map-mask` is applied.
 - A `frames` build link is `-netdev dgram` on an inherited descriptor (qemu
   7.2 or later). On Linux the upstream NIC stays the sandbox's tap.
 - On darwin the accelerator is `hvf`, with no emulation in its place. The
@@ -106,7 +114,7 @@ variables the kernel would compile in as addresses (`HERMIT_IP` and its like)
 are cleared.
 
 Two builds of the same source differ, because the kernel embeds its build
-time (Jeff, q1). The kernel fork moves to `v0.13.2-bw.2` (Jeff, q2), the other
+time (Jeff, q1). The kernel fork moves to `v0.13.2-bw.3` (Jeff, q3), the other
 forks stay at the commits `pins.toml` has, xtask changes
 nothing in their checkouts, and no check compares two builds.
 docs/running.md says that the image is not reproducible.
