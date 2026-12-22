@@ -38,6 +38,7 @@ triggers:
     why: the branch changes conformance/README.md, conformance/relay-release-forms/go.mod, conformance/relay-release-forms/go.sum, conformance/targets/README.md
     by: wf
     raised_at: 2026-12-22T21:06:12Z
+    reviewed_at: 2026-12-22T21:07:51Z
 marks:
   - step: design
     result: pass
@@ -56,3 +57,8 @@ marks:
     by: cloud/20261222T192611Z
     when: 2026-12-22T21:06:12Z
     note: 'ffaf661, draft PR 16; gate green, ci-ok green, dry run 51151223432 green on three platforms; pins still at interim commits by design; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-22T21:07:51Z
+    note: 'Jeff, 2026-12-22, on the card: approve adding the relay-release-forms suite (design, Decision 7)'
