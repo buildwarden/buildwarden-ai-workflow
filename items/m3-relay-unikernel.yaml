@@ -187,6 +187,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: 2f929637cec29b407a439bf271ceb530f7ef8c3c
       buildwarden/buildwarden-specs: ba5e6cda2ce0dec1d14fe47bdeea3c28504be187
+  - id: f7
+    class: note
+    rule: Program items
+    where: buildwarden/buildwarden-relay:pins.toml:25
+    text: 'pins.toml names the hermit-kernel tag v0.13.2-bw.3, which does not exist yet: until Jeff makes it, ''cargo xtask check-pins --online'' (weekly and on demand) fails. The commit to tag is ab3cfd1142ec9b36b8ae7155148c95d3223aefd3, not q3''s recorded 96285735: two commits came after that answer, 95121e6 (CR0.TS left clear, without which the approved register switch panics under KVM) and its CARRIED.md line. The note gives the new head but does not say that it moved after the answer, or why.'
+    by: cloud/20261222T175456Z
+    found_at:
+      buildwarden/buildwarden-relay: 2f929637cec29b407a439bf271ceb530f7ef8c3c
+      buildwarden/buildwarden-specs: ba5e6cda2ce0dec1d14fe47bdeea3c28504be187
 marks:
   - step: design
     result: pass
