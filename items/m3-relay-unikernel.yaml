@@ -252,7 +252,11 @@ marks:
     by: cloud/20261222T175456Z
     when: 2026-12-22T19:04:27Z
     note: 'f5 fixed: the image relinks when the kernel changes; gate green; relay-claim 48 of 48 on both x86_64 targets under TCG against ab3cfd1; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 692977bb1f0915c32ebbaacccabc15c5cc2889b5
+      buildwarden/buildwarden-specs: ba5e6cda2ce0dec1d14fe47bdeea3c28504be187
     by: cloud/20261222T175456Z
-    until: 2026-12-22T21:04:47Z
+    when: 2026-12-22T19:08:33Z
+    note: 'delta pass at relay 692977b, specs ba5e6cd: f5 fixed; notes f3, f4, f6, f7 open'
