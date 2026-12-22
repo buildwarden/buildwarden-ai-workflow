@@ -52,6 +52,15 @@ suites, and compares the throughput of the relay's forms.
   needs none: an unanswered attempt ends when relay-core gives it up, at 10 s,
   and its place comes back (q3). tokio looks at its timers after every task
   (`event_interval(1)`), so that load does not hold a deadline up.
+- The fork's kernel also stops a task that waits for I/O from holding the CPU
+  while the network has a timer due within 10 ms, and no longer sets the
+  timer at every system call. On linux-kvm that took HTTP from 6 to 26 MiB/s
+  and small requests from 67 to 686 a second (a local build, x86_64). The
+  coordinator chose to put it in before the last native runs; Jeff may still
+  leave it out, and it is in commits of its own.
+- Harness fixes from the first native runs: on darwin a case's origins can bind
+  where the last case's connections linger, and a stopped VM's connections
+  end with it (`netstack.Stack.Drop`); a closed resolver has freed its port.
 - The harness gains `buildenv.Env.ExchangeWithin`, a lookup with a time limit
   of the case's own, for GUEST-16's 15 s; every other lookup keeps 10 s.
 - xtask builds the Hermit kernel and links it, instead of the `hermit` crate,
