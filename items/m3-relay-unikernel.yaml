@@ -169,6 +169,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: 4fb54691792360c1314775ff37dd92346fb67c83
       buildwarden/buildwarden-specs: f945ba0bc020e9e36d167816d8e15786e814f320
+  - id: f5
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden-relay:xtask/src/unikernel.rs:140
+    text: 'After a move of the kernel''s pin alone, ''cargo xtask unikernel build'' writes an image that still holds the previous kernel, and reports success. relay() passes libhermit.a to cargo as -Clink-arg=<path>; the path is the same for every commit and cargo does not track the file behind a link argument, so relay-hermit is not linked again unless its own sources or flags change. The kernel is rebuilt, the stale binary is copied, and the build prints the new pin. Trigger: this delta''s own 2f92963, which changes only pins.toml, in any worktree that has built before. Seen there: the worktree''s target/unikernel/x86_64/relay, copied at 18:33:24, was linked at 18:01:17, before ab3cfd1 was committed (18:32:53); it lacks ab3cfd1''s ''#NM'' message, which the rebuilt libhermit.a has, and still executes clts. Reproduced in a scratch copy by moving the pin from ab3cfd1 to 96285735 and building: the library changes, the image does not. What it breaks: the image is not what pins.toml names, which the design''s supply-chain note rests on and unchanged() claims to hold; a native host or developer with an earlier build validates the wrong kernel (under KVM, one that CARRIED.md says panics at the first switch). CI builds from nothing and is not affected. Suggested fix: make the link depend on the library''s content, e.g. a path or an argument that carries the fork''s commit (libhermit-<commit>.a), or remove the linked binary before the link, with a comment saying why; then rebuild before any native round.'
+    by: cloud/20261222T175456Z
+    found_at:
+      buildwarden/buildwarden-relay: 2f929637cec29b407a439bf271ceb530f7ef8c3c
+      buildwarden/buildwarden-specs: ba5e6cda2ce0dec1d14fe47bdeea3c28504be187
 marks:
   - step: design
     result: pass
