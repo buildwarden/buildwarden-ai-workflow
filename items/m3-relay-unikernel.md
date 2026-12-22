@@ -28,11 +28,17 @@ suites, and compares the throughput of the relay's forms.
   fork patched at v0.13.2-bw.2 (55528fa), which fixes the lost wake-ups and
   timed waits that made the reactor hang.
 - 2026-12-22: four more fixes on the hermit-kernel fork, for tag
-  v0.13.2-bw.3 (b31f552a076b2ecca1ba69dfe9473090804904a8, tagged by him): a
+  v0.13.2-bw.3: a
   thread lost while it is spawned, two UDP sockets on one port, a timer armed
   past an earlier deadline, and x86_64 vector registers switched with the
   thread, since qemu's emulated SHA instructions defeat the lazy switch. The
   harness emulates SHA again, so that the suites prove the last one.
+- 2026-12-22 (q3): the fork also makes a non-blocking connect not wait, so an
+  unanswered dial gives its place back at CONNECT_TIME; takes legacy PCI
+  lines as level-triggered; and applies aarch64's interrupt-map-mask. The
+  harness's launcher then keeps qemu's own CPU and device slots for every
+  target. bw/v0.13.2 is at 96285735fceaff41de5276c78f0254077bfbd949;
+  he tags it once CI has proved it on KVM.
 
 ## Decided without Jeff
 
