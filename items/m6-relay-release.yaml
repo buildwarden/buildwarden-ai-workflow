@@ -8,3 +8,7 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/m6-relay-release
+leases:
+  - step: design
+    by: jeff
+    until: 2026-12-22T21:23:02Z
