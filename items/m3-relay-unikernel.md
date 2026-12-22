@@ -21,6 +21,12 @@ suites, and compares the throughput of the relay's forms.
 - 2026-12-21 (q1): RDSEED or the entropy device is enough to start; with
   neither the relay refuses. Our qemu, firecracker and vz drivers all give
   the device.
+- 2026-12-21 (q2): CLAIM-37's case checks, on a frame link, the lease the
+  harness already took; GUEST-16's lookups wait 15 s; the harness's bridges
+  stay quiet, and GUEST-4 is the idea guest-4-first-frame-source.
+- 2026-12-21: the relay goes back to event-driven I/O, on the hermit-kernel
+  fork patched at v0.13.2-bw.2 (55528fa), which fixes the lost wake-ups and
+  timed waits that made the reactor hang.
 
 ## Decided without Jeff
 
