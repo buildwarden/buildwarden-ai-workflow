@@ -11,7 +11,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| m3-relay-unikernel | 5 | working | validate/linux-kvm (host:linux-kvm); validate/macos-qemu (host:macos-qemu); review (cloud) |
+| m3-relay-unikernel | 5 | working | build (cloud) |
 | m3-unikernel-firecracker-vz | 5 | queued | design (cloud, waits for m3-relay-unikernel) |
 | m6-relay-release | 5 | needs-jeff |  |
 | vm-from-host-path | 6 | held |  |

@@ -37,7 +37,7 @@ suites, and compares the throughput of the relay's forms.
   unanswered dial gives its place back at CONNECT_TIME; takes legacy PCI
   lines as level-triggered; and applies aarch64's interrupt-map-mask. The
   harness's launcher then keeps qemu's own CPU and device slots for every
-  target. bw/v0.13.2 is at ab3cfd1142ec9b36b8ae7155148c95d3223aefd3;
+  target. bw/v0.13.2 is at de2e4e5291d94b5956bb60d4bac7d5698ca801bb;
   he tags it once the hosts have validated it. The head moved from 96285735,
   which q3's answer names: under KVM that one panicked in its first FPU
   switch.
