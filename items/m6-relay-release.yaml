@@ -14,7 +14,7 @@ brief:
     - 'Testing under a real driver before publishing: no driver can run this relay yet, so each driver''s move proves it. The idea relay-release-image-driver-integration stays open.'
     - 'Signing: the manifest carries digests, and a launcher checks nothing unless its operator asks (FORM-24).'
     - 'Any driver or kit change: reading and fetching a release is its own item.'
-  approach: 'Jeff''s tag on the program trunk starts a workflow in buildwarden-relay that builds the native binaries (linux/amd64 and linux/arm64 in all three modes, darwin/arm64 in host mode), writes relay-release.json, runs the pinned conformance suites on those exact files, the relay-release-forms suite among them, which the relay does not run yet, and publishes them as a GitHub pre-release. The manifest names released specifications, so Jeff first pushes the specification tags the relay''s pins need, once m3-relay-unikernel has merged; design and build do not wait for it.'
+  approach: Jeff's tag on the program trunk starts a workflow in buildwarden-relay that builds the native binaries (linux/amd64 and linux/arm64 in all three modes, darwin/arm64 in host mode), writes relay-release.json, runs the pinned conformance suites on those exact files, the relay-release-forms suite among them, which the relay does not run yet, and publishes them as a GitHub pre-release. The manifest names released specifications, so Jeff first pushes the specification tags the relay's pins need, once m3-relay-unikernel has merged; design and build do not wait for it.
   alternatives:
     - 'The stock drivers build the relay from source at a pinned commit: not necessary (Jeff). A custom driver is free to do it; the stock drivers use the released relay.'
     - 'Publish on every merge: no tagging, but a driver would have no deliberate version to pin.'
@@ -22,7 +22,18 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/m6-relay-release
-leases:
-  - step: design
+triggers:
+  - kind: security
+    why: a new release workflow whose publish job holds a write token
     by: jeff
-    until: 2026-12-22T21:23:02Z
+    raised_at: 2026-12-22T19:26:05Z
+  - kind: surface
+    why: the first GitHub pre-release, the relay's start line gives its version, two xtask release commands
+    by: jeff
+    raised_at: 2026-12-22T19:26:05Z
+marks:
+  - step: design
+    result: pass
+    by: jeff
+    when: 2026-12-22T19:26:05Z
+    note: designed in the sitting
