@@ -56,6 +56,10 @@ suites, and compares the throughput of the relay's forms.
   below. Without it a response could wait for ever in rustls on a slow
   stream. It changes every form of the relay.
 - The harness's Linux bridges send no frames of their own; q2 asks about it.
+- The harness puts a qemu guest's NICs in slots 2 and 4. In 2 and 3 they
+  share an interrupt line on q35, which Hermit takes as edge-triggered: under
+  KVM the build link stopped being read. running.md tells an operator the
+  same; the kernel's own fix is the idea hermit-pci-level-interrupts.
 - `-smoke` runs the unikernel on its kernel interface only. CI's `appliance`
   job is now `images` and builds and runs both.
 - executor-initialize gets a v0.2.0 heading: the harness's new import changes
