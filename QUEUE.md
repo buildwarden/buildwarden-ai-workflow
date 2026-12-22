@@ -11,8 +11,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| m3-relay-unikernel | 5 | working | validate/linux-kvm (host:linux-kvm); validate/macos-qemu (host:macos-qemu) |
+| m3-relay-unikernel | 5 | working | build (cloud, leased to cloud/20261222T191735Z) |
 | m3-unikernel-firecracker-vz | 5 | queued | design (cloud, waits for m3-relay-unikernel) |
+| m6-relay-release | 5 | needs-jeff |  |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
 | runtime-former-values-removal | 8 | held |  |
@@ -77,6 +78,10 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | hermit-aarch64-lpa2-cpu | 80 | idea |  |
 
 45 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- m6-relay-release: q1 (blocks build): The design's Order: this item's last commit moves the relay's specification pins to released tags, and until then release.yml refuses every tag. That waits for m3-relay-unikernel to merge (relay#15, specs#21) and then for Jeff to push these tags at the merge commit of specs#21 on program/componentization, one to a push, the harness's first: conformance/v0.3.0-dev.3, relay-claim/v0.2.0-dev.2, relay-guest-api/v0.2.0-dev.1, collector-outputs/v0.2.0-dev.2, collector-inputs/v0.2.0-dev.1, bootstrap-config/v0.2.0-dev.1, relay-release-forms/v0.1.0-dev.2. Are they pushed? The build then merges the trunk in, moves all six pins, empties INTERIM and gives the unikernel's start line relay_core::VERSION. Merging relay#16 before that would leave a workflow that can release nothing.
 
 ## As Jeff chooses, 4: saved for scoping
 
