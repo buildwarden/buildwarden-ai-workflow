@@ -210,6 +210,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: 9859c3d293257b1a65f5bdaf5372061f3b6512fd
       buildwarden/buildwarden-specs: 6bffa3e02f691bb27ff908724f25a4cb5d9168de
+  - id: f9
+    class: note
+    rule: Program items
+    where: buildwarden/buildwarden-relay:pins.toml:26
+    text: 'The commit to tag v0.13.2-bw.3 has moved again since f7: it is de2e4e5291d94b5956bb60d4bac7d5698ca801bb, which pins.toml names and bw/v0.13.2 is at. f7 and the note''s ''Decided by Jeff'' (2026-12-22, q3) still give ab3cfd1 as the head he tags; a tag made there would fail ''cargo xtask check-pins --online''. The two commits between, 82cd612 (a task that polls the network yields) and db7fd7c (the timer is set only for an earlier time), are not part of q3''s answer: the note says, under ''Decided without Jeff'', that he may leave them out. Leaving them out means moving the pin back before the tag. The note''s q3 entry should give the new head.'
+    by: cloud/20261222T232420Z
+    found_at:
+      buildwarden/buildwarden-relay: 9859c3d293257b1a65f5bdaf5372061f3b6512fd
+      buildwarden/buildwarden-specs: 6bffa3e02f691bb27ff908724f25a4cb5d9168de
 marks:
   - step: design
     result: pass
