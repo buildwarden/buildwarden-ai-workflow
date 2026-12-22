@@ -239,3 +239,7 @@ marks:
     by: cloud/20261222T175456Z
     when: 2026-12-22T18:57:57Z
     note: 'delta pass: fix f5 (a kernel pin move alone does not relink the image); notes f6, f7; f1, f2 fixed; kernel 497bce24..ab3cfd1 judged, no defect'
+leases:
+  - step: build
+    by: cloud/20261222T175456Z
+    until: 2026-12-22T20:58:11Z
