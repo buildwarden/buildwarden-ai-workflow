@@ -280,3 +280,6 @@ leases:
       buildwarden/buildwarden-relay: 692977bb1f0915c32ebbaacccabc15c5cc2889b5
       buildwarden/buildwarden-specs: ba5e6cda2ce0dec1d14fe47bdeea3c28504be187
     why: the fix is in buildwarden-specs' darwin harness (the shared upstream stack's origin listeners, likely address reuse), and the coordinator asked for failures to be reported, not fixed here; the macbook will revalidate
+  - step: build
+    by: cloud/20261222T191735Z
+    until: 2026-12-22T21:17:46Z
