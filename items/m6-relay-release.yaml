@@ -101,7 +101,10 @@ marks:
     by: cloud/20261222T192611Z
     when: 2026-12-22T22:01:02Z
     note: 'full pass at f1c416e: f1 fix, no test fails when check_tag stops refusing; f2 note'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 4e64e5c5c4afa4d8b0de70b6200033fca403b6c9
     by: cloud/20261222T192611Z
-    until: 2026-12-23T00:01:16Z
+    when: 2026-12-22T22:35:17Z
+    note: '4e64e5c: f1 and f2 fixed; gate, ci and dry run 51181431396 green; pins still at interim commits by design; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
