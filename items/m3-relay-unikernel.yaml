@@ -98,6 +98,16 @@ questions:
     answer: '1 yes, 2a, 3 keep, each picked on a card on 2026-12-21: both cases change as described (CLAIM-37''s checks the lease already taken on a frame link; GUEST-16''s lookups wait 15 s), and the harness''s bridges stay quiet. Also picked by Jeff, on the Hermit investigation''s card: patch the hermit-kernel fork and return the relay to event-driven I/O. The fork is at tag v0.13.2-bw.2, commit 55528fa58dcfd086bbc8127f07946abfe03176b8, which Jeff tagged.'
     answered_at: 2026-12-22T06:10:18Z
     applied: 86b5c4e84d606ea1502eb3c0354f09112981137d
+findings:
+  - id: f1
+    class: fix
+    rule: brief
+    where: buildwarden/buildwarden-relay:crates/relay-hermit/src/net.rs:35
+    text: 'An upstream connection to an address that never answers holds one of the MAX_DIALED (256) places for the relay''s life: the comment says the kernel tries it for ever, and the connect thread keeps the permit until connect returns. relay-core gives up on the dial after CONNECT_TIME, but the place is not returned. Trigger: over one build, 256 connection attempts to addresses that drop SYNs (a firewalled mirror, a dead address among a name''s A records, a TCP DNS fallback to a silent resolver). From then on every dial of the relay''s waits for a place until CONNECT_TIME and fails: the build''s fetches, DNS over TCP and the collector''s exchanges, which use the same Tcp dialer, so the build fails closed although nothing is wrong with what it fetches (brief, use case 2). docs/running.md:256 reads as a limit on connections ''at once'' and does not say unanswered attempts are kept. Suggested fix: bound the kernel''s connect (a non-blocking connect awaited through the reactor with a deadline, or connect_timeout if Hermit''s std honours it) so the place comes back; if only a kernel-fork change can bound it, that is the question to Jeff; either way running.md states the bound as it is.'
+    by: cloud/20261222T105716Z
+    found_at:
+      buildwarden/buildwarden-relay: 4fb54691792360c1314775ff37dd92346fb67c83
+      buildwarden/buildwarden-specs: f945ba0bc020e9e36d167816d8e15786e814f320
 marks:
   - step: design
     result: pass
