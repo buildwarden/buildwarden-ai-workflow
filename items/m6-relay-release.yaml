@@ -48,6 +48,14 @@ findings:
     by: cloud/20261222T192611Z
     found_at:
       buildwarden/buildwarden-relay: f1c416e77d8f8b5f0572dca1e5ef1127b7c3bfca
+  - id: f2
+    class: note
+    rule: documentation
+    where: buildwarden/buildwarden-relay:CONTRIBUTING.md:25
+    text: Small gaps in the documents the release adds to. CONTRIBUTING.md Setup still says Go is needed only for the conformance hook and the parity run; cargo xtask release check needs it too. SECURITY.md's scope names a pull request changing what a trunk builds or caches, or reading a credential, but not what a release publishes, which this workflow now makes possible to attack.
+    by: cloud/20261222T192611Z
+    found_at:
+      buildwarden/buildwarden-relay: f1c416e77d8f8b5f0572dca1e5ef1127b7c3bfca
 marks:
   - step: design
     result: pass
