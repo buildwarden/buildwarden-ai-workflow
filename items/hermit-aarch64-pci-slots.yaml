@@ -1,0 +1,3 @@
+item: hermit-aarch64-pci-slots
+title: Hermit's aarch64 kernel finds no interrupt for a PCI device past slot 3 of qemu's virt machine, since it does not apply the devicetree's interrupt-map-mask (the harness and running.md keep the NICs in slots 1 and 3)
+priority: 78
