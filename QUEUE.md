@@ -11,7 +11,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| m3-relay-unikernel | 5 | needs-jeff | build (cloud, waits for q3) |
+| m3-relay-unikernel | 5 | working | validate/linux-kvm (host:linux-kvm); validate/macos-qemu (host:macos-qemu) |
 | m3-unikernel-firecracker-vz | 5 | queued | design (cloud, waits for m3-relay-unikernel) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
@@ -73,12 +73,10 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | hermit-timed-wait-wakeup | 76 | idea |  |
 | hermit-pci-level-interrupts | 77 | idea |  |
 | hermit-aarch64-pci-slots | 78 | idea |  |
+| hermit-clock-under-emulation | 79 | idea |  |
+| hermit-aarch64-lpa2-cpu | 80 | idea |  |
 
 45 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- m3-relay-unikernel: q3 (blocks build): Two of the review's findings need your choice; nothing else of the build waits. 1. (f1) An upstream connection to an address that never answers keeps one of the unikernel's 256 connection places for the relay's life. The design bounds the relay's connections at once; it says nothing of one that never ends. Hermit's connect blocks whatever the socket's mode, and smoltcp retries a SYN for ever, since the kernel sets no timeout on the socket (smoltcp 0.14 gives up only by set_timeout) and offers no option to set one. Nothing in the relay can end that call: returning the place at relay-core's 10 s CONNECT_TIME would leave the thread and the kernel's 128 KiB buffers held, so the bound on the kernel's memory would go. After 256 such attempts in one build (a firewalled mirror, a dead A record, a silent resolver over TCP) every dial waits and fails, the collector's included. Should the kernel fork bound it? (a) Recommended: a commit on hermit-kernel, bw/v0.13.2, that honours O_NONBLOCK in connect (EINPROGRESS, then poll for the outcome). The relay then connects without a thread, through its reactor, and closes the socket at CONNECT_TIME, so the place comes back. It needs the fork in this item's work, or you to push the commit and tag v0.13.2-bw.3. (b) Keep it as it is: docs/running.md says an unanswered attempt keeps its place for the relay's life, and the fix is an idea for later. 2. (f2) The harness's qemu launcher changes for every qemu target, the appliance's included, in three ways the design and your answers do not give, each hiding a Hermit weakness: under TCG the x86_64 CPU is max,-sha-ni (qemu runs SHA instructions without the fault Hermit's lazy register switching waits for, and TLS fails at random); the NICs sit in PCI slots 1 and 3 (q35's slots 2 and 3 share a line, which Hermit takes as edge-triggered, and the build link stops being read); the entropy device sits in slot 2 (past slot 3 of aarch64's virt Hermit gives a device no interrupt). They are in the note under Decided without Jeff, but are the same kind of change as the quiet bridges of q2. Should they stay in the harness? (a) Recommended: keep them in the launcher for every target, as built; docs/running.md tells operators the same, and the kernel's fixes stay the ideas hermit-pci-level-interrupts and hermit-aarch64-pci-slots, plus a new one for eager vector-register switching. (b) The launcher goes back to the designed command line for every target, and the target format gains keys for the CPU under TCG and the devices' slots, set only by the unikernel's targets. More format surface, but other targets are untouched. (c) The launcher goes back to the designed command line and nothing replaces it: the unikernel's targets fail where the weaknesses bite (TLS under TCG, the build link under KVM, the claim on aarch64), which drops brief use case 1 for now.
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -147,6 +145,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - hermit-timed-wait-wakeup: an idea to scope: Hermit's kernel panics when a timed futex wait is woken as it expires, and an eventfd write wakes a waiter whose wait is over
 - hermit-pci-level-interrupts: an idea to scope: Hermit's kernel takes PCI interrupt lines as edge-triggered, so two devices that share a line can stop being served
 - hermit-aarch64-pci-slots: an idea to scope: Hermit's aarch64 kernel finds no interrupt for a PCI device past slot 3 of qemu's virt machine, since it does not apply the devicetree's interrupt-map-mask (the harness and running.md keep the NICs in slots 1 and 3)
+- hermit-clock-under-emulation: an idea to scope: Hermit's x86_64 kernel measures its clock's rate over 30 ms at boot, so under qemu's emulation on a busy host a whole boot's clock can be a tenth fast or slow, and a conformance case that times the relay (GUEST-45) can fail
+- hermit-aarch64-lpa2-cpu: an idea to scope: Hermit's aarch64 kernel stops at boot on a CPU with 52-bit addresses for 4 KiB pages (LPA2), as qemu's -cpu max is: it asserts that the granule field is exactly 0
 
 ## Notes
 
