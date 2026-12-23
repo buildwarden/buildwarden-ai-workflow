@@ -1,0 +1,10 @@
+item: relay-ci-no-mac
+title: The relay's CI runs no job on a GitHub Mac runner
+kind: fix
+priority: 2
+brief:
+  problem: Every pull request of the relay waits for a GitHub-hosted Mac runner, which is often never given, so ci-ok stays red or pending with no code at fault; relay PR 17 waits on one now. The relay becomes Linux only (relay-linux-only), so the test job's matrix drops macos-15 and what the repository says of CI follows. The Mac binary, its code and its release job stay until relay-linux-only.
+work:
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/relay-ci-no-mac
