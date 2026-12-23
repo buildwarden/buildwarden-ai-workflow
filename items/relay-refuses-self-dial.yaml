@@ -84,6 +84,16 @@ findings:
       buildwarden/buildwarden: 6e2d085892834ad2931e7e73e3f571de1ddc3306
       buildwarden/buildwarden-relay: fd0c6caf66367132b596281833b5680b72d54716
       buildwarden/buildwarden-specs: f6b57ed9b23b64f7962cc503daddff9c95523f1a
+  - id: f2
+    class: note
+    rule: UX-01
+    where: buildwarden/buildwarden:cmd/warden/host.go:92
+    text: As the design gives it, doctor prints 'Builds may reach ... through the relay' and can end ok, while every driver today still has the Go relay, so a build with the setting stops at the claim. The guide says so in configuration.md, but the doctor text in cli.md and the help do not. A sentence there would keep doctor's ok from being read as a build that will run.
+    by: cloud/20261223T213238Z
+    found_at:
+      buildwarden/buildwarden: 6e2d085892834ad2931e7e73e3f571de1ddc3306
+      buildwarden/buildwarden-relay: fd0c6caf66367132b596281833b5680b72d54716
+      buildwarden/buildwarden-specs: f6b57ed9b23b64f7962cc503daddff9c95523f1a
 marks:
   - step: design
     result: pass
