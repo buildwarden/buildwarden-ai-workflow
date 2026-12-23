@@ -48,8 +48,6 @@ of a relay's control plane on a shared switch is relay-control-plane-build-link.
   takes the same version: whichever merges second moves on.
 - The Go relay refuses `upstream_allow` as an unknown field because `relaycfg` adds it only
   to what a claimant sends.
-- Until q2 is answered, warden checks the setting in `build`, `shell` and `doctor` with a VM
-  driver, not as the file loads, which the design says and UX-08 forbids.
 
 ## Merge order
 
