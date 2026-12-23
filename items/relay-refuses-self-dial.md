@@ -37,6 +37,17 @@ of a relay's control plane on a shared switch is relay-control-plane-build-link.
 - `cmd/collector` gets `-upstream-allow`.
 - `network-isolation.md` says a metadata service is unreachable in VM modes. It is not
   today, and the page is put right here.
+- The conformance harness holds a private range of its own, 10.20.30.0/24, where nothing
+  listens, so that a dial to a listed address is refused at once. On macOS that dial goes to
+  the test machine's own network; the harness's README says so.
+- `100.100.100.200/32` is taken as `100.100.100.200` is, and GUEST-46 says that an IPv4
+  address mapped into IPv6 is held to the IPv4 rule.
+- All seven specifications require the harness at v0.3.0-dev.4. relay-minimal-vm's branch
+  takes the same version: whichever merges second moves on.
+- The Go relay refuses `upstream_allow` as an unknown field because `relaycfg` adds it only
+  to what a claimant sends.
+- Until q2 is answered, warden checks the setting in `build`, `shell` and `doctor` with a VM
+  driver, not as the file loads, which the design says and UX-08 forbids.
 
 ## Merge order
 
