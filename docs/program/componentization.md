@@ -417,7 +417,7 @@ no M4.
 | M1 | Workspace (relay-core, relay-native, relay-hermit, xtask), the relay's invariants enforced, hardened CI, a loop profile and a conformance hook. Reproducible image tooling moves to the milestone that first builds a real image, following seam 8. The repository went public on 2026-12-02. |
 | M2 core | `m2-relay-core`: `relay-core` and `relay-native` over the kernel path, in vm and container mode, and the OCI image. UDP and DNS on the build link. |
 | M2 appliance | `m2-relay-appliance`: the qemu appliance and the VM-image launcher. |
-| M3 | Host mode over the frame path, on Linux first (a3), and the minimal Linux VM on qemu, amd64 and arm64, in the appliance's place (`relay-minimal-vm`). The Hermit unikernel on qemu, built first with throughput measured, stays until `relay-unikernel-removal` takes it out. Follow-on items, each after `relay-minimal-vm` and none of them in wave 3's gate: `minimal-vm-vz`, `minimal-vm-firecracker-vz` (firecracker alone), `minimal-vm-hyperv` (the same files as a UEFI boot disk), `relay-shape-linux-vm` (the image specified as a release shape and published with each relay release) and `relay-unikernel-removal`. Beside them `relay-linux-only` takes the Mac binary, its release job and the Mac-only code out of the relay. *Amended 2026-12-23.* |
+| M3 | Host mode over the frame path, on Linux alone (a3), and the minimal Linux VM on qemu, amd64 and arm64, in the appliance's place (`relay-minimal-vm`). The Hermit unikernel on qemu, built first with throughput measured, stays until `relay-unikernel-removal` takes it out. Follow-on items, each after `relay-minimal-vm` and none of them in wave 3's gate: `minimal-vm-vz`, `minimal-vm-firecracker-vz` (firecracker alone), `minimal-vm-hyperv` (the same files as a UEFI boot disk), `relay-shape-linux-vm` (the image specified as a release shape and published with each relay release) and `relay-unikernel-removal`. Beside them `relay-linux-only` takes the Mac binary, its release job and the Mac-only code out of the relay. *Amended 2026-12-23.* |
 | M5 | Truststore endpoints, JKS and PKCS12: specified first in buildwarden-specs, then served by relay-core, unrecorded, with integration tests against keytool. It absorbs S2. |
 | M6 | Reconciliation: one "adopt relay version X" item per driver, each an item in the one queue that names that driver's repository, in which the Rust relay's release becomes the driver's default relay source (a default, not a preferred source: GLOBAL-12). qemu, vz, firecracker and hyperv adopt the released minimal Linux VM image directly, each once a release carries what its hypervisor boots; container uses the relay binary, its binary entry, and can go first. Then the Go relay is retired, and `cmd/warden-io/jks.go` with it: the executor stops writing `certs.jks`. Any other shape is adopted driver by driver afterwards. With it, `driver-forwards-upstream-ca`: each driver sends `upstream_ca_certs`, and `upstream_dns` for container. *Amended 2026-12-23.* |
 
@@ -452,7 +452,8 @@ hypervisor's item too (`minimal-vm-vz`, `minimal-vm-firecracker-vz`,
 `minimal-vm-hyperv`); container's waits for none of these. *Amended
 2026-12-23 (`program-doc-relay-linux-only`):* vz's, `vz-relay-vm`, waits for
 `relay-refuses-self-dial` too, so that a build cannot reach the Mac's
-services or its LAN through the relay.
+services or its LAN through the relay, and for `kit-relay-release`, which
+fetches the image from a release.
 
 **Later, not scheduled.** The program's job is to leave each of these easy:
 alternative collectors and a collector repository (seam 2; the collector's
@@ -1083,7 +1084,8 @@ amendments to Decision 11, a3 and the closing paragraph of **Order**, and
   Linux VM images."
 - The Relay row of **Where the program ends**: "`relay-core`; host-mode
   binaries; ...".
-- The M3 row's follow-on items: "`minimal-vm-firecracker-vz`,
+- The M3 row: "Host mode over the frame path, on Linux first (a3)"; and its
+  follow-on items: "`minimal-vm-firecracker-vz`,
   `minimal-vm-hyperv` ...", with vz in the first of them.
 - The M6 row: "qemu, firecracker and hyperv adopt the released minimal Linux
   VM image directly, each once a release carries its hypervisor's format;
