@@ -178,6 +178,14 @@ findings:
     by: cloud/20261223T191939Z
     found_at:
       buildwarden/buildwarden: d07f424d92a4c8afb6c34020b3aa28408f6384e7
+  - id: f12
+    class: note
+    rule: UX-01
+    where: buildwarden/buildwarden:docs/book/src/guide/configuration.md:358
+    text: '"Trust settings that are there and cannot be read stop the build", and the comment over exportCall in keychain.go, say more than macOS 26 does. The branch''s own probe (Actions run 51443043815, macOS 26.7.3) damaged the administrator''s record: with junk in it the export succeeded with an empty list, and with an empty file it failed with "No Trust Settings were found.", so both read as none. trustd itself then has no settings either, so what is sent is what that Mac trusts and f4 stands closed; the words should say that it is what security reports as unreadable that stops the build.'
+    by: cloud/20261223T191939Z
+    found_at:
+      buildwarden/buildwarden: d07f424d92a4c8afb6c34020b3aa28408f6384e7
 marks:
   - step: design
     result: pass
