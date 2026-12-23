@@ -22,6 +22,25 @@ of a relay's control plane on a shared switch is relay-control-plane-build-link.
   approved on a card.
 - 2026-12-23: every relay VM refuses these addresses, on every VM driver, with exceptions an operator can list, such as a LAN mirror.
 
+## Decided without Jeff
+
+- The Go relay does not get the rule and stays held to `relay-claim` and `relay-guest-api`
+  v0.1.0. Each VM driver's gap therefore closes when it adopts the Rust relay, and until
+  then a build that sets the exceptions stops with an error that says so.
+- The rule and its exceptions are the same in vm and host mode.
+- The claim's field is `upstream_allow` and warden's setting `[vm] upstream_allow`, beside
+  `[vm] dns`: IPv4 addresses and networks, every port. An entry must be private, link-local
+  or a metadata address, so `0.0.0.0/0` is refused.
+- The relay's own requests, to its resolvers and to a `collector_url`, are not held to it.
+- `cmd/collector` gets `-upstream-allow`.
+- `network-isolation.md` says a metadata service is unreachable in VM modes. It is not
+  today, and the page is put right here.
+
+## Merge order
+
+buildwarden-specs, buildwarden-relay, buildwarden. Jeff makes the specifications'
+development tags after the first.
+
 ## For the designer
 
 - The rule is in relay-core's `upstream.rs`: `Egress.frames` turns the host ranges on (`host_refused`).
