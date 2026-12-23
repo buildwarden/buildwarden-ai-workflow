@@ -1,0 +1,10 @@
+item: program-doc-relay-linux-only
+title: The program document says the relay is Linux only and vz moves to the minimal Linux VM at M6
+kind: fix
+priority: 3
+brief:
+  problem: The componentization program document still has the relay ship host-level binaries for every supported operating system (decision 11, a3) and vz use host mode at M6 (the M3 and M6 rows, wave 5's order, the cross-driver table, the bootstrap comparison's vz row). Jeff decided on 2026-12-23 that the relay is Linux only, binaries and minimal Linux VM images for amd64 and arm64, and that vz goes straight to the VM image. One amendment covers both; it replaces the idea program-doc-vz-relay-vm.
+work:
+  - repository: buildwarden/buildwarden-ai-workflow
+    trunk: main
+    branch: feat/program-doc-relay-linux-only
