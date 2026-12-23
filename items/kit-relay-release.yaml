@@ -162,6 +162,14 @@ findings:
     closed_at:
       buildwarden/buildwarden: fe6906a6b2979c0887497530fc0894fe94690a29
     closed_by: cloud/20261223T191939Z
+  - id: f10
+    class: fix
+    rule: 'design: decision 12, what is sent is what the host trusts for TLS without a condition'
+    where: buildwarden/buildwarden:driver/hostroots/hostroots.go:202
+    text: 'f6 is closed for two of the three things a certificate says of itself. ownLimit reads the extended key usages and basicConstraints CA:FALSE, and never the key usage extension, so a certificate that states it may not sign certificates is still sent as a root for every site. Trigger: a self-signed server certificate made for one development host and trusted in ROOT, in the keychain or in a Linux bundle, with keyUsage digitalSignature, keyEncipherment, extended key usage serverAuth and no basicConstraints. Run at this head with a test overlay: sent on the fake Windows host (with "stop", both lists there) and from a Linux bundle; so is one with CA:TRUE and a key usage without certificate signing. openssl verify, given the first as its CA file, refuses a leaf it signed for example.com: "invalid CA certificate" and "key usage does not include certificate signing"; Go refuses a parent like it too. The relay is told to trust it for any site, which is the reason ownLimit gives for leaving out the CA:FALSE one. Suggested fix: leave out a certificate whose key usage is there without certificate signing (cert.KeyUsage != 0 && cert.KeyUsage&x509.KeyUsageCertSign == 0), with both cases in TestCertificatesOwnLimits and the sentence in configuration.md. In the same place: the note sends "one that does not say ... as a version 1 root cannot", but a version 3 certificate can say, and RFC 5280 (4.2.1.9) and openssl take one without basicConstraints as no CA. Leave those out too and keep version 1, or ask Jeff if they are meant to be sent; none of the 115 roots of this Linux host is one. Windows'' and macOS''s own verdicts were not run here.'
+    by: cloud/20261223T191939Z
+    found_at:
+      buildwarden/buildwarden: d07f424d92a4c8afb6c34020b3aa28408f6384e7
 marks:
   - step: design
     result: pass
