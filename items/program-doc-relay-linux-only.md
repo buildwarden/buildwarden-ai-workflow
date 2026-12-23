@@ -2,6 +2,8 @@
 
 The program document says that the relay is Linux only and that vz moves to the minimal Linux VM at M6. It replaces the idea program-doc-vz-relay-vm.
 
+What it saves: relay pull requests and releases stop waiting for GitHub's scarce Mac runners, and vz is moved and validated once, not twice.
+
 ## Decided by Jeff
 
 - 2026-12-23, in his words: the relay is to be "linux only + minimal linux VMs for both architectures and remove mac support", ahead of the drivers' move to it.
