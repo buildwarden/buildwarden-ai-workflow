@@ -58,6 +58,8 @@ questions:
     blocks: all
     by: wf
     asked_at: 2026-12-23T23:25:37Z
+    answer: 'Jeff, 2026-12-23: "This is rare enough that I think malformed CA certificates should be checked before being sent to the relay as part of pre-build validation and requires explicit configuration to choose the behavior between ''allow'', ''skip'', and the default ''refuse''". So: a setting, [relay] malformed_ca_certs, "refuse" by default (decision 19).'
+    answered_at: 2026-12-23T23:38:49Z
 findings:
   - id: f1
     class: fix
