@@ -30,6 +30,23 @@ work:
 hosts:
   - linux-kvm
   - macos-qemu
+triggers:
+  - kind: seam
+    why: the conformance harness gains a target key, kernel_interface, that leaves out GUEST-4 to GUEST-7; no v1.md changes
+    by: cloud/20261223T173719Z
+    raised_at: 2026-12-23T17:37:43Z
+  - kind: security
+    why: the init replaces the shell script on the trust boundary, sets the firewall itself and parses DHCP replies
+    by: cloud/20261223T173719Z
+    raised_at: 2026-12-23T17:37:43Z
+  - kind: surface
+    why: manifest.json, appliance check, check-firewall and build -arch; some stop messages and the pins.toml form change
+    by: cloud/20261223T173719Z
+    raised_at: 2026-12-23T17:37:43Z
+  - kind: departure
+    why: the legacy iptables backend goes, although m2-relay-appliance's q1 asked for both
+    by: cloud/20261223T173719Z
+    raised_at: 2026-12-23T17:37:43Z
 questions:
   - id: q1
     text: 'On the Mac, how should the relay''s test suites run against the new image, given that four of their cases cannot apply to it there? The harness can only reach a VM on the Mac by passing it raw network frames, and it then assumes that the relay handles those frames itself, as the relay does in host mode and in the unikernel. In this image Linux handles them, so the four cases for that (GUEST-4 to GUEST-7) fail, though nothing is wrong. I tried it here on emulated arm64 and x86_64: in the relay-guest-api suite 64 cases passed and only those 4 failed, and all 48 relay-claim cases that apply passed. Your brief says that the suites pass on the Mac and lists only buildwarden-relay for this item. The Mac part of the design depends on the answer; the rest is written.'
@@ -43,12 +60,9 @@ questions:
     answer: 'Option 1, with the design, approved on a card on 2026-12-23: a target can say that its relay serves its own kernel''s interface, and the harness then leaves out GUEST-4 to GUEST-7. buildwarden-specs joins the item; its pull request merges first and a development tag from Jeff follows.'
     answered_at: 2026-12-23T17:37:21Z
     applied: design
-leases:
+marks:
   - step: design
-    by: cloud/20261223T060118Z
-    until: 2026-12-23T08:01:42Z
-    released: 2026-12-23T06:39:45Z
-    why: waiting on q1
-  - step: design
+    result: pass
     by: cloud/20261223T173719Z
-    until: 2026-12-23T19:37:35Z
+    when: 2026-12-23T17:37:43Z
+    note: design complete, q1 applied
