@@ -1,0 +1,3 @@
+item: relay-host-mode-removal
+title: 'The Rust relay''s host mode and its own network stack go, once the unikernel has gone: no driver uses them (the release-forms suite starts the binary in host mode, so its specification changes first)'
+priority: 87
