@@ -7,6 +7,20 @@ after:
   - relay-minimal-vm
 brief:
   problem: Every relay release needs a GitHub Mac runner, and the relay carries Mac-only code, tests and documents, for a binary no driver will use now that vz goes straight to the minimal Linux VM.
+  use_cases:
+    - 'A maintainer releases the relay, or a contributor changes it, and no job waits for a GitHub Mac runner.'
+    - 'An operator finds the Linux amd64 and arm64 binaries in a release; the minimal VM images for both join them through relay-shape-linux-vm.'
+    - 'Someone who starts the relay on a Mac is told that it runs on Linux only, as on Windows today.'
+    - 'Jeff''s own Mac still runs the conformance suites against the Linux-built image, on qemu now and on vz with minimal-vm-vz.'
+  out_of_scope:
+    - 'Host mode on Linux: an item of its own after relay-unikernel-removal (idea relay-host-mode-removal).'
+    - 'The published v0.1.0-dev.2 and its Mac binary, which warden''s tests use until warden moves to a newer release.'
+    - 'The Mac jobs of the other repositories.'
+    - 'The names relay-release-forms has for other systems'' binaries: a relay of someone else''s may use them.'
+  approach: 'relay-native serves on Linux alone and elsewhere refuses to run. The Mac binary leaves the release workflow and the manifest''s platforms, and the Mac-only code, launch refusals, host-mode target''s darwin entry, tests and documents go. xtask and the harness still run on a Mac, to run the suites against an image, without building a relay there; a compile check of xtask for aarch64-apple-darwin on Linux, in the gate, guards that.'
+  alternatives:
+    - 'Keep the Mac build and test it only on Jeff''s Mac: the project would maintain a binary nobody runs.'
+    - 'Remove host mode in the same item: it needs a specification change, waits for the unikernel''s removal and conflicts with relay-refuses-self-dial.'
 work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
