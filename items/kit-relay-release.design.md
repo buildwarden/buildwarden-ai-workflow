@@ -107,6 +107,14 @@ Refs: kit = buildwarden@4c4d01d4 (`origin/program/componentization`), forms =
     the host's certificates left out, each with the reason. With no roots it says that the
     relay was given none. While the Go relay is in use, a comment says that such a relay
     may also trust its own. It is written by warden for every driver, and is not signed.
+18. **When Windows has no list to check its roots against** (`EncodedCtl` or
+    `DisallowedCertEncodedCtl` is missing, as it can be with updating turned off), the
+    setting `[relay] system_ca_unchecked` decides. `"warn"`, the default, sends the roots
+    and prints one warning line on every build that names the missing list. `"stop"`
+    refuses the build before anything is created, with a fix that names the setting and
+    `upstream_ca_certs`. Any other value is refused. A list that is there and cannot be
+    read stops the build whatever the setting. With `system_ca_bundle = false` it has
+    nothing to decide.
 
 ## How it works
 
@@ -143,12 +151,14 @@ warden, every build and driver:
   certificates are sent.
 - `warden doctor` and `--verbose` say how many of the host's certificates are sent, from
   where, and how many were left out.
+- `[relay] system_ca_unchecked = "warn" | "stop"` (decision 18).
 - `upstream-roots.pem` in the output directory (decision 17).
 - `configuration.md` describes the settings and `output.md` the file.
 
 ## Defaults and fallbacks
 
-- `system_ca_bundle` stays `true`; `relay_verify` stays `none`.
+- `system_ca_bundle` stays `true`; `relay_verify` stays `none`; `system_ca_unchecked` is
+  `"warn"`.
 - A download is tried three times on a network error or a 5xx answer, from the same
   source. The proxy variables (`HTTPS_PROXY`, `NO_PROXY`) are honoured. A redirect is
   followed only to `https`.
