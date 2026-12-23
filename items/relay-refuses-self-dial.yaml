@@ -40,6 +40,8 @@ questions:
     blocks: design
     by: cloud/20261223T203907Z
     asked_at: 2026-12-23T20:42:17Z
+    answer: 'Yes: any config file warden reads, the repository''s own ./warden.toml included, as for every other setting (Jeff, on a card, 2026-12-23)'
+    answered_at: 2026-12-23T20:43:41Z
 leases:
   - step: design
     by: cloud/20261223T203907Z
