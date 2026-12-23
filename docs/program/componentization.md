@@ -202,8 +202,8 @@ alternatives are the ones weighed in those sessions.
     (`build-link-<driver>`), and there is no build-link suite or shared probe;
     each such item names the privilege its native tests need, provisioned
     once on the native machine.
-11. **The relay ships native binaries usable at host level on every supported
-    operating system and architecture, as well as minimal Linux VM images.**
+11. **The relay is Linux only. It ships native binaries and minimal Linux VM
+    images, each for amd64 and arm64.**
     More release forms, such as cloud images, may follow. Host mode is built
     during M3. *Amended 2026-12-23 (`program-doc-minimal-linux-vm`):* the VM
     images were to be unikernels. A minimal Linux VM holds a distribution's
@@ -212,7 +212,12 @@ alternatives are the ones weighed in those sessions.
     Alternatives: the unikernel (smaller and quicker to start, but it needs
     carried kernel fixes for each hypervisor and runs on one core); a kernel
     of our own (smaller, but no longer a distribution's kernel, unchanged,
-    which is what makes the image easy to explain and check).
+    which is what makes the image easy to explain and check). *Amended
+    2026-12-23 (`program-doc-relay-linux-only`):* the binaries were to be
+    usable at host level on every supported operating system. A driver on a
+    host that is not Linux runs its relay in the minimal Linux VM, so no
+    driver would use a binary for another system. Alternative: keep the Mac
+    binary, tested on Jeff's Mac alone; it would be a binary nobody runs.
 12. **The minimal Linux VM uses the kernel network path, shared with the OCI
     image.** Host mode uses the relay's own network stack over raw frames.
     Alternative: the relay's own stack in the VM too. It lost because a
@@ -286,7 +291,8 @@ what was drafted and what was decided.
 - **a3.** Confirmed. Host mode is built for Linux first, then macOS, and for
   Windows only once a frame transport for it is designed. The Go relay
   refuses host mode on Windows, and nothing on Windows hands frames to a host
-  process today.
+  process today. *Amended 2026-12-23 (`program-doc-relay-linux-only`):* host
+  mode is on Linux alone, as the relay is (Decision 11).
 - **a4.** Confirmed. The freeze exempts a fix for a regression on `main` and a
   fix for a security problem, and Jeff ends it no earlier than every driver
   runs from its own repository (wave 3's gate). *Amended 2026-12-14
@@ -322,7 +328,7 @@ what was drafted and what was decided.
 
 | Component | Repository | Language | Holds |
 |---|---|---|---|
-| Relay | `buildwarden/buildwarden-relay` | Rust | `relay-core`; host-mode binaries; the minimal Linux VM images; the OCI image (amended 2026-12-23) |
+| Relay | `buildwarden/buildwarden-relay` | Rust | `relay-core`; the Linux binaries; the minimal Linux VM images; the OCI image (amended 2026-12-23) |
 | Hermit forks | `buildwarden/hermit-kernel`, `hermit-loader`, `hermit-rs` | Rust | Nothing the program uses: archived once the unikernel has left the relay (`relay-unikernel-removal`); until then, upstream plus carried commits (amended 2026-12-23) |
 | Loop | `buildwarden/buildwarden-ai-workflow` (name provisional) | n/a | The Loop Contract, the queue, run reports, `wf`, skills and agents |
 | Specs and conformance | `buildwarden/buildwarden-specs` (a10) | Language-neutral, plus a test harness | One specification and one black-box suite per seam |
@@ -411,9 +417,9 @@ no M4.
 | M1 | Workspace (relay-core, relay-native, relay-hermit, xtask), the relay's invariants enforced, hardened CI, a loop profile and a conformance hook. Reproducible image tooling moves to the milestone that first builds a real image, following seam 8. The repository went public on 2026-12-02. |
 | M2 core | `m2-relay-core`: `relay-core` and `relay-native` over the kernel path, in vm and container mode, and the OCI image. UDP and DNS on the build link. |
 | M2 appliance | `m2-relay-appliance`: the qemu appliance and the VM-image launcher. |
-| M3 | Host mode over the frame path, on Linux first (a3), and the minimal Linux VM on qemu, amd64 and arm64, in the appliance's place (`relay-minimal-vm`). The Hermit unikernel on qemu, built first with throughput measured, stays until `relay-unikernel-removal` takes it out. Follow-on items, each after `relay-minimal-vm` and none of them in wave 3's gate: `minimal-vm-firecracker-vz`, `minimal-vm-hyperv` (the same files as a UEFI boot disk), `relay-shape-linux-vm` (the image specified as a release shape and published with each relay release) and `relay-unikernel-removal`. *Amended 2026-12-23.* |
+| M3 | Host mode over the frame path, on Linux first (a3), and the minimal Linux VM on qemu, amd64 and arm64, in the appliance's place (`relay-minimal-vm`). The Hermit unikernel on qemu, built first with throughput measured, stays until `relay-unikernel-removal` takes it out. Follow-on items, each after `relay-minimal-vm` and none of them in wave 3's gate: `minimal-vm-vz`, `minimal-vm-firecracker-vz` (firecracker alone), `minimal-vm-hyperv` (the same files as a UEFI boot disk), `relay-shape-linux-vm` (the image specified as a release shape and published with each relay release) and `relay-unikernel-removal`. Beside them `relay-linux-only` takes the Mac binary, its release job and the Mac-only code out of the relay. *Amended 2026-12-23.* |
 | M5 | Truststore endpoints, JKS and PKCS12: specified first in buildwarden-specs, then served by relay-core, unrecorded, with integration tests against keytool. It absorbs S2. |
-| M6 | Reconciliation: one "adopt relay version X" item per driver, each an item in the one queue that names that driver's repository, in which the Rust relay's release becomes the driver's default relay source (a default, not a preferred source: GLOBAL-12). qemu, firecracker and hyperv adopt the released minimal Linux VM image directly, each once a release carries its hypervisor's format; container and vz use the relay binary, their binary entry, and can go first. Then the Go relay is retired, and `cmd/warden-io/jks.go` with it: the executor stops writing `certs.jks`. Any other shape is adopted driver by driver afterwards. With it, `driver-forwards-upstream-ca`: each driver sends `upstream_ca_certs`, and `upstream_dns` for container. *Amended 2026-12-23.* |
+| M6 | Reconciliation: one "adopt relay version X" item per driver, each an item in the one queue that names that driver's repository, in which the Rust relay's release becomes the driver's default relay source (a default, not a preferred source: GLOBAL-12). qemu, vz, firecracker and hyperv adopt the released minimal Linux VM image directly, each once a release carries what its hypervisor boots; container uses the relay binary, its binary entry, and can go first. Then the Go relay is retired, and `cmd/warden-io/jks.go` with it: the executor stops writing `certs.jks`. Any other shape is adopted driver by driver afterwards. With it, `driver-forwards-upstream-ca`: each driver sends `upstream_ca_certs`, and `upstream_dns` for container. *Amended 2026-12-23.* |
 
 **Order**
 
@@ -440,10 +446,13 @@ driver waits for no other driver. K3b and each driver's registry and install
 publishing have no wave: each is a later step per driver, once the
 driver-management design lands. *Amended 2026-12-23
 (`program-doc-minimal-linux-vm`):* wave 3 ends when `relay-minimal-vm` has
-merged. The M6 adoptions of qemu, firecracker and hyperv wait for
-`relay-shape-linux-vm`, and those of firecracker and hyperv for their
-format's item too (`minimal-vm-firecracker-vz`, `minimal-vm-hyperv`);
-container's and vz's wait for none of these.
+merged. The M6 adoptions of qemu, vz, firecracker and hyperv wait for
+`relay-shape-linux-vm`, and those of vz, firecracker and hyperv for their
+hypervisor's item too (`minimal-vm-vz`, `minimal-vm-firecracker-vz`,
+`minimal-vm-hyperv`); container's waits for none of these. *Amended
+2026-12-23 (`program-doc-relay-linux-only`):* vz's, `vz-relay-vm`, waits for
+`relay-refuses-self-dial` too, so that a build cannot reach the Mac's
+services or its LAN through the relay.
 
 **Later, not scheduled.** The program's job is to leave each of these easy:
 alternative collectors and a collector repository (seam 2; the collector's
@@ -530,8 +539,6 @@ approved in the design of the item shown (Decision 18).
 - **The minimal Linux VM is proven on linux-kvm alone**, as a prototype under
   qemu. arm64, firecracker, vz and Hyper-V are each for the item that adds
   them to prove. *Added 2026-12-23.*
-- **Host mode on Windows** has no precedent and no driver that would use it
-  (a3).
 - **What firecracker's unprivileged per-build preflight can check** of its
   slot configuration is settled by DRV-82: the preflight checks what the
   build can see, and `doctor` as root checks the rest. S3 defines the rule;
@@ -584,12 +591,12 @@ that a later step removes (K3b). No driver becomes an importable Go module
 |---|---|---|---|
 | container | By configuration (a host-owned bridge; the driver contract's requirements say "the build environment", which covers it) | The relay binary at M6; the OCI image may follow | |
 | qemu | By construction, once it inherits a socket pair in place of the named `vlan.sock` | The minimal Linux VM, at M6 | Uses `linuxguest` and `winguest` |
-| vz | By construction (socket pair) | Host mode, from the relay binary, at M6; the minimal Linux VM, in a second VM, is an option | The relay stays a host process (amended 2026-12-23) |
+| vz | By construction (socket pair) | The minimal Linux VM, in a second VM, at M6 | The relay moves from a host process to a VM (amended 2026-12-23) |
 | hyperv | By construction (a private switch per build) | The minimal Linux VM, as a boot disk, at M6 | The pilot: converted to a binary in its own repository (K3), built for Windows only; uses `winguest` (amended 2026-12-14) |
 | firecracker | By configuration (durable bridge and TAP slots) | The minimal Linux VM, at M6 | Uses `linuxguest` |
 
-At M6 qemu, firecracker and hyperv adopt the released minimal Linux VM image
-directly, and container and vz use the relay binary, their binary entry. Which
+At M6 qemu, vz, firecracker and hyperv adopt the released minimal Linux VM
+image directly, and container uses the relay binary, its binary entry. Which
 other shapes a driver adopts later, and in what order of preference, is its own
 decision; for those the column is what the relay's milestones are built to
 allow. *Amended 2026-12-23.*
@@ -645,8 +652,8 @@ column (1), the build-link class of each row.
 | BOOT-05 setup is the executor's domain | The baseline, the Java truststore included, is "derived from the CA" by `initialize`. "The orchestrator generates no setup material." "The guest runs no setup code it did not ship with." | `initialize` still applies the baseline. The Java truststores are fetched from the relay, which generates them from its CA. The orchestrator still generates no setup material, and the guest still runs no setup code it did not ship with: a truststore is data. | Every driver alike; the change is in the relay and the executor. | M5 |
 | BOOT-06 images carry hooks, not content | As written | Unchanged | None | |
 
-The vz row's wording does not change: its relay stays a host process at M6,
-and "one socketpair NIC to the relay" would describe a relay in a VM as well.
+The vz row's wording does not change when its relay moves into a VM at M6:
+"one socketpair NIC to the relay" describes both.
 *Amended 2026-12-23.*
 
 ### Gains
@@ -1061,6 +1068,45 @@ wording each had:
 This entry does not amend what records earlier work or decisions: the
 **Problem**, a9, the M0 to M2 rows, the **Design review**, the
 **Consolidation** and the **Archive summary**.
+
+**2026-12-23, by `program-doc-relay-linux-only`**, on decisions Jeff took that
+day. The relay is Linux only, and vz goes straight to the minimal Linux VM at
+M6. GitHub's Mac runners are short, and every pull request and release of the
+relay waited for one, for a binary that no driver would use once vz's relay
+runs in a VM. No driver breaks: until its M6 item vz runs the Go relay. Host
+mode stays on Linux for now; removing it is a later item's. Added: closing
+amendments to Decision 11, a3 and the closing paragraph of **Order**, and
+`relay-linux-only` in the M3 row. Amended in place, with the wording each had:
+
+- Decision 11's heading: "The relay ships native binaries usable at host level
+  on every supported operating system and architecture, as well as minimal
+  Linux VM images."
+- The Relay row of **Where the program ends**: "`relay-core`; host-mode
+  binaries; ...".
+- The M3 row's follow-on items: "`minimal-vm-firecracker-vz`,
+  `minimal-vm-hyperv` ...", with vz in the first of them.
+- The M6 row: "qemu, firecracker and hyperv adopt the released minimal Linux
+  VM image directly, each once a release carries its hypervisor's format;
+  container and vz use the relay binary, their binary entry, and can go
+  first."
+- **Order**'s closing paragraph: "The M6 adoptions of qemu, firecracker and
+  hyperv wait for `relay-shape-linux-vm`, and those of firecracker and hyperv
+  for their format's item too ...; container's and vz's wait for none of
+  these."
+- **Risks**, removed: "**Host mode on Windows** has no precedent and no driver
+  that would use it (a3)."
+- The Cross-driver table's vz row: "Host mode, from the relay binary, at M6;
+  the minimal Linux VM, in a second VM, is an option" and "The relay stays a
+  host process"; and the paragraph under the table: "At M6 qemu, firecracker
+  and hyperv adopt the released minimal Linux VM image directly, and container
+  and vz use the relay binary, their binary entry."
+- The sentence on vz under the Bootstrap comparison's **Per invariant** table:
+  "The vz row's wording does not change: its relay stays a host process at M6,
+  and "one socketpair NIC to the relay" would describe a relay in a VM as
+  well."
+
+This entry does not amend the **Archive summary**, which records the design as
+it was approved.
 
 ## Consolidation
 
