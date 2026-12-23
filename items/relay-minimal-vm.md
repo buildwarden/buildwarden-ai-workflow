@@ -23,6 +23,10 @@ against 1.83 s.
   development tag once it has merged.
 - 2026-12-23: the design as written, in his final review, the end of the legacy iptables
   backend among it.
+- 2026-12-23, after the build began: an image is built once per architecture, on Linux, and
+  that output is tested on every platform, so the Mac boots the Linux-built arm64 image
+  and needs no `unsquashfs`. Where a platform has no viable way to use the common image,
+  the design leaves room for a build of its own (his example is Hyper-V).
 
 ## Decided without Jeff
 

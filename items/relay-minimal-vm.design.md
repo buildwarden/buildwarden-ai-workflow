@@ -47,8 +47,18 @@ Refs: relay = buildwarden-relay@3b74434 (`origin/program/componentization`), pro
    Turned down: a list in the relay of the cases to leave out, which has to be kept in step
    with the suite; and leaving the Mac's suites to minimal-vm-firecracker-vz, which leaves
    arm64 without a full run here.
-9. **The build runs on Linux and macOS, for either architecture.** The Mac must build what
-   it boots, and all the build compiles is static Rust linked by `rust-lld`.
+9. **An image is built once per architecture, on Linux, and that same output is tested on
+   every platform** (Jeff, 2026-12-23). CI's `images` job uploads what it built and
+   checked as the artifact `appliance-<arch>`: `vmlinuz`, `initramfs`, `manifest.json`.
+   The Mac takes the arm64 one of the run at the head it validates and boots it; it builds
+   no image and needs no `unsquashfs`. `appliance check` first holds the files to the
+   manifest beside them, so a truncated or mixed download is refused, and prints the
+   manifest's own sha256. The build is reproducible, so a Linux build of the same head
+   gives the same sum. Building on macOS stays possible, and optional.
+   **The common image is every platform's default.** One that cannot boot it gets a variant,
+   made of the same kernel, init and relay, with its own packaging or further modules,
+   built on Linux too, under a name of its own (`target/appliance/<arch>-<platform>/`)
+   with its own manifest. None is built here; minimal-vm-hyperv is the first to need one.
 10. **The relay in the image is the static binary byte for byte**, not stripped again. It
     costs 0.27 MB of initramfs (3.60 MB against 3.32), and the manifest's checksum for it
     is then the checksum of the binary a release publishes.
@@ -228,7 +238,7 @@ reaches it.
   suites, 0 failed.
 - **Unit** (buildwarden-specs): the key read, refused on an `ip` link, and the four cases
   reported not applicable with it and run without it.
-- **macos-qemu**: `appliance build`, `appliance check` and `conformance run -target
+- **macos-qemu**: the artifact `appliance-aarch64` of CI's run at the head, unpacked to
+  `target/appliance/aarch64/`; `appliance check -arch aarch64` and `conformance run -target
   relay-appliance-aarch64-frames`: five suites, 0 failed, GUEST-4 to GUEST-7 not
-  applicable. The machine needs `unsquashfs` once, from its owner; without it the session
-  gives the step back.
+  applicable. The evidence gives the run and the manifest's sha256. No image is built.
