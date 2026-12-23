@@ -46,3 +46,10 @@ marks:
     by: cloud/20261223T064128Z
     when: 2026-12-23T06:43:41Z
     note: full pass; notes f1 (an old risk line reads as current), f2 (M3's follow-on items placed in wave 5)
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: 50a5efe16154adccec2618da807a17cd0f95b37e
+    by: cloud/20261223T173719Z
+    when: 2026-12-23T19:08:19Z
+    note: merged as buildwarden/buildwarden-ai-workflow b32952019ae9c5e0142f1c702052bf70ef04227b
