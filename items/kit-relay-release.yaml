@@ -131,7 +131,10 @@ marks:
     by: cloud/20261223T191939Z
     when: 2026-12-23T21:10:17Z
     note: 'PR 201 at 5216942: gates on three GOOS and CI green; live checks of the published relay on Linux and macOS, roots read on all three'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden: 5216942972df9635704927e47da6ba60a6e92349
     by: cloud/20261223T191939Z
-    until: 2026-12-23T23:12:27Z
+    when: 2026-12-23T21:17:57Z
+    note: 'full pass at 5216942: f1 to f6 to fix; f5 asks Jeff'
