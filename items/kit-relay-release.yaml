@@ -8,3 +8,7 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/kit-relay-release
+leases:
+  - step: design
+    by: jeff
+    until: 2026-12-23T20:50:32Z
