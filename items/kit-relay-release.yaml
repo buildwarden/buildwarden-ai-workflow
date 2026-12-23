@@ -82,6 +82,14 @@ findings:
     by: cloud/20261223T191939Z
     found_at:
       buildwarden/buildwarden: 5216942972df9635704927e47da6ba60a6e92349
+  - id: f6
+    class: fix
+    rule: 'design: decision 12, what is sent is what Windows trusts for TLS without a condition'
+    where: buildwarden/buildwarden:driver/hostroots/winroots.go:212
+    text: 'Only the usage property (9) of the store and the list is read, never the usages the certificate itself states. Windows holds a chain to both, and a relay takes a root as it is given (the package''s own comment). Trigger: a self-signed code-signing certificate, extended key usage codeSigning alone, installed in ROOT as developer tools and driver installers do. It has no entry in EncodedCtl and no property 9, so refuse returns "" and it is sent as a root for all of a build''s HTTPS, where Windows answers CERT_TRUST_IS_NOT_VALID_FOR_USAGE for TLS. TestLiveWindowsAgrees would fail on such a host; the runner has none. Suggested fix: leave out a certificate whose own usages are there and have neither server authentication nor any, with a unit test. The same place can say whether one that states it is no CA (CA:FALSE, such as a localhost development certificate) is a root to send; if that is meant to be sent, ask, as the design does not say.'
+    by: cloud/20261223T191939Z
+    found_at:
+      buildwarden/buildwarden: 5216942972df9635704927e47da6ba60a6e92349
 marks:
   - step: design
     result: pass
