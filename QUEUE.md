@@ -11,9 +11,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| m3-relay-unikernel | 5 | pr-ready | merge (machine:windows-desktop) |
-| m3-unikernel-firecracker-vz | 5 | queued | design (cloud, waits for m3-relay-unikernel) |
-| m6-relay-release | 5 | needs-jeff |  |
+| m3-unikernel-firecracker-vz | 5 | queued | design (cloud) |
+| m6-relay-release | 5 | needs-jeff | build (cloud, waits for q1) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
 | runtime-former-values-removal | 8 | held |  |
@@ -77,7 +76,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | hermit-clock-under-emulation | 79 | idea |  |
 | hermit-aarch64-lpa2-cpu | 80 | idea |  |
 
-45 items have merged (`items/done/`).
+46 items have merged (`items/done/`).
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
@@ -161,14 +160,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/macos-vz: the profile of buildwarden/buildwarden at main lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at main lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
 - validate/qemu-any: the profile of buildwarden/buildwarden at main lists no native.checks.qemu-any, so a round after any change of the branch re-runs the whole suite
-- m3-relay-unikernel: validate/linux-kvm: buildwarden/buildwarden-relay lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
-- m3-relay-unikernel: validate/macos-qemu: buildwarden/buildwarden-relay lists no native.unaffected.macos-qemu, so every change of its branch re-runs the host
-- m3-relay-unikernel: validate/linux-kvm: buildwarden/buildwarden-specs lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
-- m3-relay-unikernel: validate/macos-qemu: buildwarden/buildwarden-specs lists no native.unaffected.macos-qemu, so every change of its branch re-runs the host
-- validate/linux-kvm: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
-- validate/macos-qemu: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-qemu, so a round after any change of the branch re-runs the whole suite
 - m3-unikernel-firecracker-vz: validate/linux-kvm: buildwarden/buildwarden-relay lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
 - m3-unikernel-firecracker-vz: validate/macos-vz: buildwarden/buildwarden-relay lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
 - m3-unikernel-firecracker-vz: validate/linux-kvm: buildwarden/buildwarden-specs lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
 - m3-unikernel-firecracker-vz: validate/macos-vz: buildwarden/buildwarden-specs lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
+- validate/linux-kvm: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
 - validate/macos-vz: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
