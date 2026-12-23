@@ -136,6 +136,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: b74f39d95d0952ce948f404ca2c371d715f3b819
       buildwarden/buildwarden-specs: 735fdd6244f048290826aa66ba309bea3e7fbc74
+  - id: f7
+    class: note
+    rule: GUEST-2
+    where: buildwarden-specs relay-guest-api/cases/helpers.go onInterface; cases/dns.go transports
+    text: 'GUEST-2 applies to a target with kernel_interface = true, but its case is skipped there because it asks only for link = ip, and DNS over TCP is not asked there either. The image meets it: with onInterface changed in a scratch copy, the case passes on x86_64 over a frame link, under emulation at relay b74f39d, and unchanged it runs on relay-appliance-x86_64 (link = ip). Left for minimal-vm-firecracker-vz, so that both heads keep their native marks.'
+    by: cloud/20261223T200119Z
+    found_at:
+      buildwarden/buildwarden-relay: b74f39d95d0952ce948f404ca2c371d715f3b819
+      buildwarden/buildwarden-specs: 735fdd6244f048290826aa66ba309bea3e7fbc74
 marks:
   - step: design
     result: pass
