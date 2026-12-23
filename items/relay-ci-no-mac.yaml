@@ -8,3 +8,7 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/relay-ci-no-mac
+leases:
+  - step: build
+    by: cloud/20261223T233600Z
+    until: 2026-12-24T01:37:25Z
