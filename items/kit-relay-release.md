@@ -57,18 +57,33 @@ the container driver, which is that driver's own M6 item's.
 - CI runs the tests that need the network and a real host as a step after `make test`
   on Linux, macOS and Windows; what the Windows runner sends is claimed with in a job
   on Linux, the published relay having no Windows binary.
-- A certificate of the host's whose own extended key usages leave out TLS server
-  authentication, or whose own basic constraints say that it is not a CA, is not sent,
-  on every system: a relay takes any root it is given as able to sign for any site, which
-  the host would not. One that does not say is sent, as a version 1 root cannot.
-  `upstream-roots.pem` names each with its reason, and one listed in `upstream_ca_certs`
-  is sent as before.
+- A certificate of the host's that by its own content is no CA for TLS servers is not
+  sent, on every system: a relay takes any root it is given as able to sign for any
+  site, which the host would not. That is one whose extended key usages leave out TLS
+  server authentication; whose basic constraints say that it is not a CA; that has no
+  basic constraints, but for a self-issued one of version 1, which cannot; whose key
+  usage leaves out signing certificates; or that has a critical extension warden does
+  not know. One that is not valid yet is not sent either. `upstream-roots.pem` names
+  each with its reason, and one listed in `upstream_ca_certs` is sent as before: this
+  is for the host's certificates only, since nobody chose those one by one.
+- openssl still takes a root with no basic constraints whose key usage allows signing
+  certificates; RFC 5280 (4.2.1.9) does not, and it is left out here.
+- What a verifier can hold against a root and does not keep it out here: its name
+  constraints, which the relay holds chains to; its path length, which the relay does
+  not look at, as public roots such as Firmaprofesional's have one; a weak RSA key,
+  which the Rust relay refuses itself; "any" as its extended key usage, which openssl
+  refuses and Go takes; Microsoft's application policies, where they are not critical; and
+  that it is not self-issued, where the host trusts it all the same.
 - A release's manifest in which an object has a member twice, or two that differ only in
   letter case, is refused: two readers can each take another of the two.
-- macOS: trust settings that are there and cannot be read stop the build, and so do
+- macOS: trust settings that `security` fails to read stop the build. Some damaged ones
+  macOS 26 itself reports as none, and they count as none. What also stops it is
   settings that name no certificate, such as macOS's one for every root without its own.
   Trust given only for TLS clients is not trust.
 - Windows: a limit on any copy of a root in the store counts for all of them.
+- Jeff asked for the setting on Windows' missing lists "for the driver". It is under
+  `[relay]`, as `system_ca_unchecked`, and not in a driver's own table, because warden
+  reads the roots for every driver. He was told so on 2026-12-23.
 - `system_ca_unchecked` is checked where it is used, by `build`, `shell` and `doctor`
   (UX-08), so a wrong value is not an error with `system_ca_bundle = false`, nor for
   `clean`, `setup` or `image prepare`.
