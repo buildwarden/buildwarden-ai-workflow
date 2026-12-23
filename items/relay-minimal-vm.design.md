@@ -234,9 +234,10 @@ reaches it.
   power-off.
 - **CI**: the `images` job runs both checks beside the smoke set, on both architectures.
   `qualification.yml` is unchanged: every suite on each architecture's `ip` target.
-- **linux-kvm**: with `target/appliance` removed first, `appliance build` for both
-  architectures, both checks, and `conformance run -target relay-appliance-x86_64`: five
-  suites, 0 failed.
+- **linux-kvm**: `appliance build` for both architectures and both checks; then the artifact
+  `appliance-x86_64` of CI's run at the head in place of what it built, `appliance check`,
+  and `conformance run -target relay-appliance-x86_64`: five suites, 0 failed. The evidence
+  gives the run and the manifest's sha256.
 - **Unit** (buildwarden-specs): the key read, refused on an `ip` link, and the four cases
   reported not applicable with it and run without it.
 - **macos-qemu**: the artifact `appliance-aarch64` of CI's run at the head, unpacked to
