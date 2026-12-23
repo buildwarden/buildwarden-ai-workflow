@@ -183,3 +183,6 @@ leases:
   - step: validate/macos-qemu
     by: host:macos-qemu/macbook.attended-20261223T195600Z
     until: 2026-12-24T15:56:04Z
+  - step: validate/linux-kvm
+    by: host:linux-kvm/linux-amd64-tester1.attended-20261223T195603Z
+    until: 2026-12-24T15:56:11Z
