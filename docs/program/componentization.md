@@ -203,15 +203,24 @@ alternatives are the ones weighed in those sessions.
     each such item names the privilege its native tests need, provisioned
     once on the native machine.
 11. **The relay ships native binaries usable at host level on every supported
-    operating system and architecture, as well as unikernel images.** More
-    release forms, such as cloud images, may follow. Host mode is built during
-    M3.
-12. **The Linux appliance uses the kernel network path, shared with the OCI
-    image.** The unikernel and host mode use the relay's own network stack
-    over raw frames. Alternative: the relay's own stack on the appliance too.
-    It lost because a container runtime gives the relay a kernel interface
-    anyway, so one path for every form is not available, and the appliance is
-    worth more as a form that does not depend on the newest code.
+    operating system and architecture, as well as minimal Linux VM images.**
+    More release forms, such as cloud images, may follow. Host mode is built
+    during M3. *Amended 2026-12-23 (`program-doc-minimal-linux-vm`):* the VM
+    images were to be unikernels. A minimal Linux VM holds a distribution's
+    kernel, unchanged, one init program and the relay, with no shell. It takes
+    the place of the Hermit unikernel and of the Linux appliance.
+    Alternatives: the unikernel (smaller and quicker to start, but it needs
+    carried kernel fixes for each hypervisor and runs on one core); a kernel
+    of our own (smaller, but no longer a distribution's kernel, unchanged,
+    which is what makes the image easy to explain and check).
+12. **The minimal Linux VM uses the kernel network path, shared with the OCI
+    image.** Host mode uses the relay's own network stack over raw frames.
+    Alternative: the relay's own stack in the VM too. It lost because a
+    container runtime gives the relay a kernel interface anyway, so one path
+    for every form is not available, and the VM is worth more as a form that
+    does not depend on the newest code. *Amended 2026-12-23
+    (`program-doc-minimal-linux-vm`):* the decision named the Linux appliance,
+    which the minimal Linux VM replaces, and the unikernel beside host mode.
 13. **The loop gets its own public repository**, `buildwarden-ai-workflow` or
     similar. Alternative: the sessions repository; it is private, so the queue
     and reports would stop being visible beside a public project. Work is
@@ -225,7 +234,11 @@ alternatives are the ones weighed in those sessions.
     `hermit-rs`). Nothing is raised with `hermit-os` until BuildWarden is
     verified fully working and performant, so there is a working example to
     point to. That point is the end of M6: every driver has adopted the Rust
-    relay and the Go relay is retired.
+    relay and the Go relay is retired. *Withdrawn 2026-12-23
+    (`program-doc-minimal-linux-vm`):* the relay no longer ships a unikernel
+    (Decision 11). The forks stay until `relay-unikernel-removal` has taken
+    the unikernel out of the relay; Jeff then archives them, and nothing is
+    raised upstream.
 16. **`buildwarden-relay` goes public at M1.**
 17. **An index of known drivers** lets a driver be updated on its own
     schedule. It is the program's last phase and needs its own design.
@@ -309,8 +322,8 @@ what was drafted and what was decided.
 
 | Component | Repository | Language | Holds |
 |---|---|---|---|
-| Relay | `buildwarden/buildwarden-relay` | Rust | `relay-core`; host-mode binaries; the Hermit unikernel images; the Linux appliance; the OCI image |
-| Hermit forks | `buildwarden/hermit-kernel`, `hermit-loader`, `hermit-rs` | Rust | Upstream plus carried commits |
+| Relay | `buildwarden/buildwarden-relay` | Rust | `relay-core`; host-mode binaries; the minimal Linux VM images; the OCI image (amended 2026-12-23) |
+| Hermit forks | `buildwarden/hermit-kernel`, `hermit-loader`, `hermit-rs` | Rust | Nothing the program uses: archived once the unikernel has left the relay (`relay-unikernel-removal`); until then, upstream plus carried commits (amended 2026-12-23) |
 | Loop | `buildwarden/buildwarden-ai-workflow` (name provisional) | n/a | The Loop Contract, the queue, run reports, `wf`, skills and agents |
 | Specs and conformance | `buildwarden/buildwarden-specs` (a10) | Language-neutral, plus a test harness | One specification and one black-box suite per seam |
 | Kit | `buildwarden/buildwarden` | Go | `warden` (the orchestrator: session, claim client, collector hand-off), the kit's Go library for drivers, ledger reader, script translator, the book |
@@ -354,7 +367,7 @@ specification and a black-box conformance suite in the specs repository; seam
 | 5 | `initialize` contract (`executor-initialize`) | Driver and executor | No | Written down. |
 | 6 | Bootstrap config | `warden`'s session and executor, through the collector and the relay; the driver reports the guest OS | Code only (`bootstrap/`) | Written down. |
 | 7 | Build-link contract | Driver and the isolation guarantee | No | New (Decision 10): requirements of the driver contract (seam 9); each driver proves them in its own native validation. |
-| 8 | Relay release forms | Relay releases and drivers | No | New: a descriptive release manifest (files, platforms, roles, and digests as information); the native binary per platform, always released, with its launch interface; and what the relay requires of any environment. Prebuilt shapes (an OCI image, VM images, a unikernel) are each a versioned addition once the relay's release outputs them; a driver may instead build the relay's environment around the relay binary, a binary entry the operator lists like a shape. Where a driver's relay comes from and what is checked are the operator's configuration, nothing by default. The list of shapes is open-ended. |
+| 8 | Relay release forms | Relay releases and drivers | No | New: a descriptive release manifest (files, platforms, roles, and digests as information); the native binary per platform, always released, with its launch interface; and what the relay requires of any environment. Prebuilt shapes (an OCI image, VM images) are each a versioned addition once the relay's release outputs them; a driver may instead build the relay's environment around the relay binary, a binary entry the operator lists like a shape. Where a driver's relay comes from and what is checked are the operator's configuration, nothing by default. The list of shapes is open-ended. *Amended 2026-12-23.* |
 | 9 | Driver contract | `warden` and a driver binary | The four-method `driver.Driver` | New command contract: how `warden` finds a driver binary, and the required and optional commands it runs on it (describe, the build, cleanup after a dead driver, doctor, setup, images, clean, shell, a driver's own), with driver-owned configuration and the claim endpoint. A Go kit implements it; the relay source is the kit's. |
 | 10 | Loop Contract | The loop and every repository it works in | Draft, outside any repository | Finished against the running loop. |
 
@@ -398,9 +411,9 @@ no M4.
 | M1 | Workspace (relay-core, relay-native, relay-hermit, xtask), the relay's invariants enforced, hardened CI, a loop profile and a conformance hook. Reproducible image tooling moves to the milestone that first builds a real image, following seam 8. The repository went public on 2026-12-02. |
 | M2 core | `m2-relay-core`: `relay-core` and `relay-native` over the kernel path, in vm and container mode, and the OCI image. UDP and DNS on the build link. |
 | M2 appliance | `m2-relay-appliance`: the qemu appliance and the VM-image launcher. |
-| M3 | The Hermit unikernel on firecracker, qemu and vz, over the frame path, with throughput measured. Host mode on Linux first (a3). Read `relay-tls-aws-lc-rs` first, and switch early if graviola blocks Hermit. |
+| M3 | Host mode over the frame path, on Linux first (a3), and the minimal Linux VM on qemu, amd64 and arm64, in the appliance's place (`relay-minimal-vm`). The Hermit unikernel on qemu, built first with throughput measured, stays until `relay-unikernel-removal` takes it out. Follow-on items, each after `relay-minimal-vm` and none of them in wave 3's gate: `minimal-vm-firecracker-vz`, `minimal-vm-hyperv` (the same files as a UEFI boot disk), `relay-shape-linux-vm` (the image specified as a release shape and published with each relay release) and `relay-unikernel-removal`. *Amended 2026-12-23.* |
 | M5 | Truststore endpoints, JKS and PKCS12: specified first in buildwarden-specs, then served by relay-core, unrecorded, with integration tests against keytool. It absorbs S2. |
-| M6 | Reconciliation: one "adopt relay version X" item per driver, each an item in the one queue that names that driver's repository, in which the Rust relay's release becomes the driver's default relay source (a default, not a preferred source: GLOBAL-12) and the driver builds its relay's environment from the relay binary, its binary entry. Then the Go relay is retired, and `cmd/warden-io/jks.go` with it: the executor stops writing `certs.jks`. Shapes are adopted driver by driver afterwards. With it, `driver-forwards-upstream-ca`: each driver sends `upstream_ca_certs`, and `upstream_dns` for container. |
+| M6 | Reconciliation: one "adopt relay version X" item per driver, each an item in the one queue that names that driver's repository, in which the Rust relay's release becomes the driver's default relay source (a default, not a preferred source: GLOBAL-12). qemu, firecracker and hyperv adopt the released minimal Linux VM image directly, each once a release carries its hypervisor's format; container and vz use the relay binary, their binary entry, and can go first. Then the Go relay is retired, and `cmd/warden-io/jks.go` with it: the executor stops writing `certs.jks`. Any other shape is adopted driver by driver afterwards. With it, `driver-forwards-upstream-ca`: each driver sends `upstream_ca_certs`, and `upstream_dns` for container. *Amended 2026-12-23.* |
 
 **Order**
 
@@ -409,9 +422,9 @@ no M4.
 | 0 | The queue drain, then P0 | P0 merged; the freeze starts |
 | 1 | P1, S1, M1 | The one queue works across repositories; suites pass on the Go relay |
 | 2 | S3, K1, M2 | `warden` runs a driver binary; the suite passes |
-| 3 | K2 and K3, the five extractions side by side, each driver's `build-link-<driver>` after its own extraction; M3 (amended 2026-12-14, 2026-12-21) | Every driver runs as a binary from its own repository and proves the build-link guarantee there; unikernel and host mode pass the suites (amended 2026-12-14) |
+| 3 | K2 and K3, the five extractions side by side, each driver's `build-link-<driver>` after its own extraction; M3 to `relay-minimal-vm` (amended 2026-12-14, 2026-12-21, 2026-12-23) | Every driver runs as a binary from its own repository and proves the build-link guarantee there; the minimal Linux VM on qemu, and host mode, pass the suites (amended 2026-12-14, 2026-12-23) |
 | 4 | M5 (amended 2026-12-14) | The Rust relay serves the truststores (amended 2026-12-14) |
-| 5 | M6 per driver (amended 2026-12-14) | Go relay retired |
+| 5 | M6 per driver; beside it, M3's follow-on items (amended 2026-12-14, 2026-12-23) | Go relay retired |
 | 6 | K5 | Driver index live |
 
 What sets the order: S1 comes before M1's real work, because the relay has no
@@ -425,7 +438,12 @@ from its first build. Each driver's items run in its own repository in the
 order `extract-<driver>`, `build-link-<driver>`, its M6 adoption, and a
 driver waits for no other driver. K3b and each driver's registry and install
 publishing have no wave: each is a later step per driver, once the
-driver-management design lands.
+driver-management design lands. *Amended 2026-12-23
+(`program-doc-minimal-linux-vm`):* wave 3 ends when `relay-minimal-vm` has
+merged. The M6 adoptions of qemu, firecracker and hyperv wait for
+`relay-shape-linux-vm`, and those of firecracker and hyperv for their
+format's item too (`minimal-vm-firecracker-vz`, `minimal-vm-hyperv`);
+container's and vz's wait for none of these.
 
 **Later, not scheduled.** The program's job is to leave each of these easy:
 alternative collectors and a collector repository (seam 2; the collector's
@@ -434,8 +452,8 @@ or remote collector with a session token per build and a client-facing side for
 opening a session, supplying inputs, watching console and status, and fetching
 outputs; the executor
 and guest families in their own repository (seams 3, 5 and 6); more relay
-shapes such as cloud images, and the drivers' adoption of each shape (seam 8); upstreaming to `hermit-os`
-(Decision 15).
+shapes such as cloud images, and the drivers' adoption of each shape beyond
+M6's (seam 8). *Amended 2026-12-23.*
 
 ### How program items run
 
@@ -505,9 +523,13 @@ approved in the design of the item shown (Decision 18).
 - **Two relays until M6.** Every seam change lands twice. The freeze keeps
   other seam changes out.
 - **Three Hermit forks with deliberate deviations**, such as fail-closed
-  entropy, that may never go upstream.
-- **Unproven in the Rust relay:** UDP and DNS on the build link, throughput
-  on the frame path, and the async runtime on Hermit.
+  entropy, that will not go upstream. The risk ends when
+  `relay-unikernel-removal` merges. *Amended 2026-12-23.*
+- **Unproven in the Rust relay:** UDP and DNS on the build link, and
+  throughput on the frame path. *Amended 2026-12-23.*
+- **The minimal Linux VM is proven on linux-kvm alone**, as a prototype under
+  qemu. arm64, firecracker, vz and Hyper-V are each for the item that adds
+  them to prove. *Added 2026-12-23.*
 - **Host mode on Windows** has no precedent and no driver that would use it
   (a3).
 - **What firecracker's unprivileged per-build preflight can check** of its
@@ -558,18 +580,19 @@ Rust relay (M6); and it leaves a frozen copy in `buildwarden/buildwarden`
 that a later step removes (K3b). No driver becomes an importable Go module
 (Decision 4). What differs by driver:
 
-| Driver | Build-link class | Relay shape a driver may adopt after M6 | Other |
+| Driver | Build-link class | Relay form (amended 2026-12-23) | Other |
 |---|---|---|---|
-| container | By configuration (a host-owned bridge; the driver contract's requirements say "the build environment", which covers it) | OCI image | |
-| qemu | By construction, once it inherits a socket pair in place of the named `vlan.sock` | Unikernel or appliance | Uses `linuxguest` and `winguest` |
-| vz | By construction (socket pair) | Unikernel, in a second VM; host mode stays available | The relay moves from a host process to a VM |
-| hyperv | By construction (a private switch per build) | Appliance | The pilot: converted to a binary in its own repository (K3), built for Windows only; uses `winguest` (amended 2026-12-14) |
-| firecracker | By configuration (durable bridge and TAP slots) | Unikernel or appliance | Uses `linuxguest` |
+| container | By configuration (a host-owned bridge; the driver contract's requirements say "the build environment", which covers it) | The relay binary at M6; the OCI image may follow | |
+| qemu | By construction, once it inherits a socket pair in place of the named `vlan.sock` | The minimal Linux VM, at M6 | Uses `linuxguest` and `winguest` |
+| vz | By construction (socket pair) | Host mode, from the relay binary, at M6; the minimal Linux VM, in a second VM, is an option | The relay stays a host process (amended 2026-12-23) |
+| hyperv | By construction (a private switch per build) | The minimal Linux VM, as a boot disk, at M6 | The pilot: converted to a binary in its own repository (K3), built for Windows only; uses `winguest` (amended 2026-12-14) |
+| firecracker | By configuration (durable bridge and TAP slots) | The minimal Linux VM, at M6 | Uses `linuxguest` |
 
-At M6 every driver builds its relay's environment from the relay binary, its
-binary entry. Which shapes it adopts later, and in what order of preference, is
-each driver's own decision; the column is what the relay's milestones are built
-to allow.
+At M6 qemu, firecracker and hyperv adopt the released minimal Linux VM image
+directly, and container and vz use the relay binary, their binary entry. Which
+other shapes a driver adopts later, and in what order of preference, is its own
+decision; for those the column is what the relay's milestones are built to
+allow. *Amended 2026-12-23.*
 
 ## Bootstrap comparison
 
@@ -622,8 +645,9 @@ column (1), the build-link class of each row.
 | BOOT-05 setup is the executor's domain | The baseline, the Java truststore included, is "derived from the CA" by `initialize`. "The orchestrator generates no setup material." "The guest runs no setup code it did not ship with." | `initialize` still applies the baseline. The Java truststores are fetched from the relay, which generates them from its CA. The orchestrator still generates no setup material, and the guest still runs no setup code it did not ship with: a truststore is data. | Every driver alike; the change is in the relay and the executor. | M5 |
 | BOOT-06 images carry hooks, not content | As written | Unchanged | None | |
 
-The vz row's wording does not change when its relay moves into a VM at M6:
-"one socketpair NIC to the relay" describes both.
+The vz row's wording does not change: its relay stays a host process at M6,
+and "one socketpair NIC to the relay" would describe a relay in a VM as well.
+*Amended 2026-12-23.*
 
 ### Gains
 
@@ -715,8 +739,16 @@ item's own PR changes rules and documentation only.
   change to the relay is high-severity under GLOBAL-06. The conformance suites
   from S1 are the check that the new relay behaves as the old one at its
   seams; RELAY-01 to RELAY-03 are not relaxed.
+- **The minimal Linux VM runs on a distribution's kernel, unchanged**
+  (Decision 11): Alpine's, of a pinned release. Beside it the image holds the
+  kernel modules it loads, the relay and one init program, in Rust with no
+  unsafe code, and no shell or other program. The init sets the appliance's
+  firewall rules over netlink. A manifest names the kernel's version and every
+  file with its size, checksum and origin. *Amended 2026-12-23.*
 - **The unikernel runs on carried forks of Hermit** (Decision 15), including
-  an entropy source that refuses to boot without a hardware random device.
+  an entropy source that refuses to boot without a hardware random device,
+  until `relay-unikernel-removal` takes it out of the relay. No driver adopts
+  it. *Amended 2026-12-23.*
 - **The build-link contract** (S3) touches the host-to-environment boundary
   too. It weakens nothing: S3 states today's guarantee as requirements of the
   driver contract (DRV-79 to DRV-83), and each driver's own item proves it in
@@ -973,6 +1005,62 @@ CLAIM-2). Amended in place, with the wording each had:
 
 This entry does not amend the **Archive summary**, which lists S4 among the
 phases as it was approved.
+
+**2026-12-23, by `program-doc-minimal-linux-vm`**, on decisions Jeff took that
+day. A minimal Linux VM takes the place of the Hermit unikernel and of the
+Linux appliance as the relay's ready-made VM image. The unikernel needs
+carried kernel fixes for each hypervisor and runs on one core. The appliance
+holds 544 files, a shell and a package manager among them, so it is hard to
+explain and check. A prototype of the minimal VM does the appliance's job with
+18 files on the same kernel; on linux-kvm it passed every relay suite at the
+appliance's speed. The unikernel is retired once `relay-minimal-vm` has
+merged, and its forks are archived after that. At M6 qemu, firecracker and
+hyperv go straight to the released image, so none of them builds a relay VM
+around the binary first. Added: closing amendments to Decisions 11, 12 and 15
+and to the closing paragraph of **Order**; the minimal Linux VM's bullets
+under **Risks** and in the **Security note**. Amended in place, with the
+wording each had:
+
+- Decision 11's heading: "... as well as unikernel images."
+- Decision 12: "The Linux appliance uses the kernel network path, shared with
+  the OCI image. The unikernel and host mode use the relay's own network stack
+  over raw frames. Alternative: the relay's own stack on the appliance too.
+  ... and the appliance is worth more as a form that does not depend on the
+  newest code."
+- The Relay row of **Where the program ends**: "... the Hermit unikernel
+  images; the Linux appliance; the OCI image"; and the Hermit forks row:
+  "Upstream plus carried commits".
+- Seam 8's row of **The seams**: "Prebuilt shapes (an OCI image, VM images, a
+  unikernel) ...".
+- The M3 row: "The Hermit unikernel on firecracker, qemu and vz, over the
+  frame path, with throughput measured. Host mode on Linux first (a3). Read
+  `relay-tls-aws-lc-rs` first, and switch early if graviola blocks Hermit."
+- The M6 row: "... and the driver builds its relay's environment from the
+  relay binary, its binary entry." and "Shapes are adopted driver by driver
+  afterwards."
+- **Order**, wave 3: "...; M3 (amended 2026-12-14, 2026-12-21)", with the gate
+  "...; unikernel and host mode pass the suites"; and wave 5: "M6 per driver".
+- **Later, not scheduled**: "... and the drivers' adoption of each shape (seam
+  8); upstreaming to `hermit-os` (Decision 15)."
+- **Risks**: "... that may never go upstream."; and "... throughput on the
+  frame path, and the async runtime on Hermit."
+- The Cross-driver table's third column, headed "Relay shape a driver may
+  adopt after M6": container "OCI image"; qemu and firecracker "Unikernel or
+  appliance"; vz "Unikernel, in a second VM; host mode stays available";
+  hyperv "Appliance". The vz row's last column: "The relay moves from a host
+  process to a VM". The paragraph under the table: "At M6 every driver builds
+  its relay's environment from the relay binary, its binary entry. Which
+  shapes it adopts later, and in what order of preference, is each driver's
+  own decision; the column is what the relay's milestones are built to allow."
+- The sentence on vz under the Bootstrap comparison's **Per invariant** table:
+  "The vz row's wording does not change when its relay moves into a VM at M6:
+  "one socketpair NIC to the relay" describes both."
+- The **Security note**'s unikernel bullet, which ended at "... without a
+  hardware random device."
+
+This entry does not amend what records earlier work or decisions: the
+**Problem**, a9, the M0 to M2 rows, the **Design review**, the
+**Consolidation** and the **Archive summary**.
 
 ## Consolidation
 
