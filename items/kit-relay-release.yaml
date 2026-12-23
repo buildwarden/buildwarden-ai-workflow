@@ -193,3 +193,7 @@ marks:
     by: cloud/20261223T191939Z
     when: 2026-12-23T22:59:32Z
     note: 'd07f424: f1 to f9 fixed, q1 applied (system_ca_unchecked), and a cut-off download no longer passes as whole'
+leases:
+  - step: review
+    by: cloud/20261223T191939Z
+    until: 2026-12-24T01:01:45Z
