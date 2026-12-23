@@ -253,3 +253,7 @@ marks:
     by: cloud/20261223T221948Z
     when: 2026-12-23T22:20:07Z
     note: 'delta pass at relay 2dc0bf8, specs 7e9a9d3: f8 and f7 fixed; its one fix finding, f9, asked for Jeff''s word on what kernel_interface brings, and he gave it on a card with nothing changed since'
+leases:
+  - step: validate/linux-kvm
+    by: host:linux-kvm/linux-amd64-tester1.attended-20261223T222108Z
+    until: 2026-12-24T18:21:19Z
