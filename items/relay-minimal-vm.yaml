@@ -162,3 +162,7 @@ marks:
     by: cloud/20261223T191657Z
     when: 2026-12-23T19:49:14Z
     note: 'relay b74f39d: f1 (one DHCP exchange keeps its id), f2 (tests of the IPv6 and forwarding order), f3 (the artifact has a job of its own, images tests the merge); the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
+leases:
+  - step: review
+    by: cloud/20261223T194928Z
+    until: 2026-12-23T21:49:32Z
