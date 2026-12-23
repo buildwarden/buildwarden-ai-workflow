@@ -1,0 +1,17 @@
+item: minimal-vm-vz
+title: The minimal Linux VM boots on vz and passes the relay suites
+kind: scoped
+priority: 4
+after:
+  - relay-minimal-vm
+brief:
+  problem: The vz driver is to run its relay in the minimal Linux VM, but nothing shows that relay-minimal-vm's image boots on Apple's Virtualization framework or passes the suites there, and the conformance harness cannot launch it.
+work:
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/minimal-vm-vz
+  - repository: buildwarden/buildwarden-specs
+    trunk: program/componentization
+    branch: feat/minimal-vm-vz
+hosts:
+  - macos-vz
