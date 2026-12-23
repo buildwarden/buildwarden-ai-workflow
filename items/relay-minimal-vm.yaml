@@ -223,7 +223,11 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261223T195603Z
     when: 2026-12-23T20:14:36Z
     note: 'Both arches built; check-firewall ok; CI run 51418844614''s appliance-x86_64: appliance check ok 4 of 4, manifest sha256 4b9bf8edf9f5f8d8ecf129fe9f15caafac3f0492838723b464140c4c9657a961; conformance run -target relay-appliance-x86_64 on it: 7, 11, 8, 48+7 n/a, 64+6 n/a, 0 failed. Own build''s check: one run stopped on its own capture (9 of 10 DISCOVERs, idea appliance-check-capture-missed), three passed. evidence/relay-minimal-vm/linux-kvm-b74f39d95d09.md'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 2dc0bf8c4c01b37396c9f38bf1e682799d02cd99
+      buildwarden/buildwarden-specs: 7e9a9d3533e81af9b7c1c163785aa2e55d4a550d
     by: cloud/20261223T201805Z
-    until: 2026-12-23T22:18:27Z
+    when: 2026-12-23T21:59:09Z
+    note: 'relay 2dc0bf8: f8, the init waits until eth1 can send before it asks for a lease; specs 7e9a9d3: f7, GUEST-2 and DNS over TCP asked of a frame target that serves a kernel interface; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
