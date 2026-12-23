@@ -11,7 +11,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| m3-unikernel-firecracker-vz | 5 | queued | design (cloud) |
+| m3-unikernel-firecracker-vz | 5 | needs-jeff | design (cloud, waits for q1) |
 | m6-relay-release | 5 | needs-jeff | build (cloud, waits for q1) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
@@ -75,11 +75,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | hermit-aarch64-pci-slots | 78 | idea |  |
 | hermit-clock-under-emulation | 79 | idea |  |
 | hermit-aarch64-lpa2-cpu | 80 | idea |  |
+| specs-memnet-lost-wakeup | 81 | idea |  |
 
 46 items have merged (`items/done/`).
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
+- m3-unikernel-firecracker-vz: q1 (blocks design): 1. How should the unikernel get onto firecracker, given that our Hermit forks cannot run there yet and need new commits, and new tags from you? What I found: today's image finds no network card on firecracker. Firecracker's default virtio (MMIO) and its newer PCI option each need something our Hermit kernel lacks. Either way two more fixes are needed. Firecracker has no hardware clock on x86_64, so the relay would start in 1999 and its certificates and ledger times would be wrong. And our loader hands the kernel reserved addresses as if they were memory, which upstream has fixed since. What I tried: a throwaway kernel patch (about 90 changed lines) gave the MMIO kernel our two cards and the entropy device. On qemu's MMIO machine, emulated here, it passed all five relay suites with the same counts as the PCI image. With upstream's loader fix it also boots the way firecracker starts a kernel, imitated in qemu. The clock fix is not written, and nothing has run on firecracker itself. What depends on it: firecracker's image, launcher, target and throughput row, and all the linux-kvm checks. The vz half is designed and does not depend on it.
 - m6-relay-release: q1 (blocks build): The design's Order: this item's last commit moves the relay's specification pins to released tags, and until then release.yml refuses every tag. That waits for m3-relay-unikernel to merge (relay#15, specs#21) and then for Jeff to push these tags at the merge commit of specs#21 on program/componentization, one to a push, the harness's first: conformance/v0.3.0-dev.3, relay-claim/v0.2.0-dev.2, relay-guest-api/v0.2.0-dev.1, collector-outputs/v0.2.0-dev.2, collector-inputs/v0.2.0-dev.1, bootstrap-config/v0.2.0-dev.1, relay-release-forms/v0.1.0-dev.2. Are they pushed? The build then merges the trunk in, moves all six pins, empties INTERIM and gives the unikernel's start line relay_core::VERSION. Merging relay#16 before that would leave a workflow that can release nothing.
 
 ## As Jeff chooses, 4: saved for scoping
@@ -151,6 +153,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - hermit-aarch64-pci-slots: an idea to scope: Hermit's aarch64 kernel finds no interrupt for a PCI device past slot 3 of qemu's virt machine, since it does not apply the devicetree's interrupt-map-mask (the harness and running.md keep the NICs in slots 1 and 3)
 - hermit-clock-under-emulation: an idea to scope: Hermit's x86_64 kernel measures its clock's rate over 30 ms at boot, so under qemu's emulation on a busy host a whole boot's clock can be a tenth fast or slow, and a conformance case that times the relay (GUEST-45) can fail
 - hermit-aarch64-lpa2-cpu: an idea to scope: Hermit's aarch64 kernel stops at boot on a CPU with 52-bit addresses for 4 KiB pages (LPA2), as qemu's -cpu max is: it asserts that the granule field is exactly 0
+- specs-memnet-lost-wakeup: an idea to scope: buildwarden-specs' in-memory frame pipe can hang its own tests: memnet's frameEnd Read (and Write) checks closed before it takes the queue's lock, so a Close in between wakes nobody and the call waits forever (CI on the program trunk at 64daf42, relay-guest-api/cases, 10 minute timeout; tests only, no released suite links memnet)
 
 ## Notes
 
