@@ -11,11 +11,11 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
+| kit-relay-release | 5 | working | build (cloud, leased to cloud/20261223T191939Z) |
 | m3-unikernel-firecracker-vz | 5 | held |  |
 | minimal-vm-firecracker-vz | 5 | queued | design (cloud, waits for relay-minimal-vm) |
 | minimal-vm-hyperv | 5 | queued | design (cloud, waits for relay-minimal-vm) |
-| program-doc-minimal-linux-vm | 5 | needs-jeff | design-review (jeff) |
-| relay-minimal-vm | 5 | needs-jeff | design (cloud, waits for q1) |
+| relay-minimal-vm | 5 | needs-host | validate/linux-kvm (host:linux-kvm); validate/macos-qemu (host:macos-qemu) |
 | relay-shape-linux-vm | 5 | queued | design (cloud, waits for relay-minimal-vm) |
 | relay-unikernel-removal | 5 | queued | design (cloud, waits for relay-minimal-vm) |
 | vm-from-host-path | 6 | held |  |
@@ -83,13 +83,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | specs-memnet-lost-wakeup | 81 | idea |  |
 | hermit-clock-rate | 82 | idea |  |
 | relay-throughput-tuning | 83 | idea |  |
+| http-record-upstream-root | 84 | idea |  |
 
-47 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- program-doc-minimal-linux-vm: design-review: the final design review, for security (the branch changes docs/program/componentization.md)
-- relay-minimal-vm: q1 (blocks design): On the Mac, how should the relay's test suites run against the new image, given that four of their cases cannot apply to it there? The harness can only reach a VM on the Mac by passing it raw network frames, and it then assumes that the relay handles those frames itself, as the relay does in host mode and in the unikernel. In this image Linux handles them, so the four cases for that (GUEST-4 to GUEST-7) fail, though nothing is wrong. I tried it here on emulated arm64 and x86_64: in the relay-guest-api suite 64 cases passed and only those 4 failed, and all 48 relay-claim cases that apply passed. Your brief says that the suites pass on the Mac and lists only buildwarden-relay for this item. The Mac part of the design depends on the answer; the rest is written.
+48 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -164,6 +160,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - specs-memnet-lost-wakeup: an idea to scope: buildwarden-specs' in-memory frame pipe can hang its own tests: memnet's frameEnd Read (and Write) checks closed before it takes the queue's lock, so a Close in between wakes nobody and the call waits forever (CI on the program trunk at 64daf42, relay-guest-api/cases, 10 minute timeout; tests only, no released suite links memnet)
 - hermit-clock-rate: an idea to scope: Hermit's x86_64 kernel keeps its clock's rate in whole MHz, so a relay's ledger times drift by up to a second or two an hour in a long build; KVM's clock gives the exact rate
 - relay-throughput-tuning: an idea to scope: Measure and tune the relay's throughput under concurrent load, which dominates its share of a build's time
+- http-record-upstream-root: an idea to scope: Evaluate whether each HTTP record in the ledger names, as metadata, the root certificate the relay's upstream TLS connection was verified against
 
 ## Notes
 
@@ -186,7 +183,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - minimal-vm-hyperv: validate/windows-hyperv: buildwarden/buildwarden-relay lists no native.unaffected.windows-hyperv, so every change of its branch re-runs the host
 - minimal-vm-hyperv: validate/windows-hyperv: buildwarden/buildwarden-specs lists no native.unaffected.windows-hyperv, so every change of its branch re-runs the host
 - validate/windows-hyperv: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
-- the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
 - relay-minimal-vm: validate/linux-kvm: buildwarden/buildwarden-relay lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
 - relay-minimal-vm: validate/macos-qemu: buildwarden/buildwarden-relay lists no native.unaffected.macos-qemu, so every change of its branch re-runs the host
+- relay-minimal-vm: validate/linux-kvm: buildwarden/buildwarden-specs lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
+- relay-minimal-vm: validate/macos-qemu: buildwarden/buildwarden-specs lists no native.unaffected.macos-qemu, so every change of its branch re-runs the host
 - validate/macos-qemu: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-qemu, so a round after any change of the branch re-runs the whole suite
