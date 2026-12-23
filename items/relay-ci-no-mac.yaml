@@ -22,3 +22,7 @@ marks:
     by: cloud/20261223T233600Z
     when: 2026-12-23T23:43:34Z
     note: 'matrix drops macos-15; gate passes; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261223T233600Z
+    until: 2026-12-24T01:43:59Z
