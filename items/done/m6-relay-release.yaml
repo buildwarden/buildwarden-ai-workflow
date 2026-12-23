@@ -149,12 +149,16 @@ marks:
     by: cloud/20261223T045835Z
     when: 2026-12-23T05:24:59Z
     note: delta pass at ed5b12e, tag path exercised in a throwaway clone; f3 note open
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: ed5b12e750bc252e9813a9ad7710bc410b302cb8
+    by: machine:windows-desktop/windows-desktop.20261223T053002Z
+    when: 2026-12-23T05:30:21Z
+    note: merged as buildwarden/buildwarden-relay 3b744346ce18e08a0264138565d07ee4e6eb5085
 leases:
   - step: publish
     by: cloud/20261223T045835Z
     until: 2026-12-23T07:25:07Z
     released: 2026-12-23T05:25:20Z
     why: run ended
-  - step: merge
-    by: machine:windows-desktop/windows-desktop.20261223T053002Z
-    until: 2026-12-23T07:30:13Z
