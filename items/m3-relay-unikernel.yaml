@@ -351,3 +351,7 @@ marks:
     by: cloud/20261223T015629Z
     when: 2026-12-23T02:12:04Z
     note: 'delta: the kernel''s boot fix removes the panic''s cause; note f10, no automated test holds it'
+leases:
+  - step: validate/macos-qemu
+    by: host:macos-qemu/macbook.attended-20261223T022722Z
+    until: 2026-12-23T22:27:27Z
