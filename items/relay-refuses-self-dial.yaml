@@ -67,6 +67,8 @@ questions:
     blocks: build
     by: cloud/20261223T204340Z
     asked_at: 2026-12-23T21:13:10Z
+    answer: 'Only in runs that use it: build, shell and doctor with a VM driver, as UX-08 asks; the design text is corrected (Jeff, on a card, 2026-12-23)'
+    answered_at: 2026-12-23T21:32:39Z
 marks:
   - step: design
     result: pass
