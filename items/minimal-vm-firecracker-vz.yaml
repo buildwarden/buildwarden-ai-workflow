@@ -6,6 +6,18 @@ after:
   - relay-minimal-vm
 brief:
   problem: The minimal Linux VM is to run on firecracker and vz as well as qemu, and the conformance harness can launch neither, so nothing shows that the image boots or passes the suites there.
+  use_cases:
+    - 'The conformance harness boots the image on firecracker (linux-kvm, amd64) and on vz (macos-vz, arm64), and the pinned relay suites pass on each.'
+    - 'The files are the ones relay-minimal-vm builds; only the kernel is unpacked for these hypervisors.'
+  out_of_scope:
+    - 'Any driver change: the firecracker driver adopts the image at M6, and vz keeps host mode.'
+    - 'firecracker on arm64: no driver or test machine has it.'
+    - 'vsock or any claim endpoint that is not TCP (S4, left out by Jeff 2026-12-19).'
+    - 'A kernel of our own: smaller, but no longer a distribution''s kernel, unchanged, which is what makes the image easy to explain and check.'
+    - 'Throughput work: relay-throughput-tuning.'
+  approach: 'New launchers in the conformance harness for firecracker and vz, and a relay target for each. The launcher parts of m3-unikernel-firecracker-vz.design.md carry over where they do not rest on Hermit: the pinned firecracker, its taps and token file, vzrun and its signing, both vz links as socket pairs. The image build also gives the kernel unpacked, as both hypervisors need it.'
+  alternatives:
+    - 'A kernel per hypervisor: Alpine''s has the drivers for each, by its configuration, and one kernel is easier to explain.'
 work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization

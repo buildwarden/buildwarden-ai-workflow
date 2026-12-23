@@ -6,6 +6,16 @@ after:
   - relay-minimal-vm
 brief:
   problem: 'A driver can fetch the relay''s binary from a release but no ready-made VM image: relay-release-forms wants a shape''s own document (FORM-15) before a release may carry one, and none exists.'
+  use_cases:
+    - 'A driver finds the image for its hypervisor in the relay''s release manifest, fetches its files, checks them as it checks the binary, and starts them as the shape''s document says.'
+    - 'An operator builds the same shape and it serves the same launchers.'
+  out_of_scope:
+    - 'Any driver change: drivers adopt the shape at M6.'
+    - 'Signing, which the relay''s first release left out too.'
+    - 'Reproducible images, unless the design finds them free.'
+  approach: 'A document for the shape in buildwarden-specs (FORM-15): its files'' roles, its boot channel, the relay-claim mode it meets and how it meets the environment requirements. buildwarden-relay''s release workflow then builds, tests and publishes the image''s files, the tested files being the published ones. A hypervisor''s format is in the release once its own item has merged. The kernel is GPL, so the release says where its source is, in the way the licence asks; the design settles how and asks Jeff.'
+  alternatives:
+    - 'One shape per hypervisor: most would be the same files under different names. The design may still choose it for Hyper-V''s disk.'
 work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
