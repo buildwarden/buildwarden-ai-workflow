@@ -359,7 +359,11 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261223T021854Z
     when: 2026-12-23T03:57:13Z
     note: 'At 94b0a92 (kernel 4cc6e0b, only the pin changed since 9859c3d): fresh builds; one suite round on both unikernel targets, 0 failed; 4,478 boots in an hour with frames on both NICs, all started, no panic, token on no console; no-entropy boot fails closed. Appliance, default targets and throughput table stand from 9859c3d. Expected only: check-pins --online (no tag), relay-oci (no image). evidence/m3-relay-unikernel/linux-kvm-94b0a925faf0.md'
-leases:
   - step: validate/macos-qemu
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 94b0a925faf0cd79aeebb91b03c54252b15423e4
+      buildwarden/buildwarden-specs: 6bffa3e02f691bb27ff908724f25a4cb5d9168de
     by: host:macos-qemu/macbook.attended-20261223T022722Z
-    until: 2026-12-23T22:27:27Z
+    when: 2026-12-23T04:17:34Z
+    note: 'fresh unikernel build at kernel 4cc6e0b, then every suite on relay-unikernel-aarch64 under HVF, unprivileged: 142 pass, 0 fail, 9 n/a; no hang or late timer reported; GUEST-38''s 256 MiB case 5 s; the Mac was in maintenance sleep through the run, so wall clock is not a measure; gate and specs go test pass; network unchanged; evidence/m3-relay-unikernel/macos-qemu-94b0a925faf0.md'
