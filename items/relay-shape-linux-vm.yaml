@@ -1,0 +1,15 @@
+item: relay-shape-linux-vm
+title: The minimal Linux VM is specified as a release shape and published with each relay release
+kind: scoped
+priority: 5
+after:
+  - relay-minimal-vm
+brief:
+  problem: 'A driver can fetch the relay''s binary from a release but no ready-made VM image: relay-release-forms wants a shape''s own document (FORM-15) before a release may carry one, and none exists.'
+work:
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/relay-shape-linux-vm
+  - repository: buildwarden/buildwarden-specs
+    trunk: program/componentization
+    branch: feat/relay-shape-linux-vm
