@@ -35,7 +35,9 @@ Refs: relay = buildwarden-relay@3b74434 (`origin/program/componentization`), pro
    ordinary UDP socket bound to `eth1` with the broadcast flag set, so `af_packet` leaves
    the image. The lease is not renewed: today's `udhcpc -q` exits after its first lease.
    All its messages are one transaction, as `udhcpc`'s are, so a server slower than 2 s
-   is heard. The init waits 20 s in all with no server, and 80 s at most with one that
+   is heard. The first DISCOVER waits, up to 20 s, until `eth1` has a carrier and sends:
+   the kernel acknowledges a link as up before that, and drops what it is given until then
+   without an error. The init then asks for 20 s in all with no server, and 80 s at most with one that
    offers and never leases. A server that sends its replies unicast, against the
    broadcast flag, is not heard: the kernel takes none for an address the link lacks.
 8. **On the Mac, a target says that its relay serves its kernel's interface** (q1). The harness reaches a VM there only over a frame link (`link =
@@ -98,7 +100,8 @@ wait up to 10 s for eth0 and eth1
 IPv6 off (all, default)            before any link is up, so none of it is ever sent
 lo up; eth0 up, no address; eth1 up
 static: address and default route from the keys
-dhcp:   up to 10 DISCOVERs 2 s apart; of an OFFER, up to 3 REQUESTs 2 s apart, then
+dhcp:   wait up to 20 s until eth1 has a carrier and sends, or stop;
+        up to 10 DISCOVERs 2 s apart; of an OFFER, up to 3 REQUESTs 2 s apart, then
         DISCOVERs again; one transaction; address and route from the lease
 set the firewall: one transaction, every message acknowledged
 ip_forward on                      only behind the firewall
@@ -133,6 +136,8 @@ releases or shapes.
   `init: stopped: loading <module>: <error>`, `init: stopped: <what>: <error>` for a link,
   `init: stopped: firewall: <rule or chain>: <error>`, and, new,
   `init: stopped: cannot run /sbin/relay: <error>`,
+  `init: stopped: eth1 is up and cannot send after 20 s: its carrier is <0 or 1> and its
+  state <state>` (`warden.net=dhcp`),
   `init: stopped: the DHCP lease on eth1 has no netmask` and
   `init: stopped: the DHCP lease on eth1 has no router`.
 - **`cargo xtask appliance build [-arch x86_64|aarch64]`**, on Linux and macOS, needing
@@ -222,7 +227,8 @@ reaches it.
   `docs/running.md` and `warden.nat_prefix=+5`, which the prototype accepts and today's
   init refuses; DHCP replies that are truncated, of another transaction, a NAK, or without
   mask or router; a server slower than a try, and one that refuses or falls silent; the
-  order of the network's steps (IPv6 off, links, lease, firewall, forwarding); netlink framing and refusals.
+  order of the network's steps (IPv6 off, links, `eth1` ready, lease, firewall,
+  forwarding); when a link is ready; netlink framing and refusals.
 - **Unit** (xtask): the pins' new form, `update` and `check-update` without packages, the
   load order, and the manifest against the initramfs read back: same files, sizes, sums.
 - **The gate's `musl` step** builds `relay-init` for both architectures too. New lint
@@ -235,8 +241,9 @@ reaches it.
   alone; the relay's own connections work.
 - **`cargo xtask appliance check`** (Linux and macOS, no root): boots the host
   architecture's image on qemu's user networking and requires: a DHCP lease and an answer
-  on the forwarded claim port; with no DHCP server, `stopped` and power-off, and no IPv6
-  frame on either link in those 20 s; with no token,
+  on the forwarded claim port; with no DHCP server, and an upstream link that qemu gives its
+  carrier only 3 s after it is up, all ten DISCOVERs sent, `stopped` and power-off, and no
+  IPv6 frame on either link in those 20 s; with no token,
   the same; a claim that makes the relay exit 1 gives `init: relay exited (1)` and
   power-off.
 - **CI**: the `images` job runs both checks beside the smoke set, on both architectures,

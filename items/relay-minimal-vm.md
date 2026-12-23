@@ -38,6 +38,13 @@ against 1.83 s.
   kernel does not have it.
 - DHCP is a small client in the init, over an ordinary UDP socket. The lease is taken once
   and not renewed, as today.
+- f8: `eth1` is acknowledged as up some milliseconds before it sends, and a DISCOVER sent in
+  between is dropped without an error. So with `warden.net=dhcp` the init waits until the link
+  sends. After 20 s with no carrier it stops and says so: as long as it asks for with no server,
+  so no boot that got its lease over a late link before now stops. Nothing waits with
+  `warden.net=static` or on the build link: the VM sends nothing there until it is asked.
+- `appliance check` boots its no-DHCP-server case with a carrier that comes 3 s late, so an
+  init that does not wait fails it every time, where the race itself showed in few boots.
 - A DHCP lease with no netmask or no router stops the boot, where today's init guesses /24
   or goes on with no route.
 - IPv6 goes off before the links come up, and forwarding on only after the firewall.
