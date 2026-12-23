@@ -14,6 +14,10 @@ the conformance harness can launch neither.
   and Hermit is fixed for them: the kernel fork gets the MMIO changes and KVM's
   clock, the loader fork upstream's fix, and firecracker an image of its own. He
   makes the tags v0.13.2-bw.4 and v0.5.7-bw.2 once linux-kvm has passed.
+- 2026-12-23: on hold until the prototype of a minimal Linux image for the
+  relay reports, since that route would not use these Hermit changes. The
+  design is finished and has not had his review. The trial patches and the
+  test rig are in the project's files, patches/unikernel-firecracker/.
 
 ## Decided without Jeff
 
