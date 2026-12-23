@@ -1,0 +1,10 @@
+item: program-doc-minimal-linux-vm
+title: The program design has the minimal Linux VM in the unikernel's place
+kind: fix
+priority: 5
+brief:
+  problem: 'docs/program/componentization.md still has the relay''s unikernel, the Hermit forks and drivers that build their relay''s environment at M6, but Jeff decided otherwise on 2026-12-23. The fix amends it in place and records the amendment and its reasons with the others: Decision 11 (minimal Linux VM images in place of unikernel images), Decision 12 (without the unikernel), Decision 15 (withdrawn: the forks are archived once the unikernel has left the relay, and nothing is raised upstream), the M3 row and its follow-on items, wave 3''s gate (the minimal Linux VM on qemu, and host mode, pass the suites), the repository table, the risks and security rows, the driver table (the minimal Linux VM for qemu, firecracker and hyperv; vz keeps host mode, the VM an option), and M6 (qemu, firecracker and hyperv adopt the released image directly; container and vz use the binary). Nothing else changes.'
+work:
+  - repository: buildwarden/buildwarden-ai-workflow
+    trunk: main
+    branch: feat/program-doc-minimal-linux-vm
