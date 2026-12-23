@@ -68,11 +68,16 @@ Refs: kit = buildwarden@4c4d01d4 (`origin/program/componentization`), forms =
     - has disallowed usages (122) with server authentication among them, or a disallowed
       date (104) that has passed and no disallowed usages, which disallows every use;
     - has a not-before date (126) that covers server authentication: its usages (127)
-      name it, or there are none. A relay cannot be told "only what was issued before";
+      name it, or there are none. A relay cannot be told "only what was issued before".
+      The date itself is not looked at: Windows keeps one per root and moves it when
+      another use is cut off, so it can be later than the announced one;
     - has one of these that cannot be read: an empty value, or, in 122 or 127, a usage
       warden does not know.
     So any root Windows disallows, distrusts or limits for TLS is treated as revoked
     (Jeff, 2026-12-23), its earlier certificates included.
+    `DisallowedCertEncodedCtl` names certificates by their signature hash, which Windows
+    gives (`CERT_SIGNATURE_HASH_PROP_ID`); no certificate on the machine measured was in
+    it, so a test proves the match with one that is, such as DigiNotar's.
     A mark for other uses only (code signing, email, OCSP) changes nothing: DigiCert's, Go
     Daddy's and GlobalSign's main roots carry one and are sent. The rule holds for
     installed roots as for the others: two installed ones there are disallowed.
