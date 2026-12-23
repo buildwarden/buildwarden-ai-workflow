@@ -1,0 +1,3 @@
+item: http-record-upstream-root
+title: Evaluate whether each HTTP record in the ledger names, as metadata, the root certificate the relay's upstream TLS connection was verified against
+priority: 84
