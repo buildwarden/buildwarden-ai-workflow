@@ -41,6 +41,15 @@ triggers:
     by: jeff
     raised_at: 2026-12-23T19:19:33Z
     reviewed_at: 2026-12-23T19:19:36Z
+findings:
+  - id: f1
+    class: fix
+    rule: 'design: Security, a manifest''s file names cannot leave its base location (FORM-4, FORM-41)'
+    where: buildwarden/buildwarden:driver/relaysource/manifest.go:85
+    text: 'The schema judges one reading of the manifest and json.Unmarshal(data, &m) uses another, so an unvalidated name or role gets through and Get writes outside its directory. encoding/json matches members without regard to case and merges a repeated object member into the same map; the schema allows unknown members at the top level and in a shape, and sees only the last of a repeated one. Trigger, run at this head: a shape entry with "files":{"kernel":{...}} and also "Files":{"x/../../evil":{...}}, or with "files" given twice, the bad one first. Get returns no error and copies the file to <Dir>/relay-x/../../evil, outside the build''s directory (when <Dir>/relay-x exists; on Windows the path is cleaned first and it need not). The same with "Files" and a name such as ../other makes a URL source ask above its base; for a local one filepath.IsLocal stops it. It happens with relay_verify none and manifest. Suggested fix: refuse a repeated member and decode exactly what was validated (from the schema''s own value, by exact names), and refuse in getter.files a role that is not seam 8''s form; with a test for each of the two manifests.'
+    by: cloud/20261223T191939Z
+    found_at:
+      buildwarden/buildwarden: 5216942972df9635704927e47da6ba60a6e92349
 marks:
   - step: design
     result: pass
