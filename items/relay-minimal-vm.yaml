@@ -5,9 +5,9 @@ priority: 5
 brief:
   problem: The relay's appliance holds 544 files, a package manager and a shell among them, so it is hard to explain and check what a build's relay runs on. A prototype with 18 files on the same kernel passes every relay suite on linux-kvm at the appliance's speed.
   use_cases:
-    - 'An operator boots the image under qemu on amd64 or arm64, with a static upstream address or DHCP, and the relay takes its claim and serves the build as today''s appliance does.'
-    - 'Anyone reads one manifest that names the distribution, its release and the kernel''s version, and every file in the image with its size, checksum and origin.'
-    - 'The pinned relay suites pass against it on linux-kvm (amd64) and on the Mac under qemu (arm64).'
+    - An operator boots the image under qemu on amd64 or arm64, with a static upstream address or DHCP, and the relay takes its claim and serves the build as today's appliance does.
+    - Anyone reads one manifest that names the distribution, its release and the kernel's version, and every file in the image with its size, checksum and origin.
+    - The pinned relay suites pass against it on linux-kvm (amd64) and on the Mac under qemu (arm64).
   out_of_scope:
     - 'firecracker and vz: minimal-vm-firecracker-vz.'
     - 'Hyper-V: minimal-vm-hyperv.'
@@ -27,3 +27,7 @@ work:
 hosts:
   - linux-kvm
   - macos-qemu
+leases:
+  - step: design
+    by: cloud/20261223T060118Z
+    until: 2026-12-23T08:01:42Z
