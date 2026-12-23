@@ -42,7 +42,7 @@ private (RFC 1918, RFC 4193), link-local unicast and multicast, 169.254.169.254 
     likewise for every VM driver and ignored by the container driver. No flag and no
     variable, as `dns` has none. warden sends it itself: the driver contract does not
     change, and no driver sees it.
-11. **The setting may come from whichever config file warden reads** (asked, q1), the
+11. **The setting may come from whichever config file warden reads** (Jeff, q1), the
     repository's own `./warden.toml` included, as every other setting may.
 12. **A relay that does not know the field stops the build.** warden does not claim again
     without it, unlike the kit's `upstream_system_ca`: in host mode the listed mirror would

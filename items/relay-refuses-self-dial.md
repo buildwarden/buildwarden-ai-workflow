@@ -21,6 +21,8 @@ of a relay's control plane on a shared switch is relay-control-plane-build-link.
 - 2026-12-23: the brief as written in "Brief: the vz driver's relay in a Linux VM" (https://claude.ai/artifact/KiwGqYrz4LDkJwojaazLZ2),
   approved on a card.
 - 2026-12-23: every relay VM refuses these addresses, on every VM driver, with exceptions an operator can list, such as a LAN mirror.
+- 2026-12-23: a repository's own `./warden.toml` may set the exceptions, as any config file
+  warden reads may set any other setting (q1).
 
 ## Decided without Jeff
 
