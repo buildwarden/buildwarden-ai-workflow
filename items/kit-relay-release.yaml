@@ -186,7 +186,10 @@ marks:
     by: cloud/20261223T191939Z
     when: 2026-12-23T21:17:57Z
     note: 'full pass at 5216942: f1 to f6 to fix; f5 asks Jeff'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: d07f424d92a4c8afb6c34020b3aa28408f6384e7
     by: cloud/20261223T191939Z
-    until: 2026-12-24T00:50:23Z
+    when: 2026-12-23T22:59:32Z
+    note: 'd07f424: f1 to f9 fixed, q1 applied (system_ca_unchecked), and a cut-off download no longer passes as whole'
