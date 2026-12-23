@@ -142,7 +142,10 @@ marks:
     by: cloud/20261223T045835Z
     when: 2026-12-23T05:21:34Z
     note: 'ed5b12e: trunk merged in, q1 applied (pins at released tags, INTERIM empty); gate, ci 51252861242 and dry run 51252861290 green; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: ed5b12e750bc252e9813a9ad7710bc410b302cb8
     by: cloud/20261223T045835Z
-    until: 2026-12-23T07:21:54Z
+    when: 2026-12-23T05:24:59Z
+    note: delta pass at ed5b12e, tag path exercised in a throwaway clone; f3 note open
