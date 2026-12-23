@@ -103,6 +103,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: 9150a58e37fa92da1b279a70dda73916744bc04b
       buildwarden/buildwarden-specs: 735fdd6244f048290826aa66ba309bea3e7fbc74
+  - id: f5
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-relay:xtask/src/conformance.rs:247
+    text: 'On a Mac without the image, conformance run -target relay-appliance-aarch64-frames says only "is not built: run cargo xtask appliance build first". The design has the Mac take the artifact of CI and build none; appliance check already names both ways.'
+    by: cloud/20261223T190822Z
+    found_at:
+      buildwarden/buildwarden-relay: 9150a58e37fa92da1b279a70dda73916744bc04b
+      buildwarden/buildwarden-specs: 735fdd6244f048290826aa66ba309bea3e7fbc74
 marks:
   - step: design
     result: pass
