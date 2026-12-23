@@ -147,3 +147,7 @@ marks:
     by: cloud/20261223T191939Z
     when: 2026-12-23T21:17:57Z
     note: 'full pass at 5216942: f1 to f6 to fix; f5 asks Jeff'
+leases:
+  - step: build
+    by: cloud/20261223T191939Z
+    until: 2026-12-23T23:18:18Z
