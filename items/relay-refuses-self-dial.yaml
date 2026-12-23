@@ -5,13 +5,13 @@ priority: 4
 brief:
   problem: A relay in a VM carries a build's requests to the host's own services, its LAN and cloud metadata addresses, which GUEST-46 has only a host-mode relay refuse. qemu, firecracker and hyperv builds reach them today, and vz builds would start to once their relay moves into a VM.
   use_cases:
-    - 'A build in a VM asks the relay for an address of its host, its LAN or a metadata service and gets 502, on every VM driver.'
-    - 'An operator with a mirror on their LAN lists it, and builds reach it and nothing else there.'
-    - 'The relay still resolves names through a resolver on a private address.'
+    - A build in a VM asks the relay for an address of its host, its LAN or a metadata service and gets 502, on every VM driver.
+    - An operator with a mirror on their LAN lists it, and builds reach it and nothing else there.
+    - The relay still resolves names through a resolver on a private address.
   out_of_scope:
     - 'Container mode: what its container may reach stays the driver''s to bound (GUEST-46).'
-    - 'Public addresses the host happens to hold, which host mode carries too.'
-    - 'Firewall rules for the same purpose in any driver or in the image.'
+    - Public addresses the host happens to hold, which host mode carries too.
+    - Firewall rules for the same purpose in any driver or in the image.
   approach: 'GUEST-46 has a vm-mode relay refuse what a host-mode relay refuses today: loopback, unspecified, private, link-local and cloud metadata addresses, beside its build link. The claim gains an operator''s list of exceptions, and warden a setting that fills it. The specifications change first, then the relay, then warden. The relay''s own DNS queries are not proxied requests and are not affected.'
   alternatives:
     - 'A relay setting that only vz turns on: a special case, and the other VM drivers keep the gap (Jeff).'
@@ -31,3 +31,7 @@ work:
     branch: feat/relay-refuses-self-dial
     after:
       - buildwarden/buildwarden-specs
+leases:
+  - step: design
+    by: cloud/20261223T203907Z
+    until: 2026-12-23T22:39:11Z
