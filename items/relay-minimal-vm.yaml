@@ -145,6 +145,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: b74f39d95d0952ce948f404ca2c371d715f3b819
       buildwarden/buildwarden-specs: 735fdd6244f048290826aa66ba309bea3e7fbc74
+  - id: f8
+    class: fix
+    rule: LOOP
+    where: appliance/init/src/lease.rs, boot.rs (eth1 up, then the first DISCOVER)
+    text: 'Now and then a DHCP boot''s first DISCOVER is never sent, so the lease comes 2 s later than it should and appliance check fails (1 of 8 checks on linux-kvm). evidence/relay-minimal-vm/dhcp-boots.py counts the frames in the dump and at a socket of its own: 1 of 20 boots here under emulation had 9 at both, evenly 2 s apart, though the init ran all 10 tries. So the guest loses it, not the capture. Likely, not shown: the link is not yet ready to send just after it is brought up, and the kernel drops the frame without an error. The check''s message, that the capture missed some, is wrong.'
+    by: cloud/20261223T201805Z
+    found_at:
+      buildwarden/buildwarden-relay: b74f39d95d0952ce948f404ca2c371d715f3b819
+      buildwarden/buildwarden-specs: 735fdd6244f048290826aa66ba309bea3e7fbc74
 marks:
   - step: design
     result: pass
