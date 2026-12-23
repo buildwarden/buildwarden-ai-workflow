@@ -39,7 +39,10 @@ marks:
     by: cloud/20261223T060118Z
     when: 2026-12-23T06:39:48Z
     note: 'Decisions 11, 12 and 15, the M3 and M6 rows, waves 3 and 5, the driver table and the risks amended for the minimal Linux VM; make test and make lint pass; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: 50a5efe16154adccec2618da807a17cd0f95b37e
     by: cloud/20261223T064128Z
-    until: 2026-12-23T08:41:32Z
+    when: 2026-12-23T06:43:41Z
+    note: full pass; notes f1 (an old risk line reads as current), f2 (M3's follow-on items placed in wave 5)
