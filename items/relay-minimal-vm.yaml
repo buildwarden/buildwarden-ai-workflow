@@ -127,6 +127,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: 9150a58e37fa92da1b279a70dda73916744bc04b
       buildwarden/buildwarden-specs: 735fdd6244f048290826aa66ba309bea3e7fbc74
+  - id: f6
+    class: note
+    rule: 'Review: completeness, a test that fails without it'
+    where: buildwarden/buildwarden-relay:appliance/init/src/lease.rs:87
+    text: 'Two parts of the DHCP exchange have no test that fails without them. With the sleep at the end of exchange()''s loop removed, all 19 init tests pass, though it is what keeps the DISCOVERs 2 s apart (docs/running.md) when a server refuses at once or a send fails at once: without it the ten tries would be gone at once. With ''&& r.server == offer.server'' removed from attempt() they pass too, though it is what keeps another server''s NAK from ending the exchange. The code is right in both; a time check on the refusal in a_refused_or_unanswered_request_starts_again, and a NAK of another server in the script, would hold them.'
+    by: cloud/20261223T194928Z
+    found_at:
+      buildwarden/buildwarden-relay: b74f39d95d0952ce948f404ca2c371d715f3b819
+      buildwarden/buildwarden-specs: 735fdd6244f048290826aa66ba309bea3e7fbc74
 marks:
   - step: design
     result: pass
