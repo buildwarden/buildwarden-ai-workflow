@@ -50,6 +50,14 @@ findings:
     by: cloud/20261223T191939Z
     found_at:
       buildwarden/buildwarden: 5216942972df9635704927e47da6ba60a6e92349
+  - id: f2
+    class: fix
+    rule: 'design: decision 12, any root Windows limits for TLS is not sent'
+    where: buildwarden/buildwarden:driver/hostroots/winroots.go:71
+    text: 'A root that is in the ROOT store twice is judged by its first copy only. builder.add drops the second as seen, so the properties that copy carries are never read. Windows'' CURRENT_USER ROOT is a collection of the user''s, the machine''s, the third-party and the group-policy stores and enumerates a certificate once for each that holds it, each with its own properties. Trigger: a root in the user''s store with no property and in the machine''s with an administrator''s usages that leave out server authentication. Run against the test''s fake host: store = {r, no props}, {r, usages(email)} sends r; the other order leaves it out. Suggested fix: hold a certificate to the properties of every copy (refuse it when any copy is limited) before it is added, with a test of both orders.'
+    by: cloud/20261223T191939Z
+    found_at:
+      buildwarden/buildwarden: 5216942972df9635704927e47da6ba60a6e92349
 marks:
   - step: design
     result: pass
