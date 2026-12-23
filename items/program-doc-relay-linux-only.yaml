@@ -14,6 +14,7 @@ triggers:
     why: the branch changes docs/program/componentization.md
     by: wf
     raised_at: 2026-12-23T23:47:50Z
+    reviewed_at: 2026-12-23T23:55:45Z
 findings:
   - id: f1
     class: fix
@@ -54,3 +55,8 @@ marks:
     by: cloud/20261223T233600Z
     when: 2026-12-23T23:51:12Z
     note: 'full pass at 3f07570: f1, the M3 row''s ''on Linux first'''
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-23T23:55:45Z
+    note: Jeff approved the document change on a card, 2026-12-23
