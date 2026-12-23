@@ -1,0 +1,20 @@
+item: vz-relay-vm
+title: The vz driver moves to the Rust relay, in the minimal Linux VM
+kind: scoped
+priority: 4
+after:
+  - minimal-vm-vz
+  - relay-refuses-self-dial
+  - relay-shape-linux-vm
+  - kit-relay-release
+brief:
+  problem: The vz driver's relay is a process on the Mac that reads the build VM's Ethernet frames and runs its own TCP/IP stack, a network path no other driver needs. The Rust relay's host mode also stalled on its first large transfer in the spike, twice of two, with the socket buffers this driver leaves at their defaults.
+work:
+  - repository: buildwarden/buildwarden-driver-vz
+    trunk: program/componentization
+    branch: feat/vz-relay-vm
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/vz-relay-vm
+hosts:
+  - macos-vz
