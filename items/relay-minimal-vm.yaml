@@ -139,3 +139,7 @@ marks:
     by: cloud/20261223T190822Z
     when: 2026-12-23T19:16:54Z
     note: 'full pass: fix f1 (slow DHCP server), f2 (no test of the IPv6 and forwarding order), f3 (the images job no longer tests the merge); notes f4, f5'
+leases:
+  - step: build
+    by: cloud/20261223T191657Z
+    until: 2026-12-23T21:17:01Z
