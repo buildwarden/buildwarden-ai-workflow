@@ -170,6 +170,14 @@ findings:
     by: cloud/20261223T191939Z
     found_at:
       buildwarden/buildwarden: d07f424d92a4c8afb6c34020b3aa28408f6384e7
+  - id: f11
+    class: note
+    rule: 'design: decision 8'
+    where: buildwarden/buildwarden:driver/hostroots/hostroots.go:180
+    text: 'add drops a certificate that has expired and not one whose NotBefore is still to come, and a relay looks at no date, so a root is trusted before its own validity starts, which the host would not do. Run at this head: one valid from a year ahead is sent. It was there at the last review and the design names only the expired; one more condition closes it.'
+    by: cloud/20261223T191939Z
+    found_at:
+      buildwarden/buildwarden: d07f424d92a4c8afb6c34020b3aa28408f6384e7
 marks:
   - step: design
     result: pass
