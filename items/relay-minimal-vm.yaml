@@ -245,3 +245,7 @@ marks:
     by: cloud/20261223T201805Z
     when: 2026-12-23T21:59:09Z
     note: 'relay 2dc0bf8: f8, the init waits until eth1 can send before it asks for a lease; specs 7e9a9d3: f7, GUEST-2 and DNS over TCP asked of a frame target that serves a kernel interface; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
+leases:
+  - step: review
+    by: cloud/20261223T221948Z
+    until: 2026-12-24T00:20:00Z
