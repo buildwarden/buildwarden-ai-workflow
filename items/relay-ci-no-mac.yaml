@@ -8,7 +8,17 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/relay-ci-no-mac
-leases:
+    pr: 19
+triggers:
+  - kind: security
+    why: the branch changes .github/workflows/ci.yml
+    by: wf
+    raised_at: 2026-12-23T23:43:34Z
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 4a32c1d8d992b86a79b0ee750b9fa99c2567a5a5
     by: cloud/20261223T233600Z
-    until: 2026-12-24T01:37:25Z
+    when: 2026-12-23T23:43:34Z
+    note: 'matrix drops macos-15; gate passes; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
