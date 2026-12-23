@@ -326,7 +326,11 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261223T000054Z
     when: 2026-12-23T01:40:04Z
     note: One unikernel boot of about 1,300 panicked before the start line (src/executor/network.rs:48:29 'Network is not initialized!'), failing BOOTCFG-1/2 on relay-unikernel-x86_64-frames in round 1 of 3; not reproduced in 150 direct boots. Every other case on both unikernel targets and the appliance passed in all 3 rounds, CLAIM-19 included; no-entropy boot fails closed; token absent; throughput table recorded (unikernel ip HTTP 26 MiB/s, Small 723/s). evidence/m3-relay-unikernel/linux-kvm-9859c3d29325.md
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 94b0a925faf0cd79aeebb91b03c54252b15423e4
+      buildwarden/buildwarden-specs: 6bffa3e02f691bb27ff908724f25a4cb5d9168de
     by: cloud/20261223T015531Z
-    until: 2026-12-23T03:55:46Z
+    when: 2026-12-23T01:55:56Z
+    note: 'kernel 4cc6e0b: interrupts off until the network stack has its device; the panic reproduced 24 of 24 with the window widened, 0 of 24 with the fix; f8 fixed; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
