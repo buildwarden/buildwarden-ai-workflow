@@ -1,0 +1,3 @@
+item: appliance-check-capture-missed
+title: 'appliance check: its upstream capture can miss a DHCP DISCOVER (9 of 10) and stop the check'
+priority: 85
