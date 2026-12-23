@@ -85,3 +85,7 @@ marks:
     by: cloud/20261223T173719Z
     when: 2026-12-23T19:07:43Z
     note: 'specs 735fdd6 (target key kernel_interface), relay 9150a58 (the init, manifest, checks, CI''s image as an artifact); every suite 0 failed under emulation on both architectures; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
+leases:
+  - step: review
+    by: cloud/20261223T190822Z
+    until: 2026-12-23T21:08:28Z
