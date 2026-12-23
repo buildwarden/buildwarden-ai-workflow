@@ -14,6 +14,15 @@ triggers:
     why: the branch changes docs/program/componentization.md
     by: wf
     raised_at: 2026-12-23T23:47:50Z
+findings:
+  - id: f1
+    class: fix
+    rule: brief
+    where: buildwarden/buildwarden-ai-workflow:docs/program/componentization.md:420
+    text: 'The M3 row still says "Host mode over the frame path, on Linux first (a3)". "First" promises host mode on another system later, which Decision 11 and a3, as this branch amends them, rule out; the brief names the M3 row among those to correct, and the branch edits this row without changing these words. Trigger: an agent scoping or reviewing relay work from the M3 row reads that macOS host mode is still to come and contradicts Decision 11. Fix: "Host mode over the frame path, on Linux alone (a3), ...", with the old wording added to the M3 bullet of this item''s Amendments entry.'
+    by: cloud/20261223T233600Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 3f075703f59f8820713ac420472aad46f104089c
 marks:
   - step: build
     result: pass
