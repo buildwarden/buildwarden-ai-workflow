@@ -6,15 +6,15 @@ brief:
   problem: No driver can switch to the Rust relay. The kit reads the relay_source, relay_shapes and relay_verify settings and resolves an entry, but nothing reads a release's manifest or fetches its files; and the Rust relay has no CA certificates of its own and refuses a claim that does not say which to trust, which warden's does not unless upstream_ca_certs is configured.
   use_cases:
     - 'A build with no relay settings uses the relay version its driver names: downloaded on first use, cached after.'
-    - 'An operator points relay_source at a mirror, a local directory or their own relay build, and only that is used.'
-    - 'A VM driver takes a shape (the Linux VM''s kernel and initramfs) from the release the same way; a platform that needs an image of its own is another shape its driver lists first.'
-    - 'HTTPS from a build works by default with the host''s own CA certificates.'
-    - 'An operator trusts only the CA certificates they list, or none, for a build that is HTTP only.'
+    - An operator points relay_source at a mirror, a local directory or their own relay build, and only that is used.
+    - A VM driver takes a shape (the Linux VM's kernel and initramfs) from the release the same way; a platform that needs an image of its own is another shape its driver lists first.
+    - HTTPS from a build works by default with the host's own CA certificates.
+    - An operator trusts only the CA certificates they list, or none, for a build that is HTTP only.
   out_of_scope:
     - 'Switching any driver to the Rust relay, and naming a driver''s default source: each driver''s M6 item.'
-    - 'Removing the Go relay, or the kit''s building of it from source.'
-    - 'Signing, and any check beyond none, manifest and sha256.'
-    - 'A second source tried when the first fails.'
+    - Removing the Go relay, or the kit's building of it from source.
+    - Signing, and any check beyond none, manifest and sha256.
+    - A second source tried when the first fails.
   approach: 'The kit reads a release from its source during the build, resolves the driver''s entry, and downloads and caches the files that entry needs. Each build reads the manifest again, and stops when the source cannot be reached. warden, which claims the relay for every driver, reads the host''s CA certificates on Linux, macOS and Windows and always sends upstream_ca_certs: the host''s and those configured; with system_ca_bundle = false only those configured; with none of either, null. The tests run the published v0.1.0-dev.2 relay.'
   alternatives:
     - 'Each driver ships with its relay: the default needs no network, but every relay release needs five driver releases, and a mirror needs the download code anyway.'
@@ -24,7 +24,21 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/kit-relay-release
-leases:
-  - step: design
+triggers:
+  - kind: security
+    why: a build's upstream TLS trusts the host's CA certificates
     by: jeff
-    until: 2026-12-23T20:50:32Z
+    raised_at: 2026-12-23T19:19:33Z
+  - kind: surface
+    why: new downloads, errors, upstream-roots.pem and the meaning of system_ca_bundle
+    by: jeff
+    raised_at: 2026-12-23T19:19:33Z
+  - kind: seam
+    why: pins relay-release-forms and changes what warden's claim sends
+    by: jeff
+    raised_at: 2026-12-23T19:19:33Z
+marks:
+  - step: design
+    result: pass
+    by: jeff
+    when: 2026-12-23T19:19:33Z
