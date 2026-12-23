@@ -8,7 +8,17 @@ work:
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
     branch: feat/program-doc-relay-linux-only
-leases:
+    pr: 34
+triggers:
+  - kind: security
+    why: the branch changes docs/program/componentization.md
+    by: wf
+    raised_at: 2026-12-23T23:47:50Z
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: 3f075703f59f8820713ac420472aad46f104089c
     by: cloud/20261223T233600Z
-    until: 2026-12-24T01:45:28Z
+    when: 2026-12-23T23:47:50Z
+    note: 'document amended; make test and make lint pass; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
