@@ -65,15 +65,20 @@ Refs: kit = buildwarden@4c4d01d4 (`origin/program/componentization`), forms =
     `Disallowed` store. A certificate is left out when it is expired or disallowed, or
     when its entry in the list:
     - has usages (property 9) without server authentication;
-    - has a disallowed date (104), whatever usage (122) it names;
+    - has disallowed usages (122) with server authentication among them, or a disallowed
+      date (104) that has passed and no disallowed usages, which disallows every use;
     - has a not-before date (126) that covers server authentication: its usages (127)
       name it, or there are none. A relay cannot be told "only what was issued before";
-    - has one of these with a value that cannot be read, an empty one included.
+    - has one of these that cannot be read: an empty value, or, in 122 or 127, a usage
+      warden does not know.
+    A mark for other uses only (code signing, email, OCSP) changes nothing: DigiCert's, Go
+    Daddy's and GlobalSign's main roots carry one and are sent. The rule holds for
+    installed roots as for the others: two installed ones there are disallowed.
     One from the full list with no entry is left out too. One from the store with no entry,
     such as a company's own root, is sent, unless its usage property in the store leaves
     out server authentication.
-    Of the 445 unexpired on that machine, at least 108 pass and 106 have a past
-    disallowed date.
+    Of the 445 unexpired on that machine, at least 108 pass, 106 have a past disallowed
+    date, and the not-before rule alone leaves out 49.
 13. **A root Windows stops trusting is gone from the next build** after Windows updates
     its list, since decision 12 is applied again each time. Only the certificates
     themselves are cached, in `<cache>/windows-roots/`, under the digest of `EncodedCtl`,
@@ -149,7 +154,9 @@ base location (FORM-4).
 - CI, on Linux and macOS: claim that relay in host mode with the host's certificates; an
   HTTPS request through it to a server whose CA is the host's succeeds, and to an unknown
   CA fails; with none configured, HTTPS is refused and HTTP works.
-- Unit, on Windows: each rule of decision 12 against made-up list entries, a list that
+- Unit, on Windows: each rule of decision 12 against made-up list entries, and the marks
+  measured for DigiCert Global Root CA and G2, Go Daddy Root G2 and GlobalSign Root CA
+  (sent), Entrust G2, VeriSign Universal and Symantec Enterprise Mobile (not sent); a list that
   changes between two builds, updating turned off, `certutil` failing. CI also times a
   first `certutil` run on a clean machine, which is not measured yet.
 - CI: the certificates read on macOS and Windows are accepted in a claim.
