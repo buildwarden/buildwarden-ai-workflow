@@ -85,6 +85,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: 9150a58e37fa92da1b279a70dda73916744bc04b
       buildwarden/buildwarden-specs: 735fdd6244f048290826aa66ba309bea3e7fbc74
+  - id: f3
+    class: fix
+    rule: 'Review: it guards the checks'
+    where: buildwarden/buildwarden-relay:.github/workflows/ci.yml:169
+    text: 'The images job is loosened with no word on why its intent holds. On a pull request it tested the merge with the trunk; with ref: head.sha the appliance and unikernel builds and the smoke set, all inside ci-ok, now test the head alone. The comment says why the artifact needs that, not what still tests the merged result. Trigger: a pull request whose head is behind a trunk that moved (a harness pin, a relay flag, an appliance module) and merges cleanly as text: ci-ok is green on images that are not what the merge gives, and the trunk''s push run is the first to boot them. Fix: ask Jeff whether that is accepted, and say in the comment why the intent holds (for instance, the loop merges the trunk in before a merge, and the push run follows); or keep the job on the merge and build the artifact from the head in a job of its own.'
+    by: cloud/20261223T190822Z
+    found_at:
+      buildwarden/buildwarden-relay: 9150a58e37fa92da1b279a70dda73916744bc04b
+      buildwarden/buildwarden-specs: 735fdd6244f048290826aa66ba309bea3e7fbc74
 marks:
   - step: design
     result: pass
