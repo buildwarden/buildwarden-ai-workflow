@@ -12,3 +12,4 @@ release. A release can carry a shape only once the shape is specified.
   container and vz use the binary and can go first.
 - 2026-12-23: one image per architecture, built once on Linux and tested on each
   platform; a platform's own variant only where the common one cannot serve.
+- 2026-12-23: priority 4, since the vz driver now takes the image too and waits for it (vz-relay-vm).

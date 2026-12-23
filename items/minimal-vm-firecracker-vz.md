@@ -1,9 +1,9 @@
-# The minimal Linux VM on firecracker and vz
+# The minimal Linux VM on firecracker
 
 ## What and why
 
-The image of relay-minimal-vm is to run on firecracker and vz too, and the
-conformance harness can launch neither.
+The image of relay-minimal-vm is to run on firecracker too, and the
+conformance harness cannot launch it.
 
 ## Decided by Jeff
 
@@ -13,14 +13,11 @@ conformance harness can launch neither.
 - 2026-12-23: the image is built once per architecture, on Linux, and tested on each
   platform. vz boots relay-minimal-vm's arm64 files as they are (its `vmlinuz` is the
   plain `Image` already); the Mac builds no image.
+- 2026-12-23: vz comes out of this item and into minimal-vm-vz, at priority 4 and ahead of this
+  one, since the vz driver is to run its relay in the image (approved on a card). The item's
+  name keeps the "vz".
 
 ## For the designer
 
-- From relay-minimal-vm's review (f4): the init's DHCP client hears only replies sent to the
-  broadcast address, as its messages' broadcast flag asks. A server that replies unicast all
-  the same gives no lease, where `udhcpc` took one. Try the DHCP server of vz's network
-  before relying on `warden.net=dhcp` there.
-- From relay-minimal-vm (note on GUEST-2): on a target with `kernel_interface = true` the
-  harness skips GUEST-2's case and DNS over TCP, though both apply to a relay that serves its
-  kernel's interface. Make `onInterface` and `transports` read the key, since vz's target
-  sets it too. The case passes on the image over a frame link once it is asked.
+- The two notes for vz (the DHCP client's broadcast replies, and `kernel_interface` in the
+  harness) are in minimal-vm-vz's note.
