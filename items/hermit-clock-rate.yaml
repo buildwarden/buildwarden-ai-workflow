@@ -1,0 +1,3 @@
+item: hermit-clock-rate
+title: Hermit's x86_64 kernel keeps its clock's rate in whole MHz, so a relay's ledger times drift by up to a second or two an hour in a long build; KVM's clock gives the exact rate
+priority: 82
