@@ -8,7 +8,17 @@ work:
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
     branch: feat/program-doc-minimal-linux-vm
-leases:
+    pr: 33
+triggers:
+  - kind: security
+    why: the branch changes docs/program/componentization.md
+    by: wf
+    raised_at: 2026-12-23T06:39:48Z
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: 50a5efe16154adccec2618da807a17cd0f95b37e
     by: cloud/20261223T060118Z
-    until: 2026-12-23T08:01:36Z
+    when: 2026-12-23T06:39:48Z
+    note: 'Decisions 11, 12 and 15, the M3 and M6 rows, waves 3 and 5, the driver table and the risks amended for the minimal Linux VM; make test and make lint pass; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
