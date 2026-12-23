@@ -42,9 +42,28 @@ against 1.83 s.
 - The manifest is JSON, `manifest.json` beside the two files.
 - `appliance build` also runs on macOS and takes `-arch`; two commands are new, `appliance
   check` (boots, DHCP, refusals) and `appliance check-firewall` (the rules, as root).
+- The init is a library and a small `main`, and xtask depends on it on Linux: so
+  `check-firewall` sets the rules with the image's own code, not a copy of it.
+- The init has its own cargo profile (small, a panic aborts); the relay stays the plain
+  release build.
+- The source scan holds the init to the feature-gate row too, beside the rows the design
+  names.
+- `appliance build` takes only the modules it needs out of Alpine's module image: names in
+  it differ by case alone, which a Mac's file system cannot hold.
+- `appliance build` no longer leaves a relay at `target/conformance/relay`; `conformance
+  build` puts it there, as before.
+- buildwarden-specs: every specification moves to the harness version that has the new key,
+  `conformance v0.3.0-dev.4`, so all of them need a development tag after it.
 
 ## For the builder
 
 - The image works unchanged at any vCPU count, which the driver chooses. Setting
   the cards' queues to it is relay-throughput-tuning's, in the init: nothing of
   it is built here, and nothing here gets in its way.
+
+## Merge order
+
+1. buildwarden-specs#22, then its development tags: `conformance/v0.3.0-dev.4`, and one
+   for each specification.
+2. buildwarden-relay#17. Its pins name the head of buildwarden-specs#22 until the tags are
+   made; its last commit moves them to the tags.
