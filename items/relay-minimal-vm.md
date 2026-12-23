@@ -79,6 +79,11 @@ against 1.83 s.
   image is identified by its manifest's sha256, which `appliance check` prints in CI's log
   and on the Mac; the design is corrected, and nothing of the build changed.
 - `appliance check` also refuses a manifest of another architecture or cut short.
+- `kernel_interface` also brings the cases of a relay on a kernel interface, GUEST-2 and DNS
+  over TCP, which the design's text did not say: the specification holds this image to them,
+  and the harness asked for `link = "ip"` alone. GUEST-51's case still wants DNS ready when
+  the claim is answered, as of any relay on a frame link, though the specification lets one
+  on a kernel interface bind later: the image passes it, and it is not loosened here.
 - buildwarden-specs: every specification moves to the harness version that has the new key,
   `conformance v0.3.0-dev.4`, so all of them need a development tag after it.
 

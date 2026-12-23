@@ -19,5 +19,4 @@ conformance harness cannot launch it.
 
 ## For the designer
 
-- The two notes for vz (the DHCP client's broadcast replies, and `kernel_interface` in the
-  harness) are in minimal-vm-vz's note.
+- The note for vz (the DHCP client's broadcast replies) is in minimal-vm-vz's note.

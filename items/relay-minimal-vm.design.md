@@ -47,7 +47,8 @@ Refs: relay = buildwarden-relay@3b74434 (`origin/program/componentization`), pro
    (GUEST-6) and answers nothing but ARP, DNS and DHCP (GUEST-7). In this image Linux reads
    the frames and the relay serves its interface (GUEST-2), so the four fail by design;
    every other case that ran passes. A new target key, `kernel_interface = true`, makes
-   those four not applicable. It changes no requirement and no other target. It adds
+   those four not applicable, and the cases for a relay on a kernel interface apply as on an
+   `ip` link: GUEST-2, and DNS over TCP. It changes no requirement and no other target. It adds
    buildwarden-specs to this item, with a pull request that merges first, and Jeff makes a
    development tag once it has merged; until then the relay pins that commit.
    Turned down: a list in the relay of the cases to leave out, which has to be kept in step
@@ -176,7 +177,8 @@ releases or shapes.
 - **Target key `[relay] kernel_interface`** (buildwarden-specs, `conformance/`), a boolean:
   the relay serves an interface of its own kernel although its build link is a frame link.
   Allowed only with `link = "frames"`; elsewhere the target is refused. A case it leaves out
-  reports `not applicable`, with that reason. The harness's changelog and target reference
+  reports `not applicable`, with that reason; GUEST-2's case and DNS over TCP, for a relay
+  on a kernel interface, run. The harness's changelog and target reference
   say so.
 - **`conformance/targets/relay-appliance-aarch64-frames.toml`**: `os = ["darwin"]`, `link =
   "frames"`, `kernel_interface = true`, unprivileged.
@@ -255,7 +257,8 @@ reaches it.
   and `conformance run -target relay-appliance-x86_64`: five suites, 0 failed. The evidence
   gives the run and the manifest's sha256.
 - **Unit** (buildwarden-specs): the key read, refused on an `ip` link, and the four cases
-  reported not applicable with it and run without it.
+  reported not applicable with it and run without it; GUEST-2's case and DNS over TCP the
+  other way round, and no other case changed.
 - **macos-qemu**: the artifact `appliance-aarch64` of CI's run at the head, unpacked to
   `target/appliance/aarch64/`; `appliance check` and `conformance run -target
   relay-appliance-aarch64-frames`: five suites, 0 failed, GUEST-4 to GUEST-7 not
