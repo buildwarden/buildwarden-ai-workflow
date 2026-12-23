@@ -8,3 +8,7 @@ work:
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
     branch: feat/program-doc-minimal-linux-vm
+leases:
+  - step: build
+    by: cloud/20261223T060118Z
+    until: 2026-12-23T08:01:36Z
