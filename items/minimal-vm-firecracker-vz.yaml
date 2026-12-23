@@ -1,0 +1,18 @@
+item: minimal-vm-firecracker-vz
+title: The minimal Linux VM on firecracker and vz
+kind: scoped
+priority: 5
+after:
+  - relay-minimal-vm
+brief:
+  problem: The minimal Linux VM is to run on firecracker and vz as well as qemu, and the conformance harness can launch neither, so nothing shows that the image boots or passes the suites there.
+work:
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/minimal-vm-firecracker-vz
+  - repository: buildwarden/buildwarden-specs
+    trunk: program/componentization
+    branch: feat/minimal-vm-firecracker-vz
+hosts:
+  - linux-kvm
+  - macos-vz
