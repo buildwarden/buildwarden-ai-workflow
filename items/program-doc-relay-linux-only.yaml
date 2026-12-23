@@ -79,7 +79,10 @@ marks:
     by: cloud/20261223T233600Z
     when: 2026-12-23T23:56:35Z
     note: 'f1 to f3 fixed; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: 3a7ed352da2b04ad0a3afe22670fc14349864243
     by: cloud/20261223T233600Z
-    until: 2026-12-24T01:58:40Z
+    when: 2026-12-23T23:59:17Z
+    note: 'delta pass at 3a7ed35: f1 to f3 hold'
