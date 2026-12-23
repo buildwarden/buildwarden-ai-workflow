@@ -10,7 +10,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
 | minimal-vm-vz | 4 | queued | design (cloud, waits for relay-minimal-vm) |
-| relay-refuses-self-dial | 4 | needs-jeff | design (cloud, waits for q1) |
+| relay-refuses-self-dial | 4 | working | build (cloud) |
 | relay-shape-linux-vm | 4 | queued | design (cloud, waits for relay-minimal-vm) |
 | vz-relay-vm | 4 | queued | design (cloud, waits for minimal-vm-vz) |
 | workdir-in-context | 4 | held |  |
@@ -19,7 +19,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | m3-unikernel-firecracker-vz | 5 | held |  |
 | minimal-vm-firecracker-vz | 5 | queued | design (cloud, waits for relay-minimal-vm) |
 | minimal-vm-hyperv | 5 | queued | design (cloud, waits for relay-minimal-vm) |
-| relay-minimal-vm | 5 | working | build (cloud, leased to cloud/20261223T201805Z) |
+| relay-minimal-vm | 5 | working | validate/linux-kvm (host:linux-kvm); validate/macos-qemu (host:macos-qemu) |
 | relay-unikernel-removal | 5 | queued | design (cloud, waits for relay-minimal-vm) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
@@ -93,7 +93,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
-- relay-refuses-self-dial: q1 (blocks design): 1. May the repository being built list private addresses for itself, in its own ./warden.toml? warden reads that file when nobody names one with --config or WARDEN_CONFIG, and it would then open the host's LAN to its own build. The same file can already pick the container driver, whose relay refuses nothing, and from M6 the relay itself (relay_source). Only the setting's section depends on the answer.
+- kit-relay-release: q1 (blocks review): f5: when Windows has no disallowed list or no EncodedCtl (for example with root updating turned off), what does a build do? Recommended: send the installed roots, with a warning on every build that they were not checked.
 
 ## As Jeff chooses, 4: saved for scoping
 
