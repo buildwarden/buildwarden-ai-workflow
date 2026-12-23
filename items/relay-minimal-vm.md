@@ -95,7 +95,8 @@ against 1.83 s.
 
 ## Merge order
 
-1. buildwarden-specs#22, then its development tags: `conformance/v0.3.0-dev.4`, and one
-   for each specification.
-2. buildwarden-relay#17. Its pins name the head of buildwarden-specs#22 until the tags are
-   made; its last commit moves them to the tags.
+1. buildwarden-specs#22, with a merge commit, not a squash: the relay's pins name its head
+   by commit. Then Jeff makes its development tags: `conformance/v0.3.0-dev.4` first, then
+   one for each specification the relay pins.
+2. buildwarden-relay#17, which can merge before the tags are made. The next change of the
+   relay moves its pins to them; until then no relay release tag is made.
