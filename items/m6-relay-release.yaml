@@ -48,6 +48,8 @@ questions:
     blocks: build
     by: cloud/20261222T192611Z
     asked_at: 2026-12-22T22:37:21Z
+    answer: 'They are pushed: move the pins (Jeff, 2026-12-22: "tags are done"; all seven are at specs 64daf42)'
+    answered_at: 2026-12-23T04:58:37Z
 findings:
   - id: f1
     class: fix
