@@ -22,3 +22,7 @@ marks:
     by: cloud/20261223T233600Z
     when: 2026-12-23T23:47:50Z
     note: 'document amended; make test and make lint pass; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261223T233600Z
+    until: 2026-12-24T01:49:51Z
