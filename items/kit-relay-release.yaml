@@ -98,6 +98,14 @@ findings:
     by: cloud/20261223T191939Z
     found_at:
       buildwarden/buildwarden: 5216942972df9635704927e47da6ba60a6e92349
+  - id: f8
+    class: note
+    rule: UX-01
+    where: buildwarden/buildwarden:docs/book/src/concepts/seams.md:22
+    text: 'The page says each pin is the version this repository implements, and relay-claim stays at v0.1.0 while warden now sends what v0.2.0-dev.2 defines (upstream_ca_certs always there, null for none). The reason is in the note and the Tier1-Allow trailer, not on the page: a sentence there would tell a reader. Both Tier1-Allow trailers hold: buildseq.go changes nothing the driver contract describes, and the claim field''s specification was released first.'
+    by: cloud/20261223T191939Z
+    found_at:
+      buildwarden/buildwarden: 5216942972df9635704927e47da6ba60a6e92349
 marks:
   - step: design
     result: pass
