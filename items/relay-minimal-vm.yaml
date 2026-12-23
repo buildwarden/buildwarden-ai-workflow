@@ -179,3 +179,7 @@ marks:
     by: cloud/20261223T194928Z
     when: 2026-12-23T19:54:56Z
     note: 'delta pass at relay b74f39d, specs 735fdd6: f1 to f3 fixed; note f6 (two untested DHCP details)'
+leases:
+  - step: validate/macos-qemu
+    by: host:macos-qemu/macbook.attended-20261223T195600Z
+    until: 2026-12-24T15:56:04Z
