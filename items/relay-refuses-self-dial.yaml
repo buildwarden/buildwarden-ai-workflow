@@ -36,14 +36,17 @@ triggers:
     why: amends GUEST-46 and adds the claim's upstream_allow (CLAIM-56), with cases in both suites
     by: cloud/20261223T204340Z
     raised_at: 2026-12-23T20:43:58Z
+    reviewed_at: 2026-12-23T20:44:19Z
   - kind: security
     why: changes what a build reaches through a relay VM; an operator's list, a repository's own warden.toml included, reopens some of it
     by: cloud/20261223T204340Z
     raised_at: 2026-12-23T20:43:58Z
+    reviewed_at: 2026-12-23T20:44:19Z
   - kind: surface
     why: '[vm] upstream_allow, its errors and printed line, doctor, cmd/collector -upstream-allow, the guide'
     by: cloud/20261223T204340Z
     raised_at: 2026-12-23T20:43:58Z
+    reviewed_at: 2026-12-23T20:44:19Z
 questions:
   - id: q1
     text: 1. May the repository being built list private addresses for itself, in its own ./warden.toml? warden reads that file when nobody names one with --config or WARDEN_CONFIG, and it would then open the host's LAN to its own build. The same file can already pick the container driver, whose relay refuses nothing, and from M6 the relay itself (relay_source). Only the setting's section depends on the answer.
@@ -62,3 +65,8 @@ marks:
     by: cloud/20261223T204340Z
     when: 2026-12-23T20:43:58Z
     note: design complete, q1 applied
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-23T20:44:19Z
+    note: Jeff approved the design on a card, 2026-12-23
