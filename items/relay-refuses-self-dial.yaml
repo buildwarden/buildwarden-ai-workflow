@@ -1,3 +1,16 @@
 item: relay-refuses-self-dial
 title: The relay bounds its upstream dials in every mode, amending GUEST-46 - loopback and its own addresses (so http://127.0.0.1/ or the relay's address cannot loop back into its own ports; GUEST-46 refuses nothing in container mode), and private, link-local and metadata destinations (169.254.169.254, 100.100.100.200), which vm-mode relays reach today, with an explicit allow list for an operator's LAN mirrors.
-priority: 35
+kind: scoped
+priority: 4
+brief:
+  problem: A relay in a VM carries a build's requests to the host's own services, its LAN and cloud metadata addresses, which GUEST-46 has only a host-mode relay refuse. qemu, firecracker and hyperv builds reach them today, and vz builds would start to once their relay moves into a VM.
+work:
+  - repository: buildwarden/buildwarden-specs
+    trunk: program/componentization
+    branch: feat/relay-refuses-self-dial
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/relay-refuses-self-dial
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/relay-refuses-self-dial
