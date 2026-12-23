@@ -72,8 +72,9 @@ refuses(addr):
 
 `Egress.frames` and `Segment.frames` then decide nothing and go.
 
-warden: the file's list is checked as it loads, by the claim's own rules without a build
-link; at the build the resolved link is checked against it before anything is created; and
+warden: `build`, `shell` and `doctor` with a VM driver check the list, by the claim's own
+rules and against the resolved build link, before anything is created (Jeff, q2; UX-08: a run
+that does not use the setting does not check it); and
 `driver.Session` puts it in the claim. An empty list is no exceptions, and the field is left
 out. `cmd/collector` takes the same list.
 
@@ -93,7 +94,8 @@ the trunk, and if not, whichever merges second takes the other in.
   # private addresses builds may reach through the relay (every VM driver)
   ```
 
-- A bad entry stops every command as the file loads:
+- A bad entry stops `build`, `shell` and `doctor` with a VM driver, before anything is
+  created. A container build, or a command such as `clean`, ignores it:
 
   ```
   [warden] ERROR: [vm] upstream_allow in <file>: "<entry>" <reason>
@@ -102,8 +104,8 @@ the trunk, and if not, whichever merges second takes the other in.
 
   The reasons: `is not an IPv4 address or network`; `is not a network address (did you mean
   <prefix>?)`; `is not a private or link-local address: a build reaches public addresses
-  without it, and never loopback`. An entry inside the build link stops `build`, `shell` and
-  `doctor`: `is inside the build link <prefix>`.
+  without it, and never loopback`. And, for an entry inside the build link, `is inside the build
+  link <prefix>`.
 - Each build with exceptions prints one line: `[warden] Builds may reach 10.20.0.80,
   192.168.7.0/24 through the relay ([vm] upstream_allow in <file>)`. `warden doctor` prints
   the same for a VM driver.

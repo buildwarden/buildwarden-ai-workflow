@@ -23,6 +23,8 @@ of a relay's control plane on a shared switch is relay-control-plane-build-link.
 - 2026-12-23: every relay VM refuses these addresses, on every VM driver, with exceptions an operator can list, such as a LAN mirror.
 - 2026-12-23: a repository's own `./warden.toml` may set the exceptions, as any config file
   warden reads may set any other setting (q1).
+- 2026-12-23: a bad entry stops only the runs that use the setting (`build`, `shell`,
+  `doctor` with a VM driver), as UX-08 asks, not every command as the file loads (q2).
 
 ## Decided without Jeff
 
