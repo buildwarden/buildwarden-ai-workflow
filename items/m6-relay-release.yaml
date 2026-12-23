@@ -135,7 +135,10 @@ marks:
     by: cloud/20261222T192611Z
     when: 2026-12-22T22:37:16Z
     note: 'delta pass at 4e64e5c: f1, f2 fixed; f3 note open'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: ed5b12e750bc252e9813a9ad7710bc410b302cb8
     by: cloud/20261223T045835Z
-    until: 2026-12-23T06:58:48Z
+    when: 2026-12-23T05:21:34Z
+    note: 'ed5b12e: trunk merged in, q1 applied (pins at released tags, INTERIM empty); gate, ci 51252861242 and dry run 51252861290 green; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
