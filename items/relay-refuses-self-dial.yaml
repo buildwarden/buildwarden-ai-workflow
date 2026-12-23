@@ -73,6 +73,17 @@ questions:
     answer: 'Only in runs that use it: build, shell and doctor with a VM driver, as UX-08 asks; the design text is corrected (Jeff, on a card, 2026-12-23)'
     answered_at: 2026-12-23T21:32:39Z
     applied: 6e2d085892834ad2931e7e73e3f571de1ddc3306
+findings:
+  - id: f1
+    class: note
+    rule: UX-01
+    where: buildwarden/buildwarden:docs/book/src/guide/cli.md:305
+    text: 'The doctor section says doctor stops with a build''s error ''when an entry is inside the build link''. It stops for every bad entry of [vm] upstream_allow (a name, host bits, a public address), as q2 has it and as configuration.md says. Suggested: ''when an entry cannot be used''.'
+    by: cloud/20261223T213238Z
+    found_at:
+      buildwarden/buildwarden: 6e2d085892834ad2931e7e73e3f571de1ddc3306
+      buildwarden/buildwarden-relay: fd0c6caf66367132b596281833b5680b72d54716
+      buildwarden/buildwarden-specs: f6b57ed9b23b64f7962cc503daddff9c95523f1a
 marks:
   - step: design
     result: pass
