@@ -50,6 +50,7 @@ questions:
     asked_at: 2026-12-22T22:37:21Z
     answer: 'They are pushed: move the pins (Jeff, 2026-12-22: "tags are done"; all seven are at specs 64daf42)'
     answered_at: 2026-12-23T04:58:37Z
+    applied: ed5b12e750bc252e9813a9ad7710bc410b302cb8
 findings:
   - id: f1
     class: fix
