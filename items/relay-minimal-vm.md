@@ -37,3 +37,6 @@ against 1.83 s.
 - The manifest is JSON, `manifest.json` beside the two files.
 - `appliance build` also runs on macOS and takes `-arch`; two commands are new, `appliance
   check` (boots, DHCP, refusals) and `appliance check-firewall` (the rules, as root).
+- For Jeff to confirm in the design review (q1, still open): the harness gains a target key
+  that leaves out GUEST-4 to GUEST-7 for this image on the Mac, so buildwarden-specs joins
+  the item. The coordinator picked it while he was away; it is not his answer.

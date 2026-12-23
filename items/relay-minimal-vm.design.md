@@ -34,11 +34,20 @@ Refs: relay = buildwarden-relay@3b74434 (`origin/program/componentization`), pro
    is the only one that does; firecracker and hyperv use `static`. The init asks from an
    ordinary UDP socket bound to `eth1` with the broadcast flag set, so `af_packet` leaves
    the image. The lease is not renewed: today's `udhcpc -q` exits after its first lease.
-8. **How the suites run on the Mac: open, q1.** The harness reaches a VM there only over
-   a frame link (`link = "frames"`), and under that setting it requires GUEST-4 to
-   GUEST-7, which `relay-guest-api` states for a relay that reads the frames itself. This
-   relay serves its kernel's interface (GUEST-2), so those four cases fail by design; every
-   other case that ran passes.
+8. **On the Mac, a target says that its relay serves its kernel's interface** (for Jeff to
+   confirm, q1). The harness reaches a VM there only over a frame link (`link =
+   "frames"`), and then requires GUEST-4 to GUEST-7, which `relay-guest-api` states for a
+   relay that reads the frames itself: it learns the build's MAC from the first frame
+   (GUEST-4), announces its address (GUEST-5), accepts TCP to any address and port
+   (GUEST-6) and answers nothing but ARP, DNS and DHCP (GUEST-7). In this image Linux reads
+   the frames and the relay serves its interface (GUEST-2), so the four fail by design;
+   every other case that ran passes. A new target key, `kernel_interface = true`, makes
+   those four not applicable. It changes no requirement and no other target. It adds
+   buildwarden-specs to this item, with a pull request that merges first, and Jeff makes a
+   development tag once it has merged; until then the relay pins that commit.
+   Turned down: a list in the relay of the cases to leave out, which has to be kept in step
+   with the suite; and leaving the Mac's suites to minimal-vm-firecracker-vz, which leaves
+   arm64 without a full run here.
 9. **The build runs on Linux and macOS, for either architecture.** The Mac must build what
    it boots, and all the build compiles is static Rust linked by `rust-lld`.
 10. **The relay in the image is the static binary byte for byte**, not stripped again. It
@@ -99,6 +108,8 @@ PR's CI, which labels it `needs-review`.
 **relay-shape-linux-vm** publishes the three files as they are; the manifest says nothing of
 releases or shapes.
 
+**Merge order**: buildwarden-specs, then buildwarden-relay with its pins at that commit.
+
 ## What a user sees
 
 - **Boot keys, NIC order, refusals of keys**: unchanged, in `docs/running.md`'s words.
@@ -142,6 +153,13 @@ releases or shapes.
   `unpacked` is true for arm64, whose `vmlinuz` is the plain `Image` inside the file Alpine
   ships; `path_sha256` is that shipped file's. The other origins are `buildwarden-relay
   <version>, crates/relay-native` and `written by the build` (the load order).
+- **Target key `[relay] kernel_interface`** (buildwarden-specs, `conformance/`), a boolean:
+  the relay serves an interface of its own kernel although its build link is a frame link.
+  Allowed only with `link = "frames"`; elsewhere the target is refused. A case it leaves out
+  reports `not applicable`, with that reason. The harness's changelog and target reference
+  say so.
+- **`conformance/targets/relay-appliance-aarch64-frames.toml`**: `os = ["darwin"]`, `link =
+  "frames"`, `kernel_interface = true`, unprivileged.
 - **`pins.toml` `[appliance.<arch>]`** has exactly `alpine` and `netboot`; `minirootfs` and
   `packages` are refused.
 - **Docs in the same change**: `docs/running.md` ("The appliance", target files),
@@ -151,6 +169,7 @@ releases or shapes.
 
 ## Defaults and fallbacks
 
+- `kernel_interface` defaults to false: every target of today keeps its cases.
 - `warden.net` defaults to `dhcp`, as today.
 - `-arch` defaults to the host's.
 - A lease with no netmask or no router stops the boot. Today the first is silently taken as
@@ -208,6 +227,9 @@ reaches it.
 - **linux-kvm**: with `target/appliance` removed first, `appliance build` for both
   architectures, both checks, and `conformance run -target relay-appliance-x86_64`: five
   suites, 0 failed.
-- **macos-qemu**: `appliance build` and `appliance check`; the suites as q1 is answered. The
-  machine needs `unsquashfs` once, from its owner; without it the session gives the step
-  back.
+- **Unit** (buildwarden-specs): the key read, refused on an `ip` link, and the four cases
+  reported not applicable with it and run without it.
+- **macos-qemu**: `appliance build`, `appliance check` and `conformance run -target
+  relay-appliance-aarch64-frames`: five suites, 0 failed, GUEST-4 to GUEST-7 not
+  applicable. The machine needs `unsquashfs` once, from its owner; without it the session
+  gives the step back.
