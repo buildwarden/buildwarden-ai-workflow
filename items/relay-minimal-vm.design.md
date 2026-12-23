@@ -239,6 +239,6 @@ reaches it.
 - **Unit** (buildwarden-specs): the key read, refused on an `ip` link, and the four cases
   reported not applicable with it and run without it.
 - **macos-qemu**: the artifact `appliance-aarch64` of CI's run at the head, unpacked to
-  `target/appliance/aarch64/`; `appliance check -arch aarch64` and `conformance run -target
+  `target/appliance/aarch64/`; `appliance check` and `conformance run -target
   relay-appliance-aarch64-frames`: five suites, 0 failed, GUEST-4 to GUEST-7 not
   applicable. The evidence gives the run and the manifest's sha256. No image is built.
