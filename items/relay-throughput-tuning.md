@@ -18,8 +18,30 @@ start-up time and image size.
   connections. It shows neither several cores nor heavier concurrency.
 - linux-amd64-tester1 has two cores, which the VM, the load and the origins
   share, so it cannot show how the relay scales. The Windows machine's WSL2
-  has KVM, SHA instructions and 24 logical CPUs; it lacks qemu and Rust.
+  (i7-13700KF, KVM, SHA instructions) can, and has the tools installed; each
+  use of sudo there needs Jeff's yes.
+- There (2026-12-23), eight HTTPS downloads at once through the appliance under
+  qemu ran at about 186, 364 and 424 MiB/s on 1, 2 and 4 vCPUs, against 845 to
+  870 for the relay as a plain process.
+- qemu's main thread was already full at 2 vCPUs, so its single network path is
+  the likely limit. Nobody has tested that directly.
+- Small requests fall slightly as vCPUs rise: 3,685, 3,591 and 3,194 a second.
+- Rust host mode stays near 125 to 160 MiB/s however many connections there
+  are, since one thread serves them all. host mode on macOS uses that path.
 - Each form's numbers of 2026-12-23 are in
   `evidence/m3-relay-unikernel/linux-kvm-9859c3d29325.md`.
 - Jeff is fine with targeting modern processors, perhaps with a compatibility
   build beside the default one.
+
+## First steps
+
+1. Test the qemu limit directly: vhost, multiqueue and 8 vCPUs.
+2. Multiqueue needs both sides. The driver offers N queue pairs per card (on
+   qemu: tap with `vhost=on`, `mq=on` and `vectors=2*queues+2` on
+   virtio-net-pci); the image's init sets each card's combined channels to the
+   CPU count, over ethtool netlink, and prints what it set.
+3. The vCPU count and the network backend are each driver's launch settings. A
+   qemu driver uses `/dev/vhost-net` when the host has it, and says so, without
+   failing, when it does not.
+4. The other hypervisors each have a network path of their own, to be measured
+   separately.

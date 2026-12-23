@@ -40,3 +40,9 @@ against 1.83 s.
 - For Jeff to confirm in the design review (q1, still open): the harness gains a target key
   that leaves out GUEST-4 to GUEST-7 for this image on the Mac, so buildwarden-specs joins
   the item. The coordinator picked it while he was away; it is not his answer.
+
+## For the builder
+
+- The image works unchanged at any vCPU count, which the driver chooses. Setting
+  the cards' queues to it is relay-throughput-tuning's, in the init: nothing of
+  it is built here, and nothing here gets in its way.
