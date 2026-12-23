@@ -24,6 +24,10 @@ the container driver, which is that driver's own M6 item's.
 - 2026-12-23: telling the relay only which roots to trust is enough. The list is saved
   with the build's logs, like the relay's log, and not in the ledger. Whether an HTTP
   record names the root its upstream used is a later item, `http-record-upstream-root`.
+- 2026-12-23 (q1): where Windows has no list of roots or no list of disallowed
+  certificates to check its roots against, a build sends them, with one warning line on
+  every build that names the list. That is the default, and a setting overrides it:
+  `[relay] system_ca_unchecked`, `"warn"` or `"stop"`.
 
 ## Decided without Jeff
 
@@ -65,7 +69,8 @@ the container driver, which is that driver's own M6 item's.
   settings that name no certificate, such as macOS's one for every root without its own.
   Trust given only for TLS clients is not trust.
 - Windows: a limit on any copy of a root in the store counts for all of them.
-- Where Windows has no list of roots or no list of disallowed certificates, the roots are
-  sent, with one warning line on every build that names the list. This is q1's
-  recommended option, built until Jeff answers; `unchecked` in
-  `driver/hostroots/winroots.go` is the one place that decides it.
+- `system_ca_unchecked` is checked where it is used, by `build`, `shell` and `doctor`
+  (UX-08), so a wrong value is not an error with `system_ca_bundle = false`, nor for
+  `clean`, `setup` or `image prepare`.
+- `cmd/collector` has `-system-ca-unchecked`, `warn` by default; as a flag is given to
+  one run, a wrong value of it is refused with `-system-ca-bundle=false` too.
