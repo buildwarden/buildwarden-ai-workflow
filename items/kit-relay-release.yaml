@@ -293,3 +293,7 @@ marks:
     by: cloud/20261223T191939Z
     when: 2026-12-23T23:25:37Z
     note: 'delta pass at 656cbcc: f10 to f13 hold; f14, a version 1 certificate with extensions'
+leases:
+  - step: build
+    by: cloud/20261223T191939Z
+    until: 2026-12-24T01:39:06Z
