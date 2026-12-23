@@ -9,14 +9,17 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
+| minimal-vm-vz | 4 | queued | design (cloud, waits for relay-minimal-vm) |
+| relay-refuses-self-dial | 4 | needs-jeff | design (cloud, waits for q1) |
+| relay-shape-linux-vm | 4 | queued | design (cloud, waits for relay-minimal-vm) |
+| vz-relay-vm | 4 | queued | design (cloud, waits for minimal-vm-vz) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
 | kit-relay-release | 5 | working | build (cloud, leased to cloud/20261223T191939Z) |
 | m3-unikernel-firecracker-vz | 5 | held |  |
 | minimal-vm-firecracker-vz | 5 | queued | design (cloud, waits for relay-minimal-vm) |
 | minimal-vm-hyperv | 5 | queued | design (cloud, waits for relay-minimal-vm) |
-| relay-minimal-vm | 5 | needs-host | validate/linux-kvm (host:linux-kvm); validate/macos-qemu (host:macos-qemu) |
-| relay-shape-linux-vm | 5 | queued | design (cloud, waits for relay-minimal-vm) |
+| relay-minimal-vm | 5 | working | build (cloud, leased to cloud/20261223T201805Z) |
 | relay-unikernel-removal | 5 | queued | design (cloud, waits for relay-minimal-vm) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
@@ -45,7 +48,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prepared-image-metadata-file | 32 | idea |  |
 | clean-doc-stale-containers | 33 | idea |  |
 | relay-collector-roots | 34 | idea |  |
-| relay-refuses-self-dial | 35 | idea |  |
 | driver-sighup-skips-teardown | 37 | idea |  |
 | vz-reap-other-builds-relay | 38 | idea |  |
 | loop-takes-failing-update-prs | 39 | idea |  |
@@ -84,8 +86,14 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | hermit-clock-rate | 82 | idea |  |
 | relay-throughput-tuning | 83 | idea |  |
 | http-record-upstream-root | 84 | idea |  |
+| appliance-check-capture-missed | 85 | idea |  |
+| program-doc-vz-relay-vm | 86 | idea |  |
 
 48 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- relay-refuses-self-dial: q1 (blocks design): 1. May the repository being built list private addresses for itself, in its own ./warden.toml? warden reads that file when nobody names one with --config or WARDEN_CONFIG, and it would then open the host's LAN to its own build. The same file can already pick the container driver, whose relay refuses nothing, and from M6 the relay itself (relay_source). Only the setting's section depends on the answer.
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -122,7 +130,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - prepared-image-metadata-file: an idea to scope: A prepared image may carry an optional metadata file that names the image's hash, so that it is not confused with another image's when found apart from it, and is used as the image's metadata; prepared_by is then that metadata, not signed content of the vm-disk-chain payload (GLOBAL-12), and an image prepared once and shared between hosts (uploaded to S3, say) has a defined provenance
 - clean-doc-stale-containers: an idea to scope: The CLI and drivers guides still say warden clean removes leftover containers and checks the runtime setting under qemu and vz, which configuration.md and clean.go say it no longer does
 - relay-collector-roots: an idea to scope: Roots for an https collector_url: the Rust relay has no built-in roots, so M2 refuses an https direct collector at start (500); give the claim a way to name the collector's roots, kept apart from upstream_ca_certs (the build's trust).
-- relay-refuses-self-dial: an idea to scope: The relay bounds its upstream dials in every mode, amending GUEST-46 - loopback and its own addresses (so http://127.0.0.1/ or the relay's address cannot loop back into its own ports; GUEST-46 refuses nothing in container mode), and private, link-local and metadata destinations (169.254.169.254, 100.100.100.200), which vm-mode relays reach today, with an explicit allow list for an operator's LAN mirrors.
 - driver-sighup-skips-teardown: an idea to scope: A driver binary that receives SIGHUP ends without teardown: seen on vz when warden died while the driver was stopped (orphaned process group); nothing was left there, but qemu's VMs are child processes that could outlive it
 - vz-reap-other-builds-relay: an idea to scope: vz reap exits 1 for a build that left nothing when another build's relay shares the 16-character command name and its executable cannot be read (f6 of k2-vz-binary, driver/vz/procs_darwin.go)
 - loop-takes-failing-update-prs: an idea to scope: The loop takes over a failing automated update PR: wf notices an open PR with the update label whose CI failed and builds on its branch, as a fix for a red trunk
@@ -161,6 +168,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - hermit-clock-rate: an idea to scope: Hermit's x86_64 kernel keeps its clock's rate in whole MHz, so a relay's ledger times drift by up to a second or two an hour in a long build; KVM's clock gives the exact rate
 - relay-throughput-tuning: an idea to scope: Measure and tune the relay's throughput under concurrent load, which dominates its share of a build's time
 - http-record-upstream-root: an idea to scope: Evaluate whether each HTTP record in the ledger names, as metadata, the root certificate the relay's upstream TLS connection was verified against
+- appliance-check-capture-missed: an idea to scope: appliance check: its upstream capture can miss a DHCP DISCOVER (9 of 10) and stop the check
+- program-doc-vz-relay-vm: an idea to scope: The program document says vz moves to the minimal Linux VM at M6, not host mode (the M3 and M6 rows, wave 5's order, the cross-driver table and the bootstrap comparison's vz row)
 
 ## Notes
 
@@ -170,16 +179,19 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/macos-vz: the profile of buildwarden/buildwarden at main lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at main lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
 - validate/qemu-any: the profile of buildwarden/buildwarden at main lists no native.checks.qemu-any, so a round after any change of the branch re-runs the whole suite
+- minimal-vm-vz: validate/macos-vz: buildwarden/buildwarden-relay lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
+- minimal-vm-vz: validate/macos-vz: buildwarden/buildwarden-specs lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
+- validate/macos-vz: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
+- the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
+- validate/macos-vz: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
+- validate/macos-vz: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - m3-unikernel-firecracker-vz: validate/linux-kvm: buildwarden/buildwarden-relay lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
 - m3-unikernel-firecracker-vz: validate/macos-vz: buildwarden/buildwarden-relay lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
 - m3-unikernel-firecracker-vz: validate/linux-kvm: buildwarden/buildwarden-specs lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
 - m3-unikernel-firecracker-vz: validate/macos-vz: buildwarden/buildwarden-specs lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
 - validate/linux-kvm: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
-- validate/macos-vz: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - minimal-vm-firecracker-vz: validate/linux-kvm: buildwarden/buildwarden-relay lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
-- minimal-vm-firecracker-vz: validate/macos-vz: buildwarden/buildwarden-relay lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
 - minimal-vm-firecracker-vz: validate/linux-kvm: buildwarden/buildwarden-specs lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
-- minimal-vm-firecracker-vz: validate/macos-vz: buildwarden/buildwarden-specs lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
 - minimal-vm-hyperv: validate/windows-hyperv: buildwarden/buildwarden-relay lists no native.unaffected.windows-hyperv, so every change of its branch re-runs the host
 - minimal-vm-hyperv: validate/windows-hyperv: buildwarden/buildwarden-specs lists no native.unaffected.windows-hyperv, so every change of its branch re-runs the host
 - validate/windows-hyperv: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
