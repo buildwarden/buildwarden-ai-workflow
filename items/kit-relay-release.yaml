@@ -170,6 +170,10 @@ findings:
     by: cloud/20261223T191939Z
     found_at:
       buildwarden/buildwarden: d07f424d92a4c8afb6c34020b3aa28408f6384e7
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden: 656cbcc6ed300b465a05968df7a7cc35c75bb12c
+    closed_by: cloud/20261223T191939Z
   - id: f11
     class: note
     rule: 'design: decision 8'
