@@ -74,6 +74,14 @@ findings:
     by: cloud/20261223T191939Z
     found_at:
       buildwarden/buildwarden: 5216942972df9635704927e47da6ba60a6e92349
+  - id: f5
+    class: fix
+    rule: 'GLOBAL-10, GLOBAL-11; design: decisions 12 and 14 and Defaults and fallbacks'
+    where: buildwarden/buildwarden:driver/hostroots/winroots.go:184
+    text: 'Where Windows has no DisallowedCertEncodedCtl, or no EncodedCtl, the check against that list is skipped, and nothing says so. The design holds what is sent to both lists, the store alone included (''held to the same lists''), and names no fallback for a list that is not there. Trigger: a Windows that never fetched them (offline, or DisableRootAutoUpdate set from the start) with an installed root that Windows disallows. It is sent; with updates off the only line is the note that the installed certificates alone are sent, and that only with --verbose; with EncodedCtl there and only the other missing, there is no line at all. Run with the test''s fake host: both lists nil and updates off sends the root with no warning. The end of TestWindowsStoreAlone fixes this as expected without the question. The fix is the question to Jeff: with a list missing, stop the build, or send the store''s with a warning on each build that names the missing list (and upstream-roots.pem and doctor say it).'
+    by: cloud/20261223T191939Z
+    found_at:
+      buildwarden/buildwarden: 5216942972df9635704927e47da6ba60a6e92349
 marks:
   - step: design
     result: pass
