@@ -1,0 +1,12 @@
+item: relay-unikernel-removal
+title: The Hermit unikernel leaves the relay
+kind: scoped
+priority: 5
+after:
+  - relay-minimal-vm
+brief:
+  problem: The minimal Linux VM takes the unikernel's place, and no driver would use the unikernel, yet it costs the relay three carried forks, two more compiler versions and CI jobs on every change.
+work:
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/relay-unikernel-removal
