@@ -27,6 +27,19 @@ work:
 hosts:
   - linux-kvm
   - macos-vz
+triggers:
+  - kind: seam
+    why: the harness's target format gains vz and firecracker launchers; the sandbox's taps are made persistent for firecracker; no v1.md changes
+    by: cloud/20261223T044628Z
+    raised_at: 2026-12-23T05:28:32Z
+  - kind: security
+    why: the kernel fork gets a new source for the date with unsafe code and refuses to start without one; packet sockets and entropy over MMIO; the harness runs a pinned firecracker as root without its jailer; the claim token in a 0600 file
+    by: cloud/20261223T044628Z
+    raised_at: 2026-12-23T05:28:32Z
+  - kind: surface
+    why: new target keys, errors, target files, a pins.toml table, xtask outputs, the no-clock line; -smoke on x86_64 needs /dev/kvm
+    by: cloud/20261223T044628Z
+    raised_at: 2026-12-23T05:28:32Z
 questions:
   - id: q1
     text: |-
@@ -47,12 +60,9 @@ questions:
     answer: '(a), picked on a card on 2026-12-23: MMIO, as the brief says. Hermit is fixed for firecracker''s default devices: the kernel fork gets the MMIO changes and the KVM clock, the loader fork upstream''s fix; firecracker has an image of its own; Jeff makes the two tags (v0.13.2-bw.4, v0.5.7-bw.2) once linux-kvm has passed.'
     answered_at: 2026-12-23T04:46:26Z
     applied: design
-leases:
+marks:
   - step: design
-    by: cloud/20261223T042557Z
-    until: 2026-12-23T06:26:41Z
-    released: 2026-12-23T04:44:55Z
-    why: waiting on q1
-  - step: design
+    result: pass
     by: cloud/20261223T044628Z
-    until: 2026-12-23T06:46:34Z
+    when: 2026-12-23T05:28:32Z
+    note: design complete, q1 applied; not to be reviewed while the item is held
