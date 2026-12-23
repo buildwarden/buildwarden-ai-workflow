@@ -94,6 +94,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: 9150a58e37fa92da1b279a70dda73916744bc04b
       buildwarden/buildwarden-specs: 735fdd6244f048290826aa66ba309bea3e7fbc74
+  - id: f4
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-relay:appliance/init/src/lease.rs:60
+    text: 'A server that sends its replies unicast although the broadcast flag is set gives no lease: the kernel takes no unicast for an address the link does not have yet. Seen on the built image (DISCOVERs only), while the trunk''s udhcpc is bound by the same server through its packet socket. The design chose the UDP socket and such a server breaks RFC 2131, so this is no defect here; docs/running.md could say that the server must honour the flag, and minimal-vm-hyperv and minimal-vm-firecracker-vz should try their networks'' DHCP servers.'
+    by: cloud/20261223T190822Z
+    found_at:
+      buildwarden/buildwarden-relay: 9150a58e37fa92da1b279a70dda73916744bc04b
+      buildwarden/buildwarden-specs: 735fdd6244f048290826aa66ba309bea3e7fbc74
 marks:
   - step: design
     result: pass
