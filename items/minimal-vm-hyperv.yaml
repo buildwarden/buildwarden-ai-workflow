@@ -1,0 +1,17 @@
+item: minimal-vm-hyperv
+title: The minimal Linux VM as a Hyper-V boot disk
+kind: scoped
+priority: 5
+after:
+  - relay-minimal-vm
+brief:
+  problem: Hyper-V's generation 2 VMs boot only from UEFI, so the minimal Linux VM's kernel and initramfs do not start there as they are, and the Hyper-V driver builds a relay disk of its own.
+work:
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/minimal-vm-hyperv
+  - repository: buildwarden/buildwarden-specs
+    trunk: program/componentization
+    branch: feat/minimal-vm-hyperv
+hosts:
+  - windows-hyperv
