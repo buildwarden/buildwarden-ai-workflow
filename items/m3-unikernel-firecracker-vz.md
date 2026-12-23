@@ -10,6 +10,10 @@ the conformance harness can launch neither.
 - 2026-12-21: split from m3-relay-unikernel, and after it.
 - 2026-12-21: throughput is recorded for comparison, with no hard bar.
 - 2026-12-21: no driver changes; the claim stays on TCP.
+- 2026-12-23 (q1): firecracker runs the unikernel on its default devices, MMIO,
+  and Hermit is fixed for them: the kernel fork gets the MMIO changes and KVM's
+  clock, the loader fork upstream's fix, and firecracker an image of its own. He
+  makes the tags v0.13.2-bw.4 and v0.5.7-bw.2 once linux-kvm has passed.
 
 ## Decided without Jeff
 
@@ -24,3 +28,24 @@ the conformance harness can launch neither.
 - The Mac gets a throughput table of its own: the unikernel on vz, on qemu, and
   the Rust relay in host mode. Mac and Linux numbers compare only as ratios to
   host mode, never as MiB/s. `cargo xtask bench` therefore runs on the Mac too.
+- On x86_64 the kernel does not start without a date: KVM's clock, then the
+  RTC, then it stops and says so. Upstream would start in 1970. The qemu image
+  under KVM reads KVM's clock too, since both are built from one kernel source.
+- One small kernel commit more than q1 names: `pci=off`, which firecracker adds
+  to every command line, no longer prints an error.
+- firecracker is pinned at v1.17.0, the oldest our driver takes, fetched by hash
+  by `conformance build`, so a run does not depend on the machine's own.
+- firecracker's log goes to standard error, apart from the guest's console, and
+  the claim token into a file that only root reads, not on a command line.
+- `conformance run -smoke` on x86_64 boots firecracker too, so CI does at each
+  PR. It therefore needs `/dev/kvm`, where it fell back to emulation before.
+- firecracker reports status 1 whenever the guest ends itself; the relay's own
+  status is on the console alone. That is firecracker's, and is documented.
+
+## Merge order
+
+1. buildwarden-specs (the harness's two launchers), with a merge commit.
+2. buildwarden-relay, whose pins name that change's head commit.
+
+The Hermit forks' commits are pushed before either; Jeff tags them after
+linux-kvm has passed.
