@@ -213,3 +213,7 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261223T195603Z
     when: 2026-12-23T20:14:36Z
     note: 'Both arches built; check-firewall ok; CI run 51418844614''s appliance-x86_64: appliance check ok 4 of 4, manifest sha256 4b9bf8edf9f5f8d8ecf129fe9f15caafac3f0492838723b464140c4c9657a961; conformance run -target relay-appliance-x86_64 on it: 7, 11, 8, 48+7 n/a, 64+6 n/a, 0 failed. Own build''s check: one run stopped on its own capture (9 of 10 DISCOVERs, idea appliance-check-capture-missed), three passed. evidence/relay-minimal-vm/linux-kvm-b74f39d95d09.md'
+leases:
+  - step: build
+    by: cloud/20261223T201805Z
+    until: 2026-12-23T22:18:27Z
