@@ -29,6 +29,10 @@ the container driver, which is that driver's own M6 item's.
   every build that names the list. That is the default, and a setting overrides it:
   `[relay] system_ca_unchecked`, `"warn"` or `"stop"`.
 
+- 2026-12-23 (q2): a CA certificate that is malformed is looked for before a build, the
+  host's and those of `upstream_ca_certs` alike, and a setting decides what happens:
+  `[relay] malformed_ca_certs`, `"refuse"` (the default), `"skip"` or `"allow"`.
+
 ## Decided without Jeff
 
 - Windows' list of disallowed certificates names 90 of its 96 entries by the MD5 of
@@ -66,6 +70,16 @@ the container driver, which is that driver's own M6 item's.
   not know. One that is not valid yet is not sent either. `upstream-roots.pem` names
   each with its reason, and one listed in `upstream_ca_certs` is sent as before: this
   is for the host's certificates only, since nobody chose those one by one.
+- What is malformed is what the published relay refuses, and no more: a live test gives it
+  one certificate of each kind and holds it and warden to each other. What does not
+  parse is malformed too, by Go's parser, which is stricter than the relay in one known
+  case: a negative serial number, as the old public root EC-ACC has.
+- The platform's own word on a certificate that does not parse is asked for before it is
+  malformed: one that Windows or the keychain does not trust stops no build.
+- Malformed certificates of both sources are named in one error. `cmd/collector` has
+  `-malformed-ca-certs`, refused when wrong whatever else is given.
+- With `"allow"`, what a version 1 certificate says in extensions is not read, so one
+  that says there it is no CA is sent.
 - openssl still takes a root with no basic constraints whose key usage allows signing
   certificates; RFC 5280 (4.2.1.9) does not, and it is left out here.
 - What a verifier can hold against a root and does not keep it out here: its name
@@ -74,6 +88,8 @@ the container driver, which is that driver's own M6 item's.
   which the Rust relay refuses itself; "any" as its extended key usage, which openssl
   refuses and Go takes; Microsoft's application policies, where they are not critical; and
   that it is not self-issued, where the host trusts it all the same.
+- A critical extension that Go does not handle keeps a root out, although openssl takes
+  some, such as a critical `subjectAltName` with only a directory's name.
 - A release's manifest in which an object has a member twice, or two that differ only in
   letter case, is refused: two readers can each take another of the two.
 - macOS: trust settings that `security` fails to read stop the build. Some damaged ones
