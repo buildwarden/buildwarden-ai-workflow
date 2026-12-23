@@ -34,8 +34,7 @@ Refs: relay = buildwarden-relay@3b74434 (`origin/program/componentization`), pro
    is the only one that does; firecracker and hyperv use `static`. The init asks from an
    ordinary UDP socket bound to `eth1` with the broadcast flag set, so `af_packet` leaves
    the image. The lease is not renewed: today's `udhcpc -q` exits after its first lease.
-8. **On the Mac, a target says that its relay serves its kernel's interface** (for Jeff to
-   confirm, q1). The harness reaches a VM there only over a frame link (`link =
+8. **On the Mac, a target says that its relay serves its kernel's interface** (q1). The harness reaches a VM there only over a frame link (`link =
    "frames"`), and then requires GUEST-4 to GUEST-7, which `relay-guest-api` states for a
    relay that reads the frames itself: it learns the build's MAC from the first frame
    (GUEST-4), announces its address (GUEST-5), accepts TCP to any address and port

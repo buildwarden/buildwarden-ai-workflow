@@ -24,6 +24,9 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/relay-minimal-vm
+  - repository: buildwarden/buildwarden-specs
+    trunk: program/componentization
+    branch: feat/relay-minimal-vm
 hosts:
   - linux-kvm
   - macos-qemu
