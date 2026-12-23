@@ -90,6 +90,14 @@ findings:
     by: cloud/20261223T191939Z
     found_at:
       buildwarden/buildwarden: 5216942972df9635704927e47da6ba60a6e92349
+  - id: f7
+    class: note
+    rule: Build
+    where: buildwarden/buildwarden:driver/relaysource/source.go:115
+    text: A manifest longer than 1 MiB is not a finalError, so from a URL it is downloaded three times, each with 'failed, trying again', though another attempt only repeats it and the design retries on a network error or a 5xx alone.
+    by: cloud/20261223T191939Z
+    found_at:
+      buildwarden/buildwarden: 5216942972df9635704927e47da6ba60a6e92349
 marks:
   - step: design
     result: pass
