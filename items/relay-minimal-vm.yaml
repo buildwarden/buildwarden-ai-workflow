@@ -27,6 +27,16 @@ work:
 hosts:
   - linux-kvm
   - macos-qemu
+questions:
+  - id: q1
+    text: 'On the Mac, how should the relay''s test suites run against the new image, given that four of their cases cannot apply to it there? The harness can only reach a VM on the Mac by passing it raw network frames, and it then assumes that the relay handles those frames itself, as the relay does in host mode and in the unikernel. In this image Linux handles them, so the four cases for that (GUEST-4 to GUEST-7) fail, though nothing is wrong. I tried it here on emulated arm64 and x86_64: in the relay-guest-api suite 64 cases passed and only those 4 failed, and all 48 relay-claim cases that apply passed. Your brief says that the suites pass on the Mac and lists only buildwarden-relay for this item. The Mac part of the design depends on the answer; the rest is written.'
+    options:
+      - 'Add buildwarden-specs to this item: a target can say that its relay uses its own kernel''s network, and the harness then leaves out those four cases. It costs a second, small pull request that merges first and a development tag from you, and the vz launcher will likely need the same setting.'
+      - 'Change no harness: on the Mac, run every case except those four, by name. It costs a list of exceptions kept in the relay''s repository.'
+      - 'Leave the Mac''s suites to minimal-vm-firecracker-vz, which changes the harness anyway: here the Mac only builds the image, boots it and checks DHCP and the refusals. It costs a later proof on Apple silicon, and the brief''s third use case moves.'
+    blocks: design
+    by: cloud/20261223T060118Z
+    asked_at: 2026-12-23T06:37:42Z
 leases:
   - step: design
     by: cloud/20261223T060118Z
