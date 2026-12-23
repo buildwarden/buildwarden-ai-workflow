@@ -83,6 +83,10 @@ findings:
     by: cloud/20261223T191939Z
     found_at:
       buildwarden/buildwarden: 5216942972df9635704927e47da6ba60a6e92349
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden: fe6906a6b2979c0887497530fc0894fe94690a29
+    closed_by: cloud/20261223T191939Z
   - id: f4
     class: fix
     rule: 'GLOBAL-11; design: decision 8, a system root whose trust was removed is left out'
