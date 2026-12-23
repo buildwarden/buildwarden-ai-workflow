@@ -8,3 +8,7 @@ work:
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
     branch: feat/program-doc-relay-linux-only
+leases:
+  - step: build
+    by: cloud/20261223T233600Z
+    until: 2026-12-24T01:45:28Z
