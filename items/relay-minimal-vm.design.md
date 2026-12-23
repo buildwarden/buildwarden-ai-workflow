@@ -34,9 +34,11 @@ Refs: relay = buildwarden-relay@3b74434 (`origin/program/componentization`), pro
    is the only one that does; firecracker and hyperv use `static`. The init asks from an
    ordinary UDP socket bound to `eth1` with the broadcast flag set, so `af_packet` leaves
    the image. The lease is not renewed: today's `udhcpc -q` exits after its first lease.
-8. **One frames target for arm64**, `relay-appliance-aarch64-frames.toml`, `os = ["linux",
-   "darwin"]`, `link = "frames"`. The Mac runs this one; Linux can too. The harness needs
-   no change.
+8. **How the suites run on the Mac: open, q1.** The harness reaches a VM there only over
+   a frame link (`link = "frames"`), and under that setting it requires GUEST-4 to
+   GUEST-7, which `relay-guest-api` states for a relay that reads the frames itself. This
+   relay serves its kernel's interface (GUEST-2), so those four cases fail by design; every
+   other case that ran passes.
 9. **The build runs on Linux and macOS, for either architecture.** The Mac must build what
    it boots, and all the build compiles is static Rust linked by `rust-lld`.
 10. **The relay in the image is the static binary byte for byte**, not stripped again. It
@@ -206,6 +208,6 @@ reaches it.
 - **linux-kvm**: with `target/appliance` removed first, `appliance build` for both
   architectures, both checks, and `conformance run -target relay-appliance-x86_64`: five
   suites, 0 failed.
-- **macos-qemu**: `appliance build`, `appliance check`, and, unprivileged, `conformance run
-  -target relay-appliance-aarch64-frames`: five suites, 0 failed. The machine needs
-  `unsquashfs` once, from its owner; without it the session gives the step back.
+- **macos-qemu**: `appliance build` and `appliance check`; the suites as q1 is answered. The
+  machine needs `unsquashfs` once, from its owner; without it the session gives the step
+  back.

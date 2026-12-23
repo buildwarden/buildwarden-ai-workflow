@@ -35,6 +35,5 @@ against 1.83 s.
 - The relay in the image is not stripped again (0.27 MB more), so its checksum is the
   released binary's.
 - The manifest is JSON, `manifest.json` beside the two files.
-- The Mac runs a new target on a frame link; the conformance harness needs no change.
 - `appliance build` also runs on macOS and takes `-arch`; two commands are new, `appliance
   check` (boots, DHCP, refusals) and `appliance check-firewall` (the rules, as root).
