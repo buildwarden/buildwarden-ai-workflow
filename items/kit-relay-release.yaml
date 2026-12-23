@@ -66,6 +66,14 @@ findings:
     by: cloud/20261223T191939Z
     found_at:
       buildwarden/buildwarden: 5216942972df9635704927e47da6ba60a6e92349
+  - id: f4
+    class: fix
+    rule: 'GLOBAL-11; design: decision 8, a system root whose trust was removed is left out'
+    where: buildwarden/buildwarden:driver/hostroots/keychain.go:236
+    text: 'Every failure of the trust-settings export is read as ''there are none''. security prints SecTrustSettingsCreateExternalRepresentation before the message of any error of that call, not only errSecNoTrustSettings: trust_settings_impexp.c calls cssmPerror with that name for each non-zero status, and TrustSettings.cpp also fails with errSecInvalidTrustSettings and errSecInternalComponent. Trigger: a user''s or administrator''s settings record that is there and is malformed or cannot be read. readTrustSettings returns nil and no error, and a system root set to never trust is sent, with no line about it: the opposite of what TestReadKeychainsErrors says it protects. Suggested fix: take only errSecNoTrustSettings (-25263) as none and make any other failure the build''s error; security error -25263 gives that status''s message in the user''s own language to compare with. Add a case with the call''s name and another message.'
+    by: cloud/20261223T191939Z
+    found_at:
+      buildwarden/buildwarden: 5216942972df9635704927e47da6ba60a6e92349
 marks:
   - step: design
     result: pass
