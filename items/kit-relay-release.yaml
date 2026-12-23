@@ -29,16 +29,24 @@ triggers:
     why: a build's upstream TLS trusts the host's CA certificates
     by: jeff
     raised_at: 2026-12-23T19:19:33Z
+    reviewed_at: 2026-12-23T19:19:36Z
   - kind: surface
     why: new downloads, errors, upstream-roots.pem and the meaning of system_ca_bundle
     by: jeff
     raised_at: 2026-12-23T19:19:33Z
+    reviewed_at: 2026-12-23T19:19:36Z
   - kind: seam
     why: pins relay-release-forms and changes what warden's claim sends
     by: jeff
     raised_at: 2026-12-23T19:19:33Z
+    reviewed_at: 2026-12-23T19:19:36Z
 marks:
   - step: design
     result: pass
     by: jeff
     when: 2026-12-23T19:19:33Z
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-23T19:19:36Z
+    note: Jeff approved the design on a card, 2026-12-23
