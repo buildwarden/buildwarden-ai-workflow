@@ -173,6 +173,11 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: 2dc0bf8c4c01b37396c9f38bf1e682799d02cd99
       buildwarden/buildwarden-specs: 7e9a9d3533e81af9b7c1c163785aa2e55d4a550d
+    closed: accepted
+    closed_at:
+      buildwarden/buildwarden-relay: 2dc0bf8c4c01b37396c9f38bf1e682799d02cd99
+      buildwarden/buildwarden-specs: 7e9a9d3533e81af9b7c1c163785aa2e55d4a550d
+    closed_by: jeff
 marks:
   - step: design
     result: pass
