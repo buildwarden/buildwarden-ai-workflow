@@ -23,6 +23,14 @@ findings:
     by: cloud/20261223T064128Z
     found_at:
       buildwarden/buildwarden-ai-workflow: 50a5efe16154adccec2618da807a17cd0f95b37e
+  - id: f2
+    class: note
+    rule: The note
+    where: buildwarden/buildwarden-ai-workflow:docs/program/componentization.md:427
+    text: 'Wave 5 gains ''beside it, M3''s follow-on items'', and Order''s closing paragraph says which M6 adoptions wait for which item. The brief names wave 3''s gate and M6, not wave 5''s row, and the note''s ''Decided without Jeff'' has no line for it, though it says that two passages go beyond the brief. The placement agrees with the items'' own ''after'' and with Jeff''s M6 decision. One effect to know: wave 5''s gate stays ''Go relay retired'', so no gate waits for relay-unikernel-removal or the archiving of the forks. The note should gain a line.'
+    by: cloud/20261223T064128Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 50a5efe16154adccec2618da807a17cd0f95b37e
 marks:
   - step: build
     result: pass
