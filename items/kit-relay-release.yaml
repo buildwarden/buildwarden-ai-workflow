@@ -106,6 +106,14 @@ findings:
     by: cloud/20261223T191939Z
     found_at:
       buildwarden/buildwarden: 5216942972df9635704927e47da6ba60a6e92349
+  - id: f9
+    class: note
+    rule: 'Review: duplication'
+    where: buildwarden/buildwarden:driver/hostroots/winroots.go:132
+    text: writeWhole here and in driver/relaysource/get.go are two copies of the same write-then-rename that this change adds; relaysource could use one shared helper.
+    by: cloud/20261223T191939Z
+    found_at:
+      buildwarden/buildwarden: 5216942972df9635704927e47da6ba60a6e92349
 marks:
   - step: design
     result: pass
