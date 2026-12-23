@@ -56,6 +56,14 @@ against 1.83 s.
   it differ by case alone, which a Mac's file system cannot hold.
 - `appliance build` no longer leaves a relay at `target/conformance/relay`; `conformance
   build` puts it there, as before.
+- CI's `images` job builds the pull request's head, not its merge with the trunk as the
+  other jobs do: the run's head commit then says what the artifact holds.
+- The design said that a Linux build of the same head gives the same manifest. It does not
+  always: the relay and the init hold the path of the builder's cargo directory, and a cross
+  build links with another linker. With CI's path, an x86_64 build here gave CI's sum. The
+  image is identified by its manifest's sha256, which `appliance check` prints in CI's log
+  and on the Mac; the design is corrected, and nothing of the build changed.
+- `appliance check` also refuses a manifest of another architecture or cut short.
 - buildwarden-specs: every specification moves to the harness version that has the new key,
   `conformance v0.3.0-dev.4`, so all of them need a development tag after it.
 

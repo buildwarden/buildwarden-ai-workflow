@@ -53,8 +53,9 @@ Refs: relay = buildwarden-relay@3b74434 (`origin/program/componentization`), pro
    The Mac takes the arm64 one of the run at the head it validates and boots it; it builds
    no image and needs no `unsquashfs`. `appliance check` first holds the files to the
    manifest beside them, so a truncated or mixed download is refused, and prints the
-   manifest's own sha256. The build is reproducible, so a Linux build of the same head
-   gives the same sum. Building on macOS stays possible, and optional.
+   manifest's own sha256, which CI's log of the run has too. Another machine's build of
+   the same head may give another sum: the two binaries hold the path of the builder's
+   cargo directory, and a cross build has another linker. Building on macOS stays possible, and optional.
    **The common image is every platform's default.** One that cannot boot it gets a variant,
    made of the same kernel, init and relay, with its own packaging or further modules,
    built on Linux too, under a name of its own (`target/appliance/<arch>-<platform>/`)
