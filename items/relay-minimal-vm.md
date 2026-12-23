@@ -18,3 +18,23 @@ against 1.83 s.
 - 2026-12-23: firewall rules that the init sends to the kernel itself are fine; a 2 s
   boot is fast enough.
 - 2026-12-23: it replaces the unikernel as the relay's ready-made image.
+
+## Decided without Jeff
+
+- The names of today's appliance stay (directory, commands, targets, output paths).
+- The init is a workspace member at `appliance/init`, outside `crates/`: it must read files
+  and start the relay, which relay code may not. It adds no crate to the lock file.
+- The legacy iptables backend goes, though m2-relay-appliance's q1 asked for both: the
+  brief's one init with no `unsafe` and no other program cannot carry it, and the pinned
+  kernel does not have it.
+- DHCP is a small client in the init, over an ordinary UDP socket. The lease is taken once
+  and not renewed, as today.
+- A DHCP lease with no netmask or no router stops the boot, where today's init guesses /24
+  or goes on with no route.
+- IPv6 goes off before the links come up, and forwarding on only after the firewall.
+- The relay in the image is not stripped again (0.27 MB more), so its checksum is the
+  released binary's.
+- The manifest is JSON, `manifest.json` beside the two files.
+- The Mac runs a new target on a frame link; the conformance harness needs no change.
+- `appliance build` also runs on macOS and takes `-arch`; two commands are new, `appliance
+  check` (boots, DHCP, refusals) and `appliance check-firewall` (the rules, as root).
