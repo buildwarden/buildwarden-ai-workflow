@@ -1,0 +1,10 @@
+item: kit-relay-release
+title: 'warden and the kit are ready for the Rust relay: a driver takes its relay from a release, and the claim carries the host''s CA certificates'
+kind: scoped
+priority: 5
+brief:
+  problem: No driver can switch to the Rust relay. The kit reads the relay_source, relay_shapes and relay_verify settings and resolves an entry, but nothing reads a release's manifest or fetches its files; and the Rust relay has no CA certificates of its own and refuses a claim that does not say which to trust, which warden's does not unless upstream_ca_certs is configured.
+work:
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/kit-relay-release
