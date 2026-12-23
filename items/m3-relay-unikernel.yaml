@@ -367,3 +367,7 @@ marks:
     by: host:macos-qemu/macbook.attended-20261223T022722Z
     when: 2026-12-23T04:17:34Z
     note: 'fresh unikernel build at kernel 4cc6e0b, then every suite on relay-unikernel-aarch64 under HVF, unprivileged: 142 pass, 0 fail, 9 n/a; no hang or late timer reported; GUEST-38''s 256 MiB case 5 s; the Mac was in maintenance sleep through the run, so wall clock is not a measure; gate and specs go test pass; network unchanged; evidence/m3-relay-unikernel/macos-qemu-94b0a925faf0.md'
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261223T042502Z
+    until: 2026-12-23T06:25:19Z
