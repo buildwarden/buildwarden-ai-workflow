@@ -164,6 +164,15 @@ findings:
       buildwarden/buildwarden-relay: b40c74c74df8e8318c6202d6df5195d41e874ef2
       buildwarden/buildwarden-specs: 735fdd6244f048290826aa66ba309bea3e7fbc74
     closed_by: cloud/20261223T201805Z
+  - id: f9
+    class: fix
+    rule: What goes to Jeff
+    where: buildwarden/buildwarden-specs:relay-guest-api/cases/helpers.go:237
+    text: 'The seam''s target key now does more than Jeff approved, and nobody asked him. q1''s answer and the design he passed say that kernel_interface leaves out GUEST-4 to GUEST-7, nothing more; 7e9a9d3 makes it also bring GUEST-2''s case and DNS over TCP, and the marked design (decision 8, the key''s entry, Tests) was edited to match (queue 9a3bfcb). The note lists it under ''Decided without Jeff'' as what ''the design''s text did not say'', but it changes files under a conformance path and a documented config key other than as the design gives it (points 1 and 2). Trigger: any target with kernel_interface = true, today relay-appliance-aarch64-frames, is now failed for a kernel interface port or DNS over TCP it does not serve, where the approved key reported n/a or did not ask. The code is right as far as I can tell: v1.md GUEST-2 and GUEST-12 say MUST of such a relay, no target without the key gains or loses a case, and the x86_64 image over a frame link with the key gives 65 passed, 0 failed, 5 n/a here. Fix: the question, not the code: ask Jeff whether the key also brings those cases (recommended: yes), or 7e9a9d3 and its pins are taken back and f7 is left to minimal-vm-vz; then record his answer in the note under ''Decided by Jeff''.'
+    by: cloud/20261223T215923Z
+    found_at:
+      buildwarden/buildwarden-relay: 2dc0bf8c4c01b37396c9f38bf1e682799d02cd99
+      buildwarden/buildwarden-specs: 7e9a9d3533e81af9b7c1c163785aa2e55d4a550d
 marks:
   - step: design
     result: pass
