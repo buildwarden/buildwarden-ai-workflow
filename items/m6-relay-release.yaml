@@ -149,3 +149,7 @@ marks:
     by: cloud/20261223T045835Z
     when: 2026-12-23T05:24:59Z
     note: delta pass at ed5b12e, tag path exercised in a throwaway clone; f3 note open
+leases:
+  - step: publish
+    by: cloud/20261223T045835Z
+    until: 2026-12-23T07:25:07Z
