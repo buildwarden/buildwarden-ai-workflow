@@ -24,3 +24,32 @@ the container driver, which is that driver's own M6 item's.
 - 2026-12-23: telling the relay only which roots to trust is enough. The list is saved
   with the build's logs, like the relay's log, and not in the ledger. Whether an HTTP
   record names the root its upstream used is a later item, `http-record-upstream-root`.
+
+## Decided without Jeff
+
+- Windows' list of disallowed certificates names 90 of its 96 entries by the MD5 of
+  their public key and 6 by their signature hash (its SDK header, `wincrypt.h`, says
+  both are used). The design named the signature hash alone; a root is held to both.
+- No certificate at hand is on that list, DigiNotar's included, so no test matches a
+  real one. A test on GitHub's Windows runner asks Windows for its own verdict on
+  every root that is sent instead.
+- A Windows mark the design does not list, a date from which a root is disallowed as a
+  CA (property 128), also keeps it out. No entry has one today.
+- The properties a Windows store holds for a certificate are held to the same rules as
+  the list's. A list that is there and cannot be parsed stops the build.
+- Linux: where `SSL_CERT_FILE` or `SSL_CERT_DIR` is set, only what they name is read,
+  and a path of theirs that cannot be read is an error.
+- macOS: "never trust" in the user's or the administrator's settings counts even
+  against trust in the other; trust limited to one host, program or key use is not
+  trust.
+- `cmd/collector` gets `-system-ca-bundle`, true by default.
+- A downloaded file that fails a check is removed from the cache, so that the next
+  build downloads it again.
+- A shape published as an image is refused when `relay_verify` asks for a check: the
+  manifest states no digest for it.
+- `relay-claim` stays pinned at v0.1.0 here, since the Go relay is not held to the
+  newer version's other cases. `relay-release-forms` is pinned at v0.1.0-dev.2; its
+  suite judges a release, so `make conformance` does not run it.
+- CI runs the tests that need the network and a real host as a step after `make test`
+  on Linux, macOS and Windows; what the Windows runner sends is claimed with in a job
+  on Linux, the published relay having no Windows binary.
