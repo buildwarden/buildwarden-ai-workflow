@@ -59,6 +59,14 @@ questions:
     answer: 'Yes: any config file warden reads, the repository''s own ./warden.toml included, as for every other setting (Jeff, on a card, 2026-12-23)'
     answered_at: 2026-12-23T20:43:41Z
     applied: design
+  - id: q2
+    text: 'When should warden refuse a bad entry in [vm] upstream_allow: only in runs that use the setting, or in every command as the config file loads? The approved design says every command, as [vm] dns does today. buildwarden''s standard UX-08 (MUST, docs/development/ux-cli-config.md) says a setting the run does not use is not checked, names [vm] dns and build_link as leftovers of the old way, and says nothing is added to that list. The branch now checks it in build, shell and doctor with a VM driver, before anything is created, which both answers need; the second adds the check at load, and the exception to UX-08.'
+    options:
+      - 'Only in runs that use it: build, shell and doctor with a VM driver, as UX-08 asks; a container build or warden clean ignores a bad entry (the design text is corrected)'
+      - In every command as the file loads, as the design says, with UX-08 amended to list it as a fourth exception
+    blocks: build
+    by: cloud/20261223T204340Z
+    asked_at: 2026-12-23T21:13:10Z
 marks:
   - step: design
     result: pass
