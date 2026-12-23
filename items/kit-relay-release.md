@@ -53,3 +53,19 @@ the container driver, which is that driver's own M6 item's.
 - CI runs the tests that need the network and a real host as a step after `make test`
   on Linux, macOS and Windows; what the Windows runner sends is claimed with in a job
   on Linux, the published relay having no Windows binary.
+- A certificate of the host's whose own extended key usages leave out TLS server
+  authentication, or whose own basic constraints say that it is not a CA, is not sent,
+  on every system: a relay takes any root it is given as able to sign for any site, which
+  the host would not. One that does not say is sent, as a version 1 root cannot.
+  `upstream-roots.pem` names each with its reason, and one listed in `upstream_ca_certs`
+  is sent as before.
+- A release's manifest in which an object has a member twice, or two that differ only in
+  letter case, is refused: two readers can each take another of the two.
+- macOS: trust settings that are there and cannot be read stop the build, and so do
+  settings that name no certificate, such as macOS's one for every root without its own.
+  Trust given only for TLS clients is not trust.
+- Windows: a limit on any copy of a root in the store counts for all of them.
+- Where Windows has no list of roots or no list of disallowed certificates, the roots are
+  sent, with one warning line on every build that names the list. This is q1's
+  recommended option, built until Jeff answers; `unchecked` in
+  `driver/hostroots/winroots.go` is the one place that decides it.
