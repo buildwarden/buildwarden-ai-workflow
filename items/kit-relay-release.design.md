@@ -46,7 +46,7 @@ Refs: kit = buildwarden@4c4d01d4 (`origin/program/componentization`), forms =
    - macOS: what `/usr/bin/security` gives: the system's roots, and the user's and
      administrator's own certificates where their trust settings allow them for TLS. A
      system root whose trust was removed is left out.
-   - Windows: OPEN, see below.
+   - Windows: decision 12.
 9. **The claim always carries `upstream_ca_certs`**: one entry for the host's, one for
    the configured, or `null` when there are none of either.
 10. **`upstream_system_ca: false` is still sent when `system_ca_bundle = false`**, for the
@@ -55,11 +55,36 @@ Refs: kit = buildwarden@4c4d01d4 (`origin/program/componentization`), forms =
     Marked `TRANSITIONAL(go-relay)`: it goes when the Go relay does.
 11. **`cmd/collector` does as warden does**, with the host's certificates by default.
 
-## OPEN: Windows
-
-Windows installs many of its trusted roots only when a program first meets them, so a
-relay given the store's contents may refuse a site the host would accept. Being measured
-on the Windows machine.
+12. **On Windows, what is sent is what Windows trusts for TLS without a condition.**
+    Windows installs many of its roots only when a program first meets them: the Windows
+    machine held 57, and its full list has 545. The certificates come from two places:
+    the user's `ROOT` store, which includes the machine's, and the full list, which
+    `certutil -generateSSTFromWU` writes without administrator rights.
+    Each is then held to Windows' own lists, read from the registry on every build
+    (`AuthRoot\AutoUpdate`: `EncodedCtl` and `DisallowedCertEncodedCtl`) and to the
+    `Disallowed` store. A certificate is left out when it is expired or disallowed, or
+    when its entry in the list:
+    - has usages (property 9) without server authentication;
+    - has a disallowed date (104), whatever usage (122) it names;
+    - has a not-before date (126) that covers server authentication: its usages (127)
+      name it, or there are none. A relay cannot be told "only what was issued before";
+    - has one of these with a value that cannot be read, an empty one included.
+    One from the full list with no entry is left out too. One from the store with no entry,
+    such as a company's own root, is sent, unless its usage property in the store leaves
+    out server authentication.
+    Of the 445 unexpired on that machine, at least 108 pass and 106 have a past
+    disallowed date.
+13. **A root Windows stops trusting is gone from the next build** after Windows updates
+    its list, since decision 12 is applied again each time. Only the certificates
+    themselves are cached, in `<cache>/windows-roots/`, under the digest of `EncodedCtl`,
+    so `certutil` runs only when Microsoft's list has changed.
+14. **When Windows' own updating is turned off** (`DisableRootAutoUpdate`), or `certutil`
+    fails, the store alone is used, held to the same lists. A failure prints a line on
+    each such build; the policy is the host's choice and shows in `doctor` and
+    `--verbose`.
+15. **On Linux and macOS a withdrawn root goes when the system's update removes it** from
+    the bundle or the keychain. Conditions that Apple or a browser applies inside its own
+    verifier, such as a date, are not in either and are not seen.
 
 ## How it works
 
@@ -91,6 +116,8 @@ warden, every build and driver:
   relay cannot do that and keeps its own roots: warden warns on each such build.
 - A host with no CA certificates to read stops the build: install the system's CA
   certificates, or list some and set `system_ca_bundle = false`.
+- On Windows, when the full list cannot be read: a line that says only the installed
+  certificates are sent.
 - `warden doctor` and `--verbose` say how many of the host's certificates are sent, from
   where, and how many were left out.
 - `configuration.md` describes all of it.
@@ -101,12 +128,14 @@ warden, every build and driver:
 - A download is tried three times on a network error or a 5xx answer, from the same
   source. The proxy variables (`HTTPS_PROXY`, `NO_PROXY`) are honoured. A redirect is
   followed only to `https`.
+- Windows without the full list uses its store (decision 14).
 - The claim is made a second time only for the refusal in decision 10.
 
 ## Security
 
 A build's HTTPS now trusts what its host trusts, a company proxy's CA included; before,
-only the relay image's roots. An operator narrows it with `system_ca_bundle = false`. A
+only the relay image's roots. Roots the host has withdrawn or limited to other uses are
+not sent (decisions 8, 12 to 15). An operator narrows it with `system_ca_bundle = false`. A
 repository's own `warden.toml` could already add CA certificates; it gains nothing. No
 release, digest or key is built in as trusted. A manifest's file names cannot leave its
 base location (FORM-4).
@@ -120,5 +149,8 @@ base location (FORM-4).
 - CI, on Linux and macOS: claim that relay in host mode with the host's certificates; an
   HTTPS request through it to a server whose CA is the host's succeeds, and to an unknown
   CA fails; with none configured, HTTPS is refused and HTTP works.
+- Unit, on Windows: each rule of decision 12 against made-up list entries, a list that
+  changes between two builds, updating turned off, `certutil` failing. CI also times a
+  first `certutil` run on a clean machine, which is not measured yet.
 - CI: the certificates read on macOS and Windows are accepted in a claim.
 - No native host.
