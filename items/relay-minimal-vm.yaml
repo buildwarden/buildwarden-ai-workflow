@@ -196,7 +196,11 @@ marks:
     by: host:macos-qemu/macbook.attended-20261223T195600Z
     when: 2026-12-23T19:59:32Z
     note: 'CI''s appliance-aarch64 of run 51418844614, manifest sha256 2de3bd62f42a; appliance check ok under HVF; relay-appliance-aarch64-frames: bootstrap-config 7/0/0, collector-inputs 11/0/0, collector-outputs 8/0/0, relay-claim 48/0/7, relay-guest-api 64/0/6 (GUEST-2, 4-7, 46 n/a); unprivileged; evidence/relay-minimal-vm/macos-qemu-b74f39d95d09.md'
-leases:
   - step: validate/linux-kvm
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: b74f39d95d0952ce948f404ca2c371d715f3b819
+      buildwarden/buildwarden-specs: 735fdd6244f048290826aa66ba309bea3e7fbc74
     by: host:linux-kvm/linux-amd64-tester1.attended-20261223T195603Z
-    until: 2026-12-24T15:56:11Z
+    when: 2026-12-23T20:14:36Z
+    note: 'Both arches built; check-firewall ok; CI run 51418844614''s appliance-x86_64: appliance check ok 4 of 4, manifest sha256 4b9bf8edf9f5f8d8ecf129fe9f15caafac3f0492838723b464140c4c9657a961; conformance run -target relay-appliance-x86_64 on it: 7, 11, 8, 48+7 n/a, 64+6 n/a, 0 failed. Own build''s check: one run stopped on its own capture (9 of 10 DISCOVERs, idea appliance-check-capture-missed), three passed. evidence/relay-minimal-vm/linux-kvm-b74f39d95d09.md'
