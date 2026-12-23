@@ -100,6 +100,13 @@ Refs: kit = buildwarden@4c4d01d4 (`origin/program/componentization`), forms =
 16. **Only roots are filtered.** A claim cannot name a certificate to refuse, so an
     intermediate the host blocks while its root stays trusted, as Windows did with
     eMudhra's in October 2026, is not blocked in the relay.
+17. **Each build saves the roots it was given as `upstream-roots.pem` in its output**,
+    beside `driver.json` and `relay.log`, and not in the ledger (Jeff). warden writes it
+    just before the claim: the certificates exactly as sent, each after comment lines with
+    its subject, SHA-256 fingerprint, expiry and where it came from; then, as comments,
+    the host's certificates left out, each with the reason. With no roots it says that the
+    relay was given none. While the Go relay is in use, a comment says that such a relay
+    may also trust its own. It is written by warden for every driver, and is not signed.
 
 ## How it works
 
@@ -116,6 +123,7 @@ driver, at M6:
 
 warden, every build and driver:
   roots := configured + (system_ca_bundle ? host's : none)
+  write <output>/upstream-roots.pem
   claim{upstream_ca_certs: roots or null}
 ```
 
@@ -135,7 +143,8 @@ warden, every build and driver:
   certificates are sent.
 - `warden doctor` and `--verbose` say how many of the host's certificates are sent, from
   where, and how many were left out.
-- `configuration.md` describes all of it.
+- `upstream-roots.pem` in the output directory (decision 17).
+- `configuration.md` describes the settings and `output.md` the file.
 
 ## Defaults and fallbacks
 
@@ -169,5 +178,7 @@ base location (FORM-4).
   (sent), Entrust G2, VeriSign Universal and Symantec Enterprise Mobile (not sent); a list that
   changes between two builds, updating turned off, `certutil` failing. CI also times a
   first `certutil` run on a clean machine, which is not measured yet.
+- Unit: `upstream-roots.pem` holds exactly the claim's certificates, with none too, and
+  nothing of it is in the ledger.
 - CI: the certificates read on macOS and Windows are accepted in a claim.
 - No native host.

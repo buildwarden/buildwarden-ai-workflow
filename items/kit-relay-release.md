@@ -21,3 +21,6 @@ the container driver, which is that driver's own M6 item's.
   own build is allowed where the common one cannot serve.
 - 2026-12-23: a root its platform flags as no longer trusted or secure, distrusted
   included, counts as revoked and is not sent.
+- 2026-12-23: telling the relay only which roots to trust is enough. The list is saved
+  with the build's logs, like the relay's log, and not in the ledger. Whether an HTTP
+  record names the root its upstream used is a later item, `http-record-upstream-root`.
