@@ -15,11 +15,11 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | vz-relay-vm | 4 | queued | design (cloud, waits for minimal-vm-vz) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| kit-relay-release | 5 | working | build (cloud, leased to cloud/20261223T191939Z) |
+| kit-relay-release | 5 | needs-jeff |  |
 | m3-unikernel-firecracker-vz | 5 | held |  |
 | minimal-vm-firecracker-vz | 5 | queued | design (cloud, waits for relay-minimal-vm) |
 | minimal-vm-hyperv | 5 | queued | design (cloud, waits for relay-minimal-vm) |
-| relay-minimal-vm | 5 | working | validate/linux-kvm (host:linux-kvm); validate/macos-qemu (host:macos-qemu) |
+| relay-minimal-vm | 5 | working |  |
 | relay-unikernel-removal | 5 | queued | design (cloud, waits for relay-minimal-vm) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
@@ -93,7 +93,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
-- kit-relay-release: q1 (blocks review): f5: when Windows has no disallowed list or no EncodedCtl (for example with root updating turned off), what does a build do? Recommended: send the installed roots, with a warning on every build that they were not checked.
+- kit-relay-release: q2 (blocks all): review failed 3 times in a row; the last time: delta pass at 656cbcc: f10 to f13 hold; f14, a version 1 certificate with extensions. What changes before it is tried again?
 
 ## As Jeff chooses, 4: saved for scoping
 
