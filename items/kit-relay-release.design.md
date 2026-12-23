@@ -115,6 +115,22 @@ Refs: kit = buildwarden@4c4d01d4 (`origin/program/componentization`), forms =
     `upstream_ca_certs`. Any other value is refused. A list that is there and cannot be
     read stops the build whatever the setting. With `system_ca_bundle = false` it has
     nothing to decide.
+19. **A malformed CA certificate is looked for before a build** (Jeff, q2). The setting
+    `[relay] malformed_ca_certs` decides: `"refuse"`, the default, stops the build before
+    anything is created and names every such certificate, where it came from, what is
+    wrong with it, and the setting; `"skip"` leaves it out, with one line on every build
+    and the reason in `upstream-roots.pem`; `"allow"` sends it as it is. Any other value
+    is refused. It covers every certificate that would be sent, the host's and those of
+    `upstream_ca_certs`, since the relay refuses the whole claim for one of either.
+    - Malformed is what the relay cannot take though it may otherwise look like a root: a
+      certificate that does not parse, one whose parts leave bytes unaccounted for, a
+      version that does not fit its contents (version 1 with extensions, unique IDs), and
+      one over the relay's size limit. The kinds are those found by giving each to the
+      published relay.
+    - A host certificate that is left out for another reason (expired, distrusted, not a
+      CA) is left out as before and never stops a build.
+    - `"allow"` cannot send a certificate that warden cannot read at all, as its trust
+      cannot be checked: it is left out, with its reason.
 
 ## How it works
 
@@ -152,13 +168,14 @@ warden, every build and driver:
 - `warden doctor` and `--verbose` say how many of the host's certificates are sent, from
   where, and how many were left out.
 - `[relay] system_ca_unchecked = "warn" | "stop"` (decision 18).
+- `[relay] malformed_ca_certs = "refuse" | "skip" | "allow"` (decision 19).
 - `upstream-roots.pem` in the output directory (decision 17).
 - `configuration.md` describes the settings and `output.md` the file.
 
 ## Defaults and fallbacks
 
 - `system_ca_bundle` stays `true`; `relay_verify` stays `none`; `system_ca_unchecked` is
-  `"warn"`.
+  `"warn"`; `malformed_ca_certs` is `"refuse"`.
 - A download is tried three times on a network error or a 5xx answer, from the same
   source. The proxy variables (`HTTPS_PROXY`, `NO_PROXY`) are honoured. A redirect is
   followed only to `https`.
