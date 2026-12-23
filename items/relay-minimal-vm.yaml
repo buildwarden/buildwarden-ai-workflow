@@ -76,6 +76,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: 9150a58e37fa92da1b279a70dda73916744bc04b
       buildwarden/buildwarden-specs: 735fdd6244f048290826aa66ba309bea3e7fbc74
+  - id: f2
+    class: fix
+    rule: 'Review: completeness, a test that fails without it'
+    where: buildwarden/buildwarden-relay:appliance/init/src/boot.rs:98
+    text: 'Nothing holds "IPv6 goes off before a link is up", a line of the design''s Security section and of docs/running.md, and the firewall leans on it: table ip has no IPv6 rule. Trigger: remove the disable_ipv6 loop or move it below links.up, and no unit test, check-firewall probe or line that appliance check awaits differs. I built the init without the loop and booted it in the x86_64 image: it sets the firewall and starts the relay as before, and sent 16 IPv6 frames in 20 s over eth0 and eth1; the image as built sent 0. Fix: have appliance check record both NICs (qemu filter-dump, or a dgram netdev) and require no IPv6 frame. "ip_forward on only behind the firewall" has no test either: hold it too, or say in docs/invariants.md that review alone does.'
+    by: cloud/20261223T190822Z
+    found_at:
+      buildwarden/buildwarden-relay: 9150a58e37fa92da1b279a70dda73916744bc04b
+      buildwarden/buildwarden-specs: 735fdd6244f048290826aa66ba309bea3e7fbc74
 marks:
   - step: design
     result: pass
