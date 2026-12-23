@@ -26,6 +26,11 @@ so the steps took 10 to 33 min of wall clock against seconds of cargo's own
 times; the suite ran 02:57:59Z to 03:30:52Z (2 min 15 s at `9859c3d29325`).
 Its cases passed across those sleeps; the GUEST-38 timings ran awake.
 
+So I ran the whole suite again, awake, under `caffeinate -i -s`, at the same
+heads and build: 04:17:48Z to 04:20:03Z, **135 s, as at `9859c3d29325`**, with no
+sleep or dark wake in the pmset log in that window. 142 passed, 0 failed, 9
+not applicable; no hang, no time limit, no panic, no late timer.
+
 ```
 cd .scratch/buildwarden/buildwarden-relay/m3-relay-unikernel
 cargo xtask gate                                   # exit 0, "every step passed"
@@ -34,6 +39,7 @@ unikernel: hermit-loader at 47c70ab7c247dd72d38b3c9a2d3c4a1405be69ed
 unikernel: hermit-kernel at 4cc6e0b331111124aacd77ec896955fa882658e8
 cargo xtask conformance build                     # exit 0
 target/debug/xtask conformance run -target relay-unikernel-aarch64   # exit 0
+# (the sleeping run; the awake rerun under caffeinate -i -s gave the same counts in 135 s)
 bootstrap-config v0.2.0, conformance v0.3.0: 7 passed, 0 failed, 0 not applicable
 collector-inputs v0.2.0, conformance v0.3.0: 11 passed, 0 failed, 0 not applicable
 collector-outputs v0.2.0, conformance v0.3.0: 8 passed, 0 failed, 0 not applicable
