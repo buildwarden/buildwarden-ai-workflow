@@ -1,0 +1,3 @@
+item: specs-memnet-lost-wakeup
+title: 'buildwarden-specs'' in-memory frame pipe can hang its own tests: memnet''s frameEnd Read (and Write) checks closed before it takes the queue''s lock, so a Close in between wakes nobody and the call waits forever (CI on the program trunk at 64daf42, relay-guest-api/cases, 10 minute timeout; tests only, no released suite links memnet)'
+priority: 81
