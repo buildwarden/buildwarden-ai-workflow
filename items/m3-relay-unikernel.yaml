@@ -219,6 +219,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: 9859c3d293257b1a65f5bdaf5372061f3b6512fd
       buildwarden/buildwarden-specs: 6bffa3e02f691bb27ff908724f25a4cb5d9168de
+  - id: f10
+    class: note
+    rule: brief
+    where: buildwarden/buildwarden-relay:pins.toml:26
+    text: 'No automated test holds the kernel''s boot fix (6513e95): the suites and CI''s images job boot with quiet links, and the panic came once in about 1300 boots, so a later kernel without the commit would pass them. The review checked it by hand under TCG: with 300 ms put between drivers::init and executor::init and both NICs flooded, x86_64 panicked at network.rs:48 in 36 of 36 boots without the fix and in 0 of 36 with it, on qemu''s own slots and on a shared line; the pinned image booted 78 of 78. aarch64 did not panic with or without it (36 boots each): its first task starts with interrupts masked (SPSR 0x3e5) and unmasks them only at the reschedule after the network is up, so there the change alters nothing.'
+    by: cloud/20261223T015629Z
+    found_at:
+      buildwarden/buildwarden-relay: 94b0a925faf0cd79aeebb91b03c54252b15423e4
+      buildwarden/buildwarden-specs: 6bffa3e02f691bb27ff908724f25a4cb5d9168de
 marks:
   - step: design
     result: pass
