@@ -334,3 +334,7 @@ marks:
     by: cloud/20261223T015531Z
     when: 2026-12-23T01:55:56Z
     note: 'kernel 4cc6e0b: interrupts off until the network stack has its device; the panic reproduced 24 of 24 with the window widened, 0 of 24 with the fix; f8 fixed; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
+leases:
+  - step: review
+    by: cloud/20261223T015629Z
+    until: 2026-12-23T03:56:35Z
