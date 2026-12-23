@@ -14,6 +14,8 @@ native binaries and their manifest, tests those exact files and publishes them.
   custom driver may build its own; it is simply not necessary.
 - 2026-12-22: the brief as filed: no Windows binary, no images, no signing, no
   real-driver test before publishing; published by a tag, not by every merge.
+- 2026-12-22 (q1): the seven specification tags are pushed, at buildwarden-specs
+  `64daf42`: the pins move to them.
 - 2026-12-22: the design as written, in his final review: the version from the tag, the
   tested file is the published file, one publish job that runs no repository code, and
   the dry run on a pull request labelled `release`. The tag rulesets stay as they are.
@@ -38,5 +40,10 @@ native binaries and their manifest, tests those exact files and publishes them.
 - Tried, as the design asks: every suite passes in host mode on GitHub's `macos-15`
   runner with the README's `lo0` aliases and `pf` redirect, unprivileged. GitHub was short
   of those runners that day: five attempts got none within 15 minutes, the sixth passed.
-- When m3-relay-unikernel is merged in: `relay-release-forms` moves with the other pins,
-  and the unikernel's start line takes `relay_core::VERSION` too.
+- `INTERIM` is emptied, not deleted. Its comment in the relay asked for the list, its
+  allowance and their tests to go when the pins reach tags; Decision 6 keeps an interim
+  pin usable off a tag. Empty, it refuses every commit and `replace` line; a later item
+  lists its commit in one line. The tests give the check a list of their own.
+- The unikernel's start line gives `relay_core::VERSION` too, and `cargo xtask unikernel
+  build` refuses a malformed `RELAY_VERSION` as the native build does. CI and
+  qualification set none, so theirs says `dev`. No release carries the unikernel.
