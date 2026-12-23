@@ -20,3 +20,7 @@ conformance harness can launch neither.
   broadcast address, as its messages' broadcast flag asks. A server that replies unicast all
   the same gives no lease, where `udhcpc` took one. Try the DHCP server of vz's network
   before relying on `warden.net=dhcp` there.
+- From relay-minimal-vm (note on GUEST-2): on a target with `kernel_interface = true` the
+  harness skips GUEST-2's case and DNS over TCP, though both apply to a relay that serves its
+  kernel's interface. Make `onInterface` and `transports` read the key, since vz's target
+  sets it too. The case passes on the image over a frame link once it is asked.
