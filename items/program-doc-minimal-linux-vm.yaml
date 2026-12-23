@@ -14,6 +14,15 @@ triggers:
     why: the branch changes docs/program/componentization.md
     by: wf
     raised_at: 2026-12-23T06:39:48Z
+findings:
+  - id: f1
+    class: note
+    rule: brief
+    where: buildwarden/buildwarden-ai-workflow:docs/program/componentization.md:528
+    text: 'The risk ''Unproven in the Rust relay: UDP and DNS on the build link, and throughput on the frame path'' is now marked amended 2026-12-23, but only the Hermit clause was dropped. The M3 row this change writes says the unikernel was built with throughput measured, and linux-kvm''s evidence of 2026-12-23 (evidence/m3-relay-unikernel) has host mode and the unikernel measured; UDP and DNS were built at M2 and their suites pass. The staleness is the trunk''s, not this diff''s; the new date makes it read as current. Jeff may want the bullet closed, or narrowed to throughput under concurrent load (relay-throughput-tuning).'
+    by: cloud/20261223T064128Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: 50a5efe16154adccec2618da807a17cd0f95b37e
 marks:
   - step: build
     result: pass
