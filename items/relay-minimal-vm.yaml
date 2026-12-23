@@ -66,6 +66,16 @@ questions:
     answer: 'Option 1, with the design, approved on a card on 2026-12-23: a target can say that its relay serves its own kernel''s interface, and the harness then leaves out GUEST-4 to GUEST-7. buildwarden-specs joins the item; its pull request merges first and a development tag from Jeff follows.'
     answered_at: 2026-12-23T17:37:21Z
     applied: design
+findings:
+  - id: f1
+    class: fix
+    rule: brief
+    where: buildwarden/buildwarden-relay:appliance/init/src/lease.rs:78
+    text: 'A DHCP server that takes over 2 s to make its OFFER never gives this init a lease, where the trunk''s does. attempt() draws a new transaction id for each 2 s try and drops every reply to an earlier one, so an OFFER that is always late is always refused; OFFER and ACK also share the one 2 s. Trigger, reproduced on the built x86_64 image: a server answering each DISCOVER after 2.5 s (one that probes the address first can) gives ten DISCOVERs with ten ids, no REQUEST, then "init: stopped: no DHCP lease on eth1". The pinned Alpine busybox udhcpc, with the flags of the trunk''s init (-q -t 10 -T 2 -A 3 -n) and the same server, keeps one id and is bound at 2.5 s. The brief has DHCP serve as the appliance does today. Fix: draw one id in take() for all tries, so that an OFFER to an earlier DISCOVER is taken, give the REQUEST a time of its own, and test it with a late OFFER.'
+    by: cloud/20261223T190822Z
+    found_at:
+      buildwarden/buildwarden-relay: 9150a58e37fa92da1b279a70dda73916744bc04b
+      buildwarden/buildwarden-specs: 735fdd6244f048290826aa66ba309bea3e7fbc74
 marks:
   - step: design
     result: pass
