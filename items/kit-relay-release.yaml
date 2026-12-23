@@ -218,6 +218,14 @@ findings:
     by: cloud/20261223T191939Z
     found_at:
       buildwarden/buildwarden: 656cbcc6ed300b465a05968df7a7cc35c75bb12c
+  - id: f15
+    class: note
+    rule: 'design: decision 8'
+    where: buildwarden/buildwarden:driver/hostroots/hostroots.go:236
+    text: 'The rule on critical extensions is Go''s list of what it handles, not the host''s, and leaves out some CAs that openssl takes: run here, one with a critical subjectAltName that holds only a directory name and one with a critical netscapeCertType are left out, and openssl verify accepts a leaf of each. A critical nameConstraints that also names a directory (permitted DNS and dirName) is left out too, with the reason "a critical extension that is not known here: 2.5.29.30", though the guide says that name constraints are sent and hold. Leaving it out is right to do: Go refuses such a root, and the Rust relay''s webpki refuses every chain under a directory name constraint. No widely used root is lost: none of the certificates in the 15 bundles on this machine, old Mozilla lists of up to 146 included, is left out by ownLimit. The reason could say "that warden does not fully read", and the note could say that openssl takes some of these.'
+    by: cloud/20261223T191939Z
+    found_at:
+      buildwarden/buildwarden: 656cbcc6ed300b465a05968df7a7cc35c75bb12c
 marks:
   - step: design
     result: pass
