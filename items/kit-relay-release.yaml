@@ -52,6 +52,7 @@ questions:
     asked_at: 2026-12-23T21:18:02Z
     answer: 'Continue with a warning on every build (Jeff''s tap, 2026-12-23), and then in his words: "Actually, for the distrusted roots, let''s make it something you can override via configuration for the driver". So: a setting, [relay] system_ca_unchecked, "warn" by default or "stop". It is warden''s and not a driver''s own key, since warden reads the roots for every driver.'
     answered_at: 2026-12-23T22:49:55Z
+    applied: da4626dbfbda21c897ca879d75ba3ae159c2fd0c
 findings:
   - id: f1
     class: fix
