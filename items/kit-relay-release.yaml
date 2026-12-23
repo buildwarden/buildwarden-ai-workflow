@@ -24,6 +24,7 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/kit-relay-release
+    pr: 201
 triggers:
   - kind: security
     why: a build's upstream TLS trusts the host's CA certificates
@@ -50,7 +51,10 @@ marks:
     by: jeff
     when: 2026-12-23T19:19:36Z
     note: Jeff approved the design on a card, 2026-12-23
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 5216942972df9635704927e47da6ba60a6e92349
     by: cloud/20261223T191939Z
-    until: 2026-12-23T23:09:09Z
+    when: 2026-12-23T21:10:17Z
+    note: 'PR 201 at 5216942: gates on three GOOS and CI green; live checks of the published relay on Linux and macOS, roots read on all three'
