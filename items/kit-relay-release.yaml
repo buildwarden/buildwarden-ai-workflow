@@ -110,6 +110,10 @@ findings:
     by: cloud/20261223T191939Z
     found_at:
       buildwarden/buildwarden: 5216942972df9635704927e47da6ba60a6e92349
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden: d07f424d92a4c8afb6c34020b3aa28408f6384e7
+    closed_by: cloud/20261223T191939Z
   - id: f6
     class: fix
     rule: 'design: decision 12, what is sent is what Windows trusts for TLS without a condition'
