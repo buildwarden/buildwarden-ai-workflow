@@ -21,14 +21,17 @@ work:
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
     branch: feat/relay-refuses-self-dial
+    pr: 23
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/relay-refuses-self-dial
+    pr: 18
     after:
       - buildwarden/buildwarden-specs
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/relay-refuses-self-dial
+    pr: 202
     after:
       - buildwarden/buildwarden-specs
 triggers:
@@ -81,12 +84,12 @@ marks:
     by: jeff
     when: 2026-12-23T20:44:19Z
     note: Jeff approved the design on a card, 2026-12-23
-leases:
   - step: build
-    by: cloud/20261223T204340Z
-    until: 2026-12-23T22:44:26Z
-    released: 2026-12-23T21:28:23Z
-    why: waiting on q2
-  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 6e2d085892834ad2931e7e73e3f571de1ddc3306
+      buildwarden/buildwarden-relay: fd0c6caf66367132b596281833b5680b72d54716
+      buildwarden/buildwarden-specs: f6b57ed9b23b64f7962cc503daddff9c95523f1a
     by: cloud/20261223T213238Z
-    until: 2026-12-23T23:32:52Z
+    when: 2026-12-23T21:33:19Z
+    note: 'specs f6b57ed, relay fd0c6ca, warden 6e2d085; q2 applied, no code change needed; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
