@@ -1,0 +1,15 @@
+item: relay-linux-only
+title: 'The relay is Linux only: no Mac binary, release job or Mac-only code'
+kind: scoped
+priority: 3
+after:
+  - relay-ci-no-mac
+  - relay-minimal-vm
+brief:
+  problem: Every relay release needs a GitHub Mac runner, and the relay carries Mac-only code, tests and documents, for a binary no driver will use now that vz goes straight to the minimal Linux VM.
+work:
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/relay-linux-only
+hosts:
+  - macos-qemu
