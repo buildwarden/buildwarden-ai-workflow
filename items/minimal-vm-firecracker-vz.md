@@ -13,3 +13,10 @@ conformance harness can launch neither.
 - 2026-12-23: the image is built once per architecture, on Linux, and tested on each
   platform. vz boots relay-minimal-vm's arm64 files as they are (its `vmlinuz` is the
   plain `Image` already); the Mac builds no image.
+
+## For the designer
+
+- From relay-minimal-vm's review (f4): the init's DHCP client hears only replies sent to the
+  broadcast address, as its messages' broadcast flag asks. A server that replies unicast all
+  the same gives no lease, where `udhcpc` took one. Try the DHCP server of vz's network
+  before relying on `warden.net=dhcp` there.
