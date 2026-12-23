@@ -37,7 +37,7 @@ suites, and compares the throughput of the relay's forms.
   unanswered dial gives its place back at CONNECT_TIME; takes legacy PCI
   lines as level-triggered; and applies aarch64's interrupt-map-mask. The
   harness's launcher then keeps qemu's own CPU and device slots for every
-  target. bw/v0.13.2 is at de2e4e5291d94b5956bb60d4bac7d5698ca801bb;
+  target. bw/v0.13.2 is at 4cc6e0b331111124aacd77ec896955fa882658e8;
   he tags it once the hosts have validated it. The head moved from 96285735,
   which q3's answer names: under KVM that one panicked in its first FPU
   switch.
@@ -58,6 +58,8 @@ suites, and compares the throughput of the relay's forms.
   and small requests from 67 to 686 a second (a local build, x86_64). The
   coordinator chose to put it in before the last native runs; Jeff may still
   leave it out, and it is in commits of its own.
+- The kernel boots with interrupts off until its network stack has a device. A
+  frame that came before panicked it, one boot in about 1300 on linux-kvm.
 - Harness fixes from the first native runs: on darwin a case's origins can bind
   where the last case's connections linger, and a stopped VM's connections
   end with it (`netstack.Stack.Drop`); a closed resolver has freed its port.
