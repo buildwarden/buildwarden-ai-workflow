@@ -31,6 +31,15 @@ work:
     branch: feat/relay-refuses-self-dial
     after:
       - buildwarden/buildwarden-specs
+questions:
+  - id: q1
+    text: 1. May the repository being built list private addresses for itself, in its own ./warden.toml? warden reads that file when nobody names one with --config or WARDEN_CONFIG, and it would then open the host's LAN to its own build. The same file can already pick the container driver, whose relay refuses nothing, and from M6 the relay itself (relay_source). Only the setting's section depends on the answer.
+    options:
+      - 'Yes, any config file warden reads, as for every other setting. Each build prints what is opened, and the guide keeps its advice to name the file. Cost: on a machine that names no file, a repository can open the LAN to its build.'
+      - 'No, only a file named with --config or WARDEN_CONFIG; in ./warden.toml the setting is an error. Cost: a rule for this one setting, which such a repository can get around by choosing the container driver or its own relay.'
+    blocks: design
+    by: cloud/20261223T203907Z
+    asked_at: 2026-12-23T20:42:17Z
 leases:
   - step: design
     by: cloud/20261223T203907Z
