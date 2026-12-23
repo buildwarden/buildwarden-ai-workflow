@@ -46,6 +46,7 @@ questions:
     asked_at: 2026-12-23T04:44:12Z
     answer: '(a), picked on a card on 2026-12-23: MMIO, as the brief says. Hermit is fixed for firecracker''s default devices: the kernel fork gets the MMIO changes and the KVM clock, the loader fork upstream''s fix; firecracker has an image of its own; Jeff makes the two tags (v0.13.2-bw.4, v0.5.7-bw.2) once linux-kvm has passed.'
     answered_at: 2026-12-23T04:46:26Z
+    applied: design
 leases:
   - step: design
     by: cloud/20261223T042557Z
