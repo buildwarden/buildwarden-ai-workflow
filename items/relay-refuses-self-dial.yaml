@@ -69,6 +69,7 @@ questions:
     asked_at: 2026-12-23T21:13:10Z
     answer: 'Only in runs that use it: build, shell and doctor with a VM driver, as UX-08 asks; the design text is corrected (Jeff, on a card, 2026-12-23)'
     answered_at: 2026-12-23T21:32:39Z
+    applied: 6e2d085892834ad2931e7e73e3f571de1ddc3306
 marks:
   - step: design
     result: pass
