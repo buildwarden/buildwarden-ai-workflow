@@ -96,4 +96,5 @@ suites, and compares the throughput of the relay's forms.
 ## Merge order
 
 1. buildwarden-specs (the harness's qemu launcher).
-2. buildwarden-relay, after its pins move to that change.
+2. buildwarden-relay, whose pins already name that change's head commit: merge
+   buildwarden-specs with a merge commit, so that the commit stays on the trunk.
