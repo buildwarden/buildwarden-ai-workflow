@@ -56,8 +56,16 @@ against 1.83 s.
   it differ by case alone, which a Mac's file system cannot hold.
 - `appliance build` no longer leaves a relay at `target/conformance/relay`; `conformance
   build` puts it there, as before.
-- CI's `images` job builds the pull request's head, not its merge with the trunk as the
-  other jobs do: the run's head commit then says what the artifact holds.
+- CI's artifact has a job of its own, `appliance`, which builds and checks the pull
+  request's head: the run's head commit then says what it holds. The `images` job tests the
+  merge with the trunk, as before. So each architecture's image is built twice in a run.
+- The init waits up to 80 s, not 20 s, for a DHCP server that offers and never leases; with
+  no server it still gives up after 20 s. A server slower than 2 s now gives its lease.
+- A DHCP server that ignores the broadcast flag and replies unicast is not heard, as
+  `udhcpc`'s packet socket would: taking such a reply needs that socket or a route that makes
+  every address the VM's own. docs/running.md says so.
+- The order of the init's network steps is held by a unit test on a record of them, since
+  nothing outside the VM sees it; `appliance check` captures both links and requires no IPv6.
 - The design said that a Linux build of the same head gives the same manifest. It does not
   always: the relay and the init hold the path of the builder's cargo directory, and a cross
   build links with another linker. With CI's path, an x86_64 build here gave CI's sum. The

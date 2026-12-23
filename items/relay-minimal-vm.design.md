@@ -34,6 +34,10 @@ Refs: relay = buildwarden-relay@3b74434 (`origin/program/componentization`), pro
    is the only one that does; firecracker and hyperv use `static`. The init asks from an
    ordinary UDP socket bound to `eth1` with the broadcast flag set, so `af_packet` leaves
    the image. The lease is not renewed: today's `udhcpc -q` exits after its first lease.
+   All its messages are one transaction, as `udhcpc`'s are, so a server slower than 2 s
+   is heard. The init waits 20 s in all with no server, and 80 s at most with one that
+   offers and never leases. A server that sends its replies unicast, against the
+   broadcast flag, is not heard: the kernel takes none for an address the link lacks.
 8. **On the Mac, a target says that its relay serves its kernel's interface** (q1). The harness reaches a VM there only over a frame link (`link =
    "frames"`), and then requires GUEST-4 to GUEST-7, which `relay-guest-api` states for a
    relay that reads the frames itself: it learns the build's MAC from the first frame
@@ -48,8 +52,8 @@ Refs: relay = buildwarden-relay@3b74434 (`origin/program/componentization`), pro
    with the suite; and leaving the Mac's suites to minimal-vm-firecracker-vz, which leaves
    arm64 without a full run here.
 9. **An image is built once per architecture, on Linux, and that same output is tested on
-   every platform** (Jeff, 2026-12-23). CI's `images` job uploads what it built and
-   checked as the artifact `appliance-<arch>`: `vmlinuz`, `initramfs`, `manifest.json`.
+   every platform** (Jeff, 2026-12-23). CI's `appliance` job builds the pull request's
+   head, checks it and uploads it as the artifact `appliance-<arch>`: `vmlinuz`, `initramfs`, `manifest.json`.
    The Mac takes the arm64 one of the run at the head it validates and boots it; it builds
    no image and needs no `unsquashfs`. `appliance check` first holds the files to the
    manifest beside them, so a truncated or mixed download is refused, and prints the
@@ -94,7 +98,8 @@ wait up to 10 s for eth0 and eth1
 IPv6 off (all, default)            before any link is up, so none of it is ever sent
 lo up; eth0 up, no address; eth1 up
 static: address and default route from the keys
-dhcp:   DISCOVER, REQUEST, up to 10 tries 2 s apart; address and route from the lease
+dhcp:   up to 10 DISCOVERs 2 s apart; of an OFFER, up to 3 REQUESTs 2 s apart, then
+        DISCOVERs again; one transaction; address and route from the lease
 set the firewall: one transaction, every message acknowledged
 ip_forward on                      only behind the firewall
 run /sbin/relay with WARDEN_CLAIM_TOKEN and no other environment; wait for it
@@ -216,7 +221,8 @@ reaches it.
 - **Unit** (the gate, `appliance/init`): the boot keys as a table, every refusal of
   `docs/running.md` and `warden.nat_prefix=+5`, which the prototype accepts and today's
   init refuses; DHCP replies that are truncated, of another transaction, a NAK, or without
-  mask or router; netlink framing and refusals.
+  mask or router; a server slower than a try, and one that refuses or falls silent; the
+  order of the network's steps (IPv6 off, links, lease, firewall, forwarding); netlink framing and refusals.
 - **Unit** (xtask): the pins' new form, `update` and `check-update` without packages, the
   load order, and the manifest against the initramfs read back: same files, sizes, sums.
 - **The gate's `musl` step** builds `relay-init` for both architectures too. New lint
@@ -229,10 +235,13 @@ reaches it.
   alone; the relay's own connections work.
 - **`cargo xtask appliance check`** (Linux and macOS, no root): boots the host
   architecture's image on qemu's user networking and requires: a DHCP lease and an answer
-  on the forwarded claim port; with no DHCP server, `stopped` and power-off; with no token,
+  on the forwarded claim port; with no DHCP server, `stopped` and power-off, and no IPv6
+  frame on either link in those 20 s; with no token,
   the same; a claim that makes the relay exit 1 gives `init: relay exited (1)` and
   power-off.
-- **CI**: the `images` job runs both checks beside the smoke set, on both architectures.
+- **CI**: the `images` job runs both checks beside the smoke set, on both architectures,
+  on a pull request's merge with the trunk as every other job; the `appliance` job builds
+  the head alone, for the artifact, and runs `appliance check`.
   `qualification.yml` is unchanged: every suite on each architecture's `ip` target.
 - **linux-kvm**: `appliance build` for both architectures and both checks; then the artifact
   `appliance-x86_64` of CI's run at the head in place of what it built, `appliance check`,
