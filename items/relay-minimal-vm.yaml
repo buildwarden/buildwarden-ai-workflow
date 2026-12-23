@@ -1,0 +1,13 @@
+item: relay-minimal-vm
+title: 'The appliance becomes a minimal Linux VM: Alpine''s kernel, one init program and the relay, for qemu on amd64 and arm64'
+kind: scoped
+priority: 5
+brief:
+  problem: The relay's appliance holds 544 files, a package manager and a shell among them, so it is hard to explain and check what a build's relay runs on. A prototype with 18 files on the same kernel passes every relay suite on linux-kvm at the appliance's speed.
+work:
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/relay-minimal-vm
+hosts:
+  - linux-kvm
+  - macos-qemu
