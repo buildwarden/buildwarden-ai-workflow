@@ -37,6 +37,8 @@ questions:
     blocks: design
     by: cloud/20261223T060118Z
     asked_at: 2026-12-23T06:37:42Z
+    answer: 'Option 1, with the design, approved on a card on 2026-12-23: a target can say that its relay serves its own kernel''s interface, and the harness then leaves out GUEST-4 to GUEST-7. buildwarden-specs joins the item; its pull request merges first and a development tag from Jeff follows.'
+    answered_at: 2026-12-23T17:37:21Z
 leases:
   - step: design
     by: cloud/20261223T060118Z
