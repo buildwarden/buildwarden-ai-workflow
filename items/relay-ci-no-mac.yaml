@@ -14,6 +14,15 @@ triggers:
     why: the branch changes .github/workflows/ci.yml
     by: wf
     raised_at: 2026-12-23T23:43:34Z
+findings:
+  - id: f1
+    class: note
+    rule: Review
+    where: buildwarden/buildwarden-relay:.github/workflows/ci.yml:74
+    text: 'Until relay-linux-only lands, no job compiles or tests the Mac-only code before a release: the test macos_runs_host_mode_alone (crates/relay-native/src/args.rs:419) and the unit tests'' macOS run go unrun, and a change that breaks the Mac build is first seen in release.yml, which still builds the Mac binary, checks its launch refusals and runs the conformance suites on it (a tag, or a pull request labelled release). This follows from the approved brief, so nothing is to change; the item''s note does not say it.'
+    by: cloud/20261223T233600Z
+    found_at:
+      buildwarden/buildwarden-relay: 4a32c1d8d992b86a79b0ee750b9fa99c2567a5a5
 marks:
   - step: build
     result: pass
