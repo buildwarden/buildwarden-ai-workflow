@@ -71,6 +71,8 @@ Refs: kit = buildwarden@4c4d01d4 (`origin/program/componentization`), forms =
       name it, or there are none. A relay cannot be told "only what was issued before";
     - has one of these that cannot be read: an empty value, or, in 122 or 127, a usage
       warden does not know.
+    So any root Windows disallows, distrusts or limits for TLS is treated as revoked
+    (Jeff, 2026-12-23), its earlier certificates included.
     A mark for other uses only (code signing, email, OCSP) changes nothing: DigiCert's, Go
     Daddy's and GlobalSign's main roots carry one and are sent. The rule holds for
     installed roots as for the others: two installed ones there are disallowed.
@@ -90,6 +92,9 @@ Refs: kit = buildwarden@4c4d01d4 (`origin/program/componentization`), forms =
 15. **On Linux and macOS a withdrawn root goes when the system's update removes it** from
     the bundle or the keychain. Conditions that Apple or a browser applies inside its own
     verifier, such as a date, are not in either and are not seen.
+16. **Only roots are filtered.** A claim cannot name a certificate to refuse, so an
+    intermediate the host blocks while its root stays trusted, as Windows did with
+    eMudhra's in October 2026, is not blocked in the relay.
 
 ## How it works
 

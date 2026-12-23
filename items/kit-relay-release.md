@@ -19,3 +19,5 @@ the container driver, which is that driver's own M6 item's.
   certificates the host trusts; `system_ca_bundle = false` turns that off.
 - 2026-12-23: a release's image is built once per architecture and shared; a platform's
   own build is allowed where the common one cannot serve.
+- 2026-12-23: a root its platform flags as no longer trusted or secure, distrusted
+  included, counts as revoked and is not sent.
