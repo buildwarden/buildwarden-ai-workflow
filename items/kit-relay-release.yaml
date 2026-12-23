@@ -186,6 +186,14 @@ findings:
     by: cloud/20261223T191939Z
     found_at:
       buildwarden/buildwarden: d07f424d92a4c8afb6c34020b3aa28408f6384e7
+  - id: f13
+    class: note
+    rule: What goes to Jeff
+    where: buildwarden/buildwarden:cmd/warden/config.go:65
+    text: Jeff asked for the setting "via configuration for the driver"; it is built as warden's [relay] key and not as a key of a driver's own table. The reason is sound (warden reads the roots for every driver) and is in q1, but the note, and so the PR description, gives the key as his decision without saying that its place was chosen for him. One line under "Decided without Jeff" would let him see it.
+    by: cloud/20261223T191939Z
+    found_at:
+      buildwarden/buildwarden: d07f424d92a4c8afb6c34020b3aa28408f6384e7
 marks:
   - step: design
     result: pass
