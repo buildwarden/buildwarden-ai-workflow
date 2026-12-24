@@ -19,7 +19,7 @@ reads the real home. `~/.local/bin/claude` did not exist before or after.
 
 ```
 (ai-workflow) make build: exit 0 in 0s
-wf-test: exit 0 in 56s
+(ai-workflow) make test: exit 0 in 56s
 (buildwarden) make build: exit 0 in 3s
 (buildwarden) ./dist/warden --help: exit 0 in 1s
 (buildwarden) make test: exit 0 in 54s
@@ -29,7 +29,7 @@ wf-test: exit 0 in 56s
 (driver-container) make test (GOFLAGS=-count=1): exit 0 in 56s
 wf buildwarden-ai-workflow-test (GOFLAGS=-count=1): exit 2 in 62s, cached 0
 bw buildwarden-test (GOFLAGS=-count=1): exit 2 in 61s, cached 0
-wf-test (GOFLAGS=-count=1): exit 0 in 62s, cached 0
+(ai-workflow) make test (GOFLAGS=-count=1): exit 0 in 62s, cached 0
 (buildwarden) make test (GOFLAGS=-count=1): exit 0 in 59s, cached 0
 ```
 
@@ -53,6 +53,6 @@ conformance: every suite passed against every target that ran: collector-disk
 
 A slip of mine, not of the change: my first attempt at the uncached reruns had
 a shell error and ran `make test` twice in the loop checkout itself, at
-origin/main `f61e0a2c7fac`, instead of the worktrees. Those failed in
+its main `b32952019ae9`, instead of the worktrees. Those failed in
 `TestTick` as the trunk does (the fail this item fixes), and left the checkout
 clean. The runs above were then made in the worktrees.
