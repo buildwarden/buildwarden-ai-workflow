@@ -110,6 +110,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: 9b4773e5ef1d5d4988c89b5d7709f8b4e4148368
       buildwarden/buildwarden-specs: b88188346b1aea78a88c4d3e046ace54e41efe36
+  - id: f6
+    class: fix
+    rule: design, Errors (the VM powers off); LINUXVM-22, LINUXVM-23
+    where: buildwarden/buildwarden-relay:docs/running.md:209
+    text: 'The image as merged no longer fits the document the release names for it. relay-shape-linux-vm/v1.md says the image MUST power the machine off when a boot stops (LINUXVM-22) and when the relay exits (LINUXVM-23), that a relay that has exited is never claimable again, that every word without warden. is the launcher''s choice and none is required, and that the launcher sees a machine that ended by itself. Since relay PR 23 the init resets a machine whose kernel reports no power-off, and docs/running.md asks that launcher for reboot=k and to end the VM on a reset. The document asks neither, nor does it ask for a machine with a power-off. running.md:209 and the release notes send a launcher to that document for how to boot the image, and running.md calls itself only how this image does it. Trigger, reproduced on x86_64 at acf2b69 with an image built from that head: qemu q35 with the devices, static words and token the document asks for, plus acpi=off as the launcher''s own word, and no -no-reboot (the document does not ask for it). A claim got 500, the relay exited 1, the VM reset, booted again and answered a second claim with the same token; a boot without a token loops. Second departure, from PR 22: LINUXVM-22 forbids starting the relay when any step before it fails, yet a static boot whose upstream link has no carrier prints ''init: nat-if=eth1 not announced: ...'' and starts the relay (also reproduced). Jeff approved both behaviours in PRs 22 and 23, but not their conflict with this document. Fix: the question to Jeff, since the document is a seam. Options: (1) amend v1.md: a power-off where the kernel has one, else a reset; the launcher of a machine with none gives reboot=k and ends the VM on a reset; the announcement is not a step that stops a boot; then a new tag and pin; (2) amend v1.md so a launcher MUST give a machine with a power-off (ACPI S5, or PSCI 0.2 or later), which leaves Firecracker to its own item, with the same words on the announcement; (3) release v0.1.0-dev.1 as it is, with the two differences stated in running.md and the release notes, and the document amended later.'
+    by: cloud/20261224T212501Z
+    found_at:
+      buildwarden/buildwarden-relay: acf2b6998dd479e48c22f43239cf5d8ca255ea27
+      buildwarden/buildwarden-specs: b88188346b1aea78a88c4d3e046ace54e41efe36
 marks:
   - step: design
     result: pass
