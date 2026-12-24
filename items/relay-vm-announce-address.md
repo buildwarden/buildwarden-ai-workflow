@@ -13,6 +13,10 @@ kernel sends for the gateway carries the address. It says
 check` boots a static address on a silent qemu link and requires that ARP
 request; the stock image fails it.
 
+## Decided by Jeff
+
+- Design review, 2026-12-24: "All approved" (security trigger).
+
 ## Decided without Jeff
 
 - The brief asks for the frame once the address, the route and the link are

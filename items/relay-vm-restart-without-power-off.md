@@ -11,6 +11,10 @@ offers the claim a second time. docs/running.md says what ends the VM on
 each, and that a launcher of a machine with no power-off passes `reboot=k`
 and ends the VM on a reset.
 
+## Decided by Jeff
+
+- Design review, 2026-12-24: approved on the condition that f1 (a /dev/kmsg reader starting past the first records can reset a machine that powers off) is fixed before merge.
+
 ## Decided without Jeff
 
 - How the init tells the two apart: the kernel exposes whether it can power

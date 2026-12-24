@@ -7,6 +7,7 @@ conformance harness cannot launch it.
 
 ## Decided by Jeff
 
+- Design review, 2026-12-24: "All approved" (seam, security, surface). It waits for relay-vm-restart-without-power-off (relay PR 23), recorded in `after`.
 - 2026-12-23: the brief as written in "Brief: a minimal Linux VM for the relay" (https://claude.ai/artifact/PH4JpaSxPj3YGHMawX8zKv), approved on a card.
 - 2026-12-23: this takes the place of m3-unikernel-firecracker-vz (dropped; evidence/minimal-vm-firecracker-vz/), whose launcher
   design carries over.

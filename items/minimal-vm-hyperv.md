@@ -6,6 +6,7 @@ Hyper-V boots only from UEFI, so it needs the same files in another format.
 
 ## Decided by Jeff
 
+- Design review, 2026-12-24: "All approved" (security, surface).
 - 2026-12-23: the brief as written in "Brief: a minimal Linux VM for the relay" (https://claude.ai/artifact/PH4JpaSxPj3YGHMawX8zKv), approved on a card.
 - 2026-12-23: the hyperv driver goes straight to the released image at M6.
 - 2026-12-23: the common image is the default everywhere; a build of its own is for a

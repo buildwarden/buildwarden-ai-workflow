@@ -4,6 +4,7 @@ kind: scoped
 priority: 5
 after:
   - relay-minimal-vm
+  - relay-vm-restart-without-power-off
 brief:
   problem: The minimal Linux VM is to run on firecracker as well as qemu, and the conformance harness cannot launch it, so nothing shows that the image boots or passes the suites there.
   use_cases:
