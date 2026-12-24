@@ -78,6 +78,11 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: c891feb97f36a46edec0cf08ec0c5fc437fcd012
       buildwarden/buildwarden-specs: 08dd50ccb867afbc8db29d8f5ba7d77eb9a0b8f3
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden-relay: 9b4773e5ef1d5d4988c89b5d7709f8b4e4148368
+      buildwarden/buildwarden-specs: b88188346b1aea78a88c4d3e046ace54e41efe36
+    closed_by: cloud/20261224T185118Z
   - id: f3
     class: note
     rule: design, Decision 9
