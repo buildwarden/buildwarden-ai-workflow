@@ -314,3 +314,7 @@ marks:
     by: host:macos-any/macbook.attended-20261224T014405Z
     when: 2026-12-24T01:46:05Z
     note: 'darwin/arm64, unprivileged, uncached, each on its first run: make build 3s, warden --help 0s, make test 59s, conformance collector-disk 6s, the live tests through native-run 18s (all six TestLive pass); specs PR 23 merged at its head 2f79d8a8; evidence/relay-refuses-self-dial/macos-any-18f9d9a54a73.md'
+leases:
+  - step: build
+    by: cloud/20261224T021641Z
+    until: 2026-12-24T04:17:07Z
