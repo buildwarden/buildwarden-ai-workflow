@@ -296,3 +296,7 @@ marks:
     by: cloud/20261224T013336Z
     when: 2026-12-24T01:35:36Z
     note: 'f6 to f8 fixed; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261224T013649Z
+    until: 2026-12-24T03:36:59Z
