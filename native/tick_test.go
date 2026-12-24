@@ -407,7 +407,12 @@ func tickCheckout(t *testing.T) (loop, tmp string) {
 	git(t, clone, "checkout", "-q", "-b", "feat/left")
 	writeFile(t, 0o644, "changed\n", clone, "f.txt")
 
-	writeFile(t, 0o755, fakeClaude, tmp, "bin", "claude")
+	// The script puts its own directories ahead of the caller's PATH, and one
+	// of them may hold a real claude (Homebrew's, on a Mac). So the fake is in
+	// the first of them, and a claude that must never run is in a later one.
+	writeFile(t, 0o755, fakeClaude, tmp, ".local", "bin", "claude")
+	writeFile(t, 0o755, "#!/bin/sh\necho 'not the fake claude' >&2\nexit 1\n",
+		tmp, ".cargo", "bin", "claude")
 	return loop, tmp
 }
 
@@ -453,7 +458,7 @@ func TestTick(t *testing.T) {
 				"BW_MIN_FREE_GB=0", "WF_LOG=" + wfLog, "CLAUDE_LOG=" + claudeLog,
 				// The run reads no keychain: on macOS the real one has no item.
 				"ANTHROPIC_API_KEY=" + testKey,
-				"PATH=" + filepath.Join(tmp, "bin") + string(os.PathListSeparator) + os.Getenv("PATH"),
+				"PATH=" + filepath.Join(tmp, ".local", "bin") + string(os.PathListSeparator) + os.Getenv("PATH"),
 			}, c.env...)...)
 			out, code := runCode(t, cmd)
 			logs, _ := filepath.Glob(filepath.Join(tmp, "state", "logs", "*.log"))
@@ -541,7 +546,7 @@ func TestTickRefusal(t *testing.T) {
 		"BW_MIN_FREE_GB=0", "WF_LOG="+filepath.Join(tmp, "wf.log"), "WF_GATE=0",
 		"ANTHROPIC_API_KEY="+testKey,
 		"CLAUDE_LOG="+filepath.Join(tmp, "claude.log"),
-		"PATH="+filepath.Join(tmp, "bin")+string(os.PathListSeparator)+os.Getenv("PATH"))
+		"PATH="+filepath.Join(tmp, ".local", "bin")+string(os.PathListSeparator)+os.Getenv("PATH"))
 	out, code := runCode(t, cmd)
 	logs, _ := filepath.Glob(filepath.Join(tmp, "state", "logs", "*.log"))
 	if code != 1 || len(logs) != 1 {
@@ -606,7 +611,7 @@ func TestTickMerge(t *testing.T) {
 				cmd.Env = gitEnv("HOME="+tmp, "BW_STATE_DIR="+state, "WF_LOG="+wfLog,
 					"BUILD_LOG="+buildLog, "WF_MERGE="+c.merge, "WF_WAITS="+c.waits, "WF_GATE=0",
 					"CLAUDE_LOG="+filepath.Join(tmp, "claude.log"),
-					"PATH="+filepath.Join(tmp, "bin")+string(os.PathListSeparator)+os.Getenv("PATH"))
+					"PATH="+filepath.Join(tmp, ".local", "bin")+string(os.PathListSeparator)+os.Getenv("PATH"))
 				out, code := runCode(t, cmd)
 				if code != 0 {
 					t.Fatalf("poll %d: exit %d: %s\n%s", n, code, out, logs()[len(before):])
@@ -726,7 +731,7 @@ func TestTickWaitsForAPoll(t *testing.T) {
 	cmd := exec.Command(bash, filepath.Join(loop, "native", "native-tick.sh"), "m")
 	cmd.Env = gitEnv("HOME="+tmp, "BW_STATE_DIR="+state, "BW_MIN_FREE_GB=0", "WF_LOG="+wfLog,
 		"WF_GATE=3", "ANTHROPIC_API_KEY="+testKey,
-		"PATH="+filepath.Join(tmp, "bin")+string(os.PathListSeparator)+os.Getenv("PATH"))
+		"PATH="+filepath.Join(tmp, ".local", "bin")+string(os.PathListSeparator)+os.Getenv("PATH"))
 	out, code := runCode(t, cmd)
 	logs, _ := filepath.Glob(filepath.Join(state, "logs", "*.log"))
 	var log []byte
