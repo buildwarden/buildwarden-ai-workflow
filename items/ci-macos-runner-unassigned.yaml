@@ -81,6 +81,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 99d78fe1cab8d5934371106dac4e4755b15a245c
       buildwarden/buildwarden-driver-container: 717287f49b53721bebf70daa41165d043581e43d
+  - id: f6
+    class: note
+    rule: TEST-02
+    where: buildwarden/buildwarden:docs/development/testing.md:54
+    text: In the tier 0 line, 'It runs on Linux and Windows' follows a sentence whose subject is main.yml's changes job, so 'It' reads as that job, which runs on ubuntu alone. 'The tier runs on Linux and Windows' would be clear.
+    by: cloud/20261224T002652Z
+    found_at:
+      buildwarden/buildwarden: c60bb31625032984e6cad8c999468cbccedaa0ee
+      buildwarden/buildwarden-driver-container: add4fe0ee7a052e9cdb1be27b5603a3a6d913a2f
 marks:
   - step: build
     result: pass
