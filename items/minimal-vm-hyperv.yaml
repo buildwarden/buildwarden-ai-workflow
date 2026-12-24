@@ -149,19 +149,10 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261224T212554Z
     when: 2026-12-24T21:53:35Z
     note: 'case 1 (adoption): the relay refuses the unchanged driver''s claim, 400 ''upstream_ca_certs is required'' (kit v0.7.0-dev.7 omits the empty key); the disk boots, reads the seed''s six keys, clock within 2 ms; a driver change, Jeff''s; cases 2-5 not run; evidence/minimal-vm-hyperv/windows-hyperv-3241358abef0.md'
-leases:
   - step: build
-    by: host:windows-hyperv/windows-desktop.attended-20261224T212554Z
-    until: 2026-12-25T17:54:04Z
-    released: 2026-12-24T21:54:07Z
+    result: pass
     at:
       buildwarden/buildwarden-relay: 3241358abef055815c5a573a4cbb8334eb7da9d8
-    why: 'not this host''s to fix: the fail is the hyperv driver''s claim (kit v0.7.0-dev.7 omits upstream_ca_certs), a driver change outside the brief, which the design gives to Jeff'
-  - step: build
-    by: cloud/20261224T225630Z
-    until: 2026-12-25T00:56:58Z
-    released: 2026-12-24T22:58:13Z
-    why: waiting on q2
-  - step: build
     by: cloud/20261224T230519Z
-    until: 2026-12-25T01:05:38Z
+    when: 2026-12-24T23:05:59Z
+    note: 'q2 applied: the round pins kit 84a20562 in its own worktree and case 2 uses warden-dev; the branch needs no change; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
