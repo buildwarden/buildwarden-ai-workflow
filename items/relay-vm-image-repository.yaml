@@ -1,0 +1,3 @@
+item: relay-vm-image-repository
+title: The relay VM images move to a repository of their own, so that a kernel update is released without a relay release
+priority: 88
