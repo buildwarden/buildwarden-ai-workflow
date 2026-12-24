@@ -17,6 +17,7 @@ toolchain_check: [go, version]
 native:
   prepare: {windows-hyperv: [[tools/relay-vm/hyperv/refresh-cache.sh]]}
   check: {qemu-any: [[qemu-system-aarch64, --version]]}
+  required: [qemu-any]
   unaffected:
     qemu-any: [driver/hyperv/, docs/]
   checks:
@@ -44,6 +45,7 @@ func TestParse(t *testing.T) {
 		!reflect.DeepEqual(p.ToolchainCheck, []string{"go", "version"}) ||
 		p.Native.Prepare["windows-hyperv"][0][0] != "tools/relay-vm/hyperv/refresh-cache.sh" ||
 		p.Native.Check["qemu-any"][0][1] != "--version" ||
+		!reflect.DeepEqual(p.Native.Required, []string{"qemu-any"}) ||
 		len(p.Native.Unaffected["qemu-any"]) != 2 || len(p.Triggers.Security) != 2 ||
 		!reflect.DeepEqual(p.Native.Checks["windows-hyperv"], []string{"tools/native/hyperv/"}) {
 		t.Errorf("parsed %+v", p)
@@ -179,5 +181,24 @@ func TestTriggered(t *testing.T) {
 	}
 	if got := p.Triggered([]string{"README.md"}); len(got) != 0 {
 		t.Errorf("nothing listed changed: %v", got)
+	}
+}
+
+// TestRequires: a required host is owed when a changed path can reach it, one
+// with no unaffected list by any change, and none when nothing changed.
+func TestRequires(t *testing.T) {
+	p := parse(t, `version: 1
+native:
+  required: [macos-any, linux-any]
+  unaffected: {macos-any: [docs/], qemu-any: []}
+`)
+	for _, c := range []struct{ changed, want []string }{
+		{[]string{"docs/a.md", "cmd/main.go"}, []string{"macos-any", "linux-any"}},
+		{[]string{"docs/a.md"}, []string{"linux-any"}},
+		{nil, nil},
+	} {
+		if got := p.Requires(c.changed); !reflect.DeepEqual(got, c.want) {
+			t.Errorf("%v requires %v, want %v", c.changed, got, c.want)
+		}
 	}
 }

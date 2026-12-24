@@ -338,6 +338,18 @@ func (m *marking) raise(kind, why, by string) {
 	m.e.say("raised the %s trigger (%s): Jeff's final design review is owed", kind, why)
 }
 
+// require adds the host to the item's unless the item names it already. It
+// stays on the item, as a trigger does: a later change that no longer
+// reaches the host leaves its mark standing, or its run owed.
+func (m *marking) require(host, repository string) {
+	if slices.Contains(m.it.Hosts, host) {
+		return
+	}
+	m.it.Hosts = append(m.it.Hosts, host)
+	m.e.say("added the host %s, which the profile of %s requires: %s is owed", host,
+		repository, item.ValidateStep(host))
+}
+
 // atHeads sets the mark's commits: each entry's branch head on the remote.
 // The entry's worktree must be at that commit with nothing uncommitted, so
 // that the mark is of what was built, run or read. An entry whose pull
@@ -381,7 +393,8 @@ func (m *marking) measure() (err error) {
 
 // build is the build step's row: findings fixed, answers applied, a pull
 // request for every entry, and the profile's gates passing in the worktree.
-// It raises a trigger for each kind whose paths the branch changes. A fix
+// It raises a trigger for each kind whose paths the branch changes, and adds
+// the hosts the profile requires for them to the item's. A fix
 // for a red trunk is measured before any of it: over its limit, the row is
 // not checked, since there is no pass to record.
 func (m *marking) build() error {
@@ -466,6 +479,9 @@ func (m *marking) gates(k item.Work) (failed []string, err error) {
 		if paths := triggered[kind]; len(paths) > 0 {
 			m.raise(kind, "the branch changes "+strings.Join(paths, ", "), "wf")
 		}
+	}
+	for _, host := range p.Requires(changed) {
+		m.require(host, k.Repository)
 	}
 	return failed, nil
 }

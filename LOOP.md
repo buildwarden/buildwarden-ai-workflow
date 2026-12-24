@@ -300,7 +300,10 @@ the mark says so. A builder's report that the gates pass is not a mark.
 ## Native validation
 
 `validate/<host>` is owed for exactly the hosts the item names, as soon as
-build passes, and again by "Items and steps". A native session on a machine
+build passes, and again by "Items and steps". `wf mark ITEM build pass` adds to
+them each host a repository's profile requires (`native.required`) that a path
+the branch changes can reach, so an item that did not name it does not merge
+without its pass. A native session on a machine
 that serves the host and has every repository of the item runs it, at the
 pushed head, in a clean worktree.
 
@@ -477,7 +480,7 @@ it, and its review applies the **process test**:
    interaction with Jeff that decided nothing, a repeated step, text? A change
    that only adds is a `note` finding saying so.
 
-Budgets, held by `make test`: this file 510 lines, each agent and skill file
+Budgets, held by `make test`: this file 513 lines, each agent and skill file
 160, `docs/` 160 (not `docs/history/` or `docs/program/`), `wf` 6,500
 lines of Go outside its tests. A limit is a brake, not a target: guidance is
 never cut to fit one, and new process raises it in the same change, which

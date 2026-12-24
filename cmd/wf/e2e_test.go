@@ -517,3 +517,59 @@ func TestNoChecksListed(t *testing.T) {
 		"mark", "nc", "validate/qemu-any", "pass", "-worker", mac, "-note", "case 2; evidence",
 		"-carries", "case 1")
 }
+
+// TestARequiredHost: an item that names no host owes the one its profile
+// requires once the branch changes a path that reaches it, and is not PR
+// ready without that host's pass. A documentation-only branch owes nothing.
+func TestARequiredHost(t *testing.T) {
+	f := newFixture(t)
+	clone := filepath.Join(f.root, "checkouts", "o", "r")
+	git(t, clone, "switch", "-q", "-c", "require", "origin/main")
+	text := read(t, clone, "loop-profile.yaml")
+	required := strings.Replace(text, "\nnative:\n", "\nnative:\n  required: [qemu-any]\n", 1)
+	if required == text {
+		t.Fatalf("the fixture's profile has no native key to extend:\n%s", text)
+	}
+	write(t, required, clone, "loop-profile.yaml")
+	git(t, clone, "commit", "-q", "-a", "-m", "require qemu-any")
+	git(t, clone, "push", "-q", "origin", "require:main")
+
+	build := func(name, path string) string {
+		f.file(name, "-title", "T", "-kind", "fix", "-problem", "P", "-repository", "o/r")
+		f.take(cloud1, name, "build")
+		f.push(name, "main", path)
+		f.github.open(name, "main")
+		return f.ok("mark", name, "build", "pass", "-worker", cloud1)
+	}
+	review := func(name string) {
+		f.take(cloud2, name, "review")
+		f.ok("mark", name, "review", "pass", "-worker", cloud2)
+	}
+
+	if out := build("prose", "docs/guide.md"); strings.Contains(out, "qemu-any") {
+		t.Fatalf("a documentation-only change owes the host:\n%s", out)
+	}
+	review("prose")
+	f.wantState("prose", "pr-ready")
+
+	if out := build("code", "cmd/main.go"); !strings.Contains(out, "added the host "+
+		"qemu-any, which the profile of o/r requires") {
+		t.Fatalf("wf mark build did not add the host:\n%s", out)
+	}
+	review("code")
+	if out := f.wantState("code", "needs-host"); !strings.Contains(out,
+		"validate/qemu-any does not pass: it has no mark") {
+		t.Fatalf("the item is not held for the host:\n%s", out)
+	}
+	f.take(mac, "code", "validate/qemu-any")
+	f.ok("mark", "code", "validate/qemu-any", "pass", "-worker", mac, "-note", "evidence")
+	f.wantState("code", "pr-ready")
+
+	// A second build mark does not list the host twice.
+	f.push("code", "main", "docs/guide.md")
+	f.take(cloud1, "code", "build")
+	f.ok("mark", "code", "build", "pass", "-worker", cloud1)
+	if it := f.item("code"); len(it.Hosts) != 1 {
+		t.Fatalf("the item's hosts are %v, want qemu-any once", it.Hosts)
+	}
+}

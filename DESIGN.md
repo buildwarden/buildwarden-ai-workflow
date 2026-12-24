@@ -38,7 +38,8 @@ work:                                 # one entry per repository
     branch: feat/relay-exit-code
     pr: 171
     after: [buildwarden/buildwarden-specs]   # that entry's PR merges first
-hosts: [windows-hyperv, qemu-any]     # validate/<host> is owed for exactly these
+hosts: [windows-hyperv, qemu-any]     # validate/<host> is owed for exactly these; build's mark adds
+                                      # those a profile requires
 triggers:                             # each requires Jeff's final design review; none: skipped
   - kind: seam                        # seam | security | surface | departure
     why: adds exit_code to the collector record
@@ -241,6 +242,7 @@ toolchain_check: [go, version]            # native install check
 native:
   prepare: {windows-hyperv: [[tools/relay-vm/hyperv/refresh-cache.sh]]}   # before a session
   check: {qemu-any: [[qemu-system-aarch64, --version]]}                   # at install
+  required: [qemu-any]        # hosts the build mark adds to an item whose changes reach them
   unaffected:                 # per host, the paths that cannot reach it
     qemu-any: [driver/hyperv/, docs/]
   checks:                     # per host, its validation program and that program's tests
@@ -299,8 +301,8 @@ program cuts (`LOOP.md`, "Program items"). He has not confirmed these, each one 
   `note` on every pass. The review fixes nothing, not even text. The note's parts.
 - The process test is a section of the `review` agent, applied when a diff touches the paths
   this repository's profile lists under `triggers.security` (its authority paths).
-- One `LOOP.md`. Budgets, held by `budget/`'s test, which logs the counts: `LOOP.md` 510 lines (480 until a
-  native session could build, which added its rules), this
+- One `LOOP.md`. Budgets, held by `budget/`'s test, which logs the counts: `LOOP.md` 513 lines (480 until a
+  native session could build, 510 until a profile could require a host), this
   file 360, `API.md` 240, each agent or skill file 160, `docs/` 160 in all (`docs/history/`, a record, and `docs/program/` are not counted), non-test Go 6,500
   (about 6,265; raised from 6,000 for a machine's merge, then from 6,250 by Jeff, as tools cost the development setup and not the application). A limit is a brake, not a target: guidance is not cut to fit one.
 - Chosen in the design where it was silent: the three item files side by side in `items/`;

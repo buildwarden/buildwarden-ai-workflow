@@ -20,7 +20,7 @@ const (
 // slash is a directory, every file under it summed but those of records. One
 // that does not exist yet is reported and passes.
 var texts = map[string]int{
-	"LOOP.md":   510,
+	"LOOP.md":   513,
 	"DESIGN.md": 360,
 	"API.md":    240,
 	"docs/":     160, // the scheduled tasks' prompts; records and docs/program aside

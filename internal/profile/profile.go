@@ -51,6 +51,9 @@ type Native struct {
 	// and at install.
 	Prepare map[string][][]string `yaml:"prepare"`
 	Check   map[string][][]string `yaml:"check"`
+	// Required are the hosts a change to this repository always owes a run
+	// of, when a changed path can reach them (Requires).
+	Required []string `yaml:"required"`
 	// Unaffected lists, for a host, the paths that cannot reach it. A host
 	// with no entry is reached by every change.
 	Unaffected map[string][]string `yaml:"unaffected"`
@@ -175,6 +178,18 @@ func (p *Profile) Reaches(host string, changed []string) (reached []string, mapp
 		}
 	}
 	return reached, mapped
+}
+
+// Requires returns the hosts of native.required that a changed path can
+// reach, in the profile's order.
+func (p *Profile) Requires(changed []string) []string {
+	var out []string
+	for _, host := range p.Native.Required {
+		if reached, _ := p.Reaches(host, changed); len(reached) > 0 {
+			out = append(out, host)
+		}
+	}
+	return out
 }
 
 // Outside returns the changed paths outside the host's native.checks: those

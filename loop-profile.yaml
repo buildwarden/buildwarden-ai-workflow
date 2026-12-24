@@ -7,6 +7,13 @@ fast_gate:
   - [make, test]
   - [make, lint]
 toolchain_check: [go, version]
+native:
+  # CI has no macOS job (AGENTS.md, "Working here").
+  required: [macos-any]
+  # Text and workflows: what a test reads of them it reads the same on Linux.
+  unaffected:
+    macos-any: [docs/, .claude/, .github/, LOOP.md, DESIGN.md, API.md, AGENTS.md,
+                CLAUDE.md, README.md]
 triggers:
   # The authority paths (LOOP.md, "Changing the loop"): everything that
   # states, runs or checks the loop. A branch that changes one raises the
