@@ -30,6 +30,17 @@ triggers:
     why: the branch changes .github/workflows/ci.yml, AGENTS.md, DESIGN.md, LOOP.md, budget/budget_test.go, cmd/wf/e2e_test.go, cmd/wf/mark.go, internal/profile/profile.go, internal/profile/profile_test.go, loop-profile.yaml
     by: wf
     raised_at: 2026-12-24T00:59:45Z
+findings:
+  - id: f1
+    class: fix
+    rule: Native validation
+    where: buildwarden/buildwarden-ai-workflow:cmd/wf/mark.go:344
+    text: 'The build mark adds a required host without checking that a machine can take it, and records a state that wf validate refuses. Until now only a scoping sitting or a hand edit of Jeff''s added hosts; wf new and wf scope refuse one no machine can take (sound), but wf mark saves without that check. Trigger: an item with entries in buildwarden/buildwarden and in a repository the macbook does not list in config.yaml (buildwarden-driver-hyperv, buildwarden-driver-firecracker or buildwarden-registry) whose branch reaches macos-any. Its wf mark build pass exits 0 and adds macos-any; from then on wf validate fails, so wf new and wf scope of every item, and every wf commit (notes, evidence, QUEUE.md), are refused, and validate/macos-any is owed but offered to no machine. Reproduced on the e2e fixture with a required host no machine serves: the mark passed, then wf validate and wf new of another idea exited 1. Suggested fix: in require, or before the mark is saved, apply the same machine check (State.placed) and refuse the build mark with its message, which already says what Jeff adds; with a test for it.'
+    by: cloud/20261224T002652Z
+    found_at:
+      buildwarden/buildwarden: fba93472426db6bb978a2a20b20736ac6d9267a4
+      buildwarden/buildwarden-ai-workflow: 5d607cd96886fffe3ab3bd9e2f40e6caed55b3e6
+      buildwarden/buildwarden-driver-container: f42eed5815cd1aa95e2ccb738556956db89f4629
 marks:
   - step: build
     result: pass
