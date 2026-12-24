@@ -17,11 +17,11 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | vz-relay-vm | 4 | queued | design (cloud, waits for minimal-vm-vz) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| kit-relay-release | 5 | working | build (cloud, leased to cloud/20261223T191939Z) |
+| kit-relay-release | 5 | working | build (cloud) |
 | m3-unikernel-firecracker-vz | 5 | held |  |
 | minimal-vm-firecracker-vz | 5 | queued | design (cloud, waits for relay-minimal-vm) |
 | minimal-vm-hyperv | 5 | queued | design (cloud, waits for relay-minimal-vm) |
-| relay-minimal-vm | 5 | working |  |
+| relay-minimal-vm | 5 | pr-ready | merge (machine:windows-desktop) |
 | relay-unikernel-removal | 5 | queued | design (cloud, waits for relay-minimal-vm) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
