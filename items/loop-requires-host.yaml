@@ -143,3 +143,7 @@ marks:
     by: cloud/20261224T002652Z
     when: 2026-12-24T01:34:44Z
     note: no fix finding on the delta; f3 noted, a redundant PATH entry in the tests
+leases:
+  - step: validate/macos-any
+    by: host:macos-any/macbook.attended-20261224T013509Z
+    until: 2026-12-24T21:35:20Z
