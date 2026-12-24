@@ -61,7 +61,10 @@ marks:
     by: cloud/20261224T200135Z
     when: 2026-12-24T20:39:53Z
     note: 'f1 fixed: log not starting at sequence 0 is refused'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 1e4f85452ca9c5bb5bad6e1e3594ed5bd9a62b7d
     by: cloud/20261224T204837Z
-    until: 2026-12-24T22:49:02Z
+    when: 2026-12-24T20:55:28Z
+    note: 'trunk merged in (PR 22); check.rs and invariants.md conflicts resolved keeping both; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
