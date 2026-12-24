@@ -10,19 +10,33 @@ work:
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
     branch: feat/loop-requires-host
+    pr: 35
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/loop-requires-host
+    pr: 204
     after:
       - buildwarden/buildwarden-ai-workflow
   - repository: buildwarden/buildwarden-driver-container
     trunk: program/componentization
     branch: feat/loop-requires-host
+    pr: 5
     after:
       - buildwarden/buildwarden-ai-workflow
 hosts:
   - macos-any
-leases:
+triggers:
+  - kind: security
+    why: the branch changes .github/workflows/ci.yml, AGENTS.md, DESIGN.md, LOOP.md, budget/budget_test.go, cmd/wf/e2e_test.go, cmd/wf/mark.go, internal/profile/profile.go, internal/profile/profile_test.go, loop-profile.yaml
+    by: wf
+    raised_at: 2026-12-24T00:59:45Z
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: fba93472426db6bb978a2a20b20736ac6d9267a4
+      buildwarden/buildwarden-ai-workflow: 5d607cd96886fffe3ab3bd9e2f40e6caed55b3e6
+      buildwarden/buildwarden-driver-container: f42eed5815cd1aa95e2ccb738556956db89f4629
     by: cloud/20261224T002652Z
-    until: 2026-12-24T02:52:00Z
+    when: 2026-12-24T00:59:45Z
+    note: 'native.required, the three profiles, and the loop''s macOS job removed; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
