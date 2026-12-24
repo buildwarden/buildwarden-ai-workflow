@@ -30,6 +30,7 @@ triggers:
     why: the branch changes .github/workflows/ci.yml, AGENTS.md, DESIGN.md, LOOP.md, budget/budget_test.go, cmd/wf/e2e_test.go, cmd/wf/mark.go, internal/profile/profile.go, internal/profile/profile_test.go, loop-profile.yaml
     by: wf
     raised_at: 2026-12-24T00:59:45Z
+    reviewed_at: 2026-12-24T01:06:03Z
 findings:
   - id: f1
     class: fix
@@ -70,3 +71,8 @@ marks:
     by: cloud/20261224T002652Z
     when: 2026-12-24T01:05:01Z
     note: 'f1: the build mark adds a required host no machine can take'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-24T01:06:03Z
+    note: Jeff passed the security review on a card, 2026-12-24T01:05:39Z, told of f1 and its fix
