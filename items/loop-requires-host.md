@@ -31,6 +31,9 @@ cancelled Mac jobs (42 of 126 since 2026-12-17) no longer stop work.
 - `LOOP.md`'s budget goes from 510 to 513 lines for the new rule.
 - buildwarden-ai-workflow's text files and workflows do not owe the run: what
   a test reads of them it reads the same on Linux.
+- The first Mac run failed in `TestTick`, on `main` too: the tick script found
+  Homebrew's `claude` before the test's fake. The test changed, not the script,
+  so the real scheduled ticks look for `claude` as before.
 
 ## Merge order
 
