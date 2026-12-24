@@ -8,7 +8,12 @@ work:
   - repository: buildwarden/buildwarden-driver-hyperv
     trunk: program/componentization
     branch: feat/hyperv-rounds-keep-service
-leases:
+    pr: 8
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: bed328c0f15b6164d72b9fd3a8b5ef03b09debe5
     by: cloud/20261224T185524Z
-    until: 2026-12-24T21:24:25Z
+    when: 2026-12-24T19:31:38Z
+    note: 'AGENTS.md: windows-hyperv rounds run unattended against the installed service; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
