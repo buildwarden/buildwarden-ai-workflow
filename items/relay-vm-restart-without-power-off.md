@@ -23,7 +23,8 @@ and ends the VM on a reset.
   kernel's own log, `/dev/kmsg`, once, right after the mounts: a power-off
   when it holds `ACPI: PM: (supports ... S5)` (x86_64) or `psci: PSCIv<n>.<m>
   detected in firmware.` (aarch64), a reset otherwise.
-- A log that does not read, or has lost its first records, stops the boot
+- A log that does not read, or has lost its first records (its first record
+  read is not sequence 0, or a read reports records lost), stops the boot
   with `init: stopped: reading the kernel's log, /dev/kmsg: ...` (a new reason
   under the documented `<what>: <error>` form) and powers off, rather than
   guessing. A boot that stops at a mount, before the log is read, powers off
