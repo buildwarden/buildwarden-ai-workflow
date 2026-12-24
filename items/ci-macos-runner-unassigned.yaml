@@ -161,3 +161,8 @@ leases:
   - step: publish
     by: cloud/20261224T002652Z
     until: 2026-12-24T02:47:29Z
+    released: 2026-12-24T00:47:38Z
+    at:
+      buildwarden/buildwarden: c60bb31625032984e6cad8c999468cbccedaa0ee
+      buildwarden/buildwarden-driver-container: add4fe0ee7a052e9cdb1be27b5603a3a6d913a2f
+    why: published
