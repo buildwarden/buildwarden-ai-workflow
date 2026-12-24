@@ -61,6 +61,8 @@ questions:
     blocks: build
     by: cloud/20261224T225630Z
     asked_at: 2026-12-24T22:57:52Z
+    answer: 'Local kit for this round only: the round pins the driver to kit trunk 84a20562 in its worktree only, uncommitted, for both disks; case 2 uses warden-dev. The real pin move waits for the driver''s M6 move.'
+    answered_at: 2026-12-24T23:04:02Z
 findings:
   - id: f1
     class: note
