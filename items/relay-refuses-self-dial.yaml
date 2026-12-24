@@ -206,3 +206,7 @@ marks:
     by: cloud/20261224T010521Z
     when: 2026-12-24T01:12:41Z
     note: 'relay trunk (#20, Linux only) merged in at 0d1161e; gate, and suites on host, vm and container pass; oci left to CI; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: build
+    by: cloud/20261224T012801Z
+    until: 2026-12-24T03:28:14Z
