@@ -115,16 +115,12 @@ marks:
     by: host:macos-any/macbook.attended-20261224T011157Z
     when: 2026-12-24T01:16:30Z
     note: 'ai-workflow make test fails: TestTick (worked, forced, claude failed, left a lease, a stale host) gets exit 1, because native-tick.sh''s PATH puts /opt/homebrew/bin ahead of the test''s fake claude, so Homebrew''s real claude runs with the test key (''Invalid API key''); the trunk f61e0a2c7fac fails the same way; every other command passed (buildwarden build/help/test/conformance, driver-container build/test, ai-workflow build); evidence/loop-requires-host/macos-any-8092a88acfa4.md'
-leases:
   - step: build
-    by: host:macos-any/macbook.attended-20261224T011157Z
-    until: 2026-12-24T21:17:04Z
-    released: 2026-12-24T01:17:11Z
+    result: pass
     at:
       buildwarden/buildwarden: fba93472426db6bb978a2a20b20736ac6d9267a4
-      buildwarden/buildwarden-ai-workflow: 8092a88acfa4ed840987e2279e721099a9969f03
+      buildwarden/buildwarden-ai-workflow: fa77056c6c375fe85da8a457569c36188c38ed15
       buildwarden/buildwarden-driver-container: f42eed5815cd1aa95e2ccb738556956db89f4629
-    why: 'the fail is in native-tick.sh''s PATH or TestTick, and the trunk fails the same way: a fix for the cloud''s build or its own item, as the coordinator decides; the Mac will revalidate'
-  - step: build
     by: cloud/20261224T002652Z
-    until: 2026-12-24T03:20:53Z
+    when: 2026-12-24T01:27:17Z
+    note: 'TestTick''s fake claude runs on a Mac that has a real one; test only; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
