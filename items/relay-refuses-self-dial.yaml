@@ -197,3 +197,7 @@ marks:
     by: cloud/20261224T005844Z
     when: 2026-12-24T01:05:06Z
     note: full pass at specs 2f79d8a, relay 0755afd, warden ac7abbc; f1-f4 fixed; f5 is a note
+leases:
+  - step: build
+    by: cloud/20261224T010521Z
+    until: 2026-12-24T03:05:35Z
