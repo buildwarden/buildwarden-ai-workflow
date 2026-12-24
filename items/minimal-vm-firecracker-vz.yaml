@@ -105,7 +105,11 @@ marks:
     by: cloud/20261224T210622Z
     when: 2026-12-24T21:46:22Z
     note: full pass; f1, f2 notes
-leases:
   - step: validate/linux-kvm
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 6fd92afe09c90d1cce5f52bda9b08208ddf75be2
+      buildwarden/buildwarden-specs: fca57036a8839f27870932dc41d8405b16f4a54c
     by: host:linux-kvm/linux-amd64-tester1.attended-20261224T214723Z
-    until: 2026-12-25T17:47:46Z
+    when: 2026-12-24T22:17:14Z
+    note: 'All six linux-kvm cases pass at relay 6fd92af / specs fca5703: firecracker v1.17.0, kernel = manifest vmlinuz (ee88f396...); every suite on the firecracker target 0 failed (7/11/8/50+8 n/a/68+5 n/a); build link eth0 first; bogus boot exits in 1.8 s as ''VM exited''; no token in 152 configs'' runs'' ps/log/console, configs 0600, nothing left; smoke 2+3 on qemu, firecracker and unikernel. Evidence: evidence/minimal-vm-firecracker-vz/linux-kvm-6fd92afe09c9.md'
