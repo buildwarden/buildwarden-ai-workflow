@@ -269,6 +269,14 @@ findings:
     by: cloud/20261223T191939Z
     found_at:
       buildwarden/buildwarden: 34b7c5d2d76da3643d787555420f266d5373d51e
+  - id: f19
+    class: note
+    rule: What goes to Jeff
+    where: buildwarden/buildwarden:docs/book/src/guide/configuration.md:457
+    text: 'An effect of Jeff''s default that the item''s note does not say outright: a host whose list still has the public root EC-ACC (negative serial number) can no longer build without a setting, though the root was only left out before and the relay would take it. Run at this head: of the 13 bundles on this machine one has it, the roots.pem of a gRPC package, and with SSL_CERT_FILE naming it the host certificates are BLOCKED; the other 12, this system''s own included, stop nothing. "allow" does not send it. The note names EC-ACC only as where Go is stricter. He should be told that such hosts stop.'
+    by: cloud/20261223T191939Z
+    found_at:
+      buildwarden/buildwarden: 34b7c5d2d76da3643d787555420f266d5373d51e
 marks:
   - step: design
     result: pass
