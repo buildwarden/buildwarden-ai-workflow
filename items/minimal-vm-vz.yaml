@@ -34,18 +34,22 @@ triggers:
     why: the shared conformance harness gains a launcher, "vz", and its target-file table, and the relay a target under conformance/; no specification text changes
     by: cloud/20261224T024424Z
     raised_at: 2026-12-24T02:46:53Z
+    reviewed_at: 2026-12-24T02:47:36Z
   - kind: surface
     why: new target-file keys, the target relay-appliance-aarch64-vz, the command cargo xtask appliance check-vz and its messages, and conformance build needs swiftc on a Mac
     by: cloud/20261224T024424Z
     raised_at: 2026-12-24T02:46:53Z
+    reviewed_at: 2026-12-24T02:47:36Z
   - kind: departure
     why: the brief's approach puts the upstream interface on VZ's NAT; the suites use a socket instead and the NAT has one check of its own, as Jeff chose in q1
     by: cloud/20261224T024424Z
     raised_at: 2026-12-24T02:46:53Z
+    reviewed_at: 2026-12-24T02:47:36Z
   - kind: security
     why: no boundary of the relay or the image changes, but the relay's profile lists xtask/ as a security path, so the build's mark would raise it anyway; raised now so Jeff reviews once
     by: cloud/20261224T024424Z
     raised_at: 2026-12-24T02:46:53Z
+    reviewed_at: 2026-12-24T02:47:36Z
 questions:
   - id: q1
     text: 'While the relay suites run on vz, may the relay VM''s upstream interface be a socket to the test harness instead of VZ''s NAT, with the NAT proven by a check of its own? Your brief puts that interface on the NAT, so this departs from its approach, though not from its use cases. What I found: the suites need DNS, web and TLS servers on ports 53, 80 and 443 of made-up public addresses. On the Mac''s qemu runs the harness already provides all of that itself, over sockets, with no root and nothing changed on the Mac. Behind the NAT those servers would have to be the Mac''s own: macOS lets no ordinary process listen on such ports at a chosen address, so root would have to add firewall redirects for the NAT''s network at each boot (today''s cover loopback only). Every claim would also need macOS''s Local Network permission, which the scheduled runs may lack, and without it no suite could run. The target''s boot settings, the launcher''s network half and the Mac''s test cases depend on the answer; the rest is written.'
@@ -65,3 +69,8 @@ marks:
     by: cloud/20261224T024424Z
     when: 2026-12-24T02:46:53Z
     note: design complete, q1 applied
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-24T02:47:36Z
+    note: Jeff approved the design on a card, 2026-12-23
