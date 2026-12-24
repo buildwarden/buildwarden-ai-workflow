@@ -39,12 +39,18 @@ triggers:
     why: the relay container's privileges, where the relay and its image come from, and the resolvers in its claim
     by: jeff
     raised_at: 2026-12-24T18:57:07Z
+    reviewed_at: 2026-12-24T19:02:19Z
   - kind: surface
     why: relay_source, relay_shapes and relay_verify honoured, relay_image = dev removed, new refusals and lines
     by: jeff
     raised_at: 2026-12-24T18:57:07Z
+    reviewed_at: 2026-12-24T19:02:19Z
 marks:
   - step: design
     result: pass
     by: jeff
     when: 2026-12-24T18:57:07Z
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-24T19:02:19Z
