@@ -252,7 +252,11 @@ marks:
     by: cloud/20261224T230019Z
     when: 2026-12-24T23:36:41Z
     note: 'delta from relay acf2b69 and specs b881883: f4, f6, f7 fixed; notes f8, f9'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 00186cd1e6b40001087cebd3d856d9e94692f97e
+      buildwarden/buildwarden-specs: bddd1eb5ddeefa22d7b50482f5b803cb29d5b8b0
     by: cloud/20261224T235126Z
-    until: 2026-12-25T01:51:38Z
+    when: 2026-12-24T23:52:30Z
+    note: 'trunk merged in: conformance/README.md, appliance.rs and pins.rs conflicted; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
