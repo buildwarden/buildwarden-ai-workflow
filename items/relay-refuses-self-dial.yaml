@@ -251,10 +251,16 @@ marks:
     by: cloud/20261224T012801Z
     when: 2026-12-24T01:29:55Z
     note: 'warden trunk (#201) merged in, four textual conflicts, both claim fields sent; f5 fixed; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+  - step: validate/macos-any
+    result: pass
+    at:
+      buildwarden/buildwarden: b2538dddc38f236d177c7fd8086bc05d35ed38bd
+      buildwarden/buildwarden-relay: 0d1161eb32c10f52ef223a1ab18154bc8528fd95
+      buildwarden/buildwarden-specs: 2f79d8a8c432ddf1049ef8a1a5d786fa6a0f0f08
+    by: host:macos-any/macbook.attended-20261224T013129Z
+    when: 2026-12-24T01:33:27Z
+    note: 'darwin/arm64, unprivileged, each on its first run: make build 4s, warden --help 0s, make test 56s, conformance collector-disk 5s, the live tests through native-run 18s (all six TestLive pass; 150 system roots, 1 expired left out); read-only on the keychains; evidence/relay-refuses-self-dial/macos-any-b2538dddc38f.md'
 leases:
   - step: review
     by: cloud/20261224T013040Z
     until: 2026-12-24T03:30:53Z
-  - step: validate/macos-any
-    by: host:macos-any/macbook.attended-20261224T013129Z
-    until: 2026-12-24T21:31:40Z
