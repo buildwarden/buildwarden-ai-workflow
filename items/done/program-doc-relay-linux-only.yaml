@@ -86,7 +86,10 @@ marks:
     by: cloud/20261223T233600Z
     when: 2026-12-23T23:59:17Z
     note: 'delta pass at 3a7ed35: f1 to f3 hold'
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: 3a7ed352da2b04ad0a3afe22670fc14349864243
     by: cloud/20261224T002400Z
-    until: 2026-12-24T03:02:23Z
+    when: 2026-12-24T01:02:26Z
+    note: merged as buildwarden/buildwarden-ai-workflow f61e0a2c7facde5f57d7b337c6b92a16a69a32ac
