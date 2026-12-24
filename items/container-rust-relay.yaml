@@ -195,6 +195,11 @@ leases:
   - step: validate/macos-finch
     by: host:macos-finch/macbook.attended-20261224T203222Z
     until: 2026-12-25T16:32:45Z
+    released: 2026-12-24T20:53:13Z
+    at:
+      buildwarden/buildwarden: b02d34eddc149510cc05122f2eeb93d811945d40
+      buildwarden/buildwarden-driver-container: 5df62a26901a4164dcc43bdeacbf82c15212c0af
+    why: Docker Hub rate-limits this Mac's anonymous pulls (429 Too Many Requests on alpine:3.20), so driver-conformance and build-link cannot run; every other case passes at 5df62a2, f3 fixed; evidence/container-rust-relay/macos-finch-5df62a26901a.md
   - step: validate/container-any
     by: host:container-any/windows-desktop.attended-20261224T203225Z
     until: 2026-12-25T16:32:54Z
