@@ -26,6 +26,8 @@ cancelled Mac jobs (42 of 126 since 2026-12-17) no longer stop work.
 - A host once added stays, though a later change no longer reaches it.
 - A fix for a red trunk owes the run too: it is an ordinary item from its build
   mark on.
+- The build mark is refused when no machine can take the required host for the
+  item's repositories, and names what `config.yaml` lacks.
 - `LOOP.md`'s budget goes from 510 to 513 lines for the new rule.
 - buildwarden-ai-workflow's text files and workflows do not owe the run: what
   a test reads of them it reads the same on Linux.
