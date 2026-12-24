@@ -57,6 +57,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 4857aa62a18a084c5b6a1cfab8ff7b7e6c42e183
       buildwarden/buildwarden-driver-container: 9b298ec925982b00e8d04e97c184b7a070b51aa7
+  - id: f2
+    class: note
+    rule: UX-01
+    where: buildwarden/buildwarden:docs/book/src/guide/configuration.md:255
+    text: '''No bundled driver reads them yet, the bundled copy of the container driver included: each will from the item that moves it to the new relay'' promises that the bundled copy will move. The brief says that copy keeps running the Go relay, and structure.md says it is frozen until it is removed. Say that the bundled container driver never reads them, and keep ''each will'' for the others.'
+    by: cloud/20261224T190217Z
+    found_at:
+      buildwarden/buildwarden: 4857aa62a18a084c5b6a1cfab8ff7b7e6c42e183
+      buildwarden/buildwarden-driver-container: 9b298ec925982b00e8d04e97c184b7a070b51aa7
 marks:
   - step: design
     result: pass
