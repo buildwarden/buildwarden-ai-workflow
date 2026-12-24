@@ -90,6 +90,15 @@ findings:
       buildwarden/buildwarden: b02d34eddc149510cc05122f2eeb93d811945d40
       buildwarden/buildwarden-driver-container: 5df62a26901a4164dcc43bdeacbf82c15212c0af
     closed_by: cloud/20261224T201928Z
+  - id: f4
+    class: note
+    rule: 'comments say what is true (review: checks)'
+    where: buildwarden/buildwarden-driver-container:internal/container/relay.go:238
+    text: 'isExecFailure''s comment says an OCI runtime failure of a network has no ''exec: "''. It can: finch (nerdctl) sets up its network in an OCI createRuntime hook, and a CNI plugin that lacks a helper says ''failed to locate iptables: exec: "iptables": executable file not found in $PATH'' inside ''OCI runtime create failed''. The code still classes it rightly, but only because that text is quoted twice (once by the hook''s log, once by nerdctl''s), giving ''exec: \\\"'', which neither pattern matches; checked here by quoting a composed message with Go''s %q, not seen on finch. Say that in the comment, and add the network case to TestRelayNotStartedExitOne, which has only a mount, so that a looser match later does not blame relay_image for a broken network.'
+    by: cloud/20261224T201928Z
+    found_at:
+      buildwarden/buildwarden: b02d34eddc149510cc05122f2eeb93d811945d40
+      buildwarden/buildwarden-driver-container: 5df62a26901a4164dcc43bdeacbf82c15212c0af
 marks:
   - step: design
     result: pass
