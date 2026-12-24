@@ -1,0 +1,3 @@
+item: firecracker-unpacked-kernel
+title: Give Firecracker an unpacked copy of the relay image's kernel (about 50 MB more), if skipping the unpacking at boot proves a large enough part of the relay's start to be worth it
+priority: 91
