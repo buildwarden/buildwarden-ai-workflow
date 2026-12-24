@@ -31,6 +31,10 @@ its run) or use a named container."
   `system_ca_bundle`, the relay that keeps its own trust roots.
 - Build: the relay's image is named by the whole SHA-256 (review, f1). The holder's and the
   sidecar's keep 16 digits: their content is the driver's own source, not a configured one.
+- finch exits 1, not 126 or 127, when an image's entry point cannot be run, so that failure
+  is read there from the OCI runtime's own words in its standard error.
+- The native cases remove only the relay's downloads and image before case 1, not warden's
+  whole cache, which also holds the VM drivers' prepared images.
 
 ## Tried (2026-12-24, linux amd64, a throwaway change to the driver)
 
