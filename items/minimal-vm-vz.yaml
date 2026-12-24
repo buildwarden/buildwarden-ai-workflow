@@ -29,6 +29,16 @@ work:
     branch: feat/minimal-vm-vz
 hosts:
   - macos-vz
+questions:
+  - id: q1
+    text: 'While the relay suites run on vz, may the relay VM''s upstream interface be a socket to the test harness instead of VZ''s NAT, with the NAT proven by a check of its own? Your brief puts that interface on the NAT, so this departs from its approach, though not from its use cases. What I found: the suites need DNS, web and TLS servers on ports 53, 80 and 443 of made-up public addresses. On the Mac''s qemu runs the harness already provides all of that itself, over sockets, with no root and nothing changed on the Mac. Behind the NAT those servers would have to be the Mac''s own: macOS lets no ordinary process listen on such ports at a chosen address, so root would have to add firewall redirects for the NAT''s network at each boot (today''s cover loopback only). Every claim would also need macOS''s Local Network permission, which the scheduled runs may lack, and without it no suite could run. The target''s boot settings, the launcher''s network half and the Mac''s test cases depend on the answer; the rest is written.'
+    options:
+      - 'Sockets for the suites, and one separate check on the NAT: the image boots, gets its lease by DHCP and answers on its claim port. It costs that the suites themselves do not cross the network the vz driver will use; vz-relay-vm''s real builds do.'
+      - The NAT for the suites, as the brief says. It costs firewall rules set up by root on the Mac at each boot, the Local Network permission for every run, and a second upstream network in the harness.
+      - 'Sockets for the suites and nothing on the NAT here: vz-relay-vm proves the NAT. It is the least work, but a lease or permission problem then shows only in the driver''s item.'
+    blocks: design
+    by: cloud/20261224T023632Z
+    asked_at: 2026-12-24T02:40:54Z
 leases:
   - step: design
     by: cloud/20261224T023632Z
