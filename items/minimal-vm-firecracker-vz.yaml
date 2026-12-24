@@ -40,6 +40,7 @@ questions:
     asked_at: 2026-12-24T11:13:10Z
     answer: '1: boot vmlinuz as it is, no unpacked kernel and no image change (Jeff, on a card, 2026-12-24). 2: not put to him, as it no longer needs an answer: minimal-vm-vz has merged, so its shared vm.go is on the trunk and there is nothing to wait for.'
     answered_at: 2026-12-24T19:10:20Z
+    applied: design
 leases:
   - step: design
     by: cloud/20261224T105722Z
