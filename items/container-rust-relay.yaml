@@ -1,0 +1,20 @@
+item: container-rust-relay
+title: The container driver runs the Rust relay, from the released binary or a named image
+kind: scoped
+priority: 4
+after:
+  - kit-relay-release
+brief:
+  problem: 'The container driver still runs the Go relay: the moving image ghcr.io/buildwarden/relay:latest, or one it builds from source during a build. It keeps the Go relay alive, and the relay a build gets depends on the day or the source tree.'
+work:
+  - repository: buildwarden/buildwarden-driver-container
+    trunk: program/componentization
+    branch: feat/container-rust-relay
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/container-rust-relay
+hosts:
+  - container-any
+  - linux-any
+  - macos-finch
+  - macos-any
