@@ -65,6 +65,16 @@ questions:
     answer: 'Sockets for the suites, and one separate check on the NAT: the image boots, gets its lease by DHCP and answers on its claim port (Jeff, on a card, 2026-12-23)'
     answered_at: 2026-12-24T02:42:36Z
     applied: design
+findings:
+  - id: f1
+    class: note
+    rule: 'Principles: explicit configuration'
+    where: buildwarden/buildwarden-specs:conformance/launch/vm.go:291
+    text: newConsole sets the table name to "qemu" and vmRelay.Start then overwrites it (vm.go:108-109). Every real start overwrites it, so only the unchanged qemu tests use the default; but a later caller that forgets the line would name qemu.ready in a vz error. Taking the table as a parameter would remove the hidden default.
+    by: cloud/20261224T032125Z
+    found_at:
+      buildwarden/buildwarden-relay: e73e64a7bc5fbc903d663cf3e4549060b1409d43
+      buildwarden/buildwarden-specs: e72daec54c30cf9863b7ce40d95541b187ff5512
 marks:
   - step: design
     result: pass
