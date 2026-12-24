@@ -54,6 +54,14 @@ findings:
     closed_at:
       buildwarden/buildwarden-driver-hyperv: 5c5cb11c578cad7ba549a93dd070c5df7668443b
     closed_by: cloud/20261224T185524Z
+  - id: f5
+    class: note
+    rule: brief
+    where: buildwarden/buildwarden-driver-hyperv:AGENTS.md:96
+    text: 'Formatting only: the f4 fix left line 96 unwrapped (about 120 columns, against the section''s ~75), so the sentence ''install, so no check below is given back with the trunk''s install: unattended, ...'' runs past its neighbours. Rewrap the paragraph; no meaning changes.'
+    by: cloud/20261224T185524Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 5c5cb11c578cad7ba549a93dd070c5df7668443b
 marks:
   - step: build
     result: pass
