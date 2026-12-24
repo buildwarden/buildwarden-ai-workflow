@@ -137,3 +137,7 @@ marks:
     by: host:macos-vz/macbook.attended-20261224T032222Z
     when: 2026-12-24T03:28:06Z
     note: CI's appliance-aarch64 of run 51496943485, sha256 c392959614e3; vzrun built from specs e72daec's source and signed with the virtualization entitlement; appliance check and check-vz ok (lease 192.168.64.55, 404 on the claim port); relay-appliance-aarch64-vz and -frames each 7/0/0, 11/0/0, 8/0/0, 50/0/8, 69/0/4 (GUEST-4 to 7 n/a); no VM left; session in the Claude app over Remote Control; evidence/minimal-vm-vz/macos-vz-e73e64a7bc5f.md
+leases:
+  - step: publish
+    by: cloud/20261224T105722Z
+    until: 2026-12-24T12:57:34Z
