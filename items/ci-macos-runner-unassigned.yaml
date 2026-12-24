@@ -30,6 +30,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 99d78fe1cab8d5934371106dac4e4755b15a245c
       buildwarden/buildwarden-driver-container: 717287f49b53721bebf70daa41165d043581e43d
+  - id: f2
+    class: fix
+    rule: brief
+    where: buildwarden/buildwarden:cmd/warden-io/jks_test.go:87
+    text: 'The test''s comment still says the keytool CI job runs this test on Linux, macOS and Windows; the job runs on ubuntu-latest alone. Trigger: the brief says to correct each comment that says CI covers macOS, and the branch corrects the same sentence in CONTRIBUTING.md but leaves this one, so the two now disagree. The trunk''s comment was already wrong. Fix: say Linux; change the comment only.'
+    by: cloud/20261224T002652Z
+    found_at:
+      buildwarden/buildwarden: 99d78fe1cab8d5934371106dac4e4755b15a245c
+      buildwarden/buildwarden-driver-container: 717287f49b53721bebf70daa41165d043581e43d
 marks:
   - step: build
     result: pass
