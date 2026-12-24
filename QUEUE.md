@@ -7,11 +7,10 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | Item | Priority | State | Owed |
 |---|---|---|---|
 | program-land | 2 | held |  |
-| relay-ci-no-mac | 2 | pr-ready | merge (machine:windows-desktop) |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| program-doc-relay-linux-only | 3 | working |  |
-| relay-linux-only | 3 | queued | design (cloud, waits for relay-ci-no-mac) |
+| program-doc-relay-linux-only | 3 | pr-ready | merge (jeff) |
+| relay-linux-only | 3 | queued | design (cloud, waits for relay-minimal-vm) |
 | minimal-vm-vz | 4 | queued | design (cloud, waits for relay-minimal-vm) |
 | relay-refuses-self-dial | 4 | working | build (cloud) |
 | relay-shape-linux-vm | 4 | queued | design (cloud, waits for relay-minimal-vm) |
@@ -22,7 +21,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | m3-unikernel-firecracker-vz | 5 | held |  |
 | minimal-vm-firecracker-vz | 5 | queued | design (cloud, waits for relay-minimal-vm) |
 | minimal-vm-hyperv | 5 | queued | design (cloud, waits for relay-minimal-vm) |
-| relay-minimal-vm | 5 | working | build (cloud) |
+| relay-minimal-vm | 5 | working |  |
 | relay-unikernel-removal | 5 | queued | design (cloud, waits for relay-minimal-vm) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
@@ -93,7 +92,11 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-doc-vz-relay-vm | 86 | idea |  |
 | relay-host-mode-removal | 87 | idea |  |
 
-48 items have merged (`items/done/`).
+49 items have merged (`items/done/`).
+
+## Needs Jeff, 1: only he can finish these
+
+- program-doc-relay-linux-only: merge: buildwarden/buildwarden-ai-workflow#34 into main
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -174,8 +177,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 ## Notes
 
-- the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
 - config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
+- the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-finch: the profile of buildwarden/buildwarden at main lists no native.checks.macos-finch, so a round after any change of the branch re-runs the whole suite
 - validate/macos-vz: the profile of buildwarden/buildwarden at main lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at main lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
