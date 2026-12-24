@@ -139,6 +139,14 @@ marks:
     by: cloud/20261224T230519Z
     when: 2026-12-24T23:17:13Z
     note: pins at released tags, content identical to fca5703; no open finding
+  - step: validate/linux-kvm
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: dd6526fe9b9788d6301ecb42a74982f69c618296
+      buildwarden/buildwarden-specs: fca57036a8839f27870932dc41d8405b16f4a54c
+    by: host:linux-kvm/linux-amd64-tester1.attended-20261224T231627Z
+    when: 2026-12-24T23:27:57Z
+    note: 'All six linux-kvm cases pass again at relay dd6526f (specs tags = 0edbbd8, PR 26''s merge, same tree as fca5703): firecracker v1.17.0, kernel = manifest vmlinuz; every suite 0 failed (7/11/8/50+8 n/a/68+5 n/a); eth0 build link first; bogus boot exits in 1.8 s as ''VM exited''; no token in ps/log/console, configs 0600, nothing left; smoke 2+3 on qemu, firecracker, unikernel. Evidence: evidence/minimal-vm-firecracker-vz/linux-kvm-dd6526fe9b97.md'
 leases:
   - step: publish
     by: cloud/20261224T221901Z-hold
@@ -156,6 +164,3 @@ leases:
       buildwarden/buildwarden-relay: dd6526fe9b9788d6301ecb42a74982f69c618296
       buildwarden/buildwarden-specs: fca57036a8839f27870932dc41d8405b16f4a54c
     why: 'the head moved: build and review are owed first'
-  - step: validate/linux-kvm
-    by: host:linux-kvm/linux-amd64-tester1.attended-20261224T231627Z
-    until: 2026-12-25T19:16:47Z
