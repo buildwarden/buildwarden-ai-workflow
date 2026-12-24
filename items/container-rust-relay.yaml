@@ -126,13 +126,18 @@ marks:
     by: cloud/20261224T190217Z
     when: 2026-12-24T19:52:25Z
     note: f1 and f2 fixed; f3 is macos-finch's to settle
+  - step: validate/macos-any
+    result: pass
+    at:
+      buildwarden/buildwarden: b02d34eddc149510cc05122f2eeb93d811945d40
+      buildwarden/buildwarden-driver-container: 95043412718435969286893e372e8ea5ac56d082
+    by: host:macos-any/macbook.attended-20261224T195351Z
+    when: 2026-12-24T19:57:01Z
+    note: 'darwin/arm64, unprivileged, uncached, each on its first run: driver make build 1s, make test 59s; buildwarden make build 4s, --help 0s, make test 59s, conformance collector-disk 8s, live tests 20s; evidence/container-rust-relay/macos-any-950434127184.md'
 leases:
   - step: validate/linux-any
     by: host:linux-any/linux-amd64-tester1.attended-20261224T195321Z
     until: 2026-12-25T15:53:30Z
-  - step: validate/macos-any
-    by: host:macos-any/macbook.attended-20261224T195351Z
-    until: 2026-12-25T15:54:00Z
   - step: validate/container-any
     by: host:container-any/windows-desktop.attended-20261224T195358Z
     until: 2026-12-25T15:54:22Z
