@@ -63,6 +63,8 @@ questions:
     blocks: build
     by: cloud/20261224T212501Z
     asked_at: 2026-12-24T21:36:45Z
+    answer: Option 1, only machines that can power off (Jeff, on a card, 2026-12-24).
+    answered_at: 2026-12-24T23:00:38Z
 findings:
   - id: f1
     class: fix
