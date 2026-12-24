@@ -9,18 +9,19 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| container-rust-relay | 4 | needs-jeff | design (jeff, leased to jeff) |
+| container-rust-relay | 4 | working | validate/container-any (host:container-any); validate/linux-any (host:linux-any); validate/macos-finch (host:macos-finch); validate/macos-any (host:macos-any); review (cloud, leased to cloud/20261224T190217Z) |
 | qemu-relay-vm | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
 | relay-shape-linux-vm | 4 | working | build (cloud, leased to cloud/20261224T185118Z) |
-| relay-shape-oci-image | 4 | queued | design (jeff, waits for relay-shape-linux-vm) |
+| relay-shape-oci-image | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
 | vz-relay-vm | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| minimal-vm-firecracker-vz | 5 | needs-jeff | design (cloud, waits for q1) |
-| minimal-vm-hyperv | 5 | needs-jeff | design (cloud, waits for q1) |
-| relay-unikernel-removal | 5 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
-| relay-vm-announce-address | 5 | queued | build (cloud) |
-| relay-vm-restart-without-power-off | 5 | queued | build (cloud) |
+| hyperv-rounds-keep-service | 5 | pr-ready | merge (machine:windows-desktop) |
+| minimal-vm-firecracker-vz | 5 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
+| minimal-vm-hyperv | 5 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
+| relay-simplify | 5 | queued | design (cloud, waits for relay-shape-linux-vm) |
+| relay-vm-announce-address | 5 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
+| relay-vm-restart-without-power-off | 5 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
 | runtime-former-values-removal | 8 | held |  |
@@ -78,19 +79,21 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-throughput-tuning | 83 | idea |  |
 | http-record-upstream-root | 84 | idea |  |
 | appliance-check-capture-missed | 85 | idea |  |
-| relay-host-mode-removal | 87 | idea |  |
 | relay-vm-image-repository | 88 | idea |  |
 | relay-vm-kernel-updates | 89 | idea |  |
+| containerfile-run-chain-failure-ignored | 90 | idea |  |
+| firecracker-unpacked-kernel | 91 | idea |  |
+| host-mode-specs-removal | 92 | idea |  |
+| program-doc-relay-simplify | 93 | idea |  |
 
 57 items have merged (`items/done/`).
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
-- container-rust-relay: design: a scoped item starts with its design; the brief has no use_cases, and only a sitting with Jeff writes the brief
-- relay-shape-oci-image: design: a scoped item starts with its design; the brief has no use_cases, and only a sitting with Jeff writes the brief
-- minimal-vm-firecracker-vz: q1 (blocks design): 1. May firecracker boot relay-minimal-vm's vmlinuz as it is, with no unpacked kernel? Your brief says the image build also gives the kernel unpacked, "as firecracker needs it", and use case 2 says only the kernel is unpacked. What I found: firecracker v1.17.0, the version this item pins and the oldest the firecracker driver takes, boots a bzImage on x86_64 (its CHANGELOG, #6037: "the kernel image format is detected automatically"). Alpine's vmlinuz-virt is a bzImage with the 64-bit entry, and has virtio over MMIO built in. Unpacked, it is a 50 MB ELF beside the 13 MB file. The image's part of the design, the target's kernel, the manifest and CI's artifact depend on the answer; the launcher, the pin and the tests are written. Not tried on KVM here: linux-kvm's first boot shows it either way. 2. May this item wait for minimal-vm-vz (after: minimal-vm-vz in its file, which is yours to edit)? Its launcher is built on the start, ready, log and stop that minimal-vm-vz moves into the harness's shared vm.go, which is still on minimal-vm-vz's unmerged branch; without the wait the build would copy that code or merge with it later. Design decision 11 is written that way, marked (asked).
-- minimal-vm-hyperv: q1 (blocks design): How should the conformance harness reach the relay VM on windows-hyperv? What I found: the harness reaches a VM today only over frame links, which are Unix datagram socket pairs that Windows does not have, or over ip links inside its Linux sandbox; on Windows it has only the external launcher, which never stops what it started. A Hyper-V NIC connects only to a virtual switch, so the harness can stand on the build side and the upstream side only through host adapters on two Internal switches, using the Windows host's own network stack: as the build environment at 10.100.0.2, and as the resolver and origin servers at the upstream adapter's address. On an ip link the cases dial only the relay's own address, so no host route is needed, and Windows lets any process bind ports 53, 80 and 443. But giving those adapters their addresses, and letting the Windows firewall pass the relay's connections to the harness, needs an elevated shell. As a member of Hyper-V Administrators the session can make, start and remove VMs without elevation. Written already: the image (a UKI on a fixed VHDX, x86_64), its relay seed (the driver's channel 2, unchanged), its build and its CI checks. Waiting on the answer: the buildwarden-specs entry, the relay's target, the windows-hyperv cases, the security note for the host, and the merge order.
-- relay-unikernel-removal: design-review: the final design review, for seam (conformance/targets loses its three relay-unikernel-*.toml files; no specification or suite changes), security (removes the unikernel boundary and relay-hermit's unsafe site; changes invariants.md, pins.toml, deny.toml, the gate, CI and lint tables), surface (removes cargo xtask unikernel build, check-pins --online, three unikernel targets, bench rows and a docs section; three conformance run lines change)
+- minimal-vm-firecracker-vz: design-review: the final design review, for seam (adds a firecracker launcher and [firecracker] target table to the specs conformance harness), security (harness runs firecracker as root without the jailer, persistent taps, claim token in a 0600 file), surface (new target keys, pins.toml table, conformance build output and refusals; -smoke on x86_64 needs /dev/kvm)
+- minimal-vm-hyperv: design-review: the final design review, for security (init reads a host-written seed CD before any link and loads hv_utils; new pinned systemd-efistub download), surface (xtask -platform hyperv, boot keys warden.keys/warden.seed, new console lines, CI artifact appliance-x86_64-hyperv, manifest uki and disk keys)
+- relay-vm-announce-address: design-review: the final design review, for security (the branch changes appliance/init/src/boot.rs, appliance/init/src/links.rs, xtask/src/appliance/check.rs)
+- relay-vm-restart-without-power-off: design-review: the final design review, for security (the branch changes appliance/init/Cargo.toml, appliance/init/src/boot.rs, appliance/init/src/end.rs, appliance/init/src/lib.rs, xtask/src/appliance/check.rs, xtask/src/main.rs)
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -156,9 +159,12 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - relay-throughput-tuning: an idea to scope: Measure and tune the relay's throughput under concurrent load, which dominates its share of a build's time
 - http-record-upstream-root: an idea to scope: Evaluate whether each HTTP record in the ledger names, as metadata, the root certificate the relay's upstream TLS connection was verified against
 - appliance-check-capture-missed: an idea to scope: appliance check: its upstream capture can miss a DHCP DISCOVER (9 of 10) and stop the check
-- relay-host-mode-removal: an idea to scope: The Rust relay's host mode and its own network stack go, once the unikernel has gone: no driver uses them (the release-forms suite starts the binary in host mode, so its specification changes first)
 - relay-vm-image-repository: an idea to scope: The relay VM images move to a repository of their own, so that a kernel update is released without a relay release
 - relay-vm-kernel-updates: an idea to scope: The relay VM image takes kernel security fixes at least as fast as Alpine ships them: today it moves only with Alpine's point releases, and by hand until the program reaches main
+- containerfile-run-chain-failure-ignored: an idea to scope: A Containerfile RUN whose && chain fails before its last command does not fail the build when another RUN follows: warden runs every RUN in one set -e script, where `RUN false && echo x` is passed over
+- firecracker-unpacked-kernel: an idea to scope: Give Firecracker an unpacked copy of the relay image's kernel (about 50 MB more), if skipping the unpacking at boot proves a large enough part of the relay's start to be worth it
+- host-mode-specs-removal: an idea to scope: Host mode leaves relay-claim, relay-guest-api and the conformance harness, once vz has moved to the Linux VM and nothing runs it (the Go relay goes whole in the migration)
+- program-doc-relay-simplify: an idea to scope: The program document stops naming the unikernel and host mode as forms of the relay, once relay-simplify has merged
 
 ## Notes
 
@@ -187,9 +193,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-vz: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/macos-vz: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
+- the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - minimal-vm-firecracker-vz: validate/linux-kvm: buildwarden/buildwarden-relay lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
 - minimal-vm-firecracker-vz: validate/linux-kvm: buildwarden/buildwarden-specs lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
 - validate/linux-kvm: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
 - minimal-vm-hyperv: validate/windows-hyperv: buildwarden/buildwarden-relay lists no native.unaffected.windows-hyperv, so every change of its branch re-runs the host
-- minimal-vm-hyperv: validate/windows-hyperv: buildwarden/buildwarden-specs lists no native.unaffected.windows-hyperv, so every change of its branch re-runs the host
 - validate/windows-hyperv: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
