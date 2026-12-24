@@ -130,3 +130,7 @@ marks:
     by: cloud/20261224T210622Z
     when: 2026-12-24T21:46:14Z
     note: both trunk merges keep power-off on Hyper-V; no check loosened
+leases:
+  - step: validate/windows-hyperv
+    by: host:windows-hyperv/windows-desktop.attended-20261224T212554Z
+    until: 2026-12-25T17:47:27Z
