@@ -2,8 +2,8 @@
 
 Machine linux-amd64-tester1 (host `buildwarden-linux-kvm-tester1`, DigitalOcean
 Droplet, 2 vCPU Intel Cascade Lake, Ubuntu 24.04, Linux 6.8.0-155-generic, `/dev/kvm`),
-session `linux-amd64-tester1.attended-20261224T231647Z` (worker
-`host:linux-kvm/linux-amd64-tester1.attended-20261224T231647Z`, run on the coordinator's
+session `linux-amd64-tester1.attended-20261224T231627Z` (worker
+`host:linux-kvm/linux-amd64-tester1.attended-20261224T231627Z`, run on the coordinator's
 request; Jeff not at the machine), 2026-12-24, 23:17 to 23:27 UTC.
 
 Verdict: **pass**. All six linux-kvm cases pass again, with the same results as at
