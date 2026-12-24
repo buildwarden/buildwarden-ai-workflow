@@ -1,0 +1,3 @@
+item: containerfile-run-chain-failure-ignored
+title: 'A Containerfile RUN whose && chain fails before its last command does not fail the build when another RUN follows: warden runs every RUN in one set -e script, where `RUN false && echo x` is passed over'
+priority: 90
