@@ -18,3 +18,7 @@ hosts:
   - linux-any
   - macos-finch
   - macos-any
+leases:
+  - step: design
+    by: jeff
+    until: 2026-12-24T20:52:01Z
