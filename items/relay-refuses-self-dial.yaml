@@ -176,6 +176,16 @@ findings:
       buildwarden/buildwarden: b2538dddc38f236d177c7fd8086bc05d35ed38bd
       buildwarden/buildwarden-relay: 0d1161eb32c10f52ef223a1ab18154bc8528fd95
       buildwarden/buildwarden-specs: 2f79d8a8c432ddf1049ef8a1a5d786fa6a0f0f08
+  - id: f8
+    class: note
+    rule: design (decision 12)
+    where: buildwarden/buildwarden:driver/upstreamroots_test.go:186
+    text: 'No test sends both claim fields. The second claim, made without upstream_system_ca, must still carry upstream_allow, or a listed mirror is refused without a word; TestClaimRelayUpstreamSystemCA compares the rest of the two claims, but no request in it has the list. The code is right: the reviewer tried it against fakes and against the relay of this item. Suggested: UpstreamAllow in the case "a relay that does not".'
+    by: cloud/20261224T013040Z
+    found_at:
+      buildwarden/buildwarden: b2538dddc38f236d177c7fd8086bc05d35ed38bd
+      buildwarden/buildwarden-relay: 0d1161eb32c10f52ef223a1ab18154bc8528fd95
+      buildwarden/buildwarden-specs: 2f79d8a8c432ddf1049ef8a1a5d786fa6a0f0f08
 marks:
   - step: design
     result: pass
