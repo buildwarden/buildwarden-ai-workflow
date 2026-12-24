@@ -71,3 +71,4 @@ release. A release can carry a shape only once the shape is specified.
    `relay-shape-linux-vm/v0.1.0-dev.1`. The other specifications need no new tag for this item.
 2. buildwarden-relay#24, whose pin of the shape names #25's head commit until that tag exists.
    Moving the pin to the tag empties `INTERIM`; until then no relay release can be tagged.
+   #24 stays a draft until its pin names the tag: do not publish it before then.
