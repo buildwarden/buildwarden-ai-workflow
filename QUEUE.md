@@ -8,12 +8,11 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 |---|---|---|---|
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
-| loop-requires-host | 3 | working | build (cloud, leased to cloud/20261224T002652Z) |
+| loop-requires-host | 3 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | prebuilt-artifacts | 3 | held |  |
-| program-doc-relay-linux-only | 3 | pr-ready | merge (jeff) |
-| relay-linux-only | 3 | needs-host | validate/macos-qemu (host:macos-qemu, leased to host:macos-qemu/macbook.attended-20261224T005554Z) |
+| relay-linux-only | 3 | working | merge (cloud) |
 | minimal-vm-vz | 4 | queued | design (cloud) |
-| relay-refuses-self-dial | 4 | working | build (cloud, leased to cloud/20261224T002139Z) |
+| relay-refuses-self-dial | 4 | working | build (cloud) |
 | relay-shape-linux-vm | 4 | queued | design (cloud) |
 | vz-relay-vm | 4 | queued | design (cloud, waits for minimal-vm-vz) |
 | workdir-in-context | 4 | held |  |
@@ -79,14 +78,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-throughput-tuning | 83 | idea |  |
 | http-record-upstream-root | 84 | idea |  |
 | appliance-check-capture-missed | 85 | idea |  |
-| program-doc-vz-relay-vm | 86 | idea |  |
 | relay-host-mode-removal | 87 | idea |  |
 
-51 items have merged (`items/done/`).
+52 items have merged (`items/done/`).
 
-## Needs Jeff, 1: only he can finish these
+## Needs Jeff, 2: past scoping, and needing a round with him
 
-- program-doc-relay-linux-only: merge: buildwarden/buildwarden-ai-workflow#34 into main
+- loop-requires-host: design-review: the final design review, for security (the branch changes .github/workflows/ci.yml, AGENTS.md, DESIGN.md, LOOP.md, budget/budget_test.go, cmd/wf/e2e_test.go, cmd/wf/mark.go, internal/profile/profile.go, internal/profile/profile_test.go, loop-profile.yaml)
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -152,7 +150,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - relay-throughput-tuning: an idea to scope: Measure and tune the relay's throughput under concurrent load, which dominates its share of a build's time
 - http-record-upstream-root: an idea to scope: Evaluate whether each HTTP record in the ledger names, as metadata, the root certificate the relay's upstream TLS connection was verified against
 - appliance-check-capture-missed: an idea to scope: appliance check: its upstream capture can miss a DHCP DISCOVER (9 of 10) and stop the check
-- program-doc-vz-relay-vm: an idea to scope: The program document says vz moves to the minimal Linux VM at M6, not host mode (the M3 and M6 rows, wave 5's order, the cross-driver table and the bootstrap comparison's vz row)
 - relay-host-mode-removal: an idea to scope: The Rust relay's host mode and its own network stack go, once the unikernel has gone: no driver uses them (the release-forms suite starts the binary in host mode, so its specification changes first)
 
 ## Notes
@@ -169,7 +166,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/macos-vz: the profile of buildwarden/buildwarden at main lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at main lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
 - validate/qemu-any: the profile of buildwarden/buildwarden at main lists no native.checks.qemu-any, so a round after any change of the branch re-runs the whole suite
-- relay-linux-only: validate/macos-qemu: buildwarden/buildwarden-relay lists no native.unaffected.macos-qemu, so every change of its branch re-runs the host
 - validate/macos-qemu: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-qemu, so a round after any change of the branch re-runs the whole suite
 - minimal-vm-vz: validate/macos-vz: buildwarden/buildwarden-relay lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
 - minimal-vm-vz: validate/macos-vz: buildwarden/buildwarden-specs lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
