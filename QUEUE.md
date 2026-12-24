@@ -11,16 +11,15 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | container-rust-relay | 4 | needs-host | validate/container-any (host:container-any, leased to host:container-any/windows-desktop.attended-20261224T203225Z); validate/linux-any (host:linux-any, leased to host:linux-any/linux-amd64-tester1.attended-20261224T195321Z); validate/macos-finch (host:macos-finch, leased to host:macos-finch/macbook.attended-20261224T203222Z); validate/macos-any (host:macos-any, leased to host:macos-any/macbook.attended-20261224T203222Z) |
 | qemu-relay-vm | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
-| relay-shape-linux-vm | 4 | pr-ready | publish (cloud) |
+| relay-shape-linux-vm | 4 | unknown | see Notes |
 | relay-shape-oci-image | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
 | vz-relay-vm | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
 | minimal-vm-firecracker-vz | 5 | working | build (cloud, waits for relay-vm-restart-without-power-off) |
-| minimal-vm-hyperv | 5 | needs-host | validate/windows-hyperv (host:windows-hyperv) |
+| minimal-vm-hyperv | 5 | working | validate/windows-hyperv (host:windows-hyperv) |
 | relay-simplify | 5 | queued | design (cloud, waits for relay-shape-linux-vm) |
-| relay-vm-announce-address | 5 | pr-ready | publish (cloud) |
-| relay-vm-restart-without-power-off | 5 | pr-ready | publish (cloud) |
+| relay-vm-restart-without-power-off | 5 | working | build (cloud) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
 | runtime-former-values-removal | 8 | held |  |
@@ -87,7 +86,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-xtask-appliance-ignores-cargo-target-dir | 94 | idea |  |
 | driver-kit-shadowed-key-type-unchecked | 95 | idea |  |
 
-58 items have merged (`items/done/`).
+59 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -194,3 +193,4 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/linux-kvm: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
 - minimal-vm-hyperv: validate/windows-hyperv: buildwarden/buildwarden-relay lists no native.unaffected.windows-hyperv, so every change of its branch re-runs the host
 - validate/windows-hyperv: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
+- item relay-shape-linux-vm: gh api repos/buildwarden/buildwarden-specs/pulls/25 --jq {number: .number, base: .base.ref, head: .head.sha, branch: .head.ref, mergeable: (.mergeable_state // "unknown"), merge_commit: (if .merged then (.merge_commit_sha // "") else "" end), draft: (.draft // false), merged: (.merged // false)}: exit status 1: gh: GitHub access to this repository is not enabled for this session. If this is the new name of a repository that this session has, use the old name. For any other repository: If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to the repository you need, then retry. If add_repo answers that read access is already available and you need GitHub API or write access, call add_repo again with access:"push" to attach the repository with credentials. If this session has no add_repo tool, it cannot add a repository itself: use another way your instructions give to reach the repository if there is one, and otherwise say so in your answer and go on with whatever does not need it. (HTTP 403)
