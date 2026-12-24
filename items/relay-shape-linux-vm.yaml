@@ -54,6 +54,15 @@ questions:
     answer: 'Option 3, a written offer beside option 2''s links (Jeff, 2026-12-24). The release notes link Alpine''s source for the kernel and its modules at the pinned tag, and the kernel.org tarball, and offer the corresponding source on request for three years. No source file in the release and no source role. BuildWarden''s core will not be a commercial product. Jeff will also ask other maintainers and a lawyer, so this may change. Correction to option 2 above: a pointer alone is not enough under GPLv2 section 3 even for noncommercial distribution, unless a written offer that was received is passed on (3c).'
     answered_at: 2026-12-24T18:35:01Z
     applied: design
+  - id: q2
+    text: Which machines should linux-vm/v1 allow, now that the merged image differs from it (f6)? Since relay PR 23 the image resets a machine that has no power-off, so its relay can be claimed again with the same token unless the launcher ends the VM on a reset; LINUXVM-22 and LINUXVM-23 say it powers off, and ask nothing of the launcher. Since relay PR 22 the relay also starts when the upstream announcement fails, which LINUXVM-22 forbids. Options 1 and 2 also say that a failed announcement does not stop a boot, and both need a new tag of relay-shape-linux-vm and a new pin.
+    options:
+      - '1. Only machines that can power off (ACPI S5, or PSCI 0.2 or later): a launcher MUST give one. qemu and Apple''s framework do. Firecracker''s own item adds its rule.'
+      - '2. Also machines that can only reset: the image powers off where it can and resets where it cannot, and there the launcher gives reboot=k and ends the VM on a reset.'
+      - '3. Release v0.1.0-dev.1 as it is: running.md and the release notes state the two differences, and the document is amended later.'
+    blocks: build
+    by: cloud/20261224T212501Z
+    asked_at: 2026-12-24T21:36:45Z
 findings:
   - id: f1
     class: fix
