@@ -61,3 +61,7 @@ marks:
     by: cloud/20261224T200135Z
     when: 2026-12-24T20:39:53Z
     note: 'f1 fixed: log not starting at sequence 0 is refused'
+leases:
+  - step: build
+    by: cloud/20261224T204837Z
+    until: 2026-12-24T22:49:02Z
