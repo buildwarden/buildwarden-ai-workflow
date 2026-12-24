@@ -109,3 +109,7 @@ marks:
     by: cloud/20261224T200135Z
     when: 2026-12-24T20:39:58Z
     note: full pass; f1-f4 notes
+leases:
+  - step: build
+    by: cloud/20261224T204555Z
+    until: 2026-12-24T22:46:28Z
