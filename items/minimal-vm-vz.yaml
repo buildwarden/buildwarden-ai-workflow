@@ -7,14 +7,14 @@ after:
 brief:
   problem: The vz driver is to run its relay in the minimal Linux VM, but nothing shows that relay-minimal-vm's image boots on Apple's Virtualization framework or passes the suites there, and the conformance harness cannot launch it.
   use_cases:
-    - 'The conformance harness boots the image on vz (macos-vz, arm64) and the pinned relay suites pass.'
-    - 'The files are the arm64 ones CI builds for relay-minimal-vm, as they are.'
+    - The conformance harness boots the image on vz (macos-vz, arm64) and the pinned relay suites pass.
+    - The files are the arm64 ones CI builds for relay-minimal-vm, as they are.
   out_of_scope:
     - 'Any driver change: vz-relay-vm.'
     - 'firecracker: minimal-vm-firecracker-vz.'
-    - 'An image of vz''s own, unless the common one cannot serve there.'
+    - An image of vz's own, unless the common one cannot serve there.
     - 'Throughput work: relay-throughput-tuning.'
-  approach: 'A vz launcher in the conformance harness and a relay target for it, starting from the spike''s Swift runner (spike/vzlinux/runner), with the build link as a socket pair and the upstream interface on VZ''s NAT. First of all, check that the image gets a DHCP lease from VZ''s NAT, and that a claim over that network works from the Mac''s scheduled runs, which may lack macOS''s Local Network permission.'
+  approach: A vz launcher in the conformance harness and a relay target for it, starting from the spike's Swift runner (spike/vzlinux/runner), with the build link as a socket pair and the upstream interface on VZ's NAT. First of all, check that the image gets a DHCP lease from VZ's NAT, and that a claim over that network works from the Mac's scheduled runs, which may lack macOS's Local Network permission.
   alternatives:
     - 'One item with firecracker, as filed on 2026-12-23: vz would wait for firecracker.'
     - 'A launcher from the Hermit design''s vzrun: the spike''s runner has already booted a Linux relay with both links.'
@@ -29,3 +29,7 @@ work:
     branch: feat/minimal-vm-vz
 hosts:
   - macos-vz
+leases:
+  - step: design
+    by: cloud/20261224T023632Z
+    until: 2026-12-24T04:36:34Z
