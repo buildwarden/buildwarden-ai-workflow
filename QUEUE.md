@@ -9,15 +9,15 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| container-rust-relay | 4 | needs-host | validate/linux-any (host:linux-any, leased to host:linux-any/linux-amd64-tester1.attended-20261224T195321Z); validate/macos-finch (host:macos-finch, leased to host:macos-finch/macbook.attended-20261224T205406Z) |
+| container-rust-relay | 4 | needs-host | validate/macos-finch (host:macos-finch, leased to host:macos-finch/macbook.attended-20261224T205406Z) |
 | qemu-relay-vm | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
-| relay-shape-linux-vm | 4 | needs-jeff | build (cloud, waits for q2) |
+| relay-shape-linux-vm | 4 | working | build (cloud, waits for q2) |
 | relay-shape-oci-image | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
 | vz-relay-vm | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| minimal-vm-firecracker-vz | 5 | working | build (cloud, leased to cloud/20261224T210622Z) |
-| minimal-vm-hyperv | 5 | working | build (cloud, leased to cloud/20261224T210622Z) |
+| minimal-vm-firecracker-vz | 5 | working | validate/linux-kvm (host:linux-kvm) |
+| minimal-vm-hyperv | 5 | needs-host | validate/windows-hyperv (host:windows-hyperv) |
 | relay-simplify | 5 | queued | design (cloud, waits for relay-shape-linux-vm) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
