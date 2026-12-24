@@ -10,19 +10,17 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
 | program-doc-relay-linux-only | 3 | pr-ready | merge (jeff) |
-| relay-linux-only | 3 | queued | design (cloud, waits for relay-minimal-vm) |
-| minimal-vm-vz | 4 | queued | design (cloud, waits for relay-minimal-vm) |
-| relay-refuses-self-dial | 4 | working | build (cloud) |
-| relay-shape-linux-vm | 4 | queued | design (cloud, waits for relay-minimal-vm) |
+| relay-linux-only | 3 | queued | design (cloud) |
+| minimal-vm-vz | 4 | queued | design (cloud) |
+| relay-refuses-self-dial | 4 | working | build (cloud, leased to cloud/20261224T002139Z) |
+| relay-shape-linux-vm | 4 | queued | design (cloud) |
 | vz-relay-vm | 4 | queued | design (cloud, waits for minimal-vm-vz) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| kit-relay-release | 5 | working | build (cloud) |
-| m3-unikernel-firecracker-vz | 5 | held |  |
-| minimal-vm-firecracker-vz | 5 | queued | design (cloud, waits for relay-minimal-vm) |
-| minimal-vm-hyperv | 5 | queued | design (cloud, waits for relay-minimal-vm) |
-| relay-minimal-vm | 5 | pr-ready | merge (machine:windows-desktop) |
-| relay-unikernel-removal | 5 | queued | design (cloud, waits for relay-minimal-vm) |
+| kit-relay-release | 5 | working | build (cloud, leased to cloud/20261223T191939Z) |
+| minimal-vm-firecracker-vz | 5 | queued | design (cloud) |
+| minimal-vm-hyperv | 5 | queued | design (cloud) |
+| relay-unikernel-removal | 5 | queued | design (cloud) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
 | runtime-former-values-removal | 8 | held |  |
@@ -76,23 +74,15 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | native-tick-removes-leased-worktree | 71 | idea |  |
 | relay-vm-bootcfg-second-fetch-unrecorded | 72 | idea |  |
 | specs-netstack-reused-port-flake | 73 | idea |  |
-| hermit-poll-timeout | 74 | idea |  |
-| unikernel-image-reproducible | 75 | idea |  |
 | guest-4-first-frame-source | 76 | idea |  |
-| hermit-timed-wait-wakeup | 76 | idea |  |
-| hermit-pci-level-interrupts | 77 | idea |  |
-| hermit-aarch64-pci-slots | 78 | idea |  |
-| hermit-clock-under-emulation | 79 | idea |  |
-| hermit-aarch64-lpa2-cpu | 80 | idea |  |
 | specs-memnet-lost-wakeup | 81 | idea |  |
-| hermit-clock-rate | 82 | idea |  |
 | relay-throughput-tuning | 83 | idea |  |
 | http-record-upstream-root | 84 | idea |  |
 | appliance-check-capture-missed | 85 | idea |  |
 | program-doc-vz-relay-vm | 86 | idea |  |
 | relay-host-mode-removal | 87 | idea |  |
 
-49 items have merged (`items/done/`).
+50 items have merged (`items/done/`).
 
 ## Needs Jeff, 1: only he can finish these
 
@@ -105,7 +95,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - prebuilt-artifacts: q10 (a hold, resumes program-end): (q1 in the old loop) Hold (Jeff, 2026-11-21), replacing the K1 hold: until the componentization program (FLOW-20) completes. The componentization program (FLOW-20) is the north star until it completes (Jeff, 2026-11-21): work not part of the component split waits; there is no release before the program ends and usage is low, so this item is cheaper done on the post-split structure. On resume the item returns to Design once for the delta the program's structure brings (K1's and later phases': the lookup beside the driver, relaysource, what a driver binary reports for host-files.json, BOOT-02), and that delta is reviewed (FLOW-06, FLOW-19). Recommended: resume: the componentization program has completed (name the process item that retired FLOW-20); the item goes back to Design for the delta
 - workdir-in-context: q1 (a hold, resumes program-end): Hold (Jeff, 2026-11-21), replacing the K1 hold: until the componentization program (FLOW-20) completes. The componentization program (FLOW-20) is the north star until it completes (Jeff, 2026-11-21): work not part of the component split waits; there is no release before the program ends and usage is low, so this item is cheaper done on the post-split structure. On resume the item returns to Design once for the delta the program's structure brings (K1's and later phases': newRequest's refusal, the kit's work-directory backstop, the FROM check under the base image, start.base_image), and that delta is reviewed (FLOW-06, FLOW-19). Recommended: resume: the componentization program has completed (name the process item that retired FLOW-20); the item goes back to Design for the delta
 - collector-failure-fails-open: an idea to scope: A collector failure on build-script, bootstrap or cwd reaches the build as 404, so a bootstrap config that failed to load reads as no config and exclusive trust silently becomes append (fails open)
-- m3-unikernel-firecracker-vz: q2 (a hold, resumes the prototype of the minimal Linux image has reported and Jeff has chosen the route): Jeff, on a card on 2026-12-23: paused, since he would now rather consider a minimal Linux image for the relay, which would not use this item's Hermit changes and tags
 - vm-from-host-path: q1 (a hold, resumes program-end): Hold (Jeff, 2026-11-21): until the componentization program (FLOW-20) completes, though a security fix. The componentization program (FLOW-20) is the north star until it completes (Jeff, 2026-11-21): work not part of the component split waits; there is no release before the program ends and usage is low, so this item is cheaper done on the post-split structure. On resume, the design is written against the post-split qemu and firecracker drivers. Recommended: resume: the componentization program has completed (name the process item that retired FLOW-20)
 - configuration-bugfixes: q1 (a hold, resumes program-end): FLOW-20 freeze: not a program item and not exempt. Resume when Jeff says, or when the freeze ends. Recommended: resume it
 - runtime-former-values-removal: q1 (a hold, resumes the change that prepares 1.0): Held until 1.0 (runtime-cli-project-path a4 (d), Jeff, 2026-11-15): resume in the change that prepares 1.0, and not before runtime-cli-project-path's PR has merged. Not a program item and not exempt from the FLOW-20 freeze. Recommended: resume it
@@ -159,16 +148,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - native-tick-removes-leased-worktree: an idea to scope: native-tick.sh's clean_worktrees removes every clean detached worktree under .scratch, whatever its item, so a scheduled tick deletes the worktree an attended native session is validating in (it checks out origin/<branch> detached, as the native skill says) while that session's lease is live: at 2026-12-20T00:10Z the windows-desktop tick removed .scratch/buildwarden/buildwarden-driver-hyperv/build-link-hyperv mid-round, leased to host:windows-hyperv/windows-desktop.attended-20261220T000501Z until 20:05Z; keep a detached worktree whose item is open, or whose item's step a live lease holds
 - relay-vm-bootcfg-second-fetch-unrecorded: an idea to scope: relay-vm intermittently records only one of two /bootstrap fetches as a 200 body (BOOTCFG-1/2 conformance, 1 of 6 runs at relay 6eae5136d69a on linux-amd64-tester1, 2026-12-20; evidence/m3-relay-host-mode/linux-kvm-6eae5136d69a.md)
 - specs-netstack-reused-port-flake: an idea to scope: buildwarden-specs conformance/netstack TestCaptureTakesAReusedSourcePort failed once in CI (connection 2 from port 40000 refused) at 83525ec, a commit that does not touch netstack, and passes 20 of 20 locally: find why a reconnection from a reused source port is sometimes refused
-- hermit-poll-timeout: an idea to scope: The carried Hermit kernel's poll() with a timeout never returns when idle: block_on passes start plus timeout as a relative futex wait, so connect_timeout and any timed poll hang (the relay avoids it by never using one)
-- unikernel-image-reproducible: an idea to scope: The relay's unikernel image is not reproducible: the carried Hermit kernel embeds its build time (build_time_utc!) and ignores SOURCE_DATE_EPOCH; one changed line made rebuilds byte-identical (left out of m3-relay-unikernel by Jeff, q1)
 - guest-4-first-frame-source: an idea to scope: GUEST-4 lets a bridge's own frame pass for the build environment's: the relay takes the first sender's MAC on the build link and then answers nobody else
-- hermit-timed-wait-wakeup: an idea to scope: Hermit's kernel panics when a timed futex wait is woken as it expires, and an eventfd write wakes a waiter whose wait is over
-- hermit-pci-level-interrupts: an idea to scope: Hermit's kernel takes PCI interrupt lines as edge-triggered, so two devices that share a line can stop being served
-- hermit-aarch64-pci-slots: an idea to scope: Hermit's aarch64 kernel finds no interrupt for a PCI device past slot 3 of qemu's virt machine, since it does not apply the devicetree's interrupt-map-mask (the harness and running.md keep the NICs in slots 1 and 3)
-- hermit-clock-under-emulation: an idea to scope: Hermit's x86_64 kernel measures its clock's rate over 30 ms at boot, so under qemu's emulation on a busy host a whole boot's clock can be a tenth fast or slow, and a conformance case that times the relay (GUEST-45) can fail
-- hermit-aarch64-lpa2-cpu: an idea to scope: Hermit's aarch64 kernel stops at boot on a CPU with 52-bit addresses for 4 KiB pages (LPA2), as qemu's -cpu max is: it asserts that the granule field is exactly 0
 - specs-memnet-lost-wakeup: an idea to scope: buildwarden-specs' in-memory frame pipe can hang its own tests: memnet's frameEnd Read (and Write) checks closed before it takes the queue's lock, so a Close in between wakes nobody and the call waits forever (CI on the program trunk at 64daf42, relay-guest-api/cases, 10 minute timeout; tests only, no released suite links memnet)
-- hermit-clock-rate: an idea to scope: Hermit's x86_64 kernel keeps its clock's rate in whole MHz, so a relay's ledger times drift by up to a second or two an hour in a long build; KVM's clock gives the exact rate
 - relay-throughput-tuning: an idea to scope: Measure and tune the relay's throughput under concurrent load, which dominates its share of a build's time
 - http-record-upstream-root: an idea to scope: Evaluate whether each HTTP record in the ledger names, as metadata, the root certificate the relay's upstream TLS connection was verified against
 - appliance-check-capture-missed: an idea to scope: appliance check: its upstream capture can miss a DHCP DISCOVER (9 of 10) and stop the check
@@ -192,17 +173,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-vz: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/macos-vz: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
-- m3-unikernel-firecracker-vz: validate/linux-kvm: buildwarden/buildwarden-relay lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
-- m3-unikernel-firecracker-vz: validate/macos-vz: buildwarden/buildwarden-relay lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
-- m3-unikernel-firecracker-vz: validate/linux-kvm: buildwarden/buildwarden-specs lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
-- m3-unikernel-firecracker-vz: validate/macos-vz: buildwarden/buildwarden-specs lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
-- validate/linux-kvm: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
 - minimal-vm-firecracker-vz: validate/linux-kvm: buildwarden/buildwarden-relay lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
 - minimal-vm-firecracker-vz: validate/linux-kvm: buildwarden/buildwarden-specs lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
+- validate/linux-kvm: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
 - minimal-vm-hyperv: validate/windows-hyperv: buildwarden/buildwarden-relay lists no native.unaffected.windows-hyperv, so every change of its branch re-runs the host
 - minimal-vm-hyperv: validate/windows-hyperv: buildwarden/buildwarden-specs lists no native.unaffected.windows-hyperv, so every change of its branch re-runs the host
 - validate/windows-hyperv: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
-- relay-minimal-vm: validate/linux-kvm: buildwarden/buildwarden-relay lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
-- relay-minimal-vm: validate/macos-qemu: buildwarden/buildwarden-relay lists no native.unaffected.macos-qemu, so every change of its branch re-runs the host
-- relay-minimal-vm: validate/linux-kvm: buildwarden/buildwarden-specs lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
-- relay-minimal-vm: validate/macos-qemu: buildwarden/buildwarden-specs lists no native.unaffected.macos-qemu, so every change of its branch re-runs the host
