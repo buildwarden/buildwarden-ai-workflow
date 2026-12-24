@@ -131,6 +131,14 @@ marks:
     by: cloud/20261224T230519Z
     when: 2026-12-24T23:15:29Z
     note: 'pins at specs PR 26''s tags, INTERIM empty; f1, f2 fixed; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+  - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: dd6526fe9b9788d6301ecb42a74982f69c618296
+      buildwarden/buildwarden-specs: fca57036a8839f27870932dc41d8405b16f4a54c
+    by: cloud/20261224T230519Z
+    when: 2026-12-24T23:17:13Z
+    note: pins at released tags, content identical to fca5703; no open finding
 leases:
   - step: publish
     by: cloud/20261224T221901Z-hold
@@ -148,9 +156,6 @@ leases:
       buildwarden/buildwarden-relay: dd6526fe9b9788d6301ecb42a74982f69c618296
       buildwarden/buildwarden-specs: fca57036a8839f27870932dc41d8405b16f4a54c
     why: 'the head moved: build and review are owed first'
-  - step: review
-    by: cloud/20261224T230519Z
-    until: 2026-12-25T01:16:03Z
   - step: validate/linux-kvm
     by: host:linux-kvm/linux-amd64-tester1.attended-20261224T231627Z
     until: 2026-12-25T19:16:47Z
