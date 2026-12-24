@@ -32,10 +32,12 @@ triggers:
     why: init reads a host-written seed CD before any link and loads hv_utils; new pinned systemd-efistub download
     by: cloud/20261224T185524Z
     raised_at: 2026-12-24T19:31:34Z
+    reviewed_at: 2026-12-24T20:01:17Z
   - kind: surface
     why: xtask -platform hyperv, boot keys warden.keys/warden.seed, new console lines, CI artifact appliance-x86_64-hyperv, manifest uki and disk keys
     by: cloud/20261224T185524Z
     raised_at: 2026-12-24T19:31:34Z
+    reviewed_at: 2026-12-24T20:01:17Z
 questions:
   - id: q1
     text: 'How should the conformance harness reach the relay VM on windows-hyperv? What I found: the harness reaches a VM today only over frame links, which are Unix datagram socket pairs that Windows does not have, or over ip links inside its Linux sandbox; on Windows it has only the external launcher, which never stops what it started. A Hyper-V NIC connects only to a virtual switch, so the harness can stand on the build side and the upstream side only through host adapters on two Internal switches, using the Windows host''s own network stack: as the build environment at 10.100.0.2, and as the resolver and origin servers at the upstream adapter''s address. On an ip link the cases dial only the relay''s own address, so no host route is needed, and Windows lets any process bind ports 53, 80 and 443. But giving those adapters their addresses, and letting the Windows firewall pass the relay''s connections to the harness, needs an elevated shell. As a member of Hyper-V Administrators the session can make, start and remove VMs without elevation. Written already: the image (a UKI on a fixed VHDX, x86_64), its relay seed (the driver''s channel 2, unchanged), its build and its CI checks. Waiting on the answer: the buildwarden-specs entry, the relay''s target, the windows-hyperv cases, the security note for the host, and the merge order.'
@@ -55,3 +57,7 @@ marks:
     by: cloud/20261224T185524Z
     when: 2026-12-24T19:31:34Z
     note: 'q1 folded in: proven by real builds through the hyperv driver, no relay suites on Hyper-V'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-24T20:01:17Z
