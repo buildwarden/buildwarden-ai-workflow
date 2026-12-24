@@ -155,6 +155,15 @@ findings:
       buildwarden/buildwarden-relay: d13f3b17edd7f158c2cc0b5e59b52f9c9a3770d2
       buildwarden/buildwarden-specs: b88188346b1aea78a88c4d3e046ace54e41efe36
     closed_by: cloud/20261224T230019Z
+  - id: f8
+    class: note
+    rule: LINUXVM-25
+    where: buildwarden/buildwarden-specs:relay-shape-linux-vm/v1.md:54
+    text: 'Scope and roles gives Firecracker''s machine as one that can only be reset, with no architecture. That holds on amd64, where its ACPI tables have no S5; on arm64 its guest has KVM''s PSCI, whose SYSTEM_OFF ends Firecracker, so LINUXVM-25''s own test admits it there (from knowledge of Firecracker, not run here). docs/running.md in buildwarden-relay says it more exactly, as x86_64 only. ''Firecracker''s on amd64'' would be exact. Nothing depends on it now: Firecracker''s kernel format and its rule are its own item''s.'
+    by: cloud/20261224T230019Z
+    found_at:
+      buildwarden/buildwarden-relay: 4c79f30b83408527d741c39162cab1b640bdf708
+      buildwarden/buildwarden-specs: b88188346b1aea78a88c4d3e046ace54e41efe36
 marks:
   - step: design
     result: pass
