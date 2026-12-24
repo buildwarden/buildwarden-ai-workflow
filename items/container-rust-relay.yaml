@@ -92,7 +92,11 @@ marks:
     by: cloud/20261224T190217Z
     when: 2026-12-24T19:39:56Z
     note: 'both PRs open, CI green; default, mirror and named-image builds run on docker and podman; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden: 4857aa62a18a084c5b6a1cfab8ff7b7e6c42e183
+      buildwarden/buildwarden-driver-container: 9b298ec925982b00e8d04e97c184b7a070b51aa7
     by: cloud/20261224T190217Z
-    until: 2026-12-24T21:40:34Z
+    when: 2026-12-24T19:44:52Z
+    note: 'f1: the wrapped image''s tag keeps 64 bits of the digest'
