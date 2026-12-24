@@ -13,6 +13,11 @@ release. A release can carry a shape only once the shape is specified.
 - 2026-12-23: one image per architecture, built once on Linux and tested on each
   platform; a platform's own variant only where the common one cannot serve.
 - 2026-12-23: priority 4, since the vz driver now takes the image too and waits for it (vz-relay-vm).
+- 2026-12-24 (q1): the release links the kernel's source and makes a written offer of it for
+  three years; no source file is published. BuildWarden's core will not be a commercial
+  product. He is asking other maintainers and a lawyer, so the wording may change.
+- 2026-12-24: the VM images may get a repository of their own later (relay-vm-image-repository),
+  not as part of this work.
 
 ## Decided without Jeff
 
@@ -43,3 +48,6 @@ release. A release can carry a shape only once the shape is specified.
   `release check` on it, which covers the brief's second use case.
 - Images are not made reproducible. The binaries hold the builder's cargo path, so
   making them identical would change the released binary's build, and that is not free.
+- The offer is in the release notes and in `contents`, so a mirror's copy keeps it. Requests
+  come as issues in buildwarden-relay. The releaser keeps a copy of the source files for the
+  three years, since the offer must hold when a link does not.

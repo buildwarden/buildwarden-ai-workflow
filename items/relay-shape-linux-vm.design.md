@@ -10,7 +10,7 @@ buildwarden-specs at `origin/program/componentization` (7a2ad21).
    meets the environment requirements. buildwarden-relay's release workflow then builds,
    tests and publishes the image's files, and the files it tested are the ones it publishes.
    A hypervisor's format joins the release once its own item has merged. The kernel is GPL,
-   so the release says where its source is, in the way the licence asks (Decision 9, asked).
+   so the release says where its source is, in the way the licence asks (Decision 9).
 2. **The shape is `linux-vm/v1`**, specified in `relay-shape-linux-vm/v1.md` with the
    requirement prefix `LINUXVM`. FORM-15 sets the directory name, and the shape is named
    after the directory.
@@ -24,9 +24,9 @@ buildwarden-specs at `origin/program/componentization` (7a2ad21).
    reach the relay. This leaves Jeff's "a platform's own variant only where the common one
    cannot serve" in force.
 4. **Roles**: `kernel` and `initramfs` are required. `contents` (the build's
-   `manifest.json`) is optional and never read by a launcher. The `source` role is part of
-   Decision 9's recommended option (asked). A mirror copies what the manifest names
-   (FORM-1), so every file a release must carry is named in the manifest.
+   `manifest.json`) is optional and never read by a launcher. A mirror copies what the manifest names
+   (FORM-1), so every file a release must carry is named in the manifest, and the
+   project's release always carries `contents`, which holds Decision 9's offer.
 5. **The boot channel is the kernel command line, and its `warden.` words are the
    appliance's, unchanged.** Those words are RELAY-08's pre-claim values and BOOT-06's
    channel: the relay's own address, prefix and gateway (`warden.net=static` and the
@@ -60,13 +60,18 @@ buildwarden-specs at `origin/program/componentization` (7a2ad21).
    `release manifest` refuses an image whose `contents` gives `sbin/relay` another
    digest. A driver that fetches the image therefore runs the binary the release
    describes, and that binary was tested in both forms.
-9. **The kernel's source (asked, q1)**: the release carries the corresponding source of
-   the kernel and its modules, as files of the shape entry with the role `source`. That
-   is the aports directory that builds Alpine's `linux-virt` at the pinned release's tag,
-   and the upstream files its APKBUILD names. Each is pinned by sha256 in `pins.toml`
-   beside the netboot tarball. GPLv2 section 3 counts source offered from the same place
-   as the object code as distributing it, and a mirror that copies the manifest's files
-   then carries the source too.
+9. **The kernel's source: links and a written offer** (Jeff, q1). The release carries no
+   source file and its manifest has no `source` role. The release notes and `contents`
+   both say that the kernel and its modules are Alpine's `linux-virt`, unchanged, under
+   GPLv2; link Alpine's build recipe at the pinned release's tag and each upstream file it
+   names, with its sha256; and make GPLv2 section 3(b)'s offer: for three years from the
+   release, the complete corresponding source to anyone who asks by an issue in
+   buildwarden-relay, at no more than the cost of sending it. `contents` has it too, so
+   that a mirror's copy keeps it. The links are derived from the pinned Alpine release,
+   and their sha256 are pins beside the netboot tarball's, which `appliance update` moves.
+   The offer must hold after a link dies, so CONTRIBUTING's "Releasing" has the releaser
+   keep a copy of those files for the three years. Jeff is taking advice on the wording:
+   it has one home, a text file in `appliance/`.
 10. **Full suites in the release, on the files it publishes.** On each architecture's
     runner the release boots the image built in that job, with that job's binary in it,
     and runs `appliance check` and every pinned suite against it. Then it runs the shape's
@@ -90,7 +95,7 @@ Scope and roles     the shape linux-vm/v1; roles release (the entry and its file
                     launcher (the VM it boots); what is out: other hypervisors' formats
 Transport           FORM-1's: the files are a release's, at its base location
 Messages and fields the shape entry: shape "linux-vm/v1", os "linux", arch amd64|arm64,
-                    memory_mib, files {kernel, initramfs[, contents][, source (q1)]};
+                    memory_mib, files {kernel, initramfs[, contents]};
                     kernel: x86 boot protocol bzImage (amd64), the arm64 Image (arm64);
                     initramfs: newc cpio, gzip; contents: free form, never read;
                     the VM: direct kernel boot, devices, NIC order, the command line,
@@ -128,7 +133,7 @@ release.yml
                             so sbin/relay is this job's binary); appliance check;
                             conformance run -target relay-appliance-<arch> (every suite);
                             copy vmlinuz, initramfs, manifest.json as linux-vm_<arch>_*
-                            [and the source archive (q1)] beside relay_linux_<arch>; upload
+                            beside relay_linux_<arch>; upload
   assemble                  release manifest: binaries as today, and one linux-vm/v1 entry
                             per architecture whose files it finds
   verify (per arch runner)  release check: relay-release-forms and relay-shape-linux-vm
@@ -158,7 +163,7 @@ whose pin names the specs commit until that tag exists. Until it is moved to the
   `version`), as every suite has.
 - **A relay release's new files**, flat as GitHub release assets must be:
   `linux-vm_amd64_kernel`, `linux-vm_amd64_initramfs`, `linux-vm_amd64_contents.json`, the
-  same three for `arm64`, and (q1) `linux-vm_<arch>_kernel-source.tar`.
+  same three for `arm64`.
 - **`relay-release.json`** gains `shapes`:
 
   ```json
@@ -171,14 +176,13 @@ whose pin names the specs commit until that tag exists. Until it is moved to the
       "files": {
         "kernel": {"name": "linux-vm_amd64_kernel", "size": 0, "sha256": "..."},
         "initramfs": {"name": "linux-vm_amd64_initramfs", "size": 0, "sha256": "..."},
-        "contents": {"name": "linux-vm_amd64_contents.json", "size": 0, "sha256": "..."},
-        "source": {"name": "linux-vm_amd64_kernel-source.tar", "size": 0, "sha256": "..."}
+        "contents": {"name": "linux-vm_amd64_contents.json", "size": 0, "sha256": "..."}
       }
     }
   ]
   ```
 
-  `specs` gains `relay-shape-linux-vm/vX.Y.Z`. `source` is there only under q1's option 1.
+  `specs` gains `relay-shape-linux-vm/vX.Y.Z`.
 - **`cargo xtask release manifest <dir>`**, new refusals, each followed by what fixes it:
   - `release: <dir> holds linux-vm_<arch>_<role> but not linux-vm_<arch>_<role>: an image has a kernel and an initramfs`
   - `release: <dir> holds the linux-vm image for <arch> but no relay_linux_<arch>: an image ships with its binary`
@@ -189,8 +193,8 @@ whose pin names the specs commit until that tag exists. Until it is moved to the
 - **`cargo xtask release check <dir|url>`** runs both suites, and needs qemu for the
   host's architecture and root for the boot cases. A missing qemu is refused, with the
   install command.
-- **The release notes**: one more paragraph naming the image, its document, and the kernel
-  source and its licence (q1's wording), and the check command covering the shapes' files
+- **The release notes**: one more paragraph naming the image, its document, and the kernel's
+  licence, source links and written offer (Decision 9), and the check command covering the shapes' files
   too.
 - **Docs in the same change**: `docs/running.md` ("The appliance": the release carries it
   as `linux-vm/v1`), `CONTRIBUTING.md` ("Releasing": the release's files, and the
@@ -215,9 +219,8 @@ whose pin names the specs commit until that tag exists. Until it is moved to the
   operator configures.
 - **The release workflow** (a security path) keeps its posture. It restores no cache, its
   checkouts persist no credentials, its actions are pinned by SHA, and the publish job
-  alone can write and runs nothing of the repository. The new inputs, the netboot
-  tarball and (q1) the source files, are fetched against the sha256 `pins.toml` gives.
-  A mismatch fails the run.
+  alone can write and runs nothing of the repository. The new input, the netboot
+  tarball, is fetched against the sha256 `pins.toml` gives. A mismatch fails the run.
 - **The image's boundary is unchanged**: the same init, firewall and boot words as
   relay-minimal-vm. The claim token stays on the command line (BOOT-06), and the
   document says where that makes it visible.
@@ -240,6 +243,9 @@ whose pin names the specs commit until that tag exists. Until it is moved to the
   `sbin/relay` equals the binary. The publish job's sha256 check holds that at release.
 - **Unit (xtask)**: `release manifest`'s shape entries from a directory, and each
   refusal above; the publish job's check list, taken from both binaries and shapes.
+- **The offer**: `release check`'s dry run shows the notes and each architecture's
+  `contents` with the offer, and links for the kernel version `contents` names; a unit test
+  refuses a source pin whose version is not the pinned Alpine release's.
 - **Unit (specs)**: each static case against good and bad entries (a missing role, a
   kernel of the other architecture, an initramfs that is not gzip or not newc, no
   `init`); the schema's examples; a release without the shape reports not applicable.
