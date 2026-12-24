@@ -7,16 +7,20 @@ after:
 brief:
   problem: The minimal Linux VM takes the unikernel's place, and no driver would use the unikernel, yet it costs the relay three carried forks, two more compiler versions and CI jobs on every change.
   use_cases:
-    - 'A contributor builds, tests and changes the relay with no Hermit fork, no nightly compiler and no unikernel job.'
+    - A contributor builds, tests and changes the relay with no Hermit fork, no nightly compiler and no unikernel job.
   out_of_scope:
     - 'relay-core''s own network stack over frames: host mode uses it.'
-    - 'The harness''s frame build link and its fixes, which other targets use.'
+    - The harness's frame build link and its fixes, which other targets use.
     - 'Archiving the three forks: Jeff''s, on GitHub, once this has merged.'
-    - 'Postern, a separate experiment.'
-  approach: 'relay-hermit, the unikernel build, its targets, bench rows, CI jobs, lints, pins and documentation go, and with them each exception that only the unikernel needed, its unsafe function among them. Code in relay-core that only the unikernel used goes too. Git keeps it all, and the project keeps the patches.'
+    - Postern, a separate experiment.
+  approach: relay-hermit, the unikernel build, its targets, bench rows, CI jobs, lints, pins and documentation go, and with them each exception that only the unikernel needed, its unsafe function among them. Code in relay-core that only the unikernel used goes too. Git keeps it all, and the project keeps the patches.
   alternatives:
     - 'Leaving the qemu unikernel in the tree, frozen: it keeps its size and start-up advantage at hand, at the cost of the forks and the CI on every change.'
 work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/relay-unikernel-removal
+leases:
+  - step: design
+    by: cloud/20261224T105722Z
+    until: 2026-12-24T13:22:55Z
