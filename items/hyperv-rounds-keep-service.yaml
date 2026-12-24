@@ -57,7 +57,10 @@ marks:
     by: cloud/20261224T185524Z
     when: 2026-12-24T19:34:14Z
     note: 'f1: service-touching change gives back with the wrong fix; f2: record path relative'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: a10f5dc374f179862660e698a1ee646a3edd8398
     by: cloud/20261224T185524Z
-    until: 2026-12-24T21:34:38Z
+    when: 2026-12-24T19:36:31Z
+    note: 'f1, f2 fixed: service-touching rounds give back or install from head first; record path from loop root; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
