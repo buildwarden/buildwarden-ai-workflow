@@ -14,6 +14,7 @@ triggers:
     why: the branch changes appliance/init/src/boot.rs, appliance/init/src/links.rs, xtask/src/appliance/check.rs
     by: wf
     raised_at: 2026-12-24T19:23:08Z
+    reviewed_at: 2026-12-24T20:01:04Z
 findings:
   - id: f1
     class: fix
@@ -38,3 +39,7 @@ marks:
     by: cloud/20261224T185524Z
     when: 2026-12-24T19:31:20Z
     note: 'f1: no test for a static link that never comes up'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-24T20:01:04Z
