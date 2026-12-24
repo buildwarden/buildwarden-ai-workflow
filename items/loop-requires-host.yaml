@@ -152,3 +152,7 @@ marks:
     by: host:macos-any/macbook.attended-20261224T013509Z
     when: 2026-12-24T01:43:16Z
     note: 'darwin/arm64, unprivileged: ai-workflow make build 0s, make test 56s and uncached 62s (TestTick passes); buildwarden make build 3s, --help 1s, make test 54s and uncached 59s, conformance collector-disk 6s; driver-container make build 1s, make test uncached 56s; the fake claude is under a temp HOME; evidence/loop-requires-host/macos-any-fa77056c6c37.md'
+leases:
+  - step: publish
+    by: cloud/20261224T002652Z
+    until: 2026-12-24T03:47:05Z
