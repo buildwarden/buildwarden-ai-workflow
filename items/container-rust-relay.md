@@ -29,6 +29,8 @@ its run) or use a named container."
   machine's, and removed the work directory of a real build running beside them.
 - Build: buildwarden's page also says "bundled drivers" where it describes, under
   `system_ca_bundle`, the relay that keeps its own trust roots.
+- Build: the relay's image is named by the whole SHA-256 (review, f1). The holder's and the
+  sidecar's keep 16 digits: their content is the driver's own source, not a configured one.
 
 ## Tried (2026-12-24, linux amd64, a throwaway change to the driver)
 
