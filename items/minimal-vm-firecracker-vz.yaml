@@ -28,6 +28,19 @@ work:
     branch: feat/minimal-vm-firecracker-vz
 hosts:
   - linux-kvm
+triggers:
+  - kind: seam
+    why: adds a firecracker launcher and [firecracker] target table to the specs conformance harness
+    by: cloud/20261224T185524Z
+    raised_at: 2026-12-24T19:31:30Z
+  - kind: security
+    why: harness runs firecracker as root without the jailer, persistent taps, claim token in a 0600 file
+    by: cloud/20261224T185524Z
+    raised_at: 2026-12-24T19:31:30Z
+  - kind: surface
+    why: new target keys, pins.toml table, conformance build output and refusals; -smoke on x86_64 needs /dev/kvm
+    by: cloud/20261224T185524Z
+    raised_at: 2026-12-24T19:31:30Z
 questions:
   - id: q1
     text: '1. May firecracker boot relay-minimal-vm''s vmlinuz as it is, with no unpacked kernel? Your brief says the image build also gives the kernel unpacked, "as firecracker needs it", and use case 2 says only the kernel is unpacked. What I found: firecracker v1.17.0, the version this item pins and the oldest the firecracker driver takes, boots a bzImage on x86_64 (its CHANGELOG, #6037: "the kernel image format is detected automatically"). Alpine''s vmlinuz-virt is a bzImage with the 64-bit entry, and has virtio over MMIO built in. Unpacked, it is a 50 MB ELF beside the 13 MB file. The image''s part of the design, the target''s kernel, the manifest and CI''s artifact depend on the answer; the launcher, the pin and the tests are written. Not tried on KVM here: linux-kvm''s first boot shows it either way. 2. May this item wait for minimal-vm-vz (after: minimal-vm-vz in its file, which is yours to edit)? Its launcher is built on the start, ready, log and stop that minimal-vm-vz moves into the harness''s shared vm.go, which is still on minimal-vm-vz''s unmerged branch; without the wait the build would copy that code or merge with it later. Design decision 11 is written that way, marked (asked).'
@@ -41,12 +54,9 @@ questions:
     answer: '1: boot vmlinuz as it is, no unpacked kernel and no image change (Jeff, on a card, 2026-12-24). 2: not put to him, as it no longer needs an answer: minimal-vm-vz has merged, so its shared vm.go is on the trunk and there is nothing to wait for.'
     answered_at: 2026-12-24T19:10:20Z
     applied: design
-leases:
+marks:
   - step: design
-    by: cloud/20261224T105722Z
-    until: 2026-12-24T13:06:31Z
-    released: 2026-12-24T11:13:48Z
-    why: waiting on q1
-  - step: design
+    result: pass
     by: cloud/20261224T185524Z
-    until: 2026-12-24T21:24:37Z
+    when: 2026-12-24T19:31:30Z
+    note: 'q1 folded in: firecracker boots vmlinuz as is; rests on relay PR 23'
