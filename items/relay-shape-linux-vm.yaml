@@ -152,7 +152,11 @@ marks:
     by: cloud/20261224T185118Z
     when: 2026-12-24T20:39:38Z
     note: delta; notes f3, f4, f5 open
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: acf2b6998dd479e48c22f43239cf5d8ca255ea27
+      buildwarden/buildwarden-specs: b88188346b1aea78a88c4d3e046ace54e41efe36
     by: cloud/20261224T212501Z
-    until: 2026-12-24T23:25:15Z
+    when: 2026-12-24T21:27:59Z
+    note: 'the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
