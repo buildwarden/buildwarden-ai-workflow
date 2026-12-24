@@ -60,6 +60,11 @@ questions:
     asked_at: 2026-12-23T23:25:37Z
     answer: 'Jeff, 2026-12-23: "This is rare enough that I think malformed CA certificates should be checked before being sent to the relay as part of pre-build validation and requires explicit configuration to choose the behavior between ''allow'', ''skip'', and the default ''refuse''". So: a setting, [relay] malformed_ca_certs, "refuse" by default (decision 19).'
     answered_at: 2026-12-23T23:38:49Z
+  - id: q3
+    text: 'review failed 4 times in a row; the last time: delta pass at 34b7c5d: q2''s setting holds; f17, f18: what Go cannot read is not the same as malformed. What changes before it is tried again?'
+    blocks: all
+    by: wf
+    asked_at: 2026-12-24T00:16:23Z
 findings:
   - id: f1
     class: fix
@@ -352,7 +357,10 @@ marks:
     by: cloud/20261223T191939Z
     when: 2026-12-24T00:07:02Z
     note: '34b7c5d: malformed_ca_certs (q2), f14 to f16 fixed'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden: 34b7c5d2d76da3643d787555420f266d5373d51e
     by: cloud/20261223T191939Z
-    until: 2026-12-24T02:09:13Z
+    when: 2026-12-24T00:16:23Z
+    note: 'delta pass at 34b7c5d: q2''s setting holds; f17, f18: what Go cannot read is not the same as malformed'
