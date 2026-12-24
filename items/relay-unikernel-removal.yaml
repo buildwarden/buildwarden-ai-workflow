@@ -20,7 +20,22 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/relay-unikernel-removal
-leases:
-  - step: design
+triggers:
+  - kind: seam
+    why: conformance/targets loses its three relay-unikernel-*.toml files; no specification or suite changes
     by: cloud/20261224T105722Z
-    until: 2026-12-24T13:22:55Z
+    raised_at: 2026-12-24T11:26:42Z
+  - kind: security
+    why: removes the unikernel boundary and relay-hermit's unsafe site; changes invariants.md, pins.toml, deny.toml, the gate, CI and lint tables
+    by: cloud/20261224T105722Z
+    raised_at: 2026-12-24T11:26:42Z
+  - kind: surface
+    why: removes cargo xtask unikernel build, check-pins --online, three unikernel targets, bench rows and a docs section; three conformance run lines change
+    by: cloud/20261224T105722Z
+    raised_at: 2026-12-24T11:26:42Z
+marks:
+  - step: design
+    result: pass
+    by: cloud/20261224T105722Z
+    when: 2026-12-24T11:26:42Z
+    note: design complete, no questions
