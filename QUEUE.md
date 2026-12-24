@@ -8,10 +8,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 |---|---|---|---|
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
-| loop-requires-host | 3 | pr-ready | merge (jeff) |
 | prebuilt-artifacts | 3 | held |  |
 | minimal-vm-vz | 4 | queued | design (cloud) |
-| relay-refuses-self-dial | 4 | pr-ready | publish (cloud) |
+| relay-refuses-self-dial | 4 | working | build (cloud, leased to cloud/20261224T021641Z) |
 | relay-shape-linux-vm | 4 | queued | design (cloud) |
 | vz-relay-vm | 4 | queued | design (cloud, waits for minimal-vm-vz) |
 | workdir-in-context | 4 | held |  |
@@ -78,11 +77,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | appliance-check-capture-missed | 85 | idea |  |
 | relay-host-mode-removal | 87 | idea |  |
 
-54 items have merged (`items/done/`).
-
-## Needs Jeff, 1: only he can finish these
-
-- loop-requires-host: merge: buildwarden/buildwarden-ai-workflow#35 into main
+55 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -154,12 +149,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 - config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
 - the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
-- loop-requires-host: validate/macos-any: buildwarden/buildwarden-ai-workflow lists no native.unaffected.macos-any, so every change of its branch re-runs the host
-- the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
-- validate/macos-any: the profile of buildwarden/buildwarden-ai-workflow at main lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
-- validate/macos-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
-- the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- validate/macos-any: the profile of buildwarden/buildwarden-driver-container at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - validate/macos-finch: the profile of buildwarden/buildwarden at main lists no native.checks.macos-finch, so a round after any change of the branch re-runs the whole suite
 - validate/macos-vz: the profile of buildwarden/buildwarden at main lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at main lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
@@ -169,6 +158,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/macos-vz: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - relay-refuses-self-dial: validate/macos-any: buildwarden/buildwarden-relay lists no native.unaffected.macos-any, so every change of its branch re-runs the host
 - validate/macos-any: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
+- validate/macos-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-vz: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/macos-vz: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
