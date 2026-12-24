@@ -182,3 +182,6 @@ leases:
       buildwarden/buildwarden-specs: fca57036a8839f27870932dc41d8405b16f4a54c
     why: published
     stalled: true
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261224T235003Z
+    until: 2026-12-25T01:50:36Z
