@@ -57,7 +57,11 @@ of a relay's control plane on a shared switch is relay-control-plane-build-link.
 buildwarden-specs with a merge commit, not a squash (the relay's pins name its head by
 commit), then buildwarden-relay, buildwarden. Jeff makes the specifications' development tags
 after the first: `conformance/v0.3.0-dev.4` first, one set for this item and
-relay-minimal-vm together. If `conformance/v0.3.0-dev.4` is tagged on the trunk before
+relay-minimal-vm together. The other six are bootstrap-config/v0.2.0-dev.2,
+collector-inputs/v0.2.0-dev.2, collector-outputs/v0.2.0-dev.3, relay-claim/v0.2.0-dev.3,
+relay-guest-api/v0.2.0-dev.2 and relay-release-forms/v0.1.0-dev.3, pushed one at a time
+(GitHub starts no run when more than three arrive in one push). The relay's pins then move
+from the commit to the tags in buildwarden-relay#18, before it merges. If `conformance/v0.3.0-dev.4` is tagged on the trunk before
 buildwarden-specs#23 merges, that branch has to move to v0.3.0-dev.5 first.
 
 ## For the designer
