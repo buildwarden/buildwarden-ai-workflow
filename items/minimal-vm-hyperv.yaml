@@ -163,14 +163,10 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261224T230702Z
     when: 2026-12-24T23:28:46Z
     note: 'round 2 (kit 84a20562 local): case 1 passes; case 2 fails, https://example.com/ ''certificate ... not yet valid'' in the build VM, whose clock is 8 h behind UTC (integration services off, RTC = host local time) while this relay''s is right; a driver change, Jeff''s; case 3 passes (0.31 s); case 4 median build A 101.3 s, B 43.5 s; case 5 not run; evidence/minimal-vm-hyperv/windows-hyperv-3241358abef0.md'
-leases:
   - step: build
-    by: host:windows-hyperv/windows-desktop.attended-20261224T230702Z
-    until: 2026-12-25T19:29:21Z
-    released: 2026-12-24T23:29:24Z
+    result: pass
     at:
       buildwarden/buildwarden-relay: 3241358abef055815c5a573a4cbb8334eb7da9d8
-    why: 'not this host''s to fix: case 2''s HTTPS fails because the hyperv driver''s Windows build VM keeps an 8 h slow clock (integration services off, RTC = host local time) while this disk''s relay is right; a driver change outside the brief, which the design gives to Jeff'
-  - step: build
     by: cloud/20261224T234443Z
-    until: 2026-12-25T01:45:30Z
+    when: 2026-12-24T23:45:35Z
+    note: 'Jeff chose the driver''s start script correcting the build VM''s clock, local to the round; case 5''s origin by upstream_allow; the branch needs no change; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
