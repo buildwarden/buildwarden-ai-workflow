@@ -19,6 +19,12 @@ conformance harness cannot launch it.
 
 ## For the designer
 
+- Decision 9 (a guest that resets ends firecracker) does not hold with the image as merged: its
+  init asks for power-off, which firecracker has not, and the VM halts and stays up (Linux
+  tester, firecracker 1.18.0, 2026-12-24). relay-vm-restart-without-power-off (filed
+  2026-12-24) makes the init restart there: have it merged before the round.
+- For q1: that tester booted the image's `vmlinuz` as it is, to its claim port in 3.2 s, with
+  256 and 512 MiB. Results: https://claude.ai/artifact/9GeN2N7kMW48zgooc4FaTm.
 - The note for vz (the DHCP client's broadcast replies) is in minimal-vm-vz's note.
 
 ## Decided without Jeff

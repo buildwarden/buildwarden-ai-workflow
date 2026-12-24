@@ -10,8 +10,20 @@ Hyper-V boots only from UEFI, so it needs the same files in another format.
 - 2026-12-23: the hyperv driver goes straight to the released image at M6.
 - 2026-12-23: the common image is the default everywhere; a build of its own is for a
   platform with no viable way to use it, as Hyper-V may be. It is built on Linux.
+- 2026-12-24: the image sets its clock from Hyper-V ("File them for the new image", on a card
+  about the three image faults). The fix is this item's, as the module list it changes is.
 
 ## For the designer
+
+- The clock fix: add `hv_utils` to `appliance/modules-hyperv`, loaded before the init first
+  reads the clock. On windows-hyperv (2026-12-24) the guest's clock was 8 h behind UTC in all
+  three boots without it, and right from the init's first reading with it. Like `hv_storvsc`
+  it registers on VMBus, so it belongs in that list and not the common one. The round should
+  compare the relay's clock with the host's UTC time.
+- The image already boots there as a UKI on a VHDX, and takes a DHCP lease from the Default
+  Switch. Results: https://claude.ai/artifact/9GeN2N7kMW48zgooc4FaTm.
+- relay-vm-announce-address (filed 2026-12-24) cures a 60 s claim wait with a static address
+  there: have it merged before the round.
 
 - From relay-minimal-vm's review (f4): the init's DHCP client hears only replies sent to the
   broadcast address, as its messages' broadcast flag asks. A server that replies unicast all
