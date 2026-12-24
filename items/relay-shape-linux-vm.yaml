@@ -54,6 +54,16 @@ questions:
     answer: 'Option 3, a written offer beside option 2''s links (Jeff, 2026-12-24). The release notes link Alpine''s source for the kernel and its modules at the pinned tag, and the kernel.org tarball, and offer the corresponding source on request for three years. No source file in the release and no source role. BuildWarden''s core will not be a commercial product. Jeff will also ask other maintainers and a lawyer, so this may change. Correction to option 2 above: a pointer alone is not enough under GPLv2 section 3 even for noncommercial distribution, unless a written offer that was received is passed on (3c).'
     answered_at: 2026-12-24T18:35:01Z
     applied: design
+findings:
+  - id: f1
+    class: fix
+    rule: docs/invariants.md, Toolchains and forks are pinned in one place
+    where: buildwarden/buildwarden-relay:docs/invariants.md:286
+    text: 'The invariant''s row is false at this head: it says the Go modules that drive a relay (conformance/*/, parity/driver, bench) name one harness and that check-pins enforces it, with xtask''s unit tests as its proof. The diff exempts both release suites in xtask/src/parity.rs pin_problems (RELEASE_SUITES), conformance/relay-shape-linux-vm requires v0.3.0-dev.6 beside the others'' v0.3.0-dev.5, and no unit test holds the exemption to those two suites. parity/README.md lines 11 and 15 and the head of xtask/src/parity.rs say the same as the row. Trigger: check-pins passes at this head with two harness versions under conformance/*/, which the row says it refuses. Fix: say in the row that it holds the five suites that run against a relay, parity/driver and bench, and that a release''s two suites may each name another, and why; correct the other two texts; add a unit test that a relay suite''s pin at another harness is still refused and a release suite''s is not.'
+    by: cloud/20261224T185118Z
+    found_at:
+      buildwarden/buildwarden-relay: c891feb97f36a46edec0cf08ec0c5fc437fcd012
+      buildwarden/buildwarden-specs: 08dd50ccb867afbc8db29d8f5ba7d77eb9a0b8f3
 marks:
   - step: design
     result: pass
