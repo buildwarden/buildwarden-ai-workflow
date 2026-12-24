@@ -79,3 +79,7 @@ marks:
     by: cloud/20261224T185524Z
     when: 2026-12-24T19:37:59Z
     note: 'f4: Before the round and Attended disagree for a later non-service commit'
+leases:
+  - step: build
+    by: cloud/20261224T185524Z
+    until: 2026-12-24T21:38:20Z
