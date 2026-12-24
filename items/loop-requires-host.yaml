@@ -106,7 +106,12 @@ marks:
     by: cloud/20261224T002652Z
     when: 2026-12-24T01:14:02Z
     note: f1 and f2 are fixed; no finding on the delta
-leases:
   - step: validate/macos-any
+    result: fail
+    at:
+      buildwarden/buildwarden: fba93472426db6bb978a2a20b20736ac6d9267a4
+      buildwarden/buildwarden-ai-workflow: 8092a88acfa4ed840987e2279e721099a9969f03
+      buildwarden/buildwarden-driver-container: f42eed5815cd1aa95e2ccb738556956db89f4629
     by: host:macos-any/macbook.attended-20261224T011157Z
-    until: 2026-12-24T21:12:12Z
+    when: 2026-12-24T01:16:30Z
+    note: 'ai-workflow make test fails: TestTick (worked, forced, claude failed, left a lease, a stale host) gets exit 1, because native-tick.sh''s PATH puts /opt/homebrew/bin ahead of the test''s fake claude, so Homebrew''s real claude runs with the test key (''Invalid API key''); the trunk f61e0a2c7fac fails the same way; every other command passed (buildwarden build/help/test/conformance, driver-container build/test, ai-workflow build); evidence/loop-requires-host/macos-any-8092a88acfa4.md'
