@@ -118,7 +118,11 @@ marks:
     by: cloud/20261224T185118Z
     when: 2026-12-24T20:10:53Z
     note: 'f1: three texts still state the old harness-pin rule, and the exemption has no test'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 9b4773e5ef1d5d4988c89b5d7709f8b4e4148368
+      buildwarden/buildwarden-specs: b88188346b1aea78a88c4d3e046ace54e41efe36
     by: cloud/20261224T185118Z
-    until: 2026-12-24T22:11:19Z
+    when: 2026-12-24T20:37:36Z
+    note: 'f1 and f2 fixed; CI and the release dry run green; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
