@@ -17,3 +17,7 @@ marks:
     by: cloud/20261224T185524Z
     when: 2026-12-24T19:31:38Z
     note: 'AGENTS.md: windows-hyperv rounds run unattended against the installed service; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261224T185524Z
+    until: 2026-12-24T21:32:20Z
