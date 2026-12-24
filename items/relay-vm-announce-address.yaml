@@ -31,7 +31,10 @@ marks:
     by: cloud/20261224T185524Z
     when: 2026-12-24T19:23:08Z
     note: 'announce by one UDP datagram to the gateway after the firewall; qemu check catches its absence; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden-relay: f4401c55d6ae8fecc0995087b1ef22608819968f
     by: cloud/20261224T185524Z
-    until: 2026-12-24T21:25:00Z
+    when: 2026-12-24T19:31:20Z
+    note: 'f1: no test for a static link that never comes up'
