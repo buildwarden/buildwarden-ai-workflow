@@ -111,3 +111,7 @@ marks:
     by: cloud/20261224T002652Z
     when: 2026-12-24T00:36:14Z
     note: 'f1 and f2 fixed, and the notes f3 to f5; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261224T002652Z
+    until: 2026-12-24T02:36:43Z
