@@ -27,7 +27,22 @@ work:
     branch: feat/relay-linux-only
 hosts:
   - macos-qemu
-leases:
-  - step: design
+triggers:
+  - kind: seam
+    why: conformance/targets/relay-host.toml loses its darwin entry and the conformance documents change; no specification or suite changes
     by: cloud/20261224T002400Z
-    until: 2026-12-24T02:23:48Z
+    raised_at: 2026-12-24T00:26:56Z
+  - kind: security
+    why: crates/, xtask/, release.yml and rust-toolchain.toml change; no boundary moves and no invariant is relaxed
+    by: cloud/20261224T002400Z
+    raised_at: 2026-12-24T00:26:56Z
+  - kind: surface
+    why: off Linux the relay says it runs on Linux only (exit 1), Mac-only refusals and usage go, a release has two binaries, and four xtask commands change what they print or refuse
+    by: cloud/20261224T002400Z
+    raised_at: 2026-12-24T00:26:56Z
+marks:
+  - step: design
+    result: pass
+    by: cloud/20261224T002400Z
+    when: 2026-12-24T00:26:56Z
+    note: design complete; no question open
