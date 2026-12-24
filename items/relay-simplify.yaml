@@ -1,0 +1,15 @@
+item: relay-simplify
+title: 'Simplify the relay: no unikernel, no host mode, one crate'
+kind: scoped
+priority: 5
+after:
+  - relay-shape-linux-vm
+brief:
+  problem: The relay carries two ways to run that no driver will use, the Hermit unikernel and host mode. They cost three forks, two nightly compilers, CI jobs on every change, a second network stack, two unsafe exceptions and a split into crates that only the unikernel needed.
+work:
+  - repository: buildwarden/buildwarden-specs
+    trunk: program/componentization
+    branch: feat/relay-simplify
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/relay-simplify
