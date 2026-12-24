@@ -46,3 +46,20 @@ conformance harness cannot launch it.
   `after` does not name it; the item file is not the designer's to edit.
 - The target's `kernel` is `target/appliance/x86_64/vmlinuz`, the file the qemu target boots,
   and `[firecracker].kernel` takes what firecracker's boot-source takes, a `bzImage` or an ELF.
+- Build: every VM launcher's start makes the instance a directory of its own (mode 0700, removed
+  by Stop), which vm.go hands the program's argv; only firecracker writes to it (its
+  configuration), so the token file has one shared home and lifetime.
+- Build: `relay.pre_claim_address = false` on a non-`ip` link is allowed for firecracker as for
+  qemu and vz, so that a firecracker target on `frames` gets the launcher's own refusal, not the
+  generic one.
+- Build: `launch.Attach` takes a firecracker target before the darwin branch, so that on any
+  host but linux/amd64 the refusal is the design's wording.
+- Build: the launcher's stand-in tests run on the host process's socket links (no root, tier 0),
+  like vz's; the persistent taps were checked by hand as root here (reopened by name with
+  `IFF_VNET_HDR`, as firecracker opens them). The real boot is linux-kvm's round.
+
+## Merge order
+
+1. buildwarden-specs PR 26.
+2. buildwarden-relay PR 26, whose pins name specs PR 26's head (`INTERIM`) until its tags are
+   made; its last commit then moves the pins to the tags.
