@@ -134,7 +134,12 @@ marks:
     by: cloud/20261224T002652Z
     when: 2026-12-24T01:27:17Z
     note: 'TestTick''s fake claude runs on a Mac that has a real one; test only; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: c8dffc1e31549953886cd1d15c899721ff0d8cdc
+      buildwarden/buildwarden-ai-workflow: fa77056c6c375fe85da8a457569c36188c38ed15
+      buildwarden/buildwarden-driver-container: f42eed5815cd1aa95e2ccb738556956db89f4629
     by: cloud/20261224T002652Z
-    until: 2026-12-24T03:29:33Z
+    when: 2026-12-24T01:34:44Z
+    note: no fix finding on the delta; f3 noted, a redundant PATH entry in the tests
