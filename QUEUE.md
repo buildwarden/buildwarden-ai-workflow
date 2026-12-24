@@ -11,13 +11,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | container-rust-relay | 4 | needs-host | validate/macos-finch (host:macos-finch, leased to host:macos-finch/macbook.attended-20261224T205406Z) |
 | qemu-relay-vm | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
-| relay-shape-linux-vm | 4 | working |  |
+| relay-shape-linux-vm | 4 | pr-ready | publish (cloud) |
 | relay-shape-oci-image | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
 | vz-relay-vm | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| minimal-vm-firecracker-vz | 5 | needs-jeff |  |
-| minimal-vm-hyperv | 5 | working | build (cloud) |
+| minimal-vm-firecracker-vz | 5 | pr-ready | merge (machine:windows-desktop) |
+| minimal-vm-hyperv | 5 | needs-host | validate/windows-hyperv (host:windows-hyperv) |
 | relay-simplify | 5 | queued | design (cloud, waits for relay-shape-linux-vm) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
@@ -88,10 +88,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | container-pull-failure-called-driver-bug | 97 | idea |  |
 
 60 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- minimal-vm-firecracker-vz: q2 (blocks all): publish was given back twice in a row with no new commit (at buildwarden/buildwarden-relay dd6526fe9b9788d6301ecb42a74982f69c618296, buildwarden/buildwarden-specs fca57036a8839f27870932dc41d8405b16f4a54c); the last time: published. What changes before it is tried again?
 
 ## As Jeff chooses, 4: saved for scoping
 
