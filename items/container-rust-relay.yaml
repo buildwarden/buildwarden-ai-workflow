@@ -47,6 +47,16 @@ triggers:
     by: jeff
     raised_at: 2026-12-24T18:57:07Z
     reviewed_at: 2026-12-24T19:02:19Z
+findings:
+  - id: f1
+    class: fix
+    rule: 'design: Security (what was checked is what runs)'
+    where: buildwarden/buildwarden-driver-container:internal/container/relay.go:178
+    text: 'The wrapped image is found again by a tag that keeps only 64 bits of the SHA-256 (contentHash, images.go: 16 hex digits), so it no longer guarantees that what relay_verify checked is what runs, nor DRV-77''s ''another binary is another image''. Trigger: someone who supplies two relay binaries varies trailing bytes until their tags match, a birthday search of about 2^32 hashes, seconds to minutes of work. A build from their source with no check makes warden-relay-image:<tag> from the first, and the image is kept by design. A later build sets relay_verify = sha256:<the second>, an audited clean binary: Get checks it and passes, imageExists finds the tag, and the first, unchecked binary runs. Found by reading; no collision was computed. Suggested fix: name the relay''s image by the whole digest (64 hex digits is a valid tag), and update the guide''s example line. The holder''s tag has the same length in the trunk, but its binary is built from the driver''s own source tree, not taken from a configurable source.'
+    by: cloud/20261224T190217Z
+    found_at:
+      buildwarden/buildwarden: 4857aa62a18a084c5b6a1cfab8ff7b7e6c42e183
+      buildwarden/buildwarden-driver-container: 9b298ec925982b00e8d04e97c184b7a070b51aa7
 marks:
   - step: design
     result: pass
