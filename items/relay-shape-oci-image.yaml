@@ -1,0 +1,15 @@
+item: relay-shape-oci-image
+title: Each relay release publishes the relay's container image, as a specified release shape
+kind: scoped
+priority: 4
+after:
+  - relay-shape-linux-vm
+brief:
+  problem: The container driver can run a named relay image, but no release publishes one that holds the Rust relay, and relay-release-forms wants a shape's own document (FORM-15) before a release may carry one.
+work:
+  - repository: buildwarden/buildwarden-specs
+    trunk: program/componentization
+    branch: feat/relay-shape-oci-image
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/relay-shape-oci-image
