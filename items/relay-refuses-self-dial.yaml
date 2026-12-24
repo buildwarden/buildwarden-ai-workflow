@@ -34,6 +34,8 @@ work:
     pr: 202
     after:
       - buildwarden/buildwarden-specs
+hosts:
+  - macos-any
 triggers:
   - kind: seam
     why: amends GUEST-46 and adds the claim's upstream_allow (CLAIM-56), with cases in both suites

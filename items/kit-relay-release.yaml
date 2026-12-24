@@ -25,6 +25,8 @@ work:
     trunk: program/componentization
     branch: feat/kit-relay-release
     pr: 201
+hosts:
+  - macos-any
 triggers:
   - kind: security
     why: a build's upstream TLS trusts the host's CA certificates
