@@ -66,3 +66,6 @@ leases:
   - step: review
     by: cloud/20261224T002400Z
     until: 2026-12-24T02:55:13Z
+  - step: validate/macos-qemu
+    by: host:macos-qemu/macbook.attended-20261224T005554Z
+    until: 2026-12-24T20:56:07Z
