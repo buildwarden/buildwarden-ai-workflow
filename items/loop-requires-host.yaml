@@ -42,6 +42,12 @@ findings:
       buildwarden/buildwarden: fba93472426db6bb978a2a20b20736ac6d9267a4
       buildwarden/buildwarden-ai-workflow: 5d607cd96886fffe3ab3bd9e2f40e6caed55b3e6
       buildwarden/buildwarden-driver-container: f42eed5815cd1aa95e2ccb738556956db89f4629
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden: fba93472426db6bb978a2a20b20736ac6d9267a4
+      buildwarden/buildwarden-ai-workflow: 8092a88acfa4ed840987e2279e721099a9969f03
+      buildwarden/buildwarden-driver-container: f42eed5815cd1aa95e2ccb738556956db89f4629
+    closed_by: cloud/20261224T002652Z
   - id: f2
     class: note
     rule: Changing the loop
