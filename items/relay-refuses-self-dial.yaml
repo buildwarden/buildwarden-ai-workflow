@@ -305,3 +305,7 @@ marks:
     by: cloud/20261224T013649Z
     when: 2026-12-24T01:38:02Z
     note: 'delta b2538dd..18f9d9a: f6-f8 fixed'
+leases:
+  - step: validate/macos-any
+    by: host:macos-any/macbook.attended-20261224T014405Z
+    until: 2026-12-24T21:44:14Z
