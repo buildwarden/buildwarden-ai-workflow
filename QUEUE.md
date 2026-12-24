@@ -9,8 +9,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| minimal-vm-vz | 4 | queued | design (cloud) |
-| relay-refuses-self-dial | 4 | pr-ready | merge (machine:windows-desktop) |
+| minimal-vm-vz | 4 | pr-ready | publish (cloud) |
 | relay-shape-linux-vm | 4 | queued | design (cloud) |
 | vz-relay-vm | 4 | queued | design (cloud, waits for minimal-vm-vz) |
 | workdir-in-context | 4 | held |  |
@@ -77,7 +76,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | appliance-check-capture-missed | 85 | idea |  |
 | relay-host-mode-removal | 87 | idea |  |
 
-55 items have merged (`items/done/`).
+56 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -156,9 +155,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - minimal-vm-vz: validate/macos-vz: buildwarden/buildwarden-relay lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
 - minimal-vm-vz: validate/macos-vz: buildwarden/buildwarden-specs lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
 - validate/macos-vz: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
-- relay-refuses-self-dial: validate/macos-any: buildwarden/buildwarden-relay lists no native.unaffected.macos-any, so every change of its branch re-runs the host
-- validate/macos-any: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
-- validate/macos-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-vz: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/macos-vz: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
