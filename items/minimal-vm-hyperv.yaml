@@ -109,7 +109,10 @@ marks:
     by: cloud/20261224T200135Z
     when: 2026-12-24T20:39:58Z
     note: full pass; f1-f4 notes
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 2ffa9960f1cc6a64a7ec66dbd1703835631700a3
     by: cloud/20261224T204555Z
-    until: 2026-12-24T22:46:28Z
+    when: 2026-12-24T20:47:05Z
+    note: 'trunk merged in (relay-vm-announce-address); clean merge; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
