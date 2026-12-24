@@ -247,3 +247,7 @@ marks:
     by: cloud/20261224T230019Z
     when: 2026-12-24T23:36:41Z
     note: 'delta from relay acf2b69 and specs b881883: f4, f6, f7 fixed; notes f8, f9'
+leases:
+  - step: build
+    by: cloud/20261224T235126Z
+    until: 2026-12-25T01:51:38Z
