@@ -401,7 +401,10 @@ marks:
     by: cloud/20261223T191939Z
     when: 2026-12-24T00:38:43Z
     note: '42642ea: malformed is judged from the bytes; what Go cannot read is left out (q3); f17 to f21 fixed'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: 42642ea73a4008076f91b00cc657fd626f7821dd
     by: cloud/20261223T191939Z
-    until: 2026-12-24T02:40:07Z
+    when: 2026-12-24T00:51:07Z
+    note: 'delta pass at 42642ea: f17 to f21 hold; f22 is a note'
