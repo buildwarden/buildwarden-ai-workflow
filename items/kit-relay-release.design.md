@@ -123,14 +123,19 @@ Refs: kit = buildwarden@4c4d01d4 (`origin/program/componentization`), forms =
     is refused. It covers every certificate that would be sent, the host's and those of
     `upstream_ca_certs`, since the relay refuses the whole claim for one of either.
     - Malformed is what the relay cannot take though it may otherwise look like a root: a
-      certificate that does not parse, one whose parts leave bytes unaccounted for, a
+      certificate that is not whole DER, one whose parts leave bytes unaccounted for, a
       version that does not fit its contents (version 1 with extensions, unique IDs), and
       one over the relay's size limit. The kinds are those found by giving each to the
       published relay.
     - A host certificate that is left out for another reason (expired, distrusted, not a
       CA) is left out as before and never stops a build.
-    - `"allow"` cannot send a certificate that warden cannot read at all, as its trust
-      cannot be checked: it is left out, with its reason.
+    - Well formed is not the same as readable by warden. A certificate that the relay
+      would take and Go's parser does not support (a negative serial number, as the public
+      root EC-ACC has; a key on a curve Go lacks) is not malformed: it is left out with
+      its reason, as before this decision, and stops no build. So the check on the bytes
+      comes first and does not depend on Go's parser.
+    - `"allow"` cannot send a certificate that warden cannot read, as its trust cannot be
+      checked: it is left out, with its reason.
 
 ## How it works
 
