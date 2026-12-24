@@ -1,0 +1,10 @@
+item: relay-vm-restart-without-power-off
+title: The relay VM image halts and never exits where the machine has no power-off, as on Firecracker
+kind: fix
+priority: 5
+brief:
+  problem: 'When the relay exits or a boot stops, the minimal Linux VM''s init (appliance/init/src/boot.rs) asks the kernel to power off. A Firecracker VM has no ACPI power-off, so the kernel prints "Power off not available: System halted instead" and the VM stays up: a driver never sees its relay end, and docs/running.md''s "the VM powers off" is untrue there. Measured on the Linux tester, 2026-12-24, Firecracker 1.18.0, image of b7975e6: three stopped boots were all still running at the 15 s limit. A trial init that restarts instead ended Firecracker, exit 0, in under 3 s, with reboot=k on the command line; without reboot=k it still hung. The fix: the init restarts the machine where power-off is not available, and powers off everywhere else as now. It must not restart where power-off works: Hyper-V starts a VM that resets again, which would offer the claim a second time with the same token. How the init tells the two apart is the builder''s, from what the kernel reports and not from a guess at the hypervisor. docs/running.md says what ends the VM on each, and that a launcher of a machine with no power-off passes reboot=k and must end the VM on a reset. Tests: under qemu, a stopped boot with ACPI off resets and ends qemu (with -no-reboot), and one with ACPI still powers off. qemu''s microvm lacks the keyboard controller reboot=k uses, so it cannot show this. Unchanged: exit statuses, console lines before the end, any driver. minimal-vm-firecracker-vz''s design decision 9 (a guest that resets ends firecracker) needs this fix, and its round on linux-kvm will show it on Firecracker. Results and trial: https://claude.ai/artifact/9GeN2N7kMW48zgooc4FaTm. Filed on Jeff''s card of 2026-12-24.'
+work:
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/relay-vm-restart-without-power-off
