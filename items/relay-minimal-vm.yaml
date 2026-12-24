@@ -269,3 +269,7 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261223T222108Z
     when: 2026-12-23T22:36:38Z
     note: 'Both arches built; own check ok; check-firewall ok; CI run 51442191912''s appliance-x86_64: appliance check ok 10 of 10, all 10 DISCOVERs after the late link each time, manifest sha256 8decbdb58348ddd9f59960eb25ce11676c65ff3767d3e966ff9bd12ad1383462; conformance run -target relay-appliance-x86_64 on it: 7, 11, 8, 48+7 n/a, 64+6 n/a, 0 failed; nothing failed even once. evidence/relay-minimal-vm/linux-kvm-2dc0bf8c4c01.md'
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261224T002002Z
+    until: 2026-12-24T02:20:35Z
