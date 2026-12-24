@@ -64,3 +64,57 @@ real	0m0.004s
 HTTP/2 200 
 utun: 6 bridge: 1
 ```
+
+## driver-conformance, 2026-12-24 20:54 to 20:57Z (session `macbook.attended-20261224T205406Z`)
+
+The step was claimed again to finish this round at the same heads, not to
+repeat it; what passed above stands. The documented command was run with one
+change, named here: `--base-image mirror.gcr.io/library/alpine:3.20` in
+place of `alpine:3.20`, Google's mirror of the same Docker Hub image, as
+Docker Hub still answered 429. Finch's own configuration was not changed (no
+registry mirror set). `finch pull mirror.gcr.io/library/alpine:3.20` exit 0.
+
+```
+make driver-conformance DRIVER_CONFORMANCE_FLAGS="--driver-arg=--runtime=finch --base-image mirror.gcr.io/library/alpine:3.20 --skip shell"   # exit 0, 170 s
+ok   static: describe (DRV-36)
+ok   static: declarations (DRV-1, DRV-3, DRV-23, DRV-C1, DRV-C4, DRV-C11)
+ok   static: capabilities (DRV-37)
+ok   static: relay shapes (DRV-71)
+ok   static: undeclared argument (DRV-C2, DRV-30, DRV-68)
+ok   static: only the named file (DRV-C3)
+ok   static: tables it does not own (DRV-C4, DRV-C5)
+ok   static: config file and key refused (DRV-C6, DRV-C7, DRV-68)
+ok   static: relay keys refused (DRV-C13, DRV-C14, DRV-C15, DRV-C7)
+ok   static: a listed key in another letter case (DRV-C12, DRV-C7)
+ok   static: reap with its config file gone (DRV-C10)
+ok   static: probes (DRV-30, DRV-31)
+ok   static: guests (DRV-84, DRV-30, DRV-31)
+ok   static: unlisted commands (DRV-21, DRV-23)
+ok   static: contract version (DRV-69)
+ok   static: invalid request (DRV-70)
+ok   static: reap of an unknown build (DRV-24)
+ok   static: run with no start (DRV-50)
+ok   static: image-list and doctor (DRV-25, DRV-26)
+skip static: ext with no request (DRV-34): ext is not listed
+ok   lifecycle[linux]: probe (DRV-30, DRV-32, DRV-33, DRV-84)
+ok   lifecycle[linux]: sequence (DRV-16, DRV-20, DRV-39, DRV-42, DRV-44, DRV-45, DRV-46, DRV-47, DRV-49)
+ok   lifecycle[linux]: success (DRV-14, DRV-15, DRV-43, DRV-45)
+ok   lifecycle[linux]: inputs (DRV-45)
+ok   lifecycle[linux]: failure (DRV-45)
+ok   lifecycle[linux]: stop (DRV-24, DRV-49)
+ok   lifecycle[linux]: end of input (DRV-50, DRV-51)
+ok   lifecycle[linux]: orphaned (DRV-51)
+ok   lifecycle[linux]: kill (DRV-24, DRV-61, DRV-C10)
+ok   lifecycle[linux]: reap (DRV-24)
+ok   lifecycle[linux]: diagnostics (DRV-45)
+ok   lifecycle[linux]: two at once (DRV-45)
+ok   lifecycle[linux]: clean (DRV-27, DRV-55, DRV-58)
+skip lifecycle[linux]: keep (DRV-24, DRV-49): capabilities.keep is none
+skip lifecycle[linux]: shell (DRV-28, DRV-53, DRV-65, DRV-66): skipped with --skip
+ok   lifecycle[linux]: exited (DRV-48)
+ok   lifecycle[linux]: doctor (DRV-25)
+guest linux: pass (skipped with --skip: shell)
+```
+
+34 ok, no FAIL, no 429. `make build-link` is still to run: its base image is
+docker.io's, so it waits for Docker Hub's limit to reset.
