@@ -8,7 +8,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 |---|---|---|---|
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
-| loop-requires-host | 3 | pr-ready | publish (cloud) |
+| loop-requires-host | 3 | pr-ready | merge (jeff) |
 | prebuilt-artifacts | 3 | held |  |
 | minimal-vm-vz | 4 | queued | design (cloud) |
 | relay-refuses-self-dial | 4 | pr-ready | publish (cloud) |
@@ -79,6 +79,10 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-host-mode-removal | 87 | idea |  |
 
 54 items have merged (`items/done/`).
+
+## Needs Jeff, 1: only he can finish these
+
+- loop-requires-host: merge: buildwarden/buildwarden-ai-workflow#35 into main
 
 ## As Jeff chooses, 4: saved for scoping
 
