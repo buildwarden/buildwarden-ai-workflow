@@ -60,6 +60,13 @@ questions:
     answer: '1: boot vmlinuz as it is, no unpacked kernel and no image change (Jeff, on a card, 2026-12-24). 2: not put to him, as it no longer needs an answer: minimal-vm-vz has merged, so its shared vm.go is on the trunk and there is nothing to wait for.'
     answered_at: 2026-12-24T19:10:20Z
     applied: design
+  - id: q2
+    text: 'publish was given back twice in a row with no new commit (at buildwarden/buildwarden-relay dd6526fe9b9788d6301ecb42a74982f69c618296, buildwarden/buildwarden-specs fca57036a8839f27870932dc41d8405b16f4a54c); the last time: published. What changes before it is tried again?'
+    options:
+      - retry it as it is
+    blocks: all
+    by: cloud/20261224T232836Z
+    asked_at: 2026-12-24T23:29:27Z
 findings:
   - id: f1
     class: note
@@ -167,3 +174,9 @@ leases:
   - step: publish
     by: cloud/20261224T232836Z
     until: 2026-12-25T01:29:10Z
+    released: 2026-12-24T23:29:27Z
+    at:
+      buildwarden/buildwarden-relay: dd6526fe9b9788d6301ecb42a74982f69c618296
+      buildwarden/buildwarden-specs: fca57036a8839f27870932dc41d8405b16f4a54c
+    why: published
+    stalled: true
