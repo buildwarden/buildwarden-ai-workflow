@@ -166,6 +166,16 @@ findings:
       buildwarden/buildwarden: b2538dddc38f236d177c7fd8086bc05d35ed38bd
       buildwarden/buildwarden-relay: 0d1161eb32c10f52ef223a1ab18154bc8528fd95
       buildwarden/buildwarden-specs: 2f79d8a8c432ddf1049ef8a1a5d786fa6a0f0f08
+  - id: f7
+    class: note
+    rule: GLOBAL-01
+    where: buildwarden/buildwarden:driver/session.go:124
+    text: 'ClaimRelay''s doc comment says that a refusal of any unknown claim field is returned as a FixableError with oldRelayFix. Since the merge two fields are exceptions: upstream_allow returns *UpstreamAllowError, which the caller words, and upstream_system_ca is claimed once more without it. A caller written from the comment would miss the first. Suggested: name both there.'
+    by: cloud/20261224T013040Z
+    found_at:
+      buildwarden/buildwarden: b2538dddc38f236d177c7fd8086bc05d35ed38bd
+      buildwarden/buildwarden-relay: 0d1161eb32c10f52ef223a1ab18154bc8528fd95
+      buildwarden/buildwarden-specs: 2f79d8a8c432ddf1049ef8a1a5d786fa6a0f0f08
 marks:
   - step: design
     result: pass
