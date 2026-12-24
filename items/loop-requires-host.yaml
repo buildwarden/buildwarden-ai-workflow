@@ -13,9 +13,15 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/loop-requires-host
+    after:
+      - buildwarden/buildwarden-ai-workflow
   - repository: buildwarden/buildwarden-driver-container
     trunk: program/componentization
     branch: feat/loop-requires-host
+    after:
+      - buildwarden/buildwarden-ai-workflow
+hosts:
+  - macos-any
 leases:
   - step: build
     by: cloud/20261224T002652Z
