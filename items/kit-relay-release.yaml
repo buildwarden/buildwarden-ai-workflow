@@ -393,3 +393,7 @@ marks:
     by: cloud/20261223T191939Z
     when: 2026-12-24T00:38:43Z
     note: '42642ea: malformed is judged from the bytes; what Go cannot read is left out (q3); f17 to f21 fixed'
+leases:
+  - step: review
+    by: cloud/20261223T191939Z
+    until: 2026-12-24T02:40:07Z
