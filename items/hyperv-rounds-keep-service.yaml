@@ -26,6 +26,14 @@ findings:
     by: cloud/20261224T185524Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: bed328c0f15b6164d72b9fd3a8b5ef03b09debe5
+  - id: f3
+    class: note
+    rule: brief
+    where: buildwarden/buildwarden-driver-hyperv:AGENTS.md:74
+    text: '''The service''s sources'' leave out the Makefile''s service target (line 55-59: GOOS, CGO_ENABLED, no -trimpath or ldflags), which the service is built by. A later change to that target, such as adding -trimpath or ldflags, changes the installed binary without counting as touching the service, so rounds would run against the older build. Consider naming the Makefile''s service target among the sources, or saying why it is left out.'
+    by: cloud/20261224T185524Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: bed328c0f15b6164d72b9fd3a8b5ef03b09debe5
 marks:
   - step: build
     result: pass
