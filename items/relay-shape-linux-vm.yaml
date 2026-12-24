@@ -160,3 +160,7 @@ marks:
     by: cloud/20261224T212501Z
     when: 2026-12-24T21:27:59Z
     note: 'the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261224T212501Z
+    until: 2026-12-24T23:28:40Z
