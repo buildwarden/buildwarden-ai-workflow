@@ -100,3 +100,7 @@ marks:
     by: cloud/20261224T190217Z
     when: 2026-12-24T19:44:52Z
     note: 'f1: the wrapped image''s tag keeps 64 bits of the digest'
+leases:
+  - step: build
+    by: cloud/20261224T190217Z
+    until: 2026-12-24T21:45:05Z
