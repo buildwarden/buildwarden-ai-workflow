@@ -333,10 +333,16 @@ marks:
     by: cloud/20261224T021641Z
     when: 2026-12-24T02:22:44Z
     note: 'relay pins at the tags of specs 7a2ad21; gate, and suites on host, vm and container pass; warden trunk (#204) merged in; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: 0f56facee53b9ee57cd916897f5764e7162665a8
+      buildwarden/buildwarden-relay: f28d383676661cb6a2fce2e41ed2e0a92a9d6726
+      buildwarden/buildwarden-specs: 2f79d8a8c432ddf1049ef8a1a5d786fa6a0f0f08
     by: cloud/20261224T022313Z
-    until: 2026-12-24T04:23:17Z
+    when: 2026-12-24T02:25:47Z
+    note: independent delta review passed at relay f28d383, buildwarden 0f56fac; its one note, f9, fixed after it in the item's note
+leases:
   - step: validate/macos-any
     by: host:macos-any/macbook.attended-20261224T022406Z
     until: 2026-12-24T22:24:11Z
