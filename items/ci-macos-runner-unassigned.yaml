@@ -57,6 +57,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 99d78fe1cab8d5934371106dac4e4755b15a245c
       buildwarden/buildwarden-driver-container: 717287f49b53721bebf70daa41165d043581e43d
+  - id: f5
+    class: note
+    rule: Native validation
+    where: buildwarden/buildwarden-driver-container:AGENTS.md:58
+    text: '''macos-any needs neither'' is ambiguous: the sentence lists make build, make warden and make build in a buildwarden worktree, and make build is itself a macos-any case. ''macos-any needs only its own two commands'' would be clear.'
+    by: cloud/20261224T002652Z
+    found_at:
+      buildwarden/buildwarden: 99d78fe1cab8d5934371106dac4e4755b15a245c
+      buildwarden/buildwarden-driver-container: 717287f49b53721bebf70daa41165d043581e43d
 marks:
   - step: build
     result: pass
