@@ -203,3 +203,6 @@ leases:
   - step: validate/container-any
     by: host:container-any/windows-desktop.attended-20261224T203225Z
     until: 2026-12-25T16:32:54Z
+  - step: validate/macos-finch
+    by: host:macos-finch/macbook.attended-20261224T205406Z
+    until: 2026-12-25T16:54:18Z
