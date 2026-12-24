@@ -342,7 +342,12 @@ marks:
     by: cloud/20261224T022313Z
     when: 2026-12-24T02:25:47Z
     note: independent delta review passed at relay f28d383, buildwarden 0f56fac; its one note, f9, fixed after it in the item's note
-leases:
   - step: validate/macos-any
+    result: pass
+    at:
+      buildwarden/buildwarden: 0f56facee53b9ee57cd916897f5764e7162665a8
+      buildwarden/buildwarden-relay: f28d383676661cb6a2fce2e41ed2e0a92a9d6726
+      buildwarden/buildwarden-specs: 2f79d8a8c432ddf1049ef8a1a5d786fa6a0f0f08
     by: host:macos-any/macbook.attended-20261224T022406Z
-    until: 2026-12-24T22:24:11Z
+    when: 2026-12-24T02:26:01Z
+    note: 'wf from main 03e0830; darwin/arm64, unprivileged, uncached, each on its first run: make build 3s, warden --help 1s, make test 58s, conformance collector-disk 5s, the live tests through native-run 19s (all six TestLive pass); evidence/relay-refuses-self-dial/macos-any-0f56facee53b.md'
