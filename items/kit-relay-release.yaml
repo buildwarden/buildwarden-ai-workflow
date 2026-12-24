@@ -312,3 +312,7 @@ marks:
     by: cloud/20261223T191939Z
     when: 2026-12-24T00:07:02Z
     note: '34b7c5d: malformed_ca_certs (q2), f14 to f16 fixed'
+leases:
+  - step: review
+    by: cloud/20261223T191939Z
+    until: 2026-12-24T02:09:13Z
