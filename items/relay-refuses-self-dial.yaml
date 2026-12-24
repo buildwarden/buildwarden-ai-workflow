@@ -197,7 +197,12 @@ marks:
     by: cloud/20261224T005844Z
     when: 2026-12-24T01:05:06Z
     note: full pass at specs 2f79d8a, relay 0755afd, warden ac7abbc; f1-f4 fixed; f5 is a note
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: ac7abbcdf9c651f0e98ebfb915ac9be66c70aac8
+      buildwarden/buildwarden-relay: 0d1161eb32c10f52ef223a1ab18154bc8528fd95
+      buildwarden/buildwarden-specs: 2f79d8a8c432ddf1049ef8a1a5d786fa6a0f0f08
     by: cloud/20261224T010521Z
-    until: 2026-12-24T03:05:35Z
+    when: 2026-12-24T01:12:41Z
+    note: 'relay trunk (#20, Linux only) merged in at 0d1161e; gate, and suites on host, vm and container pass; oci left to CI; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
