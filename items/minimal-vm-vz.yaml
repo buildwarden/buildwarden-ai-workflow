@@ -41,6 +41,7 @@ questions:
     asked_at: 2026-12-24T02:40:54Z
     answer: 'Sockets for the suites, and one separate check on the NAT: the image boots, gets its lease by DHCP and answers on its claim port (Jeff, on a card, 2026-12-23)'
     answered_at: 2026-12-24T02:42:36Z
+    applied: design
 leases:
   - step: design
     by: cloud/20261224T023632Z
