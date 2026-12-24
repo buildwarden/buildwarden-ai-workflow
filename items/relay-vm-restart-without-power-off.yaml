@@ -8,7 +8,17 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/relay-vm-restart-without-power-off
-leases:
+    pr: 23
+triggers:
+  - kind: security
+    why: the branch changes appliance/init/Cargo.toml, appliance/init/src/boot.rs, appliance/init/src/end.rs, appliance/init/src/lib.rs, xtask/src/appliance/check.rs, xtask/src/main.rs
+    by: wf
+    raised_at: 2026-12-24T19:23:39Z
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: caf5ed9f95e669af3b1b41c145af500b1a123a8e
     by: cloud/20261224T185524Z
-    until: 2026-12-24T20:55:35Z
+    when: 2026-12-24T19:23:39Z
+    note: 'reset where the kernel log shows no ACPI S5 or PSCI; power off otherwise; qemu acpi=off case catches the fault; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
