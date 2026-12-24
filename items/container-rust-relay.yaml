@@ -133,3 +133,6 @@ leases:
   - step: validate/macos-any
     by: host:macos-any/macbook.attended-20261224T195351Z
     until: 2026-12-25T15:54:00Z
+  - step: validate/container-any
+    by: host:container-any/windows-desktop.attended-20261224T195358Z
+    until: 2026-12-25T15:54:22Z
