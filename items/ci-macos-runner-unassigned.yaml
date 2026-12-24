@@ -143,7 +143,11 @@ marks:
     by: cloud/20261224T002652Z
     when: 2026-12-24T00:38:05Z
     note: f1 and f2 are fixed; the delta is comments and documents only; one note, f6
-leases:
   - step: validate/macos-any
+    result: pass
+    at:
+      buildwarden/buildwarden: c60bb31625032984e6cad8c999468cbccedaa0ee
+      buildwarden/buildwarden-driver-container: add4fe0ee7a052e9cdb1be27b5603a3a6d913a2f
     by: host:macos-any/macbook.attended-20261224T003744Z
-    until: 2026-12-24T20:37:57Z
+    when: 2026-12-24T00:40:43Z
+    note: 'darwin/arm64, unprivileged, each on its first run: buildwarden make build 9s, warden --help 0s, make test 60s, make conformance TARGETS=collector-disk 9s (every suite passed); driver-container make build 0s, make test 56s; evidence/ci-macos-runner-unassigned/macos-any-c60bb3162503.md'
