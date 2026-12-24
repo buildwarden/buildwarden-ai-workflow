@@ -22,3 +22,7 @@ marks:
     by: cloud/20261224T185524Z
     when: 2026-12-24T19:23:39Z
     note: 'reset where the kernel log shows no ACPI S5 or PSCI; power off otherwise; qemu acpi=off case catches the fault; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261224T185524Z
+    until: 2026-12-24T21:25:12Z
