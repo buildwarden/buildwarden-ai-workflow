@@ -24,7 +24,7 @@ work:
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
     branch: feat/relay-shape-linux-vm
-    pr: 25
+    pr: 27
 triggers:
   - kind: seam
     why: a new shape document and suite in buildwarden-specs, relay-shape-linux-vm
