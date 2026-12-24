@@ -261,6 +261,14 @@ findings:
     by: cloud/20261223T191939Z
     found_at:
       buildwarden/buildwarden: 34b7c5d2d76da3643d787555420f266d5373d51e
+  - id: f18
+    class: fix
+    rule: 'design: decision 19, a host certificate left out for another reason never stops a build'
+    where: buildwarden/buildwarden:driver/hostroots/hostroots.go:195
+    text: 'add looks at the dates only where cert != nil, so an expired host certificate that Go does not parse stops the build. Trigger: a root that expired in 2015 and does not parse, in a Linux bundle beside a good one. Run at this head: "host CA certificates: BLOCKED: malformed CA certificates: CN=bp expired ... it does not parse". Decision 19 names "expired" as a reason that never stops a build, and configuration.md says the same with no exception ("such as one that has expired, stops no build"). The old public root EC-ACC, which does not parse, will be such a case once it expires. TestMalformedLeftOutBefore tries "expired" only on one that parses. Suggested fix: UnparsedName already walks past the validity to the subject; read the two dates there and leave the certificate out as expired or not valid yet where they can be read, with a test of each. One whose own content says it is no CA (run: a brainpool server certificate with CA:FALSE) stops it too; read that as well, or have the note, the guide and decision 19 say that it cannot be told.'
+    by: cloud/20261223T191939Z
+    found_at:
+      buildwarden/buildwarden: 34b7c5d2d76da3643d787555420f266d5373d51e
 marks:
   - step: design
     result: pass
