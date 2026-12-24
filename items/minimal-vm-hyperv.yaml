@@ -137,3 +137,7 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261224T212554Z
     when: 2026-12-24T21:53:35Z
     note: 'case 1 (adoption): the relay refuses the unchanged driver''s claim, 400 ''upstream_ca_certs is required'' (kit v0.7.0-dev.7 omits the empty key); the disk boots, reads the seed''s six keys, clock within 2 ms; a driver change, Jeff''s; cases 2-5 not run; evidence/minimal-vm-hyperv/windows-hyperv-3241358abef0.md'
+leases:
+  - step: build
+    by: host:windows-hyperv/windows-desktop.attended-20261224T212554Z
+    until: 2026-12-25T17:54:04Z
