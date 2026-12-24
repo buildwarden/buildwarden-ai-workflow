@@ -184,3 +184,6 @@ leases:
   - step: validate/linux-any
     by: host:linux-any/linux-amd64-tester1.attended-20261224T195321Z
     until: 2026-12-25T15:53:30Z
+  - step: validate/macos-any
+    by: host:macos-any/macbook.attended-20261224T203222Z
+    until: 2026-12-25T16:32:33Z
