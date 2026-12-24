@@ -61,7 +61,12 @@ marks:
     by: cloud/20261224T002652Z
     when: 2026-12-24T00:59:45Z
     note: 'native.required, the three profiles, and the loop''s macOS job removed; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden: fba93472426db6bb978a2a20b20736ac6d9267a4
+      buildwarden/buildwarden-ai-workflow: 5d607cd96886fffe3ab3bd9e2f40e6caed55b3e6
+      buildwarden/buildwarden-driver-container: f42eed5815cd1aa95e2ccb738556956db89f4629
     by: cloud/20261224T002652Z
-    until: 2026-12-24T03:00:11Z
+    when: 2026-12-24T01:05:01Z
+    note: 'f1: the build mark adds a required host no machine can take'
