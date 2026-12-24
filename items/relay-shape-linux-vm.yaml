@@ -92,6 +92,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: c891feb97f36a46edec0cf08ec0c5fc437fcd012
       buildwarden/buildwarden-specs: 08dd50ccb867afbc8db29d8f5ba7d77eb9a0b8f3
+  - id: f4
+    class: note
+    rule: 'Conformance (specs README: every requirement is cited by a case or listed)'
+    where: buildwarden/buildwarden-specs:relay-shape-linux-vm/not-machine-checked.txt:16
+    text: 'The comment says the case that cites LINUXVM-22 does not see one part of it, the reason given without the claim token. The case boots only with warden.claim_token missing, so it also does not see the requirement''s other causes: another warden. word missing, malformed or not the document''s, and a step before the relay that fails. The comment could name those too; buildwarden-relay''s keys.rs tests the words'' refusals.'
+    by: cloud/20261224T185118Z
+    found_at:
+      buildwarden/buildwarden-relay: 9b4773e5ef1d5d4988c89b5d7709f8b4e4148368
+      buildwarden/buildwarden-specs: b88188346b1aea78a88c4d3e046ace54e41efe36
 marks:
   - step: design
     result: pass
