@@ -31,3 +31,6 @@ from the program trunk's build, and writes the record.
   once that item merges.
 - The header of `tools/native/service-timing.ps1` ("once the service of the
   build under test is installed") still holds and is unchanged.
+- For a change that touches the service, a check that fails after Jeff's
+  install from the head is the round's fail, not a give-back: the head's
+  service is what is under test.
