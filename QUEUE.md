@@ -9,14 +9,16 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| minimal-vm-vz | 4 | pr-ready | merge (machine:windows-desktop) |
-| relay-shape-linux-vm | 4 | needs-jeff | design (cloud, waits for q1) |
-| vz-relay-vm | 4 | queued | design (cloud, waits for minimal-vm-vz) |
+| qemu-relay-vm | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
+| relay-shape-linux-vm | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
+| vz-relay-vm | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
 | minimal-vm-firecracker-vz | 5 | needs-jeff | design (cloud, waits for q1) |
 | minimal-vm-hyperv | 5 | needs-jeff | design (cloud, waits for q1) |
 | relay-unikernel-removal | 5 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
+| relay-vm-announce-address | 5 | queued | build (cloud) |
+| relay-vm-restart-without-power-off | 5 | queued | build (cloud) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
 | runtime-former-values-removal | 8 | held |  |
@@ -75,12 +77,14 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | http-record-upstream-root | 84 | idea |  |
 | appliance-check-capture-missed | 85 | idea |  |
 | relay-host-mode-removal | 87 | idea |  |
+| relay-vm-image-repository | 88 | idea |  |
+| relay-vm-kernel-updates | 89 | idea |  |
 
-56 items have merged (`items/done/`).
+57 items have merged (`items/done/`).
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
-- relay-shape-linux-vm: q1 (blocks design): How should a relay release that carries the minimal Linux VM say where the kernel's source is? The brief asks the design to settle this and to ask you. What I found: the image's kernel and its modules are Alpine's linux-virt, unchanged, and they are GPLv2. Section 3 of GPLv2 is met by offering the corresponding source from the same place as the binaries (3a). A pointer to someone else's copy is enough only for noncommercial distribution of a binary that came with such an offer (3c). The release's mirrors copy only the files its manifest names (FORM-1). The design is written on option 1, marked (asked), in Decision 9, the release's file list and manifest example, and the Security section. No other section depends on this. Which option do you choose?
+- relay-shape-linux-vm: design-review: the final design review, for seam (a new shape document and suite in buildwarden-specs, relay-shape-linux-vm), security (the release workflow publishes and boots a VM image), surface (new release files, the manifest's shapes entry, the release notes, xtask refusals)
 - minimal-vm-firecracker-vz: q1 (blocks design): 1. May firecracker boot relay-minimal-vm's vmlinuz as it is, with no unpacked kernel? Your brief says the image build also gives the kernel unpacked, "as firecracker needs it", and use case 2 says only the kernel is unpacked. What I found: firecracker v1.17.0, the version this item pins and the oldest the firecracker driver takes, boots a bzImage on x86_64 (its CHANGELOG, #6037: "the kernel image format is detected automatically"). Alpine's vmlinuz-virt is a bzImage with the 64-bit entry, and has virtio over MMIO built in. Unpacked, it is a 50 MB ELF beside the 13 MB file. The image's part of the design, the target's kernel, the manifest and CI's artifact depend on the answer; the launcher, the pin and the tests are written. Not tried on KVM here: linux-kvm's first boot shows it either way. 2. May this item wait for minimal-vm-vz (after: minimal-vm-vz in its file, which is yours to edit)? Its launcher is built on the start, ready, log and stop that minimal-vm-vz moves into the harness's shared vm.go, which is still on minimal-vm-vz's unmerged branch; without the wait the build would copy that code or merge with it later. Design decision 11 is written that way, marked (asked).
 - minimal-vm-hyperv: q1 (blocks design): How should the conformance harness reach the relay VM on windows-hyperv? What I found: the harness reaches a VM today only over frame links, which are Unix datagram socket pairs that Windows does not have, or over ip links inside its Linux sandbox; on Windows it has only the external launcher, which never stops what it started. A Hyper-V NIC connects only to a virtual switch, so the harness can stand on the build side and the upstream side only through host adapters on two Internal switches, using the Windows host's own network stack: as the build environment at 10.100.0.2, and as the resolver and origin servers at the upstream adapter's address. On an ip link the cases dial only the relay's own address, so no host route is needed, and Windows lets any process bind ports 53, 80 and 443. But giving those adapters their addresses, and letting the Windows firewall pass the relay's connections to the harness, needs an elevated shell. As a member of Hyper-V Administrators the session can make, start and remove VMs without elevation. Written already: the image (a UKI on a fixed VHDX, x86_64), its relay seed (the driver's channel 2, unchanged), its build and its CI checks. Waiting on the answer: the buildwarden-specs entry, the relay's target, the windows-hyperv cases, the security note for the host, and the merge order.
 - relay-unikernel-removal: design-review: the final design review, for seam (conformance/targets loses its three relay-unikernel-*.toml files; no specification or suite changes), security (removes the unikernel boundary and relay-hermit's unsafe site; changes invariants.md, pins.toml, deny.toml, the gate, CI and lint tables), surface (removes cargo xtask unikernel build, check-pins --online, three unikernel targets, bench rows and a docs section; three conformance run lines change)
@@ -150,6 +154,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - http-record-upstream-root: an idea to scope: Evaluate whether each HTTP record in the ledger names, as metadata, the root certificate the relay's upstream TLS connection was verified against
 - appliance-check-capture-missed: an idea to scope: appliance check: its upstream capture can miss a DHCP DISCOVER (9 of 10) and stop the check
 - relay-host-mode-removal: an idea to scope: The Rust relay's host mode and its own network stack go, once the unikernel has gone: no driver uses them (the release-forms suite starts the binary in host mode, so its specification changes first)
+- relay-vm-image-repository: an idea to scope: The relay VM images move to a repository of their own, so that a kernel update is released without a relay release
+- relay-vm-kernel-updates: an idea to scope: The relay VM image takes kernel security fixes at least as fast as Alpine ships them: today it moves only with Alpine's point releases, and by hand until the program reaches main
 
 ## Notes
 
@@ -159,8 +165,12 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/macos-vz: the profile of buildwarden/buildwarden at main lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at main lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
 - validate/qemu-any: the profile of buildwarden/buildwarden at main lists no native.checks.qemu-any, so a round after any change of the branch re-runs the whole suite
-- minimal-vm-vz: validate/macos-vz: buildwarden/buildwarden-relay lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
-- validate/macos-vz: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
+- qemu-relay-vm: validate/linux-kvm: buildwarden/buildwarden-driver-qemu lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
+- the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
+- validate/macos-qemu: the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no native.checks.macos-qemu, so a round after any change of the branch re-runs the whole suite
+- validate/linux-kvm: the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
+- validate/macos-qemu: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-qemu, so a round after any change of the branch re-runs the whole suite
+- validate/linux-kvm: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-vz: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/macos-vz: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
