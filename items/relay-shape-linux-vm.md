@@ -13,3 +13,33 @@ release. A release can carry a shape only once the shape is specified.
 - 2026-12-23: one image per architecture, built once on Linux and tested on each
   platform; a platform's own variant only where the common one cannot serve.
 - 2026-12-23: priority 4, since the vz driver now takes the image too and waits for it (vz-relay-vm).
+
+## Decided without Jeff
+
+- The shape is `linux-vm/v1`, in `relay-shape-linux-vm/v1.md`, with the prefix `LINUXVM`:
+  FORM-15 sets the directory name, and the shape is named after it.
+- One shape serves qemu and vz, with relay-minimal-vm's files as they are. Firecracker's
+  unpacked kernel and Hyper-V's disk are their own items' to add: as a role of this
+  shape if they boot on its command line, or as a shape of their own if not.
+- Roles: `kernel` and `initramfs` are required, and `contents` (the build's
+  `manifest.json`) is optional and never read by a launcher. The release's files are
+  flat, `linux-vm_<arch>_<role>`, because GitHub release assets cannot hold a `/`.
+- The boot channel is the appliance's command line, unchanged. Its `warden.` words are
+  RELAY-08's pre-claim values. The image fixes the mode, `eth0` and port 8301, and every
+  other word belongs to the kernel and is the launcher's.
+- The launcher must give a virtio entropy device and the wall-clock time at boot. The NICs
+  are virtio over PCI. Another transport is added once a hypervisor's item shows the image
+  booting on it.
+- The entry states `memory_mib: 512`, the memory every relay target boots the image with
+  today. The release's tests boot it with that value.
+- `release manifest` refuses an image whose `sbin/relay` is not the binary beside it, so
+  the image runs the binary the release describes.
+- The release runs every pinned suite against the image it publishes, not the smoke set.
+  This takes longer on the emulated arm64 runner.
+- The shape's suite checks every entry statically, and boots the one for the harness's
+  own architecture: a claim with a `build_link` succeeds, and a boot with no token powers
+  off without serving.
+- CI's `images` job assembles an operator's release from its own builds and runs
+  `release check` on it, which covers the brief's second use case.
+- Images are not made reproducible. The binaries hold the builder's cargo path, so
+  making them identical would change the released binary's build, and that is not free.
