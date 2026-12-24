@@ -105,3 +105,7 @@ marks:
     by: cloud/20261224T210622Z
     when: 2026-12-24T21:46:22Z
     note: full pass; f1, f2 notes
+leases:
+  - step: validate/linux-kvm
+    by: host:linux-kvm/linux-amd64-tester1.attended-20261224T214723Z
+    until: 2026-12-25T17:47:46Z
