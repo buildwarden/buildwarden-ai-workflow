@@ -9,18 +9,18 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| container-rust-relay | 4 | needs-host | validate/container-any (host:container-any); validate/linux-any (host:linux-any, leased to host:linux-any/linux-amd64-tester1.attended-20261224T195321Z); validate/macos-finch (host:macos-finch); validate/macos-any (host:macos-any) |
+| container-rust-relay | 4 | needs-host | validate/container-any (host:container-any, leased to host:container-any/windows-desktop.attended-20261224T203225Z); validate/linux-any (host:linux-any, leased to host:linux-any/linux-amd64-tester1.attended-20261224T195321Z); validate/macos-finch (host:macos-finch, leased to host:macos-finch/macbook.attended-20261224T203222Z); validate/macos-any (host:macos-any, leased to host:macos-any/macbook.attended-20261224T203222Z) |
 | qemu-relay-vm | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
-| relay-shape-linux-vm | 4 | working | build (cloud, leased to cloud/20261224T185118Z) |
+| relay-shape-linux-vm | 4 | pr-ready | publish (cloud) |
 | relay-shape-oci-image | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
 | vz-relay-vm | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
 | minimal-vm-firecracker-vz | 5 | working | build (cloud, waits for relay-vm-restart-without-power-off) |
-| minimal-vm-hyperv | 5 | working | build (cloud, leased to cloud/20261224T200135Z) |
+| minimal-vm-hyperv | 5 | needs-host | validate/windows-hyperv (host:windows-hyperv) |
 | relay-simplify | 5 | queued | design (cloud, waits for relay-shape-linux-vm) |
-| relay-vm-announce-address | 5 | working | review (cloud) |
-| relay-vm-restart-without-power-off | 5 | working | build (cloud, leased to cloud/20261224T200135Z) |
+| relay-vm-announce-address | 5 | pr-ready | publish (cloud) |
+| relay-vm-restart-without-power-off | 5 | pr-ready | publish (cloud) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
 | runtime-former-values-removal | 8 | held |  |
@@ -85,6 +85,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | host-mode-specs-removal | 92 | idea |  |
 | program-doc-relay-simplify | 93 | idea |  |
 | relay-xtask-appliance-ignores-cargo-target-dir | 94 | idea |  |
+| driver-kit-shadowed-key-type-unchecked | 95 | idea |  |
 
 58 items have merged (`items/done/`).
 
@@ -159,6 +160,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - host-mode-specs-removal: an idea to scope: Host mode leaves relay-claim, relay-guest-api and the conformance harness, once vz has moved to the Linux VM and nothing runs it (the Go relay goes whole in the migration)
 - program-doc-relay-simplify: an idea to scope: The program document stops naming the unikernel and host mode as forms of the relay, once relay-simplify has merged
 - relay-xtask-appliance-ignores-cargo-target-dir: an idea to scope: cargo xtask appliance build reads the init and relay from <root>/target whatever CARGO_TARGET_DIR says, so with it set the image silently holds stale binaries
+- driver-kit-shadowed-key-type-unchecked: an idea to scope: The driver kit does not refuse a key of the wrong type in the config file when the environment (or a flag) already sets that value: with WARDEN_CTR_CLI=docker, [driver.container] cli = 1 goes unreported, though DRV-C6 has the driver refuse it
 
 ## Notes
 
