@@ -8,3 +8,7 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/relay-vm-restart-without-power-off
+leases:
+  - step: build
+    by: cloud/20261224T185524Z
+    until: 2026-12-24T20:55:35Z
