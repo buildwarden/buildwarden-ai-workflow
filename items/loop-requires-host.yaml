@@ -64,6 +64,16 @@ findings:
       buildwarden/buildwarden-ai-workflow: 8092a88acfa4ed840987e2279e721099a9969f03
       buildwarden/buildwarden-driver-container: f42eed5815cd1aa95e2ccb738556956db89f4629
     closed_by: cloud/20261224T002652Z
+  - id: f3
+    class: note
+    rule: Review
+    where: buildwarden/buildwarden-ai-workflow:native/tick_test.go:461
+    text: 'The four PATH= entries that prepend $HOME/.local/bin (lines 461, 549, 614, 734) look redundant now: native-tick.sh itself puts that directory first, which is the point of the change. With the four prefixes removed, every TestTick* test still passes on Linux (not tried on Windows or a Mac). They can go, so the fake is found one way only.'
+    by: cloud/20261224T002652Z
+    found_at:
+      buildwarden/buildwarden: c8dffc1e31549953886cd1d15c899721ff0d8cdc
+      buildwarden/buildwarden-ai-workflow: fa77056c6c375fe85da8a457569c36188c38ed15
+      buildwarden/buildwarden-driver-container: f42eed5815cd1aa95e2ccb738556956db89f4629
 marks:
   - step: build
     result: pass
