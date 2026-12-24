@@ -27,8 +27,8 @@ reads the real home. `~/.local/bin/claude` did not exist before or after.
 (driver-container) make build: exit 0 in 1s
 (driver-container) make test: exit 0 in 0s
 (driver-container) make test (GOFLAGS=-count=1): exit 0 in 56s
-wf buildwarden-ai-workflow-test (GOFLAGS=-count=1): exit 2 in 62s, cached 0
-bw buildwarden-test (GOFLAGS=-count=1): exit 2 in 61s, cached 0
+(the loop checkout, by my slip; see below) make test (GOFLAGS=-count=1): exit 2 in 62s
+(the loop checkout, by my slip; see below) make test (GOFLAGS=-count=1): exit 2 in 61s
 (ai-workflow) make test (GOFLAGS=-count=1): exit 0 in 62s, cached 0
 (buildwarden) make test (GOFLAGS=-count=1): exit 0 in 59s, cached 0
 ```
