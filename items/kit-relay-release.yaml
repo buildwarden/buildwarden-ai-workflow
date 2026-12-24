@@ -414,7 +414,10 @@ marks:
     by: cloud/20261223T191939Z
     when: 2026-12-24T00:51:07Z
     note: 'delta pass at 42642ea: f17 to f21 hold; f22 is a note'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 1ff8abc7d0a66594b39e3917843b62a206bccff5
     by: cloud/20261223T191939Z
-    until: 2026-12-24T02:51:46Z
+    when: 2026-12-24T01:09:10Z
+    note: '1ff8abc: trunk merged (#203), the live tests join what a Mac runs, f22 fixed'
