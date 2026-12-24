@@ -48,6 +48,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 99d78fe1cab8d5934371106dac4e4755b15a245c
       buildwarden/buildwarden-driver-container: 717287f49b53721bebf70daa41165d043581e43d
+  - id: f4
+    class: note
+    rule: brief
+    where: buildwarden/buildwarden:CONTRIBUTING.md:226
+    text: '''A maintainer runs them on a Mac before merging'' reads as every code PR; testing.md says a change that can reach macOS. Until loop-requires-host merges, the loop owes macos-any only on an item that names the host, so an item that omits it merges with no macOS run. That gap is known and is that item''s brief.'
+    by: cloud/20261224T002652Z
+    found_at:
+      buildwarden/buildwarden: 99d78fe1cab8d5934371106dac4e4755b15a245c
+      buildwarden/buildwarden-driver-container: 717287f49b53721bebf70daa41165d043581e43d
 marks:
   - step: build
     result: pass
