@@ -180,13 +180,18 @@ marks:
     by: cloud/20261224T201928Z
     when: 2026-12-24T20:31:34Z
     note: f3 fixed; f4 is a note on a comment
+  - step: validate/macos-any
+    result: pass
+    at:
+      buildwarden/buildwarden: b02d34eddc149510cc05122f2eeb93d811945d40
+      buildwarden/buildwarden-driver-container: 5df62a26901a4164dcc43bdeacbf82c15212c0af
+    by: host:macos-any/macbook.attended-20261224T203222Z
+    when: 2026-12-24T20:52:40Z
+    note: 'darwin/arm64, unprivileged, uncached: driver make build, make test 58s; buildwarden make build, --help, make test 58s, conformance collector-disk, live tests; each exit 0; evidence/container-rust-relay/macos-any-5df62a26901a.md'
 leases:
   - step: validate/linux-any
     by: host:linux-any/linux-amd64-tester1.attended-20261224T195321Z
     until: 2026-12-25T15:53:30Z
-  - step: validate/macos-any
-    by: host:macos-any/macbook.attended-20261224T203222Z
-    until: 2026-12-25T16:32:33Z
   - step: validate/macos-finch
     by: host:macos-finch/macbook.attended-20261224T203222Z
     until: 2026-12-25T16:32:45Z
