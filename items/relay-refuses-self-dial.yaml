@@ -140,6 +140,16 @@ findings:
       buildwarden/buildwarden-relay: 0755afd5f859b62f424fad27532a6b5e9ce78906
       buildwarden/buildwarden-specs: 2f79d8a8c432ddf1049ef8a1a5d786fa6a0f0f08
     closed_by: cloud/20261224T002139Z
+  - id: f5
+    class: note
+    rule: Docs accuracy (docs/development/README.md)
+    where: buildwarden/buildwarden:docs/book/src/contributing/structure.md:62
+    text: 'The layout lists every file of relaycfg/ but the one this change adds, upstreamallow.go (the claim''s upstream_allow: its check, and the body Claim sends). Suggested: one line for it after buildlink.go.'
+    by: cloud/20261224T005844Z
+    found_at:
+      buildwarden/buildwarden: ac7abbcdf9c651f0e98ebfb915ac9be66c70aac8
+      buildwarden/buildwarden-relay: 0755afd5f859b62f424fad27532a6b5e9ce78906
+      buildwarden/buildwarden-specs: 2f79d8a8c432ddf1049ef8a1a5d786fa6a0f0f08
 marks:
   - step: design
     result: pass
