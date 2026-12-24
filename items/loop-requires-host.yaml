@@ -76,3 +76,7 @@ marks:
     by: jeff
     when: 2026-12-24T01:06:03Z
     note: Jeff passed the security review on a card, 2026-12-24T01:05:39Z, told of f1 and its fix
+leases:
+  - step: build
+    by: cloud/20261224T002652Z
+    until: 2026-12-24T03:06:20Z
