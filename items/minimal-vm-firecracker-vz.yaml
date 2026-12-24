@@ -16,7 +16,7 @@ brief:
     - 'vsock or any claim endpoint that is not TCP (S4, left out by Jeff 2026-12-19).'
     - 'A kernel of our own: smaller, but no longer a distribution''s kernel, unchanged, which is what makes the image easy to explain and check.'
     - 'Throughput work: relay-throughput-tuning.'
-  approach: 'A new launcher in the conformance harness for firecracker, and a relay target for it. The launcher parts of m3-unikernel-firecracker-vz.design.md carry over where they do not rest on Hermit: the pinned firecracker, its taps and token file. The image build also gives the kernel unpacked, as firecracker needs it.'
+  approach: 'A new launcher in the conformance harness for firecracker, and a relay target for it. The launcher parts of evidence/minimal-vm-firecracker-vz/m3-unikernel-firecracker-vz.design.md carry over where they do not rest on Hermit: the pinned firecracker, its taps and token file. The image build also gives the kernel unpacked, as firecracker needs it.'
   alternatives:
     - 'A kernel per hypervisor: Alpine''s has the drivers for each, by its configuration, and one kernel is easier to explain.'
 work:

@@ -1,3 +1,0 @@
-item: hermit-pci-level-interrupts
-title: Hermit's kernel takes PCI interrupt lines as edge-triggered, so two devices that share a line can stop being served
-priority: 77

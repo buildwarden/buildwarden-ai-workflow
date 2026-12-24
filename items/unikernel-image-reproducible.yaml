@@ -1,3 +1,0 @@
-item: unikernel-image-reproducible
-title: 'The relay''s unikernel image is not reproducible: the carried Hermit kernel embeds its build time (build_time_utc!) and ignores SOURCE_DATE_EPOCH; one changed line made rebuilds byte-identical (left out of m3-relay-unikernel by Jeff, q1)'
-priority: 75

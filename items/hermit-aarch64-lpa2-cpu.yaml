@@ -1,3 +1,0 @@
-item: hermit-aarch64-lpa2-cpu
-title: 'Hermit''s aarch64 kernel stops at boot on a CPU with 52-bit addresses for 4 KiB pages (LPA2), as qemu''s -cpu max is: it asserts that the granule field is exactly 0'
-priority: 80

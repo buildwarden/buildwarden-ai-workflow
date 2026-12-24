@@ -1,3 +1,0 @@
-item: hermit-clock-under-emulation
-title: Hermit's x86_64 kernel measures its clock's rate over 30 ms at boot, so under qemu's emulation on a busy host a whole boot's clock can be a tenth fast or slow, and a conformance case that times the relay (GUEST-45) can fail
-priority: 79
