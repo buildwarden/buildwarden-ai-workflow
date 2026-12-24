@@ -66,6 +66,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 4857aa62a18a084c5b6a1cfab8ff7b7e6c42e183
       buildwarden/buildwarden-driver-container: 9b298ec925982b00e8d04e97c184b7a070b51aa7
+  - id: f3
+    class: note
+    rule: 'design: What a user sees'
+    where: buildwarden/buildwarden-driver-container:internal/container/relay.go:220
+    text: '''the relay (...) cannot be run'' rests on exit codes 126 and 127, which are docker''s and podman''s (127 seen on both here). finch is untried: nerdctl may exit 1 for the same failure, and then the user gets the plain ''error starting relay container'', which warden words as a driver defect, while docs/guide.md lists the fixable error for every runtime. The macos-finch round can settle it with relay_image = an image with no entry point, such as alpine.'
+    by: cloud/20261224T190217Z
+    found_at:
+      buildwarden/buildwarden: 4857aa62a18a084c5b6a1cfab8ff7b7e6c42e183
+      buildwarden/buildwarden-driver-container: 9b298ec925982b00e8d04e97c184b7a070b51aa7
 marks:
   - step: design
     result: pass
