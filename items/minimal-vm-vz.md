@@ -49,7 +49,4 @@ The vz driver's relay is to run in the minimal Linux VM (vz-relay-vm). This prov
 
 ## Merge order
 
-1. buildwarden-specs#24. Then Jeff makes the development tags, the harness's `conformance/v0.3.0-dev.5` first, then
-   `relay-claim/v0.2.0-dev.4`, `relay-guest-api/v0.2.0-dev.3`, `collector-outputs/v0.2.0-dev.4`,
-   `collector-inputs/v0.2.0-dev.3`, `bootstrap-config/v0.2.0-dev.3` and `relay-release-forms/v0.1.0-dev.4`.
-2. buildwarden-relay#21, whose last commit moves the pins to those tags and empties `INTERIM`.
+buildwarden-specs#24 is merged and its seven tags are pushed. buildwarden-relay#21, whose pins name them, is what is left.
