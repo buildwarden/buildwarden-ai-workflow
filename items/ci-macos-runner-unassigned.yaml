@@ -89,3 +89,7 @@ marks:
     by: jeff
     when: 2026-12-24T00:35:21Z
     note: Jeff passed the security review on a card, 2026-12-24T00:31:47Z, for buildwarden#203 and driver-container#4
+leases:
+  - step: build
+    by: cloud/20261224T002652Z
+    until: 2026-12-24T02:35:38Z
