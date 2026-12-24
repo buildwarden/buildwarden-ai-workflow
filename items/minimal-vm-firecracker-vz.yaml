@@ -7,13 +7,13 @@ after:
 brief:
   problem: The minimal Linux VM is to run on firecracker as well as qemu, and the conformance harness cannot launch it, so nothing shows that the image boots or passes the suites there.
   use_cases:
-    - 'The conformance harness boots the image on firecracker (linux-kvm, amd64), and the pinned relay suites pass.'
-    - 'The files are the ones relay-minimal-vm builds; only the kernel is unpacked for firecracker.'
+    - The conformance harness boots the image on firecracker (linux-kvm, amd64), and the pinned relay suites pass.
+    - The files are the ones relay-minimal-vm builds; only the kernel is unpacked for firecracker.
   out_of_scope:
     - 'Any driver change: the firecracker driver adopts the image at M6.'
     - 'vz: minimal-vm-vz.'
     - 'firecracker on arm64: no driver or test machine has it.'
-    - 'vsock or any claim endpoint that is not TCP (S4, left out by Jeff 2026-12-19).'
+    - vsock or any claim endpoint that is not TCP (S4, left out by Jeff 2026-12-19).
     - 'A kernel of our own: smaller, but no longer a distribution''s kernel, unchanged, which is what makes the image easy to explain and check.'
     - 'Throughput work: relay-throughput-tuning.'
   approach: 'A new launcher in the conformance harness for firecracker, and a relay target for it. The launcher parts of evidence/minimal-vm-firecracker-vz/m3-unikernel-firecracker-vz.design.md carry over where they do not rest on Hermit: the pinned firecracker, its taps and token file. The image build also gives the kernel unpacked, as firecracker needs it.'
@@ -28,3 +28,7 @@ work:
     branch: feat/minimal-vm-firecracker-vz
 hosts:
   - linux-kvm
+leases:
+  - step: design
+    by: cloud/20261224T105722Z
+    until: 2026-12-24T13:06:31Z
