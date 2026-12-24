@@ -70,6 +70,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: 6fd92afe09c90d1cce5f52bda9b08208ddf75be2
       buildwarden/buildwarden-specs: fca57036a8839f27870932dc41d8405b16f4a54c
+  - id: f2
+    class: note
+    rule: brief
+    where: buildwarden/buildwarden-relay:.github/workflows/ci.yml:179
+    text: The images job's KVM step still says the launcher 'falls back to TCG and logs which'; on x86_64 the smoke set now runs the firecracker target too, which has no fallback and fails without /dev/kvm (design decisions 8 and 12). The job's header comment says the runner needs KVM, so behaviour is as designed; the step's comment is only incomplete. Suggest naming firecracker's no-fallback there.
+    by: cloud/20261224T210622Z
+    found_at:
+      buildwarden/buildwarden-relay: 6fd92afe09c90d1cce5f52bda9b08208ddf75be2
+      buildwarden/buildwarden-specs: fca57036a8839f27870932dc41d8405b16f4a54c
 marks:
   - step: design
     result: pass
