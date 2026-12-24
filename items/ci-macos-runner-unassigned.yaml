@@ -20,6 +20,16 @@ triggers:
     why: the branch changes .github/workflows/conformance.yml, .github/workflows/main.yml
     by: wf
     raised_at: 2026-12-24T00:29:42Z
+findings:
+  - id: f1
+    class: fix
+    rule: brief
+    where: buildwarden/buildwarden:docs/book/src/concepts/seams.md:46
+    text: 'The page still says the conformance workflow runs the disk collector''s suites on Linux, macOS and Windows. Trigger: this diff drops macos-latest from conformance.yml''s collector job, so the sentence becomes false, and the brief says to correct each document that says CI covers macOS. Fix: say Linux and Windows in the workflow, and macOS by make conformance TARGETS=collector-disk on a Mac (testing.md, macOS). The brief orders this correction, so it needs no question; the path is under triggers.seam, so the build mark will add that kind to the design review Jeff already owes.'
+    by: cloud/20261224T002652Z
+    found_at:
+      buildwarden/buildwarden: 99d78fe1cab8d5934371106dac4e4755b15a245c
+      buildwarden/buildwarden-driver-container: 717287f49b53721bebf70daa41165d043581e43d
 marks:
   - step: build
     result: pass
