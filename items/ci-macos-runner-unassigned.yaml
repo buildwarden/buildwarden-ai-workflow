@@ -39,6 +39,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 99d78fe1cab8d5934371106dac4e4755b15a245c
       buildwarden/buildwarden-driver-container: 717287f49b53721bebf70daa41165d043581e43d
+  - id: f3
+    class: note
+    rule: TEST-02
+    where: buildwarden/buildwarden:docs/development/testing.md:47
+    text: '''Where each tier runs today'' gives tier 0 as the ci workflow alone, and TEST-01 says make test runs on every supported platform and every push to main runs it. With no macOS job, tier 0 on macOS runs only as macos-any, which is said further down under TEST-03. A clause in the tier 0 line pointing to the macOS section would keep the list complete.'
+    by: cloud/20261224T002652Z
+    found_at:
+      buildwarden/buildwarden: 99d78fe1cab8d5934371106dac4e4755b15a245c
+      buildwarden/buildwarden-driver-container: 717287f49b53721bebf70daa41165d043581e43d
 marks:
   - step: build
     result: pass
