@@ -73,6 +73,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: c891feb97f36a46edec0cf08ec0c5fc437fcd012
       buildwarden/buildwarden-specs: 08dd50ccb867afbc8db29d8f5ba7d77eb9a0b8f3
+  - id: f3
+    class: note
+    rule: design, Decision 9
+    where: buildwarden/buildwarden-relay:appliance/source-offer.txt:3
+    text: 'For the advice Jeff is taking on the wording: the release and contents link the GPLv2 text but carry no copy of it. GPLv2 section 1, which section 3 applies to binaries, asks that recipients be given a copy of the licence along with the program. The approved design asks only for the statement, the links and the offer, so this is no departure; a licence file in the release, or its text in the image, would be a small later change.'
+    by: cloud/20261224T185118Z
+    found_at:
+      buildwarden/buildwarden-relay: c891feb97f36a46edec0cf08ec0c5fc437fcd012
+      buildwarden/buildwarden-specs: 08dd50ccb867afbc8db29d8f5ba7d77eb9a0b8f3
 marks:
   - step: design
     result: pass
