@@ -320,6 +320,14 @@ findings:
     closed_at:
       buildwarden/buildwarden: 42642ea73a4008076f91b00cc657fd626f7821dd
     closed_by: cloud/20261223T191939Z
+  - id: f22
+    class: note
+    rule: 'design: decision 19'
+    where: buildwarden/buildwarden:docs/book/src/guide/configuration.md:486
+    text: 'The guide says that a well-formed certificate warden cannot read "stops no build", and the item note that a configured one "is skipped with its line, as before q2". That holds only where its path gives another certificate. Run at this head with upstream_ca_certs naming a file whose one certificate has a Brainpool key: its line, then "upstream CA: BLOCKED: ... gives no certificate to send: it holds 1 PEM block and none is a certificate that can be sent", with the fix "name a file or directory that holds at least one PEM certificate", which that file does. The stop is the older, documented rule that a configured path giving nothing is an error, and is reasonable, as the certificate was asked for by name; so no fix. But Jeff answered q3 that such a certificate does not stop a build, and one CA to a file is the usual way: a sentence here and in the note should say so, and the fix could say that the certificate in it is one warden cannot read.'
+    by: cloud/20261223T191939Z
+    found_at:
+      buildwarden/buildwarden: 42642ea73a4008076f91b00cc657fd626f7821dd
 marks:
   - step: design
     result: pass
