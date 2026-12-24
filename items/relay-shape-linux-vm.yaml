@@ -178,6 +178,15 @@ findings:
       buildwarden/buildwarden-relay: 00186cd1e6b40001087cebd3d856d9e94692f97e
       buildwarden/buildwarden-specs: bddd1eb5ddeefa22d7b50482f5b803cb29d5b8b0
     closed_by: cloud/20261224T235126Z
+  - id: f10
+    class: note
+    rule: LINUXVM-8, LINUXVM-9
+    where: buildwarden/buildwarden-relay:docs/running.md:324
+    text: 'Since the merge this page says firecracker boots x86_64''s files as they are, and gives the missing power-off (LINUXVM-25) as the one reason such a machine is outside linux-vm/v1. The document has a second one: LINUXVM-8 and LINUXVM-9 ask for virtio devices on a PCI bus, and firecracker as the conformance target starts it gives them over MMIO (pci=off). Nothing here is false, and no launcher of the shape is misled. It matters to the item that adds firecracker''s rule: a rule for the reset alone would not admit it, and the document''s condition for a further transport, an image booted on it, is now met by relay PR 26''s target.'
+    by: cloud/20261224T235126Z
+    found_at:
+      buildwarden/buildwarden-relay: 00186cd1e6b40001087cebd3d856d9e94692f97e
+      buildwarden/buildwarden-specs: bddd1eb5ddeefa22d7b50482f5b803cb29d5b8b0
 marks:
   - step: design
     result: pass
