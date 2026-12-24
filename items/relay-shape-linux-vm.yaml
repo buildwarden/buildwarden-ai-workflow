@@ -65,6 +65,7 @@ questions:
     asked_at: 2026-12-24T21:36:45Z
     answer: Option 1, only machines that can power off (Jeff, on a card, 2026-12-24).
     answered_at: 2026-12-24T23:00:38Z
+    applied: d13f3b17edd7f158c2cc0b5e59b52f9c9a3770d2
 findings:
   - id: f1
     class: fix
