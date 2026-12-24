@@ -145,3 +145,6 @@ leases:
     at:
       buildwarden/buildwarden-relay: 3241358abef055815c5a573a4cbb8334eb7da9d8
     why: 'not this host''s to fix: the fail is the hyperv driver''s claim (kit v0.7.0-dev.7 omits upstream_ca_certs), a driver change outside the brief, which the design gives to Jeff'
+  - step: build
+    by: cloud/20261224T225630Z
+    until: 2026-12-25T00:56:58Z
