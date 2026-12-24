@@ -34,7 +34,7 @@ relay-guest-api v0.1.0, conformance v0.1.0: 0 passed, 0 failed, 0 not applicable
 conformance: every suite passed against every target that ran: collector-disk
 ```
 
-The one failure is ai-workflow's `TestTick` (package `native`), in five of its
+The one failure is ai-workflow's `TestTick` (package `native`), in six of its
 subtests:
 
 ```
