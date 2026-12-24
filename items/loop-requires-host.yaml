@@ -143,7 +143,12 @@ marks:
     by: cloud/20261224T002652Z
     when: 2026-12-24T01:34:44Z
     note: no fix finding on the delta; f3 noted, a redundant PATH entry in the tests
-leases:
   - step: validate/macos-any
+    result: pass
+    at:
+      buildwarden/buildwarden: c8dffc1e31549953886cd1d15c899721ff0d8cdc
+      buildwarden/buildwarden-ai-workflow: fa77056c6c375fe85da8a457569c36188c38ed15
+      buildwarden/buildwarden-driver-container: f42eed5815cd1aa95e2ccb738556956db89f4629
     by: host:macos-any/macbook.attended-20261224T013509Z
-    until: 2026-12-24T21:35:20Z
+    when: 2026-12-24T01:43:16Z
+    note: 'darwin/arm64, unprivileged: ai-workflow make build 0s, make test 56s and uncached 62s (TestTick passes); buildwarden make build 3s, --help 1s, make test 54s and uncached 59s, conformance collector-disk 6s; driver-container make build 1s, make test uncached 56s; the fake claude is under a temp HOME; evidence/loop-requires-host/macos-any-fa77056c6c37.md'
