@@ -20,9 +20,11 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/relay-shape-linux-vm
+    pr: 24
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
     branch: feat/relay-shape-linux-vm
+    pr: 25
 triggers:
   - kind: seam
     why: a new shape document and suite in buildwarden-specs, relay-shape-linux-vm
@@ -62,7 +64,11 @@ marks:
     by: jeff
     when: 2026-12-24T18:51:15Z
     note: approved on a card, 2026-12-24
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: c891feb97f36a46edec0cf08ec0c5fc437fcd012
+      buildwarden/buildwarden-specs: 08dd50ccb867afbc8db29d8f5ba7d77eb9a0b8f3
     by: cloud/20261224T185118Z
-    until: 2026-12-24T20:51:23Z
+    when: 2026-12-24T20:06:33Z
+    note: 'drafts specs#25 and relay#24; CI and the release dry run green; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
