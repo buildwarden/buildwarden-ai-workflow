@@ -54,3 +54,7 @@ marks:
     by: jeff
     when: 2026-12-24T00:27:26Z
     note: Jeff approved the design on a card, 2026-12-23 PT
+leases:
+  - step: build
+    by: cloud/20261224T002400Z
+    until: 2026-12-24T02:27:40Z
