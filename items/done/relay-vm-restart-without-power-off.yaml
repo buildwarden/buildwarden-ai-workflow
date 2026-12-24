@@ -75,7 +75,10 @@ marks:
     by: cloud/20261224T204837Z
     when: 2026-12-24T20:57:12Z
     note: trunk merge resolutions keep both changes; no check loosened
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 1e4f85452ca9c5bb5bad6e1e3594ed5bd9a62b7d
     by: machine:windows-desktop/windows-desktop.20261224T210502Z
-    until: 2026-12-24T23:05:32Z
+    when: 2026-12-24T21:05:40Z
+    note: merged as buildwarden/buildwarden-relay 0d0de9e8916a53c7ea4d084a53ab89203e35bb0d
