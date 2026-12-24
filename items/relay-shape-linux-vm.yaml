@@ -152,3 +152,7 @@ marks:
     by: cloud/20261224T185118Z
     when: 2026-12-24T20:39:38Z
     note: delta; notes f3, f4, f5 open
+leases:
+  - step: build
+    by: cloud/20261224T212501Z
+    until: 2026-12-24T23:25:15Z
