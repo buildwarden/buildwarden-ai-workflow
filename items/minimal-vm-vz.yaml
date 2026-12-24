@@ -145,6 +145,14 @@ marks:
     by: cloud/20261224T151340Z
     when: 2026-12-24T15:17:45Z
     note: 'relay pins at the tags of specs 3dedbea; gate, and suites on host, vm and container pass; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+  - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: e2a7f82bb09b0162fedf825f5b6a750aaf3c1861
+      buildwarden/buildwarden-specs: e72daec54c30cf9863b7ce40d95541b187ff5512
+    by: cloud/20261224T151757Z
+    when: 2026-12-24T15:19:19Z
+    note: 'delta to relay e2a7f82: the pins; no new finding'
 leases:
   - step: publish
     by: cloud/20261224T105722Z
@@ -154,6 +162,3 @@ leases:
       buildwarden/buildwarden-relay: e73e64a7bc5fbc903d663cf3e4549060b1409d43
       buildwarden/buildwarden-specs: e72daec54c30cf9863b7ce40d95541b187ff5512
     why: relay#21 was made ready at 10:57:58Z and converted back to draft at 10:58:18Z by the same account, no workflow involved; not re-published
-  - step: review
-    by: cloud/20261224T151757Z
-    until: 2026-12-24T17:18:01Z
