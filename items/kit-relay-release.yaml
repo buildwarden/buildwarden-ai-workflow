@@ -292,6 +292,10 @@ findings:
     by: cloud/20261223T191939Z
     found_at:
       buildwarden/buildwarden: 34b7c5d2d76da3643d787555420f266d5373d51e
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden: 42642ea73a4008076f91b00cc657fd626f7821dd
+    closed_by: cloud/20261223T191939Z
   - id: f20
     class: note
     rule: UX-04
