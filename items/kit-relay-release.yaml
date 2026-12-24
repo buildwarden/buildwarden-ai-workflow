@@ -253,6 +253,14 @@ findings:
     closed_at:
       buildwarden/buildwarden: 34b7c5d2d76da3643d787555420f266d5373d51e
     closed_by: cloud/20261223T191939Z
+  - id: f17
+    class: fix
+    rule: 'design: decision 19 and Jeff''s answer q2, only a malformed certificate stops a build'
+    where: buildwarden/buildwarden:driver/hostroots/malformed.go:116
+    text: 'ParseRoot calls every certificate that Go cannot parse malformed, and Go also refuses well-formed ones that it only does not support. Trigger: a valid self-signed root with a brainpoolP256r1 key (or secp256k1), made with openssl, which openssl verify takes. Run at this head with it in a Linux bundle beside a good root, and as upstream_ca_certs: "malformed CA certificates: CN=bp ... it does not parse: x509: unsupported elliptic curve", and the build is refused by default; before this delta it was left out and the build went on. The published relay 0.1.0-dev.2 takes that certificate in a claim. The note tells Jeff that what is malformed "is what the published relay refuses, and no more", but for "one known case: a negative serial number". Given straight to that relay, it took 16 of the 17 kinds tried here that Go does not parse (only data after the certificate was refused): besides these, a PrintableString with "_" or "@" in a name, a critical subject or authority key identifier, and an odd subjectAltName or AIA. TestLiveRelayRefusesMalformed leaves out all that do not parse, so nothing shows this. The advice is also wrong for them: the error offers "allow" to send them as they are, and allow leaves them out. Suggested fix: tell a key on a curve Go does not support from a malformed certificate (read the curve in the key as UnparsedName reads the subject) and leave it out with its reason and its line as before, stopping nothing, with a test for both sources; correct the note and configuration.md on what else is stricter than the relay; offer "allow" only where it would send one. If such a root is meant to stop a build by default, that is a question to Jeff, who said "malformed".'
+    by: cloud/20261223T191939Z
+    found_at:
+      buildwarden/buildwarden: 34b7c5d2d76da3643d787555420f266d5373d51e
 marks:
   - step: design
     result: pass
