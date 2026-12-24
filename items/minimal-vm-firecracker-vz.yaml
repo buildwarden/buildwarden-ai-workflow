@@ -67,6 +67,8 @@ questions:
     blocks: all
     by: cloud/20261224T232836Z
     asked_at: 2026-12-24T23:29:27Z
+    answer: 'Clear it: nothing needs to change, relay PR 26 is published'
+    answered_at: 2026-12-24T23:45:13Z
 findings:
   - id: f1
     class: note
