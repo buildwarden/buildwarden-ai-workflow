@@ -154,7 +154,12 @@ marks:
     by: cloud/20261223T213238Z
     when: 2026-12-23T21:33:19Z
     note: 'specs f6b57ed, relay fd0c6ca, warden 6e2d085; q2 applied, no code change needed; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: ac7abbcdf9c651f0e98ebfb915ac9be66c70aac8
+      buildwarden/buildwarden-relay: 0755afd5f859b62f424fad27532a6b5e9ce78906
+      buildwarden/buildwarden-specs: 2f79d8a8c432ddf1049ef8a1a5d786fa6a0f0f08
     by: cloud/20261224T002139Z
-    until: 2026-12-24T02:21:48Z
+    when: 2026-12-24T00:57:55Z
+    note: 'trunks merged in (relay-minimal-vm, #203); specs 2f79d8a, relay 0755afd, warden ac7abbc; f1-f4 fixed; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
