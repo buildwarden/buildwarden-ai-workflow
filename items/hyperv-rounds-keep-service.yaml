@@ -105,3 +105,7 @@ marks:
     by: cloud/20261224T185524Z
     when: 2026-12-24T19:40:39Z
     note: f4 fixed; f3, f5 notes
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261224T194502Z
+    until: 2026-12-24T21:45:34Z
