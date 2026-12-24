@@ -13,6 +13,8 @@ The relay becomes Linux only: its releases need no GitHub Mac runner, and the Ma
 - `conformance build` builds the relay only where a target of the system runs its binary, so a Mac builds the suites alone. `conformance run` with no `-target` then fails on a Mac and says how to name one.
 - Off Linux the relay reads its launch values before it refuses to run, as on Windows today.
 - `deny.toml` still checks the crates for a Mac, since xtask is built there.
+- `conformance build` on Windows, which has no target, now builds the suites and says that it builds no relay; it was refused before. It follows from the design's rule.
+- The relay's internal check that a mode has its own kind of build link, which no launch can reach, no longer says "on this system".
 
 ## For the design
 
