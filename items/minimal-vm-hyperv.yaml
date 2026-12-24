@@ -141,3 +141,7 @@ leases:
   - step: build
     by: host:windows-hyperv/windows-desktop.attended-20261224T212554Z
     until: 2026-12-25T17:54:04Z
+    released: 2026-12-24T21:54:07Z
+    at:
+      buildwarden/buildwarden-relay: 3241358abef055815c5a573a4cbb8334eb7da9d8
+    why: 'not this host''s to fix: the fail is the hyperv driver''s claim (kit v0.7.0-dev.7 omits upstream_ca_certs), a driver change outside the brief, which the design gives to Jeff'
