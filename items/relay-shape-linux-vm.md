@@ -51,3 +51,23 @@ release. A release can carry a shape only once the shape is specified.
 - The offer is in the release notes and in `contents`, so a mirror's copy keeps it. Requests
   come as issues in buildwarden-relay. The releaser keeps a copy of the source files for the
   three years, since the offer must hold when a link does not.
+- The links to Alpine's recipe are to Alpine's own GitHub mirror (alpinelinux/aports) at the
+  release's tag: `appliance update` reads the recipe there too. The upstream files are kernel.org's.
+- `pins.toml` also names the kernel's version. The design's check of a source pin against the
+  Alpine release is made by `appliance build`, against the kernel in the pinned tarball: nothing
+  in the pins alone says which kernel a release has. `check-pins --online` (weekly in CI)
+  downloads the source files and checks them.
+- `release manifest` also refuses a `contents` file that does not describe the kernel and
+  initramfs beside it. A `contents` file may be left out, as the shape allows.
+- `check-pins` holds the parity and throughput drivers to the harness of the relay's own five
+  suites, no longer also to that of the two suites of a release. Otherwise a change to the harness
+  for a release would need every specification tagged and re-pinned in the relay.
+- The harness's release attachment boots the VM, so the harness changed, and by the specs
+  repository's rule every specification there names its next development tag.
+
+## Merge order
+
+1. buildwarden-specs#25. Then Jeff's tags, one to a push: `conformance/v0.3.0-dev.6`, then
+   `relay-shape-linux-vm/v0.1.0-dev.1`. The other specifications need no new tag for this item.
+2. buildwarden-relay#24, whose pin of the shape names #25's head commit until that tag exists.
+   Moving the pin to the tag empties `INTERIM`; until then no relay release can be tagged.
