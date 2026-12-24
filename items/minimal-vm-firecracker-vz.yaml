@@ -135,3 +135,8 @@ leases:
   - step: publish
     by: cloud/20261224T230519Z
     until: 2026-12-25T01:07:40Z
+    released: 2026-12-24T23:15:08Z
+    at:
+      buildwarden/buildwarden-relay: dd6526fe9b9788d6301ecb42a74982f69c618296
+      buildwarden/buildwarden-specs: fca57036a8839f27870932dc41d8405b16f4a54c
+    why: 'the head moved: build and review are owed first'
