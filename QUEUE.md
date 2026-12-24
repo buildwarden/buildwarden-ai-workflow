@@ -8,15 +8,15 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 |---|---|---|---|
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
-| loop-requires-host | 3 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
+| loop-requires-host | 3 | working | build (cloud, leased to cloud/20261224T002652Z) |
 | prebuilt-artifacts | 3 | held |  |
 | minimal-vm-vz | 4 | queued | design (cloud) |
-| relay-refuses-self-dial | 4 | working | build (cloud) |
+| relay-refuses-self-dial | 4 | pr-ready | publish (cloud) |
 | relay-shape-linux-vm | 4 | queued | design (cloud) |
 | vz-relay-vm | 4 | queued | design (cloud, waits for minimal-vm-vz) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| kit-relay-release | 5 | working | build (cloud, leased to cloud/20261223T191939Z) |
+| kit-relay-release | 5 | pr-ready | merge (machine:windows-desktop) |
 | minimal-vm-firecracker-vz | 5 | queued | design (cloud) |
 | minimal-vm-hyperv | 5 | queued | design (cloud) |
 | relay-unikernel-removal | 5 | queued | design (cloud) |
@@ -80,10 +80,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-host-mode-removal | 87 | idea |  |
 
 53 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- loop-requires-host: design-review: the final design review, for security (the branch changes .github/workflows/ci.yml, AGENTS.md, DESIGN.md, LOOP.md, budget/budget_test.go, cmd/wf/e2e_test.go, cmd/wf/mark.go, internal/profile/profile.go, internal/profile/profile_test.go, loop-profile.yaml)
 
 ## As Jeff chooses, 4: saved for scoping
 
