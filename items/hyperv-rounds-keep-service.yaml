@@ -9,6 +9,15 @@ work:
     trunk: program/componentization
     branch: feat/hyperv-rounds-keep-service
     pr: 8
+findings:
+  - id: f1
+    class: fix
+    rule: brief
+    where: buildwarden/buildwarden-driver-hyperv:AGENTS.md:89
+    text: 'For a change that touches the service, ''Before the round'' and ''Attended'' contradict and the attended round cannot start. Trigger: an item whose diff changes internal/service/ reaches windows-hyperv with the trunk''s service installed. ''Before the round'' (after make build) compares the record''s commit with the head, finds it not current, and gives the step back ''changing nothing'' with the reason telling Jeff to reinstall from the machine''s clone at origin/program/componentization; doing that still leaves it not current against the head, so every round, attended or not, gives back the same way and the brief''s attended reinstall from the head''s build (line ~110) is never reached. Fix: say that for a change that touches the service the currency check is not a give-back with the trunk command: unattended, the session gives back with the ''needs Jeff''s elevated shell for the service update'' reason; attended, Jeff''s uninstall/install from the worktree and the record come first, and the checks (RUNNING, ping, hash, current against the head) run after it.'
+    by: cloud/20261224T185524Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: bed328c0f15b6164d72b9fd3a8b5ef03b09debe5
 marks:
   - step: build
     result: pass
