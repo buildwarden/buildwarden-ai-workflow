@@ -77,6 +77,14 @@ findings:
     by: cloud/20261224T200135Z
     found_at:
       buildwarden/buildwarden-relay: 43915e1088bf5a720aefd8d83c0a86d1bb52a1e3
+  - id: f4
+    class: note
+    rule: security
+    where: buildwarden/buildwarden-relay:appliance/init/src/seed.rs:166
+    text: 'The seed file is opened with File::open, which follows a symlink: a CD with Rock Ridge can make warden-relay.conf a link to a path outside /seed (for example /proc/cmdline), and the init would read up to 4 KiB of it as keys. Only the host writes the CD, and the approved security note trusts the host with more (it holds the token), and refusals name keys alone, so no trigger reaches past that trust; opening with O_NOFOLLOW (std::os::unix::fs::OpenOptionsExt::custom_flags) and requiring a regular file would make "one file of the CD" hold by construction.'
+    by: cloud/20261224T200135Z
+    found_at:
+      buildwarden/buildwarden-relay: 43915e1088bf5a720aefd8d83c0a86d1bb52a1e3
 marks:
   - step: design
     result: pass
