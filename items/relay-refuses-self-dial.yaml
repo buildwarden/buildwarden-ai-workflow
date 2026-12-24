@@ -323,3 +323,7 @@ marks:
     by: cloud/20261224T021641Z
     when: 2026-12-24T02:22:44Z
     note: 'relay pins at the tags of specs 7a2ad21; gate, and suites on host, vm and container pass; warden trunk (#204) merged in; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261224T022313Z
+    until: 2026-12-24T04:23:17Z
