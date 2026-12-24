@@ -123,7 +123,10 @@ marks:
     by: cloud/20261224T210622Z
     when: 2026-12-24T21:40:18Z
     note: 'trunk merged in (PR 23); hyperv check now requires power-off by kernel line; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 3241358abef055815c5a573a4cbb8334eb7da9d8
     by: cloud/20261224T210622Z
-    until: 2026-12-24T23:41:29Z
+    when: 2026-12-24T21:46:14Z
+    note: both trunk merges keep power-off on Hyper-V; no check loosened
