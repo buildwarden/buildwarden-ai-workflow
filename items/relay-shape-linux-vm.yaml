@@ -164,6 +164,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: 4c79f30b83408527d741c39162cab1b640bdf708
       buildwarden/buildwarden-specs: b88188346b1aea78a88c4d3e046ace54e41efe36
+  - id: f9
+    class: note
+    rule: conformance/README.md, interim pins
+    where: buildwarden/buildwarden-relay:conformance/README.md:37
+    text: 'The interim procedure still says ''Every module then names that one commit'', in the paragraph this delta corrects for a tagged harness. At this head one module of seven names the commit and the others stay at their tags, which pin_problem accepts: it holds one commit within a module. ''Each module of a specification the item changes names that one commit'' would be exact. The paragraph describes a state that ends when the pin moves to the tag.'
+    by: cloud/20261224T230019Z
+    found_at:
+      buildwarden/buildwarden-relay: 4c79f30b83408527d741c39162cab1b640bdf708
+      buildwarden/buildwarden-specs: b88188346b1aea78a88c4d3e046ace54e41efe36
 marks:
   - step: design
     result: pass
