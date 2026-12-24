@@ -151,3 +151,6 @@ leases:
   - step: review
     by: cloud/20261224T230519Z
     until: 2026-12-25T01:16:03Z
+  - step: validate/linux-kvm
+    by: host:linux-kvm/linux-amd64-tester1.attended-20261224T231627Z
+    until: 2026-12-25T19:16:47Z
