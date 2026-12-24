@@ -84,3 +84,7 @@ marks:
     by: cloud/20261224T024740Z
     when: 2026-12-24T03:21:11Z
     note: 'specs e72daec, relay e73e64a; gates and Linux suites pass, CI green; the Swift runner is not compiled yet; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
+leases:
+  - step: review
+    by: cloud/20261224T032125Z
+    until: 2026-12-24T05:21:29Z
