@@ -49,6 +49,7 @@ its run) or use a named container."
   driver contract's suite passes on both, `shell` and `exited` skipped as in CI.
 - `make build-link` passes on both but for cases this sandbox cannot run: 1 and 1s fetch
   example.com, which it blocks, and three faults need IPv6, which its kernel lacks.
+  CI runs them all with docker, none skipped, and passes.
 - Not tried: finch, rootless podman and docker, arm64, Windows.
 
 ## Merge order
