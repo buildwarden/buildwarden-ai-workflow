@@ -6,3 +6,8 @@ The relay becomes Linux only: its releases need no GitHub Mac runner, and the Ma
 
 - 2026-12-23, in his words: the relay is to be "linux only + minimal linux VMs for both architectures and remove mac support", ahead of the drivers' move to it.
 - 2026-12-23, on a card: the brief is approved, with the Mac CI job removed first (relay-ci-no-mac) and the rest after relay PR 17.
+
+## For the design
+
+- From the thread that built relay-minimal-vm: keep the Mac target `relay-appliance-aarch64-frames`. It is the only place where the arm64 image runs all five suites on real hardware until minimal-vm-vz.
+- `cargo check -p xtask --target aarch64-apple-darwin` passed from Linux on 2026-12-23, so the guard is workable.
