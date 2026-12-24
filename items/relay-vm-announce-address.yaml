@@ -47,7 +47,10 @@ marks:
     result: pass
     by: jeff
     when: 2026-12-24T20:01:04Z
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 6e7a2e7728ca0b2b3afef389ca5ff6af9e6698ad
     by: cloud/20261224T200135Z
-    until: 2026-12-24T22:02:13Z
+    when: 2026-12-24T20:30:40Z
+    note: 'f1 fixed: test for a static link that never comes up; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
