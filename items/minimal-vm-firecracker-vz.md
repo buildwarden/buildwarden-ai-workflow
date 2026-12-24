@@ -18,6 +18,8 @@ conformance harness cannot launch it.
   name keeps the "vz".
 - 2026-12-24 (q1, on a card): firecracker boots the common `vmlinuz` as it is, with no unpacked
   copy. The brief is changed to say so.
+- 2026-12-24 (q1, second part): not put to him, needing no answer: minimal-vm-vz merged, so the
+  launcher builds on the trunk's shared `vm.go` with no wait and no copy.
 
 ## For the designer
 
@@ -38,3 +40,8 @@ conformance harness cannot launch it.
 - `-smoke` on x86_64 takes the firecracker target by its rule as it stands (the images of the host's architecture on their kernel link), so it needs `/dev/kvm`: no special case leaves it out on a host without KVM.
 - The target's command line has `reboot=k`, so that a guest that resets ends firecracker, as `-no-reboot` ends qemu; `pci=off` is firecracker's own word, not the target's.
 - The old design's throughput rows, vz and Hermit parts do not carry over: throughput is relay-throughput-tuning's, vz is minimal-vm-vz's.
+- Decision 9 rests on relay-vm-restart-without-power-off: the design's merge order puts its PR
+  (relay PR 23) first, and the linux-kvm round runs at a relay head that has it. This item's
+  `after` does not name it; the item file is not the designer's to edit.
+- The target's `kernel` is `target/appliance/x86_64/vmlinuz`, the file the qemu target boots,
+  and `[firecracker].kernel` takes what firecracker's boot-source takes, a `bzImage` or an ELF.

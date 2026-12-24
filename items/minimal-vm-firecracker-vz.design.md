@@ -1,22 +1,23 @@
 # minimal-vm-firecracker-vz: design
 
-Refs: specs = buildwarden-specs@7a2ad21 and its branch `feat/minimal-vm-vz` at e72daec,
-relay = buildwarden-relay@b7975e6 (each `origin/program/componentization`); firecracker
-v1.17.0's release and CHANGELOG.md; the launcher of
+Refs: specs = buildwarden-specs@3dedbea, relay = buildwarden-relay@2303fb9 (each
+`origin/program/componentization`, minimal-vm-vz merged), and the relay's branch
+`feat/relay-vm-restart-without-power-off` at caf5ed9 (PR 23); firecracker v1.17.0's release
+and CHANGELOG.md; the launcher of
 `evidence/minimal-vm-firecracker-vz/m3-unikernel-firecracker-vz.design.md` ("the old design").
-
-**Stopped at q1.** Where the kernel comes from, and so the image's part, the target's
-`kernel`, the manifest and CI's artifact, wait on its answer. Nothing below assumes one.
 
 ## Decisions
 
 1. **The brief's approach.** A launcher `firecracker` in the conformance harness and a relay
    target for it. Of the old design's launcher, these carry over: the pinned firecracker,
    its taps and its token file (decisions 4 to 6). Nothing of Hermit does.
-2. **The kernel firecracker boots: waits on q1.** firecracker v1.17.0 boots a `bzImage` on
-   x86_64 (its CHANGELOG, #6037), which the brief's approach did not know; Alpine's
-   `vmlinuz-virt` is one, with the 64-bit entry.
-3. **The image's kernel and initramfs are relay-minimal-vm's, unchanged, and so is the init.**
+2. **firecracker boots the image's `vmlinuz` as it is**, with no unpacked copy (Jeff, q1):
+   v1.17.0 boots a `bzImage` on x86_64 (its CHANGELOG, #6037), and Alpine's `vmlinuz-virt`
+   is one, with the 64-bit entry. So this item changes nothing of the image, its manifest or
+   CI's artifact. Why: one kernel file, the one qemu boots; shown on the Linux tester
+   (firecracker 1.18.0, to the claim port in 3.2 s).
+3. **The image's kernel and initramfs are relay-minimal-vm's, unchanged, and so is the init**
+   but for relay-vm-restart-without-power-off (decision 9).
    Alpine's linux-virt has virtio over MMIO built in, with its command-line devices
    (`CONFIG_VIRTIO_MMIO=y`, `CONFIG_VIRTIO_MMIO_CMDLINE_DEVICES=y`), and the 8250 console;
    `virtio_net` and `virtio_rng`, which `appliance/modules` loads, are transport-neutral. The
@@ -41,22 +42,25 @@ v1.17.0's release and CHANGELOG.md; the launcher of
 9. **A guest that resets ends firecracker**, as `-no-reboot` ends qemu: the target's command
    line has `reboot=k`, and firecracker exits on the keyboard controller's reset. So a relay
    that exits, or a boot that stops, ends the instance and the harness says so, not a
-   timeout.
+   timeout. It rests on relay-vm-restart-without-power-off, whose init resets where the
+   kernel has no power-off, as under firecracker; with the init of 2303fb9 the VM halts and
+   stays up. That fix merges before this item's relay PR and before its linux-kvm round.
 10. **firecracker writes its own log to standard error** (`--log-path /dev/stderr --level
     Warning`): by default it writes to standard output, among the guest's console bytes,
     where it could break the line that `ready` waits for. Why: the old design's.
-11. **The launcher is the VM launchers' shared code (`vm.go`, from minimal-vm-vz) with a
-    program of its own (asked, q1 part 2).** What firecracker needs that qemu and vz do not
-    (the configuration file, the taps by name) is the launcher's; start, ready, log and stop
-    are shared, not copied.
+11. **The launcher is the VM launchers' shared code (`conformance/launch/vm.go`, on the
+    trunk since minimal-vm-vz) with a program of its own.** What firecracker needs that qemu
+    and vz do not (the configuration file, the taps by name rather than inherited
+    descriptors) is the launcher's; start, ready, log and stop are shared, not copied.
 12. **`conformance run -smoke` on x86_64 runs the smoke set on firecracker too**, by its
     rule as it stands: the images of the host's architecture on their kernel link. It then
     needs `/dev/kvm` and the fetched firecracker; CI's x86_64 runner has both.
 
 ## How it works
 
-**Merge order**: buildwarden-specs, then buildwarden-relay, whose pins move to the harness's
-next development tags in its last commit, as in minimal-vm-vz.
+**Merge order**: relay-vm-restart-without-power-off (relay PR 23) first; then
+buildwarden-specs, then buildwarden-relay, whose pins move to the harness's next development
+tags in its last commit, as in minimal-vm-vz.
 
 ### The launcher (buildwarden-specs, `conformance/`)
 
@@ -82,7 +86,8 @@ on a target with launcher "firecracker":
 
 ### The image and the tools (buildwarden-relay)
 
-- **The image**: waits on q1.
+- **The image**: unchanged. The target boots `target/appliance/x86_64/vmlinuz` and
+  `initramfs`, the files qemu boots (decision 2).
 - `cargo xtask conformance build`, on Linux on x86_64 where a target of the host uses the
   launcher `firecracker`, fetches the pinned archive into `target/conformance/cache`,
   checks its sha256 before it opens it, as `appliance build` does its downloads, and writes
@@ -101,7 +106,7 @@ on a target with launcher "firecracker":
   | Key | Value |
   |---|---|
   | `binary` | the firecracker program, resolved as `qemu.binary` is |
-  | `kernel` | the kernel, booted directly (which file: q1) |
+  | `kernel` | the kernel, booted directly: a `bzImage` or an ELF, as firecracker takes |
   | `initrd` | the initramfs |
   | `memory_mib` | the guest's memory in MiB, above 0 |
   | `append` | the kernel command line, with `[qemu]`'s placeholders; firecracker adds words of its own |
@@ -121,7 +126,8 @@ on a target with launcher "firecracker":
   The errors for a missing key, for the declarations and for running without root are
   `[qemu]`'s, with `firecracker`.
 - **`conformance/targets/relay-appliance-x86_64-firecracker.toml`** (relay): `os =
-  ["linux"]`, `binary = "../../target/conformance/bin/firecracker"`, `kernel` (q1),
+  ["linux"]`, `binary = "../../target/conformance/bin/firecracker"`, `kernel =
+  "../../target/appliance/x86_64/vmlinuz"`,
   `initrd = "../../target/appliance/x86_64/initramfs"`, `memory_mib = 512`, `ready` and
   `[relay]` as `relay-appliance-x86_64.toml`'s, and
 
@@ -150,7 +156,8 @@ on a target with launcher "firecracker":
 - **`cargo xtask conformance run -smoke`** on x86_64 needs `/dev/kvm` from now on: without it
   the firecracker target fails with the launcher's refusal above.
 - **The appliance's console under firecracker**: `ttyS0`, on firecracker's standard output,
-  with the lines `docs/running.md` gives. The image itself: q1.
+  with the lines `docs/running.md` gives. The image, its manifest and CI's artifact do not
+  change.
 - No exit code changes.
 - **Docs in the same change**: the harness's changelog, README and package comments; the
   relay's `conformance/README.md`, `conformance/targets/README.md`, `CONTRIBUTING.md`
@@ -167,8 +174,8 @@ on a target with launcher "firecracker":
 
 ## Security
 
-- **No boundary of the relay or the image changes**: the image is relay-minimal-vm's (q1
-  says whether its kernel is also given unpacked, its bytes unchanged either way).
+- **No boundary of the relay or the image changes**: the image is relay-minimal-vm's, its
+  files booted as they are.
 - **The build link** is the qemu `ip` target's: the same bridge and namespace, and the image's
   firewall on the guest.
 - **The token** is in firecracker's configuration file, mode 0600, removed with the instance:
@@ -190,8 +197,9 @@ on a target with launcher "firecracker":
   `qualification.yml` runs every suite on `relay-appliance-x86_64-firecracker` beside
   `relay-appliance-x86_64`.
 - **linux-kvm**, as root but for the builds:
-  1. `appliance build` and `conformance build`; `target/conformance/bin/firecracker
-     --version` says v1.17.0;
+  1. `appliance build` and `conformance build`, at a relay head with
+     relay-vm-restart-without-power-off; `target/conformance/bin/firecracker --version` says
+     v1.17.0, and the target's `kernel` is the manifest's `vmlinuz`, by its sha256;
   2. every suite on `relay-appliance-x86_64-firecracker`: 0 failed;
   3. the start line's build link is the first of `sandbox.GuestMACs`, so `eth0` is the build
      link;
