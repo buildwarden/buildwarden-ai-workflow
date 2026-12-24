@@ -1,0 +1,20 @@
+item: qemu-relay-vm
+title: The qemu driver moves to the Rust relay's minimal Linux VM, and runs on x86-64 Linux hosts
+kind: scoped
+priority: 4
+after:
+  - relay-shape-linux-vm
+  - kit-relay-release
+  - relay-refuses-self-dial
+brief:
+  problem: 'The qemu driver''s relay VM is built by hand from buildwarden''s Go relay scripts, so the driver keeps the Go relay alive, and through that relay a build reaches the host''s loopback services, its LAN and the metadata address. The driver also runs on arm64 hosts only: both its VMs are fixed to the arm64 virt machine.'
+work:
+  - repository: buildwarden/buildwarden-driver-qemu
+    trunk: program/componentization
+    branch: feat/qemu-relay-vm
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/qemu-relay-vm
+hosts:
+  - macos-qemu
+  - linux-kvm
