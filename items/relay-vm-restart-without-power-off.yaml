@@ -14,6 +14,7 @@ triggers:
     why: the branch changes appliance/init/Cargo.toml, appliance/init/src/boot.rs, appliance/init/src/end.rs, appliance/init/src/lib.rs, xtask/src/appliance/check.rs, xtask/src/main.rs
     by: wf
     raised_at: 2026-12-24T19:23:39Z
+    reviewed_at: 2026-12-24T20:01:09Z
 findings:
   - id: f1
     class: fix
@@ -38,3 +39,7 @@ marks:
     by: cloud/20261224T185524Z
     when: 2026-12-24T19:31:26Z
     note: 'f1: a kmsg reader starting past sequence 0 can reset a machine that powers off'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-24T20:01:09Z
