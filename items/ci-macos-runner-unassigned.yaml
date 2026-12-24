@@ -25,6 +25,7 @@ triggers:
     why: the branch changes docs/book/src/concepts/seams.md
     by: wf
     raised_at: 2026-12-24T00:36:14Z
+    reviewed_at: 2026-12-24T00:41:06Z
 findings:
   - id: f1
     class: fix
@@ -151,3 +152,8 @@ marks:
     by: host:macos-any/macbook.attended-20261224T003744Z
     when: 2026-12-24T00:40:43Z
     note: 'darwin/arm64, unprivileged, each on its first run: buildwarden make build 9s, warden --help 0s, make test 60s, make conformance TARGETS=collector-disk 9s (every suite passed); driver-container make build 0s, make test 56s; evidence/ci-macos-runner-unassigned/macos-any-c60bb3162503.md'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-24T00:41:06Z
+    note: Jeff passed the seams page sentence on a card, 2026-12-24T00:40:50Z (security passed at 00:31:47Z)
