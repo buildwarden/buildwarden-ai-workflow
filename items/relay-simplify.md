@@ -15,6 +15,8 @@ replaces `relay-unikernel-removal` and the idea `relay-host-mode-removal`.
 - 2026-12-24: one change, not two items: "Simplify Relay to remove unnecessary
   unikernel/host-mode support", and one crate if that simplifies the code.
 - 2026-12-24: the brief, approved on a card.
+- 2026-12-24: the Go relay goes entirely in the migration, so what is left of
+  host mode to remove is in the specifications and the test harness.
 
 ## Decided without Jeff
 

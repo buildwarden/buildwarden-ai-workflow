@@ -62,8 +62,8 @@ idea `relay-host-mode-removal`.
     of a release goes.
 12. **`relay-claim`, `relay-guest-api` and the harness's host-mode support
     stay.** Why: the Go relay serves vz in host mode until `vz-relay-vm`
-    merges, and buildwarden runs their host-mode cases against it. They go in a
-    later item.
+    merges, and buildwarden runs their host-mode cases against it. The Go
+    relay goes whole in the migration; these go in `host-mode-specs-removal`.
 13. **`spike/` stays as it is,** the M0 record, outside the workspace.
 
 ## How it works

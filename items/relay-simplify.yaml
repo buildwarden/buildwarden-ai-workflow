@@ -11,7 +11,7 @@ brief:
     - 'A reader checks that the relay has no `unsafe` code from one rule with no exception.'
     - 'A driver runs the relay in vm or container mode, from the binary, the image or the Linux VM, as today.'
   out_of_scope:
-    - 'Host mode in the Go relay, and in relay-claim, relay-guest-api and the harness that check it: vz runs that relay until vz-relay-vm merges, and it goes in a later item.'
+    - 'The Go relay, which the migration removes whole, and host mode in relay-claim, relay-guest-api and the harness, which check it: vz runs that relay until vz-relay-vm merges, and the specifications and harness change in a later item.'
     - 'The harness''s frame links, which the VM image''s Mac targets use.'
     - 'Archiving the three Hermit forks: Jeff''s, on GitHub, once this has merged.'
     - 'Postern, a separate experiment.'
