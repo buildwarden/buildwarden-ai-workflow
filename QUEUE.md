@@ -9,7 +9,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| container-rust-relay | 4 | working | build (cloud, leased to cloud/20261224T190217Z) |
+| container-rust-relay | 4 | working | validate/container-any (host:container-any); validate/linux-any (host:linux-any); validate/macos-finch (host:macos-finch); validate/macos-any (host:macos-any) |
 | qemu-relay-vm | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
 | relay-shape-linux-vm | 4 | working | build (cloud, leased to cloud/20261224T185118Z) |
 | relay-shape-oci-image | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
