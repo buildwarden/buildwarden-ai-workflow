@@ -10,7 +10,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-claim-attempt-timeout | 2 | held |  |
 | loop-requires-host | 3 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | prebuilt-artifacts | 3 | held |  |
-| relay-linux-only | 3 | working | merge (cloud) |
 | minimal-vm-vz | 4 | queued | design (cloud) |
 | relay-refuses-self-dial | 4 | working | build (cloud) |
 | relay-shape-linux-vm | 4 | queued | design (cloud) |
@@ -80,7 +79,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | appliance-check-capture-missed | 85 | idea |  |
 | relay-host-mode-removal | 87 | idea |  |
 
-52 items have merged (`items/done/`).
+53 items have merged (`items/done/`).
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
@@ -166,7 +165,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/macos-vz: the profile of buildwarden/buildwarden at main lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at main lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
 - validate/qemu-any: the profile of buildwarden/buildwarden at main lists no native.checks.qemu-any, so a round after any change of the branch re-runs the whole suite
-- validate/macos-qemu: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-qemu, so a round after any change of the branch re-runs the whole suite
 - minimal-vm-vz: validate/macos-vz: buildwarden/buildwarden-relay lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
 - minimal-vm-vz: validate/macos-vz: buildwarden/buildwarden-specs lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
 - validate/macos-vz: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
