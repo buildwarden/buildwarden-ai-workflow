@@ -428,7 +428,10 @@ marks:
     by: cloud/20261223T191939Z
     when: 2026-12-24T01:12:26Z
     note: 'delta pass at 1ff8abc: the trunk merge, f22'
-leases:
   - step: validate/macos-any
+    result: pass
+    at:
+      buildwarden/buildwarden: 1ff8abc7d0a66594b39e3917843b62a206bccff5
     by: host:macos-any/macbook.attended-20261224T011745Z
-    until: 2026-12-24T21:17:57Z
+    when: 2026-12-24T01:20:09Z
+    note: 'darwin/arm64, unprivileged, each on its first run: make build 5s, warden --help 0s, make test 58s, conformance collector-disk 8s, the live tests through native-run 19s (TestLiveRead, TestLiveNoTrustSettings, TestLiveClaimWithHostRoots, TestLiveRelayRefusesMalformed, TestLivePublishedRelease, TestLiveManifestSchemaIsThePinnedOne pass; 150 system roots, 1 expired left out); read-only on the keychains; evidence/kit-relay-release/macos-any-1ff8abc7d0a6.md'
