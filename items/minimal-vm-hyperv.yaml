@@ -102,7 +102,10 @@ marks:
     by: cloud/20261224T200135Z
     when: 2026-12-24T20:33:45Z
     note: 'seed CD keys, hv_utils first, xtask -platform hyperv writes UKI/FAT/GPT/VHDX; qemu check passes; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 43915e1088bf5a720aefd8d83c0a86d1bb52a1e3
     by: cloud/20261224T200135Z
-    until: 2026-12-24T22:35:09Z
+    when: 2026-12-24T20:39:58Z
+    note: full pass; f1-f4 notes
