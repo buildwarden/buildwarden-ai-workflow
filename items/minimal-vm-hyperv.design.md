@@ -247,7 +247,10 @@ The init stays the trust boundary, and nothing in the build environment reaches 
   command-line path is as it was.
 - **windows-hyperv**, at the pushed head, the driver at its trunk's head in a clean
   worktree of its own (both named in the evidence), its `make build`, `make warden` and
-  `make relay-disk` run there. The disk is CI's `appliance-x86_64-hyperv` of the pushed
+  `make relay-disk` run there, after one change made in that worktree only, never
+  committed or pushed (Jeff, q2): `go get github.com/buildwarden/buildwarden@84a205622f79`
+  and `go mod tidy`, so that both A and B are built on the kit whose claim always carries
+  `upstream_ca_certs`, which the relay requires. The evidence keeps that diff. The disk is CI's `appliance-x86_64-hyperv` of the pushed
   head's run, its files checked against its manifest; with no such artifact the round
   could not run. Two directories, each with a copy of `warden.exe` and
   `warden-driver-hyperv.exe`: **A** with the driver's own disk and stamps, **B** with
@@ -256,10 +259,11 @@ The init stays the trust boundary, and nothing in the build environment reaches 
   read in each build with the host's UTC time on each line.
   1. **Adoption, first**: one one-line build through B exits 0, and its console shows
      `init: keys from the relay seed: ` with the six keys and the relay claimed. If the
-     unchanged driver cannot run it, the round fails here with what was seen: a fix
+     driver, with that kit and no other change, cannot run it, the round fails here with what was seen: a fix
      beyond this disk is a driver change, outside the brief, and goes to Jeff.
-  2. **Real builds and ledgers**: the driver's `make build-link` with `-dist` B, in the
-     network service's NAT: every line passes (its fetches, name lookup, control plane,
+  2. **Real builds and ledgers**: the driver's `make build-link` with `-dist` B, on the
+     host's durable network `warden-dev` (Jeff, q2; the disk takes its address from the seed
+     whichever NAT it is behind, and the service's own NAT needs an elevated swap): every line passes (its fetches, name lookup, control plane,
      the ledgers verify, the link lines), exit 0.
   3. **Clock**: in each build of B, every relay log line's own RFC 3339 time is within
      2 s of the host's UTC time at which the pipe gave it.

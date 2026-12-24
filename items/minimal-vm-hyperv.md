@@ -18,6 +18,9 @@ Hyper-V boots only from UEFI, so it needs the same files in another format.
   real build tests so we can ensure we're also getting reasonable performance out of the
   system". The brief is changed to say so, and buildwarden-specs leaves the item, which has
   nothing to change there.
+- 2026-12-24 (q2, on a card): "Local kit for this round only". The round pins the driver to kit
+  trunk 84a20562 in its worktree only, uncommitted, for both disks, and case 2 uses warden-dev.
+  The driver's real pin move waits for its M6 move.
 
 ## For the designer
 
