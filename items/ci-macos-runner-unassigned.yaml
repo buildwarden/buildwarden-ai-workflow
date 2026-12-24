@@ -157,3 +157,7 @@ marks:
     by: jeff
     when: 2026-12-24T00:41:06Z
     note: Jeff passed the seams page sentence on a card, 2026-12-24T00:40:50Z (security passed at 00:31:47Z)
+leases:
+  - step: publish
+    by: cloud/20261224T002652Z
+    until: 2026-12-24T02:47:29Z
