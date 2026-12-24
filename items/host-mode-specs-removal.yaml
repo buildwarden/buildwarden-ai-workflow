@@ -1,0 +1,3 @@
+item: host-mode-specs-removal
+title: Host mode leaves relay-claim, relay-guest-api, the conformance harness and the Go relay, once vz has moved to the Linux VM and nothing runs it
+priority: 92
