@@ -60,6 +60,16 @@ questions:
     answer: '1: boot vmlinuz as it is, no unpacked kernel and no image change (Jeff, on a card, 2026-12-24). 2: not put to him, as it no longer needs an answer: minimal-vm-vz has merged, so its shared vm.go is on the trunk and there is nothing to wait for.'
     answered_at: 2026-12-24T19:10:20Z
     applied: design
+findings:
+  - id: f1
+    class: note
+    rule: The note
+    where: buildwarden/buildwarden-ai-workflow:.dev/queue/items/minimal-vm-firecracker-vz.md:46
+    text: The note's 'Decided without Jeff' line on decision 9 says "This item's `after` does not name it" (relay-vm-restart-without-power-off), but the item's after now names it and 'Decided by Jeff' says so (line 10); that fix (relay PR 23) is already on the relay trunk at this branch's merge base 0d0de9e. The PR description would carry both claims; drop or update the stale clause.
+    by: cloud/20261224T210622Z
+    found_at:
+      buildwarden/buildwarden-relay: 6fd92afe09c90d1cce5f52bda9b08208ddf75be2
+      buildwarden/buildwarden-specs: fca57036a8839f27870932dc41d8405b16f4a54c
 marks:
   - step: design
     result: pass
