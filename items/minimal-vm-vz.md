@@ -10,14 +10,22 @@ The vz driver's relay is to run in the minimal Linux VM (vz-relay-vm). This prov
   approved on a card.
 - 2026-12-23: the vz work comes out of the firecracker item, at priority 4.
 - 2026-12-23: the claim goes over the VM's network, as for the other VM drivers, not over a VM socket.
+- 2026-12-23 (q1, on a card): the suites run with the relay VM's upstream interface on a socket to the harness, not on
+  VZ's NAT as the brief's approach has it. One separate check is on the NAT: the image boots, gets its lease by DHCP and
+  answers on its claim port.
 
-## For the designer
+## What the Mac probe found
 
-- The spike booted the old appliance. relay-minimal-vm's image has not run on vz.
-- relay-minimal-vm's DHCP client hears only broadcast replies (its review's f4); the spike's `udhcpc` got its lease. If VZ's NAT answers unicast, the init has to change.
-- `console=hvc0` works: `virtio_console` is built into Alpine's `virt` kernel. The spike's ARP announcement made no difference to a macOS guest (one run each): leave it and its boot key out.
-- A claim refused by Local Network privacy shows as `no route to host`. Apple exempts Terminal, SSH, root and launchd daemons, not launchd agents (TN3179). If the scheduled runs cannot be given access, ask Jeff: it reopens his choice of the VM's network.
-- The probe for VZ's NAT and the scheduled runs is `evidence/minimal-vm-vz/probe/`; its results go beside it.
+2026-12-24, `evidence/minimal-vm-vz/probe/RESULTS.md`:
+
+- The image boots on VZ and gets a lease from its NAT as it is, so the init does not change. Both NICs work as sockets.
+- From the attended session the claim port answers over the NAT at once. From a launchd agent, which is how the
+  scheduled runs start, it never does: `no route to host`. Local Network privacy is the likely cause, not a confirmed one.
+- Whether that permission can be given to the scheduled runs has not been tried, so it is not known to be refused, and
+  Jeff's choice of the VM's network is not reopened. This item does not need it. vz-relay-vm does, if its macos-vz
+  builds are to run in the scheduled runs. To try it, at the Mac's screen: `probe.sh agent DIR`; allow what macOS asks
+  about, or what it lists under System Settings > Privacy & Security > Local Network; `agent` again; then `rebuild` and
+  `agent`, which shows whether a rebuilt program must be allowed again. If it cannot be given, ask Jeff then.
 
 ## Decided without Jeff
 
@@ -26,3 +34,8 @@ The vz driver's relay is to run in the minimal Linux VM (vz-relay-vm). This prov
 - A vz target must be on a frame link with `kernel_interface = true`: what VZ boots here is a Linux image.
 - The macos-vz round runs the image's qemu target too, since the two launchers share their code.
 - No loop profile changes: a full round takes minutes, and a profile for buildwarden-specs is an idea of its own (specs-no-profile-no-seam-review).
+- The NAT's check is a command of the relay's, `cargo xtask appliance check-vz`, not a harness target: it needs no suite,
+  and `appliance check` has the parts it uses.
+- It names Local Network privacy as the likely cause when the VM has its lease and the last error is `no route to host`.
+- The macos-vz round is an attended session's, as the relay's Mac rounds have been: the scheduled runs allow neither
+  `cargo` nor `gh`, and this item does not widen them.
