@@ -97,10 +97,16 @@ marks:
     by: cloud/20261224T002652Z
     when: 2026-12-24T01:10:47Z
     note: 'f1 and f2 fixed, main merged in; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: fba93472426db6bb978a2a20b20736ac6d9267a4
+      buildwarden/buildwarden-ai-workflow: 8092a88acfa4ed840987e2279e721099a9969f03
+      buildwarden/buildwarden-driver-container: f42eed5815cd1aa95e2ccb738556956db89f4629
     by: cloud/20261224T002652Z
-    until: 2026-12-24T03:11:10Z
+    when: 2026-12-24T01:14:02Z
+    note: f1 and f2 are fixed; no finding on the delta
+leases:
   - step: validate/macos-any
     by: host:macos-any/macbook.attended-20261224T011157Z
     until: 2026-12-24T21:12:12Z
