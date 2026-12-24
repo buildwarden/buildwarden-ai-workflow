@@ -285,6 +285,14 @@ findings:
     by: cloud/20261223T191939Z
     found_at:
       buildwarden/buildwarden: 34b7c5d2d76da3643d787555420f266d5373d51e
+  - id: f21
+    class: note
+    rule: 'design: decision 19'
+    where: buildwarden/buildwarden:driver/session.go:645
+    text: 'A certificate damaged at the PEM level (a body that is not base64, no END line) is not covered by malformed_ca_certs: under "refuse" a configured one is skipped with its line and the build goes on, while one whose bytes do not parse stops it; in a host''s bundle such a block is passed over with no line, as before this delta. Nothing of it reaches the relay, and the guide lists the configured case, but Jeff was not told of the difference, and the Malformed CA certificates section does not say it.'
+    by: cloud/20261223T191939Z
+    found_at:
+      buildwarden/buildwarden: 34b7c5d2d76da3643d787555420f266d5373d51e
 marks:
   - step: design
     result: pass
