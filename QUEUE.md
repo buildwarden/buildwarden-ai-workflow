@@ -10,7 +10,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
 | minimal-vm-vz | 4 | queued | design (cloud) |
-| relay-refuses-self-dial | 4 | working | build (cloud, leased to cloud/20261224T021641Z) |
+| relay-refuses-self-dial | 4 | pr-ready | merge (machine:windows-desktop) |
 | relay-shape-linux-vm | 4 | queued | design (cloud) |
 | vz-relay-vm | 4 | queued | design (cloud, waits for minimal-vm-vz) |
 | workdir-in-context | 4 | held |  |
