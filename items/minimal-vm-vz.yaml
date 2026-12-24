@@ -121,10 +121,15 @@ marks:
     by: cloud/20261224T024740Z
     when: 2026-12-24T03:21:11Z
     note: 'specs e72daec, relay e73e64a; gates and Linux suites pass, CI green; the Swift runner is not compiled yet; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: e73e64a7bc5fbc903d663cf3e4549060b1409d43
+      buildwarden/buildwarden-specs: e72daec54c30cf9863b7ce40d95541b187ff5512
     by: cloud/20261224T032125Z
-    until: 2026-12-24T05:21:29Z
+    when: 2026-12-24T03:24:37Z
+    note: full pass at specs e72daec, relay e73e64a; notes f1 to f4
+leases:
   - step: validate/macos-vz
     by: host:macos-vz/macbook.attended-20261224T032222Z
     until: 2026-12-24T23:22:27Z
