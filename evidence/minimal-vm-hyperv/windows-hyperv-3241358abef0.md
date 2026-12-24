@@ -362,7 +362,7 @@ ledger. The cause, read the same day:
   off (case 2's own line `every integration service off`), so it keeps Hyper-V's RTC, which is the host's
   local time, and reads it as UTC. To it, a CA valid from 22:11Z is 7 h in the future.
 - Under the driver's own disk (A) the Go relay keeps the same RTC, so it was 8 h behind too
-  (round 1's A console: `2026/12/24 13:51:10 relay: awaiting claim` at 21:51:11Z; and
+  (round 1's A console: `2026/12/24 13:51:10 relay: awaiting claim` at 21:51:11Z;
   and the CA certificates of the build-link-hyperv round of 2026-12-19, whose notBefore is 9 h before their builds): relay and build VM agreed, by accident.
   This disk's `hv_utils` corrects the relay, which exposes the build VM's clock.
 - Fixing it is in the driver (the build VM's clock, for instance by its time-sync service, or the RTC
