@@ -24,9 +24,11 @@ work:
   - repository: buildwarden/buildwarden-driver-container
     trunk: program/componentization
     branch: feat/container-rust-relay
+    pr: 6
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/container-rust-relay
+    pr: 205
     after:
       - buildwarden/buildwarden-driver-container
 hosts:
@@ -54,7 +56,11 @@ marks:
     result: pass
     by: jeff
     when: 2026-12-24T19:02:19Z
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 4857aa62a18a084c5b6a1cfab8ff7b7e6c42e183
+      buildwarden/buildwarden-driver-container: 9b298ec925982b00e8d04e97c184b7a070b51aa7
     by: cloud/20261224T190217Z
-    until: 2026-12-24T21:02:26Z
+    when: 2026-12-24T19:39:56Z
+    note: 'both PRs open, CI green; default, mirror and named-image builds run on docker and podman; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
