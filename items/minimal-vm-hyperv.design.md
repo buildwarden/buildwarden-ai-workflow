@@ -82,7 +82,7 @@ driver's `tools/relay-disk/`, `tools/build-link/` and
     BuildWarden's, and trust in the image is its operator's (GLOBAL-12).
 13. **No relay suites run on Hyper-V, and the harness gains nothing** (Jeff, q1). The
     proof on windows-hyperv is real builds through the hyperv driver as it stands on its
-    trunk, with this disk put beside it under the driver's name and stamp in place of its
+    trunk but for a newer kit pinned in the round's worktree only (Jeff, q2), with this disk put beside it under the driver's name and stamp in place of its
     own, and the same builds timed with each disk on the same machine (Tests). The relay
     and its init are held by their suites on qemu, unchanged.
 
@@ -262,7 +262,7 @@ The init stays the trust boundary, and nothing in the build environment reaches 
      driver, with that kit and no other change, cannot run it, the round fails here with what was seen: a fix
      beyond this disk is a driver change, outside the brief, and goes to Jeff.
   2. **Real builds and ledgers**: the driver's `make build-link` with `-dist` B, on the
-     host's durable network `warden-dev` (Jeff, q2; the disk takes its address from the seed
+     host's durable network, `-network warden-dev` (Jeff, q2; the disk takes its address from the seed
      whichever NAT it is behind, and the service's own NAT needs an elevated swap): every line passes (its fetches, name lookup, control plane,
      the ledgers verify, the link lines), exit 0.
   3. **Clock**: in each build of B, every relay log line's own RFC 3339 time is within
