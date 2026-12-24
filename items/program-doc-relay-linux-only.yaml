@@ -86,3 +86,7 @@ marks:
     by: cloud/20261223T233600Z
     when: 2026-12-23T23:59:17Z
     note: 'delta pass at 3a7ed35: f1 to f3 hold'
+leases:
+  - step: merge
+    by: cloud/20261224T002400Z
+    until: 2026-12-24T03:02:23Z
