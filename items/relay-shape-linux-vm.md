@@ -18,6 +18,9 @@ release. A release can carry a shape only once the shape is specified.
   product. He is asking other maintainers and a lawyer, so the wording may change.
 - 2026-12-24: the VM images may get a repository of their own later (relay-vm-image-repository),
   not as part of this work.
+- 2026-12-24 (q2, on a card): the document allows only machines that can power off (ACPI S5, or
+  PSCI 0.2 or later); firecracker's rule for a reset is its own item's to add. A failed
+  announcement does not stop a boot. This takes one new tag of `relay-shape-linux-vm`.
 
 ## Decided without Jeff
 
