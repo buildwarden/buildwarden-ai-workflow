@@ -18,6 +18,10 @@ findings:
     by: cloud/20261224T185524Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: bed328c0f15b6164d72b9fd3a8b5ef03b09debe5
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden-driver-hyperv: a10f5dc374f179862660e698a1ee646a3edd8398
+    closed_by: cloud/20261224T185524Z
   - id: f2
     class: fix
     rule: brief
