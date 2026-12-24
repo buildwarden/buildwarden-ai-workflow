@@ -152,6 +152,15 @@ marks:
     by: host:macos-any/macbook.attended-20261224T013509Z
     when: 2026-12-24T01:43:16Z
     note: 'darwin/arm64, unprivileged: ai-workflow make build 0s, make test 56s and uncached 62s (TestTick passes); buildwarden make build 3s, --help 1s, make test 54s and uncached 59s, conformance collector-disk 6s; driver-container make build 1s, make test uncached 56s; the fake claude is under a temp HOME; evidence/loop-requires-host/macos-any-fa77056c6c37.md'
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: c8dffc1e31549953886cd1d15c899721ff0d8cdc
+      buildwarden/buildwarden-ai-workflow: fa77056c6c375fe85da8a457569c36188c38ed15
+      buildwarden/buildwarden-driver-container: f42eed5815cd1aa95e2ccb738556956db89f4629
+    by: cloud/20261224T002652Z
+    when: 2026-12-24T02:17:33Z
+    note: merged as buildwarden/buildwarden a278d1bc12a834e597fbf4984a044b2f79538f80, buildwarden/buildwarden-ai-workflow 03e0830d0f812d7260d077c8fb5f5bccf05c41e9, buildwarden/buildwarden-driver-container fc0c2865f2fea6be7b79c75cdcfce1633865fbaa
 leases:
   - step: publish
     by: cloud/20261224T002652Z
@@ -162,6 +171,3 @@ leases:
       buildwarden/buildwarden-ai-workflow: fa77056c6c375fe85da8a457569c36188c38ed15
       buildwarden/buildwarden-driver-container: f42eed5815cd1aa95e2ccb738556956db89f4629
     why: published
-  - step: merge
-    by: cloud/20261224T002652Z
-    until: 2026-12-24T04:17:28Z
