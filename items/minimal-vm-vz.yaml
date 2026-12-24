@@ -170,3 +170,6 @@ leases:
       buildwarden/buildwarden-relay: e73e64a7bc5fbc903d663cf3e4549060b1409d43
       buildwarden/buildwarden-specs: e72daec54c30cf9863b7ce40d95541b187ff5512
     why: relay#21 was made ready at 10:57:58Z and converted back to draft at 10:58:18Z by the same account, no workflow involved; not re-published
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261224T153502Z
+    until: 2026-12-24T17:35:16Z
