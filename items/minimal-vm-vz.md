@@ -39,3 +39,17 @@ The vz driver's relay is to run in the minimal Linux VM (vz-relay-vm). This prov
 - It names Local Network privacy as the likely cause when the VM has its lease and the last error is `no route to host`.
 - The macos-vz round is an attended session's, as the relay's Mac rounds have been: the scheduled runs allow neither
   `cargo` nor `gh`, and this item does not widen them.
+- The NAT's check gives the runner the build link's socket as its standard input: any other descriptor takes `unsafe`,
+  which xtask forbids. So that socket keeps macOS's own buffer sizes, not the harness's 4 MiB; nothing is sent on it.
+- The runner answers SIGTERM by stopping its VM and then exiting, where the probe's was ended by the signal itself, as
+  the design's "ends its VM and exits" asks. `check-vz` kills the runner, as `appliance check` does qemu.
+- The start, readiness, log and stop that both VM launchers use moved from the harness's `qemu.go` to `vm.go`.
+- The harness is `conformance v0.3.0-dev.5` next, by the specifications' release rules, so every specification's
+  `go.mod` names it and each needs its next development tag for the relay's pins.
+
+## Merge order
+
+1. buildwarden-specs#24. Then Jeff makes the development tags, the harness's `conformance/v0.3.0-dev.5` first, then
+   `relay-claim/v0.2.0-dev.4`, `relay-guest-api/v0.2.0-dev.3`, `collector-outputs/v0.2.0-dev.4`,
+   `collector-inputs/v0.2.0-dev.3`, `bootstrap-config/v0.2.0-dev.3` and `relay-release-forms/v0.1.0-dev.4`.
+2. buildwarden-relay#21, whose last commit moves the pins to those tags and empties `INTERIM`.
