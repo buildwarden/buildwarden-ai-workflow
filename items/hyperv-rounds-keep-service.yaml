@@ -42,6 +42,14 @@ findings:
     by: cloud/20261224T185524Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: bed328c0f15b6164d72b9fd3a8b5ef03b09debe5
+  - id: f4
+    class: fix
+    rule: brief
+    where: buildwarden/buildwarden-driver-hyperv:AGENTS.md:93
+    text: 'The f1 fix leaves ''Before the round'' and ''Attended'' disagreeing on when a service-touching round may run unattended. Trigger: a service-touching item whose first attended round installed the head''s service and wrote the record, then gets a fix commit that changes no service source, and its next round comes up unattended. ''Before the round'' (line 93-99) says that for a change that touches the service the unattended session always gives the step back as ''Attended'' says. ''Attended'' (line 122-123) is the attended case only ''when the change touches the service and the installed one is not the head''s'', and ''Unattended'' (line 119) runs whenever the service is current. Here the record''s sources match the new head, so it is current. One reading gives the step back and the other runs the cases unattended against the earlier head''s install. The brief makes every service-touching round attended. Fix: make the two bullets say the same thing. Either drop ''and the installed one is not the head''s'' from ''Attended'', which follows the brief, or let ''Before the round'' run the checks first unattended when the record is current against the head and give back only when it is not. The second departs from the brief and needs a line under ''Decided without Jeff'', or Jeff''s word.'
+    by: cloud/20261224T185524Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: a10f5dc374f179862660e698a1ee646a3edd8398
 marks:
   - step: build
     result: pass
