@@ -75,6 +75,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: e73e64a7bc5fbc903d663cf3e4549060b1409d43
       buildwarden/buildwarden-specs: e72daec54c30cf9863b7ce40d95541b187ff5512
+  - id: f2
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-specs:conformance/target/target.go:752
+    text: A claiming collector with launcher "vz" is refused, but the message says 'its launcher is "exec" or "oci", not "external"', which names the wrong launcher. The trunk does the same for "qemu"; this diff only adds one more launcher that reaches it.
+    by: cloud/20261224T032125Z
+    found_at:
+      buildwarden/buildwarden-relay: e73e64a7bc5fbc903d663cf3e4549060b1409d43
+      buildwarden/buildwarden-specs: e72daec54c30cf9863b7ce40d95541b187ff5512
 marks:
   - step: design
     result: pass
