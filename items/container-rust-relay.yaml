@@ -6,6 +6,20 @@ after:
   - kit-relay-release
 brief:
   problem: 'The container driver still runs the Go relay: the moving image ghcr.io/buildwarden/relay:latest, or one it builds from source during a build. It keeps the Go relay alive, and the relay a build gets depends on the day or the source tree.'
+  use_cases:
+    - 'Someone runs `warden build` with no relay settings: the driver downloads the relay release it is pinned to once, wraps its binary in a small local image, and the build behaves as today on finch, podman and docker.'
+    - 'Someone behind a mirror, or with their own relay build, points `relay_source` at it, and the driver uses that source and no other.'
+    - 'Someone names an image that holds the relay, with `relay_image` or `WARDEN_IMAGE`: the driver runs that image and nothing else is tried.'
+  out_of_scope:
+    - 'Publishing the relay''s image: relay-shape-oci-image. This item does not wait for it.'
+    - 'The other drivers, and removing the Go relay.'
+    - 'The frozen copy of this driver in buildwarden, which keeps running the Go relay.'
+    - 'Letting a build reach private addresses.'
+  approach: 'The driver gets the relay with the kit''s relaysource.Get, honours relay_source, relay_shapes and relay_verify, accepts the Linux binary for the host''s architecture only, and defaults to a relay release pinned in the driver. It wraps the binary in a FROM scratch image built locally and kept by its content. relay_image and WARDEN_IMAGE stay, for an image whose entry point is the relay, and setting one beside relay_source stops the build. Nothing of the relay is built from source during a build, so relay_image = "dev" goes. The relay is started with its launch arguments and told its container''s own resolvers in the claim (upstream_dns). The driver''s guide and buildwarden''s configuration page follow.'
+  alternatives:
+    - 'Remove relay_image, since relay_source covers mirrors and own builds: one path fewer, but Jeff wants a named container to work too (2026-12-24).'
+    - 'Wait for a published relay image and run only that: the driver would wait on a new release shape, and an operator could not run a plain binary.'
+    - 'Keep building the relay from source in dev builds: stock drivers should not build the relay themselves (Jeff).'
 work:
   - repository: buildwarden/buildwarden-driver-container
     trunk: program/componentization
@@ -13,6 +27,8 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/container-rust-relay
+    after:
+      - buildwarden/buildwarden-driver-container
 hosts:
   - container-any
   - linux-any
