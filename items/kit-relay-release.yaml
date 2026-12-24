@@ -65,6 +65,8 @@ questions:
     blocks: all
     by: wf
     asked_at: 2026-12-24T00:16:23Z
+    answer: 'Jeff''s tap, 2026-12-23: a valid certificate that warden cannot read does not stop a build as a malformed one does. It is left out, listed in upstream-roots.pem, and the build carries on (decision 19 as amended).'
+    answered_at: 2026-12-24T00:18:36Z
 findings:
   - id: f1
     class: fix
