@@ -64,3 +64,7 @@ marks:
     by: cloud/20261224T190217Z
     when: 2026-12-24T19:39:56Z
     note: 'both PRs open, CI green; default, mirror and named-image builds run on docker and podman; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261224T190217Z
+    until: 2026-12-24T21:40:34Z
