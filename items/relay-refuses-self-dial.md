@@ -44,9 +44,8 @@ of a relay's control plane on a shared switch is relay-control-plane-build-link.
   the test machine's own network; the harness's README says so.
 - `100.100.100.200/32` is taken as `100.100.100.200` is, and GUEST-46 says that an IPv4
   address mapped into IPv6 is held to the IPv4 rule.
-- All seven specifications require the harness at v0.3.0-dev.4, as relay-minimal-vm's do on
-  the trunk. That version has no tag yet, so it is still the next one, and the
-  specifications' release check refuses any other. See "Merge order" for its tag.
+- All seven specifications require the harness at v0.3.0-dev.4, as relay-minimal-vm's do.
+  One set of tags, made at the merge of buildwarden-specs#23, covers both items.
 - A prefix length with a leading zero, such as `10.0.0.0/08`, is refused in `upstream_allow`
   and in `build_link`, as the claim's schema has both; the relay took it in `build_link` before.
 - The Go relay refuses `upstream_allow` as an unknown field because `relaycfg` adds it only
@@ -54,15 +53,8 @@ of a relay's control plane on a shared switch is relay-control-plane-build-link.
 
 ## Merge order
 
-buildwarden-specs with a merge commit, not a squash (the relay's pins name its head by
-commit), then buildwarden-relay, buildwarden. Jeff makes the specifications' development tags
-after the first: `conformance/v0.3.0-dev.4` first, one set for this item and
-relay-minimal-vm together. The other six are bootstrap-config/v0.2.0-dev.2,
-collector-inputs/v0.2.0-dev.2, collector-outputs/v0.2.0-dev.3, relay-claim/v0.2.0-dev.3,
-relay-guest-api/v0.2.0-dev.2 and relay-release-forms/v0.1.0-dev.3, pushed one at a time
-(GitHub starts no run when more than three arrive in one push). The relay's pins then move
-from the commit to the tags in buildwarden-relay#18, before it merges. If `conformance/v0.3.0-dev.4` is tagged on the trunk before
-buildwarden-specs#23 merges, that branch has to move to v0.3.0-dev.5 first.
+buildwarden-specs#23 is merged and its seven tags are pushed. buildwarden-relay#18, whose
+pins name those tags, and buildwarden#202 follow in either order.
 
 ## For the designer
 
