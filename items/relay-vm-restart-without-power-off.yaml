@@ -47,7 +47,10 @@ marks:
     result: pass
     by: jeff
     when: 2026-12-24T20:01:09Z
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: c438438b3d8070f63b3b6eb89915ac16413856e3
     by: cloud/20261224T200135Z
-    until: 2026-12-24T22:02:25Z
+    when: 2026-12-24T20:33:29Z
+    note: 'f1 fixed: refuse a kmsg log whose first record is not sequence 0; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
