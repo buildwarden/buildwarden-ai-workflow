@@ -29,3 +29,7 @@ marks:
     by: cloud/20261224T002652Z
     when: 2026-12-24T00:29:42Z
     note: 'macOS jobs removed from both CIs, macos-any documented; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261224T002652Z
+    until: 2026-12-24T02:32:00Z
