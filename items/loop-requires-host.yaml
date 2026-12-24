@@ -162,3 +162,6 @@ leases:
       buildwarden/buildwarden-ai-workflow: fa77056c6c375fe85da8a457569c36188c38ed15
       buildwarden/buildwarden-driver-container: f42eed5815cd1aa95e2ccb738556956db89f4629
     why: published
+  - step: merge
+    by: cloud/20261224T002652Z
+    until: 2026-12-24T04:17:28Z
