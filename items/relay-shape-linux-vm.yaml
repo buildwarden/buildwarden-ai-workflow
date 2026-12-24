@@ -108,3 +108,7 @@ marks:
     by: cloud/20261224T185118Z
     when: 2026-12-24T20:10:53Z
     note: 'f1: three texts still state the old harness-pin rule, and the exemption has no test'
+leases:
+  - step: build
+    by: cloud/20261224T185118Z
+    until: 2026-12-24T22:11:19Z
