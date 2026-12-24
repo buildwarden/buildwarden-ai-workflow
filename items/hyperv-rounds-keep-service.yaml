@@ -83,7 +83,10 @@ marks:
     by: cloud/20261224T185524Z
     when: 2026-12-24T19:37:59Z
     note: 'f4: Before the round and Attended disagree for a later non-service commit'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: 5c5cb11c578cad7ba549a93dd070c5df7668443b
     by: cloud/20261224T185524Z
-    until: 2026-12-24T21:38:20Z
+    when: 2026-12-24T19:39:31Z
+    note: 'f4 fixed: every round of a service-touching change is attended; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
