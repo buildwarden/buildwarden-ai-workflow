@@ -82,3 +82,16 @@ Hyper-V boots only from UEFI, so it needs the same files in another format.
   tarball over HTTPS, one connection and 8.
 - relay-vm-announce-address is merged into this branch, and hyperv-rounds-keep-service
   into the driver's trunk, before the round.
+- Build: the disk's formats (the UKI's PE sections, FAT32, GPT, fixed VHDX) are written by
+  xtask itself: mformat, sgdisk and qemu-img each put a serial, a random GUID or a time in
+  theirs. Every identifier is derived from the UKI's sha256; the VHDX's block size is qemu-img's
+  for a disk this small (8 MiB), which Hyper-V boots the driver's disk with.
+- Build: the FAT has no volume label (the driver's says WARDENESP): a label wants a twin entry
+  in the root, beside EFI, which the read-back refuses.
+- Build: a word of the seed that is not a `warden.` key is refused, named by its key alone
+  (the command line skips the kernel's words; the seed holds only keys). `warden.keys` in a
+  seed is "not a boot key"; a CD with no ISO 9660 primary volume descriptor stops with "the
+  CD's label is none: ...".
+- Build: `appliance update` takes the stub's sha256 from its download: Alpine's index gives
+  none for the package file. A stub that moves alone, or changes its sha256 at one version, is
+  not a simple update.
