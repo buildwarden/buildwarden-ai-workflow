@@ -61,7 +61,10 @@ marks:
     by: cloud/20261224T200135Z
     when: 2026-12-24T20:39:48Z
     note: f1 fixed, no new findings
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 6e7a2e7728ca0b2b3afef389ca5ff6af9e6698ad
     by: machine:windows-desktop/windows-desktop.20261224T204502Z
-    until: 2026-12-24T22:45:36Z
+    when: 2026-12-24T20:45:44Z
+    note: merged as buildwarden/buildwarden-relay b015e5187950e20936a9b28f3e53d5d9e5a39843
