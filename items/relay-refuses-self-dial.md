@@ -44,15 +44,21 @@ of a relay's control plane on a shared switch is relay-control-plane-build-link.
   the test machine's own network; the harness's README says so.
 - `100.100.100.200/32` is taken as `100.100.100.200` is, and GUEST-46 says that an IPv4
   address mapped into IPv6 is held to the IPv4 rule.
-- All seven specifications require the harness at v0.3.0-dev.4. relay-minimal-vm's branch
-  takes the same version: whichever merges second moves on.
+- All seven specifications require the harness at v0.3.0-dev.4, as relay-minimal-vm's do on
+  the trunk. That version has no tag yet, so it is still the next one, and the
+  specifications' release check refuses any other. See "Merge order" for its tag.
+- A prefix length with a leading zero, such as `10.0.0.0/08`, is refused in `upstream_allow`
+  and in `build_link`, as the claim's schema has both; the relay took it in `build_link` before.
 - The Go relay refuses `upstream_allow` as an unknown field because `relaycfg` adds it only
   to what a claimant sends.
 
 ## Merge order
 
-buildwarden-specs, buildwarden-relay, buildwarden. Jeff makes the specifications'
-development tags after the first.
+buildwarden-specs with a merge commit, not a squash (the relay's pins name its head by
+commit), then buildwarden-relay, buildwarden. Jeff makes the specifications' development tags
+after the first: `conformance/v0.3.0-dev.4` first, one set for this item and
+relay-minimal-vm together. If `conformance/v0.3.0-dev.4` is tagged on the trunk before
+buildwarden-specs#23 merges, that branch has to move to v0.3.0-dev.5 first.
 
 ## For the designer
 
