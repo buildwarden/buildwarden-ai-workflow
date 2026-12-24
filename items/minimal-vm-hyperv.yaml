@@ -52,6 +52,15 @@ questions:
     answer: 'The second option: no suites on Hyper-V; the proof on windows-hyperv is real builds through the hyperv driver, unchanged at its trunk, with this disk. In his words: "For testing I agree I want real build tests so we can ensure we''re also getting reasonable performance out of the system". So the round also times the same builds with this disk and with the driver''s own. The brief and the note say so, and buildwarden-specs is out of the item.'
     answered_at: 2026-12-24T19:09:09Z
     applied: design
+  - id: q2
+    text: 'How should the windows-hyperv round get a claim the relay takes? The design (Tests, case 1; decision 13) and the brief (use case 2; out of scope: any driver change) say the proof is real builds through the hyperv driver unchanged at its trunk. What the round found (evidence/minimal-vm-hyperv/windows-hyperv-3241358abef0.md): this disk boots, reads the seed''s six keys and starts the relay with its clock within 2 ms, but the relay refuses the unchanged driver''s claim with 400 ''upstream_ca_certs is required'': the driver''s kit v0.7.0-dev.7 tags the field omitempty, so a claim with no roots leaves the key out, and the relay''s strict claim (relay-claim, docs/running.md) requires a list or null. Nothing in this item''s diff causes it, and no change in the relay repository is the builder''s: accepting a missing key as null is a new default in the claim seam, and making the driver send it is a driver change, which the idea driver-forwards-upstream-ca (saved, priority 26) covers. What depends on the answer: whether and how cases 1 to 5 run again; the branch needs no change until then.'
+    options:
+      - The round builds the driver from its trunk with one round-local change, not pushed, so that its claim carries upstream_ca_certs (the host's roots, as the container driver sends them), kept verbatim in the evidence; cases 1 to 5 run as designed otherwise, and driver-forwards-upstream-ca stays for M6.
+      - 'Hold this item on driver-forwards-upstream-ca: you scope it now, it is built in the hyperv driver first (-blocks), and the round then runs the driver at its trunk, unchanged, as designed.'
+      - 'The relay takes a claim with no upstream_ca_certs as null (no upstream TLS): a change to the claim''s specification and its conformance, in this item or one of its own, and the round runs as designed.'
+    blocks: build
+    by: cloud/20261224T225630Z
+    asked_at: 2026-12-24T22:57:52Z
 findings:
   - id: f1
     class: note
