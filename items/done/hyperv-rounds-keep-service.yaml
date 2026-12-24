@@ -105,7 +105,10 @@ marks:
     by: cloud/20261224T185524Z
     when: 2026-12-24T19:40:39Z
     note: f4 fixed; f3, f5 notes
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: 5c5cb11c578cad7ba549a93dd070c5df7668443b
     by: machine:windows-desktop/windows-desktop.20261224T194502Z
-    until: 2026-12-24T21:45:34Z
+    when: 2026-12-24T19:45:41Z
+    note: merged as buildwarden/buildwarden-driver-hyperv a02db45cdbc2a90d5416a80ef653de83ff157a9b
