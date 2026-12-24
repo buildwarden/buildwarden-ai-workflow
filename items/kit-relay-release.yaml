@@ -277,6 +277,14 @@ findings:
     by: cloud/20261223T191939Z
     found_at:
       buildwarden/buildwarden: 34b7c5d2d76da3643d787555420f266d5373d51e
+  - id: f20
+    class: note
+    rule: UX-04
+    where: buildwarden/buildwarden:driver/hostroots/hostroots.go:124
+    text: 'With "skip" (or "allow", for one that does not parse), a host whose only certificate is malformed gets "none could be read that is trusted for TLS", with the fix "install the system''s CA certificates": the warning that names the malformed one is in the Roots that Read drops with the error. Run with SSL_CERT_FILE naming one such file. The user has just followed the first error''s advice to set "skip"; the second should say what was left out.'
+    by: cloud/20261223T191939Z
+    found_at:
+      buildwarden/buildwarden: 34b7c5d2d76da3643d787555420f266d5373d51e
 marks:
   - step: design
     result: pass
