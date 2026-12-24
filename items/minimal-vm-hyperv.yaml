@@ -61,6 +61,14 @@ findings:
     by: cloud/20261224T200135Z
     found_at:
       buildwarden/buildwarden-relay: 43915e1088bf5a720aefd8d83c0a86d1bb52a1e3
+  - id: f2
+    class: note
+    rule: docs/running.md
+    where: buildwarden/buildwarden-relay:docs/running.md:332
+    text: 'Some seed stops the init can print are not in the seed table: "no relay seed (WARDENRELAY): opening /dev/sr0: <e>" and "reading /dev/sr0: <e>" (seed.rs:148-152, the descriptor), "no relay seed (WARDENRELAY): opening /seed/warden-relay.conf: <e>" and "reading ...: <e>" (seed.rs:166-176), and "unmounting the relay seed: <e>" (seed.rs:84). The last is arguably covered by the common table''s "<what>: <error>" row; the others carry the seed prefix but have no row. Suggest one row for "no relay seed (WARDENRELAY): opening|reading <path>: <error>".'
+    by: cloud/20261224T200135Z
+    found_at:
+      buildwarden/buildwarden-relay: 43915e1088bf5a720aefd8d83c0a86d1bb52a1e3
 marks:
   - step: design
     result: pass
