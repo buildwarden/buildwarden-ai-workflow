@@ -11,13 +11,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | container-rust-relay | 4 | needs-host | validate/macos-finch (host:macos-finch, leased to host:macos-finch/macbook.attended-20261224T205406Z) |
 | qemu-relay-vm | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
-| relay-shape-linux-vm | 4 | working | build (cloud, waits for q2) |
+| relay-shape-linux-vm | 4 | needs-jeff | build (cloud, waits for q2) |
 | relay-shape-oci-image | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
 | vz-relay-vm | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| minimal-vm-firecracker-vz | 5 | working | validate/linux-kvm (host:linux-kvm) |
-| minimal-vm-hyperv | 5 | needs-host | validate/windows-hyperv (host:windows-hyperv) |
+| minimal-vm-firecracker-vz | 5 | pr-ready | publish (cloud, leased to cloud/20261224T221901Z-hold) |
+| minimal-vm-hyperv | 5 | needs-jeff | build (cloud, waits for q2) |
 | relay-simplify | 5 | queued | design (cloud, waits for relay-shape-linux-vm) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
@@ -92,6 +92,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
 - relay-shape-linux-vm: q2 (blocks build): Which machines should linux-vm/v1 allow, now that the merged image differs from it (f6)? Since relay PR 23 the image resets a machine that has no power-off, so its relay can be claimed again with the same token unless the launcher ends the VM on a reset; LINUXVM-22 and LINUXVM-23 say it powers off, and ask nothing of the launcher. Since relay PR 22 the relay also starts when the upstream announcement fails, which LINUXVM-22 forbids. Options 1 and 2 also say that a failed announcement does not stop a boot, and both need a new tag of relay-shape-linux-vm and a new pin.
+- minimal-vm-hyperv: q2 (blocks build): How should the windows-hyperv round get a claim the relay takes? The design (Tests, case 1; decision 13) and the brief (use case 2; out of scope: any driver change) say the proof is real builds through the hyperv driver unchanged at its trunk. What the round found (evidence/minimal-vm-hyperv/windows-hyperv-3241358abef0.md): this disk boots, reads the seed's six keys and starts the relay with its clock within 2 ms, but the relay refuses the unchanged driver's claim with 400 'upstream_ca_certs is required': the driver's kit v0.7.0-dev.7 tags the field omitempty, so a claim with no roots leaves the key out, and the relay's strict claim (relay-claim, docs/running.md) requires a list or null. Nothing in this item's diff causes it, and no change in the relay repository is the builder's: accepting a missing key as null is a new default in the claim seam, and making the driver send it is a driver change, which the idea driver-forwards-upstream-ca (saved, priority 26) covers. What depends on the answer: whether and how cases 1 to 5 run again; the branch needs no change until then.
 
 ## As Jeff chooses, 4: saved for scoping
 
