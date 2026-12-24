@@ -126,3 +126,7 @@ marks:
     by: cloud/20261224T190217Z
     when: 2026-12-24T19:52:25Z
     note: f1 and f2 fixed; f3 is macos-finch's to settle
+leases:
+  - step: validate/linux-any
+    by: host:linux-any/linux-amd64-tester1.attended-20261224T195321Z
+    until: 2026-12-25T15:53:30Z
