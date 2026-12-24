@@ -85,6 +85,11 @@ findings:
     found_at:
       buildwarden/buildwarden: 4857aa62a18a084c5b6a1cfab8ff7b7e6c42e183
       buildwarden/buildwarden-driver-container: 9b298ec925982b00e8d04e97c184b7a070b51aa7
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden: b02d34eddc149510cc05122f2eeb93d811945d40
+      buildwarden/buildwarden-driver-container: 5df62a26901a4164dcc43bdeacbf82c15212c0af
+    closed_by: cloud/20261224T201928Z
 marks:
   - step: design
     result: pass
