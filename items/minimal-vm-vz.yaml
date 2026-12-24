@@ -84,6 +84,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: e73e64a7bc5fbc903d663cf3e4549060b1409d43
       buildwarden/buildwarden-specs: e72daec54c30cf9863b7ce40d95541b187ff5512
+  - id: f3
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-specs:conformance/vzrun/main.swift:113
+    text: The qemu launcher boots with no reboot, so a guest that resets (panic=-1 on a kernel panic) ends its process and the harness says the VM exited. The runner sets no counterpart and only acts on guestDidStop. Apple's documentation, as far as I found, does not say whether VZ stops or restarts a guest that resets itself; if it restarts, a panic shows as a timeout or a relay that lost its claim, not as an exit. Not tested here; no case of the design reaches it.
+    by: cloud/20261224T032125Z
+    found_at:
+      buildwarden/buildwarden-relay: e73e64a7bc5fbc903d663cf3e4549060b1409d43
+      buildwarden/buildwarden-specs: e72daec54c30cf9863b7ce40d95541b187ff5512
 marks:
   - step: design
     result: pass
