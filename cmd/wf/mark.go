@@ -11,6 +11,7 @@ import (
 
 	"github.com/buildwarden/buildwarden-ai-workflow/internal/derive"
 	"github.com/buildwarden/buildwarden-ai-workflow/internal/gate"
+	"github.com/buildwarden/buildwarden-ai-workflow/internal/hosts"
 	"github.com/buildwarden/buildwarden-ai-workflow/internal/item"
 	"github.com/buildwarden/buildwarden-ai-workflow/internal/repo"
 	"github.com/buildwarden/buildwarden-ai-workflow/internal/store"
@@ -340,14 +341,24 @@ func (m *marking) raise(kind, why, by string) {
 
 // require adds the host to the item's unless the item names it already. It
 // stays on the item, as a trigger does: a later change that no longer
-// reaches the host leaves its mark standing, or its run owed.
-func (m *marking) require(host, repository string) {
+// reaches the host leaves its mark standing, or its run owed. A host no
+// machine can take for this item refuses the mark: the run would be owed for
+// ever, and wf validate would fail for the whole state.
+func (m *marking) require(host, repository string) error {
 	if slices.Contains(m.it.Hosts, host) {
-		return
+		return nil
+	}
+	all := repositories(m.it)
+	if ok, _ := hosts.Takers(m.s.Config.Machines, host, all); len(ok) == 0 {
+		return fmt.Errorf("the profile of %s requires the host %s, and no machine in "+
+			"config.yaml serves it and lists every repository of the item (%s): Jeff "+
+			"adds what is missing to one machine", repository, host,
+			strings.Join(all, ", "))
 	}
 	m.it.Hosts = append(m.it.Hosts, host)
 	m.e.say("added the host %s, which the profile of %s requires: %s is owed", host,
 		repository, item.ValidateStep(host))
+	return nil
 }
 
 // atHeads sets the mark's commits: each entry's branch head on the remote.
@@ -481,7 +492,9 @@ func (m *marking) gates(k item.Work) (failed []string, err error) {
 		}
 	}
 	for _, host := range p.Requires(changed) {
-		m.require(host, k.Repository)
+		if err := m.require(host, k.Repository); err != nil {
+			return nil, err
+		}
 	}
 	return failed, nil
 }

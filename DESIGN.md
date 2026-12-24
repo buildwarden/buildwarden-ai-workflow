@@ -87,7 +87,7 @@ every other time field is a UTC time. Unknown keys are refused.
 |---|---|---|
 | `design` (scoped items only) | the sitting with Jeff; the `design` agent once he leaves | the brief has all five parts, the design text exists, no question blocking it is open or unapplied |
 | `design-review` (only on a trigger) | Jeff | he passes it: every trigger gets `reviewed_at`. A fail reopens the work: the design of a scoped item, then build |
-| `build` | the `build` agent: branch, code, tests, docs, trunk merged in, a draft PR; first, after a host's fail, that host's native session | every entry has a PR, the profile's gates pass at the head (`wf` runs them), answers are applied; `wf` adds a trigger for each kind whose paths the branch changes and that has none yet |
+| `build` | the `build` agent: branch, code, tests, docs, trunk merged in, a draft PR; first, after a host's fail, that host's native session | every entry has a PR, the profile's gates pass at the head (`wf` runs them), answers are applied; `wf` adds a trigger for each kind whose paths the branch changes and that has none yet, and to `hosts` each host a profile requires that they reach |
 | `validate/<host>` | a native session on a machine serving the host | build passes at the heads; pass or fail with evidence. A case carried (`-carries`) from an earlier round: that round is the step's latest mark, by the same worker, and the branch's own delta since it is all under `native.checks.<host>`; the note then names the cases and the round |
 | `review` | a fresh `review` agent the tick dispatches, never the builder | pass: no `fix` finding is open. fail: it filed one |
 | `publish` | the tick | no mark: the PR description is set from the note and the draft made ready |

@@ -518,21 +518,45 @@ func TestNoChecksListed(t *testing.T) {
 		"-carries", "case 1")
 }
 
+// requireHost adds native.required to the profile at the fixture's main.
+func (f *fixture) requireHost(host string) {
+	f.t.Helper()
+	clone := filepath.Join(f.root, "checkouts", "o", "r")
+	git(f.t, clone, "switch", "-q", "-c", "require", "origin/main")
+	text := read(f.t, clone, "loop-profile.yaml")
+	required := strings.Replace(text, "\nnative:\n", "\nnative:\n  required: ["+host+"]\n", 1)
+	if required == text {
+		f.t.Fatalf("the fixture's profile has no native key to extend:\n%s", text)
+	}
+	write(f.t, required, clone, "loop-profile.yaml")
+	git(f.t, clone, "commit", "-q", "-a", "-m", "require "+host)
+	git(f.t, clone, "push", "-q", "origin", "require:main")
+}
+
+// TestARequiredHostNoMachineTakes: the build mark is refused, naming what to
+// add, and the state stays one that wf validate accepts.
+func TestARequiredHostNoMachineTakes(t *testing.T) {
+	f := newFixture(t)
+	f.requireHost("macos-any")
+	f.file("code", "-title", "T", "-kind", "fix", "-problem", "P", "-repository", "o/r")
+	f.take(cloud1, "code", "build")
+	f.push("code", "main", "cmd/main.go")
+	f.github.open("code", "main")
+	f.exits(1, "requires the host macos-any, and no machine in config.yaml serves it and "+
+		"lists every repository of the item (o/r)", "mark", "code", "build", "pass",
+		"-worker", cloud1)
+	if it := f.item("code"); len(it.Hosts) != 0 || len(it.Marks) != 0 {
+		t.Fatalf("the refused mark left hosts %v and marks %+v", it.Hosts, it.Marks)
+	}
+	f.ok("validate")
+}
+
 // TestARequiredHost: an item that names no host owes the one its profile
 // requires once the branch changes a path that reaches it, and is not PR
 // ready without that host's pass. A documentation-only branch owes nothing.
 func TestARequiredHost(t *testing.T) {
 	f := newFixture(t)
-	clone := filepath.Join(f.root, "checkouts", "o", "r")
-	git(t, clone, "switch", "-q", "-c", "require", "origin/main")
-	text := read(t, clone, "loop-profile.yaml")
-	required := strings.Replace(text, "\nnative:\n", "\nnative:\n  required: [qemu-any]\n", 1)
-	if required == text {
-		t.Fatalf("the fixture's profile has no native key to extend:\n%s", text)
-	}
-	write(t, required, clone, "loop-profile.yaml")
-	git(t, clone, "commit", "-q", "-a", "-m", "require qemu-any")
-	git(t, clone, "push", "-q", "origin", "require:main")
+	f.requireHost("qemu-any")
 
 	build := func(name, path string) string {
 		f.file(name, "-title", "T", "-kind", "fix", "-problem", "P", "-repository", "o/r")
