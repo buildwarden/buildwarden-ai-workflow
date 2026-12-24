@@ -14,6 +14,15 @@ triggers:
     why: the branch changes appliance/init/Cargo.toml, appliance/init/src/boot.rs, appliance/init/src/end.rs, appliance/init/src/lib.rs, xtask/src/appliance/check.rs, xtask/src/main.rs
     by: wf
     raised_at: 2026-12-24T19:23:39Z
+findings:
+  - id: f1
+    class: fix
+    rule: brief
+    where: buildwarden/buildwarden-relay:appliance/init/src/end.rs:84
+    text: 'The refusal of a log that has lost its first records does not work, so a machine that can power off can be reset, which the brief forbids (Hyper-V boots again and offers the claim a second time with the same token). Trigger: the kernel''s ring buffer wraps before PID 1 opens /dev/kmsg (a small CONFIG_LOG_BUF_SHIFT or log_buf_len, many vCPUs, a verbose boot), so the ''ACPI: PM: (supports ... S5)'' record is gone. devkmsg_open starts the reader at prb_first_valid_seq, not at sequence 0, and read() returns EPIPE only for records lost while it is reading; the loop then sees no S5 line and returns End::Restart. The doc comment at line 81 and docs/running.md:301 (''has lost its first records'') promise a refusal that never happens. Suggested fix: parse the sequence field of the first record read and refuse (the same stop, power off) unless it is 0; add a unit test of that parse.'
+    by: cloud/20261224T185524Z
+    found_at:
+      buildwarden/buildwarden-relay: caf5ed9f95e669af3b1b41c145af500b1a123a8e
 marks:
   - step: build
     result: pass
