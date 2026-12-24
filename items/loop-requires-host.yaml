@@ -1,0 +1,18 @@
+item: loop-requires-host
+title: The loop owes a host's run on every item whose branch changes a path that reaches it, where the repository's profile requires that host, so a code change merges only with a pass from Jeff's Mac
+kind: fix
+priority: 3
+after:
+  - ci-macos-runner-unassigned
+brief:
+  problem: 'A host''s run is owed only when an item names the host, so with the macOS jobs out of CI an item that forgets macos-any merges untested on a Mac, and nothing says so. The fix: a profile lists hosts it always requires; wf then owes validate/<host> on every item with a work entry in that repository whose branch changes a path that reaches the host (native.unaffected), beside the hosts the item names, and does not merge without its pass; a documentation-only change owes nothing. LOOP.md and DESIGN.md say so. The three repositories'' profiles require macos-any. buildwarden-ai-workflow''s own macos-latest CI job goes in the same change, and its macos-any run (make build, make test) is documented. config.yaml and the Mac''s clone for that repository are set up outside the branch, with Jeff''s approval of the brief. No GitHub macOS run remains. Brief Jeff approved on a card, 2026-12-24: https://claude.ai/artifact/VEUxhv5E8R4MfH8zLxjgvi.'
+work:
+  - repository: buildwarden/buildwarden-ai-workflow
+    trunk: main
+    branch: feat/loop-requires-host
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/loop-requires-host
+  - repository: buildwarden/buildwarden-driver-container
+    trunk: program/componentization
+    branch: feat/loop-requires-host
