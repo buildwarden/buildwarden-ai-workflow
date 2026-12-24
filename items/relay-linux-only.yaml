@@ -76,3 +76,7 @@ marks:
     by: host:macos-qemu/macbook.attended-20261224T005554Z
     when: 2026-12-24T00:59:29Z
     note: 'CI''s appliance-aarch64 of run 51475498794, sha256 c18b0c0c8e9f; appliance check ok under HVF; conformance build builds no relay; relay-appliance-aarch64-frames: 7/0/0, 11/0/0, 8/0/0, 48/0/7, 65/0/5, n/a as relay-minimal-vm''s; run with no -target exits 1 with the darwin clause; cargo test xtask+relay-native ok; relay: ''runs on Linux only'' exit 1, no args exit 2 with Linux''s usage; evidence/relay-linux-only/macos-qemu-9b50aca4c746.md'
+leases:
+  - step: merge
+    by: cloud/20261224T002400Z
+    until: 2026-12-24T03:03:36Z
