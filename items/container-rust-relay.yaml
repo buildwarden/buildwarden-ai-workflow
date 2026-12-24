@@ -162,3 +162,6 @@ leases:
       buildwarden/buildwarden: b02d34eddc149510cc05122f2eeb93d811945d40
       buildwarden/buildwarden-driver-container: 5df62a26901a4164dcc43bdeacbf82c15212c0af
     why: 'for the cloud: the fix is pushed at driver-container 5df62a2 and works on finch (relay_image = alpine:3.20 gives ''cannot be run'' with its fix; driver make test and make lint pass), but wf''s gate buildwarden ''make lint'' fails on this Mac at the head and at the trunk 84a20562 alike: golangci-lint 2.14.0 here, CI pins v2.15.0, flags SA4023 at driver/hyperv/setup.go:113; installing 2.15.0 is Jeff''s call'
+  - step: build
+    by: cloud/20261224T201928Z
+    until: 2026-12-24T22:27:22Z
