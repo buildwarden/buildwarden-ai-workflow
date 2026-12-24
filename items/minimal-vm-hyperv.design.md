@@ -1,30 +1,31 @@
 # minimal-vm-hyperv: design
 
-Refs: relay = buildwarden-relay@b7975e6, specs = buildwarden-specs@7a2ad21 (each
-`origin/program/componentization`); the hyperv driver's `tools/relay-disk/` and
-`internal/hyperv/{provision,relayseed}.go` at driver@395504a; Alpine 3.25.0's x86_64
-netboot (`linux-virt 7.3.7-1-virt`) and v3.25/main's `systemd-efistub 262.2-r0`.
-
-**Stopped at q1** (how the harness reaches a Hyper-V VM). The image, its build, its boot
-interface and its CI checks are written; what the harness does on windows-hyperv, the
-buildwarden-specs entry, the round's cases and the merge order wait for the answer.
+Refs: relay = buildwarden-relay@2303fb9 (`origin/program/componentization`); the hyperv
+driver's `tools/relay-disk/`, `tools/build-link/` and
+`internal/hyperv/{provision,relaydisk,relayseed}.go` at driver@395504a
+(`origin/program/componentization`); Alpine 3.25.0's x86_64 netboot (`linux-virt
+7.3.7-1-virt`) and v3.25/main's `systemd-efistub 262.2-r0`.
 
 ## Decisions
 
 1. **The brief's approach, unchanged.** The kernel, the initramfs and the command line go
    into one UEFI file on a small VHDX, as the hyperv driver's `tools/relay-disk` builds its
    own today, and the module list gains what Hyper-V needs. How each launch's values reach
-   the relay is decision 5; how the harness reaches a Hyper-V VM is q1.
+   the relay is decision 5. The proof on Hyper-V is real builds through the hyperv driver,
+   not the conformance harness (decision 13).
 2. **It is a variant, x86_64 alone** (relay-minimal-vm, decision 9): built on Linux by
    `cargo xtask appliance build -platform hyperv` to `target/appliance/x86_64-hyperv/`,
    with its own manifest, from the same pinned kernel, the same `relay-init` and the same
    `relay` binary as the common image. Its `vmlinuz` is the common image's byte for byte
    (on x86_64 it is Alpine's bzImage, `unpacked: false`, which carries the kernel's EFI stub).
-3. **Its initramfs is the common one plus three modules**, listed in
-   `appliance/modules-hyperv`: `hv_storvsc` (the SCSI controller the seed CD is on),
-   `sr_mod` and `isofs`, with what they need (`cdrom`). `hv_vmbus` and `hv_netvsc` are
-   built in. Why a list of its own and not the one list: `hv_storvsc` registers on VMBus
-   and its load fails (`ENODEV`) where there is no VMBus, so in the common list it would
+3. **Its initramfs is the common one plus four modules**, listed in
+   `appliance/modules-hyperv` in this order: `hv_utils` (time synchronization from the
+   host), `hv_storvsc` (the SCSI controller the seed CD is on), `sr_mod` and `isofs`, with
+   what they need (`cdrom`). `hv_vmbus` and `hv_netvsc` are built in. `hv_utils` comes
+   first so that the clock is the host's before the relay starts: without it the guest's
+   clock was 8 h behind UTC on windows-hyperv, from the firmware's local-time clock. Why a
+   list of its own and not the one list: `hv_utils` and `hv_storvsc` register on VMBus and
+   their load fails (`ENODEV`) where there is no VMBus, so in the common list they would
    stop every qemu, vz and firecracker boot, and the init does not skip a failed load.
 4. **The UKI's stub is Alpine's `systemd-efistub`** of the pinned release's branch, pinned
    in `pins.toml` `[appliance.x86_64]` by URL and sha256 like the netboot tarball, and
@@ -71,12 +72,19 @@ buildwarden-specs entry, the round's cases and the merge order wait for the answ
     under UEFI**: on Linux it reads the disk back (one GPT partition, one file in its FAT,
     the UKI's `.linux`, `.initrd` and `.cmdline` the manifest's), then boots the VHDX
     under qemu with OVMF and no CD, and requires the console's
-    `init: stopped: no relay seed (WARDENRELAY): no CD after 10 s` and power-off. Why:
-    that is the firmware, the stub, the command line, the kernel and the init's seed path,
-    everything of the variant that a Linux runner can reach; the rest is Hyper-V's (q1).
+    `init: stopped: loading hv_utils: ` line and power-off. Why: with no VMBus the first
+    module of `appliance/modules-hyperv` cannot load (decision 3), so that line is as far
+    as qemu reaches, and it shows the firmware, the stub, the command line, the kernel and
+    the init's start on the variant's own initramfs. The seed path is the unit tests' and
+    windows-hyperv's.
 12. **Secure Boot stays off, and the UKI is not signed**, as the driver's disk is today
     (`Set-VMFirmware -EnableSecureBoot Off`). A signature would need a key of
     BuildWarden's, and trust in the image is its operator's (GLOBAL-12).
+13. **No relay suites run on Hyper-V, and the harness gains nothing** (Jeff, q1). The
+    proof on windows-hyperv is real builds through the hyperv driver as it stands on its
+    trunk, with this disk put beside it under the driver's name and stamp in place of its
+    own, and the same builds timed with each disk on the same machine (Tests). The relay
+    and its init are held by their suites on qemu, unchanged.
 
 ## How it works
 
@@ -120,9 +128,18 @@ stops and names `cargo xtask appliance update`.
 **relay-shape-linux-vm** publishes the variant's files too; the manifest says nothing of
 releases or shapes.
 
-**The harness and windows-hyperv**: waiting on q1.
+**On windows-hyperv**, nothing of the relay's runs but the disk: the round takes CI's
+`appliance-x86_64-hyperv` of the pushed head, puts `appliance.vhdx` beside a copy of the
+driver built from its trunk as `hyperv-relay-boot.vhdx` with the one-line stamp
+`hyperv-relay-boot.link-channel` (`WARDEN_LINK_CHANNEL=2`), and runs builds through it
+and through a second copy beside the driver's own disk (Tests). The relay repository
+gains no script, stamp or file of the driver's; the stamp is the round's.
 
-**Merge order**: waiting on q1.
+**Merge order**: one pull request, `buildwarden-relay` `feat/minimal-vm-hyperv` into
+`program/componentization`. Before the windows-hyperv round, relay-vm-announce-address
+is merged into the relay's trunk and the trunk into this branch (both change the init),
+and hyperv-rounds-keep-service is merged into the driver's trunk, so that the round can
+run unattended and its claim waits are not the 60 s ARP stall.
 
 ## What a user sees
 
@@ -135,7 +152,7 @@ releases or shapes.
   ```
   appliance check: ok: the files are the ones manifest.json describes; its sha256 is <sum>
   appliance check: ok: appliance.vhdx holds BOOTX64.EFI alone, and its sections are the manifest's
-  appliance check: ok: under UEFI with no seed: `init: stopped: no relay seed (WARDENRELAY): no CD after 10 s`, then power-off
+  appliance check: ok: under UEFI with no VMBus: `init: stopped: loading hv_utils: <error>`, then power-off
   ```
   and 1 otherwise, with what was awaited and the console.
 - **`target/appliance/x86_64-hyperv/`**: `initramfs`, `BOOTX64.EFI`, `appliance.vhdx`
@@ -146,12 +163,13 @@ releases or shapes.
   - `disk`: `file` (`appliance.vhdx`), `size`, `sha256`, `format` (`vhdx-fixed`),
     `esp_mib` (64).
 - **`appliance/modules-hyperv`**: the variant's further modules, one to a line, in
-  `appliance/modules`' form.
+  `appliance/modules`' form, each with its comment of why.
 - **`pins.toml` `[appliance.x86_64]`** gains `efistub = { url = "...", sha256 = "..." }`;
   `[appliance.aarch64]` keeps exactly `alpine` and `netboot`.
 - **Boot keys** (`docs/running.md`): `warden.keys=seed`, on the command line alone, and
   `warden.seed=1`, in the seed alone. **The relay seed** is described there as the
-  driver's README describes it: the CD, its label, its file, its keys.
+  driver's README describes it: the CD, its label, its file, its keys. On the variant
+  the token is in the seed, not on the command line.
 - **Console**, new lines (the variant's console is COM1, `ttyS0`):
   - `init: keys from the relay seed: <names>`;
   - `init: stopped: no relay seed (WARDENRELAY): no CD after 10 s`;
@@ -167,11 +185,11 @@ releases or shapes.
 - **CI**: the artifact `appliance-x86_64-hyperv`, the four files above.
 - No exit code changes.
 - **Docs in the same change**: `docs/running.md` ("The appliance": the variant, its
-  disk, its command line, the seed, its keys and console lines, that it needs Secure Boot
-  off, that Hyper-V's NAT has no DHCP server so a seed names a static upstream there),
+  disk, its modules, its command line, the seed, its keys and console lines, that it
+  needs Secure Boot off and the Time Synchronization integration service on, that
+  Hyper-V's NAT has no DHCP server so a seed names a static upstream there),
   `docs/invariants.md` (the init also mounts the seed CD read-only and reads one file of
-  it), `CONTRIBUTING.md`, xtask's usage text, `conformance/README.md` and
-  `conformance/targets/README.md` once q1 is answered.
+  it), `CONTRIBUTING.md` and xtask's usage text.
 
 ## Defaults and fallbacks
 
@@ -180,7 +198,9 @@ releases or shapes.
 - `warden.net` defaults to `dhcp` in a seed, as on the command line.
 - `-platform` has no default: without it `appliance build` and `check` are today's.
 - No fallback: a variant with no seed, or a seed with no `warden.seed=1`, stops; the
-  init never reads the command line's keys when it was told the seed.
+  init never reads the command line's keys when it was told the seed. A host with Time
+  Synchronization off gives the guest the firmware's clock: nothing corrects it, and the
+  round's clock case shows it.
 
 ## Security
 
@@ -192,6 +212,11 @@ The init stays the trust boundary, and nothing in the build environment reaches 
   starts the VM, is trusted with more than that already (it holds the token).
 - **Read once, mounted briefly**: the CD is mounted read-only and unmounted before the
   network comes up; nothing of it stays but the keys.
+- **`hv_utils`** gives the host the guest's clock, its heartbeat and an orderly
+  shutdown, over VMBus, which only the host reaches; its key-value and backup ends
+  answer nothing without their daemons, which the image has not. The host is trusted
+  with the VM already. The build VM reaches none of it: it is another VM, on another
+  switch.
 - **No respawn on Hyper-V**: no `panic=-1`, so a panic halts rather than restarts a VM
   that would offer its claim again (decision 7).
 - **The token** is in the seed, visible to whoever can read the host's file and to the
@@ -199,7 +224,9 @@ The init stays the trust boundary, and nothing in the build environment reaches 
 - **Secure Boot off**, as today's disk: the firmware does not check the UKI; the host's
   file is trusted as the operator's (GLOBAL-12).
 - **Supply chain**: one more download, the stub's package, pinned by sha256.
-- The harness's side on windows-hyperv: waiting on q1.
+- **The round** runs the driver's existing builds unelevated, the network service
+  installed as hyperv-rounds-keep-service leaves it, and changes no firewall rule,
+  switch or address on the host.
 
 ## Tests
 
@@ -208,13 +235,44 @@ The init stays the trust boundary, and nothing in the build environment reaches 
   word on the command line; `warden.seed` or `warden.keys=<other>` on the command line;
   the order: the seed is unmounted before any link is up.
 - **Unit** (xtask): the pins' `efistub` read, refused on aarch64, moved by `update` and
-  judged by `check-update`; the variant's load order; its manifest against the files read
-  back; the disk read back: one partition, one file, the UKI's sections; the same UKI
-  gives the same disk; and a seed in the form the hyperv driver's `relayseed.go` renders
-  (its six lines, as text) is read and settled.
+  judged by `check-update`; the variant's load order, `hv_utils` first of the variant's;
+  its manifest against the files read back; the disk read back: one partition, one file,
+  the UKI's sections; the same UKI gives the same disk; and a seed in the form the
+  hyperv driver's `relayseed.go` renders (its six lines, as text) is read and settled.
 - **CI**: the `appliance` job's x86_64 leg runs `appliance build -platform hyperv` and
   `appliance check -platform hyperv` after the common image's, and uploads the artifact
   last; the `images` job runs the same check on the merge with the trunk.
 - **The common images**: CI's `appliance check` and `check-firewall` of both
-  architectures, unchanged, hold that the init's command-line path is as it was.
-- **windows-hyperv**: waiting on q1.
+  architectures, and the five relay suites on qemu, unchanged, hold that the init's
+  command-line path is as it was.
+- **windows-hyperv**, at the pushed head, the driver at its trunk's head in a clean
+  worktree of its own (both named in the evidence), its `make build`, `make warden` and
+  `make relay-disk` run there. The disk is CI's `appliance-x86_64-hyperv` of the pushed
+  head's run, its files checked against its manifest; with no such artifact the round
+  could not run. Two directories, each with a copy of `warden.exe` and
+  `warden-driver-hyperv.exe`: **A** with the driver's own disk and stamps, **B** with
+  this `appliance.vhdx` as `hyperv-relay-boot.vhdx` and the stamp
+  `WARDEN_LINK_CHANNEL=2`. The relay VM's COM1 pipe (`\\.\pipe\warden-relay-<id>`) is
+  read in each build with the host's UTC time on each line.
+  1. **Adoption, first**: one one-line build through B exits 0, and its console shows
+     `init: keys from the relay seed: ` with the six keys and the relay claimed. If the
+     unchanged driver cannot run it, the round fails here with what was seen: a fix
+     beyond this disk is a driver change, outside the brief, and goes to Jeff.
+  2. **Real builds and ledgers**: the driver's `make build-link` with `-dist` B, in the
+     network service's NAT: every line passes (its fetches, name lookup, control plane,
+     the ledgers verify, the link lines), exit 0.
+  3. **Clock**: in each build of B, every relay log line's own RFC 3339 time is within
+     2 s of the host's UTC time at which the pipe gave it.
+  4. **Timing, side by side**, A and B alternated, five builds each: the claim wait
+     (the relay's first console line to its claim, by the pipe's times) and the whole
+     build's time (the `warden` command, start to exit), of a one-line build.
+  5. **Throughput, side by side**, A and B alternated, five builds each: a build that
+     fetches, through its relay, a 256 MiB body from an HTTP origin on the host's NAT
+     address, over one connection and over 8 at once, and a public HTTPS file of the
+     pins (Alpine's netboot tarball) over one and over 8; MiB/s from the guest's
+     fetch times, and each build's ledger verifies.
+  The evidence gives cases 4 and 5 as medians and ranges, A beside B, with the machine,
+  the driver's commit and both disks' sources. No figure has a limit: a result of B
+  clearly slower than A's is a question to Jeff with the figures, not a fail. The
+  round's own scripts and the throughput build's project are kept in the evidence,
+  verbatim, so that a later round runs the same.

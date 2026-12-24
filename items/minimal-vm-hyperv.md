@@ -49,7 +49,7 @@ Hyper-V boots only from UEFI, so it needs the same files in another format.
 
 - The image is a variant, x86_64 alone, at `target/appliance/x86_64-hyperv/`, built on Linux
   by `appliance build -platform hyperv` from the common image's kernel, init and relay.
-- Its three further modules (`hv_storvsc`, `sr_mod`, `isofs`) are a list of their own,
+- Its further modules (`hv_utils`, `hv_storvsc`, `sr_mod`, `isofs`) are a list of their own,
   `appliance/modules-hyperv`: `hv_storvsc` fails to load where there is no VMBus, so in the
   one list it would stop every other hypervisor's boot.
 - The UKI's stub is Alpine's `systemd-efistub` of the pinned branch, pinned by sha256 and
@@ -65,5 +65,19 @@ Hyper-V boots only from UEFI, so it needs the same files in another format.
   unmounted before any link is up.
 - The disk is the driver's layout (GPT, one 64 MiB FAT32 ESP, fixed VHDX) with no time or
   random identifier. Secure Boot stays off and the UKI unsigned, as the driver's disk is.
-- `appliance check -platform hyperv` reads the disk back and boots it under qemu with OVMF
-  and no seed, to the init's stop line: what a Linux runner can reach of the variant.
+- `appliance check -platform hyperv` reads the disk back and boots it under qemu with OVMF,
+  to `init: stopped: loading hv_utils: `: with no VMBus the variant's first module cannot
+  load, so the seed's stop line, which the design first named, is out of qemu's reach.
+- The clock fix is `hv_utils`, first in `appliance/modules-hyperv`, so the clock is the
+  host's before the relay starts.
+- The windows-hyperv round boots CI's `appliance-x86_64-hyperv` of the pushed head, put
+  beside a copy of the driver from its trunk under the driver's disk name with a stamp the
+  round writes; the relay repository gains no file of the driver's. The round's scripts
+  and the throughput build are kept verbatim in the evidence.
+- The round's cases: adoption first (a fail there is a driver change, Jeff's); the
+  driver's `make build-link`; the relay's log times within 2 s of the host's UTC; five
+  alternated builds per disk for the claim wait and the build's time; throughput of a
+  256 MiB body from an HTTP origin on the host's NAT address and of the pinned netboot
+  tarball over HTTPS, one connection and 8.
+- relay-vm-announce-address is merged into this branch, and hyperv-rounds-keep-service
+  into the driver's trunk, before the round.
