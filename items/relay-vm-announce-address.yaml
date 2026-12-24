@@ -1,0 +1,10 @@
+item: relay-vm-announce-address
+title: The relay VM image does not announce its upstream address, so a claim on Hyper-V waits about 60 s
+kind: fix
+priority: 5
+brief:
+  problem: 'The minimal Linux VM''s init (appliance/init, Rust) sets its upstream address and sends nothing from it, so the host only learns the address when the relay first answers. The old shell init had the same fault, cured by relay-init-announce-address; the Rust one does not carry that cure. Measured on windows-hyperv, 2026-12-24, with the image of b7975e6 as a UKI on a VHDX and a static address: the claim port answered after 61.3 s, and after 1.3 s with a trial fix. The fix: once the upstream address and default route are set and the link is ready, the init sends one frame that makes the kernel resolve the gateway, so the host learns the address. The trial sent one UDP datagram from the upstream address to the gateway, port 9, which needs no raw socket and no af_packet module; the builder may choose another way with the same effect. It says one console line, and a failure to send is reported and does not stop the boot. A test on qemu captures the upstream link and fails without the change; the stock image sends no ARP and no IPv4 frame there. Unchanged: the firewall''s rules, the claim, any driver, and the old shell init. No Hyper-V round here: the harness cannot boot this image there yet, and minimal-vm-hyperv''s round will show it. Results and trial: https://claude.ai/artifact/9GeN2N7kMW48zgooc4FaTm. Filed on Jeff''s card of 2026-12-24.'
+work:
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/relay-vm-announce-address
