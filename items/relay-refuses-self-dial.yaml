@@ -156,6 +156,16 @@ findings:
       buildwarden/buildwarden-relay: 0d1161eb32c10f52ef223a1ab18154bc8528fd95
       buildwarden/buildwarden-specs: 2f79d8a8c432ddf1049ef8a1a5d786fa6a0f0f08
     closed_by: cloud/20261224T012801Z
+  - id: f6
+    class: fix
+    rule: TEST-05 (the seams page states what is implemented against the pin)
+    where: buildwarden/buildwarden:docs/book/src/concepts/seams.md:43
+    text: 'The merge brought in #201''s paragraph "In one thing the claim that warden and cmd/collector send is ahead of the version of relay-claim pinned here", and names upstream_ca_certs alone. On this branch there is a second: the claim also carries upstream_allow, which neither the pinned relay-claim v0.1.0 nor the v0.2.0-dev.2 the paragraph names defines. Trigger: a build with [vm] upstream_allow, or collector -upstream-allow, against a relay built to the pin or to v0.2.0-dev.2: it refuses the claim for an unknown field (CLAIM-19) that this page says is not sent. Suggested, text only: "In two things ...", the second being upstream_allow, sent only when the setting is given, as CLAIM-56 of the unreleased relay-claim v0.2.0 defines it; the Go relay refuses it as an unknown field, and the build stops.'
+    by: cloud/20261224T013040Z
+    found_at:
+      buildwarden/buildwarden: b2538dddc38f236d177c7fd8086bc05d35ed38bd
+      buildwarden/buildwarden-relay: 0d1161eb32c10f52ef223a1ab18154bc8528fd95
+      buildwarden/buildwarden-specs: 2f79d8a8c432ddf1049ef8a1a5d786fa6a0f0f08
 marks:
   - step: design
     result: pass
