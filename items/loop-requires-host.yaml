@@ -40,3 +40,7 @@ marks:
     by: cloud/20261224T002652Z
     when: 2026-12-24T00:59:45Z
     note: 'native.required, the three profiles, and the loop''s macOS job removed; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261224T002652Z
+    until: 2026-12-24T03:00:11Z
