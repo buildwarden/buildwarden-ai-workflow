@@ -101,6 +101,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: 9b4773e5ef1d5d4988c89b5d7709f8b4e4148368
       buildwarden/buildwarden-specs: b88188346b1aea78a88c4d3e046ace54e41efe36
+  - id: f5
+    class: note
+    rule: LINUXVM-22
+    where: buildwarden/buildwarden-specs:relay-shape-linux-vm/cases/cases.go:336
+    text: The new check fails an image whose console does not hold the word 'token', while LINUXVM-22 asks only that the image say why. An operator whose image gives the reason in other words would fail the suite with nothing in the document to say so. The project's image passes on both architectures. One clause in LINUXVM-22, that the reason names the warden. word at fault, would put the check's rule in the document.
+    by: cloud/20261224T185118Z
+    found_at:
+      buildwarden/buildwarden-relay: 9b4773e5ef1d5d4988c89b5d7709f8b4e4148368
+      buildwarden/buildwarden-specs: b88188346b1aea78a88c4d3e046ace54e41efe36
 marks:
   - step: design
     result: pass
