@@ -12,13 +12,15 @@ permissions:
   contents: read
 
 jobs:
-  # wf and the native scripts run on all three: a native machine is a Mac or a
-  # Windows desktop (Git Bash), the cloud is Linux.
+  # The cloud is Linux and a native machine a Windows desktop (Git Bash) or a
+  # Mac. macOS is not here: GitHub often gives a macOS job no runner and
+  # cancels it, which turns ci-ok red with no code at fault. A Mac runs the
+  # same commands before a merge (AGENTS.md, macos-any).
   test:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     defaults:
       run:

@@ -49,10 +49,13 @@ readings of it decide most cases:
   merged by Jeff (`LOOP.md`, "Changing the loop"). A rule has one home, in
   `LOOP.md`; an agent or skill file is procedure and states none.
 - Before pushing: `make test` and `make lint`. `make test` includes the size
-  budgets (`budget/`): `LOOP.md` 510 lines, each agent or skill file 160,
+  budgets (`budget/`): `LOOP.md` 513 lines, each agent or skill file 160,
   `docs/` 160 (not `docs/history/`, a record, or `docs/program/`), `wf` 6,500 lines of Go outside its tests. A limit is a brake,
   not a target: never cut guidance to fit one; new process raises it in the
   same change, which says so.
+- CI does not run on macOS, where the native scripts and `wf` also run: the host
+  `macos-any`, which this repository's profile requires, runs `make build` and
+  `make test` on a Mac, each exiting 0.
 - Never push `main` or a program trunk, force-push, or delete a remote
   branch. `main` and `program/componentization` move only by merged pull
   requests. The `queue` branch is pushed only by `wf`.

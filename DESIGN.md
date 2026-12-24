@@ -38,7 +38,8 @@ work:                                 # one entry per repository
     branch: feat/relay-exit-code
     pr: 171
     after: [buildwarden/buildwarden-specs]   # that entry's PR merges first
-hosts: [windows-hyperv, qemu-any]     # validate/<host> is owed for exactly these
+hosts: [windows-hyperv, qemu-any]     # validate/<host> is owed for exactly these; build's mark adds
+                                      # those a profile requires
 triggers:                             # each requires Jeff's final design review; none: skipped
   - kind: seam                        # seam | security | surface | departure
     why: adds exit_code to the collector record
@@ -86,7 +87,7 @@ every other time field is a UTC time. Unknown keys are refused.
 |---|---|---|
 | `design` (scoped items only) | the sitting with Jeff; the `design` agent once he leaves | the brief has all five parts, the design text exists, no question blocking it is open or unapplied |
 | `design-review` (only on a trigger) | Jeff | he passes it: every trigger gets `reviewed_at`. A fail reopens the work: the design of a scoped item, then build |
-| `build` | the `build` agent: branch, code, tests, docs, trunk merged in, a draft PR; first, after a host's fail, that host's native session | every entry has a PR, the profile's gates pass at the head (`wf` runs them), answers are applied; `wf` adds a trigger for each kind whose paths the branch changes and that has none yet |
+| `build` | the `build` agent: branch, code, tests, docs, trunk merged in, a draft PR; first, after a host's fail, that host's native session | every entry has a PR, the profile's gates pass at the head (`wf` runs them), answers are applied; `wf` adds a trigger for each kind whose paths the branch changes and that has none yet, and to `hosts` each host a profile requires that they reach |
 | `validate/<host>` | a native session on a machine serving the host | build passes at the heads; pass or fail with evidence. A case carried (`-carries`) from an earlier round: that round is the step's latest mark, by the same worker, and the branch's own delta since it is all under `native.checks.<host>`; the note then names the cases and the round |
 | `review` | a fresh `review` agent the tick dispatches, never the builder | pass: no `fix` finding is open. fail: it filed one |
 | `publish` | the tick | no mark: the PR description is set from the note and the draft made ready |
@@ -241,6 +242,7 @@ toolchain_check: [go, version]            # native install check
 native:
   prepare: {windows-hyperv: [[tools/relay-vm/hyperv/refresh-cache.sh]]}   # before a session
   check: {qemu-any: [[qemu-system-aarch64, --version]]}                   # at install
+  required: [qemu-any]        # hosts the build mark adds to an item whose changes reach them
   unaffected:                 # per host, the paths that cannot reach it
     qemu-any: [driver/hyperv/, docs/]
   checks:                     # per host, its validation program and that program's tests
@@ -299,8 +301,8 @@ program cuts (`LOOP.md`, "Program items"). He has not confirmed these, each one 
   `note` on every pass. The review fixes nothing, not even text. The note's parts.
 - The process test is a section of the `review` agent, applied when a diff touches the paths
   this repository's profile lists under `triggers.security` (its authority paths).
-- One `LOOP.md`. Budgets, held by `budget/`'s test, which logs the counts: `LOOP.md` 510 lines (480 until a
-  native session could build, which added its rules), this
+- One `LOOP.md`. Budgets, held by `budget/`'s test, which logs the counts: `LOOP.md` 513 lines (480 until a
+  native session could build, 510 until a profile could require a host), this
   file 360, `API.md` 240, each agent or skill file 160, `docs/` 160 in all (`docs/history/`, a record, and `docs/program/` are not counted), non-test Go 6,500
   (about 6,265; raised from 6,000 for a machine's merge, then from 6,250 by Jeff, as tools cost the development setup and not the application). A limit is a brake, not a target: guidance is not cut to fit one.
 - Chosen in the design where it was silent: the three item files side by side in `items/`;
