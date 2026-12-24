@@ -1,0 +1,3 @@
+item: driver-kit-shadowed-key-type-unchecked
+title: 'The driver kit does not refuse a key of the wrong type in the config file when the environment (or a flag) already sets that value: with WARDEN_CTR_CLI=docker, [driver.container] cli = 1 goes unreported, though DRV-C6 has the driver refuse it'
+priority: 95
