@@ -439,3 +439,5 @@ leases:
   - step: publish
     by: cloud/20261223T191939Z
     until: 2026-12-24T03:21:01Z
+    released: 2026-12-24T01:21:29Z
+    why: run ended
