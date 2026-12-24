@@ -61,3 +61,7 @@ marks:
     by: cloud/20261224T200135Z
     when: 2026-12-24T20:39:48Z
     note: f1 fixed, no new findings
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261224T204502Z
+    until: 2026-12-24T22:45:36Z
