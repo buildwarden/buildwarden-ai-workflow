@@ -56,6 +56,10 @@ buildwarden-specs at `origin/program/componentization` (7a2ad21).
      with that value, so the published number is a tested one.
    - Output (FORM-39): the relay's log goes to the kernel's console, which the launcher
      keeps.
+   - Power-off (q2; no requirement of relay-release-forms): the launcher MUST give a machine
+     that can power itself off, by ACPI's S5 state on amd64 and by PSCI 0.2 or later on
+     arm64. A machine that can only be reset is not the shape's; firecracker's item adds
+     its rule. The image's reset on such a machine is the appliance's own.
 8. **The relay in the image is the release's binary of its architecture, byte for byte.**
    `release manifest` refuses an image whose `contents` gives `sbin/relay` another
    digest. A driver that fetches the image therefore runs the binary the release
@@ -105,7 +109,8 @@ Ordering            the launcher reads, checks (FORM-40), boots; the image bring
                     with a build_link; the launcher stops the VM from outside
 Errors              a missing or malformed warden. word, or a failed step: the VM powers
                     off and serves nothing; a relay that exits: the VM powers off, never
-                    claimable again
+                    claimable again; a failed announcement of the upstream address is not
+                    such a step and does not stop the boot (q2)
 Limits              the command line within the kernel's limit, which the builder takes
                     from the pinned kernel for each architecture
 Versioning          v0.x.y edited in place; an incompatible change is linux-vm/v2
@@ -120,7 +125,8 @@ for its architecture, and the initramfs as a gzip newc archive holding an execut
 `init`. Boot cases run for the entry of the harness's own architecture, under qemu in the
 Linux sandbox, booted only as the document says. With the static words, a claim with a
 `build_link` gets its 200 and the console carries the relay's start line. With no
-`warden.claim_token`, the VM powers off and its claim port never answers. A release with no
+`warden.claim_token`, the VM powers off, by the kernel's own last line and not a reset, and
+its claim port never answers. A release with no
 `linux-vm/v1` entry has every case reported not applicable. The requirements of the
 launcher, and those of the image that one boot cannot reach, are listed in
 `not-machine-checked.txt`.
@@ -153,7 +159,8 @@ path is exercised on every pull request.
 
 **Merge order**: buildwarden-specs first. Jeff then makes `relay-shape-linux-vm/v0.1.0-dev.1`,
 and a `conformance/` development tag first if the harness changed. Then buildwarden-relay,
-whose pin names the specs commit until that tag exists. Until it is moved to the tag,
+whose pin names the specs commit until that tag exists. The answer to q2 repeats both steps
+with `relay-shape-linux-vm/v0.1.0-dev.2` and no harness tag. Until it is moved to the tag,
 `check-tag` refuses a release, as it does for any pin at a commit.
 
 ## What a user sees

@@ -65,6 +65,11 @@ release. A release can carry a shape only once the shape is specified.
 - `check-pins` holds the parity and throughput drivers to the harness of the relay's own five
   suites, no longer also to that of the two suites of a release. Otherwise a change to the harness
   for a release would need every specification tagged and re-pinned in the relay.
+- q2's rule is a new requirement of the launcher, LINUXVM-25. It also covers the launcher's
+  command line, which must not take the power-off away, as `acpi=off` does. A rule for a
+  machine with no power-off is named as a compatible later addition.
+- The no-token case now requires the kernel's line `reboot: Power down`, since qemu ends the
+  same way on a reset (f7). The change is in the suite alone and needs no harness tag.
 - The harness's release attachment boots the VM, so the harness changed, and by the specs
   repository's rule every specification there names its next development tag.
 
@@ -72,4 +77,9 @@ release. A release can carry a shape only once the shape is specified.
 
 1. buildwarden-specs#25: merged, and Jeff pushed `conformance/v0.3.0-dev.6` and
    `relay-shape-linux-vm/v0.1.0-dev.1`. The other specifications need no new tag for this item.
-2. buildwarden-relay#24, whose pin names that tag; `INTERIM` is empty.
+2. buildwarden-specs#27, q2's correction. Then Jeff's tag `relay-shape-linux-vm/v0.1.0-dev.2`.
+   buildwarden-specs#26, another item's, moves the same module to a new harness: when it merges
+   before that tag, `conformance/v0.3.0-dev.7` is needed first.
+3. buildwarden-relay#24, whose pin names #27's head commit until that tag exists. Moving the
+   pin to the tag empties `INTERIM`; until then no relay release can be tagged. #24 stays a
+   draft until then.
