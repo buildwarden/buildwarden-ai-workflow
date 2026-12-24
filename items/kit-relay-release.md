@@ -33,6 +33,10 @@ the container driver, which is that driver's own M6 item's.
   host's and those of `upstream_ca_certs` alike, and a setting decides what happens:
   `[relay] malformed_ca_certs`, `"refuse"` (the default), `"skip"` or `"allow"`.
 
+- 2026-12-23 (q3): a well-formed certificate that warden cannot read does not stop a
+  build as a malformed one does. It is left out, listed in `upstream-roots.pem`, and the
+  build carries on.
+
 ## Decided without Jeff
 
 - Windows' list of disallowed certificates names 90 of its 96 entries by the MD5 of
@@ -70,16 +74,36 @@ the container driver, which is that driver's own M6 item's.
   not know. One that is not valid yet is not sent either. `upstream-roots.pem` names
   each with its reason, and one listed in `upstream_ca_certs` is sent as before: this
   is for the host's certificates only, since nobody chose those one by one.
-- What is malformed is what the published relay refuses, and no more: a live test gives it
-  one certificate of each kind and holds it and warden to each other. What does not
-  parse is malformed too, by Go's parser, which is stricter than the relay in one known
-  case: a negative serial number, as the old public root EC-ACC has.
-- The platform's own word on a certificate that does not parse is asked for before it is
+- What is malformed is what the published relay refuses, and no more, read from the bytes
+  in the order that relay's parser (rustls-webpki 0.103.17) reads them, not by Go's. A
+  live test gives the relay one certificate of each kind, those that Go does not read
+  too. Beside that parser itself, over 1.48 million changed certificates, of which Go does
+  not read 1.12 million, no disagreement was found.
+- What Go does not read and the relay takes is left out, whatever the setting is: a
+  negative serial number, a key on secp256k1 or a Brainpool curve, a name with a
+  character its type does not have, a critical key identifier, and more. One of
+  `upstream_ca_certs` is skipped with its line, as before q2.
+- So the public root EC-ACC, with its negative serial number, stops no build and is not
+  sent, though the relay would take it. Ubuntu's `ca-certificates` have it up to 20211016
+  (22.04's first), and not from 20230311 on.
+- The platform's own word on a certificate that Go does not read is asked for before it is
   malformed: one that Windows or the keychain does not trust stops no build.
+- Of a malformed certificate of the host's that Go does not read, or of version 1 with
+  extensions, the dates and the basic constraints are read from its bytes, and one that
+  has expired, is not valid yet or is no CA by them stops no build. Its key usages and
+  extended key usages are not read, so one that only they keep from being a CA stops it,
+  and so does one too damaged to read that far.
+- A certificate damaged at the PEM level (no END line, a body that is not base64) is not
+  what `malformed_ca_certs` decides: there is no certificate to look at. It is never sent
+  and stops no build. A configured one is skipped with its line, as before; one in a
+  host's bundle was passed over in silence, and now has a warning on every build and a
+  place among those left out.
+- A host with nothing left to send is told the first three that were left out, and why.
 - Malformed certificates of both sources are named in one error. `cmd/collector` has
   `-malformed-ca-certs`, refused when wrong whatever else is given.
-- With `"allow"`, what a version 1 certificate says in extensions is not read, so one
-  that says there it is no CA is sent.
+- `"allow"` is offered in the error only where it would send one. With it, the key usages
+  that a version 1 certificate states in extensions are not read, so one that only they
+  keep from being a CA is sent.
 - openssl still takes a root with no basic constraints whose key usage allows signing
   certificates; RFC 5280 (4.2.1.9) does not, and it is left out here.
 - What a verifier can hold against a root and does not keep it out here: its name
