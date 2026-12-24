@@ -9,18 +9,18 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| container-rust-relay | 4 | working | validate/container-any (host:container-any); validate/linux-any (host:linux-any); validate/macos-finch (host:macos-finch); validate/macos-any (host:macos-any) |
+| container-rust-relay | 4 | needs-host | validate/container-any (host:container-any); validate/linux-any (host:linux-any, leased to host:linux-any/linux-amd64-tester1.attended-20261224T195321Z); validate/macos-finch (host:macos-finch); validate/macos-any (host:macos-any) |
 | qemu-relay-vm | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
 | relay-shape-linux-vm | 4 | working | build (cloud, leased to cloud/20261224T185118Z) |
 | relay-shape-oci-image | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
 | vz-relay-vm | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| minimal-vm-firecracker-vz | 5 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
-| minimal-vm-hyperv | 5 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
+| minimal-vm-firecracker-vz | 5 | working | build (cloud, waits for relay-vm-restart-without-power-off) |
+| minimal-vm-hyperv | 5 | working | build (cloud, leased to cloud/20261224T200135Z) |
 | relay-simplify | 5 | queued | design (cloud, waits for relay-shape-linux-vm) |
-| relay-vm-announce-address | 5 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
-| relay-vm-restart-without-power-off | 5 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
+| relay-vm-announce-address | 5 | working | review (cloud) |
+| relay-vm-restart-without-power-off | 5 | working | build (cloud, leased to cloud/20261224T200135Z) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
 | runtime-former-values-removal | 8 | held |  |
@@ -84,15 +84,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | firecracker-unpacked-kernel | 91 | idea |  |
 | host-mode-specs-removal | 92 | idea |  |
 | program-doc-relay-simplify | 93 | idea |  |
+| relay-xtask-appliance-ignores-cargo-target-dir | 94 | idea |  |
 
 58 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- minimal-vm-firecracker-vz: design-review: the final design review, for seam (adds a firecracker launcher and [firecracker] target table to the specs conformance harness), security (harness runs firecracker as root without the jailer, persistent taps, claim token in a 0600 file), surface (new target keys, pins.toml table, conformance build output and refusals; -smoke on x86_64 needs /dev/kvm)
-- minimal-vm-hyperv: design-review: the final design review, for security (init reads a host-written seed CD before any link and loads hv_utils; new pinned systemd-efistub download), surface (xtask -platform hyperv, boot keys warden.keys/warden.seed, new console lines, CI artifact appliance-x86_64-hyperv, manifest uki and disk keys)
-- relay-vm-announce-address: design-review: the final design review, for security (the branch changes appliance/init/src/boot.rs, appliance/init/src/links.rs, xtask/src/appliance/check.rs)
-- relay-vm-restart-without-power-off: design-review: the final design review, for security (the branch changes appliance/init/Cargo.toml, appliance/init/src/boot.rs, appliance/init/src/end.rs, appliance/init/src/lib.rs, xtask/src/appliance/check.rs, xtask/src/main.rs)
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -164,6 +158,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - firecracker-unpacked-kernel: an idea to scope: Give Firecracker an unpacked copy of the relay image's kernel (about 50 MB more), if skipping the unpacking at boot proves a large enough part of the relay's start to be worth it
 - host-mode-specs-removal: an idea to scope: Host mode leaves relay-claim, relay-guest-api and the conformance harness, once vz has moved to the Linux VM and nothing runs it (the Go relay goes whole in the migration)
 - program-doc-relay-simplify: an idea to scope: The program document stops naming the unikernel and host mode as forms of the relay, once relay-simplify has merged
+- relay-xtask-appliance-ignores-cargo-target-dir: an idea to scope: cargo xtask appliance build reads the init and relay from <root>/target whatever CARGO_TARGET_DIR says, so with it set the image silently holds stale binaries
 
 ## Notes
 
