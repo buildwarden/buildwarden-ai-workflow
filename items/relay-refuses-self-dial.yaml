@@ -351,3 +351,7 @@ marks:
     by: host:macos-any/macbook.attended-20261224T022406Z
     when: 2026-12-24T02:26:01Z
     note: 'wf from main 03e0830; darwin/arm64, unprivileged, uncached, each on its first run: make build 3s, warden --help 1s, make test 58s, conformance collector-disk 5s, the live tests through native-run 19s (all six TestLive pass); evidence/relay-refuses-self-dial/macos-any-0f56facee53b.md'
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261224T023502Z
+    until: 2026-12-24T04:35:20Z
