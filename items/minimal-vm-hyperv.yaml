@@ -8,21 +8,21 @@ brief:
   problem: Hyper-V's generation 2 VMs boot only from UEFI, so the minimal Linux VM's kernel and initramfs do not start there as they are, and the Hyper-V driver builds a relay disk of its own.
   use_cases:
     - A generation 2 Hyper-V VM boots the relay from the disk this item builds, takes its claim and serves the build.
-    - The pinned relay suites, or as many as the design shows can reach a Hyper-V VM, pass on windows-hyperv.
+    - On windows-hyperv, the hyperv driver as it stands on its trunk runs real builds with this disk in place of its own, and they and their ledgers verify.
+    - The same builds are timed with this disk and with the driver's own, on the same machine, so that Jeff sees whether the relay's performance on Hyper-V is reasonable.
   out_of_scope:
     - 'Any driver change: the hyperv driver adopts the disk at M6.'
     - 'Hyper-V on arm64: no driver or test machine has it.'
     - Generation 1 VMs.
     - 'A kernel of our own: smaller, but no longer a distribution''s kernel, unchanged, which is what makes the image easy to explain and check.'
-    - 'Throughput work: relay-throughput-tuning.'
-  approach: The kernel, the initramfs and the command line go into one UEFI file on a small VHDX, as the hyperv driver's tools/relay-disk builds its own today, and the module list gains what Hyper-V needs. How each launch's values reach the relay, and how the harness reaches a Hyper-V VM, are the design's to settle.
+    - 'Throughput tuning: relay-throughput-tuning. Timing the real builds is in.'
+    - 'The relay suites on Hyper-V: they test the same relay and init on qemu.'
+  approach: The kernel, the initramfs and the command line go into one UEFI file on a small VHDX, as the hyperv driver's tools/relay-disk builds its own today, and the module list gains what Hyper-V needs. How each launch's values reach the relay is the design's to settle. The proof on Hyper-V is real builds through the hyperv driver, not the conformance harness.
   alternatives:
     - 'Leaving Hyper-V to the driver''s own disk: the driver would go on building a relay VM, which M6 now avoids.'
+    - 'A Hyper-V launcher in the conformance harness, so that the suites run there: the most work, and elevated steps from Jeff in each round; real builds also show performance.'
 work:
   - repository: buildwarden/buildwarden-relay
-    trunk: program/componentization
-    branch: feat/minimal-vm-hyperv
-  - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
     branch: feat/minimal-vm-hyperv
 hosts:

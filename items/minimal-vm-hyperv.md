@@ -12,8 +12,23 @@ Hyper-V boots only from UEFI, so it needs the same files in another format.
   platform with no viable way to use it, as Hyper-V may be. It is built on Linux.
 - 2026-12-24: the image sets its clock from Hyper-V ("File them for the new image", on a card
   about the three image faults). The fix is this item's, as the module list it changes is.
+- 2026-12-24 (q1): no relay suites on Hyper-V and no launcher in the harness; the proof is real
+  builds through the hyperv driver with this disk. In his words: "For testing I agree I want
+  real build tests so we can ensure we're also getting reasonable performance out of the
+  system". The brief is changed to say so, and buildwarden-specs leaves the item, which has
+  nothing to change there.
 
 ## For the designer
+
+- The performance case: the same builds, several times each, with this disk and with the
+  driver's own on the same machine: the wait for the claim, the whole build's time, and a
+  download-heavy build's throughput, one connection and many. Jeff set no limit: the evidence
+  gives the figures side by side, and a clearly slower result goes to him as a question, not a
+  fail. Tuning is relay-throughput-tuning's.
+- That the driver on its trunk accepts this disk was read from its code, not tried: try it
+  early in the round.
+- hyperv-rounds-keep-service (filed 2026-12-24) leaves the network service installed, so that
+  this round can run unattended: have it merged before the round.
 
 - The clock fix: add `hv_utils` to `appliance/modules-hyperv`, loaded before the init first
   reads the clock. On windows-hyperv (2026-12-24) the guest's clock was 8 h behind UTC in all
