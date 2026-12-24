@@ -23,3 +23,4 @@ Jeff, 2026-12-23: the relay-in-a-VM experiment for vz is worth a high-priority i
 - A claim refused by macOS's Local Network privacy must end in a fixable error that says what to allow, and where. It shows as `no route to host`.
 - The relay release this pins must hold relay-refuses-self-dial and the image; Jeff makes its tag.
 - NAT interfaces of concurrent builds' relay VMs share one network: say in the guide what keeps one build from another's relay.
+- minimal-vm-vz's Mac probe (`evidence/minimal-vm-vz/probe/RESULTS.md`, 2026-12-24): the image gets a lease from VZ's NAT, and the claim port answers from the Mac session but not from a launchd agent (`no route to host`, most likely Local Network privacy). This item's scheduled runs need that permission. Whether it can be given, and survives a rebuilt binary, is untried: Jeff tries it at the Mac with `probe.sh agent`, then `rebuild` and `agent` again. If it cannot, ask him about the claim's network again.
