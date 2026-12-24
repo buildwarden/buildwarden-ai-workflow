@@ -9,14 +9,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| container-rust-relay | 4 | working | validate/container-any (host:container-any); validate/linux-any (host:linux-any); validate/macos-finch (host:macos-finch); validate/macos-any (host:macos-any); review (cloud, leased to cloud/20261224T190217Z) |
+| container-rust-relay | 4 | working | build (cloud, leased to cloud/20261224T190217Z) |
 | qemu-relay-vm | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
 | relay-shape-linux-vm | 4 | working | build (cloud, leased to cloud/20261224T185118Z) |
 | relay-shape-oci-image | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
 | vz-relay-vm | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| hyperv-rounds-keep-service | 5 | pr-ready | merge (machine:windows-desktop) |
 | minimal-vm-firecracker-vz | 5 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | minimal-vm-hyperv | 5 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | relay-simplify | 5 | queued | design (cloud, waits for relay-shape-linux-vm) |
@@ -86,7 +85,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | host-mode-specs-removal | 92 | idea |  |
 | program-doc-relay-simplify | 93 | idea |  |
 
-57 items have merged (`items/done/`).
+58 items have merged (`items/done/`).
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
@@ -193,7 +192,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-vz: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/macos-vz: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
-- the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - minimal-vm-firecracker-vz: validate/linux-kvm: buildwarden/buildwarden-relay lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
 - minimal-vm-firecracker-vz: validate/linux-kvm: buildwarden/buildwarden-specs lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
 - validate/linux-kvm: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
