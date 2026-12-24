@@ -41,9 +41,8 @@ conformance harness cannot launch it.
 - `-smoke` on x86_64 takes the firecracker target by its rule as it stands (the images of the host's architecture on their kernel link), so it needs `/dev/kvm`: no special case leaves it out on a host without KVM.
 - The target's command line has `reboot=k`, so that a guest that resets ends firecracker, as `-no-reboot` ends qemu; `pci=off` is firecracker's own word, not the target's.
 - The old design's throughput rows, vz and Hermit parts do not carry over: throughput is relay-throughput-tuning's, vz is minimal-vm-vz's.
-- Decision 9 rests on relay-vm-restart-without-power-off: the design's merge order puts its PR
-  (relay PR 23) first, and the linux-kvm round runs at a relay head that has it. This item's
-  `after` does not name it; the item file is not the designer's to edit.
+- Decision 9 rests on relay-vm-restart-without-power-off: its PR (relay PR 23) merged first, as
+  the item's `after` asks, and the linux-kvm round ran at a relay head that has it.
 - The target's `kernel` is `target/appliance/x86_64/vmlinuz`, the file the qemu target boots,
   and `[firecracker].kernel` takes what firecracker's boot-source takes, a `bzImage` or an ELF.
 - Build: every VM launcher's start makes the instance a directory of its own (mode 0700, removed
@@ -61,5 +60,5 @@ conformance harness cannot launch it.
 ## Merge order
 
 1. buildwarden-specs PR 26.
-2. buildwarden-relay PR 26, whose pins name specs PR 26's head (`INTERIM`) until its tags are
-   made; its last commit then moves the pins to the tags.
+2. buildwarden-relay PR 26: specs PR 26 has merged (0edbbd8) and its tags are pushed, and this
+   PR's last commit moves the pins from its head to the tags (the same content).
