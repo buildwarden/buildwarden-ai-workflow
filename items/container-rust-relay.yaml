@@ -155,18 +155,15 @@ marks:
     by: host:macos-finch/macbook.attended-20261224T195351Z
     when: 2026-12-24T20:18:42Z
     note: 'f3: finch''s own run exits 1 for an image with no entry point (alpine:3.20), not 126 or 127, so relay_image = alpine:3.20 gives ''error starting relay container: exit status 1'' with no fix, not ''the relay (alpine:3.20) cannot be run'' (relay.go:223); every other case passes, warden clean --cache not run; evidence/container-rust-relay/macos-finch-950434127184.md'
+  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: b02d34eddc149510cc05122f2eeb93d811945d40
+      buildwarden/buildwarden-driver-container: 5df62a26901a4164dcc43bdeacbf82c15212c0af
+    by: cloud/20261224T201928Z
+    when: 2026-12-24T20:29:38Z
+    note: 'f3 fixed on the Mac and checked with finch; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
 leases:
   - step: validate/linux-any
     by: host:linux-any/linux-amd64-tester1.attended-20261224T195321Z
     until: 2026-12-25T15:53:30Z
-  - step: build
-    by: host:macos-finch/macbook.attended-20261224T202018Z
-    until: 2026-12-25T16:20:30Z
-    released: 2026-12-24T20:26:18Z
-    at:
-      buildwarden/buildwarden: b02d34eddc149510cc05122f2eeb93d811945d40
-      buildwarden/buildwarden-driver-container: 5df62a26901a4164dcc43bdeacbf82c15212c0af
-    why: 'for the cloud: the fix is pushed at driver-container 5df62a2 and works on finch (relay_image = alpine:3.20 gives ''cannot be run'' with its fix; driver make test and make lint pass), but wf''s gate buildwarden ''make lint'' fails on this Mac at the head and at the trunk 84a20562 alike: golangci-lint 2.14.0 here, CI pins v2.15.0, flags SA4023 at driver/hyperv/setup.go:113; installing 2.15.0 is Jeff''s call'
-  - step: build
-    by: cloud/20261224T201928Z
-    until: 2026-12-24T22:27:22Z
