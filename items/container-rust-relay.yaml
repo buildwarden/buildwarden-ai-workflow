@@ -172,10 +172,15 @@ marks:
     by: cloud/20261224T201928Z
     when: 2026-12-24T20:29:38Z
     note: 'f3 fixed on the Mac and checked with finch; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+  - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: b02d34eddc149510cc05122f2eeb93d811945d40
+      buildwarden/buildwarden-driver-container: 5df62a26901a4164dcc43bdeacbf82c15212c0af
+    by: cloud/20261224T201928Z
+    when: 2026-12-24T20:31:34Z
+    note: f3 fixed; f4 is a note on a comment
 leases:
   - step: validate/linux-any
     by: host:linux-any/linux-amd64-tester1.attended-20261224T195321Z
     until: 2026-12-25T15:53:30Z
-  - step: review
-    by: cloud/20261224T201928Z
-    until: 2026-12-24T22:29:58Z
