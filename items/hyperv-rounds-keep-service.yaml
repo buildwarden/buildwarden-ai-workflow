@@ -8,3 +8,7 @@ work:
   - repository: buildwarden/buildwarden-driver-hyperv
     trunk: program/componentization
     branch: feat/hyperv-rounds-keep-service
+leases:
+  - step: build
+    by: cloud/20261224T185524Z
+    until: 2026-12-24T21:24:25Z
