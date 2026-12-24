@@ -305,7 +305,10 @@ marks:
     by: cloud/20261223T191939Z
     when: 2026-12-23T23:25:37Z
     note: 'delta pass at 656cbcc: f10 to f13 hold; f14, a version 1 certificate with extensions'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 34b7c5d2d76da3643d787555420f266d5373d51e
     by: cloud/20261223T191939Z
-    until: 2026-12-24T01:39:06Z
+    when: 2026-12-24T00:07:02Z
+    note: '34b7c5d: malformed_ca_certs (q2), f14 to f16 fixed'
