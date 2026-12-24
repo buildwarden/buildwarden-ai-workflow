@@ -16,3 +16,7 @@ work:
   - repository: buildwarden/buildwarden-driver-container
     trunk: program/componentization
     branch: feat/loop-requires-host
+leases:
+  - step: build
+    by: cloud/20261224T002652Z
+    until: 2026-12-24T02:52:00Z
