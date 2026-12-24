@@ -1,3 +1,15 @@
 item: ci-macos-runner-unassigned
 title: GitHub-hosted macOS arm64 jobs are intermittently never given a runner and cancelled at 15 minutes (relay#8 run 48365518025; ai-workflow main runs on 2026-12-03 and 2026-12-09), turning ci-ok red with no code at fault
-priority: 10
+kind: fix
+priority: 2
+brief:
+  problem: 'GitHub often gives our macOS jobs no runner and cancels them after 15 minutes (42 of 126 since 2026-12-17), turning pull requests red with no code at fault. The fix: remove macos-latest from every CI matrix of both repositories (buildwarden: main.yml test, conformance.yml collector; the container driver: ci.yml test), keep the Linux and Windows jobs and the Linux lint of the darwin files, and correct each comment and document that says CI covers macOS. The same commands become the validate/macos-any run on Jeff''s Mac, documented where each repository says how a host validates: make build, warden --help, make test and make conformance TARGETS=collector-disk for buildwarden; make build and make test for the container driver. buildwarden''s profile gains native.unaffected.macos-any, only paths that cannot reach those commands. No GitHub macOS run remains, not after a merge nor weekly. Left alone: main, Windows, the relay. Brief Jeff approved on a card, 2026-12-24: https://claude.ai/artifact/VEUxhv5E8R4MfH8zLxjgvi.'
+work:
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/ci-macos-runner-unassigned
+  - repository: buildwarden/buildwarden-driver-container
+    trunk: program/componentization
+    branch: feat/ci-macos-runner-unassigned
+hosts:
+  - macos-any
