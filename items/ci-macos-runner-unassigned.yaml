@@ -20,6 +20,7 @@ triggers:
     why: the branch changes .github/workflows/conformance.yml, .github/workflows/main.yml
     by: wf
     raised_at: 2026-12-24T00:29:42Z
+    reviewed_at: 2026-12-24T00:35:21Z
 findings:
   - id: f1
     class: fix
@@ -83,3 +84,8 @@ marks:
     by: cloud/20261224T002652Z
     when: 2026-12-24T00:35:14Z
     note: 'f1 and f2: two places still say CI covers macOS'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-24T00:35:21Z
+    note: Jeff passed the security review on a card, 2026-12-24T00:31:47Z, for buildwarden#203 and driver-container#4
