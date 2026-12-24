@@ -153,6 +153,14 @@ marks:
     by: cloud/20261224T151757Z
     when: 2026-12-24T15:19:19Z
     note: 'delta to relay e2a7f82: the pins; no new finding'
+  - step: validate/macos-vz
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: e2a7f82bb09b0162fedf825f5b6a750aaf3c1861
+      buildwarden/buildwarden-specs: e72daec54c30cf9863b7ce40d95541b187ff5512
+    by: host:macos-vz/macbook.attended-20261224T152008Z
+    when: 2026-12-24T15:26:17Z
+    note: CI's appliance-aarch64 of run 51613044170, sha256 c392959614e3; vzrun from specs conformance v0.3.0-dev.5 (= e72daec), virtualization entitlement only; appliance check and check-vz ok (lease 192.168.64.55, 404 on the claim port); relay-appliance-aarch64-vz and -frames each 7/0/0, 11/0/0, 8/0/0, 50/0/8, 69/0/4 (GUEST-4 to 7 n/a); no VM left; session in the Claude app over Remote Control; evidence/minimal-vm-vz/macos-vz-e2a7f82bb09b.md
 leases:
   - step: publish
     by: cloud/20261224T105722Z
@@ -162,6 +170,3 @@ leases:
       buildwarden/buildwarden-relay: e73e64a7bc5fbc903d663cf3e4549060b1409d43
       buildwarden/buildwarden-specs: e72daec54c30cf9863b7ce40d95541b187ff5512
     why: relay#21 was made ready at 10:57:58Z and converted back to draft at 10:58:18Z by the same account, no workflow involved; not re-published
-  - step: validate/macos-vz
-    by: host:macos-vz/macbook.attended-20261224T152008Z
-    until: 2026-12-25T11:20:12Z
