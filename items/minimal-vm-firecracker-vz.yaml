@@ -24,9 +24,11 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/minimal-vm-firecracker-vz
+    pr: 26
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
     branch: feat/minimal-vm-firecracker-vz
+    pr: 26
 hosts:
   - linux-kvm
 triggers:
@@ -68,7 +70,11 @@ marks:
     result: pass
     by: jeff
     when: 2026-12-24T20:01:14Z
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 6fd92afe09c90d1cce5f52bda9b08208ddf75be2
+      buildwarden/buildwarden-specs: fca57036a8839f27870932dc41d8405b16f4a54c
     by: cloud/20261224T210622Z
-    until: 2026-12-24T23:06:55Z
+    when: 2026-12-24T21:40:36Z
+    note: 'firecracker launcher in specs, relay target and pins; no KVM here, linux-kvm round boots it; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
