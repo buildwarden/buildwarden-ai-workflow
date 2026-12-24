@@ -126,3 +126,7 @@ marks:
     by: cloud/20261224T185118Z
     when: 2026-12-24T20:37:36Z
     note: 'f1 and f2 fixed; CI and the release dry run green; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
+leases:
+  - step: review
+    by: cloud/20261224T185118Z
+    until: 2026-12-24T22:38:13Z
