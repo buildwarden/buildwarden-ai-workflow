@@ -1,0 +1,3 @@
+item: relay-vm-kernel-updates
+title: 'The relay VM image takes kernel security fixes at least as fast as Alpine ships them: today it moves only with Alpine''s point releases, and by hand until the program reaches main'
+priority: 89
