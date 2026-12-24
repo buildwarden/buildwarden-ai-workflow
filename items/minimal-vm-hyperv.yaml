@@ -171,3 +171,6 @@ leases:
     at:
       buildwarden/buildwarden-relay: 3241358abef055815c5a573a4cbb8334eb7da9d8
     why: 'not this host''s to fix: case 2''s HTTPS fails because the hyperv driver''s Windows build VM keeps an 8 h slow clock (integration services off, RTC = host local time) while this disk''s relay is right; a driver change outside the brief, which the design gives to Jeff'
+  - step: build
+    by: cloud/20261224T234443Z
+    until: 2026-12-25T01:45:30Z
