@@ -17,3 +17,12 @@ The vz driver's relay is to run in the minimal Linux VM (vz-relay-vm). This prov
 - relay-minimal-vm's DHCP client hears only broadcast replies (its review's f4); the spike's `udhcpc` got its lease. If VZ's NAT answers unicast, the init has to change.
 - `console=hvc0` works: `virtio_console` is built into Alpine's `virt` kernel. The spike's ARP announcement made no difference to a macOS guest (one run each): leave it and its boot key out.
 - A claim refused by Local Network privacy shows as `no route to host`. Apple exempts Terminal, SSH, root and launchd daemons, not launchd agents (TN3179). If the scheduled runs cannot be given access, ask Jeff: it reopens his choice of the VM's network.
+- The probe for VZ's NAT and the scheduled runs is `evidence/minimal-vm-vz/probe/`; its results go beside it.
+
+## Decided without Jeff
+
+- The runner is a separate Swift program the harness starts as it starts qemu, so the harness needs no cgo and only the runner needs the entitlement.
+- Its source is in the harness's module, and the relay's `conformance build` compiles and signs it from the pinned module, so runner and launcher are always of one commit.
+- A vz target must be on a frame link with `kernel_interface = true`: what VZ boots here is a Linux image.
+- The macos-vz round runs the image's qemu target too, since the two launchers share their code.
+- No loop profile changes: a full round takes minutes, and a profile for buildwarden-specs is an idea of its own (specs-no-profile-no-seam-review).
