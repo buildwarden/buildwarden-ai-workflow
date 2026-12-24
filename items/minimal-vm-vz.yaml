@@ -141,3 +141,8 @@ leases:
   - step: publish
     by: cloud/20261224T105722Z
     until: 2026-12-24T12:57:34Z
+    released: 2026-12-24T11:06:15Z
+    at:
+      buildwarden/buildwarden-relay: e73e64a7bc5fbc903d663cf3e4549060b1409d43
+      buildwarden/buildwarden-specs: e72daec54c30cf9863b7ce40d95541b187ff5512
+    why: relay#21 was made ready at 10:57:58Z and converted back to draft at 10:58:18Z by the same account, no workflow involved; not re-published
