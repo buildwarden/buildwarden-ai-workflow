@@ -97,3 +97,7 @@ marks:
     by: cloud/20261224T002652Z
     when: 2026-12-24T01:10:47Z
     note: 'f1 and f2 fixed, main merged in; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261224T002652Z
+    until: 2026-12-24T03:11:10Z
