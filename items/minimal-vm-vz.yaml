@@ -93,6 +93,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: e73e64a7bc5fbc903d663cf3e4549060b1409d43
       buildwarden/buildwarden-specs: e72daec54c30cf9863b7ce40d95541b187ff5512
+  - id: f4
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-relay:xtask/src/appliance/check.rs:293
+    text: check-vz ends the runner with SIGKILL when Vm is dropped, so the runner's SIGTERM handler, whose comment says the launcher must know the VM is gone when the process is, does not run. I found no Apple statement that a VM ends with a killed owner. The note discloses the choice; the macos-vz round could confirm that no VM is left on the NAT after check-vz.
+    by: cloud/20261224T032125Z
+    found_at:
+      buildwarden/buildwarden-relay: e73e64a7bc5fbc903d663cf3e4549060b1409d43
+      buildwarden/buildwarden-specs: e72daec54c30cf9863b7ce40d95541b187ff5512
 marks:
   - step: design
     result: pass
