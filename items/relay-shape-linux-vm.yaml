@@ -23,6 +23,19 @@ work:
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
     branch: feat/relay-shape-linux-vm
+triggers:
+  - kind: seam
+    why: a new shape document and suite in buildwarden-specs, relay-shape-linux-vm
+    by: jeff
+    raised_at: 2026-12-24T18:36:00Z
+  - kind: security
+    why: the release workflow publishes and boots a VM image
+    by: jeff
+    raised_at: 2026-12-24T18:36:00Z
+  - kind: surface
+    why: new release files, the manifest's shapes entry, the release notes, xtask refusals
+    by: jeff
+    raised_at: 2026-12-24T18:36:00Z
 questions:
   - id: q1
     text: 'How should a relay release that carries the minimal Linux VM say where the kernel''s source is? The brief asks the design to settle this and to ask you. What I found: the image''s kernel and its modules are Alpine''s linux-virt, unchanged, and they are GPLv2. Section 3 of GPLv2 is met by offering the corresponding source from the same place as the binaries (3a). A pointer to someone else''s copy is enough only for noncommercial distribution of a binary that came with such an offer (3c). The release''s mirrors copy only the files its manifest names (FORM-1). The design is written on option 1, marked (asked), in Decision 9, the release''s file list and manifest example, and the Security section. No other section depends on this. Which option do you choose?'
@@ -36,12 +49,8 @@ questions:
     answer: 'Option 3, a written offer beside option 2''s links (Jeff, 2026-12-24). The release notes link Alpine''s source for the kernel and its modules at the pinned tag, and the kernel.org tarball, and offer the corresponding source on request for three years. No source file in the release and no source role. BuildWarden''s core will not be a commercial product. Jeff will also ask other maintainers and a lawyer, so this may change. Correction to option 2 above: a pointer alone is not enough under GPLv2 section 3 even for noncommercial distribution, unless a written offer that was received is passed on (3c).'
     answered_at: 2026-12-24T18:35:01Z
     applied: design
-leases:
+marks:
   - step: design
-    by: cloud/20261224T105722Z
-    until: 2026-12-24T12:58:13Z
-    released: 2026-12-24T11:05:38Z
-    why: waiting on q1
-  - step: design
+    result: pass
     by: jeff
-    until: 2026-12-24T20:35:33Z
+    when: 2026-12-24T18:36:00Z
