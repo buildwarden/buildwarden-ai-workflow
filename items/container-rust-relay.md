@@ -21,6 +21,14 @@ its run) or use a named container."
   missing, as the runtimes' own `run` does. Today it is always pulled, so an image someone
   built locally and never pushed could not be used.
 - The relay container loses every privilege it does not need (Decision 5).
+- Build: a named image that cannot be pulled, or whose entry point cannot be run, is
+  reported with the setting to check. Without that, warden called either a bug in the driver.
+- Build: the example in the "not an image reference" fix is `registry.example/relay:v1`; it
+  was the Go relay's image, which is no longer supported.
+- Build: the driver's tests of `clean` get a temporary directory of their own. They swept the
+  machine's, and removed the work directory of a real build running beside them.
+- Build: buildwarden's page also says "bundled drivers" where it describes, under
+  `system_ca_bundle`, the relay that keeps its own trust roots.
 
 ## Tried (2026-12-24, linux amd64, a throwaway change to the driver)
 
@@ -33,3 +41,17 @@ its run) or use a named container."
 - Under podman a host's `HTTPS_PROXY` reaches the build container and broke `apk`
   (podman-proxy-env-in-build). It is not this item's.
 - Not tried: finch, rootless podman and docker, arm64, Windows, `warden shell`.
+
+## Built (2026-12-24, linux amd64, docker 29.10 and podman 4.9, both rootful)
+
+- On both: a default build twice (the second downloads and builds nothing), a local binary, a
+  release directory with `relay_verify = "manifest"`, a named image, and every refusal. The
+  driver contract's suite passes on both, `shell` and `exited` skipped as in CI.
+- `make build-link` passes on both but for cases this sandbox cannot run: 1 and 1s fetch
+  example.com, which it blocks, and three faults need IPv6, which its kernel lacks.
+- Not tried: finch, rootless podman and docker, arm64, Windows.
+
+## Merge order
+
+1. buildwarden-driver-container: the driver.
+2. buildwarden: its configuration page, which links the driver's guide.
