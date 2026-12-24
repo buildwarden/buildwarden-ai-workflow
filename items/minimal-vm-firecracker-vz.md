@@ -20,3 +20,11 @@ conformance harness cannot launch it.
 ## For the designer
 
 - The note for vz (the DHCP client's broadcast replies) is in minimal-vm-vz's note.
+
+## Decided without Jeff
+
+- The launcher's table is `[firecracker]` with `binary`, as `[qemu]`'s, not `runner`: firecracker is an outside program, as qemu is, and vz's `runner` is the harness's own.
+- firecracker is fetched to `target/conformance/bin/firecracker`, beside the suites and vzrun, and `[firecracker]` sits before `[appliance]` in `pins.toml`, whose tables `appliance update` keeps last.
+- `-smoke` on x86_64 takes the firecracker target by its rule as it stands (the images of the host's architecture on their kernel link), so it needs `/dev/kvm`: no special case leaves it out on a host without KVM.
+- The target's command line has `reboot=k`, so that a guest that resets ends firecracker, as `-no-reboot` ends qemu; `pci=off` is firecracker's own word, not the target's.
+- The old design's throughput rows, vz and Hermit parts do not carry over: throughput is relay-throughput-tuning's, vz is minimal-vm-vz's.
