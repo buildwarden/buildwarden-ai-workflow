@@ -116,3 +116,7 @@ marks:
     by: cloud/20261224T204555Z
     when: 2026-12-24T20:47:05Z
     note: 'trunk merged in (relay-vm-announce-address); clean merge; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: build
+    by: cloud/20261224T210622Z
+    until: 2026-12-24T23:07:12Z
