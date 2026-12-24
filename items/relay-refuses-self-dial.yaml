@@ -188,7 +188,12 @@ marks:
     by: host:macos-any/macbook.attended-20261224T010004Z
     when: 2026-12-24T01:01:53Z
     note: 'darwin/arm64, unprivileged, each on its first run: make build 5s, warden --help 0s, make test 59s, make conformance TARGETS=collector-disk 7s (every suite passed); evidence/relay-refuses-self-dial/macos-any-ac7abbcdf9c6.md'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: ac7abbcdf9c651f0e98ebfb915ac9be66c70aac8
+      buildwarden/buildwarden-relay: 0755afd5f859b62f424fad27532a6b5e9ce78906
+      buildwarden/buildwarden-specs: 2f79d8a8c432ddf1049ef8a1a5d786fa6a0f0f08
     by: cloud/20261224T005844Z
-    until: 2026-12-24T02:58:55Z
+    when: 2026-12-24T01:05:06Z
+    note: full pass at specs 2f79d8a, relay 0755afd, warden ac7abbc; f1-f4 fixed; f5 is a note
