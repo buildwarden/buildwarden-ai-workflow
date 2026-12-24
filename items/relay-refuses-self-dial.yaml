@@ -269,3 +269,7 @@ marks:
     by: cloud/20261224T013040Z
     when: 2026-12-24T01:33:34Z
     note: 'f6: seams.md; f7, f8 notes'
+leases:
+  - step: build
+    by: cloud/20261224T013336Z
+    until: 2026-12-24T03:33:46Z
