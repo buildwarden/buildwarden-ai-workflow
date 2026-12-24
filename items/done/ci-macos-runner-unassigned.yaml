@@ -157,6 +157,14 @@ marks:
     by: jeff
     when: 2026-12-24T00:41:06Z
     note: Jeff passed the seams page sentence on a card, 2026-12-24T00:40:50Z (security passed at 00:31:47Z)
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: c60bb31625032984e6cad8c999468cbccedaa0ee
+      buildwarden/buildwarden-driver-container: add4fe0ee7a052e9cdb1be27b5603a3a6d913a2f
+    by: machine:windows-desktop/windows-desktop.20261224T005002Z
+    when: 2026-12-24T00:50:51Z
+    note: merged as buildwarden/buildwarden c5f86d3d31eb2d1404923478eb3e9dd36b6fed64, buildwarden/buildwarden-driver-container 372d7d447499094e394a429f9a6897692f8ce317
 leases:
   - step: publish
     by: cloud/20261224T002652Z
@@ -166,6 +174,3 @@ leases:
       buildwarden/buildwarden: c60bb31625032984e6cad8c999468cbccedaa0ee
       buildwarden/buildwarden-driver-container: add4fe0ee7a052e9cdb1be27b5603a3a6d913a2f
     why: published
-  - step: merge
-    by: machine:windows-desktop/windows-desktop.20261224T005002Z
-    until: 2026-12-24T02:50:37Z
