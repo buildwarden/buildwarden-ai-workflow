@@ -82,7 +82,7 @@ driver's `tools/relay-disk/`, `tools/build-link/` and
     BuildWarden's, and trust in the image is its operator's (GLOBAL-12).
 13. **No relay suites run on Hyper-V, and the harness gains nothing** (Jeff, q1). The
     proof on windows-hyperv is real builds through the hyperv driver as it stands on its
-    trunk but for a newer kit pinned in the round's worktree only (Jeff, q2), with this disk put beside it under the driver's name and stamp in place of its
+    trunk but for a newer kit (Jeff, q2) and the build VM's clock corrected (Jeff, by card), both in the round's worktree only, with this disk put beside it under the driver's name and stamp in place of its
     own, and the same builds timed with each disk on the same machine (Tests). The relay
     and its init are held by their suites on qemu, unchanged.
 
@@ -247,10 +247,15 @@ The init stays the trust boundary, and nothing in the build environment reaches 
   command-line path is as it was.
 - **windows-hyperv**, at the pushed head, the driver at its trunk's head in a clean
   worktree of its own (both named in the evidence), its `make build`, `make warden` and
-  `make relay-disk` run there, after one change made in that worktree only, never
-  committed or pushed (Jeff, q2): `go get github.com/buildwarden/buildwarden@84a205622f79`
+  `make relay-disk` run there, after two changes made in that worktree only, never
+  committed or pushed. First (Jeff, 2026-12-24, by card) `git apply` of
+  `evidence/minimal-vm-hyperv/guest-clock.patch`: the first line of the build VM's
+  `warden-run.ps1` moves its clock by the host's offset from UTC, because the VM reads the
+  host's local time as UTC and its integration services stay off. With it two unit tests
+  fail as expected, `TestStageSeedDir` and `TestStageSeedDirConfiguredLink`: they hold the
+  script unchanged, and the driver's own change updates them. Second (Jeff, q2): `go get github.com/buildwarden/buildwarden@84a205622f79`
   and `go mod tidy`, so that both A and B are built on the kit whose claim always carries
-  `upstream_ca_certs`, which the relay requires. The evidence keeps that diff. The disk is CI's `appliance-x86_64-hyperv` of the pushed
+  `upstream_ca_certs`, which the relay requires. The evidence keeps the whole diff. The disk is CI's `appliance-x86_64-hyperv` of the pushed
   head's run, its files checked against its manifest; with no such artifact the round
   could not run. Two directories, each with a copy of `warden.exe` and
   `warden-driver-hyperv.exe`: **A** with the driver's own disk and stamps, **B** with
@@ -259,14 +264,15 @@ The init stays the trust boundary, and nothing in the build environment reaches 
   read in each build with the host's UTC time on each line.
   1. **Adoption, first**: one one-line build through B exits 0, and its console shows
      `init: keys from the relay seed: ` with the six keys and the relay claimed. If the
-     driver, with that kit and no other change, cannot run it, the round fails here with what was seen: a fix
+     driver, with those two changes and no other, cannot run it, the round fails here with what was seen: a fix
      beyond this disk is a driver change, outside the brief, and goes to Jeff.
   2. **Real builds and ledgers**: the driver's `make build-link` with `-dist` B, on the
      host's durable network, `-network warden-dev` (Jeff, q2; the disk takes its address from the seed
      whichever NAT it is behind, and the service's own NAT needs an elevated swap): every line passes (its fetches, name lookup, control plane,
      the ledgers verify, the link lines), exit 0.
   3. **Clock**: in each build of B, every relay log line's own RFC 3339 time is within
-     2 s of the host's UTC time at which the pipe gave it.
+     2 s of the host's UTC time at which the pipe gave it. And the build VM's: a one-line
+     build of B that prints the guest's UTC time is within 5 s of the host's.
   4. **Timing, side by side**, A and B alternated, five builds each: the claim wait
      (the relay's first console line to its claim, by the pipe's times) and the whole
      build's time (the `warden` command, start to exit), of a one-line build.
@@ -274,7 +280,12 @@ The init stays the trust boundary, and nothing in the build environment reaches 
      fetches, through its relay, a 256 MiB body from an HTTP origin on the host's NAT
      address, over one connection and over 8 at once, and a public HTTPS file of the
      pins (Alpine's netboot tarball) over one and over 8; MiB/s from the guest's
-     fetch times, and each build's ledger verifies.
+     fetch times, and each build's ledger verifies. This relay refuses private addresses,
+     so B's throughput project, and no other project of the round, sets in its
+     `warden.toml` `[vm] upstream_allow` to the origin's one address (the host's on
+     `warden-dev`, 192.168.250.1). A's sets none: its relay refuses the key and does not
+     refuse the address. The origin runs only while case 5 does. If the host's firewall
+     keeps a relay from it, no rule is changed: the evidence says so, and it goes to Jeff.
   The evidence gives cases 4 and 5 as medians and ranges, A beside B, with the machine,
   the driver's commit and both disks' sources. No figure has a limit: a result of B
   clearly slower than A's is a question to Jeff with the figures, not a fail. The

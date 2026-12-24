@@ -1,0 +1,35 @@
+diff --git a/internal/hyperv/winseed.go b/internal/hyperv/winseed.go
+index 1ec4cba..19a71cb 100644
+--- a/internal/hyperv/winseed.go
++++ b/internal/hyperv/winseed.go
+@@ -5,6 +5,7 @@ import (
+ 	"fmt"
+ 	"os"
+ 	"path/filepath"
++	"time"
+ 
+ 	"github.com/buildwarden/buildwarden/driver"
+ 	"github.com/buildwarden/buildwarden/driver/buildlink"
+@@ -54,12 +55,21 @@ func stageSeedDir(workDir string, executor []byte, link buildlink.Link) (string,
+ 		return "", fmt.Errorf("stage warden-io.exe: %w", err)
+ 	}
+ 	if err := os.WriteFile(filepath.Join(seedDir, "warden-run.ps1"),
+-		[]byte(winguest.WardenRunPS1(link)), 0o644); err != nil {
++		[]byte(guestClockPS1(time.Now())+winguest.WardenRunPS1(link)), 0o644); err != nil {
+ 		return "", fmt.Errorf("write warden-run.ps1: %w", err)
+ 	}
+ 	return seedDir, nil
+ }
+ 
++// guestClockPS1 is warden-run.ps1's first line. The build VM's firmware clock
++// is the host's local time, which the guest, in UTC, reads as UTC, and no
++// integration service corrects it: the line moves the guest's clock by the
++// host's offset from UTC, before the executor opens a connection.
++func guestClockPS1(now time.Time) string {
++	_, east := now.Zone()
++	return fmt.Sprintf("Set-Date -Date (Get-Date).AddSeconds(%d) | Out-Null\n", -east)
++}
++
+ // buildSeed assembles the seed ISO the build VM boots with: the WARDEN
+ // volume the prepared image's warden-run task looks for.
+ func (d *Driver) buildSeed(ctx context.Context, workDir string, executor []byte,
