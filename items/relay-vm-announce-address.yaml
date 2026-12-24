@@ -14,6 +14,15 @@ triggers:
     why: the branch changes appliance/init/src/boot.rs, appliance/init/src/links.rs, xtask/src/appliance/check.rs
     by: wf
     raised_at: 2026-12-24T19:23:08Z
+findings:
+  - id: f1
+    class: fix
+    rule: Review (completeness)
+    where: buildwarden/buildwarden-relay:appliance/init/src/boot.rs:195
+    text: 'The note''s decision ''If the link never comes up, that is reported and the boot goes on'' (static address) has no test that fails without it: the test Record''s ready() never fails, and only announce()''s failure is tested (mute). Trigger: change line 195 to ''net.ready(NAT_IF)?;'' so a static boot whose upstream link never gets carrier stops after 20 s instead of going on; cargo test -p relay-init and the qemu check (Upstream::Silent has carrier) still pass. Suggested fix: let Record''s ready() fail on demand and add a test that a static boot with a link that never sends still returns its address, reaches /proc/sys/net/ipv4/ip_forward 1, and sends no announcement.'
+    by: cloud/20261224T185524Z
+    found_at:
+      buildwarden/buildwarden-relay: f4401c55d6ae8fecc0995087b1ef22608819968f
 marks:
   - step: build
     result: pass
