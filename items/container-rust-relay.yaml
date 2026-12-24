@@ -196,10 +196,15 @@ marks:
     by: host:container-any/windows-desktop.attended-20261224T203225Z
     when: 2026-12-24T21:15:44Z
     note: 'podman 5.8.9 on Windows, whole suite at 5df62a2: relay cases 1-4 (alpine: podman run 127), interruptions, conformance and build-link pass, the last two on a rerun after Docker Hub''s pull rate limit; evidence/container-rust-relay/container-any-5df62a26901a.md'
-leases:
   - step: validate/linux-any
+    result: pass
+    at:
+      buildwarden/buildwarden: b02d34eddc149510cc05122f2eeb93d811945d40
+      buildwarden/buildwarden-driver-container: 5df62a26901a4164dcc43bdeacbf82c15212c0af
     by: host:linux-any/linux-amd64-tester1.attended-20261224T195321Z
-    until: 2026-12-25T15:53:30Z
+    when: 2026-12-24T21:36:55Z
+    note: 'All cases pass at driver 5df62a2 / buildwarden b02d34e in docker and podman, rootless and rootful: relay cases 1-4, frozen copy, interruptions (nothing left), driver-conformance exit 0, build-link 17/17 each. Docker Hub 429s needed a temporary mirror; docker manifest inspect still rate-limited, so docker-rootless builds recorded no environment.json (warning only). Evidence: evidence/container-rust-relay/linux-any-5df62a26901a.md'
+leases:
   - step: validate/macos-finch
     by: host:macos-finch/macbook.attended-20261224T203222Z
     until: 2026-12-25T16:32:45Z
