@@ -6,6 +6,19 @@ after:
   - relay-shape-linux-vm
 brief:
   problem: The relay carries two ways to run that no driver will use, the Hermit unikernel and host mode. They cost three forks, two nightly compilers, CI jobs on every change, a second network stack, two unsafe exceptions and a split into crates that only the unikernel needed.
+  use_cases:
+    - 'A contributor builds, tests and changes the relay as one crate, with one stable compiler, no fork and no unikernel job.'
+    - 'A reader checks that the relay has no `unsafe` code from one rule with no exception.'
+    - 'A driver runs the relay in vm or container mode, from the binary, the image or the Linux VM, as today.'
+  out_of_scope:
+    - 'Host mode in the Go relay, and in relay-claim, relay-guest-api and the harness that check it: vz runs that relay until vz-relay-vm merges, and it goes in a later item.'
+    - 'The harness''s frame links, which the VM image''s Mac targets use.'
+    - 'Archiving the three Hermit forks: Jeff''s, on GitHub, once this has merged.'
+    - 'Postern, a separate experiment.'
+  approach: 'One change. The unikernel and host mode go, with `--mode=host`, `--fd`, the relay''s own network stack, smoltcp and its bitflags exception, both `unsafe` exceptions, and their tests, benchmarks, checks, CI jobs and documents. relay-core and relay-native become one crate, `crates/relay`, which builds the binary `relay`. The in-memory tests stay, and so does the rule that only the networking modules open sockets, checked by module. relay-release-forms changes first: the release check starts a binary in container or vm mode, and a release stops listing `host`.'
+  alternatives:
+    - 'Two items, the unikernel first and host mode after: the first could have been built at once, but it is one simplification and Jeff wanted it scoped as one.'
+    - 'Keep relay-core and relay-native apart: the split was for the unikernel to share the logic, and it kept the strictest lints to one of the two.'
 work:
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
@@ -13,3 +26,5 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/relay-simplify
+    after:
+      - buildwarden/buildwarden-specs

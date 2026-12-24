@@ -1,0 +1,4713 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 80b61b6..0469bba 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -14,12 +14,6 @@ version = "1.5.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
+ 
+-[[package]]
+-name = "bitflags"
+-version = "1.3.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bef38d45163c2f1dde094a7dfd33ccf595c92905c8f8f4fdc18d06fb1037718a"
+-
+ [[package]]
+ name = "bitflags"
+ version = "2.13.2"
+@@ -44,12 +38,6 @@ dependencies = [
+  "hybrid-array",
+ ]
+ 
+-[[package]]
+-name = "byteorder"
+-version = "1.5.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
+-
+ [[package]]
+ name = "bytes"
+ version = "1.12.2"
+@@ -135,38 +123,7 @@ checksum = "f46882e17999c6cc590af592290432be3bce0428cb0d5f8b6715e4dc7b383eb3"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 2.0.119",
+-]
+-
+-[[package]]
+-name = "defmt"
+-version = "1.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e4a0795ac740cb54d7b3775c9c17345f6aaecf884c01733b39d6017738e0e3e1"
+-dependencies = [
+- "bitflags 1.3.2",
+- "defmt-macros",
+-]
+-
+-[[package]]
+-name = "defmt-macros"
+-version = "1.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "840bb056bd99c495c9188198a258ab787c79f306d864db3e6e8451442d6d8366"
+-dependencies = [
+- "defmt-parser",
+- "proc-macro2",
+- "quote",
+- "syn 3.0.10",
+-]
+-
+-[[package]]
+-name = "defmt-parser"
+-version = "1.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "71958f69fb2de856c5dd51ac9377e986ca1aa5919f931bf5395a807277f889a0"
+-dependencies = [
+- "thiserror",
++ "syn",
+ ]
+ 
+ [[package]]
+@@ -289,37 +246,12 @@ dependencies = [
+  "tracing",
+ ]
+ 
+-[[package]]
+-name = "hash32"
+-version = "0.3.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "47d60b12902ba28e2730cd37e95b8c9223af2808df9e902d4df49588d1470606"
+-dependencies = [
+- "byteorder",
+-]
+-
+ [[package]]
+ name = "hashbrown"
+ version = "0.17.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
+ 
+-[[package]]
+-name = "heapless"
+-version = "0.9.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "411fdef4df93751117bd9ef8caa0e7f99c65dafec5bd84313eb8e2fdd75e32f2"
+-dependencies = [
+- "hash32",
+- "stable_deref_trait",
+-]
+-
+-[[package]]
+-name = "hermit-abi"
+-version = "0.5.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e17592d60ebacc7d5e169f4663c5f84f9161cc90328abcfe8456f41e4dfcb284"
+-
+ [[package]]
+ name = "http"
+ version = "1.6.0"
+@@ -367,22 +299,12 @@ version = "0.2.191"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+ 
+-[[package]]
+-name = "lint-fixtures"
+-version = "0.0.0"
+-
+ [[package]]
+ name = "log"
+ version = "0.4.35"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
+ 
+-[[package]]
+-name = "managed"
+-version = "0.8.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0ca88d725a0a943b096803bd34e73a4437208b6077654cc4ecb2947a5f91618d"
+-
+ [[package]]
+ name = "md-5"
+ version = "0.11.0"
+@@ -425,7 +347,7 @@ version = "0.34.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "d3c407d8e95c0128ee5729728482a369f3ba9a0d9ba8335c20949a8d8989cf6b"
+ dependencies = [
+- "bitflags 2.13.2",
++ "bitflags",
+  "libc",
+  "log",
+  "netlink-packet-core",
+@@ -449,7 +371,7 @@ version = "0.32.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "77730ed34f01f4990cb2ea67fec715ecebc6fab9a6396cf83c5529b13f581bdc"
+ dependencies = [
+- "bitflags 2.13.2",
++ "bitflags",
+  "cfg-if",
+  "cfg_aliases",
+  "libc",
+@@ -492,37 +414,6 @@ version = "7.2.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "985ede7b27e96936c369ba18787c9178af0ef38d130792fc88e936242a7071c4"
+ 
+-[[package]]
+-name = "relay-core"
+-version = "0.0.0"
+-dependencies = [
+- "blake2",
+- "bytes",
+- "ed25519-dalek",
+- "graviola",
+- "h2",
+- "http",
+- "httparse",
+- "md-5",
+- "rustls",
+- "rustls-graviola",
+- "sha1",
+- "sha2",
+- "smoltcp",
+- "tokio",
+- "tokio-rustls",
+-]
+-
+-[[package]]
+-name = "relay-hermit"
+-version = "0.0.0"
+-dependencies = [
+- "hermit-abi",
+- "mio",
+- "relay-core",
+- "tokio",
+-]
+-
+ [[package]]
+ name = "relay-init"
+ version = "0.0.0"
+@@ -535,12 +426,24 @@ dependencies = [
+ name = "relay-native"
+ version = "0.0.0"
+ dependencies = [
++ "blake2",
++ "bytes",
++ "ed25519-dalek",
++ "graviola",
++ "h2",
++ "http",
++ "httparse",
++ "md-5",
+  "netlink-packet-core",
+  "netlink-packet-route",
+  "netlink-sys",
+  "nix",
+- "relay-core",
++ "rustls",
++ "rustls-graviola",
++ "sha1",
++ "sha2",
+  "tokio",
++ "tokio-rustls",
+ ]
+ 
+ [[package]]
+@@ -615,35 +518,6 @@ version = "1.0.28"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd"
+ 
+-[[package]]
+-name = "serde_core"
+-version = "1.0.230"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
+-dependencies = [
+- "serde_derive",
+-]
+-
+-[[package]]
+-name = "serde_derive"
+-version = "1.0.230"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn 3.0.10",
+-]
+-
+-[[package]]
+-name = "serde_spanned"
+-version = "1.1.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9c187e0a369471c550af028cba56d4f4fa2a489ad28151ae95a4d340a2a8b782"
+-dependencies = [
+- "serde_core",
+-]
+-
+ [[package]]
+ name = "sha1"
+ version = "0.11.0"
+@@ -684,20 +558,6 @@ version = "0.4.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
+ 
+-[[package]]
+-name = "smoltcp"
+-version = "0.14.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b6f8b28ad56c6e35524a37dd492af5d1a47e31e1a4d175cd12f89c075f01980f"
+-dependencies = [
+- "bitflags 1.3.2",
+- "byteorder",
+- "cfg-if",
+- "defmt",
+- "heapless",
+- "managed",
+-]
+-
+ [[package]]
+ name = "socket2"
+ version = "0.6.5"
+@@ -708,12 +568,6 @@ dependencies = [
+  "windows-sys 0.61.2",
+ ]
+ 
+-[[package]]
+-name = "stable_deref_trait"
+-version = "1.2.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596"
+-
+ [[package]]
+ name = "subtle"
+ version = "2.6.1"
+@@ -731,37 +585,6 @@ dependencies = [
+  "unicode-ident",
+ ]
+ 
+-[[package]]
+-name = "syn"
+-version = "3.0.10"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "unicode-ident",
+-]
+-
+-[[package]]
+-name = "thiserror"
+-version = "2.0.21"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e"
+-dependencies = [
+- "thiserror-impl",
+-]
+-
+-[[package]]
+-name = "thiserror-impl"
+-version = "2.0.21"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn 3.0.10",
+-]
+-
+ [[package]]
+ name = "tokio"
+ version = "1.54.1"
+@@ -800,45 +623,6 @@ dependencies = [
+  "tokio",
+ ]
+ 
+-[[package]]
+-name = "toml"
+-version = "1.2.3+spec-1.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "26b1f26e9485c1fa43ee89fe76e9f3fb9e2e52bb227f8594b4d687496b83d073"
+-dependencies = [
+- "indexmap",
+- "serde_core",
+- "serde_spanned",
+- "toml_datetime",
+- "toml_parser",
+- "toml_writer",
+- "winnow",
+-]
+-
+-[[package]]
+-name = "toml_datetime"
+-version = "1.1.3+spec-1.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "173f25c883cd2176a2d8212155638c0a60d484a9d84546d270866f40f56b6e49"
+-dependencies = [
+- "serde_core",
+-]
+-
+-[[package]]
+-name = "toml_parser"
+-version = "1.1.7+spec-1.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0bb28d6e049a9766c3bd91a8326e6179f5b132dec87906bb97018ef7a2f3431a"
+-dependencies = [
+- "winnow",
+-]
+-
+-[[package]]
+-name = "toml_writer"
+-version = "1.2.0+spec-1.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "009dbb7700f11c55ef83aebbe4c0e9cf1f1ac0844bd8d6f00dc38f302026e13a"
+-
+ [[package]]
+ name = "tracing"
+ version = "0.1.44"
+@@ -970,23 +754,6 @@ version = "0.52.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
+ 
+-[[package]]
+-name = "winnow"
+-version = "1.0.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8c3b93199df0ab874cdf0c6a94f0a0dc3423fe41f1cafb62b8bd7b1deb277aef"
+-
+-[[package]]
+-name = "xtask"
+-version = "0.0.0"
+-dependencies = [
+- "nix",
+- "proc-macro2",
+- "relay-core",
+- "relay-init",
+- "toml",
+-]
+-
+ [[package]]
+ name = "zerocopy"
+ version = "0.8.66"
+@@ -1004,7 +771,7 @@ checksum = "f89bca3b96ceb3cfcb4572790402f977442270d252b9a8504ebc258760c55f94"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 2.0.119",
++ "syn",
+ ]
+ 
+ [[package]]
+diff --git a/Cargo.toml b/Cargo.toml
+index aaa8ce2..3fec8fa 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -7,12 +7,10 @@
+ [workspace]
+ resolver = "3"
+ members = [
+-    "crates/relay-core",
+     "crates/relay-native",
+-    "crates/relay-hermit",
+     "appliance/init",
+-    "xtask",
+-    "lint-fixtures",
++
++
+ ]
+ # spike/ is the VZ spike (M0), cited by path; lint-fixtures' forbid, deny and
+ # pins cases are workspaces of their own, which xtask runs one by one.
+diff --git a/crates/relay-core/Cargo.toml b/crates/relay-core/Cargo.toml
+deleted file mode 100644
+index 47da23a..0000000
+--- a/crates/relay-core/Cargo.toml
++++ /dev/null
+@@ -1,67 +0,0 @@
+-[package]
+-name = "relay-core"
+-description = "The relay's logic, shared by every entry point; it builds on the host stable and on Hermit's pinned nightly."
+-version.workspace = true
+-edition.workspace = true
+-rust-version.workspace = true
+-license.workspace = true
+-repository.workspace = true
+-publish.workspace = true
+-
+-# The workspace's lints, with the nine clippy lints it denies at "forbid":
+-# an `allow` or `expect` of one here, however it is written or generated, is
+-# error E0453 (Jeff, q4). Cargo cannot raise a workspace lint for one member,
+-# so the table is written out; `cargo xtask check-pins` holds it equal to
+-# Cargo.toml's [workspace.lints] with those nine and unsafe_code at "forbid".
+-[lints.rust]
+-unsafe_code = "forbid"
+-
+-[lints.clippy]
+-all = { level = "warn", priority = -1 }
+-pedantic = { level = "warn", priority = -1 }
+-incompatible_msrv = "forbid"
+-disallowed_types = "forbid"
+-disallowed_methods = "forbid"
+-unwrap_used = "forbid"
+-expect_used = "forbid"
+-panic = "forbid"
+-todo = "forbid"
+-unimplemented = "forbid"
+-dbg_macro = "forbid"
+-
+-[dependencies]
+-# The tunnel's HTTP/2 client (design, Decision 10), with the types it takes.
+-bytes = { version = "1.12.2", default-features = false, features = ["std"] }
+-h2 = { version = "0.4.21", default-features = false }
+-http = { version = "1.6.0", default-features = false, features = ["std"] }
+-# The four hashes of a ledger hash block, and the ledger's ed25519-sha512
+-# signature (build-ledger v1); pure Rust, one digest version for all.
+-blake2 = { version = "0.11.0", default-features = false }
+-ed25519-dalek = { version = "3.0.0", default-features = false, features = ["fast", "zeroize"] }
+-# The authority's and its leaves' ECDSA P-256 keys and signatures, and
+-# serial numbers' randomness (design, Decisions 5 and 6); pure Rust.
+-graviola = { version = "0.4.6", default-features = false }
+-httparse = { version = "1.10.1", default-features = false }
+-md-5 = { version = "0.11.0", default-features = false }
+-# TLS on both sides, at least 0.23.46 (RUSTSEC-2026-0349), with no
+-# built-in provider: rustls-graviola's, pure Rust (design, Decision 5).
+-rustls = { version = "0.23.48", default-features = false, features = ["std", "tls12"] }
+-rustls-graviola = { version = "0.4.6", default-features = false }
+-sha1 = { version = "0.11.0", default-features = false }
+-sha2 = { version = "0.11.3", default-features = false }
+-# The frame path's TCP/IP stack (host mode, and the unikernel's frames):
+-# IPv4 and TCP sockets with their wakers, under an Ethernet layer of the
+-# frame path's own (ARP, framing); pure Rust, 0BSD. It
+-# brings bitflags 1.3.2, the one crate deny.toml admits at a second version.
+-smoltcp = { version = "0.14.0", default-features = false, features = ["std", "medium-ip", "proto-ipv4", "socket-tcp", "async"] }
+-# The runtime relay-core's tasks run on (design, Decision 9): no `net` (the
+-# entry point owns the sockets), no `macros` (its attributes break
+-# forbid(expect_used)), and no `fs` or `process` (deny.toml).
+-tokio = { version = "1.54.1", default-features = false, features = ["rt", "sync", "time", "io-util"] }
+-# TLS over the runtime's streams, on both sides: rustls as above, with no
+-# provider of its own (design, Decision 5).
+-tokio-rustls = { version = "0.26.6", default-features = false, features = ["tls12"] }
+-
+-[dev-dependencies]
+-# Tests build their runtime by hand, with time paused.
+-tokio = { version = "1.54.1", default-features = false, features = ["rt", "sync", "time", "io-util", "test-util"] }
+diff --git a/crates/relay-core/src/frames.rs b/crates/relay-core/src/frames.rs
+deleted file mode 100644
+index b2be557..0000000
+--- a/crates/relay-core/src/frames.rs
++++ /dev/null
+@@ -1,897 +0,0 @@
+-//! The frame path (host mode, and the unikernel's frames): the relay's own
+-//! TCP/IP stack on a frame link (`relay-guest-api` GUEST-3 to GUEST-7).
+-//!
+-//! A [`Link`] reads the link's Ethernet frames from the first moment, and
+-//! drops them until the claim. At the claim ([`Link::claim`]) it takes the
+-//! build link's addresses and serves, on the frame link alone:
+-//!
+-//! - ARP for the relay's address, and for no other (GUEST-3), with a
+-//!   gratuitous ARP reply, broadcast, every 500 ms for the first 60 s
+-//!   (GUEST-5);
+-//! - TCP to any address and any port (GUEST-6), on smoltcp, each connection
+-//!   handed, once established, to the service its destination port selects:
+-//!   443 TLS interception, 8300 the control plane, 53 DNS over TCP, every
+-//!   other port the HTTP proxy;
+-//! - UDP on port 53 of the relay's address, and the lease on port 67
+-//!   (GUEST-7), as [`Datagrams`];
+-//! - ICMP as smoltcp answers it by default (echo).
+-//!
+-//! Every other frame is dropped. The build environment's MAC address is the
+-//! source of the first frame read, and until then frames go to the
+-//! broadcast address (GUEST-4). The relay's MAC is [`MAC`], its IP MTU
+-//! [`MTU`], IPv4 only.
+-//!
+-//! The stack's resources are bounded: at most [`CONNECTIONS`] TCP
+-//! connections, each with [`BUFFER`] bytes each way; a SYN past the bound is
+-//! answered with a RST. A frame the link cannot take for the moment is the
+-//! link's to drop ([`Frames::send`]); any other failure of the link ends the
+-//! future [`Link::new`] returns, with its error.
+-
+-use std::collections::VecDeque;
+-use std::io;
+-use std::net::{Ipv4Addr, SocketAddr, SocketAddrV4};
+-use std::pin::Pin;
+-use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
+-use std::task::{Context, Poll};
+-use std::time::Duration;
+-
+-use smoltcp::iface::{Config, Interface, SocketHandle, SocketSet};
+-use smoltcp::phy::{self, ChecksumCapabilities, Device, DeviceCapabilities, Medium};
+-use smoltcp::socket::tcp;
+-use smoltcp::wire::{
+-    HardwareAddress, IpAddress, IpCidr, IpEndpoint, IpProtocol, Ipv4Packet, Ipv4Repr, TcpPacket,
+-    UdpPacket, UdpRepr,
+-};
+-use tokio::io::{AsyncRead, AsyncWrite, ReadBuf};
+-use tokio::sync::{Notify, mpsc};
+-use tokio::time::Instant;
+-
+-use crate::claim::BuildLink;
+-use crate::io::{BoxFuture, BoxStream, Datagrams, Frames, Listener};
+-use crate::log::{Level, Log};
+-
+-/// The relay's MAC address on a frame link, the Go relay's.
+-pub const MAC: [u8; 6] = [0x02, 0xbd, 0x00, 0x00, 0x00, 0x01];
+-/// The broadcast address.
+-const BROADCAST: [u8; 6] = [0xff; 6];
+-/// The IP MTU.
+-pub const MTU: usize = 1500;
+-/// The most TCP connections the stack holds at once, closing ones among
+-/// them.
+-pub const CONNECTIONS: usize = 256;
+-/// Each TCP connection's buffer, each way.
+-pub const BUFFER: usize = 64 * 1024;
+-/// How often the relay announces its address after the claim (GUEST-5).
+-pub const ANNOUNCE_EVERY: Duration = Duration::from_millis(500);
+-/// For how long after the claim the relay announces its address.
+-pub const ANNOUNCE_FOR: Duration = Duration::from_mins(1);
+-/// How long a connection the relay has closed may wait for its peer's
+-/// acknowledgements before it is dropped.
+-const LINGER: Duration = Duration::from_mins(1);
+-/// The frames read and not yet processed, and the datagrams and
+-/// connections not yet taken by their server, past which more are dropped.
+-const INBOX: usize = 1024;
+-const QUEUE: usize = 64;
+-
+-const ETHERNET_HEADER: usize = 14;
+-const ARP: u16 = 0x0806;
+-const IPV4: u16 = 0x0800;
+-
+-/// The DNS port, and the lease's.
+-const DNS: u16 = 53;
+-const LEASE: u16 = 67;
+-/// TLS interception's port.
+-const INTERCEPT: u16 = 443;
+-
+-/// The service a TCP connection is handed to, by its destination port
+-/// alone (GUEST-6).
+-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+-pub enum Service {
+-    /// Every port but the three below: the HTTP proxy.
+-    Proxy,
+-    /// Port 443.
+-    Intercept,
+-    /// Port 8300.
+-    Control,
+-    /// Port 53, DNS over TCP.
+-    Dns,
+-}
+-
+-impl Service {
+-    /// The service of destination port `port`.
+-    #[must_use]
+-    pub fn of(port: u16) -> Self {
+-        match port {
+-            INTERCEPT => Self::Intercept,
+-            crate::control::PORT => Self::Control,
+-            DNS => Self::Dns,
+-            _ => Self::Proxy,
+-        }
+-    }
+-
+-    fn index(self) -> usize {
+-        match self {
+-            Self::Proxy => 0,
+-            Self::Intercept => 1,
+-            Self::Control => 2,
+-            Self::Dns => 3,
+-        }
+-    }
+-}
+-
+-/// What a claimed link serves, for the platform's servers to run.
+-pub struct Ports {
+-    /// The connections of every port but 443, 8300 and 53.
+-    pub proxy: Box<dyn Listener>,
+-    /// Port 443's.
+-    pub intercept: Box<dyn Listener>,
+-    /// Port 8300's.
+-    pub control: Box<dyn Listener>,
+-    /// Port 53's, over TCP.
+-    pub dns_tcp: Box<dyn Listener>,
+-    /// UDP port 53 of the relay's address.
+-    pub dns: Arc<dyn Datagrams>,
+-    /// UDP port 67, the lease.
+-    pub lease: Arc<dyn Datagrams>,
+-}
+-
+-/// The device smoltcp reads IP packets from and writes them to: queues the
+-/// link fills and empties.
+-#[derive(Default)]
+-struct Queues {
+-    rx: VecDeque<Vec<u8>>,
+-    tx: Vec<Vec<u8>>,
+-}
+-
+-struct Rx(Vec<u8>);
+-
+-impl phy::RxToken for Rx {
+-    fn consume<R, F: FnOnce(&[u8]) -> R>(self, f: F) -> R {
+-        f(&self.0)
+-    }
+-}
+-
+-struct Tx<'a>(&'a mut Vec<Vec<u8>>);
+-
+-impl phy::TxToken for Tx<'_> {
+-    fn consume<R, F: FnOnce(&mut [u8]) -> R>(self, len: usize, f: F) -> R {
+-        let mut packet = vec![0; len];
+-        let r = f(&mut packet);
+-        self.0.push(packet);
+-        r
+-    }
+-}
+-
+-impl Device for Queues {
+-    type RxToken<'a> = Rx;
+-    type TxToken<'a> = Tx<'a>;
+-
+-    fn receive(
+-        &mut self,
+-        _: smoltcp::time::Instant,
+-    ) -> Option<(Self::RxToken<'_>, Self::TxToken<'_>)> {
+-        let packet = self.rx.pop_front()?;
+-        Some((Rx(packet), Tx(&mut self.tx)))
+-    }
+-
+-    fn transmit(&mut self, _: smoltcp::time::Instant) -> Option<Self::TxToken<'_>> {
+-        Some(Tx(&mut self.tx))
+-    }
+-
+-    fn capabilities(&self) -> DeviceCapabilities {
+-        let mut caps = DeviceCapabilities::default();
+-        caps.medium = Medium::Ip;
+-        caps.max_transmission_unit = MTU;
+-        caps
+-    }
+-}
+-
+-/// One TCP connection the stack holds.
+-struct Conn {
+-    handle: SocketHandle,
+-    service: Service,
+-    /// Whether it has been handed to its service.
+-    handed: bool,
+-    /// Whether a [`Stream`] holds it: it is not removed while one does.
+-    held: bool,
+-    /// When its stream let it go.
+-    released: Option<Instant>,
+-}
+-
+-/// The link once claimed.
+-struct Up {
+-    link: BuildLink,
+-    iface: Interface,
+-    device: Queues,
+-    sockets: SocketSet<'static>,
+-    conns: Vec<Conn>,
+-    accept: [mpsc::Sender<BoxStream>; 4],
+-    dns: mpsc::Sender<(Vec<u8>, SocketAddr)>,
+-    lease: mpsc::Sender<(Vec<u8>, SocketAddr)>,
+-    announce_at: Instant,
+-    announce_until: Instant,
+-}
+-
+-struct State {
+-    /// Frames read and not yet processed.
+-    inbox: VecDeque<Vec<u8>>,
+-    /// Frames to send.
+-    outbox: Vec<Vec<u8>>,
+-    /// The build environment's MAC address, once a frame is read.
+-    peer: Option<[u8; 6]>,
+-    up: Option<Up>,
+-    /// Why the link failed, from the reader.
+-    failed: Option<io::Error>,
+-}
+-
+-struct Shared {
+-    state: Mutex<State>,
+-    /// Wakes the stack: a frame read, a stream read or written, a datagram
+-    /// to send.
+-    wake: Notify,
+-    /// The stack's clock's zero.
+-    epoch: Instant,
+-    log: Arc<dyn Log>,
+-}
+-
+-impl Shared {
+-    fn lock(&self) -> MutexGuard<'_, State> {
+-        self.state.lock().unwrap_or_else(PoisonError::into_inner)
+-    }
+-
+-    fn now(&self, at: Instant) -> smoltcp::time::Instant {
+-        let micros = at.duration_since(self.epoch).as_micros();
+-        smoltcp::time::Instant::from_micros(i64::try_from(micros).unwrap_or(i64::MAX))
+-    }
+-}
+-
+-/// A frame link and the relay's stack on it.
+-pub struct Link {
+-    shared: Arc<Shared>,
+-}
+-
+-impl Link {
+-    /// The stack on `frames`, and the future that runs it: it reads the
+-    /// link and drops what it reads until [`Link::claim`], and ends only
+-    /// when the link fails, with that error. It must run on a runtime with
+-    /// time, where it spawns the link's reader.
+-    pub fn new(
+-        frames: Arc<dyn Frames>,
+-        log: Arc<dyn Log>,
+-    ) -> (Self, BoxFuture<'static, io::Error>) {
+-        let shared = Arc::new(Shared {
+-            state: Mutex::new(State {
+-                inbox: VecDeque::new(),
+-                outbox: Vec::new(),
+-                peer: None,
+-                up: None,
+-                failed: None,
+-            }),
+-            wake: Notify::new(),
+-            epoch: Instant::now(),
+-            log,
+-        });
+-        let running = Box::pin(run(Arc::clone(&shared), frames));
+-        (Self { shared }, running)
+-    }
+-
+-    /// Takes the build link `link` (CLAIM-39), the stack's random seed read
+-    /// from the system's random source, and returns what it serves.
+-    ///
+-    /// # Errors
+-    ///
+-    /// Why it cannot: the link already claimed, or no randomness.
+-    pub fn claim(&self, link: BuildLink) -> Result<Ports, String> {
+-        let mut seed = [0; 8];
+-        graviola::random::fill(&mut seed).map_err(|e| format!("reading randomness: {e:?}"))?;
+-        self.claim_seeded(link, u64::from_le_bytes(seed))
+-    }
+-
+-    fn claim_seeded(&self, link: BuildLink, seed: u64) -> Result<Ports, String> {
+-        let mut state = self.shared.lock();
+-        if state.up.is_some() {
+-            return Err("the frame link is already claimed".to_owned());
+-        }
+-        let now = Instant::now();
+-        let mut device = Queues::default();
+-        let mut config = Config::new(HardwareAddress::Ip);
+-        config.random_seed = seed;
+-        let mut iface = Interface::new(config, &mut device, self.shared.now(now));
+-        iface.update_ip_addrs(|addrs| {
+-            let _ = addrs.push(IpCidr::new(IpAddress::Ipv4(link.relay), link.len));
+-        });
+-        // Any destination address is the stack's own (GUEST-6): a default
+-        // route through the relay's address, with AnyIP.
+-        iface
+-            .routes_mut()
+-            .add_default_ipv4_route(link.relay)
+-            .map_err(|e| format!("the frame link's route: {e:?}"))?;
+-        iface.set_any_ip(true);
+-        let channel = || mpsc::channel::<BoxStream>(QUEUE);
+-        let (proxy, intercept, control, dns_tcp) = (channel(), channel(), channel(), channel());
+-        let (dns, dns_rx) = mpsc::channel(QUEUE);
+-        let (lease, lease_rx) = mpsc::channel(QUEUE);
+-        state.up = Some(Up {
+-            link,
+-            iface,
+-            device,
+-            sockets: SocketSet::new(Vec::new()),
+-            conns: Vec::new(),
+-            accept: [proxy.0, intercept.0, control.0, dns_tcp.0],
+-            dns,
+-            lease,
+-            announce_at: now,
+-            announce_until: now + ANNOUNCE_FOR,
+-        });
+-        drop(state);
+-        self.shared.wake.notify_one();
+-        let udp = |port, rx| -> Arc<dyn Datagrams> {
+-            Arc::new(Udp {
+-                shared: Arc::clone(&self.shared),
+-                port,
+-                rx: tokio::sync::Mutex::new(rx),
+-            })
+-        };
+-        Ok(Ports {
+-            proxy: Box::new(Accepting(tokio::sync::Mutex::new(proxy.1))),
+-            intercept: Box::new(Accepting(tokio::sync::Mutex::new(intercept.1))),
+-            control: Box::new(Accepting(tokio::sync::Mutex::new(control.1))),
+-            dns_tcp: Box::new(Accepting(tokio::sync::Mutex::new(dns_tcp.1))),
+-            dns: udp(DNS, dns_rx),
+-            lease: udp(LEASE, lease_rx),
+-        })
+-    }
+-}
+-
+-/// Reads the link into the inbox until it fails, then reports why.
+-async fn read(shared: Arc<Shared>, frames: Arc<dyn Frames>) {
+-    loop {
+-        let read = frames.recv().await;
+-        let mut state = shared.lock();
+-        match read {
+-            Ok(frame) => {
+-                if state.inbox.len() < INBOX {
+-                    state.inbox.push_back(frame);
+-                }
+-            }
+-            Err(e) => {
+-                state.failed = Some(e);
+-                drop(state);
+-                shared.wake.notify_one();
+-                return;
+-            }
+-        }
+-        drop(state);
+-        shared.wake.notify_one();
+-    }
+-}
+-
+-/// Runs the stack until the link fails.
+-async fn run(shared: Arc<Shared>, frames: Arc<dyn Frames>) -> io::Error {
+-    tokio::spawn(read(Arc::clone(&shared), Arc::clone(&frames)));
+-    loop {
+-        let now = Instant::now();
+-        let mut unwanted = Vec::new();
+-        let (out, delay) = {
+-            let mut state = shared.lock();
+-            if let Some(e) = state.failed.take() {
+-                return e;
+-            }
+-            step(&shared, &mut state, now, &mut unwanted)
+-        };
+-        // Dropped with the lock released, since a stream's drop takes it.
+-        drop(unwanted);
+-        for frame in out {
+-            if let Err(e) = frames.send(&frame).await {
+-                return e;
+-            }
+-        }
+-        match delay {
+-            Some(delay) => {
+-                let _ = tokio::time::timeout(delay, shared.wake.notified()).await;
+-            }
+-            None => shared.wake.notified().await,
+-        }
+-    }
+-}
+-
+-/// One turn of the stack at `now`: what it read is processed, the stack
+-/// polled, new connections handed out and closed ones removed. The frames
+-/// to send, and how long until the next turn is due.
+-fn step(
+-    shared: &Arc<Shared>,
+-    state: &mut State,
+-    now: Instant,
+-    unwanted: &mut Vec<BoxStream>,
+-) -> (Vec<Vec<u8>>, Option<Duration>) {
+-    let at = shared.now(now);
+-    // Before what is read, which may add a listening socket to be used.
+-    if let Some(up) = state.up.as_mut() {
+-        sweep(up, now);
+-    }
+-    let inbox: Vec<Vec<u8>> = state.inbox.drain(..).collect();
+-    for frame in inbox {
+-        receive(shared, state, &frame);
+-    }
+-    let peer = state.peer.unwrap_or(BROADCAST);
+-    let mut delay = None;
+-    if let Some(up) = state.up.as_mut() {
+-        up.iface.poll(at, &mut up.device, &mut up.sockets);
+-        hand_out(up, shared, unwanted);
+-        up.iface.poll(at, &mut up.device, &mut up.sockets);
+-        for packet in up.device.tx.drain(..) {
+-            state.outbox.push(ethernet(peer, IPV4, &packet));
+-        }
+-        if now < up.announce_until {
+-            if now >= up.announce_at {
+-                state.outbox.push(announcement(up.link.relay));
+-                up.announce_at += ANNOUNCE_EVERY;
+-            }
+-            delay = Some(up.announce_at.saturating_duration_since(now));
+-        }
+-        // The next connection to stop lingering.
+-        if let Some(released) = up.conns.iter().filter_map(|c| c.released).min() {
+-            let linger = (released + LINGER).saturating_duration_since(now);
+-            delay = Some(delay.map_or(linger, |d: Duration| d.min(linger)));
+-        }
+-        if let Some(poll) = up.iface.poll_delay(at, &up.sockets) {
+-            let poll = Duration::from_micros(poll.total_micros());
+-            delay = Some(delay.map_or(poll, |d: Duration| d.min(poll)));
+-        }
+-    }
+-    (std::mem::take(&mut state.outbox), delay)
+-}
+-
+-/// Processes one frame read from the link.
+-fn receive(shared: &Shared, state: &mut State, frame: &[u8]) {
+-    if frame.len() < ETHERNET_HEADER {
+-        return;
+-    }
+-    let (dst, src) = (&frame[..6], &frame[6..12]);
+-    if state.peer.is_none() {
+-        let mut mac = [0; 6];
+-        mac.copy_from_slice(src);
+-        state.peer = Some(mac);
+-        shared.log.event(
+-            Level::Info,
+-            &format!("build environment MAC {}", mac_text(mac)),
+-        );
+-    }
+-    let Some(up) = state.up.as_mut() else {
+-        // Before the claim, nothing is answered.
+-        return;
+-    };
+-    if dst != MAC && dst != BROADCAST {
+-        return;
+-    }
+-    let payload = &frame[ETHERNET_HEADER..];
+-    match u16::from_be_bytes([frame[12], frame[13]]) {
+-        ARP => {
+-            if let Some(reply) = arp_reply(payload, up.link.relay) {
+-                state.outbox.push(reply);
+-            }
+-        }
+-        IPV4 => ipv4(up, payload),
+-        _ => {}
+-    }
+-}
+-
+-/// The reply to an ARP request for `relay` (GUEST-3), or none.
+-fn arp_reply(arp: &[u8], relay: Ipv4Addr) -> Option<Vec<u8>> {
+-    let arp = arp.get(..28)?;
+-    // Ethernet and IPv4, their lengths, a request, for the relay.
+-    if arp[..8] != [0, 1, 8, 0, 6, 4, 0, 1] || arp[24..28] != relay.octets() {
+-        return None;
+-    }
+-    let (sha, spa) = (&arp[8..14], &arp[14..18]);
+-    let mut to = [0; 6];
+-    to.copy_from_slice(sha);
+-    let mut reply = vec![0, 1, 8, 0, 6, 4, 0, 2];
+-    reply.extend_from_slice(&MAC);
+-    reply.extend_from_slice(&relay.octets());
+-    reply.extend_from_slice(sha);
+-    reply.extend_from_slice(spa);
+-    Some(ethernet(to, ARP, &reply))
+-}
+-
+-/// A gratuitous ARP reply for `relay`, broadcast (GUEST-5).
+-fn announcement(relay: Ipv4Addr) -> Vec<u8> {
+-    let mut arp = vec![0, 1, 8, 0, 6, 4, 0, 2];
+-    arp.extend_from_slice(&MAC);
+-    arp.extend_from_slice(&relay.octets());
+-    arp.extend_from_slice(&BROADCAST);
+-    arp.extend_from_slice(&relay.octets());
+-    ethernet(BROADCAST, ARP, &arp)
+-}
+-
+-/// An Ethernet frame from the relay to `to`.
+-fn ethernet(to: [u8; 6], ethertype: u16, payload: &[u8]) -> Vec<u8> {
+-    let mut frame = Vec::with_capacity(ETHERNET_HEADER + payload.len());
+-    frame.extend_from_slice(&to);
+-    frame.extend_from_slice(&MAC);
+-    frame.extend_from_slice(&ethertype.to_be_bytes());
+-    frame.extend_from_slice(payload);
+-    frame
+-}
+-
+-fn mac_text(mac: [u8; 6]) -> String {
+-    mac.iter()
+-        .map(|b| format!("{b:02x}"))
+-        .collect::<Vec<_>>()
+-        .join(":")
+-}
+-
+-/// Processes one IPv4 packet: UDP to port 67, or to port 53 of the relay's
+-/// address, to its server; TCP and ICMP to the stack; anything else
+-/// dropped (GUEST-7).
+-fn ipv4(up: &mut Up, packet: &[u8]) {
+-    let caps = ChecksumCapabilities::default();
+-    let Ok(ip) = Ipv4Packet::new_checked(packet) else {
+-        return;
+-    };
+-    let Ok(repr) = Ipv4Repr::parse(&ip, &caps) else {
+-        return;
+-    };
+-    let Some(payload) = ip.payload().get(..repr.payload_len) else {
+-        return;
+-    };
+-    match repr.next_header {
+-        IpProtocol::Udp => udp(up, &repr, payload),
+-        IpProtocol::Tcp => {
+-            tcp_arrival(up, &repr, payload);
+-            up.device.rx.push_back(packet.to_vec());
+-        }
+-        IpProtocol::Icmp => up.device.rx.push_back(packet.to_vec()),
+-        _ => {}
+-    }
+-}
+-
+-fn udp(up: &Up, ip: &Ipv4Repr, payload: &[u8]) {
+-    let caps = ChecksumCapabilities::default();
+-    let Ok(packet) = UdpPacket::new_checked(payload) else {
+-        return;
+-    };
+-    let (src, dst) = (IpAddress::Ipv4(ip.src_addr), IpAddress::Ipv4(ip.dst_addr));
+-    let Ok(repr) = UdpRepr::parse(&packet, &src, &dst, &caps) else {
+-        return;
+-    };
+-    let from = SocketAddr::V4(SocketAddrV4::new(ip.src_addr, repr.src_port));
+-    let queue = match repr.dst_port {
+-        LEASE => &up.lease,
+-        DNS if ip.dst_addr == up.link.relay => &up.dns,
+-        _ => return,
+-    };
+-    let _ = queue.try_send((packet.payload().to_vec(), from));
+-}
+-
+-/// Before a TCP segment reaches the stack: a SYN that no connection holds
+-/// gets a socket listening on its port, if the bound allows (otherwise the
+-/// stack answers it with a RST), and one whose 4-tuple a closed connection
+-/// still holds replaces it.
+-fn tcp_arrival(up: &mut Up, ip: &Ipv4Repr, payload: &[u8]) {
+-    let Ok(segment) = TcpPacket::new_checked(payload) else {
+-        return;
+-    };
+-    if !segment.syn() || segment.ack() || segment.rst() {
+-        return;
+-    }
+-    let local = IpEndpoint::new(IpAddress::Ipv4(ip.dst_addr), segment.dst_port());
+-    let remote = IpEndpoint::new(IpAddress::Ipv4(ip.src_addr), segment.src_port());
+-    let mut held = None;
+-    for (i, conn) in up.conns.iter().enumerate() {
+-        let socket = up.sockets.get::<tcp::Socket>(conn.handle);
+-        if socket.local_endpoint() == Some(local) && socket.remote_endpoint() == Some(remote) {
+-            held = Some((i, socket.state()));
+-        }
+-    }
+-    match held {
+-        Some((i, tcp::State::TimeWait | tcp::State::Closed)) if !up.conns[i].held => {
+-            let conn = up.conns.swap_remove(i);
+-            up.sockets.remove(conn.handle);
+-        }
+-        Some(_) => return,
+-        None => {}
+-    }
+-    if up.conns.len() >= CONNECTIONS {
+-        return;
+-    }
+-    let mut socket = tcp::Socket::new(
+-        tcp::SocketBuffer::new(vec![0; BUFFER]),
+-        tcp::SocketBuffer::new(vec![0; BUFFER]),
+-    );
+-    if socket.listen(segment.dst_port()).is_err() {
+-        return;
+-    }
+-    socket.set_nagle_enabled(false);
+-    let handle = up.sockets.add(socket);
+-    up.conns.push(Conn {
+-        handle,
+-        service: Service::of(segment.dst_port()),
+-        handed: false,
+-        held: false,
+-        released: None,
+-    });
+-}
+-
+-/// Hands each newly established connection to its service, or resets it
+-/// when the service cannot take it; a stream its service is gone for goes
+-/// to `unwanted`, to be dropped once the lock is released.
+-fn hand_out(up: &mut Up, shared: &Arc<Shared>, unwanted: &mut Vec<BoxStream>) {
+-    for conn in &mut up.conns {
+-        if conn.handed {
+-            continue;
+-        }
+-        let socket = up.sockets.get_mut::<tcp::Socket>(conn.handle);
+-        if !matches!(
+-            socket.state(),
+-            tcp::State::Established | tcp::State::CloseWait
+-        ) {
+-            continue;
+-        }
+-        conn.handed = true;
+-        let accept = &up.accept[conn.service.index()];
+-        // The stack alone sends on these, so a free slot stays free.
+-        if accept.capacity() == 0 || accept.is_closed() {
+-            socket.abort();
+-            continue;
+-        }
+-        conn.held = true;
+-        let stream = Stream {
+-            shared: Arc::clone(shared),
+-            handle: conn.handle,
+-        };
+-        if let Err(e) = accept.try_send(Box::new(stream)) {
+-            conn.held = false;
+-            socket.abort();
+-            unwanted.push(e.into_inner());
+-        }
+-    }
+-}
+-
+-/// Removes the connections no stream holds that are done: closed, in
+-/// TIME-WAIT or never used, or waiting for the peer's FIN [`LINGER`] after
+-/// the relay let them go. A peer that still sends after the relay's FIN is
+-/// not reset before then, so that it reads what the relay sent.
+-fn sweep(up: &mut Up, now: Instant) {
+-    let sockets = &mut up.sockets;
+-    up.conns.retain(|conn| {
+-        if conn.held {
+-            return true;
+-        }
+-        let lingered = conn.released.is_some_and(|at| now >= at + LINGER);
+-        let done = match sockets.get::<tcp::Socket>(conn.handle).state() {
+-            tcp::State::Closed | tcp::State::TimeWait | tcp::State::Listen => true,
+-            _ => lingered,
+-        };
+-        if done {
+-            sockets.remove(conn.handle);
+-        }
+-        !done
+-    });
+-}
+-
+-/// One TCP connection on the frame link, as a byte stream.
+-struct Stream {
+-    shared: Arc<Shared>,
+-    handle: SocketHandle,
+-}
+-
+-impl Stream {
+-    /// Runs `f` on the connection's socket, or answers `NotConnected` when
+-    /// the link holds it no more.
+-    fn with<T>(&self, f: impl FnOnce(&mut tcp::Socket<'static>) -> io::Result<T>) -> io::Result<T> {
+-        let mut state = self.shared.lock();
+-        let held = state
+-            .up
+-            .as_mut()
+-            .filter(|up| up.conns.iter().any(|c| c.handle == self.handle && c.held));
+-        match held {
+-            Some(up) => f(up.sockets.get_mut::<tcp::Socket>(self.handle)),
+-            None => Err(io::ErrorKind::NotConnected.into()),
+-        }
+-    }
+-}
+-
+-impl AsyncRead for Stream {
+-    fn poll_read(
+-        self: Pin<&mut Self>,
+-        cx: &mut Context<'_>,
+-        buf: &mut ReadBuf<'_>,
+-    ) -> Poll<io::Result<()>> {
+-        let read = self.with(|socket| {
+-            if socket.can_recv() {
+-                let n = socket
+-                    .recv_slice(buf.initialize_unfilled())
+-                    .map_err(|e| io::Error::other(format!("{e:?}")))?;
+-                buf.advance(n);
+-                Ok(Some(true))
+-            } else if !socket.may_recv() {
+-                // The peer's FIN, or a closed connection: the end.
+-                Ok(Some(false))
+-            } else {
+-                socket.register_recv_waker(cx.waker());
+-                Ok(None)
+-            }
+-        });
+-        match read {
+-            Ok(Some(true)) => {
+-                // The window opened.
+-                self.shared.wake.notify_one();
+-                Poll::Ready(Ok(()))
+-            }
+-            Ok(Some(false)) => Poll::Ready(Ok(())),
+-            Ok(None) => Poll::Pending,
+-            Err(e) => Poll::Ready(Err(e)),
+-        }
+-    }
+-}
+-
+-impl AsyncWrite for Stream {
+-    fn poll_write(
+-        self: Pin<&mut Self>,
+-        cx: &mut Context<'_>,
+-        bytes: &[u8],
+-    ) -> Poll<io::Result<usize>> {
+-        let wrote = self.with(|socket| {
+-            if socket.can_send() {
+-                socket
+-                    .send_slice(bytes)
+-                    .map(Some)
+-                    .map_err(|e| io::Error::other(format!("{e:?}")))
+-            } else if !socket.may_send() {
+-                Err(io::ErrorKind::BrokenPipe.into())
+-            } else {
+-                socket.register_send_waker(cx.waker());
+-                Ok(None)
+-            }
+-        });
+-        match wrote {
+-            Ok(Some(n)) => {
+-                self.shared.wake.notify_one();
+-                Poll::Ready(Ok(n))
+-            }
+-            Ok(None) => Poll::Pending,
+-            Err(e) => Poll::Ready(Err(e)),
+-        }
+-    }
+-
+-    fn poll_flush(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<io::Result<()>> {
+-        Poll::Ready(Ok(()))
+-    }
+-
+-    fn poll_shutdown(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<io::Result<()>> {
+-        let closed = self.with(|socket| {
+-            socket.close();
+-            Ok(())
+-        });
+-        self.shared.wake.notify_one();
+-        Poll::Ready(closed.or(Ok(())))
+-    }
+-}
+-
+-impl Drop for Stream {
+-    fn drop(&mut self) {
+-        let mut state = self.shared.lock();
+-        if let Some(up) = state.up.as_mut()
+-            && let Some(conn) = up
+-                .conns
+-                .iter_mut()
+-                .find(|c| c.handle == self.handle && c.held)
+-        {
+-            conn.held = false;
+-            conn.released = Some(Instant::now());
+-            let socket = up.sockets.get_mut::<tcp::Socket>(self.handle);
+-            socket.set_timeout(Some(smoltcp::time::Duration::from_millis(
+-                u64::try_from(LINGER.as_millis()).unwrap_or(u64::MAX),
+-            )));
+-            socket.close();
+-        }
+-        drop(state);
+-        self.shared.wake.notify_one();
+-    }
+-}
+-
+-/// A service's connections.
+-struct Accepting(tokio::sync::Mutex<mpsc::Receiver<BoxStream>>);
+-
+-impl Listener for Accepting {
+-    fn accept(&self) -> BoxFuture<'_, io::Result<BoxStream>> {
+-        Box::pin(async move {
+-            self.0
+-                .lock()
+-                .await
+-                .recv()
+-                .await
+-                .ok_or_else(|| io::Error::other("the frame link stopped"))
+-        })
+-    }
+-}
+-
+-/// A UDP port of the relay's address on the frame link.
+-struct Udp {
+-    shared: Arc<Shared>,
+-    port: u16,
+-    rx: tokio::sync::Mutex<mpsc::Receiver<(Vec<u8>, SocketAddr)>>,
+-}
+-
+-impl Datagrams for Udp {
+-    fn recv(&self) -> BoxFuture<'_, io::Result<(Vec<u8>, SocketAddr)>> {
+-        Box::pin(async move {
+-            self.rx
+-                .lock()
+-                .await
+-                .recv()
+-                .await
+-                .ok_or_else(|| io::Error::other("the frame link stopped"))
+-        })
+-    }
+-
+-    fn send<'a>(&'a self, bytes: &'a [u8], to: SocketAddr) -> BoxFuture<'a, io::Result<()>> {
+-        Box::pin(async move {
+-            let SocketAddr::V4(to) = to else {
+-                return Err(io::Error::new(
+-                    io::ErrorKind::InvalidInput,
+-                    "the frame link is IPv4 only",
+-                ));
+-            };
+-            let mut state = self.shared.lock();
+-            let relay = state
+-                .up
+-                .as_ref()
+-                .map(|up| up.link.relay)
+-                .ok_or_else(|| io::Error::other("the frame link is not claimed"))?;
+-            // To the build environment's MAC address, a broadcast IP
+-            // address's datagram (the lease's replies) too (GUEST-4).
+-            let mac = state.peer.unwrap_or(BROADCAST);
+-            let frame = datagram(mac, (relay, self.port), to, bytes)?;
+-            state.outbox.push(frame);
+-            drop(state);
+-            self.shared.wake.notify_one();
+-            Ok(())
+-        })
+-    }
+-}
+-
+-/// An Ethernet frame to `mac` holding a UDP datagram from `from` to `to`.
+-fn datagram(
+-    mac: [u8; 6],
+-    from: (Ipv4Addr, u16),
+-    to: SocketAddrV4,
+-    payload: &[u8],
+-) -> io::Result<Vec<u8>> {
+-    let caps = ChecksumCapabilities::default();
+-    let udp_len = 8 + payload.len();
+-    let ip = Ipv4Repr {
+-        src_addr: from.0,
+-        dst_addr: *to.ip(),
+-        next_header: IpProtocol::Udp,
+-        payload_len: udp_len,
+-        hop_limit: 64,
+-    };
+-    if ip.buffer_len() + udp_len > MTU {
+-        return Err(io::Error::new(
+-            io::ErrorKind::InvalidInput,
+-            "a datagram larger than the frame link's MTU",
+-        ));
+-    }
+-    let mut packet = vec![0; ip.buffer_len() + udp_len];
+-    let mut v4 = Ipv4Packet::new_unchecked(&mut packet[..]);
+-    ip.emit(&mut v4, &caps);
+-    let mut udp = UdpPacket::new_unchecked(v4.payload_mut());
+-    UdpRepr {
+-        src_port: from.1,
+-        dst_port: to.port(),
+-    }
+-    .emit(
+-        &mut udp,
+-        &IpAddress::Ipv4(from.0),
+-        &IpAddress::Ipv4(*to.ip()),
+-        payload.len(),
+-        |buf| buf.copy_from_slice(payload),
+-        &caps,
+-    );
+-    Ok(ethernet(mac, IPV4, &packet))
+-}
+-
+-#[cfg(test)]
+-mod tests;
+diff --git a/crates/relay-core/src/frames/tests.rs b/crates/relay-core/src/frames/tests.rs
+deleted file mode 100644
+index acc3ad5..0000000
+--- a/crates/relay-core/src/frames/tests.rs
++++ /dev/null
+@@ -1,567 +0,0 @@
+-use std::io;
+-use std::net::{Ipv4Addr, SocketAddr};
+-use std::sync::{Arc, Mutex};
+-use std::time::Duration;
+-
+-use smoltcp::phy::ChecksumCapabilities;
+-use smoltcp::wire::{
+-    IpAddress, IpProtocol, Ipv4Packet, Ipv4Repr, TcpControl, TcpPacket, TcpRepr, TcpSeqNumber,
+-    UdpPacket, UdpRepr,
+-};
+-use tokio::io::{AsyncReadExt as _, AsyncWriteExt as _};
+-use tokio::sync::mpsc;
+-
+-use super::{BROADCAST, CONNECTIONS, Link, MAC, Ports, Service};
+-use crate::claim::BuildLink;
+-use crate::io::{BoxFuture, Frames};
+-use crate::log::{Level, Log};
+-
+-const RELAY: Ipv4Addr = Ipv4Addr::new(10, 100, 0, 1);
+-const GUEST: Ipv4Addr = Ipv4Addr::new(10, 100, 0, 2);
+-const GUEST_MAC: [u8; 6] = [0x52, 0x54, 0, 0, 0, 2];
+-const FAR: Ipv4Addr = Ipv4Addr::new(93, 184, 216, 34);
+-
+-fn build_link() -> BuildLink {
+-    BuildLink {
+-        network: Ipv4Addr::new(10, 100, 0, 0),
+-        len: 24,
+-        relay: RELAY,
+-        guest: GUEST,
+-    }
+-}
+-
+-/// The relay's end of an in-memory frame link.
+-struct Wire {
+-    from_guest: tokio::sync::Mutex<mpsc::UnboundedReceiver<Vec<u8>>>,
+-    to_guest: mpsc::UnboundedSender<Vec<u8>>,
+-}
+-
+-impl Frames for Wire {
+-    fn recv(&self) -> BoxFuture<'_, io::Result<Vec<u8>>> {
+-        Box::pin(async move {
+-            self.from_guest
+-                .lock()
+-                .await
+-                .recv()
+-                .await
+-                .ok_or_else(|| io::Error::other("the guest is gone"))
+-        })
+-    }
+-
+-    fn send<'a>(&'a self, frame: &'a [u8]) -> BoxFuture<'a, io::Result<()>> {
+-        Box::pin(async move {
+-            let _ = self.to_guest.send(frame.to_vec());
+-            Ok(())
+-        })
+-    }
+-}
+-
+-#[derive(Default)]
+-struct Lines(Mutex<Vec<String>>);
+-
+-impl Log for Lines {
+-    fn event(&self, _: Level, message: &str) {
+-        self.0.lock().unwrap().push(message.to_owned());
+-    }
+-}
+-
+-/// The guest's end: what it sends and what it receives.
+-struct Guest {
+-    tx: Option<mpsc::UnboundedSender<Vec<u8>>>,
+-    rx: mpsc::UnboundedReceiver<Vec<u8>>,
+-}
+-
+-impl Guest {
+-    fn send(&self, frame: Vec<u8>) {
+-        self.tx.as_ref().unwrap().send(frame).unwrap();
+-    }
+-
+-    /// The next frame that is not a gratuitous ARP, within 5 s.
+-    async fn next(&mut self) -> Option<Vec<u8>> {
+-        loop {
+-            let frame = tokio::time::timeout(Duration::from_secs(5), self.rx.recv())
+-                .await
+-                .ok()??;
+-            if !is_announcement(&frame) {
+-                return Some(frame);
+-            }
+-        }
+-    }
+-
+-    /// The next TCP segment, parsed: its source, destination, control,
+-    /// sequence and acknowledgement numbers, and payload.
+-    async fn segment(&mut self) -> Segment {
+-        let frame = self.next().await.expect("a segment");
+-        segment(&frame).expect("a TCP frame")
+-    }
+-}
+-
+-#[derive(Debug)]
+-struct Segment {
+-    src: (Ipv4Addr, u16),
+-    dst: (Ipv4Addr, u16),
+-    control: TcpControl,
+-    seq: i32,
+-    ack: Option<i32>,
+-    payload: Vec<u8>,
+-}
+-
+-fn segment(frame: &[u8]) -> Option<Segment> {
+-    if frame.get(12..14)? != [8, 0] {
+-        return None;
+-    }
+-    let ip = Ipv4Packet::new_checked(&frame[14..]).ok()?;
+-    let repr = Ipv4Repr::parse(&ip, &ChecksumCapabilities::default()).ok()?;
+-    if repr.next_header != IpProtocol::Tcp {
+-        return None;
+-    }
+-    let tcp = TcpPacket::new_checked(ip.payload()).ok()?;
+-    let t = TcpRepr::parse(
+-        &tcp,
+-        &IpAddress::Ipv4(repr.src_addr),
+-        &IpAddress::Ipv4(repr.dst_addr),
+-        &ChecksumCapabilities::default(),
+-    )
+-    .ok()?;
+-    Some(Segment {
+-        src: (repr.src_addr, t.src_port),
+-        dst: (repr.dst_addr, t.dst_port),
+-        control: t.control,
+-        seq: t.seq_number.0,
+-        ack: t.ack_number.map(|a| a.0),
+-        payload: t.payload.to_vec(),
+-    })
+-}
+-
+-fn is_announcement(frame: &[u8]) -> bool {
+-    frame.get(..6) == Some(&BROADCAST[..])
+-        && frame.get(12..14) == Some(&[8, 6][..])
+-        && frame.get(20..22) == Some(&[0, 2][..])
+-}
+-
+-fn ethernet(dst: [u8; 6], ethertype: [u8; 2], payload: &[u8]) -> Vec<u8> {
+-    let mut frame = dst.to_vec();
+-    frame.extend_from_slice(&GUEST_MAC);
+-    frame.extend_from_slice(&ethertype);
+-    frame.extend_from_slice(payload);
+-    frame
+-}
+-
+-fn arp_request(for_: Ipv4Addr) -> Vec<u8> {
+-    let mut arp = vec![0, 1, 8, 0, 6, 4, 0, 1];
+-    arp.extend_from_slice(&GUEST_MAC);
+-    arp.extend_from_slice(&GUEST.octets());
+-    arp.extend_from_slice(&[0; 6]);
+-    arp.extend_from_slice(&for_.octets());
+-    ethernet(BROADCAST, [8, 6], &arp)
+-}
+-
+-fn ip_frame(src: Ipv4Addr, dst: Ipv4Addr, protocol: IpProtocol, body: &[u8]) -> Vec<u8> {
+-    let repr = Ipv4Repr {
+-        src_addr: src,
+-        dst_addr: dst,
+-        next_header: protocol,
+-        payload_len: body.len(),
+-        hop_limit: 64,
+-    };
+-    let mut packet = vec![0; repr.buffer_len() + body.len()];
+-    let mut ip = Ipv4Packet::new_unchecked(&mut packet[..]);
+-    repr.emit(&mut ip, &ChecksumCapabilities::default());
+-    ip.payload_mut().copy_from_slice(body);
+-    ethernet(MAC, [8, 0], &packet)
+-}
+-
+-fn udp_frame(src: (Ipv4Addr, u16), dst: (Ipv4Addr, u16), payload: &[u8]) -> Vec<u8> {
+-    let mut body = vec![0; 8 + payload.len()];
+-    let mut udp = UdpPacket::new_unchecked(&mut body[..]);
+-    UdpRepr {
+-        src_port: src.1,
+-        dst_port: dst.1,
+-    }
+-    .emit(
+-        &mut udp,
+-        &IpAddress::Ipv4(src.0),
+-        &IpAddress::Ipv4(dst.0),
+-        payload.len(),
+-        |b| b.copy_from_slice(payload),
+-        &ChecksumCapabilities::default(),
+-    );
+-    ip_frame(src.0, dst.0, IpProtocol::Udp, &body)
+-}
+-
+-fn tcp_frame(
+-    sport: u16,
+-    dst: (Ipv4Addr, u16),
+-    control: TcpControl,
+-    seq: i32,
+-    ack: Option<i32>,
+-    payload: &[u8],
+-) -> Vec<u8> {
+-    let repr = TcpRepr {
+-        src_port: sport,
+-        dst_port: dst.1,
+-        control,
+-        seq_number: TcpSeqNumber(seq),
+-        ack_number: ack.map(TcpSeqNumber),
+-        window_len: 65_535,
+-        window_scale: None,
+-        max_seg_size: None,
+-        sack_permitted: false,
+-        sack_ranges: [None; 3],
+-        timestamp: None,
+-        payload,
+-    };
+-    let mut body = vec![0; repr.buffer_len()];
+-    let mut tcp = TcpPacket::new_unchecked(&mut body[..]);
+-    repr.emit(
+-        &mut tcp,
+-        &IpAddress::Ipv4(GUEST),
+-        &IpAddress::Ipv4(dst.0),
+-        &ChecksumCapabilities::default(),
+-    );
+-    ip_frame(GUEST, dst.0, IpProtocol::Tcp, &body)
+-}
+-
+-/// A link on an in-memory wire, its stack running, and the guest's end.
+-fn wired() -> (Link, Guest, Arc<Lines>, tokio::task::JoinHandle<io::Error>) {
+-    let (to_relay, from_guest) = mpsc::unbounded_channel();
+-    let (to_guest, rx) = mpsc::unbounded_channel();
+-    let wire = Wire {
+-        from_guest: tokio::sync::Mutex::new(from_guest),
+-        to_guest,
+-    };
+-    let lines = Arc::new(Lines::default());
+-    let (link, running) = Link::new(Arc::new(wire), Arc::clone(&lines) as Arc<dyn Log>);
+-    let running = tokio::spawn(running);
+-    let guest = Guest {
+-        tx: Some(to_relay),
+-        rx,
+-    };
+-    (link, guest, lines, running)
+-}
+-
+-fn claimed() -> (Link, Ports, Guest, Arc<Lines>) {
+-    let (link, guest, lines, _) = wired();
+-    let ports = link.claim_seeded(build_link(), 7).unwrap();
+-    (link, ports, guest, lines)
+-}
+-
+-fn run(test: impl Future<Output = ()>) {
+-    tokio::runtime::Builder::new_current_thread()
+-        .enable_time()
+-        .start_paused(true)
+-        .build()
+-        .unwrap()
+-        .block_on(test);
+-}
+-
+-/// The guest's side of a handshake to `dst` from `sport`: the relay's
+-/// sequence number after its SYN-ACK.
+-async fn connect(guest: &mut Guest, sport: u16, dst: (Ipv4Addr, u16)) -> i32 {
+-    guest.send(tcp_frame(sport, dst, TcpControl::Syn, 1000, None, b""));
+-    let mut synack = guest.segment().await;
+-    // What an earlier connection still sends is passed over.
+-    while synack.dst != (GUEST, sport) {
+-        synack = guest.segment().await;
+-    }
+-    assert_eq!(synack.control, TcpControl::Syn, "{synack:?}");
+-    assert_eq!(synack.src, dst);
+-    assert_eq!(synack.dst, (GUEST, sport));
+-    assert_eq!(synack.ack, Some(1001));
+-    let theirs = synack.seq.wrapping_add(1);
+-    guest.send(tcp_frame(
+-        sport,
+-        dst,
+-        TcpControl::None,
+-        1001,
+-        Some(theirs),
+-        b"",
+-    ));
+-    theirs
+-}
+-
+-#[test]
+-fn arp_is_answered_for_the_relay_s_address_alone() {
+-    run(async {
+-        let (_link, _ports, mut guest, _) = claimed();
+-        guest.send(arp_request(RELAY));
+-        let reply = guest.next().await.unwrap();
+-        assert_eq!(&reply[..6], &GUEST_MAC);
+-        assert_eq!(&reply[6..12], &MAC);
+-        assert_eq!(&reply[12..14], &[8, 6]);
+-        assert_eq!(&reply[20..22], &[0, 2]);
+-        assert_eq!(&reply[22..28], &MAC);
+-        assert_eq!(&reply[28..32], &RELAY.octets());
+-        assert_eq!(&reply[32..38], &GUEST_MAC);
+-        assert_eq!(&reply[38..42], &GUEST.octets());
+-
+-        guest.send(arp_request(Ipv4Addr::new(10, 100, 0, 9)));
+-        guest.send(arp_request(FAR));
+-        assert_eq!(guest.next().await, None);
+-    });
+-}
+-
+-#[test]
+-fn nothing_is_answered_before_the_claim() {
+-    run(async {
+-        let (link, mut guest, _, _) = wired();
+-        guest.send(arp_request(RELAY));
+-        assert_eq!(guest.next().await, None);
+-        // The frame read before the claim is not answered after it.
+-        let _ports = link.claim_seeded(build_link(), 7).unwrap();
+-        assert_eq!(guest.next().await, None);
+-        assert!(link.claim_seeded(build_link(), 7).is_err());
+-    });
+-}
+-
+-#[test]
+-fn the_mac_is_learned_from_the_first_frame_and_broadcast_before() {
+-    run(async {
+-        let (_link, ports, mut guest, lines) = claimed();
+-        let to = SocketAddr::from((GUEST, 4000));
+-        ports.dns.send(b"before", to).await.unwrap();
+-        let before = guest.next().await.unwrap();
+-        assert_eq!(&before[..6], &BROADCAST);
+-        assert!(lines.0.lock().unwrap().is_empty());
+-
+-        guest.send(arp_request(Ipv4Addr::new(10, 100, 0, 9)));
+-        tokio::time::sleep(Duration::from_millis(10)).await;
+-        ports.dns.send(b"after", to).await.unwrap();
+-        let after = guest.next().await.unwrap();
+-        assert_eq!(&after[..6], &GUEST_MAC);
+-        assert_eq!(
+-            *lines.0.lock().unwrap(),
+-            ["build environment MAC 52:54:00:00:00:02"]
+-        );
+-        // From the relay's address, port 53, to the peer.
+-        let ip = Ipv4Packet::new_checked(&after[14..]).unwrap();
+-        assert_eq!((ip.src_addr(), ip.dst_addr()), (RELAY, GUEST));
+-        let udp = UdpPacket::new_checked(ip.payload()).unwrap();
+-        assert_eq!((udp.src_port(), udp.dst_port()), (53, 4000));
+-        assert_eq!(udp.payload(), b"after");
+-    });
+-}
+-
+-#[test]
+-fn the_address_is_announced_every_500_ms_for_60_s() {
+-    run(async {
+-        let (_link, _ports, mut guest, _) = claimed();
+-        let start = tokio::time::Instant::now();
+-        let mut at = Vec::new();
+-        while let Ok(Some(frame)) =
+-            tokio::time::timeout(Duration::from_secs(5), guest.rx.recv()).await
+-        {
+-            assert!(is_announcement(&frame), "{frame:?}");
+-            assert_eq!(&frame[28..32], &RELAY.octets());
+-            assert_eq!(&frame[38..42], &RELAY.octets());
+-            at.push(start.elapsed().as_millis());
+-        }
+-        assert_eq!(at.len(), 120);
+-        for (i, ms) in at.iter().enumerate() {
+-            assert_eq!(*ms, 500 * i as u128);
+-        }
+-    });
+-}
+-
+-#[test]
+-fn tcp_to_any_address_and_port_is_served_by_port() {
+-    run(async {
+-        let (_link, ports, mut guest, _) = claimed();
+-        for (sport, dst, service) in [
+-            (40_000, (FAR, 8080), Service::Proxy),
+-            (40_001, (FAR, 80), Service::Proxy),
+-            (40_002, (Ipv4Addr::new(1, 2, 3, 4), 443), Service::Intercept),
+-            (40_003, (RELAY, 8300), Service::Control),
+-            (40_004, (RELAY, 53), Service::Dns),
+-        ] {
+-            let theirs = connect(&mut guest, sport, dst).await;
+-            let listener = match service {
+-                Service::Proxy => &ports.proxy,
+-                Service::Intercept => &ports.intercept,
+-                Service::Control => &ports.control,
+-                Service::Dns => &ports.dns_tcp,
+-            };
+-            let mut stream = listener.accept().await.unwrap();
+-            guest.send(tcp_frame(
+-                sport,
+-                dst,
+-                TcpControl::Psh,
+-                1001,
+-                Some(theirs),
+-                b"ping",
+-            ));
+-            let mut got = [0; 4];
+-            stream.read_exact(&mut got).await.unwrap();
+-            assert_eq!(&got, b"ping");
+-            stream.write_all(b"pong").await.unwrap();
+-            let mut data = guest.segment().await;
+-            while data.payload.is_empty() {
+-                data = guest.segment().await;
+-            }
+-            assert_eq!(data.src, dst);
+-            assert_eq!(data.payload, b"pong");
+-        }
+-    });
+-}
+-
+-#[test]
+-fn a_4_tuple_is_served_again_right_after_its_close() {
+-    run(async {
+-        let (_link, ports, mut guest, _) = claimed();
+-        let dst = (FAR, 80);
+-        // The guest closes first, then the relay does (its side in
+-        // TIME-WAIT); each time the same 4-tuple connects again at once.
+-        for relay_first in [false, true, false] {
+-            let theirs = connect(&mut guest, 41_000, dst).await;
+-            let mut stream = ports.proxy.accept().await.unwrap();
+-            if relay_first {
+-                drop(stream);
+-                let fin = guest.segment().await;
+-                assert_eq!(fin.control, TcpControl::Fin, "{fin:?}");
+-                let ack = Some(fin.seq.wrapping_add(1));
+-                guest.send(tcp_frame(41_000, dst, TcpControl::Fin, 1001, ack, b""));
+-                let last = guest.segment().await;
+-                assert_eq!((last.control, last.ack), (TcpControl::None, Some(1002)));
+-            } else {
+-                let ack = Some(theirs);
+-                guest.send(tcp_frame(41_000, dst, TcpControl::Fin, 1001, ack, b""));
+-                let mut rest = Vec::new();
+-                stream.read_to_end(&mut rest).await.unwrap();
+-                assert_eq!(rest, b"");
+-                drop(stream);
+-                let mut fin = guest.segment().await;
+-                while fin.control != TcpControl::Fin {
+-                    fin = guest.segment().await;
+-                }
+-                let ack = Some(fin.seq.wrapping_add(1));
+-                guest.send(tcp_frame(41_000, dst, TcpControl::None, 1002, ack, b""));
+-            }
+-            tokio::time::sleep(Duration::from_millis(50)).await;
+-        }
+-    });
+-}
+-
+-#[test]
+-fn only_udp_53_at_the_relay_and_67_are_served_and_other_ethertypes_dropped() {
+-    run(async {
+-        let (_link, ports, mut guest, _) = claimed();
+-        guest.send(udp_frame((GUEST, 5000), (FAR, 53), b"far"));
+-        guest.send(udp_frame((GUEST, 5000), (RELAY, 54), b"port"));
+-        guest.send(udp_frame((GUEST, 5000), (RELAY, 53), b"dns"));
+-        guest.send(udp_frame(
+-            (Ipv4Addr::UNSPECIFIED, 68),
+-            (Ipv4Addr::BROADCAST, 67),
+-            b"lease",
+-        ));
+-        // IPv6, and an EtherType of no protocol: nothing.
+-        guest.send(ethernet(MAC, [0x86, 0xdd], &[0x60; 40]));
+-        guest.send(ethernet(MAC, [0x88, 0xb5], b"x"));
+-        let (dns, from) = ports.dns.recv().await.unwrap();
+-        assert_eq!(
+-            (dns.as_slice(), from),
+-            (&b"dns"[..], SocketAddr::from((GUEST, 5000)))
+-        );
+-        let (lease, from) = ports.lease.recv().await.unwrap();
+-        assert_eq!(
+-            (lease.as_slice(), from),
+-            (&b"lease"[..], SocketAddr::from((Ipv4Addr::UNSPECIFIED, 68)))
+-        );
+-        assert_eq!(guest.next().await, None);
+-        let more = tokio::time::timeout(Duration::from_secs(1), ports.dns.recv()).await;
+-        assert!(more.is_err());
+-    });
+-}
+-
+-#[test]
+-fn the_lease_is_served_over_frames() {
+-    run(async {
+-        let (_link, ports, mut guest, _) = claimed();
+-        tokio::spawn(crate::dhcp::serve(Arc::clone(&ports.lease), build_link()));
+-        let mut discover = vec![0u8; 236];
+-        discover[0] = 1;
+-        discover[4..8].copy_from_slice(&[1, 2, 3, 4]);
+-        discover[28..34].copy_from_slice(&GUEST_MAC);
+-        discover.extend_from_slice(&[99, 130, 83, 99, 53, 1, 1, 255]);
+-        guest.send(udp_frame(
+-            (Ipv4Addr::UNSPECIFIED, 68),
+-            (Ipv4Addr::BROADCAST, 67),
+-            &discover,
+-        ));
+-        // To the MAC address it came from, though its IP address is the
+-        // broadcast address (GUEST-4).
+-        let offer = guest.next().await.unwrap();
+-        assert_eq!(&offer[..6], &GUEST_MAC);
+-        let ip = Ipv4Packet::new_checked(&offer[14..]).unwrap();
+-        assert_eq!((ip.src_addr(), ip.dst_addr()), (RELAY, Ipv4Addr::BROADCAST));
+-        let udp = UdpPacket::new_checked(ip.payload()).unwrap();
+-        assert_eq!((udp.src_port(), udp.dst_port()), (67, 68));
+-        assert_eq!(&udp.payload()[16..20], &GUEST.octets());
+-    });
+-}
+-
+-#[test]
+-fn a_syn_past_the_bound_gets_a_rst() {
+-    run(async {
+-        let (_link, _ports, mut guest, _) = claimed();
+-        for i in 0..CONNECTIONS {
+-            let sport = 20_000 + u16::try_from(i).unwrap();
+-            guest.send(tcp_frame(sport, (FAR, 80), TcpControl::Syn, 1, None, b""));
+-            assert_eq!(guest.segment().await.control, TcpControl::Syn);
+-        }
+-        guest.send(tcp_frame(19_999, (FAR, 80), TcpControl::Syn, 1, None, b""));
+-        let refused = guest.segment().await;
+-        assert_eq!(refused.control, TcpControl::Rst);
+-        assert_eq!(refused.dst, (GUEST, 19_999));
+-    });
+-}
+-
+-#[test]
+-fn a_link_that_fails_ends_the_stack_with_its_error() {
+-    run(async {
+-        let (_link, mut guest, _, running) = wired();
+-        guest.tx = None;
+-        let e = running.await.unwrap();
+-        assert_eq!(e.to_string(), "the guest is gone");
+-    });
+-}
+-
+-#[test]
+-fn what_the_relay_writes_before_it_lets_go_arrives_whole() {
+-    run(async {
+-        let (_link, ports, mut guest, _) = claimed();
+-        let dst = (FAR, 80);
+-        connect(&mut guest, 42_000, dst).await;
+-        let mut stream = ports.proxy.accept().await.unwrap();
+-        let body: Vec<u8> = (0..70_001u32).map(|i| (i % 251) as u8).collect();
+-        let sent = body.clone();
+-        tokio::spawn(async move {
+-            stream.write_all(&sent).await.unwrap();
+-            stream.shutdown().await.unwrap();
+-        });
+-        let mut got = Vec::new();
+-        let mut next: Option<i32> = None;
+-        loop {
+-            let s = guest.segment().await;
+-            let start = *next.get_or_insert(s.seq);
+-            if s.seq == start {
+-                got.extend_from_slice(&s.payload);
+-                next = Some(start.wrapping_add(i32::try_from(s.payload.len()).unwrap()));
+-            }
+-            let fin = s.control == TcpControl::Fin && s.seq == start;
+-            let ack = next.unwrap().wrapping_add(i32::from(fin));
+-            guest.send(tcp_frame(
+-                42_000,
+-                dst,
+-                TcpControl::None,
+-                1001,
+-                Some(ack),
+-                b"",
+-            ));
+-            if fin {
+-                break;
+-            }
+-        }
+-        assert_eq!(got.len(), body.len());
+-        assert_eq!(got, body);
+-    });
+-}
+diff --git a/crates/relay-core/src/lib.rs b/crates/relay-core/src/lib.rs
+deleted file mode 100644
+index f909819..0000000
+--- a/crates/relay-core/src/lib.rs
++++ /dev/null
+@@ -1,75 +0,0 @@
+-//! The relay's logic, shared by every entry point: relay-native on the host
+-//! and relay-hermit on the unikernel.
+-//!
+-//! It builds on the host's stable toolchain and on Hermit's pinned nightly
+-//! (pins.toml), so it uses nothing newer than that nightly's rust-version and
+-//! no feature gate (docs/invariants.md).
+-//!
+-//! What it holds so far:
+-//!
+-//! - [`claim`]: the claim's body, read strictly and checked (`relay-claim`);
+-//! - [`json`], [`base64`] and [`cbor`]: the strict decoders the claim reads
+-//!   with;
+-//! - [`guest`]: the pure parts of the guest API: reserved hosts, artifact
+-//!   names, context paths, exit codes and capture names;
+-//! - [`http`]: HTTP/1.1 heads, kept as the bytes received, and framing;
+-//! - [`ledger`]: the ledger's bytes, hashed and signed (build-ledger v1);
+-//! - [`log`]: the relay's log, which the platform writes, on the standard
+-//!   error;
+-//! - [`dns`] and [`dhcp`]: the build link's DNS messages and address lease,
+-//!   and their servers over the datagram traits;
+-//! - [`tls`]: the build's certificate authority, its leaves and CRL, and the
+-//!   TLS configurations of both sides, with no I/O;
+-//! - [`truststore`]: the authority's certificate as the JKS and PKCS #12
+-//!   truststores the build fetches;
+-//! - [`clock`]: the wall clock, injected; [`hex`], lower-case hex;
+-//! - [`io`]: the byte streams and dialer relay-core works through, which the
+-//!   entry point gives it (it opens no socket itself);
+-//! - [`collector`]: the collector client, and [`ledger::writer`], the
+-//!   ledger's one writer and the fail-closed state;
+-//! - [`proxy`]: the proxy on 80 and 443, each exchange recorded, and the
+-//!   reserved hosts `artifacts` and `cwd`, behind the completion and
+-//!   fail-closed gates;
+-//! - [`control`]: the control plane on 8300, the console's budget among it;
+-//! - [`session`]: the heartbeat and the completion;
+-//! - [`serve`]: the servers of the build-facing ports, over any listeners;
+-//! - [`start`]: the start with a claim, over the entry point's platform;
+-//! - [`upstream`]: the proxy's way upstream, under the egress rule and the
+-//!   claim's roots;
+-//! - [`frames`]: the frame path, the relay's own TCP/IP stack on a frame
+-//!   link (host mode, and the unikernel's frames).
+-
+-#![forbid(unsafe_code)]
+-
+-/// The version the relay was built as, which its start line gives: a
+-/// release's build sets `RELAY_VERSION` to its tag's (CONTRIBUTING.md,
+-/// "Releasing"). It is read as the relay compiles, never as it runs. A build
+-/// without it is no release and says so.
+-pub const VERSION: &str = match option_env!("RELAY_VERSION") {
+-    Some(version) => version,
+-    None => "dev",
+-};
+-
+-pub mod base64;
+-pub mod cbor;
+-pub mod claim;
+-pub mod clock;
+-pub mod collector;
+-pub mod control;
+-pub mod dhcp;
+-pub mod dns;
+-pub mod frames;
+-pub mod guest;
+-pub mod hex;
+-pub mod http;
+-pub mod io;
+-pub mod json;
+-pub mod ledger;
+-pub mod log;
+-pub mod proxy;
+-pub mod serve;
+-pub mod session;
+-pub mod start;
+-pub mod tls;
+-pub mod truststore;
+-pub mod upstream;
+diff --git a/crates/relay-hermit/Cargo.toml b/crates/relay-hermit/Cargo.toml
+deleted file mode 100644
+index 3e6f6e3..0000000
+--- a/crates/relay-hermit/Cargo.toml
++++ /dev/null
+@@ -1,53 +0,0 @@
+-[package]
+-name = "relay-hermit"
+-description = "The relay's unikernel entry, built for the Hermit targets on Hermit's pinned nightly."
+-version.workspace = true
+-edition.workspace = true
+-rust-version.workspace = true
+-license.workspace = true
+-repository.workspace = true
+-publish.workspace = true
+-
+-# The kernel is no dependency: `cargo xtask unikernel build` builds the pinned
+-# fork and links it with rustc flags, so that no git source and no build
+-# script enters this graph (docs/invariants.md, "Toolchains and forks").
+-
+-# On every system: the launch values are read, and tested, on the host too.
+-[dependencies]
+-relay-core = { path = "../relay-core" }
+-
+-[target.'cfg(target_os = "hermit")'.dependencies]
+-# SOCK_NONBLOCK and the one call no safe API makes on Hermit: socket(2) for
+-# the build link's packet socket (docs/invariants.md, "No `unsafe`").
+-hermit-abi = { version = "0.5.3", default-features = false }
+-# Readiness for the reactor. tokio's own `net` does not compile for Hermit.
+-mio = { version = "1.2.5", default-features = false, features = ["net", "os-poll"] }
+-# The runtime relay-core's tasks run on, with timers and no I/O driver.
+-tokio = { version = "1.54.1", default-features = false, features = ["rt", "sync", "time", "io-util"] }
+-
+-# The reactor and the platform over it are tested on the host's sockets.
+-[target.'cfg(not(target_os = "hermit"))'.dev-dependencies]
+-mio = { version = "1.2.5", default-features = false, features = ["net", "os-poll"] }
+-tokio = { version = "1.54.1", default-features = false, features = ["rt", "sync", "time", "io-util"] }
+-
+-# The workspace's lints, written out with `unsafe_code` at "deny", not
+-# "forbid": one function here holds `unsafe`, the one that opens the build
+-# link's packet socket (Jeff, m3-relay-unikernel q1). `cargo xtask check-pins`
+-# holds this table to Cargo.toml's [workspace.lints] with that one change,
+-# and `cargo xtask lint-sources` fails on any other `unsafe` or
+-# `allow(unsafe_code)` (docs/invariants.md, "No `unsafe`").
+-[lints.rust]
+-unsafe_code = "deny"
+-
+-[lints.clippy]
+-all = { level = "warn", priority = -1 }
+-pedantic = { level = "warn", priority = -1 }
+-incompatible_msrv = "deny"
+-disallowed_types = "deny"
+-disallowed_methods = "deny"
+-unwrap_used = "deny"
+-expect_used = "deny"
+-panic = "deny"
+-todo = "deny"
+-unimplemented = "deny"
+-dbg_macro = "deny"
+diff --git a/crates/relay-hermit/src/launch.rs b/crates/relay-hermit/src/launch.rs
+deleted file mode 100644
+index a52cd4a..0000000
+--- a/crates/relay-hermit/src/launch.rs
++++ /dev/null
+@@ -1,257 +0,0 @@
+-//! The launch values, all from the kernel's command line: each `env=` word
+-//! is a variable of the relay's environment, and any other is an argument,
+-//! of which the relay takes none. A pure parser: either the values come out
+-//! or every problem found, each a line for the console.
+-//!
+-//! No value is defaulted. The kernel has built-in addresses for a missing
+-//! `HERMIT_IP`, `HERMIT_MASK` or `HERMIT_GATEWAY`, and may take the build
+-//! link's NIC as its own without `HERMIT_RAW_MAC`, so the relay refuses to
+-//! start without any one of them.
+-
+-use std::ffi::OsString;
+-use std::fmt;
+-use std::net::Ipv4Addr;
+-
+-use relay_core::claim::token;
+-
+-/// The variable that holds the MAC address of the build link's NIC, which
+-/// the kernel then gives to the packet socket and not to its own stack.
+-const MAC: &str = "HERMIT_RAW_MAC";
+-/// The variable that holds the upstream address.
+-const IP: &str = "HERMIT_IP";
+-/// The variable that holds the upstream address's netmask.
+-const MASK: &str = "HERMIT_MASK";
+-/// The variable that holds the upstream network's gateway.
+-const GATEWAY: &str = "HERMIT_GATEWAY";
+-
+-/// A NIC's MAC address.
+-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+-pub struct Mac([u8; 6]);
+-
+-impl fmt::Display for Mac {
+-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+-        let octets = self.0.map(|octet| format!("{octet:02x}"));
+-        f.write_str(&octets.join(":"))
+-    }
+-}
+-
+-/// The upstream NIC's addressing.
+-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+-pub struct Upstream {
+-    /// `HERMIT_IP`: the relay's address.
+-    pub address: Ipv4Addr,
+-    /// `HERMIT_MASK`, as a prefix length.
+-    pub len: u8,
+-    /// `HERMIT_GATEWAY`.
+-    pub gateway: Ipv4Addr,
+-}
+-
+-/// The launch values, every one of them given and well formed.
+-#[derive(Clone, Debug, PartialEq, Eq)]
+-pub struct Launch {
+-    /// `HERMIT_RAW_MAC`: the build link's NIC.
+-    pub mac: Mac,
+-    /// The upstream NIC's addressing.
+-    pub upstream: Upstream,
+-    /// `WARDEN_CLAIM_TOKEN`: the token the claim must carry.
+-    pub token: String,
+-}
+-
+-/// Reads the launch values from the environment `var` reads and `args`, the
+-/// arguments after the program's name.
+-///
+-/// # Errors
+-///
+-/// Every problem found, each as one line that starts `relay: `, in the order
+-/// docs/running.md lists the values, then the arguments.
+-pub fn parse(
+-    var: impl Fn(&str) -> Option<OsString>,
+-    args: impl IntoIterator<Item = OsString>,
+-) -> Result<Launch, Vec<String>> {
+-    let mut problems = Vec::new();
+-    let mut noted = |why: String| problems.push(format!("relay: {why}"));
+-
+-    let mac = given(&var, MAC, "the MAC address of the build link's NIC")
+-        .and_then(|v| mac(&v).ok_or_else(|| format!("{MAC}={v} is not a MAC address")))
+-        .map_err(&mut noted);
+-    let address = address(&var, IP, "the upstream address").map_err(&mut noted);
+-    let len = given(&var, MASK, "the upstream address's netmask")
+-        .and_then(|v| netmask(&v).ok_or_else(|| format!("{MASK}={v} is not a netmask")))
+-        .map_err(&mut noted);
+-    let gateway =
+-        self::address(&var, GATEWAY, "the upstream network's gateway").map_err(&mut noted);
+-    let token = token::read(var(token::VAR)).map_err(&mut noted);
+-    for arg in args {
+-        noted(format!("unknown argument {:?}", arg.to_string_lossy()));
+-    }
+-
+-    match (mac, address, len, gateway, token) {
+-        (Ok(mac), Ok(address), Ok(len), Ok(gateway), Ok(token)) if problems.is_empty() => {
+-            Ok(Launch {
+-                mac,
+-                upstream: Upstream {
+-                    address,
+-                    len,
+-                    gateway,
+-                },
+-                token,
+-            })
+-        }
+-        _ => Err(problems),
+-    }
+-}
+-
+-/// The value of `name`, which is `what`.
+-fn given(
+-    var: &impl Fn(&str) -> Option<OsString>,
+-    name: &str,
+-    what: &str,
+-) -> Result<String, String> {
+-    var(name)
+-        // The kernel's command line is UTF-8; what is not is refused by the
+-        // value's own check, since no well-formed value holds U+FFFD.
+-        .map(|v| v.to_string_lossy().into_owned())
+-        .ok_or_else(|| format!("{name} is not set: the launcher gives {what} in it"))
+-}
+-
+-fn address(
+-    var: &impl Fn(&str) -> Option<OsString>,
+-    name: &str,
+-    what: &str,
+-) -> Result<Ipv4Addr, String> {
+-    given(var, name, what).and_then(|v| {
+-        v.parse()
+-            .map_err(|_| format!("{name}={v} is not an IPv4 address"))
+-    })
+-}
+-
+-/// Six pairs of hexadecimal digits with `:` between them, or `-`, the two
+-/// forms the kernel reads.
+-fn mac(value: &str) -> Option<Mac> {
+-    let separator = if value.contains('-') { '-' } else { ':' };
+-    let mut octets = [0; 6];
+-    let mut parts = value.split(separator);
+-    for octet in &mut octets {
+-        let part = parts.next()?;
+-        if part.len() != 2 || !part.bytes().all(|b| b.is_ascii_hexdigit()) {
+-            return None;
+-        }
+-        *octet = u8::from_str_radix(part, 16).ok()?;
+-    }
+-    parts.next().is_none().then_some(Mac(octets))
+-}
+-
+-/// The prefix length of a netmask in dotted-quad form: ones, then zeros,
+-/// and at least one of the ones.
+-fn netmask(value: &str) -> Option<u8> {
+-    let bits = u32::from(value.parse::<Ipv4Addr>().ok()?);
+-    let ones = bits.leading_ones();
+-    (ones > 0 && bits.count_ones() == ones)
+-        .then(|| u8::try_from(ones).ok())
+-        .flatten()
+-}
+-
+-#[cfg(test)]
+-mod tests {
+-    use super::*;
+-
+-    const GOOD: [(&str, &str); 5] = [
+-        ("HERMIT_RAW_MAC", "02:00:00:00:00:0a"),
+-        ("HERMIT_IP", "192.0.2.10"),
+-        ("HERMIT_MASK", "255.255.255.0"),
+-        ("HERMIT_GATEWAY", "192.0.2.1"),
+-        ("WARDEN_CLAIM_TOKEN", "t0k3n=="),
+-    ];
+-
+-    /// The values of [`GOOD`], `name`'s replaced by `value`.
+-    fn with(name: &str, value: Option<&str>) -> Result<Launch, Vec<String>> {
+-        parse(
+-            |var| {
+-                let good = GOOD.iter().find(|(n, _)| *n == var).map(|(_, v)| *v);
+-                if var == name { value } else { good }.map(OsString::from)
+-            },
+-            [],
+-        )
+-    }
+-
+-    #[test]
+-    fn reads_every_value() {
+-        let launch = with("", None).unwrap();
+-        assert_eq!(
+-            launch,
+-            Launch {
+-                mac: Mac([2, 0, 0, 0, 0, 10]),
+-                upstream: Upstream {
+-                    address: Ipv4Addr::new(192, 0, 2, 10),
+-                    len: 24,
+-                    gateway: Ipv4Addr::new(192, 0, 2, 1),
+-                },
+-                token: "t0k3n==".to_owned(),
+-            }
+-        );
+-        assert_eq!(launch.mac.to_string(), "02:00:00:00:00:0a");
+-        assert_eq!(
+-            with("HERMIT_RAW_MAC", Some("02-00-00-00-00-0A")).unwrap(),
+-            launch
+-        );
+-    }
+-
+-    #[test]
+-    fn every_problem_is_a_line_of_its_own() {
+-        assert_eq!(
+-            parse(|_| None, ["-v".into(), "--mode=vm".into()]).unwrap_err(),
+-            [
+-                "relay: HERMIT_RAW_MAC is not set: the launcher gives the MAC address of the build link's NIC in it",
+-                "relay: HERMIT_IP is not set: the launcher gives the upstream address in it",
+-                "relay: HERMIT_MASK is not set: the launcher gives the upstream address's netmask in it",
+-                "relay: HERMIT_GATEWAY is not set: the launcher gives the upstream network's gateway in it",
+-                "relay: WARDEN_CLAIM_TOKEN is not set: the launcher gives the claim token in it",
+-                "relay: unknown argument \"-v\"",
+-                "relay: unknown argument \"--mode=vm\"",
+-            ]
+-        );
+-    }
+-
+-    #[test]
+-    fn a_malformed_value_is_refused_by_name() {
+-        for (name, value, why) in [
+-            ("HERMIT_RAW_MAC", "", "is not a MAC address"),
+-            ("HERMIT_RAW_MAC", "02:00:00:00:00", "is not a MAC address"),
+-            (
+-                "HERMIT_RAW_MAC",
+-                "02:00:00:00:00:01:02",
+-                "is not a MAC address",
+-            ),
+-            (
+-                "HERMIT_RAW_MAC",
+-                "02:00:00:00:00:+1",
+-                "is not a MAC address",
+-            ),
+-            (
+-                "HERMIT_RAW_MAC",
+-                "02:00-00:00:00:01",
+-                "is not a MAC address",
+-            ),
+-            ("HERMIT_IP", "192.0.2", "is not an IPv4 address"),
+-            ("HERMIT_IP", "2001:db8::1", "is not an IPv4 address"),
+-            ("HERMIT_GATEWAY", "gw", "is not an IPv4 address"),
+-            ("HERMIT_MASK", "24", "is not a netmask"),
+-            ("HERMIT_MASK", "255.0.255.0", "is not a netmask"),
+-            ("HERMIT_MASK", "0.0.0.0", "is not a netmask"),
+-        ] {
+-            assert_eq!(
+-                with(name, Some(value)).unwrap_err(),
+-                [format!("relay: {name}={value} {why}")]
+-            );
+-        }
+-        assert_eq!(
+-            with("WARDEN_CLAIM_TOKEN", Some("")).unwrap_err(),
+-            ["relay: WARDEN_CLAIM_TOKEN is empty"]
+-        );
+-        // The value is not repeated: it may be most of a secret.
+-        assert_eq!(
+-            with("WARDEN_CLAIM_TOKEN", Some("a b")).unwrap_err(),
+-            ["relay: WARDEN_CLAIM_TOKEN holds characters a bearer token may not"]
+-        );
+-    }
+-}
+diff --git a/crates/relay-hermit/src/link.rs b/crates/relay-hermit/src/link.rs
+deleted file mode 100644
+index 2b894b3..0000000
+--- a/crates/relay-hermit/src/link.rs
++++ /dev/null
+@@ -1,98 +0,0 @@
+-//! The build link: Hermit's packet socket, which carries whole Ethernet
+-//! frames of the one NIC `HERMIT_RAW_MAC` names. The kernel keeps that NIC
+-//! from its own stack, so only relay-core moves a byte between the two.
+-
+-use std::io;
+-use std::net::UdpSocket;
+-use std::os::hermit::io::{FromRawFd as _, OwnedFd};
+-use std::sync::Arc;
+-
+-use mio::Interest;
+-use relay_core::io::{BoxFuture, Frames};
+-
+-use crate::launch::Mac;
+-use crate::net::{Direction, Reactor, Watched};
+-
+-/// Linux's `AF_PACKET` and `SOCK_RAW`, which Hermit's kernel takes and
+-/// hermit-abi does not name.
+-const AF_PACKET: i32 = 5;
+-const SOCK_RAW: i32 = 3;
+-
+-/// Room for more than a frame of the link: its MTU of 1500 and the header.
+-const READ: usize = 2048;
+-
+-/// Opens the packet socket.
+-///
+-/// It is called once, from [`open`], before the reactor or any other thread
+-/// starts.
+-#[allow(unsafe_code)]
+-fn socket() -> io::Result<OwnedFd> {
+-    // SAFETY: `socket` takes three integers and touches no memory of the
+-    // caller's, so what is at stake is I/O safety alone: a descriptor it
+-    // answers with (not negative) is open, new, and known to nothing else,
+-    // and it is adopted here, at once.
+-    unsafe {
+-        match hermit_abi::socket(AF_PACKET, SOCK_RAW | hermit_abi::SOCK_NONBLOCK, 0) {
+-            fd if fd >= 0 => Ok(OwnedFd::from_raw_fd(fd)),
+-            errno => Err(io::Error::from_raw_os_error(-errno)),
+-        }
+-    }
+-}
+-
+-/// The packet socket, before the reactor watches it.
+-///
+-/// # Errors
+-///
+-/// Why there is none, for the console: no NIC has `mac`.
+-pub fn open(mac: Mac) -> Result<UdpSocket, String> {
+-    match socket() {
+-        // The descriptor's reads and writes are those of any datagram
+-        // socket's, so std's safe type for one serves; it is never bound,
+-        // connected or asked for an address.
+-        Ok(fd) => Ok(UdpSocket::from(fd)),
+-        Err(e) if e.raw_os_error() == Some(hermit_abi::errno::ENETDOWN) => Err(format!(
+-            "no build link: no network device has the MAC address {mac}"
+-        )),
+-        Err(e) => Err(format!("no build link: {e}")),
+-    }
+-}
+-
+-/// The build link's frames.
+-pub struct Packets(Watched<mio::net::UdpSocket>);
+-
+-impl Packets {
+-    /// The frames of `socket`, waited for through `reactor`.
+-    ///
+-    /// # Errors
+-    ///
+-    /// Why the reactor cannot watch it.
+-    pub fn new(socket: UdpSocket, reactor: &Arc<Reactor>) -> io::Result<Self> {
+-        let socket = mio::net::UdpSocket::from_std(socket);
+-        Watched::new(socket, Interest::READABLE, reactor).map(Self)
+-    }
+-}
+-
+-impl Frames for Packets {
+-    fn recv(&self) -> BoxFuture<'_, io::Result<Vec<u8>>> {
+-        Box::pin(async move {
+-            let mut frame = vec![0; READ];
+-            let n = self
+-                .0
+-                .io(Direction::Read, |socket| socket.recv(&mut frame))
+-                .await?;
+-            frame.truncate(n);
+-            Ok(frame)
+-        })
+-    }
+-
+-    fn send<'a>(&'a self, frame: &'a [u8]) -> BoxFuture<'a, io::Result<()>> {
+-        Box::pin(async move {
+-            match self.0.now(|socket| socket.send(frame)) {
+-                // A full queue drops the frame, as a lossy link would, and
+-                // TCP sends it again.
+-                Err(e) if e.kind() != io::ErrorKind::WouldBlock => Err(e),
+-                _ => Ok(()),
+-            }
+-        })
+-    }
+-}
+diff --git a/crates/relay-hermit/src/main.rs b/crates/relay-hermit/src/main.rs
+deleted file mode 100644
+index 0078a82..0000000
+--- a/crates/relay-hermit/src/main.rs
++++ /dev/null
+@@ -1,44 +0,0 @@
+-//! The relay as a Hermit unikernel: a vm-mode relay (CLAIM-36 to CLAIM-38)
+-//! that is its virtual machine's whole software. docs/running.md, "The
+-//! unikernel", says how it is started and what it refuses.
+-//!
+-//! The build link is a NIC the kernel hands over whole, as frames, on which
+-//! relay-core runs its own stack ([`link`]); the claim and everything
+-//! upstream are TCP and UDP on the kernel's stack and the other NIC
+-//! ([`net`]). There is no signal: a claimed relay serves until its machine
+-//! is stopped.
+-//!
+-//! It runs on Hermit alone. Elsewhere it builds, so that what needs no
+-//! kernel is tested on the host, and refuses to run.
+-
+-// unsafe_code is denied, not forbidden: the one function that opens the
+-// packet socket is allowed at its site (docs/invariants.md, "No `unsafe`").
+-#![deny(unsafe_code)]
+-
+-#[cfg(any(target_os = "hermit", test))]
+-mod launch;
+-#[cfg(target_os = "hermit")]
+-mod link;
+-#[cfg(any(target_os = "hermit", test))]
+-mod net;
+-#[cfg(any(target_os = "hermit", test))]
+-mod platform;
+-#[cfg(target_os = "hermit")]
+-mod unikernel;
+-
+-/// Linked by `cargo xtask unikernel build` with the kernel, which starts it.
+-#[cfg(target_os = "hermit")]
+-fn main() -> std::process::ExitCode {
+-    unikernel::main()
+-}
+-
+-/// Elsewhere the binary builds and refuses to run.
+-#[cfg(not(target_os = "hermit"))]
+-fn main() -> std::process::ExitCode {
+-    use std::io::Write as _;
+-    let _ = writeln!(
+-        std::io::stderr(),
+-        "relay: this binary runs as a Hermit unikernel only"
+-    );
+-    std::process::ExitCode::FAILURE
+-}
+diff --git a/crates/relay-hermit/src/net.rs b/crates/relay-hermit/src/net.rs
+deleted file mode 100644
+index 5829adf..0000000
+--- a/crates/relay-hermit/src/net.rs
++++ /dev/null
+@@ -1,919 +0,0 @@
+-//! relay-core's I/O traits over the sockets of Hermit's own stack.
+-//!
+-//! tokio's `net` does not compile for Hermit, so readiness comes from a
+-//! reactor of the relay's own on mio: one thread waits for events, with no
+-//! timeout, and wakes the task each is for. Every deadline is tokio's. It
+-//! rests on the kernel's `poll` and event descriptor, whose lost wake-ups the
+-//! carried fork fixes, and connecting on its `connect`, which waits for
+-//! nothing since v0.13.2-bw.3 (pins.toml).
+-//!
+-//! The kernel blocks in calls that Linux does not, whatever the socket's
+-//! mode. A TCP connection the peer has not closed is closed on a thread of
+-//! its own ([`TcpStream`]'s drop); a UDP socket is read only after an event,
+-//! and written less than its queue holds ([`Udp`]).
+-
+-use std::collections::HashMap;
+-use std::future::poll_fn;
+-use std::io::{self, Read as _, Write as _};
+-use std::net::{IpAddr, Ipv4Addr, Shutdown, SocketAddr};
+-use std::pin::Pin;
+-use std::sync::atomic::{AtomicUsize, Ordering};
+-use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
+-use std::task::{Context, Poll, Waker, ready};
+-use std::time::{Duration, Instant};
+-
+-use mio::event::Source;
+-use mio::{Events, Interest, Registry, Token};
+-use relay_core::io::{BoxFuture, BoxStream, DatagramDialer, Datagrams, Dialer, Listener};
+-use tokio::io::{AsyncRead, AsyncWrite, ReadBuf};
+-use tokio::sync::{OwnedSemaphorePermit, Semaphore};
+-
+-/// The most TCP connections the relay has opened at once, those still
+-/// connecting or closing included: each holds 128 KiB of the kernel's
+-/// buffers. Past it, a connection waits for its turn. One that is not
+-/// answered holds its place until its dialer gives it up, no longer.
+-const MAX_DIALED: usize = 256;
+-
+-/// The most UDP exchanges at once: each holds 128 KiB of the kernel's
+-/// buffers. Past it, one waits for its turn.
+-const MAX_EXCHANGES: usize = 64;
+-
+-/// The stack of a thread that only closes.
+-const SMALL_STACK: usize = 64 * 1024;
+-
+-/// How long a closed connection's peer may go on sending before the relay
+-/// stops reading what it sends.
+-const LINGER: Duration = Duration::from_mins(1);
+-
+-/// How many times in a row an event may prove false before the wait for the
+-/// next is a [`REST`] instead.
+-const FALSE_EVENTS: u8 = 3;
+-
+-/// See [`FALSE_EVENTS`].
+-const REST: Duration = Duration::from_millis(1);
+-
+-fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
+-    mutex.lock().unwrap_or_else(PoisonError::into_inner)
+-}
+-
+-/// The TCP connections not yet closed.
+-static OPEN: AtomicUsize = AtomicUsize::new(0);
+-
+-/// Waits until every TCP connection is closed, for at most `limit`: a
+-/// machine that powers off sends nothing more, so what the relay wrote last
+-/// has to be on its way before.
+-pub async fn settle(limit: Duration) {
+-    let started = Instant::now();
+-    while OPEN.load(Ordering::SeqCst) > 0 && started.elapsed() < limit {
+-        tokio::time::sleep(Duration::from_millis(10)).await;
+-    }
+-}
+-
+-/// One count of [`OPEN`].
+-struct Counted;
+-
+-impl Counted {
+-    fn new() -> Self {
+-        OPEN.fetch_add(1, Ordering::SeqCst);
+-        Self
+-    }
+-}
+-
+-impl Drop for Counted {
+-    fn drop(&mut self) {
+-        OPEN.fetch_sub(1, Ordering::SeqCst);
+-    }
+-}
+-
+-/// Which way an operation goes.
+-#[derive(Clone, Copy, Debug)]
+-pub enum Direction {
+-    /// Reading, receiving, accepting.
+-    Read,
+-    /// Writing.
+-    Write,
+-}
+-
+-/// One direction of a watched socket.
+-#[derive(Default)]
+-struct Side {
+-    /// Whether an operation may succeed: no event since the last that would
+-    /// have blocked means it would block again.
+-    ready: bool,
+-    /// Whether `ready` comes from an event that no operation has tested.
+-    fresh: bool,
+-    /// How many events in a row were false.
+-    misses: u8,
+-    /// Whether a rest is under way, which ends with the side ready.
+-    resting: bool,
+-    waker: Option<Waker>,
+-}
+-
+-/// A watched socket's two directions.
+-#[derive(Default)]
+-struct Sides {
+-    read: Mutex<Side>,
+-    write: Mutex<Side>,
+-}
+-
+-impl Sides {
+-    fn side(&self, direction: Direction) -> MutexGuard<'_, Side> {
+-        lock(match direction {
+-            Direction::Read => &self.read,
+-            Direction::Write => &self.write,
+-        })
+-    }
+-
+-    /// Marks `direction` ready and wakes its task. An event during a rest
+-    /// is left to the rest's end.
+-    fn wake(&self, direction: Direction, rested: bool) {
+-        let mut side = self.side(direction);
+-        if side.resting && !rested {
+-            return;
+-        }
+-        side.resting = false;
+-        side.ready = true;
+-        side.fresh = true;
+-        let waker = side.waker.take();
+-        drop(side);
+-        if let Some(waker) = waker {
+-            waker.wake();
+-        }
+-    }
+-}
+-
+-/// The thread that waits for the sockets' events.
+-pub struct Reactor {
+-    registry: Registry,
+-    watched: Mutex<HashMap<Token, Arc<Sides>>>,
+-    next: AtomicUsize,
+-}
+-
+-impl Reactor {
+-    /// Starts the thread; `died` is called when it can wait no more.
+-    ///
+-    /// # Errors
+-    ///
+-    /// Why it cannot start.
+-    pub fn start(died: impl FnOnce(io::Error) + Send + 'static) -> io::Result<Arc<Self>> {
+-        let mut poll = mio::Poll::new()?;
+-        let reactor = Arc::new(Self {
+-            registry: poll.registry().try_clone()?,
+-            watched: Mutex::default(),
+-            next: AtomicUsize::new(0),
+-        });
+-        let shared = Arc::clone(&reactor);
+-        std::thread::Builder::new()
+-            .name("reactor".to_owned())
+-            .spawn(move || {
+-                let mut events = Events::with_capacity(256);
+-                loop {
+-                    match poll.poll(&mut events, None) {
+-                        Ok(()) => shared.dispatch(&events),
+-                        Err(e) if e.kind() == io::ErrorKind::Interrupted => {}
+-                        Err(e) => return died(e),
+-                    }
+-                }
+-            })?;
+-        Ok(reactor)
+-    }
+-
+-    fn dispatch(&self, events: &Events) {
+-        for event in events {
+-            let Some(sides) = lock(&self.watched).get(&event.token()).cloned() else {
+-                continue;
+-            };
+-            // An error wakes both: whichever operation runs next reports it.
+-            if event.is_readable() || event.is_read_closed() || event.is_error() {
+-                sides.wake(Direction::Read, false);
+-            }
+-            if event.is_writable() || event.is_write_closed() || event.is_error() {
+-                sides.wake(Direction::Write, false);
+-            }
+-        }
+-    }
+-}
+-
+-/// A socket whose readiness the reactor tells. Its operations are run by
+-/// [`Watched::io`], each direction by one task at a time.
+-pub struct Watched<S: Source> {
+-    /// The socket, until it is taken back to be closed.
+-    socket: Mutex<Option<S>>,
+-    token: Token,
+-    interest: Interest,
+-    sides: Arc<Sides>,
+-    reactor: Arc<Reactor>,
+-}
+-
+-impl<S: Source> Watched<S> {
+-    /// `socket`, watched by `reactor` for `interest`, and taken to be ready
+-    /// until an operation says otherwise.
+-    ///
+-    /// # Errors
+-    ///
+-    /// Why the reactor cannot watch it.
+-    pub fn new(socket: S, interest: Interest, reactor: &Arc<Reactor>) -> io::Result<Self> {
+-        Self::starting(true, socket, interest, reactor)
+-    }
+-
+-    /// As [`Watched::new`], but not ready until an event says so.
+-    ///
+-    /// # Errors
+-    ///
+-    /// Why the reactor cannot watch it.
+-    fn waiting(socket: S, interest: Interest, reactor: &Arc<Reactor>) -> io::Result<Self> {
+-        Self::starting(false, socket, interest, reactor)
+-    }
+-
+-    fn starting(
+-        ready: bool,
+-        mut socket: S,
+-        interest: Interest,
+-        reactor: &Arc<Reactor>,
+-    ) -> io::Result<Self> {
+-        let token = Token(reactor.next.fetch_add(1, Ordering::Relaxed));
+-        let sides = Arc::new(Sides::default());
+-        // Before the reactor knows the socket: an event may come at once.
+-        sides.side(Direction::Read).ready = ready;
+-        sides.side(Direction::Write).ready = ready;
+-        lock(&reactor.watched).insert(token, Arc::clone(&sides));
+-        // Built first, so that a failure to register drops it, and with it
+-        // its place in the reactor's map.
+-        let watched = Self {
+-            socket: Mutex::new(None),
+-            token,
+-            interest,
+-            sides,
+-            reactor: Arc::clone(reactor),
+-        };
+-        reactor.registry.register(&mut socket, token, interest)?;
+-        *lock(&watched.socket) = Some(socket);
+-        Ok(watched)
+-    }
+-
+-    /// Runs `op` on the socket now, whatever its readiness.
+-    ///
+-    /// # Errors
+-    ///
+-    /// `op`'s own.
+-    pub fn now<R>(&self, op: impl FnOnce(&S) -> io::Result<R>) -> io::Result<R> {
+-        match &*lock(&self.socket) {
+-            Some(socket) => op(socket),
+-            None => Err(io::ErrorKind::NotConnected.into()),
+-        }
+-    }
+-
+-    /// Runs `op` until it does not block, waiting for an event of
+-    /// `direction` each time it would.
+-    ///
+-    /// # Errors
+-    ///
+-    /// `op`'s own.
+-    pub async fn io<R>(
+-        &self,
+-        direction: Direction,
+-        mut op: impl FnMut(&S) -> io::Result<R>,
+-    ) -> io::Result<R> {
+-        poll_fn(|cx| self.poll_io(cx, direction, &mut op)).await
+-    }
+-
+-    fn poll_io<R>(
+-        &self,
+-        cx: &mut Context<'_>,
+-        direction: Direction,
+-        mut op: impl FnMut(&S) -> io::Result<R>,
+-    ) -> Poll<io::Result<R>> {
+-        loop {
+-            let fresh = ready!(self.poll_ready(cx, direction));
+-            match self.now(&mut op) {
+-                Err(e) if e.kind() == io::ErrorKind::WouldBlock => {}
+-                // mio stops watching a socket on which Hermit reports a
+-                // hang-up, which it does when the peer alone has finished,
+-                // and then cannot watch it again after an operation that
+-                // would block: it is watched anew.
+-                Err(e) if e.kind() == io::ErrorKind::NotFound => self.watch_again()?,
+-                done => {
+-                    let mut side = self.sides.side(direction);
+-                    side.ready = true;
+-                    side.misses = 0;
+-                    return Poll::Ready(done);
+-                }
+-            }
+-            if fresh {
+-                self.missed(direction);
+-            }
+-        }
+-    }
+-
+-    /// Waits until `direction` is ready, and takes that readiness: whether
+-    /// it comes from an event no operation has tested.
+-    fn poll_ready(&self, cx: &mut Context<'_>, direction: Direction) -> Poll<bool> {
+-        let mut side = self.sides.side(direction);
+-        if side.ready {
+-            side.ready = false;
+-            return Poll::Ready(std::mem::take(&mut side.fresh));
+-        }
+-        side.waker = Some(cx.waker().clone());
+-        Poll::Pending
+-    }
+-
+-    /// Counts a false event, and rests after a run of them: once a peer has
+-    /// finished sending, the kernel says at every wait that the connection
+-    /// can be written, though its buffer is full, and the relay would spin.
+-    fn missed(&self, direction: Direction) {
+-        let mut side = self.sides.side(direction);
+-        side.misses = side.misses.saturating_add(1);
+-        if side.misses < FALSE_EVENTS || side.resting {
+-            return;
+-        }
+-        side.resting = true;
+-        side.ready = false;
+-        let sides = Arc::clone(&self.sides);
+-        tokio::spawn(async move {
+-            tokio::time::sleep(REST).await;
+-            sides.wake(direction, true);
+-        });
+-    }
+-
+-    /// Asks for the next event of a socket whose operations do not say that
+-    /// they would block.
+-    fn watch_again(&self) -> io::Result<()> {
+-        let mut socket = lock(&self.socket);
+-        let Some(socket) = socket.as_mut() else {
+-            return Err(io::ErrorKind::NotConnected.into());
+-        };
+-        let registry = &self.reactor.registry;
+-        match registry.reregister(socket, self.token, self.interest) {
+-            Err(e) if e.kind() == io::ErrorKind::NotFound => {
+-                // mio's own record of it goes first, or it refuses.
+-                let _ = registry.deregister(socket);
+-                registry.register(socket, self.token, self.interest)
+-            }
+-            done => done,
+-        }
+-    }
+-
+-    /// The socket, no longer watched, for its owner to close.
+-    fn take(&mut self) -> Option<S> {
+-        lock(&self.reactor.watched).remove(&self.token);
+-        let mut socket = lock(&self.socket).take()?;
+-        // One mio has stopped watching already is not an error here.
+-        let _ = self.reactor.registry.deregister(&mut socket);
+-        Some(socket)
+-    }
+-}
+-
+-impl<S: Source> Drop for Watched<S> {
+-    fn drop(&mut self) {
+-        drop(self.take());
+-    }
+-}
+-
+-/// Runs `close` on a small thread of its own. With no thread to be had it
+-/// does not run, and what it holds is dropped here.
+-fn aside(close: impl FnOnce() + Send + 'static) {
+-    let _ = std::thread::Builder::new()
+-        .stack_size(SMALL_STACK)
+-        .spawn(close);
+-}
+-
+-/// Closes `stream` once its peer has finished too: reading what the peer
+-/// still sends, since a full buffer would keep its end from ever arriving.
+-/// The shutdown ends an attempt to connect that nobody has answered, and
+-/// there is then nothing to read.
+-fn finish(stream: &std::net::TcpStream) {
+-    let _ = stream.shutdown(Shutdown::Write);
+-    let _ = stream.set_nonblocking(false);
+-    let started = Instant::now();
+-    let mut unread = [0; 4096];
+-    while started.elapsed() < LINGER {
+-        match (&mut &*stream).read(&mut unread) {
+-            Ok(n) if n > 0 => {}
+-            _ => return,
+-        }
+-    }
+-}
+-
+-/// A TCP connection of the kernel's stack.
+-pub struct TcpStream {
+-    socket: Watched<mio::net::TcpStream>,
+-    /// Whether the relay has finished sending.
+-    finished: bool,
+-    /// Its place among the [`MAX_DIALED`], held until it is closed.
+-    place: Option<OwnedSemaphorePermit>,
+-    /// Its count among the [`OPEN`], held as long. Gone once it is dropped.
+-    open: Option<Counted>,
+-}
+-
+-impl TcpStream {
+-    /// What the reactor watches a connection for.
+-    const INTEREST: Interest = Interest::READABLE.add(Interest::WRITABLE);
+-
+-    fn new(socket: Watched<mio::net::TcpStream>, place: Option<OwnedSemaphorePermit>) -> Self {
+-        // `false` turns Nagle's algorithm off: Hermit gives the option's
+-        // value to smoltcp's `set_nagle_enabled` as it is, so it means the
+-        // opposite of what it means elsewhere. One that cannot take it is
+-        // already broken, and fails on its own.
+-        let _ = socket.now(|socket| socket.set_nodelay(cfg!(not(target_os = "hermit"))));
+-        Self {
+-            socket,
+-            finished: false,
+-            place,
+-            open: Some(Counted::new()),
+-        }
+-    }
+-}
+-
+-impl Drop for TcpStream {
+-    fn drop(&mut self) {
+-        let held = (self.place.take(), self.open.take());
+-        if let Some(socket) = self.socket.take() {
+-            aside(move || {
+-                let stream = std::net::TcpStream::from(socket);
+-                finish(&stream);
+-                drop(stream);
+-                drop(held);
+-            });
+-        }
+-    }
+-}
+-
+-impl AsyncRead for TcpStream {
+-    fn poll_read(
+-        self: Pin<&mut Self>,
+-        cx: &mut Context<'_>,
+-        buf: &mut ReadBuf<'_>,
+-    ) -> Poll<io::Result<()>> {
+-        let into = buf.initialize_unfilled();
+-        if into.is_empty() {
+-            return Poll::Ready(Ok(()));
+-        }
+-        let read = |socket: &mio::net::TcpStream| (&mut &*socket).read(into);
+-        let n = ready!(self.socket.poll_io(cx, Direction::Read, read))?;
+-        // Hermit reads a connection its peer reset as one that ended. Such a
+-        // connection is closed on both sides, which only a refused shutdown
+-        // tells; one that ended is still open on the relay's, until the
+-        // relay finishes too. The shutdown itself changes nothing here.
+-        if n == 0
+-            && !self.finished
+-            && self
+-                .socket
+-                .now(|socket| socket.shutdown(Shutdown::Read))
+-                .is_err_and(|e| e.kind() == io::ErrorKind::NotConnected)
+-        {
+-            return Poll::Ready(Err(io::ErrorKind::ConnectionReset.into()));
+-        }
+-        buf.advance(n);
+-        Poll::Ready(Ok(()))
+-    }
+-}
+-
+-impl AsyncWrite for TcpStream {
+-    fn poll_write(
+-        self: Pin<&mut Self>,
+-        cx: &mut Context<'_>,
+-        bytes: &[u8],
+-    ) -> Poll<io::Result<usize>> {
+-        let write = |socket: &mio::net::TcpStream| (&mut &*socket).write(bytes);
+-        self.socket.poll_io(cx, Direction::Write, write)
+-    }
+-
+-    fn poll_flush(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<io::Result<()>> {
+-        Poll::Ready(Ok(()))
+-    }
+-
+-    fn poll_shutdown(mut self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<io::Result<()>> {
+-        self.finished = true;
+-        match self.socket.now(|socket| socket.shutdown(Shutdown::Write)) {
+-            // The peer is gone already: there is nothing left to finish.
+-            Err(e) if e.kind() == io::ErrorKind::NotConnected => Poll::Ready(Ok(())),
+-            done => Poll::Ready(done),
+-        }
+-    }
+-}
+-
+-/// A listening TCP socket: the claim's.
+-pub struct Accepting(Watched<mio::net::TcpListener>);
+-
+-/// Binds `addr` for TCP.
+-///
+-/// # Errors
+-///
+-/// Why the port cannot be bound.
+-pub fn listen(addr: SocketAddr, reactor: &Arc<Reactor>) -> io::Result<Accepting> {
+-    let socket = mio::net::TcpListener::bind(addr)?;
+-    Watched::new(socket, Interest::READABLE, reactor).map(Accepting)
+-}
+-
+-impl Listener for Accepting {
+-    fn accept(&self) -> BoxFuture<'_, io::Result<BoxStream>> {
+-        Box::pin(async move {
+-            let (socket, _) = self
+-                .0
+-                .io(Direction::Read, mio::net::TcpListener::accept)
+-                .await?;
+-            let socket = Watched::new(socket, TcpStream::INTEREST, &self.0.reactor)?;
+-            Ok(Box::new(TcpStream::new(socket, None)) as BoxStream)
+-        })
+-    }
+-}
+-
+-impl Drop for Accepting {
+-    fn drop(&mut self) {
+-        let Some(socket) = self.0.take() else { return };
+-        // Closed when this returns (CLAIM-47), but for a connection that
+-        // began and was never accepted, which can hold the kernel's close.
+-        let (closed, wait) = std::sync::mpsc::channel::<()>();
+-        aside(move || {
+-            drop(socket);
+-            drop(closed);
+-        });
+-        let _ = wait.recv_timeout(Duration::from_millis(100));
+-    }
+-}
+-
+-/// Opens TCP connections through the kernel.
+-pub struct Tcp {
+-    reactor: Arc<Reactor>,
+-    places: Arc<Semaphore>,
+-}
+-
+-impl Tcp {
+-    /// A dialer whose connections `reactor` watches.
+-    #[must_use]
+-    pub fn new(reactor: &Arc<Reactor>) -> Self {
+-        Self {
+-            reactor: Arc::clone(reactor),
+-            places: Arc::new(Semaphore::new(MAX_DIALED)),
+-        }
+-    }
+-}
+-
+-/// Begins to connect to `to`, and waits for nothing.
+-fn connect(to: SocketAddr) -> io::Result<mio::net::TcpStream> {
+-    /// Hermit's error for a local port it could not use: it counts its
+-    /// ephemeral ports up from 49152 and past 65535, to 0.
+-    const EIO: i32 = 5;
+-    match mio::net::TcpStream::connect(to) {
+-        Err(e) if e.raw_os_error() == Some(EIO) => mio::net::TcpStream::connect(to),
+-        done => done,
+-    }
+-}
+-
+-/// How the attempt to connect `socket` ended, asked after an event: would
+-/// block when it has not.
+-#[cfg(not(target_os = "hermit"))]
+-fn connected(socket: &mio::net::TcpStream) -> io::Result<()> {
+-    if let Some(e) = socket.take_error()? {
+-        return Err(e);
+-    }
+-    match socket.peer_addr() {
+-        Err(e) if e.kind() == io::ErrorKind::NotConnected => Err(io::ErrorKind::WouldBlock.into()),
+-        done => done.map(|_| ()),
+-    }
+-}
+-
+-/// How the attempt to connect `socket` ended, asked after an event, which
+-/// Hermit gives only once it has. It has no `SO_ERROR`: a socket whose peer
+-/// refused, or reset the connection since, has no peer any more, and that is
+-/// all it tells.
+-#[cfg(target_os = "hermit")]
+-fn connected(socket: &mio::net::TcpStream) -> io::Result<()> {
+-    match socket.peer_addr() {
+-        Ok(_) => Ok(()),
+-        Err(_) => Err(io::ErrorKind::ConnectionRefused.into()),
+-    }
+-}
+-
+-impl Dialer for Tcp {
+-    /// `host` is an address: relay-core resolves every name.
+-    ///
+-    /// The kernel tries an address that never answers for ever, so what ends
+-    /// that attempt is the caller's drop of this future, at its deadline: the
+-    /// stream goes with it, and its place comes back.
+-    fn dial<'a>(&'a self, host: &'a str, port: u16) -> BoxFuture<'a, io::Result<BoxStream>> {
+-        Box::pin(async move {
+-            let host: IpAddr = host
+-                .parse()
+-                .map_err(|_| io::Error::new(io::ErrorKind::InvalidInput, "not an address"))?;
+-            let place = Arc::clone(&self.places)
+-                .acquire_owned()
+-                .await
+-                .map_err(io::Error::other)?;
+-            let socket = connect(SocketAddr::new(host, port))?;
+-            let socket = Watched::waiting(socket, TcpStream::INTEREST, &self.reactor)?;
+-            let stream = TcpStream::new(socket, Some(place));
+-            stream.socket.io(Direction::Write, connected).await?;
+-            Ok(Box::new(stream) as BoxStream)
+-        })
+-    }
+-}
+-
+-/// A UDP socket for an exchange with one peer.
+-///
+-/// The kernel's send blocks its caller while the socket's queue is full,
+-/// which it stays while nobody answers for the peer's address. The queue
+-/// holds four datagrams, and an exchange sends one, its query.
+-struct Udp {
+-    socket: Watched<mio::net::UdpSocket>,
+-    peer: SocketAddr,
+-    /// Its place among the [`MAX_EXCHANGES`].
+-    _place: OwnedSemaphorePermit,
+-}
+-
+-impl Datagrams for Udp {
+-    /// Receives once per event: the kernel's `recvfrom` blocks an empty
+-    /// socket's caller, whatever its mode. For the same reason the peer is
+-    /// told apart here, and the socket is not connected to it: on a
+-    /// connected one the call goes on waiting when another sender's datagram
+-    /// arrives.
+-    fn recv(&self) -> BoxFuture<'_, io::Result<(Vec<u8>, SocketAddr)>> {
+-        Box::pin(async move {
+-            let mut buf = vec![0; 65_535];
+-            loop {
+-                poll_fn(|cx| self.socket.poll_ready(cx, Direction::Read)).await;
+-                let received = self.socket.now(|socket| socket.recv_from(&mut buf));
+-                self.socket.watch_again()?;
+-                match received {
+-                    Ok((n, from)) if from == self.peer => {
+-                        buf.truncate(n);
+-                        return Ok((buf, from));
+-                    }
+-                    Err(e) if e.kind() != io::ErrorKind::WouldBlock => return Err(e),
+-                    _ => {}
+-                }
+-            }
+-        })
+-    }
+-
+-    fn send<'a>(&'a self, bytes: &'a [u8], to: SocketAddr) -> BoxFuture<'a, io::Result<()>> {
+-        Box::pin(async move {
+-            self.socket
+-                .now(|socket| socket.send_to(bytes, to))
+-                .map(|_| ())
+-        })
+-    }
+-}
+-
+-/// Opens a UDP socket per exchange.
+-pub struct UdpDialer {
+-    reactor: Arc<Reactor>,
+-    places: Arc<Semaphore>,
+-}
+-
+-impl UdpDialer {
+-    /// A dialer whose sockets `reactor` watches.
+-    #[must_use]
+-    pub fn new(reactor: &Arc<Reactor>) -> Self {
+-        Self {
+-            reactor: Arc::clone(reactor),
+-            places: Arc::new(Semaphore::new(MAX_EXCHANGES)),
+-        }
+-    }
+-}
+-
+-/// Binds a UDP socket to a port of the relay's choosing, drawn at random so
+-/// that nobody off the path can guess where an answer goes: Hermit gives a
+-/// socket bound to port 0 none.
+-fn bind_udp() -> io::Result<mio::net::UdpSocket> {
+-    /// The first of the ephemeral ports (RFC 6335).
+-    const EPHEMERAL: u16 = 49_152;
+-    let mut tries = 0;
+-    loop {
+-        let drawn = relay_core::start::random().map_err(io::Error::other)?;
+-        let port = EPHEMERAL | u16::from_be_bytes(drawn);
+-        tries += 1;
+-        match mio::net::UdpSocket::bind((Ipv4Addr::UNSPECIFIED, port).into()) {
+-            Err(e) if e.kind() == io::ErrorKind::AddrInUse && tries < 16 => {}
+-            done => return done,
+-        }
+-    }
+-}
+-
+-impl DatagramDialer for UdpDialer {
+-    fn open(&self, to: SocketAddr) -> BoxFuture<'_, io::Result<Box<dyn Datagrams>>> {
+-        Box::pin(async move {
+-            let place = Arc::clone(&self.places)
+-                .acquire_owned()
+-                .await
+-                .map_err(io::Error::other)?;
+-            // Read only after an event (Udp::recv).
+-            let socket = Watched::waiting(bind_udp()?, Interest::READABLE, &self.reactor)?;
+-            Ok(Box::new(Udp {
+-                socket,
+-                peer: to,
+-                _place: place,
+-            }) as Box<dyn Datagrams>)
+-        })
+-    }
+-}
+-
+-/// On the host's sockets, through the same mio: what Hermit alone does (the
+-/// blocking calls, its errors) is held by the conformance suites.
+-#[cfg(test)]
+-mod tests {
+-    use std::io::ErrorKind;
+-    use std::net::TcpListener;
+-
+-    use tokio::io::{AsyncReadExt as _, AsyncWriteExt as _};
+-
+-    use super::*;
+-
+-    fn on_reactor<F: Future>(test: impl FnOnce(Arc<Reactor>) -> F) -> F::Output {
+-        let reactor = Reactor::start(|e| panic!("the reactor died: {e}")).unwrap();
+-        tokio::runtime::Builder::new_current_thread()
+-            .enable_time()
+-            .build()
+-            .unwrap()
+-            .block_on(async {
+-                tokio::time::timeout(Duration::from_secs(20), test(reactor))
+-                    .await
+-                    .unwrap()
+-            })
+-    }
+-
+-    const ANY: SocketAddr = SocketAddr::new(IpAddr::V4(Ipv4Addr::LOCALHOST), 0);
+-
+-    /// A listener of the relay's, and where it listens.
+-    fn listening(reactor: &Arc<Reactor>) -> (Accepting, SocketAddr) {
+-        let listener = listen(ANY, reactor).unwrap();
+-        let at = listener.0.now(mio::net::TcpListener::local_addr).unwrap();
+-        (listener, at)
+-    }
+-
+-    /// Both ways at once and past every buffer, so that each direction waits
+-    /// for events many times over.
+-    #[test]
+-    fn a_dialed_and_an_accepted_stream_carry_more_than_the_buffers_hold() {
+-        const BYTES: usize = 8 << 20;
+-        on_reactor(async |reactor| {
+-            let (listener, at) = listening(&reactor);
+-            tokio::spawn(async move {
+-                let (mut from, mut to) = tokio::io::split(listener.accept().await.unwrap());
+-                tokio::io::copy(&mut from, &mut to).await.unwrap();
+-                to.shutdown().await.unwrap();
+-            });
+-            let stream = Tcp::new(&reactor)
+-                .dial("127.0.0.1", at.port())
+-                .await
+-                .unwrap();
+-            let (mut from, mut to) = tokio::io::split(stream);
+-            let sent: Vec<u8> = (0..=250).cycle().take(BYTES).collect();
+-            let expected = sent.clone();
+-            tokio::spawn(async move {
+-                to.write_all(&sent).await.unwrap();
+-                to.shutdown().await.unwrap();
+-            });
+-            let mut echoed = Vec::new();
+-            from.read_to_end(&mut echoed).await.unwrap();
+-            assert!(echoed == expected, "{} bytes came back", echoed.len());
+-        });
+-    }
+-
+-    #[test]
+-    fn a_dropped_listener_refuses_connections() {
+-        on_reactor(async |reactor| {
+-            let (listener, at) = listening(&reactor);
+-            drop(listener);
+-            let refused = Tcp::new(&reactor).dial("127.0.0.1", at.port()).await;
+-            assert_eq!(refused.err().unwrap().kind(), ErrorKind::ConnectionRefused);
+-        });
+-    }
+-
+-    /// The review's f1: an attempt that nobody answers holds its place until
+-    /// the dialer's caller gives it up, and not for the relay's life. A full
+-    /// queue of a listener that accepts nothing makes Linux drop what comes
+-    /// next, as a firewall would.
+-    #[cfg(target_os = "linux")]
+-    #[test]
+-    fn an_unanswered_dial_gives_its_place_back() {
+-        on_reactor(async |reactor| {
+-            let full = TcpListener::bind(ANY).unwrap();
+-            let at = full.local_addr().unwrap();
+-            let brief = Duration::from_millis(100);
+-            let mut queued = Vec::new();
+-            while let Ok(stream) = std::net::TcpStream::connect_timeout(&at, brief) {
+-                queued.push(stream);
+-            }
+-
+-            let tcp = Tcp::new(&reactor);
+-            let dial = tcp.dial("127.0.0.1", at.port());
+-            assert!(tokio::time::timeout(brief, dial).await.is_err());
+-            settle(Duration::from_secs(10)).await;
+-            assert_eq!(tcp.places.available_permits(), MAX_DIALED);
+-        });
+-    }
+-
+-    /// A stream of `tcp`'s and the peer's end of it.
+-    async fn dialed(tcp: &Tcp) -> (BoxStream, std::net::TcpStream) {
+-        let origin = TcpListener::bind(ANY).unwrap();
+-        let port = origin.local_addr().unwrap().port();
+-        let stream = tcp.dial("127.0.0.1", port).await.unwrap();
+-        (stream, origin.accept().unwrap().0)
+-    }
+-
+-    /// The relay's end is dropped with the peer still sending: what it wrote
+-    /// arrives, then its end, and the peer gets all of its own out. Its place
+-    /// comes back only once the connection is closed.
+-    #[test]
+-    fn a_dropped_stream_finishes_and_drains_its_peer() {
+-        on_reactor(async |reactor| {
+-            let tcp = Tcp::new(&reactor);
+-            let (mut stream, mut peer) = dialed(&tcp).await;
+-            stream.write_all(b"last").await.unwrap();
+-            drop(stream);
+-            assert_eq!(tcp.places.available_permits(), MAX_DIALED - 1);
+-            let peer = std::thread::spawn(move || {
+-                peer.write_all(&vec![7; 8 << 20]).unwrap();
+-                peer.shutdown(Shutdown::Write).unwrap();
+-                let mut last = Vec::new();
+-                peer.read_to_end(&mut last).unwrap();
+-                last
+-            });
+-            assert_eq!(peer.join().unwrap(), b"last");
+-            settle(Duration::from_secs(10)).await;
+-            assert_eq!(tcp.places.available_permits(), MAX_DIALED);
+-        });
+-    }
+-
+-    #[test]
+-    fn a_write_after_the_peer_is_gone_fails() {
+-        on_reactor(async |reactor| {
+-            let (mut stream, peer) = dialed(&Tcp::new(&reactor)).await;
+-            drop(peer);
+-            // The first may still be taken: the peer's refusal comes after.
+-            let failed = loop {
+-                if let Err(e) = stream.write_all(b"x").await {
+-                    break e;
+-                }
+-                tokio::time::sleep(Duration::from_millis(1)).await;
+-            };
+-            assert!(
+-                matches!(
+-                    failed.kind(),
+-                    // Windows says the last.
+-                    ErrorKind::BrokenPipe
+-                        | ErrorKind::ConnectionReset
+-                        | ErrorKind::ConnectionAborted
+-                ),
+-                "{failed}"
+-            );
+-        });
+-    }
+-
+-    #[test]
+-    fn a_datagram_exchange_hears_its_peer_and_nobody_else() {
+-        on_reactor(async |reactor| {
+-            let peer = std::net::UdpSocket::bind(ANY).unwrap();
+-            let other = std::net::UdpSocket::bind(ANY).unwrap();
+-            let to = peer.local_addr().unwrap();
+-            let dialer = UdpDialer::new(&reactor);
+-            let exchange = dialer.open(to).await.unwrap();
+-            assert_eq!(dialer.places.available_permits(), MAX_EXCHANGES - 1);
+-            for round in [b"one", b"two"] {
+-                exchange.send(round, to).await.unwrap();
+-                let mut query = [0; 8];
+-                let (n, from) = peer.recv_from(&mut query).unwrap();
+-                assert_eq!(&query[..n], round);
+-                other.send_to(b"forged", from).unwrap();
+-                peer.send_to(b"answer", from).unwrap();
+-                assert_eq!(
+-                    exchange.recv().await.unwrap(),
+-                    (b"answer".to_vec(), peer.local_addr().unwrap())
+-                );
+-            }
+-        });
+-    }
+-
+-    /// The events a half-closed connection has on Hermit: always writable,
+-    /// and never able to write.
+-    #[test]
+-    fn false_events_do_not_spin() {
+-        on_reactor(async |reactor| {
+-            let (listener, at) = listening(&reactor);
+-            let _peer = std::net::TcpStream::connect(at).unwrap();
+-            let socket = &listener.0;
+-            let accepted = socket.io(Direction::Read, mio::net::TcpListener::accept);
+-            accepted.await.unwrap();
+-
+-            let mut tries = 0;
+-            let blocked = socket.io(Direction::Read, |_| -> io::Result<()> {
+-                tries += 1;
+-                // The next event, which is no truer than this one.
+-                socket.sides.wake(Direction::Read, false);
+-                Err(ErrorKind::WouldBlock.into())
+-            });
+-            let waited = tokio::time::timeout(Duration::from_millis(100), blocked).await;
+-            assert!(waited.is_err());
+-            assert!((5..=110).contains(&tries), "{tries} tries in 100 ms");
+-        });
+-    }
+-
+-    #[test]
+-    fn a_host_that_is_no_address_is_not_dialed() {
+-        on_reactor(async |reactor| {
+-            let refused = Tcp::new(&reactor).dial("origin.test", 80).await;
+-            assert_eq!(refused.err().unwrap().kind(), ErrorKind::InvalidInput);
+-        });
+-    }
+-}
+diff --git a/crates/relay-hermit/src/platform.rs b/crates/relay-hermit/src/platform.rs
+deleted file mode 100644
+index 11c98ed..0000000
+--- a/crates/relay-hermit/src/platform.rs
++++ /dev/null
+@@ -1,223 +0,0 @@
+-//! The unikernel's platform: vm mode (CLAIM-36 to CLAIM-38) on a build link
+-//! that carries frames. The relay runs its own stack on that link, so the
+-//! build interface holds no address before the claim, and upstream it goes
+-//! through the kernel's.
+-
+-use std::sync::{Arc, OnceLock};
+-
+-use relay_core::claim::{BuildLink, Claim, Refusal, inside, network};
+-use relay_core::clock::{Clock, SystemClock};
+-use relay_core::frames::Link;
+-use relay_core::io::{BoxFuture, DatagramDialer, Dialer};
+-use relay_core::log::Log;
+-use relay_core::serve::Server;
+-use relay_core::start::{Platform, Segment, Services};
+-
+-use crate::launch::Upstream;
+-use crate::net::{Reactor, Tcp, UdpDialer};
+-
+-/// The unikernel's platform.
+-pub struct Unikernel {
+-    link: Link,
+-    upstream: Upstream,
+-    server: Server,
+-    tcp: Arc<Tcp>,
+-    udp: Arc<UdpDialer>,
+-    /// The build link, once a claim is taken.
+-    claimed: OnceLock<BuildLink>,
+-}
+-
+-impl Unikernel {
+-    /// The platform on `link`, whose stack already runs, with `upstream` as
+-    /// the kernel configured it and its sockets watched by `reactor`.
+-    pub fn new(link: Link, upstream: Upstream, server: Server, reactor: &Arc<Reactor>) -> Self {
+-        Self {
+-            link,
+-            upstream,
+-            server,
+-            tcp: Arc::new(Tcp::new(reactor)),
+-            udp: Arc::new(UdpDialer::new(reactor)),
+-            claimed: OnceLock::new(),
+-        }
+-    }
+-}
+-
+-/// The segment of a claim's `link`, or why it is refused: there is none, and
+-/// the build interface holds no address to keep (CLAIM-38), or the upstream
+-/// link uses its prefix (CLAIM-36): that prefix holds the upstream address
+-/// or gateway, or equals or lies inside the upstream network.
+-fn segment(link: Option<BuildLink>, upstream: Upstream) -> Result<(BuildLink, Segment), Refusal> {
+-    let link = link.ok_or_else(|| {
+-        Refusal::Refused(
+-            "the build link holds no IPv4 address and the claim has no build_link".to_owned(),
+-        )
+-    })?;
+-    let Upstream {
+-        address,
+-        len,
+-        gateway,
+-    } = upstream;
+-    if link.contains(address)
+-        || link.contains(gateway)
+-        || (link.len >= len && inside(network(address, len), len, link.network))
+-    {
+-        return Err(Refusal::Refused(format!(
+-            "build_link {}/{} is in use: the upstream link holds {address}/{len}",
+-            link.network, link.len
+-        )));
+-    }
+-    Ok((
+-        link,
+-        Segment {
+-            relay: link.relay,
+-            link: Some((link.network, link.len)),
+-        },
+-    ))
+-}
+-
+-impl Platform for Unikernel {
+-    fn configure<'a>(&'a self, claim: &'a Claim) -> BoxFuture<'a, Result<Segment, Refusal>> {
+-        Box::pin(async move {
+-            let (link, segment) = segment(claim.build_link, self.upstream)?;
+-            let _ = self.claimed.set(link);
+-            Ok(segment)
+-        })
+-    }
+-
+-    fn listen(&self, services: Services) -> BoxFuture<'_, Result<(), String>> {
+-        Box::pin(async move {
+-            let link = *self
+-                .claimed
+-                .get()
+-                .ok_or_else(|| "the frame link has no build link".to_owned())?;
+-            self.server.serve_frames(&services, &self.link, link)
+-        })
+-    }
+-
+-    fn dialer(&self) -> Arc<dyn Dialer> {
+-        Arc::clone(&self.tcp) as _
+-    }
+-
+-    fn datagrams(&self) -> Arc<dyn DatagramDialer> {
+-        Arc::clone(&self.udp) as _
+-    }
+-
+-    fn clock(&self) -> Arc<dyn Clock> {
+-        Arc::new(SystemClock)
+-    }
+-
+-    fn log(&self) -> Arc<dyn Log> {
+-        Arc::clone(&self.server.log)
+-    }
+-}
+-
+-#[cfg(test)]
+-mod tests {
+-    use std::io;
+-    use std::net::Ipv4Addr;
+-
+-    use relay_core::claim::{self, Mode};
+-    use relay_core::io::Frames;
+-    use relay_core::log::Stderr;
+-
+-    use super::*;
+-
+-    const UPSTREAM: Upstream = Upstream {
+-        address: Ipv4Addr::new(10, 20, 30, 40),
+-        len: 24,
+-        gateway: Ipv4Addr::new(10, 20, 30, 1),
+-    };
+-
+-    /// A build link on which nothing arrives.
+-    struct Quiet;
+-
+-    impl Frames for Quiet {
+-        fn recv(&self) -> BoxFuture<'_, io::Result<Vec<u8>>> {
+-            Box::pin(std::future::pending())
+-        }
+-
+-        fn send<'a>(&'a self, _: &'a [u8]) -> BoxFuture<'a, io::Result<()>> {
+-            Box::pin(async { Ok(()) })
+-        }
+-    }
+-
+-    /// What a claim with `build_link` (its JSON, when it has one) gets.
+-    fn claim(build_link: Option<&str>, upstream: Upstream) -> Result<Segment, String> {
+-        let build_link =
+-            build_link.map_or_else(String::new, |link| format!(r#","build_link":{link}"#));
+-        let body = format!(
+-            r#"{{"collector_url":"http://collector.test","upstream_ca_certs":null,"upstream_dns":["192.0.2.53"]{build_link}}}"#
+-        );
+-        let claim = claim::read(body.as_bytes(), Mode::Vm, false).unwrap();
+-        let reactor = Reactor::start(|_| {}).unwrap();
+-        let (link, _running) = Link::new(Arc::new(Quiet), Arc::new(Stderr));
+-        let server = Server {
+-            log: Arc::new(Stderr),
+-            transient: |_| false,
+-        };
+-        let platform = Unikernel::new(link, upstream, server, &reactor);
+-        tokio::runtime::Builder::new_current_thread()
+-            .build()
+-            .unwrap()
+-            .block_on(platform.configure(&claim))
+-            .map_err(|refusal| {
+-                assert_eq!(refusal.status(), 400);
+-                refusal.to_string()
+-            })
+-    }
+-
+-    /// The link of `a.b.c.0/len`, its first two addresses the relay's and
+-    /// the build environment's.
+-    fn link(prefix: &str, len: u8) -> String {
+-        format!(r#"{{"prefix":"{prefix}.0/{len}","relay":"{prefix}.1","guest":"{prefix}.2"}}"#)
+-    }
+-
+-    #[test]
+-    fn a_claim_without_a_build_link_is_refused() {
+-        assert_eq!(
+-            claim(None, UPSTREAM).unwrap_err(),
+-            "claim refused: the build link holds no IPv4 address and the claim has no build_link"
+-        );
+-    }
+-
+-    #[test]
+-    fn a_prefix_the_upstream_link_uses_is_refused() {
+-        let wide = Upstream {
+-            len: 16,
+-            ..UPSTREAM
+-        };
+-        for (prefix, len, upstream) in [
+-            // Equal to the upstream network.
+-            ("10.20.30", 24, UPSTREAM),
+-            // Holding the upstream address, in a network it contains.
+-            ("10.20.30", 24, wide),
+-            // Inside the upstream network, and away from its addresses.
+-            ("10.20.99", 24, wide),
+-        ] {
+-            assert_eq!(
+-                claim(Some(&link(prefix, len)), upstream).unwrap_err(),
+-                format!(
+-                    "claim refused: build_link {prefix}.0/{len} is in use: the upstream link holds 10.20.30.40/{}",
+-                    upstream.len
+-                )
+-            );
+-        }
+-        // A gateway outside the upstream network is held to it too.
+-        let routed = Upstream {
+-            gateway: Ipv4Addr::new(172, 16, 5, 9),
+-            ..UPSTREAM
+-        };
+-        assert!(claim(Some(&link("172.16.5", 24)), routed).is_err());
+-    }
+-
+-    #[test]
+-    fn any_other_prefix_is_the_segment() {
+-        assert_eq!(
+-            claim(Some(&link("10.20.31", 24)), UPSTREAM).unwrap(),
+-            Segment {
+-                relay: Ipv4Addr::new(10, 20, 31, 1),
+-                link: Some((Ipv4Addr::new(10, 20, 31, 0), 24)),
+-            }
+-        );
+-    }
+-}
+diff --git a/crates/relay-hermit/src/unikernel.rs b/crates/relay-hermit/src/unikernel.rs
+deleted file mode 100644
+index 89741ae..0000000
+--- a/crates/relay-hermit/src/unikernel.rs
++++ /dev/null
+@@ -1,138 +0,0 @@
+-//! The relay's start and life on Hermit.
+-
+-use std::io::{self, Write as _};
+-use std::net::{SocketAddr, SocketAddrV4, UdpSocket};
+-use std::process::ExitCode;
+-use std::sync::Arc;
+-use std::time::Duration;
+-
+-use relay_core::claim::Mode;
+-use relay_core::claim::endpoint::{Ended, Endpoint};
+-use relay_core::frames;
+-use relay_core::log::{Level, Log as _, Stderr};
+-use relay_core::serve::Server;
+-use relay_core::start::Start;
+-
+-use crate::launch::{self, Launch};
+-use crate::link::{self, Packets};
+-use crate::net::{self, Reactor};
+-use crate::platform::Unikernel;
+-
+-/// The claim's port, as the appliance's.
+-const CLAIM_PORT: u16 = 8301;
+-
+-/// How long a claimant has to take the reply that ends the relay.
+-const SETTLE: Duration = Duration::from_secs(5);
+-
+-/// Whether an accept failed for the moment, not for good.
+-fn transient(e: &io::Error) -> bool {
+-    matches!(
+-        e.kind(),
+-        io::ErrorKind::Interrupted
+-            | io::ErrorKind::ConnectionAborted
+-            | io::ErrorKind::ConnectionReset
+-            | io::ErrorKind::OutOfMemory
+-    )
+-}
+-
+-/// Refuses to start, for `why`.
+-fn refuse(why: &str) -> ExitCode {
+-    let _ = writeln!(io::stderr(), "relay: {why}");
+-    ExitCode::FAILURE
+-}
+-
+-/// Serves the claim, then the build, for the machine's life.
+-pub fn main() -> ExitCode {
+-    // Without an entropy source nothing here runs: std draws the keys of
+-    // its environment's map before `main`, and stops there.
+-    let launch = match launch::parse(|name| std::env::var_os(name), std::env::args_os().skip(1)) {
+-        Ok(launch) => launch,
+-        Err(problems) => {
+-            for problem in problems {
+-                let _ = writeln!(io::stderr(), "{problem}");
+-            }
+-            return ExitCode::from(2);
+-        }
+-    };
+-    let packets = match link::open(launch.mac) {
+-        Ok(socket) => socket,
+-        Err(why) => return refuse(&why),
+-    };
+-    // One thread, on the machine's one processor. No I/O driver: the reactor
+-    // waits for the sockets. The timers are looked at after every task and
+-    // not each 61, tokio's default, so that a busy relay's deadlines, the
+-    // frame link's retransmissions among them, are not held up.
+-    let runtime = tokio::runtime::Builder::new_current_thread()
+-        .enable_time()
+-        .event_interval(1)
+-        .build();
+-    match runtime {
+-        Ok(runtime) => runtime.block_on(run(launch, packets)),
+-        Err(e) => refuse(&format!("the runtime: {e}")),
+-    }
+-}
+-
+-async fn run(launch: Launch, packets: UdpSocket) -> ExitCode {
+-    let reactor = Reactor::start(|e| {
+-        Stderr.event(
+-            Level::Error,
+-            &format!("waiting for the sockets died: {e}: the relay stops"),
+-        );
+-        std::process::exit(1);
+-    });
+-    let reactor = match reactor {
+-        Ok(reactor) => reactor,
+-        Err(e) => return refuse(&format!("the reactor: {e}")),
+-    };
+-    let packets = match Packets::new(packets, &reactor) {
+-        Ok(packets) => packets,
+-        Err(e) => return refuse(&format!("the build link: {e}")),
+-    };
+-    let claim_addr = SocketAddr::V4(SocketAddrV4::new(launch.upstream.address, CLAIM_PORT));
+-    let listener = match net::listen(claim_addr, &reactor) {
+-        Ok(listener) => listener,
+-        Err(e) if e.raw_os_error() == Some(hermit_abi::errno::ENETDOWN) => {
+-            return refuse("no upstream link: no network device but the build link's");
+-        }
+-        Err(e) => return refuse(&format!("binding {claim_addr}: {e}")),
+-    };
+-    Stderr.event(
+-        Level::Info,
+-        &format!(
+-            "relay {} started: mode vm, claim address {claim_addr}, build link {}",
+-            relay_core::VERSION,
+-            launch.mac,
+-        ),
+-    );
+-    let server = Server {
+-        log: Arc::new(Stderr),
+-        transient,
+-    };
+-    // Read from now on, and dropped until the claim.
+-    let (link, running) = frames::Link::new(Arc::new(packets), Arc::new(Stderr));
+-    server.keep_serving("the build link's packet socket".to_owned(), running);
+-    let platform = Unikernel::new(link, launch.upstream, server, &reactor);
+-    let endpoint = Endpoint::new(Mode::Vm, launch.token, Arc::new(Stderr));
+-    // The endpoint takes the listener and closes it when it returns, so
+-    // that no connection is accepted after the 200 (CLAIM-47).
+-    match endpoint
+-        .serve(listener, Arc::new(Start::new(Arc::new(platform))))
+-        .await
+-    {
+-        Ok(Ended::Claimed) => {
+-            // The build is served until the machine is stopped.
+-            std::future::pending::<()>().await;
+-            ExitCode::SUCCESS
+-        }
+-        // The endpoint has logged the 500 and why. The machine goes with
+-        // the relay, so the claimant's reply goes first.
+-        Ok(Ended::Spent(_)) => {
+-            net::settle(SETTLE).await;
+-            ExitCode::FAILURE
+-        }
+-        Err(e) => {
+-            Stderr.event(Level::Error, &format!("the claim endpoint: {e}"));
+-            ExitCode::FAILURE
+-        }
+-    }
+-}
+diff --git a/crates/relay-native/Cargo.toml b/crates/relay-native/Cargo.toml
+index 08b27bf..b0c5d19 100644
+--- a/crates/relay-native/Cargo.toml
++++ b/crates/relay-native/Cargo.toml
+@@ -14,7 +14,39 @@ path = "src/main.rs"
+ 
+ # On every system: the launch values are read, and refused, on all of them.
+ [dependencies]
+-relay-core = { path = "../relay-core" }
++# The tunnel's HTTP/2 client (design, Decision 10), with the types it takes.
++bytes = { version = "1.12.2", default-features = false, features = ["std"] }
++h2 = { version = "0.4.21", default-features = false }
++http = { version = "1.6.0", default-features = false, features = ["std"] }
++# The four hashes of a ledger hash block, and the ledger's ed25519-sha512
++# signature (build-ledger v1); pure Rust, one digest version for all.
++blake2 = { version = "0.11.0", default-features = false }
++ed25519-dalek = { version = "3.0.0", default-features = false, features = ["fast", "zeroize"] }
++# The authority's and its leaves' ECDSA P-256 keys and signatures, and
++# serial numbers' randomness (design, Decisions 5 and 6); pure Rust.
++graviola = { version = "0.4.6", default-features = false }
++httparse = { version = "1.10.1", default-features = false }
++md-5 = { version = "0.11.0", default-features = false }
++# TLS on both sides, at least 0.23.46 (RUSTSEC-2026-0349), with no
++# built-in provider: rustls-graviola's, pure Rust (design, Decision 5).
++rustls = { version = "0.23.48", default-features = false, features = ["std", "tls12"] }
++rustls-graviola = { version = "0.4.6", default-features = false }
++sha1 = { version = "0.11.0", default-features = false }
++sha2 = { version = "0.11.3", default-features = false }
++# The frame path's TCP/IP stack (host mode, and the unikernel's frames):
++# IPv4 and TCP sockets with their wakers, under an Ethernet layer of the
++# frame path's own (ARP, framing); pure Rust, 0BSD. It
++# brings bitflags 1.3.2, the one crate deny.toml admits at a second version.
++# The runtime relay-core's tasks run on (design, Decision 9): no `net` (the
++# entry point owns the sockets), no `macros` (its attributes break
++# forbid(expect_used)), and no `fs` or `process` (deny.toml).
++# TLS over the runtime's streams, on both sides: rustls as above, with no
++# provider of its own (design, Decision 5).
++tokio-rustls = { version = "0.26.6", default-features = false, features = ["tls12"] }
++
++[dev-dependencies]
++# Tests build their runtime by hand, with time paused.
++tokio = { version = "1.54.1", default-features = false, features = ["rt", "sync", "time", "io-util", "test-util"] }
+ 
+ # Linux alone: elsewhere the binary refuses to run.
+ [target.'cfg(target_os = "linux")'.dependencies]
+@@ -40,17 +72,17 @@ netlink-sys = { version = "0.9.0", default-features = false }
+ # lint-sources` fails on any other `unsafe` or `allow(unsafe_code)`
+ # (docs/invariants.md, "No `unsafe`").
+ [lints.rust]
+-unsafe_code = "deny"
++unsafe_code = "forbid"
+ 
+ [lints.clippy]
+ all = { level = "warn", priority = -1 }
+ pedantic = { level = "warn", priority = -1 }
+-incompatible_msrv = "deny"
+-disallowed_types = "deny"
+-disallowed_methods = "deny"
+-unwrap_used = "deny"
+-expect_used = "deny"
+-panic = "deny"
+-todo = "deny"
+-unimplemented = "deny"
+-dbg_macro = "deny"
++incompatible_msrv = "forbid"
++disallowed_types = "forbid"
++disallowed_methods = "forbid"
++unwrap_used = "forbid"
++expect_used = "forbid"
++panic = "forbid"
++todo = "forbid"
++unimplemented = "forbid"
++dbg_macro = "forbid"
+diff --git a/crates/relay-native/src/args.rs b/crates/relay-native/src/args.rs
+index 75289ae..0aa7a71 100644
+--- a/crates/relay-native/src/args.rs
++++ b/crates/relay-native/src/args.rs
+@@ -10,7 +10,7 @@
+ use std::ffi::OsString;
+ use std::net::SocketAddr;
+ 
+-use relay_core::claim::token;
++use crate::claim::token;
+ 
+ /// The usage block written after the refusals.
+ pub const USAGE: &str =
+diff --git a/crates/relay-core/src/base64.rs b/crates/relay-native/src/base64.rs
+similarity index 100%
+rename from crates/relay-core/src/base64.rs
+rename to crates/relay-native/src/base64.rs
+diff --git a/crates/relay-core/src/cbor.rs b/crates/relay-native/src/cbor.rs
+similarity index 100%
+rename from crates/relay-core/src/cbor.rs
+rename to crates/relay-native/src/cbor.rs
+diff --git a/crates/relay-core/src/claim.rs b/crates/relay-native/src/claim.rs
+similarity index 100%
+rename from crates/relay-core/src/claim.rs
+rename to crates/relay-native/src/claim.rs
+diff --git a/crates/relay-core/src/claim/endpoint.rs b/crates/relay-native/src/claim/endpoint.rs
+similarity index 100%
+rename from crates/relay-core/src/claim/endpoint.rs
+rename to crates/relay-native/src/claim/endpoint.rs
+diff --git a/crates/relay-core/src/claim/endpoint/tests.rs b/crates/relay-native/src/claim/endpoint/tests.rs
+similarity index 100%
+rename from crates/relay-core/src/claim/endpoint/tests.rs
+rename to crates/relay-native/src/claim/endpoint/tests.rs
+diff --git a/crates/relay-core/src/claim/tests.rs b/crates/relay-native/src/claim/tests.rs
+similarity index 100%
+rename from crates/relay-core/src/claim/tests.rs
+rename to crates/relay-native/src/claim/tests.rs
+diff --git a/crates/relay-core/src/claim/token.rs b/crates/relay-native/src/claim/token.rs
+similarity index 100%
+rename from crates/relay-core/src/claim/token.rs
+rename to crates/relay-native/src/claim/token.rs
+diff --git a/crates/relay-core/src/clock.rs b/crates/relay-native/src/clock.rs
+similarity index 100%
+rename from crates/relay-core/src/clock.rs
+rename to crates/relay-native/src/clock.rs
+diff --git a/crates/relay-core/src/collector.rs b/crates/relay-native/src/collector.rs
+similarity index 100%
+rename from crates/relay-core/src/collector.rs
+rename to crates/relay-native/src/collector.rs
+diff --git a/crates/relay-core/src/collector/tests.rs b/crates/relay-native/src/collector/tests.rs
+similarity index 100%
+rename from crates/relay-core/src/collector/tests.rs
+rename to crates/relay-native/src/collector/tests.rs
+diff --git a/crates/relay-core/src/collector/tunnel.rs b/crates/relay-native/src/collector/tunnel.rs
+similarity index 100%
+rename from crates/relay-core/src/collector/tunnel.rs
+rename to crates/relay-native/src/collector/tunnel.rs
+diff --git a/crates/relay-core/src/control.rs b/crates/relay-native/src/control.rs
+similarity index 100%
+rename from crates/relay-core/src/control.rs
+rename to crates/relay-native/src/control.rs
+diff --git a/crates/relay-core/src/control/tests.rs b/crates/relay-native/src/control/tests.rs
+similarity index 100%
+rename from crates/relay-core/src/control/tests.rs
+rename to crates/relay-native/src/control/tests.rs
+diff --git a/crates/relay-core/src/dhcp.rs b/crates/relay-native/src/dhcp.rs
+similarity index 100%
+rename from crates/relay-core/src/dhcp.rs
+rename to crates/relay-native/src/dhcp.rs
+diff --git a/crates/relay-core/src/dns.rs b/crates/relay-native/src/dns.rs
+similarity index 100%
+rename from crates/relay-core/src/dns.rs
+rename to crates/relay-native/src/dns.rs
+diff --git a/crates/relay-core/src/dns/resolver.rs b/crates/relay-native/src/dns/resolver.rs
+similarity index 100%
+rename from crates/relay-core/src/dns/resolver.rs
+rename to crates/relay-native/src/dns/resolver.rs
+diff --git a/crates/relay-core/src/dns/resolver/tests.rs b/crates/relay-native/src/dns/resolver/tests.rs
+similarity index 100%
+rename from crates/relay-core/src/dns/resolver/tests.rs
+rename to crates/relay-native/src/dns/resolver/tests.rs
+diff --git a/crates/relay-core/src/dns/tests.rs b/crates/relay-native/src/dns/tests.rs
+similarity index 100%
+rename from crates/relay-core/src/dns/tests.rs
+rename to crates/relay-native/src/dns/tests.rs
+diff --git a/crates/relay-core/src/guest.rs b/crates/relay-native/src/guest.rs
+similarity index 100%
+rename from crates/relay-core/src/guest.rs
+rename to crates/relay-native/src/guest.rs
+diff --git a/crates/relay-core/src/guest/tests.rs b/crates/relay-native/src/guest/tests.rs
+similarity index 100%
+rename from crates/relay-core/src/guest/tests.rs
+rename to crates/relay-native/src/guest/tests.rs
+diff --git a/crates/relay-core/src/hex.rs b/crates/relay-native/src/hex.rs
+similarity index 100%
+rename from crates/relay-core/src/hex.rs
+rename to crates/relay-native/src/hex.rs
+diff --git a/crates/relay-core/src/http.rs b/crates/relay-native/src/http.rs
+similarity index 100%
+rename from crates/relay-core/src/http.rs
+rename to crates/relay-native/src/http.rs
+diff --git a/crates/relay-core/src/http/tests.rs b/crates/relay-native/src/http/tests.rs
+similarity index 100%
+rename from crates/relay-core/src/http/tests.rs
+rename to crates/relay-native/src/http/tests.rs
+diff --git a/crates/relay-core/src/io.rs b/crates/relay-native/src/io.rs
+similarity index 93%
+rename from crates/relay-core/src/io.rs
+rename to crates/relay-native/src/io.rs
+index 9b57027..dfecf5d 100644
+--- a/crates/relay-core/src/io.rs
++++ b/crates/relay-native/src/io.rs
+@@ -50,16 +50,6 @@ pub trait DatagramDialer: Send + Sync {
+     fn open(&self, to: SocketAddr) -> BoxFuture<'_, io::Result<Box<dyn Datagrams>>>;
+ }
+ 
+-/// A frame link (host mode's build link): one Ethernet frame per call, each
+-/// way, as the datagrams of a frame socket carry them.
+-pub trait Frames: Send + Sync {
+-    /// The next frame.
+-    fn recv(&self) -> BoxFuture<'_, io::Result<Vec<u8>>>;
+-    /// Sends `frame`. A link that drops it for the moment, as a lossy link
+-    /// would, answers `Ok`.
+-    fn send<'a>(&'a self, frame: &'a [u8]) -> BoxFuture<'a, io::Result<()>>;
+-}
+-
+ /// A TLS stream whose write ends once the stream under it has taken every
+ /// record of it. A rustls stream answers a write when it holds the bytes,
+ /// and keeps what the stream under it cannot take at that moment until it is
+diff --git a/crates/relay-core/src/json.rs b/crates/relay-native/src/json.rs
+similarity index 100%
+rename from crates/relay-core/src/json.rs
+rename to crates/relay-native/src/json.rs
+diff --git a/crates/relay-core/src/ledger.rs b/crates/relay-native/src/ledger.rs
+similarity index 100%
+rename from crates/relay-core/src/ledger.rs
+rename to crates/relay-native/src/ledger.rs
+diff --git a/crates/relay-core/src/ledger/tests.rs b/crates/relay-native/src/ledger/tests.rs
+similarity index 100%
+rename from crates/relay-core/src/ledger/tests.rs
+rename to crates/relay-native/src/ledger/tests.rs
+diff --git a/crates/relay-core/src/ledger/writer.rs b/crates/relay-native/src/ledger/writer.rs
+similarity index 100%
+rename from crates/relay-core/src/ledger/writer.rs
+rename to crates/relay-native/src/ledger/writer.rs
+diff --git a/crates/relay-core/src/log.rs b/crates/relay-native/src/log.rs
+similarity index 100%
+rename from crates/relay-core/src/log.rs
+rename to crates/relay-native/src/log.rs
+diff --git a/crates/relay-native/src/main.rs b/crates/relay-native/src/main.rs
+index 44bc375..5aa1a77 100644
+--- a/crates/relay-native/src/main.rs
++++ b/crates/relay-native/src/main.rs
+@@ -25,19 +25,51 @@
+ // unsafe_code is denied, not forbidden, here alone: the one `unsafe` call
+ // the relay makes, the adoption of host mode's frame socket, is allowed at
+ // its site (docs/invariants.md, "No `unsafe`").
+-#![deny(unsafe_code)]
++#![forbid(unsafe_code)]
++
+ 
+ mod args;
++mod base64;
++mod cbor;
++mod claim;
++mod clock;
++mod collector;
++mod control;
++mod dhcp;
++mod dns;
++mod guest;
++mod hex;
++mod http;
++mod io;
++mod json;
++mod ledger;
++mod log;
++mod proxy;
++mod serve;
++mod session;
++mod start;
++mod tls;
++mod truststore;
++mod upstream;
+ #[cfg(target_os = "linux")]
+ mod unix;
+ 
+ use std::io::Write as _;
+ use std::process::ExitCode;
+ 
++/// The version the relay was built as, which its start line gives: a
++/// release's build sets `RELAY_VERSION` to its tag's (CONTRIBUTING.md,
++/// "Releasing"). It is read as the relay compiles, never as it runs. A build
++/// without it is no release and says so.
++pub const VERSION: &str = match option_env!("RELAY_VERSION") {
++    Some(version) => version,
++    None => "dev",
++};
++
+ fn main() -> ExitCode {
+     let launch = args::parse(
+         std::env::args_os().skip(1),
+-        std::env::var_os(relay_core::claim::token::VAR),
++        std::env::var_os(crate::claim::token::VAR),
+     );
+     let mut stderr = std::io::stderr().lock();
+     let launch = match launch {
+diff --git a/crates/relay-core/src/proxy.rs b/crates/relay-native/src/proxy.rs
+similarity index 100%
+rename from crates/relay-core/src/proxy.rs
+rename to crates/relay-native/src/proxy.rs
+diff --git a/crates/relay-core/src/proxy/reserved.rs b/crates/relay-native/src/proxy/reserved.rs
+similarity index 100%
+rename from crates/relay-core/src/proxy/reserved.rs
+rename to crates/relay-native/src/proxy/reserved.rs
+diff --git a/crates/relay-core/src/proxy/tests.rs b/crates/relay-native/src/proxy/tests.rs
+similarity index 100%
+rename from crates/relay-core/src/proxy/tests.rs
+rename to crates/relay-native/src/proxy/tests.rs
+diff --git a/crates/relay-core/src/serve.rs b/crates/relay-native/src/serve.rs
+similarity index 86%
+rename from crates/relay-core/src/serve.rs
+rename to crates/relay-native/src/serve.rs
+index be81523..40a4509 100644
+--- a/crates/relay-core/src/serve.rs
++++ b/crates/relay-native/src/serve.rs
+@@ -6,8 +6,6 @@ use std::io;
+ use std::sync::Arc;
+ use std::time::Duration;
+ 
+-use crate::claim::BuildLink;
+-use crate::frames::Link;
+ use crate::io::{BoxFuture, BoxStream, Datagrams, Listener};
+ use crate::log::{Level, Log};
+ use crate::proxy::Conn;
+@@ -141,35 +139,6 @@ impl Server {
+         let (name, socket) = ports.dns_udp;
+         self.keep_serving(name, Arc::clone(&services.dns).serve_udp(socket, relay));
+     }
+-
+-    /// Claims the frame link `frames` for `link` and serves the build on it:
+-    /// the lease (GUEST-7), before the claim is answered (CLAIM-37), and
+-    /// every port (GUEST-6).
+-    ///
+-    /// # Errors
+-    ///
+-    /// Why the link cannot be claimed.
+-    pub fn serve_frames(
+-        &self,
+-        services: &Services,
+-        frames: &Link,
+-        link: BuildLink,
+-    ) -> Result<(), String> {
+-        let ports = frames.claim(link)?;
+-        let on = |port: &str| format!("the frame link's port {port}");
+-        self.keep_serving(on("67/udp"), crate::dhcp::serve(ports.lease, link));
+-        self.serve_on(
+-            services,
+-            Ports {
+-                proxy: (on("80 and every other"), ports.proxy),
+-                intercept: (on("443"), ports.intercept),
+-                control: (on("8300"), ports.control),
+-                dns_tcp: (on("53/tcp"), ports.dns_tcp),
+-                dns_udp: (on("53/udp"), ports.dns),
+-            },
+-        );
+-        Ok(())
+-    }
+ }
+ 
+ #[cfg(test)]
+diff --git a/crates/relay-core/src/session.rs b/crates/relay-native/src/session.rs
+similarity index 100%
+rename from crates/relay-core/src/session.rs
+rename to crates/relay-native/src/session.rs
+diff --git a/crates/relay-core/src/session/tests.rs b/crates/relay-native/src/session/tests.rs
+similarity index 100%
+rename from crates/relay-core/src/session/tests.rs
+rename to crates/relay-native/src/session/tests.rs
+diff --git a/crates/relay-core/src/start.rs b/crates/relay-native/src/start.rs
+similarity index 100%
+rename from crates/relay-core/src/start.rs
+rename to crates/relay-native/src/start.rs
+diff --git a/crates/relay-core/src/start/tests.rs b/crates/relay-native/src/start/tests.rs
+similarity index 100%
+rename from crates/relay-core/src/start/tests.rs
+rename to crates/relay-native/src/start/tests.rs
+diff --git a/crates/relay-core/src/tls.rs b/crates/relay-native/src/tls.rs
+similarity index 100%
+rename from crates/relay-core/src/tls.rs
+rename to crates/relay-native/src/tls.rs
+diff --git a/crates/relay-core/src/tls/der.rs b/crates/relay-native/src/tls/der.rs
+similarity index 100%
+rename from crates/relay-core/src/tls/der.rs
+rename to crates/relay-native/src/tls/der.rs
+diff --git a/crates/relay-core/src/tls/tests.rs b/crates/relay-native/src/tls/tests.rs
+similarity index 100%
+rename from crates/relay-core/src/tls/tests.rs
+rename to crates/relay-native/src/tls/tests.rs
+diff --git a/crates/relay-core/src/truststore.rs b/crates/relay-native/src/truststore.rs
+similarity index 100%
+rename from crates/relay-core/src/truststore.rs
+rename to crates/relay-native/src/truststore.rs
+diff --git a/crates/relay-core/src/truststore/tests.rs b/crates/relay-native/src/truststore/tests.rs
+similarity index 100%
+rename from crates/relay-core/src/truststore/tests.rs
+rename to crates/relay-native/src/truststore/tests.rs
+diff --git a/crates/relay-native/src/unix.rs b/crates/relay-native/src/unix.rs
+index 90fc82b..9491b59 100644
+--- a/crates/relay-native/src/unix.rs
++++ b/crates/relay-native/src/unix.rs
+@@ -1,7 +1,5 @@
+ //! The relay on Linux: its runtime, its sockets, its signals.
+ 
+-mod frames;
+-mod host;
+ mod kernel;
+ mod net;
+ mod netlink;
+@@ -11,12 +9,12 @@ use std::io::Write as _;
+ use std::process::ExitCode;
+ use std::sync::{Arc, OnceLock};
+ 
+-use relay_core::claim::Mode;
+-use relay_core::claim::endpoint::{Ended, Endpoint, Starter};
+-use relay_core::log::{Level, Log as _, Stderr};
+-use relay_core::serve::Server;
+-use relay_core::session::Completion;
+-use relay_core::start::{Platform, Services, Start};
++use crate::claim::Mode;
++use crate::claim::endpoint::{Ended, Endpoint, Starter};
++use crate::log::{Level, Log as _, Stderr};
++use crate::serve::Server;
++use crate::session::Completion;
++use crate::start::{Platform, Services, Start};
+ 
+ use crate::args;
+ 
+@@ -39,21 +37,6 @@ fn keep_completion(services: &Services) {
+ 
+ /// Serves the claim, then the build, until SIGTERM or SIGINT.
+ pub fn serve(launch: args::Launch) -> ExitCode {
+-    // Host mode's frame socket is adopted first, before any thread starts
+-    // or the relay opens a descriptor (frames::adopt).
+-    let socket = match launch.link {
+-        args::BuildLink::Fd(fd) => match frames::open(fd) {
+-            Ok(socket) => Some(socket),
+-            Err(why) => {
+-                let _ = writeln!(
+-                    std::io::stderr(),
+-                    "relay: --fd={fd} is not a datagram socket: host mode takes the build link's frame socket ({why})"
+-                );
+-                return ExitCode::FAILURE;
+-            }
+-        },
+-        args::BuildLink::Interface(_) => None,
+-    };
+     // Before any other thread, so that every one has them blocked.
+     stop_on_signal();
+     // No core file: the relay's keys live in its memory.
+@@ -68,7 +51,7 @@ pub fn serve(launch: args::Launch) -> ExitCode {
+             return ExitCode::FAILURE;
+         }
+     };
+-    runtime.block_on(run(launch, socket))
++    runtime.block_on(run(launch))
+ }
+ 
+ /// Ends the process on SIGTERM or SIGINT, as PID 1 in a container too:
+@@ -107,7 +90,7 @@ fn stop_status(ended: Result<(), String>) -> i32 {
+     }
+ }
+ 
+-async fn run(launch: args::Launch, socket: Option<std::os::unix::net::UnixDatagram>) -> ExitCode {
++async fn run(launch: args::Launch) -> ExitCode {
+     let link = match &launch.link {
+         args::BuildLink::Interface(name) => format!("build interface {name}"),
+         args::BuildLink::Fd(fd) => format!("fd {fd}"),
+@@ -116,12 +99,12 @@ async fn run(launch: args::Launch, socket: Option<std::os::unix::net::UnixDatagr
+         Level::Info,
+         &format!(
+             "relay {} started: mode {}, claim address {}, {link}",
+-            relay_core::VERSION,
++            crate::VERSION,
+             launch.mode.name(),
+             launch.claim_addr,
+         ),
+     );
+-    let (mode, platform) = match platform_of(&launch, socket) {
++    let (mode, platform) = match platform_of(&launch) {
+         Ok(chosen) => chosen,
+         Err(why) => {
+             let _ = writeln!(std::io::stderr(), "relay: {why}");
+@@ -158,29 +141,19 @@ async fn run(launch: args::Launch, socket: Option<std::os::unix::net::UnixDatagr
+ /// cannot start in it.
+ fn platform_of(
+     launch: &args::Launch,
+-    socket: Option<std::os::unix::net::UnixDatagram>,
+ ) -> Result<(Mode, Arc<dyn Platform>), String> {
+-    match (launch.mode, &launch.link, socket) {
+-        (args::Mode::Host, args::BuildLink::Fd(fd), Some(socket)) => {
+-            let socket =
+-                frames::Socket::new(socket).map_err(|e| format!("the frame socket: {e}"))?;
+-            let (link, running) = relay_core::frames::Link::new(Arc::new(socket), Arc::new(Stderr));
+-            // Read from now on, and dropped until the claim; a failure of
+-            // the descriptor ends the relay (decision 11).
+-            server().keep_serving(format!("the frame socket fd {fd}"), running);
+-            Ok((Mode::Host, Arc::new(host::Host::new(link))))
+-        }
+-        (args::Mode::Container, args::BuildLink::Interface(name), _) => Ok((
++    match (launch.mode, &launch.link) {
++        (args::Mode::Container, args::BuildLink::Interface(name)) => Ok((
+             Mode::Container,
+             Arc::new(kernel::Container {
+                 build_if: name.clone(),
+             }),
+         )),
+-        (args::Mode::Vm, args::BuildLink::Interface(name), _) => {
++        (args::Mode::Vm, args::BuildLink::Interface(name)) => {
+             Ok((Mode::Vm, Arc::new(vm::Vm::new(name)?)))
+         }
+         // args::parse gives each mode its own kind of link, so none gets here.
+-        (mode, _, _) => Err(format!(
++        (mode, _) => Err(format!(
+             "--mode={} was started without the build link it takes",
+             mode.name()
+         )),
+@@ -191,11 +164,11 @@ fn platform_of(
+ mod tests {
+     use std::sync::Arc;
+ 
+-    use relay_core::claim::endpoint::{Ended, Endpoint, Starter};
+-    use relay_core::claim::{Claim, Mode, Refusal};
+-    use relay_core::collector::tunnel::Tunnel;
+-    use relay_core::io::BoxFuture;
+-    use relay_core::log::{Level, Log};
++    use crate::claim::endpoint::{Ended, Endpoint, Starter};
++    use crate::claim::{Claim, Mode, Refusal};
++    use crate::collector::tunnel::Tunnel;
++    use crate::io::BoxFuture;
++    use crate::log::{Level, Log};
+     use tokio::io::{AsyncReadExt as _, AsyncWriteExt as _};
+ 
+     use super::{net, stop_status};
+diff --git a/crates/relay-native/src/unix/frames.rs b/crates/relay-native/src/unix/frames.rs
+deleted file mode 100644
+index f79ee15..0000000
+--- a/crates/relay-native/src/unix/frames.rs
++++ /dev/null
+@@ -1,193 +0,0 @@
+-//! Host mode's frame socket (FORM-28, FORM-35): the descriptor `--fd`
+-//! names, an `AF_UNIX` `SOCK_DGRAM` socket that carries one Ethernet frame
+-//! per datagram. The relay adopts it once, at start, with the one `unsafe`
+-//! call the relay makes ([`adopt`]; docs/invariants.md, "No `unsafe`"), and
+-//! then reads and writes it through tokio's safe `UnixDatagram`.
+-
+-use std::io;
+-use std::os::fd::{FromRawFd as _, OwnedFd, RawFd};
+-use std::os::unix::net::UnixDatagram as StdDatagram;
+-
+-use nix::errno::Errno;
+-use nix::sys::socket::{AddressFamily, SockType, SockaddrLike as _, SockaddrStorage, sockopt};
+-use relay_core::io::{BoxFuture, Frames};
+-use tokio::net::UnixDatagram;
+-
+-/// The largest datagram read: more than any Ethernet frame the link
+-/// carries (an IP MTU of 1500 and its 14-byte header), so that an
+-/// oversized one is read whole and dropped by the stack, not cut.
+-const READ: usize = 65_536;
+-
+-/// Takes ownership of descriptor `fd`.
+-///
+-/// It is called once, from [`open`], before any thread starts and before
+-/// the relay opens any descriptor of its own, and only after `getsockname`
+-/// has answered for `fd`: so `fd` is open, it is the one the launcher
+-/// passed (FORM-35: the build link's frame socket, which the relay alone
+-/// owns), and no other owner in the process can close it or adopt it.
+-#[allow(unsafe_code)]
+-fn adopt(fd: RawFd) -> OwnedFd {
+-    // SAFETY: I/O safety alone is at stake: `fd` is open (getsockname
+-    // answered for it), and nothing else in the process owns it, since
+-    // this runs once, before any other thread or descriptor exists, on the
+-    // descriptor the launcher handed the relay to own (FORM-35).
+-    unsafe { OwnedFd::from_raw_fd(fd) }
+-}
+-
+-/// The frame socket `fd` names, adopted and checked: an open `AF_UNIX`
+-/// socket of type `SOCK_DGRAM`. Called at start, after the arguments are
+-/// read and before anything else (docs/invariants.md, "No `unsafe`").
+-///
+-/// # Errors
+-///
+-/// Why `fd` is not such a socket, for `relay: --fd=<n> is not a datagram
+-/// socket: ...`.
+-pub fn open(fd: RawFd) -> Result<StdDatagram, String> {
+-    let name = nix::sys::socket::getsockname::<SockaddrStorage>(fd).map_err(|e| match e {
+-        Errno::EBADF => "it is not open".to_owned(),
+-        Errno::ENOTSOCK => "it is not a socket".to_owned(),
+-        e => format!("getsockname: {e}"),
+-    })?;
+-    let socket = adopt(fd);
+-    check(
+-        name.family(),
+-        nix::sys::socket::getsockopt(&socket, sockopt::SockType),
+-    )?;
+-    Ok(StdDatagram::from(socket))
+-}
+-
+-/// Whether the family and type of a socket are a frame socket's.
+-fn check(family: Option<AddressFamily>, kind: nix::Result<SockType>) -> Result<(), String> {
+-    match family {
+-        Some(AddressFamily::Unix) => {}
+-        Some(other) => return Err(format!("its family is {other:?}, not AF_UNIX")),
+-        None => return Err("its family is not AF_UNIX".to_owned()),
+-    }
+-    match kind {
+-        Ok(SockType::Datagram) => Ok(()),
+-        Ok(other) => Err(format!("its type is {other:?}, not SOCK_DGRAM")),
+-        Err(e) => Err(format!("reading its type: {e}")),
+-    }
+-}
+-
+-/// The frame socket, on the runtime.
+-pub struct Socket(UnixDatagram);
+-
+-impl Socket {
+-    /// `socket` on the runtime that is current.
+-    ///
+-    /// # Errors
+-    ///
+-    /// Why the runtime cannot take it.
+-    pub fn new(socket: StdDatagram) -> io::Result<Self> {
+-        socket.set_nonblocking(true)?;
+-        UnixDatagram::from_std(socket).map(Self)
+-    }
+-}
+-
+-/// Whether a send failed for the moment (decision 11): the socket's buffer
+-/// is full, and the frame is dropped as a lossy link drops it.
+-fn for_the_moment(e: &io::Error) -> bool {
+-    e.kind() == io::ErrorKind::WouldBlock || e.raw_os_error() == Some(Errno::ENOBUFS as i32)
+-}
+-
+-impl Frames for Socket {
+-    fn recv(&self) -> BoxFuture<'_, io::Result<Vec<u8>>> {
+-        Box::pin(async move {
+-            let mut frame = vec![0; READ];
+-            let n = self.0.recv(&mut frame).await?;
+-            frame.truncate(n);
+-            Ok(frame)
+-        })
+-    }
+-
+-    fn send<'a>(&'a self, frame: &'a [u8]) -> BoxFuture<'a, io::Result<()>> {
+-        Box::pin(async move {
+-            match self.0.try_send(frame) {
+-                Err(e) if !for_the_moment(&e) => Err(e),
+-                _ => Ok(()),
+-            }
+-        })
+-    }
+-}
+-
+-#[cfg(test)]
+-mod tests {
+-    use std::io;
+-
+-    use nix::errno::Errno;
+-    use nix::sys::socket::{AddressFamily, SockType};
+-
+-    use std::net::UdpSocket;
+-    use std::os::fd::{AsRawFd as _, IntoRawFd as _, RawFd};
+-    use std::os::unix::net::{UnixDatagram, UnixStream};
+-
+-    use super::{check, for_the_moment, open};
+-
+-    /// Why `open` refuses `fd`, or `None` if it adopts it.
+-    fn refusal(fd: RawFd) -> Option<String> {
+-        open(fd).err()
+-    }
+-
+-    #[test]
+-    fn open_adopts_a_unix_datagram_socket_and_refuses_anything_else() {
+-        // Each socket's descriptor is given up to `open`, which owns it
+-        // from then on, as the relay owns the launcher's.
+-        let (relay, build) = UnixDatagram::pair().expect("a datagram pair");
+-        let adopted = open(relay.into_raw_fd()).expect("a frame socket is adopted");
+-        adopted.send(b"frame").expect("the adopted socket sends");
+-        let mut got = [0; 8];
+-        assert_eq!(build.recv(&mut got).expect("the build side reads"), 5);
+-
+-        assert_eq!(refusal(RawFd::MAX), Some("it is not open".to_owned()));
+-
+-        let (reader, _writer) = std::io::pipe().expect("a pipe");
+-        assert_eq!(
+-            refusal(reader.as_raw_fd()),
+-            Some("it is not a socket".to_owned())
+-        );
+-
+-        let (stream, _other) = UnixStream::pair().expect("a stream pair");
+-        assert_eq!(
+-            refusal(stream.into_raw_fd()),
+-            Some("its type is Stream, not SOCK_DGRAM".to_owned())
+-        );
+-
+-        let udp = UdpSocket::bind("127.0.0.1:0").expect("a UDP socket");
+-        assert_eq!(
+-            refusal(udp.into_raw_fd()),
+-            Some("its family is Inet, not AF_UNIX".to_owned())
+-        );
+-    }
+-
+-    #[test]
+-    fn only_a_unix_datagram_socket_is_a_frame_socket() {
+-        assert_eq!(
+-            check(Some(AddressFamily::Unix), Ok(SockType::Datagram)),
+-            Ok(())
+-        );
+-        assert_eq!(
+-            check(Some(AddressFamily::Unix), Ok(SockType::Stream)),
+-            Err("its type is Stream, not SOCK_DGRAM".to_owned())
+-        );
+-        assert_eq!(
+-            check(Some(AddressFamily::Inet), Ok(SockType::Datagram)),
+-            Err("its family is Inet, not AF_UNIX".to_owned())
+-        );
+-        assert_eq!(
+-            check(Some(AddressFamily::Unix), Err(Errno::EINVAL)),
+-            Err(format!("reading its type: {}", Errno::EINVAL))
+-        );
+-    }
+-
+-    #[test]
+-    fn a_full_buffer_drops_the_frame_and_anything_else_fails() {
+-        assert!(for_the_moment(&io::Error::from(io::ErrorKind::WouldBlock)));
+-        assert!(for_the_moment(&io::Error::from_raw_os_error(
+-            Errno::ENOBUFS as i32
+-        )));
+-        assert!(!for_the_moment(&io::Error::from_raw_os_error(
+-            Errno::ECONNREFUSED as i32
+-        )));
+-    }
+-}
+diff --git a/crates/relay-native/src/unix/host.rs b/crates/relay-native/src/unix/host.rs
+deleted file mode 100644
+index c364979..0000000
+--- a/crates/relay-native/src/unix/host.rs
++++ /dev/null
+@@ -1,76 +0,0 @@
+-//! Host mode's platform: the relay's own stack on the frame socket `--fd`
+-//! names (FORM-28). The segment is the claim's `build_link` (CLAIM-39),
+-//! which a host-mode claim must carry; the relay serves on the frame link
+-//! alone (GUEST-57), and upstream through the host's own sockets, refusing
+-//! the host's own ranges (GUEST-46).
+-
+-use std::sync::{Arc, OnceLock};
+-
+-use relay_core::claim::{BuildLink, Claim, Refusal};
+-use relay_core::clock::{Clock, SystemClock};
+-use relay_core::frames::Link;
+-use relay_core::io::{BoxFuture, DatagramDialer, Dialer};
+-use relay_core::log::{Log, Stderr};
+-use relay_core::start::{Platform, Segment, Services};
+-
+-use super::net::{Tcp, UdpDialer};
+-
+-/// Host mode's platform.
+-pub struct Host {
+-    link: Link,
+-    /// The build link, once a claim is taken.
+-    claimed: OnceLock<BuildLink>,
+-}
+-
+-impl Host {
+-    /// The platform on `link`, whose stack already runs.
+-    pub fn new(link: Link) -> Self {
+-        Self {
+-            link,
+-            claimed: OnceLock::new(),
+-        }
+-    }
+-}
+-
+-impl Platform for Host {
+-    fn configure<'a>(&'a self, claim: &'a Claim) -> BoxFuture<'a, Result<Segment, Refusal>> {
+-        Box::pin(async move {
+-            // A host-mode claim without one is refused when it is read.
+-            let link = claim
+-                .build_link
+-                .ok_or_else(|| Refusal::Refused("build_link: host mode needs one".to_owned()))?;
+-            let _ = self.claimed.set(link);
+-            Ok(Segment {
+-                relay: link.relay,
+-                link: Some((link.network, link.len)),
+-            })
+-        })
+-    }
+-
+-    fn listen(&self, services: Services) -> BoxFuture<'_, Result<(), String>> {
+-        Box::pin(async move {
+-            let link = *self
+-                .claimed
+-                .get()
+-                .ok_or_else(|| "the frame link has no build link".to_owned())?;
+-            super::keep_completion(&services);
+-            super::server().serve_frames(&services, &self.link, link)
+-        })
+-    }
+-
+-    fn dialer(&self) -> Arc<dyn Dialer> {
+-        Arc::new(Tcp)
+-    }
+-
+-    fn datagrams(&self) -> Arc<dyn DatagramDialer> {
+-        Arc::new(UdpDialer)
+-    }
+-
+-    fn clock(&self) -> Arc<dyn Clock> {
+-        Arc::new(SystemClock)
+-    }
+-
+-    fn log(&self) -> Arc<dyn Log> {
+-        Arc::new(Stderr)
+-    }
+-}
+diff --git a/crates/relay-native/src/unix/kernel.rs b/crates/relay-native/src/unix/kernel.rs
+index c9175f3..bdfb0fa 100644
+--- a/crates/relay-native/src/unix/kernel.rs
++++ b/crates/relay-native/src/unix/kernel.rs
+@@ -8,12 +8,12 @@ use std::net::{Ipv4Addr, SocketAddr};
+ use std::sync::Arc;
+ 
+ use nix::sys::socket::SockaddrIn;
+-use relay_core::claim::{Claim, Refusal};
+-use relay_core::clock::{Clock, SystemClock};
+-use relay_core::io::{BoxFuture, DatagramDialer, Datagrams, Dialer, Listener};
+-use relay_core::log::{Log, Stderr};
+-use relay_core::serve::{Ports, Server};
+-use relay_core::start::{Platform, Segment, Services};
++use crate::claim::{Claim, Refusal};
++use crate::clock::{Clock, SystemClock};
++use crate::io::{BoxFuture, DatagramDialer, Datagrams, Dialer, Listener};
++use crate::log::{Log, Stderr};
++use crate::serve::{Ports, Server};
++use crate::start::{Platform, Segment, Services};
+ use tokio::net::UdpSocket;
+ 
+ use super::net::{self, Tcp, Udp, UdpDialer};
+@@ -125,7 +125,7 @@ pub async fn serve(services: Services) -> Result<(), String> {
+     };
+     let proxy = bind(PROXY).await?;
+     let intercept = bind(INTERCEPT).await?;
+-    let control = bind(relay_core::control::PORT).await?;
++    let control = bind(crate::control::PORT).await?;
+     let dns_tcp = bind(DNS).await?;
+     let dns_udp = UdpSocket::bind(at(DNS))
+         .await
+diff --git a/crates/relay-native/src/unix/net.rs b/crates/relay-native/src/unix/net.rs
+index 9c1d4b3..e480a29 100644
+--- a/crates/relay-native/src/unix/net.rs
++++ b/crates/relay-native/src/unix/net.rs
+@@ -4,7 +4,7 @@ use std::io;
+ use std::net::SocketAddr;
+ 
+ use nix::errno::Errno;
+-use relay_core::io::{BoxFuture, BoxStream, DatagramDialer, Datagrams, Dialer, Listener};
++use crate::io::{BoxFuture, BoxStream, DatagramDialer, Datagrams, Dialer, Listener};
+ use tokio::net::{TcpListener, TcpStream, UdpSocket};
+ 
+ /// Whether an accept or a receive failed for the moment, not for good: the
+@@ -145,7 +145,7 @@ mod tests {
+ 
+     use nix::errno::Errno;
+ 
+-    use relay_core::io::DatagramDialer;
++    use crate::io::DatagramDialer;
+     use tokio::net::UdpSocket;
+ 
+     use super::{UdpDialer, transient};
+diff --git a/crates/relay-native/src/unix/vm.rs b/crates/relay-native/src/unix/vm.rs
+index a905e54..8d4d819 100644
+--- a/crates/relay-native/src/unix/vm.rs
++++ b/crates/relay-native/src/unix/vm.rs
+@@ -7,11 +7,11 @@
+ use std::net::{Ipv4Addr, SocketAddr};
+ use std::sync::{Arc, OnceLock};
+ 
+-use relay_core::claim::{BuildLink, Claim, Refusal, inside, network};
+-use relay_core::clock::{Clock, SystemClock};
+-use relay_core::io::{BoxFuture, DatagramDialer, Dialer};
+-use relay_core::log::{Log, Stderr};
+-use relay_core::start::{Platform, Segment, Services};
++use crate::claim::{BuildLink, Claim, Refusal, inside, network};
++use crate::clock::{Clock, SystemClock};
++use crate::io::{BoxFuture, DatagramDialer, Dialer};
++use crate::log::{Log, Stderr};
++use crate::start::{Platform, Segment, Services};
+ use tokio::net::UdpSocket;
+ 
+ use super::kernel;
+@@ -164,7 +164,7 @@ impl Platform for Vm {
+                 let socket = lease_socket(&self.build_if).await?;
+                 let name = format!("the lease's socket on {}, port {DHCP}", self.build_if);
+                 let socket = kernel::serving_udp(socket, name.clone());
+-                super::server().keep_serving(name, relay_core::dhcp::serve(socket, link));
++                super::server().keep_serving(name, crate::dhcp::serve(socket, link));
+             }
+             kernel::serve(services).await
+         })
+diff --git a/crates/relay-core/src/upstream.rs b/crates/relay-native/src/upstream.rs
+similarity index 100%
+rename from crates/relay-core/src/upstream.rs
+rename to crates/relay-native/src/upstream.rs
+diff --git a/crates/relay-core/src/upstream/tests.rs b/crates/relay-native/src/upstream/tests.rs
+similarity index 100%
+rename from crates/relay-core/src/upstream/tests.rs
+rename to crates/relay-native/src/upstream/tests.rs

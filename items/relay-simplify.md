@@ -1,0 +1,37 @@
+# Simplify the relay: no unikernel, no host mode, one crate
+
+## What and why
+
+No driver will use the unikernel once the minimal Linux VM is there, and host
+mode was only for vz, which moves to that VM too. Both, and the crate split
+that let the unikernel share the relay's logic, go in one change. This item
+replaces `relay-unikernel-removal` and the idea `relay-host-mode-removal`.
+
+## Decided by Jeff
+
+- 2026-12-23: retire the unikernel once the new appliance has merged; he
+  archives the forks after that.
+- 2026-12-24: remove host mode fully, since it exists only for vz.
+- 2026-12-24: one change, not two items: "Simplify Relay to remove unnecessary
+  unikernel/host-mode support", and one crate if that simplifies the code.
+- 2026-12-24: the brief, approved on a card.
+
+## Decided without Jeff
+
+- The crate keeps a small library beside its `main.rs`, for the keytool test in
+  xtask (design, Decision 2).
+- One lint table for every member, at `forbid` (Decision 5).
+- `rust-version`, `incompatible_msrv` and the relay's feature-gate scan go with
+  Hermit's nightly; the `clippy::msrv` scan row stays (Decision 9).
+- The release check starts the binary in container mode on `lo` (Decision 11).
+- `spike/` stays unchanged, the M0 record (Decision 13); CI's weekly schedule
+  stays, and only its `pins-online` job goes.
+
+## For the designer
+
+- The design was written on 2026-12-24, before `relay-shape-linux-vm` merged.
+  Check it against that item's changes to `relay-release-forms`, the harness's
+  release launcher and the release workflow, then complete the step.
+- `evidence/relay-simplify/trial-one-crate.diff` is the trial merge: it compiled,
+  167 tests passed, with the nine lints and `unsafe_code` at `forbid`. No
+  conformance suite was run on it.
