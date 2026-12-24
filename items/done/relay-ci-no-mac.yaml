@@ -44,7 +44,10 @@ marks:
     by: jeff
     when: 2026-12-23T23:55:17Z
     note: Jeff approved the CI change on a card, 2026-12-23
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 4a32c1d8d992b86a79b0ee750b9fa99c2567a5a5
     by: machine:windows-desktop/windows-desktop.20261224T000002Z
-    until: 2026-12-24T02:00:43Z
+    when: 2026-12-24T00:00:51Z
+    note: merged as buildwarden/buildwarden-relay df6767921c09ffc29d850eb08c9ba6c2b69bfe2a
