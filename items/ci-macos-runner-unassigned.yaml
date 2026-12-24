@@ -21,6 +21,10 @@ triggers:
     by: wf
     raised_at: 2026-12-24T00:29:42Z
     reviewed_at: 2026-12-24T00:35:21Z
+  - kind: seam
+    why: the branch changes docs/book/src/concepts/seams.md
+    by: wf
+    raised_at: 2026-12-24T00:36:14Z
 findings:
   - id: f1
     class: fix
@@ -99,7 +103,11 @@ marks:
     by: jeff
     when: 2026-12-24T00:35:21Z
     note: Jeff passed the security review on a card, 2026-12-24T00:31:47Z, for buildwarden#203 and driver-container#4
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: c60bb31625032984e6cad8c999468cbccedaa0ee
+      buildwarden/buildwarden-driver-container: add4fe0ee7a052e9cdb1be27b5603a3a6d913a2f
     by: cloud/20261224T002652Z
-    until: 2026-12-24T02:35:38Z
+    when: 2026-12-24T00:36:14Z
+    note: 'f1 and f2 fixed, and the notes f3 to f5; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
