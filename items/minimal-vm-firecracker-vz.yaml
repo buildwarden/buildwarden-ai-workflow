@@ -117,3 +117,8 @@ leases:
   - step: publish
     by: cloud/20261224T221901Z-hold
     until: 2026-12-25T00:19:14Z
+    released: 2026-12-24T23:06:50Z
+    at:
+      buildwarden/buildwarden-relay: 6fd92afe09c90d1cce5f52bda9b08208ddf75be2
+      buildwarden/buildwarden-specs: fca57036a8839f27870932dc41d8405b16f4a54c
+    why: 'tags pushed: the pins move now'
