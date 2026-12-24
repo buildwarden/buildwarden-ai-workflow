@@ -63,8 +63,10 @@ the container driver, which is that driver's own M6 item's.
   newer version's other cases. `relay-release-forms` is pinned at v0.1.0-dev.2; its
   suite judges a release, so `make conformance` does not run it.
 - CI runs the tests that need the network and a real host as a step after `make test`
-  on Linux, macOS and Windows; what the Windows runner sends is claimed with in a job
-  on Linux, the published relay having no Windows binary.
+  on Linux and Windows; what the Windows runner sends is claimed with in a job on
+  Linux, the published relay having no Windows binary. The design has them in CI on
+  macOS too and names no native host: CI has no macOS job since #203, so the host
+  `macos-any` runs them, by a command added to `testing.md`, "macOS".
 - A certificate of the host's that by its own content is no CA for TLS servers is not
   sent, on every system: a relay takes any root it is given as able to sign for any
   site, which the host would not. That is one whose extended key usages leave out TLS
@@ -82,7 +84,10 @@ the container driver, which is that driver's own M6 item's.
 - What Go does not read and the relay takes is left out, whatever the setting is: a
   negative serial number, a key on secp256k1 or a Brainpool curve, a name with a
   character its type does not have, a critical key identifier, and more. One of
-  `upstream_ca_certs` is skipped with its line, as before q2.
+  `upstream_ca_certs` is skipped with its line, as before q2. Where its path gives no
+  other certificate, as when it has a file of its own, the build stops all the same:
+  a configured path that gives nothing to send is an error, as it was before this item.
+  The error's fix asks for a certificate "that warden can read".
 - So the public root EC-ACC, with its negative serial number, stops no build and is not
   sent, though the relay would take it. Ubuntu's `ca-certificates` have it up to 20211016
   (22.04's first), and not from 20230311 on.
