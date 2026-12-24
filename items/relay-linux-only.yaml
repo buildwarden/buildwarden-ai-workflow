@@ -62,3 +62,7 @@ marks:
     by: cloud/20261224T002400Z
     when: 2026-12-24T00:54:43Z
     note: 'PR 20 at 9b50aca: gate and CI green; release dry run passes with no Mac runner; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261224T002400Z
+    until: 2026-12-24T02:55:13Z
