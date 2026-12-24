@@ -69,6 +69,14 @@ findings:
     by: cloud/20261224T200135Z
     found_at:
       buildwarden/buildwarden-relay: 43915e1088bf5a720aefd8d83c0a86d1bb52a1e3
+  - id: f3
+    class: note
+    rule: docs/running.md
+    where: buildwarden/buildwarden-relay:appliance/init/src/keys.rs:49
+    text: 'keys::source takes the first warden.keys word, while Given::read documents "a key given twice has its last value". On "warden.keys=seed warden.keys=cmdline" source returns Seed (the second is skipped by the find for other keys), where last-value semantics would refuse with "warden.keys=cmdline: want seed". It fails closed either way (the seed path stops with no CD), and the variant''s command line is fixed in the UKI, so no trigger on Hyper-V; suggest refusing a repeated warden.keys, or taking the last, so the two readers agree.'
+    by: cloud/20261224T200135Z
+    found_at:
+      buildwarden/buildwarden-relay: 43915e1088bf5a720aefd8d83c0a86d1bb52a1e3
 marks:
   - step: design
     result: pass
