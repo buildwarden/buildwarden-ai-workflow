@@ -28,6 +28,16 @@ work:
     branch: feat/minimal-vm-firecracker-vz
 hosts:
   - linux-kvm
+questions:
+  - id: q1
+    text: '1. May firecracker boot relay-minimal-vm''s vmlinuz as it is, with no unpacked kernel? Your brief says the image build also gives the kernel unpacked, "as firecracker needs it", and use case 2 says only the kernel is unpacked. What I found: firecracker v1.17.0, the version this item pins and the oldest the firecracker driver takes, boots a bzImage on x86_64 (its CHANGELOG, #6037: "the kernel image format is detected automatically"). Alpine''s vmlinuz-virt is a bzImage with the 64-bit entry, and has virtio over MMIO built in. Unpacked, it is a 50 MB ELF beside the 13 MB file. The image''s part of the design, the target''s kernel, the manifest and CI''s artifact depend on the answer; the launcher, the pin and the tests are written. Not tried on KVM here: linux-kvm''s first boot shows it either way. 2. May this item wait for minimal-vm-vz (after: minimal-vm-vz in its file, which is yours to edit)? Its launcher is built on the start, ready, log and stop that minimal-vm-vz moves into the harness''s shared vm.go, which is still on minimal-vm-vz''s unmerged branch; without the wait the build would copy that code or merge with it later. Design decision 11 is written that way, marked (asked).'
+    options:
+      - '1: boot vmlinuz as it is, no unpacked kernel and no image change; 2: after minimal-vm-vz. Cost: the image needs firecracker 1.17.0 or later, which the driver requires anyway; this item waits for minimal-vm-vz''s merge and its tags. It departs from the brief''s approach and use case 2 in wording, not in intent.'
+      - '1: unpack the kernel as the brief says, a fourth file vmlinux in the x86_64 image, its manifest and CI''s artifact; 2: after minimal-vm-vz. Cost: 50 MB more per x86_64 image, a manifest change and unpacking code, for no firecracker the driver takes.'
+      - '1 as the first option; 2: no wait, the launcher keeps its own copy of start, ready, log and stop until a later item shares them. Cost: duplicated harness code and a conflict with minimal-vm-vz to settle at whichever merges second.'
+    blocks: design
+    by: cloud/20261224T105722Z
+    asked_at: 2026-12-24T11:13:10Z
 leases:
   - step: design
     by: cloud/20261224T105722Z
