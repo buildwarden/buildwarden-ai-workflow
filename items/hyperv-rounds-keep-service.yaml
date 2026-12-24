@@ -50,6 +50,10 @@ findings:
     by: cloud/20261224T185524Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: a10f5dc374f179862660e698a1ee646a3edd8398
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden-driver-hyperv: 5c5cb11c578cad7ba549a93dd070c5df7668443b
+    closed_by: cloud/20261224T185524Z
 marks:
   - step: build
     result: pass
