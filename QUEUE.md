@@ -8,9 +8,10 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 |---|---|---|---|
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
+| loop-requires-host | 3 | working | build (cloud, leased to cloud/20261224T002652Z) |
 | prebuilt-artifacts | 3 | held |  |
 | program-doc-relay-linux-only | 3 | pr-ready | merge (jeff) |
-| relay-linux-only | 3 | queued | design (cloud) |
+| relay-linux-only | 3 | needs-host | validate/macos-qemu (host:macos-qemu, leased to host:macos-qemu/macbook.attended-20261224T005554Z) |
 | minimal-vm-vz | 4 | queued | design (cloud) |
 | relay-refuses-self-dial | 4 | working | build (cloud, leased to cloud/20261224T002139Z) |
 | relay-shape-linux-vm | 4 | queued | design (cloud) |
@@ -25,7 +26,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | configuration-bugfixes | 7 | held |  |
 | runtime-former-values-removal | 8 | held |  |
 | relay-exit-code-unreadable | 9 | held |  |
-| ci-macos-runner-unassigned | 10 | idea |  |
 | qemu-build-vm-exit-watch | 11 | idea |  |
 | qemu-windows-guests | 12 | idea |  |
 | firecracker-firewalld-refused | 13 | idea |  |
@@ -82,7 +82,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-doc-vz-relay-vm | 86 | idea |  |
 | relay-host-mode-removal | 87 | idea |  |
 
-50 items have merged (`items/done/`).
+51 items have merged (`items/done/`).
 
 ## Needs Jeff, 1: only he can finish these
 
@@ -99,7 +99,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - configuration-bugfixes: q1 (a hold, resumes program-end): FLOW-20 freeze: not a program item and not exempt. Resume when Jeff says, or when the freeze ends. Recommended: resume it
 - runtime-former-values-removal: q1 (a hold, resumes the change that prepares 1.0): Held until 1.0 (runtime-cli-project-path a4 (d), Jeff, 2026-11-15): resume in the change that prepares 1.0, and not before runtime-cli-project-path's PR has merged. Not a program item and not exempt from the FLOW-20 freeze. Recommended: resume it
 - relay-exit-code-unreadable: q1 (a hold, resumes program-end): FLOW-20 freeze: not a program item and not exempt (not a fix for a regression on main under FLOW-09, nor a security fix). Resume when Jeff says, or when the freeze ends. Recommended: resume it
-- ci-macos-runner-unassigned: an idea to scope: GitHub-hosted macOS arm64 jobs are intermittently never given a runner and cancelled at 15 minutes (relay#8 run 48365518025; ai-workflow main runs on 2026-12-03 and 2026-12-09), turning ci-ok red with no code at fault
 - qemu-build-vm-exit-watch: an idea to scope: The qemu driver does not watch the build VM, so a guest that powers off without completing waits for --timeout instead of failing at once
 - qemu-windows-guests: an idea to scope: The qemu driver supports Windows guests
 - firecracker-firewalld-refused: an idea to scope: Firecracker setup and doctor refuse on any host running firewalld, even after the upstream TAPs are in the trusted zone the fix names
@@ -160,16 +159,24 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 - config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
 - the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
+- loop-requires-host: validate/macos-any: buildwarden/buildwarden-ai-workflow lists no native.unaffected.macos-any, so every change of its branch re-runs the host
+- the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
+- validate/macos-any: the profile of buildwarden/buildwarden-ai-workflow at main lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
+- validate/macos-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
+- the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
+- validate/macos-any: the profile of buildwarden/buildwarden-driver-container at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - validate/macos-finch: the profile of buildwarden/buildwarden at main lists no native.checks.macos-finch, so a round after any change of the branch re-runs the whole suite
 - validate/macos-vz: the profile of buildwarden/buildwarden at main lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at main lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
 - validate/qemu-any: the profile of buildwarden/buildwarden at main lists no native.checks.qemu-any, so a round after any change of the branch re-runs the whole suite
-- the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
 - relay-linux-only: validate/macos-qemu: buildwarden/buildwarden-relay lists no native.unaffected.macos-qemu, so every change of its branch re-runs the host
 - validate/macos-qemu: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-qemu, so a round after any change of the branch re-runs the whole suite
 - minimal-vm-vz: validate/macos-vz: buildwarden/buildwarden-relay lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
 - minimal-vm-vz: validate/macos-vz: buildwarden/buildwarden-specs lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
 - validate/macos-vz: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
+- relay-refuses-self-dial: validate/macos-any: buildwarden/buildwarden-specs lists no native.unaffected.macos-any, so every change of its branch re-runs the host
+- relay-refuses-self-dial: validate/macos-any: buildwarden/buildwarden-relay lists no native.unaffected.macos-any, so every change of its branch re-runs the host
+- validate/macos-any: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-vz: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/macos-vz: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
