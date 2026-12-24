@@ -1,0 +1,3 @@
+item: relay-xtask-appliance-ignores-cargo-target-dir
+title: cargo xtask appliance build reads the init and relay from <root>/target whatever CARGO_TARGET_DIR says, so with it set the image silently holds stale binaries
+priority: 94
