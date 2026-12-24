@@ -113,6 +113,11 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: 9b4773e5ef1d5d4988c89b5d7709f8b4e4148368
       buildwarden/buildwarden-specs: b88188346b1aea78a88c4d3e046ace54e41efe36
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden-relay: d13f3b17edd7f158c2cc0b5e59b52f9c9a3770d2
+      buildwarden/buildwarden-specs: b88188346b1aea78a88c4d3e046ace54e41efe36
+    closed_by: cloud/20261224T230019Z
   - id: f5
     class: note
     rule: LINUXVM-22
