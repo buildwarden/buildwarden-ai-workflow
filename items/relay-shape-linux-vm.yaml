@@ -64,6 +64,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: c891feb97f36a46edec0cf08ec0c5fc437fcd012
       buildwarden/buildwarden-specs: 08dd50ccb867afbc8db29d8f5ba7d77eb9a0b8f3
+  - id: f2
+    class: note
+    rule: 'Conformance (specs README: every requirement is cited by a case or listed)'
+    where: buildwarden/buildwarden-specs:relay-shape-linux-vm/cases/cases.go:315
+    text: boot-without-a-token-powers-off cites LINUXVM-22 but checks only that the claim endpoint never answers and the machine powers off. That the image says why on the console, without giving the claim token, is checked by no case and is not in not-machine-checked.txt, so an image that powers off silently passes. The case could require a console line that is not the harness's own, or the document could split the requirement and list that part.
+    by: cloud/20261224T185118Z
+    found_at:
+      buildwarden/buildwarden-relay: c891feb97f36a46edec0cf08ec0c5fc437fcd012
+      buildwarden/buildwarden-specs: 08dd50ccb867afbc8db29d8f5ba7d77eb9a0b8f3
 marks:
   - step: design
     result: pass
