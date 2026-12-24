@@ -33,6 +33,8 @@ questions:
     blocks: design
     by: cloud/20261224T105722Z
     asked_at: 2026-12-24T11:05:12Z
+    answer: 'Option 3, a written offer beside option 2''s links (Jeff, 2026-12-24). The release notes link Alpine''s source for the kernel and its modules at the pinned tag, and the kernel.org tarball, and offer the corresponding source on request for three years. No source file in the release and no source role. BuildWarden''s core will not be a commercial product. Jeff will also ask other maintainers and a lawyer, so this may change. Correction to option 2 above: a pointer alone is not enough under GPLv2 section 3 even for noncommercial distribution, unless a written offer that was received is passed on (3c).'
+    answered_at: 2026-12-24T18:35:01Z
 leases:
   - step: design
     by: cloud/20261224T105722Z
