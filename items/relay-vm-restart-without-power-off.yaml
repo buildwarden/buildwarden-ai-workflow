@@ -68,7 +68,10 @@ marks:
     by: cloud/20261224T204837Z
     when: 2026-12-24T20:55:28Z
     note: 'trunk merged in (PR 22); check.rs and invariants.md conflicts resolved keeping both; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 1e4f85452ca9c5bb5bad6e1e3594ed5bd9a62b7d
     by: cloud/20261224T204837Z
-    until: 2026-12-24T22:56:15Z
+    when: 2026-12-24T20:57:12Z
+    note: trunk merge resolutions keep both changes; no check loosened
