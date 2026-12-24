@@ -75,3 +75,7 @@ marks:
     by: cloud/20261224T204837Z
     when: 2026-12-24T20:57:12Z
     note: trunk merge resolutions keep both changes; no check loosened
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261224T210502Z
+    until: 2026-12-24T23:05:32Z
