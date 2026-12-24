@@ -23,6 +23,16 @@ work:
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
     branch: feat/relay-shape-linux-vm
+questions:
+  - id: q1
+    text: 'How should a relay release that carries the minimal Linux VM say where the kernel''s source is? The brief asks the design to settle this and to ask you. What I found: the image''s kernel and its modules are Alpine''s linux-virt, unchanged, and they are GPLv2. Section 3 of GPLv2 is met by offering the corresponding source from the same place as the binaries (3a). A pointer to someone else''s copy is enough only for noncommercial distribution of a binary that came with such an offer (3c). The release''s mirrors copy only the files its manifest names (FORM-1). The design is written on option 1, marked (asked), in Decision 9, the release''s file list and manifest example, and the Security section. No other section depends on this. Which option do you choose?'
+    options:
+      - '1. Publish the source with each release: the aports directory that builds linux-virt at the pinned Alpine tag, and the upstream files its APKBUILD names, in one archive per architecture. It is named in the shape entry under the role source, so a mirror carries it too, and each file is pinned by sha256 in pins.toml. Cost: about 150 MB more per architecture in each release, a source fetch in the release workflow, and pins that appliance update must keep.'
+      - '2. A pointer only: the release notes and contents.json name Alpine''s source package and the kernel.org tarball by URL and sha256. Cost: almost nothing, but the release then depends on Alpine keeping that copy, and a mirror carries only the pointer. GPLv2 accepts this only for noncommercial distribution.'
+      - '3. A written offer: the release notes offer the source on request for three years, with the pointer of option 2. Cost: an obligation on you for three years from each release; nothing is fetched or published.'
+    blocks: design
+    by: cloud/20261224T105722Z
+    asked_at: 2026-12-24T11:05:12Z
 leases:
   - step: design
     by: cloud/20261224T105722Z
