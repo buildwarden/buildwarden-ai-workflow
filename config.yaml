@@ -88,5 +88,5 @@ machines:
       - buildwarden/buildwarden-driver-container
       - buildwarden/buildwarden-driver-qemu
       - buildwarden/buildwarden-driver-firecracker
-limits: {in_progress: 5, failed_in_a_row: 3, run_steps: 24, native_steps: 8}
+limits: {in_progress: 7, failed_in_a_row: 3, run_steps: 24, native_steps: 8}
 lease_minutes: 120
