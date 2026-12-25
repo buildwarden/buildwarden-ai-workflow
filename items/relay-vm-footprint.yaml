@@ -70,3 +70,7 @@ marks:
     by: host:macos-any/macbook.attended-20261225T174735Z
     when: 2026-12-25T17:51:33Z
     note: 'darwin/arm64, unprivileged, uncached: make build, --help, make test 57s (38 ok), conformance collector-disk, live tests, each exit 0; a first make test failed only as it overlapped the other item''s on the per-user prepare lock, and passed alone; evidence/relay-vm-footprint/macos-any-02d2c466def5.md'
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261225T175503Z
+    until: 2026-12-25T19:55:43Z
