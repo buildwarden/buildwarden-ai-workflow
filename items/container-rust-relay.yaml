@@ -212,3 +212,7 @@ marks:
     by: host:macos-finch/macbook.attended-20261224T205406Z
     when: 2026-12-25T03:06:39Z
     note: 'at 5df62a2 in three parts: relay cases 1-4, driver cases and frozen copy (24 Dec 20:33Z, f3 fixed); driver-conformance with --base-image mirror.gcr.io/library/alpine:3.20, 34 ok (20:54Z); build-link as documented, every case passes, 4-engine n/a on finch (25 Dec 03:00Z). The suites'' first run failed only on Docker Hub''s 429; evidence/container-rust-relay/macos-finch-5df62a26901a.md'
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261225T031002Z
+    until: 2026-12-25T05:10:42Z
