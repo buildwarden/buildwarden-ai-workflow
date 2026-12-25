@@ -63,3 +63,7 @@ marks:
     by: cloud/20261225T174037Z
     when: 2026-12-25T17:46:12Z
     note: full pass, no finding
+leases:
+  - step: validate/macos-any
+    by: host:macos-any/macbook.attended-20261225T174735Z
+    until: 2026-12-26T13:47:47Z
