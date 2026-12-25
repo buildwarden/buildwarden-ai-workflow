@@ -84,6 +84,15 @@ findings:
       buildwarden/buildwarden-relay: 63d354b5d0fd4a27cbfdc9a5f8a977d6b9b2c77b
       buildwarden/buildwarden-specs: ca7ae0fbe0ebad3fc9ccd02dfbb4f33dd796423a
     closed_by: cloud/20261225T171305Z
+  - id: f3
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-relay:conformance/relay-shape-hyperv-vm/go.mod:9
+    text: 'The note''s merge order says conformance/v0.3.0-dev.8 and relay-shape-hyperv-vm/v0.1.0-dev.1 are pushed on specs#29''s merge commit (1ec0803); both tags are on specs#30''s (cd9ce20, relay-simplify). relay-shape-hyperv-vm/ is the same there as at the reviewed head 44dc53e, but the harness this pin now resolves to also carries relay-simplify''s harness changes (conformance/CHANGELOG.md v0.3.0: a release''s binary started in container mode; launch/release.go, attach). CI''s verify (release check) passes at 14e7a1a with it. No defect; the note''s merge-order line could say which commit was tagged.'
+    by: cloud/20261225T185618Z
+    found_at:
+      buildwarden/buildwarden-relay: 14e7a1a676f882006df4edd48c74ba1cf3a0e661
+      buildwarden/buildwarden-specs: 44dc53ef13fed7d22b060b4139da9040cb59eb10
 marks:
   - step: design
     result: pass
