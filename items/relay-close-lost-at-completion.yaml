@@ -36,6 +36,10 @@ findings:
     by: cloud/20261225T013536Z
     found_at:
       buildwarden/buildwarden-relay: cb5d2c79e86c74fd6d4bc098991c8a014cbda54b
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden-relay: c3da1543682118fb937459884787e5c04a2d3057
+    closed_by: cloud/20261225T023132Z
   - id: f2
     class: fix
     rule: What goes to Jeff
