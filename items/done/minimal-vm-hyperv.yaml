@@ -278,12 +278,16 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261225T013048Z
     when: 2026-12-25T02:31:33Z
     note: 'all five cases at a597e4e, none carried, with the local guest-clock patch and kit 84a20562: adoption, build-link 42 pass, clocks 0.21 s / 0.17 s, build A 103.2 s B 45.5 s, HTTPS MiB/s 1 conn A 46.3 B 84.2, 8 conn 98 both (link cap); finding: curl --write-out on HTTPS fails (43) through the Rust relay only; evidence/minimal-vm-hyperv/windows-hyperv-a597e4e0d6f8.md'
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: a597e4e0d6f89deba94435aaca5a676e376a454e
+    by: machine:windows-desktop/windows-desktop.20261225T023502Z
+    when: 2026-12-25T02:35:36Z
+    note: merged as buildwarden/buildwarden-relay 1b4bafe0acc4a429461ce340dfea21b884e252f0
 leases:
   - step: publish
     by: cloud/20261225T023212Z
     until: 2026-12-25T04:32:52Z
     released: 2026-12-25T02:33:44Z
     why: run ended
-  - step: merge
-    by: machine:windows-desktop/windows-desktop.20261225T023502Z
-    until: 2026-12-25T04:35:28Z
