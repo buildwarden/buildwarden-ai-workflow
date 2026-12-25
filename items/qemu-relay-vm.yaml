@@ -10,16 +10,16 @@ brief:
   problem: 'The qemu driver''s relay VM is built by hand from buildwarden''s Go relay scripts, so the driver keeps the Go relay alive, and through that relay a build reaches the host''s loopback services, its LAN and the metadata address. The driver also runs on arm64 hosts only: both its VMs are fixed to the arm64 virt machine.'
   use_cases:
     - 'Someone on an Apple Silicon Mac runs `warden build --driver qemu`: the driver downloads the relay image once, keeps it, and the build behaves as today.'
-    - 'Someone on an Intel or AMD Linux host with KVM runs the same command and gets an x86-64 build VM behind the x86-64 relay image.'
-    - 'Someone behind a mirror, or with their own relay build, points `relay_source` at it, and the driver uses that source and no other.'
-    - 'A build cannot reach the host''s services or its LAN through the relay, except the addresses in `[vm] upstream_allow`.'
-    - 'When the relay VM fails to boot, the build stops at once and shows the relay''s own reason.'
+    - Someone on an Intel or AMD Linux host with KVM runs the same command and gets an x86-64 build VM behind the x86-64 relay image.
+    - Someone behind a mirror, or with their own relay build, points `relay_source` at it, and the driver uses that source and no other.
+    - A build cannot reach the host's services or its LAN through the relay, except the addresses in `[vm] upstream_allow`.
+    - When the relay VM fails to boot, the build stops at once and shows the relay's own reason.
   out_of_scope:
-    - 'Intel Macs, with no machine to validate on, and a guest of another architecture than the host''s.'
-    - 'Windows guests (qemu-windows-guests), and watching the build VM for an early exit (qemu-build-vm-exit-watch).'
+    - Intel Macs, with no machine to validate on, and a guest of another architecture than the host's.
+    - Windows guests (qemu-windows-guests), and watching the build VM for an early exit (qemu-build-vm-exit-watch).
     - 'Throughput work beyond the relay VM''s CPU count: relay-throughput-tuning.'
-    - 'The frozen copy of this driver in buildwarden.'
-  approach: 'This is the driver''s M6 adoption, with the released image. The driver gets it with the kit''s relaysource.Get, honours relay_source, relay_shapes and relay_verify, accepts the linux-vm shape only, and defaults to a relay release pinned in the driver. It boots the image as the shape''s document says, with 2 CPUs, and until the claim watches the relay VM, so that a boot that stops ends the build with the console''s reason. The direct-boot build VM gets a pinned kernel and modules of its own, in place of those of the Go relay VM''s build. Both VMs take the machine type, CPU, console and firmware of an x86-64 host as well as an arm64 one, and make assets builds for either. The native build-link check expects the host''s loopback, the LAN and the metadata address to be refused. The driver''s guide, and buildwarden''s configuration and bootstrap pages, follow.'
+    - The frozen copy of this driver in buildwarden.
+  approach: This is the driver's M6 adoption, with the released image. The driver gets it with the kit's relaysource.Get, honours relay_source, relay_shapes and relay_verify, accepts the linux-vm shape only, and defaults to a relay release pinned in the driver. It boots the image as the shape's document says, with 2 CPUs, and until the claim watches the relay VM, so that a boot that stops ends the build with the console's reason. The direct-boot build VM gets a pinned kernel and modules of its own, in place of those of the Go relay VM's build. Both VMs take the machine type, CPU, console and firmware of an x86-64 host as well as an arm64 one, and make assets builds for either. The native build-link check expects the host's loopback, the LAN and the metadata address to be refused. The driver's guide, and buildwarden's configuration and bootstrap pages, follow.
   alternatives:
     - 'The relay binary in the driver''s own VM first: it could start before an image is released, but the driver would move and be validated twice (Jeff, 2026-12-23).'
     - 'Keep the Go relay behind a setting: an easier switch, but the Go relay could not be retired.'
@@ -36,3 +36,7 @@ work:
 hosts:
   - macos-qemu
   - linux-kvm
+leases:
+  - step: design
+    by: cloud/20261225T025607Z
+    until: 2026-12-25T04:56:24Z
