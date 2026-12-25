@@ -83,6 +83,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: af175c035a577d334764f43b6dbda7242963f03b
       buildwarden/buildwarden-specs: 6dcb22fa23a4eaced1282d07a8f71c78b47c6b74
+  - id: f5
+    class: note
+    rule: Formatting
+    where: buildwarden/buildwarden-specs:relay-release-forms/v1.md:457
+    text: 'Edits left text unwrapped where its surroundings are wrapped: FORM-36 in v1.md; conformance/launch/launch.go:22; in buildwarden-relay the comment of host_mode_and_its_descriptor_are_refused (crates/relay/src/args.rs), docs/invariants.md:8, SECURITY.md:26, bench/README.md:14, xtask/src/bench.rs:5 and xtask/src/relay.rs:170; and lines broken early in crates/relay/src/main.rs:17-19 and io.rs:1-4.'
+    by: cloud/20261225T171305Z
+    found_at:
+      buildwarden/buildwarden-relay: af175c035a577d334764f43b6dbda7242963f03b
+      buildwarden/buildwarden-specs: 6dcb22fa23a4eaced1282d07a8f71c78b47c6b74
 marks:
   - step: design
     result: pass
