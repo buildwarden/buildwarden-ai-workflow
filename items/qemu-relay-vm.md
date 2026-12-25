@@ -58,7 +58,8 @@ adoption. The brief is "Brief: the QEMU driver moves to the Rust relay"
 ## For the designer
 
 - The relay VM's size comes from `relay_memory_mb` and `relay_cpus` (relay-vm-footprint, Jeff
-  2026-12-25), 2 CPUs by default; this driver lists and honours both keys.
+  2026-12-25), with its
+  default CPUs (4, or half the host's rounded up, whichever is lower); this driver lists and honours both keys.
 - A relay release that carries the image must exist before the build: relay-shape-linux-vm
   gives the release its shape, and Jeff makes the tag.
 - The driver boots `virt` everywhere (vm.go, prepare.go, winacq.go). `cpuForAccel` gives

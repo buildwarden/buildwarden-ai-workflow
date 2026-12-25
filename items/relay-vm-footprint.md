@@ -10,13 +10,16 @@ vz-relay-vm's q1.1 ask for.
 
 - 2026-12-25, in words: "For the relay vm's memory and vcpu footprint, let's have it be configurable
   with sane defaults and minimum floors". Read as every driver that runs the relay in a VM.
+- 2026-12-25, in words: "I might state that the default on cpus maybe should be 4 or half the detected
+  CPUs rounded up, whichever is lower". Read as one rule for every VM driver, vz included, in place
+  of the fixed 2 and 4.
 
 ## Decided without Jeff
 
 For his design review; each is easily changed.
 
 - The release's `memory_mib` is both the default and the floor.
-- The CPU floor is 1. The defaults are 2, and 4 for vz, as its approved brief has.
+- The CPU floor is 1.
 - The names `relay_memory_mb` and `relay_cpus`, after `[vm] memory_mb` and `cpus`.
 - 0 and negative values are below the floor and refused; unset is the key's absence (the brief).
 - A size the host or the hypervisor cannot give is refused, a driver's default included, never
