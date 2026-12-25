@@ -36,6 +36,18 @@ work:
 hosts:
   - macos-qemu
   - linux-kvm
+questions:
+  - id: q1
+    text: Two questions on qemu-relay-vm's design; everything else is written (items/qemu-relay-vm.design.md). 1. What memory should the relay VM get? The linux-vm shape requires at least the entry's memory_mib (LINUXVM-11; 512 in v0.1.0-dev.3), but the kit's relaysource.Get does not return it, and this item's buildwarden entry merges after the driver, so the driver cannot use a kit change made here. vz-relay-vm will need the same. Decision 6 is written on option (a). 2. Should this item wait until a host's own public address is refused too? The Rust relay refuses loopback, private, link-local and metadata addresses, so 10.0.2.2, the LAN and 169.254.169.254 answer 502. But on a host with a public address (the Linux machine is a droplet), QEMU's user network dials from the host itself, so a build reaches the host's services listening on that address, inside the host's firewall. Neither QEMU's user network nor the claim can refuse an address that is not private. I filed this as the idea relay-reaches-host-public-address. Decision 13 and Security are written on option (a).
+    options:
+      - '1a (recommended): a small kit item, filed as an idea that blocks this one: relaysource''s Relay carries the shape entry''s memory_mib, and the driver boots with it. Costs a wait for that item and a later kit pin; vz reuses it.'
+      - '1b: always 512 MiB, the pinned release''s memory_mib, with the guide saying an own build must run in 512 MiB. Costs conformance for an own relay build that states more: it would boot short of memory without being told.'
+      - '1c: you reorder the work so buildwarden''s entry merges first, with the kit change and the docs. Costs the docs describing a driver that has not merged yet.'
+      - '2a (recommended): the guide''s build-link section and the build-link check say the host''s public address is carried and recorded, and refusing it is left to the idea. Costs the ''host''s services'' use case on hosts with a public address until then.'
+      - '2b: the idea blocks this item. Costs a seam change (relay-claim and the relay, a new release) before this item can build.'
+    blocks: design
+    by: cloud/20261225T025607Z
+    asked_at: 2026-12-25T03:06:22Z
 leases:
   - step: design
     by: cloud/20261225T025607Z
