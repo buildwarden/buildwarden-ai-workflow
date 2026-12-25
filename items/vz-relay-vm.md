@@ -95,17 +95,29 @@ Jeff, 2026-12-23: the relay-in-a-VM experiment for vz is worth a high-priority i
 - At build: buildwarden's `cli.md`, `corporate-networks.md`, `network-isolation.md`,
   `architecture.md` and `overview.md` changed too, where they said that vz's relay is a host
   process, or that no driver takes `upstream_allow` or the relay keys.
+- At build (f4): Decision 8 waits 90 s for the claim endpoint; when "no route to host" is its only
+  answer, the driver gives up after 10 s. Local Network privacy never changes its answer by itself.
+- At build (f5): `relay.log` cannot be relied on for the VM's size. The image's kernel registers
+  its virtio console before it can write to it and loses what it logged until then: seen in the
+  Mac's log, in Linux 7.3's source and in 8 of 9 boots of the image under QEMU; the driver loses
+  nothing. So `make relay-vm-size` makes a copy of the release whose VM prints its kernel's whole
+  log and powers off, and the native case reads the size, and the token's redaction, there; that
+  a build passes with the two keys set is a second build. Booted under QEMU, not yet on a Mac.
+- At build (f1): the image tool `netfwd.go` has the build tag `netfwd` in place of `ignore`, so
+  that `go mod tidy` keeps gvisor; a test builds the three image tools for a Mac.
+- At build (f2): build-link's case 2 leaves out the ports the relay serves at its own address
+  (53, 80, 443 and 8300); case 1 asks 8300 there, the others only by a name, and tcp/53 not at all.
+- At build (f3): the relay VM's stop is waited for 10 s at most even when Virtualization.framework
+  never answers it. The build VM's stop is as it was.
 
 ## What only the Mac has yet to prove
 
-Nothing here was compiled with cgo or run on macOS: the gates ran on Linux, with VMs that are not
-real, and the Objective-C was only parsed against hand-written stand-ins for Apple's headers.
+An early check on a Mac at cb82224 showed that everything compiles with cgo, that `make test`
+passes there, and that the relay VM boots, takes its lease from the NAT and prints its start line
+in under a second. That Mac's app lacks the Local Network permission, so nothing after the claim
+has run. Still to prove:
 
-- That the driver compiles with cgo against the real SDK, links and is signed; that
-  `make build-link` compiles; and the darwin-only tests (reap on live processes, the socket
-  pair's buffers at their exact size).
-- The relay VM on Virtualization.framework: the two NICs' order as eth0 and eth1, the console on
-  the pipe with nothing lost, the entropy source, the lease from the NAT, and the start line.
+- The build link's NIC as eth0: that frames pass between the two VMs.
 - The VM's end: a power-off, a framework error and a stop each reported once (the VM's
   delegate), and `panic=-1` stopping the VM instead of booting it again.
 - The two limits as Virtualization.framework gives them, and the Local Network error.
