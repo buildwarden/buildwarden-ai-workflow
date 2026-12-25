@@ -46,8 +46,9 @@ reuse it".
 - The archive is saved from the image the `oci` target's suites ran, not built again.
 - The release is made visible last, after its images and its tag are in the package.
 
-- The harness hands docker the archive's layout alone, its one manifest annotated with a name
-  of the harness's own in docker's full form (`docker.io/library/...`): docker 29's containerd
+- The harness hands docker the archive's layout with a `manifest.json` of its own, since
+  docker's classic image store loads by that file alone; its one manifest is annotated with a
+  name of the harness's own in docker's full form (`docker.io/library/...`): docker 29's containerd
   store keeps a short name as it is, under which `docker run` then finds nothing.
 - The build job saves with `docker save --platform linux/<arch>`: with docker's containerd image
   store a plain `docker save` writes an index holding the image and a provenance attestation,
@@ -63,13 +64,14 @@ reuse it".
   alone, as `Boots` is.
 - The specifications all require the harness's next development tag, `v0.3.0-dev.9` (ci's
   check-release asks it of a change to the harness); the relay's pin replaces it with #31's head,
-  e65a6fd, and a test holds each pin module to its go.mod and go.sum, as a suite's binary was
+  055761e, and a test holds each pin module to its go.mod and go.sum, as a suite's binary was
   once committed in one.
+- buildwarden-relay#33 holds the relay's change on a new branch, to replace #32, whose history
+  holds a 16 MB suite binary committed by mistake.
 
 ## Merge order
 
-1. relay-simplify and relay-release-hyperv-disk, which change the same files; then this item's
-   buildwarden-specs PR.
+1. relay-simplify and relay-release-hyperv-disk have merged. This item's buildwarden-specs PR.
 2. Jeff's tags: `conformance/v0.3.0-dev.9`, then `relay-shape-oci-image/v0.1.0-dev.1`.
 3. The buildwarden-relay PR, with its pins at those tags.
 4. Jeff tags `v1.0.0-dev.1`. He gave buildwarden-relay write access to the package on 2026-12-25.
