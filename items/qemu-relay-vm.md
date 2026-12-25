@@ -11,6 +11,13 @@ adoption. The brief is "Brief: the QEMU driver moves to the Rust relay"
 - 2026-12-23: qemu goes straight to the released image, not through the relay binary.
 - 2026-12-24: the brief, approved on a card with one change: Intel and AMD hosts are part
   of this item, so the Linux machine validates it as well as the Mac. Priority 4.
+- 2026-12-25 (q1.1), in words: "For the relay vm's memory and vcpu footprint, let's have it be
+  configurable with sane defaults and minimum floors". That is relay-vm-footprint, merged: this
+  driver honours `relay_memory_mb` and `relay_cpus`, with the release's memory and the shared
+  default CPUs.
+- 2026-12-25 (q1.2), on a card: "No, document it and fix it later". A host's own public address
+  is documented as reached through the relay; refusing it is relay-reaches-host-public-address,
+  which does not block this item.
 
 ## Read from that answer, not said by Jeff
 
@@ -41,6 +48,14 @@ adoption. The brief is "Brief: the QEMU driver moves to the Rust relay"
   (UX-01), beside the configuration and bootstrap pages the brief names.
 - `loop-profile.yaml` keeps `qemu-any` as it is and adds `linux-kvm`.
 - Filed relay-reaches-host-public-address (q1.2).
+- The relay VM's limits: the host's physical memory, and 32 CPUs on every host, one number below
+  what QEMU's machines take, not each accelerator's own maximum. relay-vm-footprint left both to
+  this item. `macos-qemu` tries 32 under HVF.
+- The pinned release stays v0.1.0-dev.3, the newest. It lacks relay-close-lost-at-completion's fix
+  (the last response's end can be missing from the ledger when the build completes right after it)
+  and the RSA authority; both come with the next release's pin, an ordinary change.
+- Case 5's comparison runs the linked copy from a buildwarden checkout at the pin: this
+  repository's `make assets` no longer builds the Go relay VM that copy needs.
 
 ## Tried (2026-12-25, a cloud Linux x86-64 sandbox, Ubuntu 24.04, qemu 8.2.2, TCG, no KVM)
 
@@ -53,7 +68,12 @@ adoption. The brief is "Brief: the QEMU driver moves to the Rust relay"
 - The kernel printed `Command line:` and `Kernel command line:` with the token.
 - Ubuntu 24.04's OVMF is `/usr/share/OVMF/OVMF_CODE_4M.fd` (split) and
   `/usr/share/ovmf/OVMF.fd` (combined); none of the driver's three x86-64 paths exists.
-- Not tried: a build VM on the other end, KVM, arm64.
+- Later that day, the pinned image under TCG with user networking on both NICs: it started its
+  relay with 1 CPU and 512 MiB on `q35` and on arm64's `virt`, and with 32 CPUs in 19 s on
+  `q35` and 15 s on `virt` (4 host cores); with 64 on `virt` it took more than 150 s.
+  QEMU refused 513 CPUs on `virt` (`max ... is 512`), 256 on `q35` (`APIC ID 255 is
+  invalid`), and more memory than the host has (`cannot set up guest memory`, exit 1).
+- Not tried: a build VM on the other end, KVM, HVF.
 
 ## For the designer
 
