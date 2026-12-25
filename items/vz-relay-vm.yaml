@@ -76,6 +76,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 18c03299d38245a5ca8661be135f5f6aff7d6a13
       buildwarden/buildwarden-driver-vz: cb82224b582ab350e00f67d02a94048e9c34786e
+  - id: f2
+    class: note
+    rule: guards the checks
+    where: buildwarden/buildwarden-driver-vz:tools/build-link/judge.go:102
+    text: gatewayPorts drops tcp/53, tcp/80, tcp/443, tcp/8300 and udp/53 at the relay's own address from case 2, where the trunk compared the TCP ones with the reference. Its comment says that these are case 1's, but case 1 reaches 80, 443 and DNS by a name and only 8300 at the relay's address, and never tries tcp/53. The intent (only the relay answers there) still rests on the socket pair and on the holders check, and the guide states the narrower check, so this blocks nothing; the comment should say what case 1 really covers. The note's build lines name the allowed refusal but not the dropped ports.
+    by: cloud/20261225T222740Z
+    found_at:
+      buildwarden/buildwarden: 18c03299d38245a5ca8661be135f5f6aff7d6a13
+      buildwarden/buildwarden-driver-vz: cb82224b582ab350e00f67d02a94048e9c34786e
 marks:
   - step: design
     result: pass
