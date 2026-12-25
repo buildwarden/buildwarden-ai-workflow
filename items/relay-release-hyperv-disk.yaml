@@ -151,3 +151,6 @@ leases:
       buildwarden/buildwarden-relay: 63d354b5d0fd4a27cbfdc9a5f8a977d6b9b2c77b
       buildwarden/buildwarden-specs: 44dc53ef13fed7d22b060b4139da9040cb59eb10
     why: merge order keeps relay#29 a draft until it pins conformance/v0.3.0-dev.8 and relay-shape-hyperv-vm/v0.1.0-dev.1, which specs (#29 merged) does not have yet
+  - step: publish
+    by: cloud/20261225T191039Z
+    until: 2026-12-25T21:11:04Z
