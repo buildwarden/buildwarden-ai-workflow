@@ -85,6 +85,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 18c03299d38245a5ca8661be135f5f6aff7d6a13
       buildwarden/buildwarden-driver-vz: cb82224b582ab350e00f67d02a94048e9c34786e
+  - id: f3
+    class: note
+    rule: Build
+    where: buildwarden/buildwarden-driver-vz:internal/vz/relayvm.go:197
+    text: 'relayVM.stop says that it returns within relayStopWait, but only the wait after vm.Stop() is bounded: vz_stop_vm waits for the framework''s completion handler with DISPATCH_TIME_FOREVER, so a stop that Virtualization.framework never completes still holds the driver, as at the trunk. The unit test''s stuckVM returns from Stop, so it does not show this. No input known to reach it. Also, when Stop returned no error the warning ends with ''(<nil>)''.'
+    by: cloud/20261225T222740Z
+    found_at:
+      buildwarden/buildwarden: 18c03299d38245a5ca8661be135f5f6aff7d6a13
+      buildwarden/buildwarden-driver-vz: cb82224b582ab350e00f67d02a94048e9c34786e
 marks:
   - step: design
     result: pass
