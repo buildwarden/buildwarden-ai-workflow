@@ -56,6 +56,26 @@ adoption. The brief is "Brief: the QEMU driver moves to the Rust relay"
   and the RSA authority; both come with the next release's pin, an ordinary change.
 - Case 5's comparison runs the linked copy from a buildwarden checkout at the pin: this
   repository's `make assets` no longer builds the Go relay VM that copy needs.
+- At build: the driver finds the build VM's kernel and initramfs beside itself only. A buildwarden
+  source tree above it, where it also looked, holds the Go relay VM's kernel.
+- At build: x86-64 firmware is given to QEMU as read-only flash, not `-bios`, which refuses QEMU's
+  own `edk2-x86_64-code.fd` and Ubuntu's `OVMF_CODE_4M.fd` by their size. The firmware list also
+  has Debian's and Fedora's paths; Fedora's are untried.
+- At build: "the console's last lines" are five, ending at a kernel panic's own line.
+- At build: a relay that refuses a claim field gets the fix "set relay_source to a newer relay
+  release", since no relay is built here any more.
+- At build: the CPU under WHPX on x86-64 stays `qemu64` (Windows image preparation alone).
+- At build: a kernel module missing from linux-virt fails `make assets`; it was skipped.
+- At build: build-link's host listeners answer `204`, so that a carried address is told from a
+  refused one, and an address the relay carries must be heard there. A router that is not private
+  is someone else's: recorded, its answer relay-side. q35's own SATA controller and SMBus, which
+  QEMU cannot leave out, are allowed among the guest's devices, one of each.
+- At build: buildwarden's `cli.md`, `corporate-networks.md` and `first-build.md` changed too, where
+  they said that no driver takes `upstream_allow` or that qemu writes no `relay.log`.
+
+## Merge order
+
+buildwarden-driver-qemu first, then buildwarden, whose pages describe and link what the first adds.
 
 ## Tried (2026-12-25, a cloud Linux x86-64 sandbox, Ubuntu 24.04, qemu 8.2.2, TCG, no KVM)
 
