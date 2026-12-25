@@ -1,6 +1,6 @@
 # Written by native/native-tick.sh (merge). One line of reason, no logs.
 machine: windows-desktop
-last_run: 2026-12-25T20:25:02Z
-outcome: waiting
-reason: "waiting: relay-shape-oci-image waits for CI on buildwarden/buildwarden-relay#32"
-since: 2026-12-25T20:25:02Z
+last_run: 2026-12-25T20:45:02Z
+outcome: merged
+reason: "merged: relay-simplify"
+since: 2026-12-25T20:45:02Z
