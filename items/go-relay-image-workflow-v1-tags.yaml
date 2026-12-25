@@ -1,0 +1,3 @@
+item: go-relay-image-workflow-v1-tags
+title: buildwarden's relay-image workflow pushes ghcr.io/buildwarden/relay at any v* tag, so a buildwarden v1 tag before the Go relay is retired could overwrite a Rust relay release's image tag
+priority: 107
