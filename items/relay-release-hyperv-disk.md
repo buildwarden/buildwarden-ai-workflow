@@ -48,3 +48,22 @@ Briefs: https://claude.ai/artifact/9SWkcDfNHh3KNS8Zg4RDtx.
   upstream files pinned as `efistub_source`; the build refuses a stub whose `.PKGINFO` origin
   or licence is not the one the text states.
 - `memory_mib` is 512, the memory every test boots it with.
+- The document also requires that the disk's VHDX have no log to replay (HYPERVVM-3), since
+  the file is shipped as built, and that the seed be the VM's only DVD drive (HYPERVVM-9),
+  since the image reads the first CD it finds.
+- `appliance update` refuses a stub whose build is not the one the release tag's recipe makes:
+  the offer links that recipe, and it would be another stub's source. Alpine keeps only a
+  package's newest build, so when Alpine rebuilds `systemd-efistub` between two point releases,
+  the update waits for the next one.
+- `check-pins --online` downloads and checks the stub's source too, and CI's operator release
+  has the Hyper-V disk on x86_64, so that a pull request runs the new suite on a real disk.
+- The harness's own comments in buildwarden-specs still count eight specifications: a change
+  under `conformance/` would need a new harness tag and every pin moved.
+
+## Merge order
+
+1. buildwarden-specs#29.
+2. Jeff pushes `relay-shape-hyperv-vm/v0.1.0-dev.1`. No `conformance/` tag is needed.
+3. buildwarden-relay#29, after its last commit moves `conformance/relay-shape-hyperv-vm` from
+   the specs branch's commit to that tag and empties `INTERIM`.
+4. Jeff tags a relay pre-release, which hyperv-relay-vm adopts.
