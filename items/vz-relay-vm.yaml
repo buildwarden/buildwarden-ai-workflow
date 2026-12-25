@@ -49,6 +49,8 @@ questions:
     blocks: design
     by: cloud/20261225T025607Z
     asked_at: 2026-12-25T03:26:48Z
+    answer: '1 and 2, in words, 2026-12-25: "For the relay vm''s memory and vcpu footprint, let''s have it be configurable with sane defaults and minimum floors", and "the default on cpus maybe should be 4 or half the detected CPUs rounded up, whichever is lower": relay-vm-footprint, which holds 1a''s kit change; this item honours its two keys and default. 3, on a card in the project chat, 2026-12-25: "Try the permission first" (3b): Jeff allows it once in the Mac''s privacy settings, if macOS offers it for the background job; if not, the round is attended.'
+    answered_at: 2026-12-25T16:34:06Z
 leases:
   - step: design
     by: cloud/20261225T025607Z
