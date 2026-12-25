@@ -1,5 +1,12 @@
 # Windows curl 8.8.0 fails on ECDSA-signed certificates with --write-out
 
+## What and why
+
+Windows' curl 8.8.0 with `--write-out` fails with error 43 on a certificate signed with ECDSA,
+which is how the Rust relay's authority signs every site's. The authority now has an RSA 2048 key,
+as the Go relay's does, and the site certificates keep ECDSA P-256 keys, so handshakes are
+unchanged. The check with curl 8.8.0 itself is hyperv-relay-vm's, on windows-hyperv.
+
 ## What was seen
 
 - Through the Rust relay, the build image's curl 8.8.0 (Schannel) fails at once with error 43 on
@@ -46,3 +53,7 @@
   and `docs/running.md` names both algorithms, so the log says what the build is served.
 - The key is made at the claim as today, not ahead of it: 35 ms median, 156 ms worst, once a
   build, is not worth a second path.
+- The handshake's scheme is tested by asking the leaf's key to choose among RSA and P-256
+  schemes, the call rustls makes in a handshake, not by recording one.
+- `parity/driver/compare.go`'s comment still says the two relays' CA algorithms differ. It is on a
+  seam path and nothing it compares changes, so it is left and filed as relay-parity-ca-comment.
