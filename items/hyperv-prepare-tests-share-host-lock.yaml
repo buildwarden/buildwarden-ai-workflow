@@ -1,0 +1,3 @@
+item: hyperv-prepare-tests-share-host-lock
+title: Two buildwarden make test runs at once under one user fail in driver/hyperv's prepare tests, which share the image-prepare lock in the user's cache folder (driver/hostlock.go)
+priority: 108
