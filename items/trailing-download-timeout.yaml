@@ -48,6 +48,17 @@ triggers:
     by: cloud/20261225T025607Z
     raised_at: 2026-12-25T03:19:28Z
     reviewed_at: 2026-12-25T15:15:08Z
+findings:
+  - id: f1
+    class: fix
+    rule: design, Decision 7 (GUEST-21)
+    where: buildwarden/buildwarden-relay:crates/relay-core/src/session.rs:214
+    text: 'A second /exit or /v1/complete made while the first one waits is answered 200 ok at once, before the wait, the ledger''s end and the completion signal: run() returns as soon as `done` is set. Before this diff that window was the ledger''s flush; now it is the whole wait, with -1 unbounded. Trigger: the claim has 30 or -1, a download is in progress, the build script itself posts http://artifacts/exit in the background, and the executor posts its own when the script ends. The executor gets ok immediately and ends the build environment, which cuts off the downloads the operator asked to wait for. Decision 7 answers both paths after the wait so that the executor holds the environment up. Reproduced with a unit test: a wait of 8 s, a second complete() 1 s in returns after 0 s with ended() None and no ledger sent. Suggested fix: a later completion awaits the first one''s end before it returns, with a test.'
+    by: cloud/20261225T164821Z
+    found_at:
+      buildwarden/buildwarden: f15996d190df8ae8794ddc76cffc332ecc0552f9
+      buildwarden/buildwarden-relay: 7b97a00dea9513bf53b5a8b71f49aa0410a16924
+      buildwarden/buildwarden-specs: 34b3d829f48d9fa24c1e82bbf1edabfcf0fd4c63
 marks:
   - step: design
     result: pass
