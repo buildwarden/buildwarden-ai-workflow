@@ -67,8 +67,8 @@ Taken while building:
 
 `relay-release-hyperv-disk` (relay#29) merged first, and its trunk is merged in
 here: the release's third suite, and the weekly check of the stub's source
-beside the kernel's. `trailing-download-timeout` (relay#30) changes a file of
-`crates/relay-core`, which is `crates/relay` here: whichever of #30 and #31
+beside the kernel's. `trailing-download-timeout` (relay#30) changes
+files of `crates/relay-core`, which is `crates/relay` here: whichever of #30 and #31
 merges second takes the trunk in.
 
 ## For the designer
