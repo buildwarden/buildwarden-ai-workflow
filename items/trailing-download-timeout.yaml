@@ -1,0 +1,18 @@
+item: trailing-download-timeout
+title: 'A setting says how long the relay waits, when a build completes, for downloads still running: not at all by default'
+kind: scoped
+priority: 4
+after:
+  - relay-close-lost-at-completion
+brief:
+  problem: When a build completes, the relay cuts off every recorded response still being sent, because the ledger has ended. An operator whose builds leave downloads running at the end cannot have the relay let them finish and record them.
+work:
+  - repository: buildwarden/buildwarden-specs
+    trunk: program/componentization
+    branch: feat/trailing-download-timeout
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/trailing-download-timeout
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/trailing-download-timeout
