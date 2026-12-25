@@ -27,7 +27,22 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/trailing-download-timeout
-leases:
-  - step: design
+triggers:
+  - kind: seam
+    why: relay-claim CLAIM-57 new; relay-guest-api GUEST-61 new and GUEST-20/-21/-39/-55 changed; collector-inputs COLLIN-30 changed
     by: cloud/20261225T025607Z
-    until: 2026-12-25T05:14:03Z
+    raised_at: 2026-12-25T03:19:28Z
+  - kind: security
+    why: changes the relay's completion and when the ledger ends in relay-core; an exchange still running at the limit is cut off
+    by: cloud/20261225T025607Z
+    raised_at: 2026-12-25T03:19:28Z
+  - kind: surface
+    why: new warden.toml key [relay] trailing_download_timeout_seconds, its refusals, lines printed by build and doctor, an error for a relay without the field
+    by: cloud/20261225T025607Z
+    raised_at: 2026-12-25T03:19:28Z
+marks:
+  - step: design
+    result: pass
+    by: cloud/20261225T025607Z
+    when: 2026-12-25T03:19:28Z
+    note: 'design complete: claim field, wait at completion with heartbeats, warden.toml key; specs, relay, buildwarden in that order'
