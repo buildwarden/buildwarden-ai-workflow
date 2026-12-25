@@ -66,6 +66,16 @@ questions:
     answer: '1, in words, 2026-12-25: "For the relay vm''s memory and vcpu footprint, let''s have it be configurable with sane defaults and minimum floors". That is relay-vm-footprint, which holds 1a''s kit change; this item is after it and honours its two keys, with 2 CPUs by default. 2, on a card, 2026-12-25: "No, document it and fix it later", which is 2a.'
     answered_at: 2026-12-25T05:41:57Z
     applied: design
+findings:
+  - id: f1
+    class: fix
+    rule: 'Review: guards the checks'
+    where: buildwarden/buildwarden-driver-qemu:tools/build-link/judge_guest.go:19
+    text: 'The build-link device check ("the guest''s devices are its disks, its seed, that NIC and the entropy source alone") now passes q35''s SATA controller, and the comment gives as the reason that it has "no disk on it", so "they weaken nothing the device check protects". Nothing looks: the probe lists virtio devices and PCI functions only, and a disk on that built-in controller adds neither. Trigger: on an x86-64 host, a build VM started with any drive that is not if=none or if=virtio (QEMU''s default interface on q35 is this controller; -cdrom too). Seen with qemu 8.2.2: q35 with and without ''-drive file=d.img,format=raw'' lists the same four PCI functions, and the drive is ide0-hd0. The host file is then in the guest and the line says pass; on arm64''s virt no such disk can be added unseen. Suggested fix: have the probe report what hangs on the controller (for example /sys/bus/scsi/devices, or /sys/class/block names that are not virtio''s, with the ahci driver loaded or its absence reported), fail judgeDevices on any, test it with a disk on the board''s controller, and correct the comment. If the disk cannot be seen from the guest, checking the build QEMU''s own command line on the host is enough.'
+    by: cloud/20261225T190232Z
+    found_at:
+      buildwarden/buildwarden: 43370aa9f8761f86814c09b0e24c89883c0b916b
+      buildwarden/buildwarden-driver-qemu: 357a28ef731f541e5a3206d4be77dc07af884e62
 marks:
   - step: design
     result: pass
