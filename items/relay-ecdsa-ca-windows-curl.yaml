@@ -8,3 +8,7 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/relay-ecdsa-ca-windows-curl
+leases:
+  - step: design
+    by: jeff
+    until: 2026-12-25T07:37:39Z
