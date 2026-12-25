@@ -113,6 +113,14 @@ findings:
     by: cloud/20261224T235057Z
     found_at:
       buildwarden/buildwarden-relay: e428bb7c7283ed3c2fc419610ae2cfb02ee1d3f9
+  - id: f7
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden-relay:docs/running.md:368
+    text: 'The merge settles without Jeff a point the two designs leave contradictory: who releases the Hyper-V disk. This item''s design, passed in his design review, says "relay-shape-linux-vm publishes the variant''s files too" (How it works). relay-shape-linux-vm (decision 3; done) says the opposite: Hyper-V''s UEFI disk is not specified there, and "each one''s item adds its files", as a role of linux-vm/v1 or a shape of its own. The new text says "no release carries it", and the note lists that under "Decided without Jeff", so neither item publishes it and no item or idea in the queue does. It is Jeff''s by "What goes to Jeff": releasing it needs a specification of its shape (1, a seam), and not releasing it drops what the design he passed says (5). Trigger: this branch merges as it stands and the item closes; the hyperv driver''s M6 adoption, which the program allows only "once a release carries what its hypervisor boots", then finds no such file in any release. Suggested fix, the question to Jeff: (a) this item merges with the disk as a CI artifact only, as built, and an idea, before the hyperv M6 adoption, adds its shape and its release (recommended: the round and the image do not change); or (b) this item gains the buildwarden-specs entry and the release work. Either way correct the design''s sentence. Whoever releases it also owes the stub''s licence and source: manifest.json gives those for the kernel, and for systemd-efistub only its package and download.'
+    by: cloud/20261225T004619Z
+    found_at:
+      buildwarden/buildwarden-relay: a597e4e0d6f89deba94435aaca5a676e376a454e
 marks:
   - step: design
     result: pass
