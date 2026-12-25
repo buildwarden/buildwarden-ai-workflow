@@ -85,6 +85,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: e525282f8b55f6ebf8d989aa0e242801c150fac2
       buildwarden/buildwarden-specs: 2434190046a17b35795436837a6ac4985e8f03da
+  - id: f4
+    class: note
+    rule: UX-01 (docs in the same change)
+    where: buildwarden/buildwarden-relay:CONTRIBUTING.md:442
+    text: 'The operator''s image example copies the musl build to target/conformance/relay. That directory exists only after cargo xtask conformance build, so for an operator who followed the steps above, cp fails with ''No such file or directory''. Suggested: mkdir -p target/conformance first, or use a build context of the operator''s own.'
+    by: cloud/20261225T185618Z
+    found_at:
+      buildwarden/buildwarden-relay: e525282f8b55f6ebf8d989aa0e242801c150fac2
+      buildwarden/buildwarden-specs: 2434190046a17b35795436837a6ac4985e8f03da
 marks:
   - step: design
     result: pass
