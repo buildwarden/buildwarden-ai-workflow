@@ -9,16 +9,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| relay-close-lost-at-completion | 3 | working | build (cloud, leased to cloud/20261225T023132Z) |
-| container-rust-relay | 4 | needs-host | validate/macos-finch (host:macos-finch, leased to host:macos-finch/macbook.attended-20261224T205406Z) |
-| qemu-relay-vm | 4 | queued | design (cloud) |
-| relay-shape-oci-image | 4 | queued | design (cloud) |
-| trailing-download-timeout | 4 | queued | design (cloud, waits for relay-close-lost-at-completion) |
-| vz-relay-vm | 4 | queued | design (cloud) |
+| qemu-relay-vm | 4 | needs-jeff | design (cloud, waits for q1) |
+| relay-shape-oci-image | 4 | needs-jeff | design (cloud, waits for q1) |
+| trailing-download-timeout | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
+| vz-relay-vm | 4 | needs-jeff | design (cloud, waits for q1) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| minimal-vm-hyperv | 5 | pr-ready | merge (machine:windows-desktop) |
-| relay-simplify | 5 | queued | design (cloud) |
+| relay-simplify | 5 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
 | runtime-former-values-removal | 8 | held |  |
@@ -90,8 +87,18 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | build-link-udp-excluded-port | 100 | idea |  |
 | relay-release-hyperv-disk | 101 | idea |  |
 | relay-ecdsa-ca-windows-curl | 102 | idea |  |
+| relay-reaches-host-public-address | 103 | idea |  |
+| vz-relay-vm-nat-leases | 104 | idea |  |
 
-62 items have merged (`items/done/`).
+65 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- qemu-relay-vm: q1 (blocks design): Two questions on qemu-relay-vm's design; everything else is written (items/qemu-relay-vm.design.md). 1. What memory should the relay VM get? The linux-vm shape requires at least the entry's memory_mib (LINUXVM-11; 512 in v0.1.0-dev.3), but the kit's relaysource.Get does not return it, and this item's buildwarden entry merges after the driver, so the driver cannot use a kit change made here. vz-relay-vm will need the same. Decision 6 is written on option (a). 2. Should this item wait until a host's own public address is refused too? The Rust relay refuses loopback, private, link-local and metadata addresses, so 10.0.2.2, the LAN and 169.254.169.254 answer 502. But on a host with a public address (the Linux machine is a droplet), QEMU's user network dials from the host itself, so a build reaches the host's services listening on that address, inside the host's firewall. Neither QEMU's user network nor the claim can refuse an address that is not private. I filed this as the idea relay-reaches-host-public-address. Decision 13 and Security are written on option (a).
+- relay-shape-oci-image: q1 (blocks design): Two parts. (1) How does the release test the image as a launcher will run it, before anything is pushed? A shape's suite runs on the assembled release in the verify job, as relay-shape-linux-vm's does, and pulls nothing until the release is published. The entry's image reference names ghcr.io by digest (Design, Decision 3), and the note keeps the package's write to the publish job, so in verify that reference does not resolve yet. The build job's oci target already runs every relay suite on the image it built, but that is the repository's target, not the shape's suite on what the release publishes. The kit also refuses relay_verify for an image shape today, since an image is no file with a digest. Which shapes the entry, the suite and the workflow, so the rest of the design waits on it. (2) Which form do the Rust relay's image tags take in ghcr.io/buildwarden/relay, beside the Go relay's v0.1.0 to v0.6.0 and v0.7.0-dev.1 to dev.7 (Decision 7)? Recommended rust-v<version> (rust-v0.1.0-dev.3): plain beside the Go relay's tags, at the cost of naming a language that outlives the Go relay. The other, <version> without its v (0.1.0-dev.3): no collision, but relay:0.1.0 and relay:v0.1.0 would be two different relays. Answer as, for example, '1a, 2 rust-v'.
+- trailing-download-timeout: design-review: the final design review, for seam (relay-claim CLAIM-57 new; relay-guest-api GUEST-61 new and GUEST-20/-21/-39/-55 changed; collector-inputs COLLIN-30 changed), security (changes the relay's completion and when the ledger ends in relay-core; an exchange still running at the limit is cut off), surface (new warden.toml key [relay] trailing_download_timeout_seconds, its refusals, lines printed by build and doctor, an error for a relay without the field)
+- vz-relay-vm: q1 (blocks design): Three questions on vz-relay-vm's design; everything else is written (items/vz-relay-vm.design.md). 1. What memory should the relay VM get? It is the same question as qemu-relay-vm's q1.1: the linux-vm shape requires at least the entry's memory_mib (LINUXVM-11; 512 in v0.1.0-dev.3), relaysource.Get does not return it, and this item's buildwarden entry merges after the driver. One answer can serve both items. Decision 5 and Defaults are written on option (a). 2. Should the relay VM's 4 CPUs have an override? The brief says '4 CPUs by default'; I read that as the driver's fixed count, with no new key. Decision 5 and Defaults are written on option (a). 3. How should macos-vz's round run? A claim over VZ's NAT from a launchd agent got 'no route to host' in minimal-vm-vz's probe, most likely Local Network privacy, and whether the scheduled runs can be given that permission (and keep it after a rebuild) is untried. The design ends that refusal in a fixable error (Decisions 8) and its case 7 accepts either outcome. Tests is written on option (a).
+- relay-simplify: design-review: the final design review, for seam (relay-release-forms: --fd and host leave the launch interface, FORM-43 withdrawn, FORM-8/28/29/35 change; harness release launcher and attach.Release change), security (the relay's own TCP/IP stack and its unsafe code go; the release check's binary start leaves the sandbox and runs with the check's privileges (root in verify)), surface (relay usage and refusals change (--mode=host, --fd gone), manifest modes become container and vm, xtask unikernel build and check-pins --online go, suite case host-start becomes start)
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -171,6 +178,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - build-link-udp-excluded-port: an idea to scope: The hyperv driver's build-link program fails at once when the TCP port it picked lies in a UDP port range Windows excludes: it listens on the same port by UDP and does not try another (evidence/minimal-vm-hyperv/windows-hyperv-3241358abef0.md, round 3)
 - relay-release-hyperv-disk: an idea to scope: A relay release carries the Hyper-V disk of the minimal Linux VM, with a specification of that image and the licence notice of the systemd stub in it, before the hyperv driver moves to the relay image (M6)
 - relay-ecdsa-ca-windows-curl: an idea to scope: Windows curl 8.8.0 fails with error 43 on HTTPS through the Rust relay when --write-out is used: its certificate parser does not know ecdsa-with-SHA256, which the relay's CA signs with (the Go relay's CA is RSA); curl 8.9.0 knows it. Choose: a newer curl in the image, a note in the docs, or an RSA CA
+- relay-reaches-host-public-address: an idea to scope: Through a VM driver's relay, a build reaches the services its host listens on at a public address, from inside the host's firewall: the relay refuses only private addresses, and QEMU's user network dials from the host itself
+- vz-relay-vm-nat-leases: an idea to scope: Each vz build's relay VM takes a new DHCP lease from VZ's shared NAT with a random MAC address, which macOS's bootpd keeps for its lease time (a day by default), so a Mac that runs more builds than the NAT's pool holds in that time may find no lease and stop at the relay's boot
 
 ## Notes
 
@@ -180,16 +189,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/macos-vz: the profile of buildwarden/buildwarden at main lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at main lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
 - validate/qemu-any: the profile of buildwarden/buildwarden at main lists no native.checks.qemu-any, so a round after any change of the branch re-runs the whole suite
-- container-rust-relay: validate/linux-any: buildwarden/buildwarden lists no native.unaffected.linux-any, so every change of its branch re-runs the host
-- the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- validate/container-any: the profile of buildwarden/buildwarden-driver-container at program/componentization lists no native.checks.container-any, so a round after any change of the branch re-runs the whole suite
-- validate/linux-any: the profile of buildwarden/buildwarden-driver-container at program/componentization lists no native.checks.linux-any, so a round after any change of the branch re-runs the whole suite
-- validate/macos-finch: the profile of buildwarden/buildwarden-driver-container at program/componentization lists no native.checks.macos-finch, so a round after any change of the branch re-runs the whole suite
-- validate/macos-any: the profile of buildwarden/buildwarden-driver-container at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
-- validate/container-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.container-any, so a round after any change of the branch re-runs the whole suite
-- validate/linux-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.linux-any, so a round after any change of the branch re-runs the whole suite
-- validate/macos-finch: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-finch, so a round after any change of the branch re-runs the whole suite
-- validate/macos-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - qemu-relay-vm: validate/linux-kvm: buildwarden/buildwarden-driver-qemu lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
 - the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-qemu: the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no native.checks.macos-qemu, so a round after any change of the branch re-runs the whole suite
@@ -199,5 +198,3 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-vz: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/macos-vz: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
-- minimal-vm-hyperv: validate/windows-hyperv: buildwarden/buildwarden-relay lists no native.unaffected.windows-hyperv, so every change of its branch re-runs the host
-- validate/windows-hyperv: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
