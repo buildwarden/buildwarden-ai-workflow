@@ -84,3 +84,7 @@ marks:
     by: cloud/20261225T185618Z
     when: 2026-12-25T19:50:23Z
     note: 'specs trunk (#30) merged into #31 (2434190); relay #32 pin moved to it (e525282); relay gate passes; specs check-release wants harness v0.3.0-dev.9, untagged; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261225T185618Z
+    until: 2026-12-25T21:51:09Z
