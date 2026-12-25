@@ -43,6 +43,15 @@ triggers:
     by: cloud/20261225T065617Z
     raised_at: 2026-12-25T07:04:42Z
     reviewed_at: 2026-12-25T15:21:22Z
+questions:
+  - id: q1
+    text: Which copy of Alpine's recipe should the boot stub's source offer link, so that a stub Alpine rebuilds between its releases does not stop relay releases until Alpine's next one (f1)?
+    options:
+      - 'The commit the package itself names: rebuilds never block; the design''s security note changes to say the package''s metadata supplies the link'
+      - 'The release''s tag, as designed: a rebuild stops Hyper-V disk builds until Alpine''s next point release'
+    blocks: build
+    by: cloud/20261225T152049Z
+    asked_at: 2026-12-25T16:19:38Z
 findings:
   - id: f1
     class: fix
