@@ -7,6 +7,21 @@ after:
   - relay-ecdsa-ca-windows-curl
 brief:
   problem: The hyperv driver still builds its own relay disk from the Go relay, in WSL, and a one-line build takes 103 seconds against 45 with the released image's disk. Its build VM also reads the host's local time as UTC, so its clock is wrong by the host's offset.
+  use_cases:
+    - 'Someone runs `warden build --driver hyperv`: the driver downloads the relay disk once and keeps it, and the build behaves as today, only faster.'
+    - HTTPS works inside the build whatever time zone the host is in.
+    - Someone behind a mirror, or with their own relay build, points `relay_source` at it, and the driver uses that source and no other.
+    - A build cannot reach the host's services or its LAN through the relay, except the addresses in `[vm] upstream_allow`.
+    - When the relay VM fails to boot, the build stops and shows the relay's own reason.
+  out_of_scope:
+    - The network service.
+    - Changes to how the Windows image is prepared.
+    - The frozen copy of this driver in buildwarden.
+    - 'Speed work beyond the move: relay-throughput-tuning.'
+  approach: "This is the driver's M6 adoption, the same move as the qemu driver's. The driver gets the disk with the kit's relaysource.Get, honours relay_source, relay_shapes and relay_verify, and defaults to a pinned release. It moves to a newer kit, which the Rust relay needs. The build VM's start script corrects its clock before anything connects, as tested on windows-hyperv. The driver's own disk recipe and its WSL step go. The driver's guide and buildwarden's docs follow. Real builds on windows-hyperv validate it, one of them with curl 8.8.0 and --write-out over HTTPS."
+  alternatives:
+    - 'The clock fix as an item of its own: before the move it breaks HTTPS on hosts well east of UTC, since the old relay is wrong by the same amount; after it, HTTPS stays broken on hosts well west of UTC. The two land in one change.'
+    - "Turning on Hyper-V's time service for the build VM: it would open a channel between the build and the host, which the driver closes on purpose."
 work:
   - repository: buildwarden/buildwarden-driver-hyperv
     trunk: program/componentization
@@ -14,5 +29,7 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/hyperv-relay-vm
+    after:
+      - buildwarden/buildwarden-driver-hyperv
 hosts:
   - windows-hyperv
