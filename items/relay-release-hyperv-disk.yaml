@@ -154,3 +154,6 @@ leases:
   - step: publish
     by: cloud/20261225T191039Z
     until: 2026-12-25T21:11:04Z
+  - step: build
+    by: cloud/20261225T185618Z
+    until: 2026-12-25T21:31:49Z
