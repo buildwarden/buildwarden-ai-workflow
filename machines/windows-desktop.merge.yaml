@@ -1,6 +1,6 @@
 # Written by native/native-tick.sh (merge). One line of reason, no logs.
 machine: windows-desktop
-last_run: 2026-12-25T20:50:02Z
-outcome: idle
-reason: "idle: no merge owed"
-since: 2026-12-25T20:50:02Z
+last_run: 2026-12-25T21:05:03Z
+outcome: merged
+reason: "merged: container-doctor-test-windows-flake"
+since: 2026-12-25T21:05:03Z
