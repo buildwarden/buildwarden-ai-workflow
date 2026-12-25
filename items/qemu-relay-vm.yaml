@@ -173,10 +173,15 @@ marks:
     by: host:macos-any/macbook.attended-20261225T200009Z
     when: 2026-12-25T20:02:12Z
     note: 'darwin/arm64, unprivileged, uncached, first run each: buildwarden make build, --help, make test 59s, conformance collector-disk, live tests; driver-qemu make build, make test; evidence/qemu-relay-vm/macos-any-3d549ecbedc1.md'
-leases:
   - step: validate/macos-qemu
+    result: pass
+    at:
+      buildwarden/buildwarden: 48a0133a7dfbe01e9ce25dd84f4d606b4a70fd7f
+      buildwarden/buildwarden-driver-qemu: 3d549ecbedc18ac65c7144eb59acad254151e370
     by: host:macos-qemu/macbook.attended-20261225T200009Z
-    until: 2026-12-26T16:00:39Z
+    when: 2026-12-25T20:16:10Z
+    note: 'every case of AGENTS.md passes at 3d549ec on HVF: relay_cpus = 32 runs, build-link exit 0 in all configurations, driver suite 34 ok; no lost heartbeat in 9 finished Alpine-image builds of build-link; notes: pin has no make assets, macOS cache path in docs; evidence/qemu-relay-vm/macos-qemu-3d549ecbedc1.md'
+leases:
   - step: validate/linux-kvm
     by: host:linux-kvm/linux-amd64-tester1.attended-20261225T200010Z
     until: 2026-12-26T16:00:46Z
