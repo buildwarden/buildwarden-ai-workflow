@@ -20,7 +20,7 @@ brief:
     - Changing today's Go relay on vz before the move.
     - The build VM and its image.
     - 'Further throughput work: relay-throughput-tuning.'
-  approach: This is the driver's M6 adoption, with the image in place of the binary. For each build the driver starts the relay VM with one end of the socket pair and a NAT interface, waits for its address, and reports the claim endpoint on it. The relay VM has 4 CPUs by default and the socket pair larger buffers. The host relay process goes, with its signed copy and reap's search by process name. The driver's guide restates the build-link guarantee, buildwarden's bootstrap mapping follows, and the native build-link validation is run again.
+  approach: This is the driver's M6 adoption, with the image in place of the binary. For each build the driver starts the relay VM with one end of the socket pair and a NAT interface, waits for its address, and reports the claim endpoint on it. The relay VM has the shared default CPUs of relay-vm-footprint and the socket pair larger buffers. The host relay process goes, with its signed copy and reap's search by process name. The driver's guide restates the build-link guarantee, buildwarden's bootstrap mapping follows, and the native build-link validation is run again.
   alternatives:
     - 'Host mode first and the VM later: it could start sooner, but vz would be moved and validated twice, and the stall fixed first.'
     - 'Host mode for good: fastest on many connections and small requests, with no second VM, at the cost of a network stack only vz uses.'
