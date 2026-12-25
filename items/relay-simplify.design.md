@@ -24,7 +24,9 @@ idea `relay-host-mode-removal`.
 4. **Only the networking modules open a socket.** The scan's rule on
    `tokio::net` and `std::net`'s sockets holds every relay file but those under
    the one directory the Linux entry code sits in. Why: it is today's rule
-   for relay-core, by path where it was by crate.
+   for relay-core, by path where it was by crate. The scan also names the
+   sockets of `nix`, `netlink-sys` and `std::os::*::net`: relay-core did not
+   depend on the first two, and one crate's every file can name them.
 5. **One lint table.** The workspace's holds `unsafe_code` and the denied
    clippy lints at `forbid`, and every member inherits it. relay-core's and
    relay-native's own tables go, with check-pins' code for them and the
@@ -42,10 +44,14 @@ idea `relay-host-mode-removal`.
    `--fd` becomes an unknown argument, and `host` a mode the binary does not
    run. No special message for either (nothing launches them).
 8. **The unikernel goes:** `crates/relay-hermit`, `xtask/src/unikernel.rs`,
-   `pins.toml`'s two Hermit toolchains and three `[forks.*]`,
-   `check-pins --online` and CI's `pins-online` job, the gate's `hermit` step,
-   the Hermit fixtures and targets, the nightly installs in CI. Nothing with
-   `cfg(target_os = "hermit")` is left.
+   `pins.toml`'s two Hermit toolchains and three `[forks.*]`, the parts of
+   `check-pins --online` that read the forks and Hermit's channel, the gate's
+   `hermit` step, the Hermit fixtures and targets, the nightly installs in CI.
+   Nothing with `cfg(target_os = "hermit")` is left. `check-pins --online` and
+   CI's weekly `pins-online` job stay, for what is left of them: each file of
+   the appliance kernel's source is where its pin says, with its sha256 (Jeff,
+   q1). Why: a release links that source beside its GPLv2 offer, and only this
+   check reports a link that dies between two moves of the Alpine pin.
 9. **No MSRV of Hermit's.** `rust-version` and `incompatible_msrv` go, so the
    nine lints become eight, and so does the feature-gate scan for relay code:
    the pinned stable rejects one itself (E0554). The init's scan stays, and so
@@ -121,8 +127,9 @@ Vm and container mode, the image and the VM image: nothing changes.
   refused: build_link: host mode needs one` are gone.
 - A release's manifest lists `container` and `vm` for each binary. The
   published v0.1.0-dev.2 keeps `host`.
-- Contributors: `cargo xtask unikernel build` and `check-pins --online` are
-  gone; `relay-core` and `relay-native` are `relay`.
+- Contributors: `cargo xtask unikernel build` is gone; `check-pins --online`
+  checks the appliance kernel's source alone; `relay-core` and `relay-native`
+  are `relay`.
 - The relay-release-forms suite: its case `host-start` is `start`; its launch
   cases are reported not applicable when the manifest names no binary of the
   harness's platform with the mode `container`; its failures say "in

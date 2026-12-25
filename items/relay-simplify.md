@@ -29,8 +29,7 @@ replaces `relay-unikernel-removal` and the idea `relay-host-mode-removal`.
 - `rust-version`, `incompatible_msrv` and the relay's feature-gate scan go with
   Hermit's nightly; the `clippy::msrv` scan row stays (Decision 9).
 - The release check starts the binary in container mode on `lo` (Decision 11).
-- `spike/` stays unchanged, the M0 record (Decision 13); CI's weekly schedule
-  stays, and only its `pins-online` job goes.
+- `spike/` stays unchanged, the M0 record (Decision 13).
 - Checked against `relay-shape-linux-vm` as merged: the sandbox stays in the
   release attachment for the image's boots, and only the binary's start
   leaves it, so that start runs with the check's privileges, root in the
@@ -44,9 +43,9 @@ Taken while building:
   relay, since the fixture release has no host mode any more; the harness
   keeps the mode (Decision 12). `Declared.Launches` goes: every host can start
   its own platform's binary. FORM-36 lost its host wording too.
-- The weekly check that Alpine's kernel source can still be downloaded goes
-  with `check-pins --online` (Decision 8); `appliance update` makes it when the
-  pin moves.
+- The socket scan also names `nix::sys::socket`, `netlink_sys` and
+  `std::os::*::net`: in one crate every file can name what only the entry
+  crate depended on (Decision 4, f1). The last is new: relay-core could name it.
 - The commits come in another order than the design's: the pins with the
   unikernel, the lint table before the merge into one crate.
 - `check-pins` requires the held lints at `forbid`; `deny` no longer passes.
@@ -65,6 +64,11 @@ Taken while building:
    `relay-release-forms/v0.1.0-dev.6`, `relay-shape-linux-vm/v0.1.0-dev.3`.
 3. buildwarden-relay#31, pinned to the tags first: both suites' `go.mod`
    without the `replace`, `INTERIM` empty, `conformance/README.md`'s table.
+
+`relay-release-hyperv-disk` (relay#29) extends the same `check-pins --online`
+to the stub's source. The command, its job and its loop over the pins keep the
+trunk's shape here, so in a trial merge that code joins by itself and only the
+text that describes it conflicts: whichever merges second takes the trunk in.
 
 ## For the designer
 
