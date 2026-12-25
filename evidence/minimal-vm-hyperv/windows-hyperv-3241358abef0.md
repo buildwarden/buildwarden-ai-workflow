@@ -533,3 +533,285 @@ print(f"worst of all: {worst_all:.3f} s; {'within' if worst_all <= 2 else 'OVER'
 ```
 
 `one/build.ps1` and `tools/pipelog/main.go` are as in round 1, above.
+
+---
+
+# Round 3, at 3241358, with the guest-clock patch and the kit 84a20562 (Jeff's two cards)
+
+Session `windows-desktop.attended-20261224T234706Z`, worker `host:windows-hyperv/windows-desktop.attended-20261224T234706Z`, unattended, 2026-12-24 23:47Z to 2026-12-25 00:26Z.
+The branch moved to e428bb7 during it (the trunk's merge); this round is kept as the clock fix's
+evidence, and its step was given back rather than marked, as the head it ran at is no longer the
+branch's. Round 4, at e428bb7, follows in `windows-hyperv-e428bb7c7283.md`.
+
+## Result: cases 1 to 4 pass; case 5 could not run (the origin is not reachable from a relay)
+
+## Set-up
+
+Driver worktree at a02db45cdbc2, reset clean, then two changes, never committed or pushed: the kit
+(`go get github.com/buildwarden/buildwarden@84a205622f79`, `go mod tidy`) and
+`evidence/minimal-vm-hyperv/guest-clock.patch` (`git apply`). The two touch different files, so their order
+does not matter. Applied from the queue's blob (`git show origin/queue:evidence/...`), because the queue
+worktree's checkout of the patch has CRLF line ends and `git apply` refused that copy (`patch does not apply`).
+The whole diff:
+
+```diff
+diff --git a/go.mod b/go.mod
+index 84765e2..6c9a3d4 100644
+--- a/go.mod
++++ b/go.mod
+@@ -4,7 +4,7 @@ go 1.26.3
+ 
+ require (
+ 	github.com/Microsoft/go-winio v0.6.2
+-	github.com/buildwarden/buildwarden v0.7.0-dev.7
++	github.com/buildwarden/buildwarden v0.7.0-dev.7.0.20261224023534-84a205622f79
+ 	golang.org/x/sys v0.47.0
+ )
+ 
+diff --git a/go.sum b/go.sum
+index 264ccdb..6d874f9 100644
+--- a/go.sum
++++ b/go.sum
+@@ -2,8 +2,8 @@ github.com/BurntSushi/toml v1.6.0 h1:dRaEfpa2VI55EwlIW72hMRHdWouJeRF7TPYhI+AUQjk
+ github.com/BurntSushi/toml v1.6.0/go.mod h1:ukJfTF/6rtPPRCnwkur4qwRxa8vTRFBF0uk2lLoLwho=
+ github.com/Microsoft/go-winio v0.6.2 h1:F2VQgta7ecxGYO8k3ZZz3RS8fVIXVxONVUPlNERoyfY=
+ github.com/Microsoft/go-winio v0.6.2/go.mod h1:yd8OoFMLzJbo9gZq8j5qaps8bJ9aShtEA8Ipt1oGCvU=
+-github.com/buildwarden/buildwarden v0.7.0-dev.7 h1:jzJtQXZNwz0TH9ek+kw2Ay0fMIayAUmncw8jRmFL66k=
+-github.com/buildwarden/buildwarden v0.7.0-dev.7/go.mod h1:tcuqHhj4Up2+aRXiWqlg7y9bUiX8jCGtFJ3Cw8gfGWs=
++github.com/buildwarden/buildwarden v0.7.0-dev.7.0.20261224023534-84a205622f79 h1:cT5w2jlGo8tLFYYF/zRuOcMxJh4mTsO2cBFdSBAYjG4=
++github.com/buildwarden/buildwarden v0.7.0-dev.7.0.20261224023534-84a205622f79/go.mod h1:tcuqHhj4Up2+aRXiWqlg7y9bUiX8jCGtFJ3Cw8gfGWs=
+ github.com/cpuguy83/go-md2man/v2 v2.0.6/go.mod h1:oOW0eioCTA6cOiMLiUPZOpcVxMig6NIQQ7OS05n1F4g=
+ github.com/dlclark/regexp2 v1.11.0 h1:G/nrcoOa7ZXlpoa/91N3X7mM3r8eIlMBBJZvsz/mxKI=
+ github.com/dlclark/regexp2 v1.11.0/go.mod h1:DHkYz0B9wPfa6wondMfaivmHpzrQ3v9q8cnmRbL6yW8=
+diff --git a/internal/hyperv/winseed.go b/internal/hyperv/winseed.go
+index 1ec4cba..19a71cb 100644
+--- a/internal/hyperv/winseed.go
++++ b/internal/hyperv/winseed.go
+@@ -5,6 +5,7 @@ import (
+ 	"fmt"
+ 	"os"
+ 	"path/filepath"
++	"time"
+ 
+ 	"github.com/buildwarden/buildwarden/driver"
+ 	"github.com/buildwarden/buildwarden/driver/buildlink"
+@@ -54,12 +55,21 @@ func stageSeedDir(workDir string, executor []byte, link buildlink.Link) (string,
+ 		return "", fmt.Errorf("stage warden-io.exe: %w", err)
+ 	}
+ 	if err := os.WriteFile(filepath.Join(seedDir, "warden-run.ps1"),
+-		[]byte(winguest.WardenRunPS1(link)), 0o644); err != nil {
++		[]byte(guestClockPS1(time.Now())+winguest.WardenRunPS1(link)), 0o644); err != nil {
+ 		return "", fmt.Errorf("write warden-run.ps1: %w", err)
+ 	}
+ 	return seedDir, nil
+ }
+ 
++// guestClockPS1 is warden-run.ps1's first line. The build VM's firmware clock
++// is the host's local time, which the guest, in UTC, reads as UTC, and no
++// integration service corrects it: the line moves the guest's clock by the
++// host's offset from UTC, before the executor opens a connection.
++func guestClockPS1(now time.Time) string {
++	_, east := now.Zone()
++	return fmt.Sprintf("Set-Date -Date (Get-Date).AddSeconds(%d) | Out-Null\n", -east)
++}
++
+ // buildSeed assembles the seed ISO the build VM boots with: the WARDEN
+ // volume the prepared image's warden-run task looks for.
+ func (d *Driver) buildSeed(ctx context.Context, workDir string, executor []byte,
+```
+
+`make test` exit 2, failing exactly the two expected tests: `--- FAIL: TestStageSeedDir`, `--- FAIL:
+TestStageSeedDirConfiguredLink`; every other package `ok`. `make build`, `make warden`, `make conformance`,
+`make relay-disk` exit 0 (disk sha256 1514f96709172e4d..., core v0.7.0-dev.7.0.20261224023534-84a205622f79).
+A and B as in round 2, from this build (`warden-driver-hyperv.exe` a4cbd1cc0157c90c..., `warden.exe`
+452dec1c88b07e18...). Service, record, `--network warden-dev` and `WardenHyperV` as in round 1.
+
+## Case 1: adoption through B - passes
+
+Exit 0, 45.6 s, `one-line build`, `warden: build SUCCEEDED`. Console: `init: keys from the relay seed:` with the
+six keys at 23:49:02.813Z, `INFO claimed: collector the tunnel, capture none` at 23:49:07.795Z, `INFO completed
+with exit code 0: the ledger finished and acknowledged, the completion delivered` at 23:49:20.864Z.
+
+## Case 3, the build VM's clock - passes
+
+`clockproj/build.ps1` through B, warden's output stamped with the host's UTC as each line came:
+
+```
+2026-12-24T23:51:00.995Z | guest utc 2026-12-24T23:51:00.0724218Z
+2026-12-24T23:51:01.011Z | guest local 2026-12-24T23:51:00.1030435+00:00
+2026-12-24T23:51:01.027Z | guest tz UTC
+```
+
+The guest printed 23:51:00.072Z; the host read the line at 23:51:00.995Z: 0.92 s, within 5 s (round 2's,
+without the patch: 15:14:36Z against 23:14:44Z, 8 h behind).
+
+## Case 2: make build-link through B on warden-dev - passes
+
+As in round 2 (`dist/build-link.exe -dist ...\mvh\B -out ...\r3\c2\bl -network warden-dev`). Two first runs
+exited 1 in 1 s with every line `not run (build A: the host's listeners: listening on 127.0.0.1 by UDP: listen
+udp 127.0.0.1:53548: bind: An attempt was made to access a socket in a way forbidden by its access
+permissions.)` (then `:53551`): the program takes a free TCP port and listens on the same one by UDP, and
+53548 and 53551 lie in an excluded UDP range of this host (`netsh int ipv4 show excludedportrange
+protocol=udp`: 53512-53611 among others). A harness collision, not a result; a finding for the build-link program.
+A minute later the host's next TCP ports were 6173x, and the third run, **exit 0** (260 s): 42 lines `pass`,
+the `relay-side` lines `502 upstream unreachable` (the relay's refusal of private addresses), `4 a part of
+the class : not applicable: by construction (DRV-80)`. Every `https fetch`, `ledger https channel`, `ledger
+verifies` line passes: the clock patch removes round 2's failure.
+
+## Case 3, the relay's clock - passes
+
+`clock.py` over every B build of this round: worst +0.203 s (the 177 roots' line), all within 2 s.
+
+## Case 4: timing, five builds each
+
+```
+A1: boot 0.83 s, claim wait 7.59 s, build 46.9 s
+A2: boot 0.86 s, claim wait 62.31 s, build 104.2 s
+A3: boot 0.90 s, claim wait 62.33 s, build 103.8 s
+A4: boot 0.83 s, claim wait 62.38 s, build 102.9 s
+A5: boot 0.82 s, claim wait 62.38 s, build 102.8 s
+B1: boot 0.51 s, claim wait 0.67 s, build 41.4 s
+B2: boot 0.49 s, claim wait 0.68 s, build 40.7 s
+B3: boot 0.53 s, claim wait 0.68 s, build 41.1 s
+B4: boot 0.50 s, claim wait 0.70 s, build 41.0 s
+B5: boot 0.49 s, claim wait 4.97 s, build 45.1 s
+A boot: median 0.83 s, range 0.82-0.90, n=5
+A claim wait: median 62.33 s, range 7.59-62.38, n=5
+A build: median 102.90 s, range 46.94-104.15, n=5
+B boot: median 0.50 s, range 0.49-0.53, n=5
+B claim wait: median 0.68 s, range 0.67-4.97, n=5
+B build: median 41.12 s, range 40.66-45.11, n=5
+```
+
+A1 had a 7.6 s claim wait and a 46.9 s build. The other four A builds waited about 62 s. B1's wait was 4.97 s, and the other B builds took about 0.68 s: with the patch, warden's first claim attempt lands just after the relay starts.
+
+| one-line build | A (driver's disk) | B (this disk) |
+|---|---|---|
+| claim wait, median (range) | 62.33 s (7.59-62.38) | 0.68 s (0.67-4.97) |
+| build, median (range) | 102.9 s (46.9-104.2) | 41.1 s (40.7-45.1) |
+
+## Case 5: throughput - could not run
+
+`tools/throughput.sh r3/c5 5` (below): the origin (`tools/origin`, below) on 192.168.250.1:18080, then the
+throughput build (`tp-A`, `tp-B`, below; B's project holds `[vm] upstream_allow = ["192.168.250.1"]`, which
+warden announced: `Builds may reach 192.168.250.1 through the relay`). All ten builds exited 1 at their
+first fetch, A's and B's alike:
+
+```
+curl: (28) Failed to connect to 192.168.250.1 port 18080 after 21028 ms: Couldn't connect to server
+```
+
+The origin logged no request (`listening on 192.168.250.1:18080` only). During the run Windows Firewall
+gained two inbound Allow rules for the origin, `TCP Query User{BD699B2B-...}...origin.exe` and `UDP Query
+User{EE2751B9-...}` (Public), which this session did not make (the prompt Windows shows for a new listener
+was answered on the desktop); one B build again after them, at 00:24Z, failed the same way, the origin
+again logging nothing. So something on the host keeps the relay VMs from the origin, the firewall or
+another, and no rule was changed: this is Jeff's (design, case 5). The script stopped at that first
+fetch, so its HTTPS half gave no figure either. Each build's ledger still verifies (`inspect` exit 0).
+
+## The round's new files, verbatim
+
+`tools/throughput.sh`:
+
+```sh
+#!/bin/sh
+# throughput.sh <out> <rounds>: case 5. Starts the origin on the host's
+# warden-dev address, then runs the throughput build, A and B alternated, each
+# from its own project directory (B's holds the warden.toml with upstream_allow),
+# with the relay console read by pipelog; inspects each ledger; stops the origin.
+M=/c/Users/jeff/buildwarden-loop/.scratch/mvh
+OUT=$1; N=${2:-5}
+mkdir -p "$OUT"
+"$M/tools/origin/origin.exe" -addr 192.168.250.1:18080 > "$OUT/origin.log" 2>&1 &
+OPID=$!
+sleep 3
+for i in $(seq 1 "$N"); do
+  for d in A B; do
+    R="$OUT/$d$i"; mkdir -p "$R"
+    ("$M/tools/pipelog/pipelog.exe" -out "$(cygpath -w "$R")" &)
+    s=$(date +%s%3N)
+    (cd "$M/tp-$d" && "$M/$d/warden.exe" build --driver hyperv --network warden-dev -o "$(cygpath -w "$R/out")" "$(cygpath -w "$M/tp-$d/build.ps1")") > "$R/warden.log" 2>&1
+    rc=$?
+    e=$(date +%s%3N)
+    echo "exit $rc ms $((e - s))" > "$R/time"
+    sleep 2; touch "$R/stop"; sleep 1
+    "$M/$d/warden.exe" inspect "$(cygpath -w "$R/out")" > "$R/inspect.txt" 2>&1
+    irc=$?
+    echo "$d$i exit $rc $((e - s)) ms; inspect exit $irc; $(grep -E '^tp (http|https)' "$R/warden.log" | tr '\n' ';')"
+  done
+done
+kill $OPID
+```
+
+`tools/origin/main.go` (`go.mod`: `module origin`, `go 1.24`):
+
+```go
+// origin serves GET /body: 256 MiB of deterministic pseudo-random bytes (so the
+// ledger's compression gains nothing), with Content-Length, on -addr. It logs
+// each request with its byte count and time. Validation helper for
+// minimal-vm-hyperv's windows-hyperv round, case 5; runs only while case 5 does.
+package main
+
+import (
+	"flag"
+	"log"
+	"math/rand"
+	"net/http"
+	"strconv"
+	"time"
+)
+
+const size = 256 << 20
+
+func main() {
+	addr := flag.String("addr", "192.168.250.1:18080", "listen address")
+	flag.Parse()
+	body := make([]byte, size)
+	rand.New(rand.NewSource(1)).Read(body)
+	http.HandleFunc("/body", func(w http.ResponseWriter, r *http.Request) {
+		t := time.Now()
+		w.Header().Set("Content-Length", strconv.Itoa(size))
+		w.Header().Set("Content-Type", "application/octet-stream")
+		n, err := w.Write(body)
+		log.Printf("%s %s from %s: %d bytes in %s (%v)", r.Method, r.URL, r.RemoteAddr, n, time.Since(t).Round(time.Millisecond), err)
+	})
+	log.Printf("listening on %s", *addr)
+	log.Fatal(http.ListenAndServe(*addr, nil))
+}
+```
+
+`tp-A/build.ps1` and `tp-B/build.ps1` (the same):
+
+```powershell
+# Throughput: through the relay, a 256 MiB body from the host's origin and
+# Alpine's netboot tarball, each over one connection and over 8 at once.
+# Prints "tp <name> <bytes> <seconds> <MiB/s>" lines; the guest's own times.
+$ErrorActionPreference = 'Stop'
+$origin = 'http://192.168.250.1:18080/body'
+$https = 'https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/x86_64/alpine-netboot-3.25.0-x86_64.tar.gz'
+function Fetch([string]$name, [string]$url, [int]$n) {
+  $args = @('-s', '-S', '-f')
+  if ($n -gt 1) { $args += @('--parallel', '--parallel-immediate', '--parallel-max', "$n") }
+  $args += @('-w', '%{size_download}\n')
+  for ($i = 1; $i -le $n; $i++) { $args += @('-o', 'NUL', "$url`?n=$i") }
+  $sw = [Diagnostics.Stopwatch]::StartNew()
+  $out = & curl.exe @args
+  $sw.Stop()
+  if ($LASTEXITCODE -ne 0) { throw "curl.exe exited $LASTEXITCODE for $name" }
+  $bytes = ($out | ForEach-Object { [int64]$_ } | Measure-Object -Sum).Sum
+  $s = $sw.Elapsed.TotalSeconds
+  Write-Output ("tp {0} {1} {2:F3} {3:F1}" -f $name, $bytes, $s, ($bytes / 1MB / $s))
+}
+Write-Output ("tp curl " + ((& curl.exe --version) | Select-Object -First 1))
+Fetch 'http-1' $origin 1
+Fetch 'http-8' $origin 8
+Fetch 'https-1' $https 1
+Fetch 'https-8' $https 8
+```
+
+`tp-B/warden.toml`:
+
+```toml
+[vm]
+upstream_allow = ["192.168.250.1"]
+```
