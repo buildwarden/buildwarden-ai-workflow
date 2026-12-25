@@ -181,3 +181,7 @@ marks:
     by: cloud/20261225T172804Z
     when: 2026-12-25T17:39:11Z
     note: 'delta: f1 to f4 closed; f5 a note'
+leases:
+  - step: validate/macos-any
+    by: host:macos-any/macbook.attended-20261225T174735Z
+    until: 2026-12-26T13:48:01Z
