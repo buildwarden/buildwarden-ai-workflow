@@ -23,6 +23,8 @@ questions:
     blocks: build
     by: cloud/20261225T013536Z
     asked_at: 2026-12-25T01:56:04Z
+    answer: 'Option 1 is the behaviour and the default (Jeff, 2026-12-24): a response still in progress when the build completes is cut off. He also wants it configurable, a ''trailing download timeout seconds'' with 0 as the default and -1 to wait until all have closed. By his card that is its own item after this one, trailing-download-timeout; this fix has no setting.'
+    answered_at: 2026-12-25T02:31:37Z
 findings:
   - id: f1
     class: fix
