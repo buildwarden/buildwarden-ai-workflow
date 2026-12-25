@@ -30,17 +30,24 @@ triggers:
     why: adds the seam-8 shape spec relay-shape-hyperv-vm/v1 with schema, suite and a new relay pin
     by: cloud/20261225T065617Z
     raised_at: 2026-12-25T07:04:42Z
+    reviewed_at: 2026-12-25T15:21:22Z
   - kind: security
     why: changes release.yml, xtask release manifest and appliance build, and pins.toml; publishes one more built file
     by: cloud/20261225T065617Z
     raised_at: 2026-12-25T07:04:42Z
+    reviewed_at: 2026-12-25T15:21:22Z
   - kind: surface
     why: new release files, relay-release.json entry, manifest.json and pins.toml keys, refusal messages, conformance command
     by: cloud/20261225T065617Z
     raised_at: 2026-12-25T07:04:42Z
+    reviewed_at: 2026-12-25T15:21:22Z
 marks:
   - step: design
     result: pass
     by: cloud/20261225T065617Z
     when: 2026-12-25T07:04:42Z
     note: new seam-8 shape hyperv-vm/v1 (disk, contents; amd64); disk built on the amd64 leg, tied by digest; stub licence offer
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-25T15:21:22Z
