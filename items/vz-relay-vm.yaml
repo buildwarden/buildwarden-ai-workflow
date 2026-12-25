@@ -85,3 +85,7 @@ marks:
     by: cloud/20261225T220311Z
     when: 2026-12-25T22:26:35Z
     note: 'driver-vz PR 4, buildwarden PR 210 (docs); relay pin v0.1.0-dev.3 until v1.0.0-dev.1 is out; nothing compiled with cgo or run on a Mac yet; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261225T222740Z
+    until: 2026-12-26T00:27:49Z
