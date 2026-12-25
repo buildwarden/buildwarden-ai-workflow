@@ -7,12 +7,12 @@ after:
 brief:
   problem: The container driver can run a named relay image, but no release publishes one that holds the Rust relay, and relay-release-forms wants a shape's own document (FORM-15) before a release may carry one.
   use_cases:
-    - 'Someone sets the container driver''s `relay_image` to a relay release''s image and builds with it, on amd64 or arm64.'
-    - 'An operator builds the same shape from their own relay and runs it the same way.'
+    - Someone sets the container driver's `relay_image` to a relay release's image and builds with it, on amd64 or arm64.
+    - An operator builds the same shape from their own relay and runs it the same way.
   out_of_scope:
-    - 'Any driver change. Whether the container driver''s relay_shapes takes this shape is a later item''s.'
-    - 'Moving the package''s `latest` tag, which drivers in use pull and which is the Go relay''s until that is retired.'
-    - 'Signing, and the Go relay''s own image workflow in buildwarden.'
+    - Any driver change. Whether the container driver's relay_shapes takes this shape is a later item's.
+    - Moving the package's `latest` tag, which drivers in use pull and which is the Go relay's until that is retired.
+    - Signing, and the Go relay's own image workflow in buildwarden.
   approach: 'A document for the shape in buildwarden-specs (FORM-15): how the image is started, and how it meets the environment requirements. buildwarden-relay''s release workflow then makes the image for amd64 and arm64 from the exact binaries it tested, tests it, and pushes it to the existing package ghcr.io/buildwarden/relay; the manifest names it. Its tags must not collide with the Go relay''s (v0.1.0 to v0.6.0, v0.7.0-dev.1 to v0.7.0-dev.7): the design settles their form. Jeff gives buildwarden-relay write access to the package once, before the first release that pushes.'
   alternatives:
     - 'A new package for the Rust relay: no collision of tags, but Jeff prefers to reuse the one the organization has (2026-12-24).'
@@ -25,3 +25,7 @@ work:
     branch: feat/relay-shape-oci-image
     after:
       - buildwarden/buildwarden-specs
+leases:
+  - step: design
+    by: cloud/20261225T025607Z
+    until: 2026-12-25T05:08:10Z
