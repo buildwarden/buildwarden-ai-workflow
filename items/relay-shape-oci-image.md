@@ -76,7 +76,7 @@ reuse it".
 
 1. relay-simplify and relay-release-hyperv-disk have merged. This item's buildwarden-specs PR.
 2. Jeff's tags: `conformance/v0.3.0-dev.9`, then `relay-shape-oci-image/v0.1.0-dev.1`.
-3. The buildwarden-relay PR, with its pins at those tags.
+3. The buildwarden-relay PR (#33), kept a draft (not published) until its pins are at those tags.
 4. Jeff tags `v1.0.0-dev.1`. He gave buildwarden-relay write access to the package on 2026-12-25.
 
 ## For the designer
