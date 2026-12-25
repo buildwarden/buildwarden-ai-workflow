@@ -112,6 +112,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 18c03299d38245a5ca8661be135f5f6aff7d6a13
       buildwarden/buildwarden-driver-vz: cb82224b582ab350e00f67d02a94048e9c34786e
+  - id: f6
+    class: fix
+    rule: UX-01
+    where: buildwarden/buildwarden-driver-vz:AGENTS.md:94, docs/guide.md:255
+    text: 'Seen on the Mac at cb82224: the relay''s cache is ~/Library/Caches/warden (os.UserCacheDir), not ~/.cache/warden as AGENTS.md''s case 8 and the guide''s relay section say. Trigger: a reader or a round looking for, or emptying, the relay''s cache. Check each mention against the code: prepared images may really live under ~/.cache/warden.'
+    by: cloud/20261225T222740Z
+    found_at:
+      buildwarden/buildwarden: 18c03299d38245a5ca8661be135f5f6aff7d6a13
+      buildwarden/buildwarden-driver-vz: cb82224b582ab350e00f67d02a94048e9c34786e
 marks:
   - step: design
     result: pass
