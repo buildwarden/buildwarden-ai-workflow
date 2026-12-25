@@ -239,7 +239,11 @@ marks:
     by: cloud/20261225T191039Z
     when: 2026-12-25T23:09:37Z
     note: 'f6, f7 fixed; publish steps run for real against a local registry; gate, CI, dry run pass; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 0d85fcd87f730ee5dbb5624d267068138339408e
+      buildwarden/buildwarden-specs: 055761ea1701c90db3013e77ce9de9ceb7764042
     by: cloud/20261225T191039Z
-    until: 2026-12-26T01:10:07Z
+    when: 2026-12-25T23:13:11Z
+    note: delta pass, no findings; publish steps rerun against a local registry
