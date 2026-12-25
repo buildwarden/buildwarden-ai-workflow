@@ -97,6 +97,14 @@ findings:
     by: cloud/20261224T200135Z
     found_at:
       buildwarden/buildwarden-relay: 43915e1088bf5a720aefd8d83c0a86d1bb52a1e3
+  - id: f5
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-ai-workflow:items/minimal-vm-hyperv.md:28 (branch queue)
+    text: 'Two statements in the note of the clock and case 5 decisions say more or other than what happens. (a) "Case 5''s build in B reaches the test''s origin, and only it": upstream_allow opens every port of the address it lists (docs/running.md, "Ports"), and 192.168.250.1 is the host itself, so that build can reach whatever the host serves on that address, not the origin alone. The design''s text ("to the origin''s one address") is right. Suggest "reaches the host''s NAT address, on every port, and no other private address". (b) "adds the host''s UTC offset to the build VM''s clock": guest-clock.patch subtracts it (-east), which is the correct sign (UTC-8 moves the clock forward 8 h). The driver''s M6 change should follow the patch, not this wording. No code is affected.'
+    by: cloud/20261224T235057Z
+    found_at:
+      buildwarden/buildwarden-relay: e428bb7c7283ed3c2fc419610ae2cfb02ee1d3f9
 marks:
   - step: design
     result: pass
