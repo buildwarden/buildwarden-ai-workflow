@@ -249,7 +249,9 @@ The init stays the trust boundary, and nothing in the build environment reaches 
   worktree of its own (both named in the evidence), its `make build`, `make warden` and
   `make relay-disk` run there, after two changes made in that worktree only, never
   committed or pushed. First (Jeff, 2026-12-24, by card) `git apply` of
-  `evidence/minimal-vm-hyperv/guest-clock.patch`: the first line of the build VM's
+  `evidence/minimal-vm-hyperv/guest-clock.patch`, taken with `git show
+  origin/queue:evidence/minimal-vm-hyperv/guest-clock.patch` as a Windows checkout's CRLF copy
+  does not apply: the first line of the build VM's
   `warden-run.ps1` moves its clock by the host's offset from UTC, because the VM reads the
   host's local time as UTC and its integration services stay off. With it two unit tests
   fail as expected, `TestStageSeedDir` and `TestStageSeedDirConfiguredLink`: they hold the
