@@ -165,10 +165,15 @@ marks:
     by: cloud/20261225T193728Z
     when: 2026-12-25T19:58:56Z
     note: 'delta: f1 and f5 fixed; f2 to f4 notes'
-leases:
   - step: validate/macos-any
+    result: pass
+    at:
+      buildwarden/buildwarden: 48a0133a7dfbe01e9ce25dd84f4d606b4a70fd7f
+      buildwarden/buildwarden-driver-qemu: 3d549ecbedc18ac65c7144eb59acad254151e370
     by: host:macos-any/macbook.attended-20261225T200009Z
-    until: 2026-12-26T16:00:23Z
+    when: 2026-12-25T20:02:12Z
+    note: 'darwin/arm64, unprivileged, uncached, first run each: buildwarden make build, --help, make test 59s, conformance collector-disk, live tests; driver-qemu make build, make test; evidence/qemu-relay-vm/macos-any-3d549ecbedc1.md'
+leases:
   - step: validate/macos-qemu
     by: host:macos-qemu/macbook.attended-20261225T200009Z
     until: 2026-12-26T16:00:39Z
