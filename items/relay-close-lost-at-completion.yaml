@@ -8,3 +8,7 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/relay-close-lost-at-completion
+leases:
+  - step: build
+    by: cloud/20261225T013536Z
+    until: 2026-12-25T03:35:43Z
