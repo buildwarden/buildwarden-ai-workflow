@@ -14,6 +14,15 @@ triggers:
     why: the branch changes crates/relay-core/src/proxy.rs, crates/relay-core/src/proxy/reserved.rs, crates/relay-core/src/proxy/tests.rs
     by: wf
     raised_at: 2026-12-25T01:49:44Z
+questions:
+  - id: q1
+    text: May a response still in progress when the build completes be cut before its end (f2)? The ledger has ended by then, so its close cannot be recorded. Before the fix the build got all of it, unrecorded. The brief says the fix leaves this alone, and also that the close comes before the whole of a recorded response; the two conflict here.
+    options:
+      - '1. Yes, as built: the build never has the whole of a response that the ledger does not close.'
+      - '2. No: after a completion its end is delivered unrecorded, and a response is cut only when the ledger''s stream has failed.'
+    blocks: build
+    by: cloud/20261225T013536Z
+    asked_at: 2026-12-25T01:56:04Z
 findings:
   - id: f1
     class: fix
