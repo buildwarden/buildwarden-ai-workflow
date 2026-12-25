@@ -1,0 +1,18 @@
+item: hyperv-relay-vm
+title: The hyperv driver moves to the Rust relay's released Hyper-V disk, and corrects its build VM's clock
+kind: scoped
+priority: 4
+after:
+  - relay-release-hyperv-disk
+  - relay-ecdsa-ca-windows-curl
+brief:
+  problem: The hyperv driver still builds its own relay disk from the Go relay, in WSL, and a one-line build takes 103 seconds against 45 with the released image's disk. Its build VM also reads the host's local time as UTC, so its clock is wrong by the host's offset.
+work:
+  - repository: buildwarden/buildwarden-driver-hyperv
+    trunk: program/componentization
+    branch: feat/hyperv-relay-vm
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/hyperv-relay-vm
+hosts:
+  - windows-hyperv
