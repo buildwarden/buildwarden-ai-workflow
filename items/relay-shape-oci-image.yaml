@@ -76,7 +76,11 @@ marks:
     by: cloud/20261225T185618Z
     when: 2026-12-25T19:30:55Z
     note: 'specs PR 31, relay PR 32: oci-image/v1 spec and suite (6 cases), release publishes the image by digest; gate passes; suite passes on the real relay image; publish job untested until first tag; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: e525282f8b55f6ebf8d989aa0e242801c150fac2
+      buildwarden/buildwarden-specs: 2434190046a17b35795436837a6ac4985e8f03da
     by: cloud/20261225T185618Z
-    until: 2026-12-25T21:38:42Z
+    when: 2026-12-25T19:50:23Z
+    note: 'specs trunk (#30) merged into #31 (2434190); relay #32 pin moved to it (e525282); relay gate passes; specs check-release wants harness v0.3.0-dev.9, untagged; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
