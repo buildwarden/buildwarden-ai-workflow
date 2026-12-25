@@ -28,7 +28,22 @@ work:
     branch: feat/relay-simplify
     after:
       - buildwarden/buildwarden-specs
-leases:
-  - step: design
+triggers:
+  - kind: seam
+    why: 'relay-release-forms: --fd and host leave the launch interface, FORM-43 withdrawn, FORM-8/28/29/35 change; harness release launcher and attach.Release change'
     by: cloud/20261225T025607Z
-    until: 2026-12-25T05:27:30Z
+    raised_at: 2026-12-25T03:31:10Z
+  - kind: security
+    why: the relay's own TCP/IP stack and its unsafe code go; the release check's binary start leaves the sandbox and runs with the check's privileges (root in verify)
+    by: cloud/20261225T025607Z
+    raised_at: 2026-12-25T03:31:10Z
+  - kind: surface
+    why: relay usage and refusals change (--mode=host, --fd gone), manifest modes become container and vm, xtask unikernel build and check-pins --online go, suite case host-start becomes start
+    by: cloud/20261225T025607Z
+    raised_at: 2026-12-25T03:31:10Z
+marks:
+  - step: design
+    result: pass
+    by: cloud/20261225T025607Z
+    when: 2026-12-25T03:31:10Z
+    note: 'design complete, rechecked against relay-shape-linux-vm as merged: sandbox kept for image boot only; host-named release methods renamed'
