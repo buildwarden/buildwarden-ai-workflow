@@ -61,3 +61,7 @@ marks:
     by: cloud/20261225T152049Z
     when: 2026-12-25T16:13:52Z
     note: 'specs PR 29, relay PR 29; release dry run passes with the hyperv-vm suite 3/3; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261225T152049Z
+    until: 2026-12-25T18:14:35Z
