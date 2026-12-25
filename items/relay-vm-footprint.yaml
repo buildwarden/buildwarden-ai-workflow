@@ -24,7 +24,18 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/relay-vm-footprint
-leases:
-  - step: design
+triggers:
+  - kind: seam
+    why: driver contract gains relay_memory_mb and relay_cpus, DRV-C16 and DRV-86, a wider DRV-72 and DRV-C15, and states relay_cpus's default
     by: cloud/20261225T151506Z
-    until: 2026-12-25T17:15:33Z
+    raised_at: 2026-12-25T16:47:28Z
+  - kind: surface
+    why: two new config keys, their defaults and floors, new refusal messages, the guide
+    by: cloud/20261225T151506Z
+    raised_at: 2026-12-25T16:47:28Z
+marks:
+  - step: design
+    result: pass
+    by: cloud/20261225T151506Z
+    when: 2026-12-25T16:47:28Z
+    note: 'design complete: two common driver keys, one CPU default rule, the release''s memory as default and floor'
