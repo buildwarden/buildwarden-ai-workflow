@@ -1,0 +1,3 @@
+item: cloud-golangci-lint-version
+title: The cloud session's golangci-lint is 2.14.0 while buildwarden's CI pins 2.15.0, and 2.14.0 fails make lint on the trunk (SA4023 in driver/hyperv/setup.go), so every build mark of a buildwarden branch is refused there
+priority: 111
