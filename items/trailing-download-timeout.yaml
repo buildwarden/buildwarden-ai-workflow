@@ -217,6 +217,15 @@ marks:
     by: cloud/20261225T200053Z
     when: 2026-12-25T20:21:01Z
     note: 'delta: the pin move and the trunk merge'
+  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 59e0c3d6f308fe7c77a127673ed9e59559957455
+      buildwarden/buildwarden-relay: 1a40222ac757119a7bc3d064437dedcee2ae03db
+      buildwarden/buildwarden-specs: 501a8ceb957e671621556f25fe5852a405819221
+    by: cloud/20261225T185618Z
+    when: 2026-12-25T20:41:15Z
+    note: 'relay trunk merged into #30 (1a40222); gates pass with CI''s pinned golangci-lint v2.15.0 (the environment''s 2.14.0 flags the trunk itself); the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
 leases:
   - step: publish
     by: cloud/20261225T175259Z
@@ -227,6 +236,3 @@ leases:
       buildwarden/buildwarden-relay: 2c6d67565e6d5bc057ee06b46a475333389101cc
       buildwarden/buildwarden-specs: 501a8ceb957e671621556f25fe5852a405819221
     why: the pins move first
-  - step: build
-    by: cloud/20261225T185618Z
-    until: 2026-12-25T22:24:09Z
