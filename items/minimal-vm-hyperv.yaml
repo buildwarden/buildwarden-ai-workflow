@@ -72,6 +72,15 @@ questions:
     blocks: build
     by: cloud/20261225T004619Z
     asked_at: 2026-12-25T00:54:24Z
+  - id: q4
+    text: Case 5's test server on the Windows host could not be reached from a relay VM (round 3; the cause is not confirmed). How should the round measure download speed?
+    options:
+      - 'Use public downloads only: the Alpine file, over 1 and 8 connections, with each disk'
+      - Jeff opens the host's firewall to the test server
+      - Skip the speed test here and leave it to relay-throughput-tuning
+    blocks: validate/windows-hyperv
+    by: cloud/20261225T004619Z
+    asked_at: 2026-12-25T00:54:30Z
 findings:
   - id: f1
     class: note
