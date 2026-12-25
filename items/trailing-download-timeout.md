@@ -56,6 +56,12 @@ let them finish and record them.
 - The harness's own relay cuts off an artifact in progress without the field, where it waited for it.
 - `warden doctor`'s help and the guide's "Building a repository you do not control" name the setting, since
   a repository's file can set -1.
+- A completion made again during the wait (the build script posting `/exit` itself, before the executor's)
+  is answered only once the first has been sent to the collector: GUEST-61 says so, with a case, since an
+  earlier `ok` would let the build environment end and cut off what the relay waits for. The first one's
+  exit code is the build's.
+- An exchange whose close the ledger holds, but whose last bytes the build has not taken when the limit
+  passes, is not cut off: it is recorded whole, so the relay only stops waiting for it.
 
 ## Merge order
 
@@ -63,7 +69,7 @@ let them finish and record them.
 2. buildwarden/buildwarden-relay
 3. buildwarden/buildwarden
 
-buildwarden-relay's pins name buildwarden-specs' unmerged head (`INTERIM`, `34b3d82`), with the harness as
+buildwarden-relay's pins name buildwarden-specs' unmerged head (`INTERIM`, `501a8ce`), with the harness as
 `conformance/v0.3.0-dev.8`. After buildwarden-specs merges and its tags are made (`conformance`,
 `relay-claim`, `relay-guest-api`, `collector-inputs`, `collector-outputs`, `bootstrap-config`, each its next
 `-dev`), one commit in buildwarden-relay moves the pins to them and empties `INTERIM`, before buildwarden-relay merges.
