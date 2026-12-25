@@ -1,0 +1,3 @@
+item: relay-close-lost-at-completion
+title: 'The relay''s ledger keeps the end of an exchange whose response the build received just before it completed: today the close is recorded after the reply, and a completion in between drops it'
+priority: 99
