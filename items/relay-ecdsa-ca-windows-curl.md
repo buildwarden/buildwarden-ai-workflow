@@ -20,6 +20,7 @@
 - 2026-12-25 (card): "Relay signs with an RSA key again", from the brief at
   https://claude.ai/artifact/9SWkcDfNHh3KNS8Zg4RDtx. It changes, for the authority alone, his
   choice of ECDSA P-256 for the authority and its leaves (m2-relay-core).
+- Design review, 2026-12-25 (card): "Approve" (security, surface).
 
 ## For the designer
 
