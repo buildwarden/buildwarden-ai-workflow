@@ -289,3 +289,15 @@ Fetch 'https-8' $https 8
 
 `clockproj/build.ps1`, `one/build.ps1`, `tools/timing.sh`, `tools/claimwait.py`, `tools/clock.py`,
 `tools/pipelog/main.go`: as in `windows-hyperv-3241358abef0.md`.
+
+## Addendum, 02:40Z: the curl (43) is curl 8.8.0's, not the relay's
+
+With no relay in the path, the build image's own `curl.exe` gives the same error. That copy reports `curl 8.8.0 (Windows) libcurl/8.8.0 Schannel zlib/1.3 WinIDN`, sha256 730a34ae4cf82e32f676f0bcd81a418967a641b6e9b88d2ec5d8e668ff4d7838. I copied it out by one B build that base64-printed it, and ran it from `.scratch` on the host. With `-w x` it gives (43) against ECDSA-signed sites and works against RSA-signed ones. Signature algorithms were read with `openssl s_client -showcerts` and `openssl x509 -text`:
+
+- https://example.com/: leaf ecdsa-with-SHA256, intermediate ecdsa-with-SHA384. **43**
+- https://github.com/: leaf ecdsa-with-SHA256, intermediate ecdsa-with-SHA384. **43**
+- https://www.cloudflare.com/: both ecdsa-with-SHA384. **43**
+- https://www.google.com/: both sha256WithRSAEncryption. 0
+- https://www.microsoft.com/: both sha384WithRSAEncryption. 0
+
+Every site gives 0 without `-w`. The host's curl 8.23.0 gives 0 for every site, with `-w x` too. The Rust relay's CA is sha256ECDSA, so the first case 5 run's failure was this curl bug, and the guess above that the relay's certificates were the cause is wrong. Case 5's figures, counted from Content-Length, stand.
