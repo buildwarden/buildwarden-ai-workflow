@@ -301,3 +301,13 @@ With no relay in the path, the build image's own `curl.exe` gives the same error
 - https://www.microsoft.com/: both sha384WithRSAEncryption. 0
 
 Every site gives 0 without `-w`. The host's curl 8.23.0 gives 0 for every site, with `-w x` too. The Rust relay's CA is sha256ECDSA, so the first case 5 run's failure was this curl bug, and the guess above that the relay's certificates were the cause is wrong. Case 5's figures, counted from Content-Length, stand.
+
+---
+
+## Correction, added 2026-12-25 by the cloud loop: the curl (43) failure is curl's
+
+Case 5's text above presumes that the certificates the Rust relay presents cause curl's error 43.
+They do not. A later check on windows-desktop, with no relay in the path, gave the same error with
+the image's curl 8.8.0 and `-w x` on sites with ECDSA-signed certificates (example.com, github.com,
+www.cloudflare.com), and none on RSA-signed ones; curl 8.23.0 works on all. The cause and the
+choices are in items/relay-ecdsa-ca-windows-curl.md. No result of this round changes.
