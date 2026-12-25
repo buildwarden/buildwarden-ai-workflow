@@ -150,3 +150,7 @@ marks:
     by: cloud/20261225T185618Z
     when: 2026-12-25T20:20:41Z
     note: 'relay trunk (hyperv-vm, relay#29) merged into #32 (a680805), eight conflicts kept both sides; gate passes; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261225T185618Z
+    until: 2026-12-25T22:21:24Z
