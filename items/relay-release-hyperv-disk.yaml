@@ -110,12 +110,11 @@ marks:
     by: cloud/20261225T152049Z
     when: 2026-12-25T16:19:02Z
     note: 'f1: a stub rebuild between Alpine point releases blocks builds; f2: the seed''s file name needs Joliet'
-leases:
   - step: build
-    by: cloud/20261225T152049Z
-    until: 2026-12-25T18:19:31Z
-    released: 2026-12-25T16:19:59Z
-    why: waiting on q1
-  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 63d354b5d0fd4a27cbfdc9a5f8a977d6b9b2c77b
+      buildwarden/buildwarden-specs: ca7ae0fbe0ebad3fc9ccd02dfbb4f33dd796423a
     by: cloud/20261225T171305Z
-    until: 2026-12-25T19:13:23Z
+    when: 2026-12-25T17:53:14Z
+    note: 'f1, f2 fixed; q1 applied; trunk merged in; CI and release dry run pass; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
