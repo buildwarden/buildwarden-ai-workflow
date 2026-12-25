@@ -57,6 +57,16 @@ questions:
     answer: '1a: test it as a file first. 2: no ''rust'' in the name; the image is ghcr.io/buildwarden/relay:v1.0.0-dev.1, so the relay''s next pre-release is versioned v1.0.0-dev.1 and image tags are the release''s own tag. 1.0 is the intent once the componentization program finishes and the components settle'
     answered_at: 2026-12-25T17:11:51Z
     applied: design
+findings:
+  - id: f1
+    class: fix
+    rule: 'consolidation: dead code'
+    where: buildwarden/buildwarden-relay:conformance/relay-shape-oci-image/bw-conformance-relay-shape-oci-image:1
+    text: 'Commit e525282 adds a 16 MB compiled Go executable (ELF x86-64, with debug info, not stripped), the suite''s binary, beside go.mod and go.sum in the pin module. No other pin directory holds one, nothing in the repository reads it (xtask conformance builds each suite into target/conformance/bin/), and .gitignore ignores only /target/. Trigger: merging PR #32 as it stands puts an unused 16 MB build artifact into the program trunk''s history for good, and the file is not the source it claims to pin. Fix: remove the file from the branch (git rm, in a new commit) and, if a build in the module directory wrote it, make sure the next build does not write it there or that it is ignored.'
+    by: cloud/20261225T185618Z
+    found_at:
+      buildwarden/buildwarden-relay: e525282f8b55f6ebf8d989aa0e242801c150fac2
+      buildwarden/buildwarden-specs: 2434190046a17b35795436837a6ac4985e8f03da
 marks:
   - step: design
     result: pass
