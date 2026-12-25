@@ -19,14 +19,18 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/relay-ecdsa-ca-windows-curl
-leases:
-  - step: design
-    by: jeff
-    until: 2026-12-25T07:37:39Z
-    released: 2026-12-25T05:37:45Z
-    at:
-      buildwarden/buildwarden-relay: ""
-    why: handed off
-  - step: design
+triggers:
+  - kind: security
+    why: changes the key of the authority the build trusts for every HTTPS name, in crates/; graviola RSA keygen is not side-channel safe
     by: cloud/20261225T065617Z
-    until: 2026-12-25T08:56:25Z
+    raised_at: 2026-12-25T06:58:52Z
+  - kind: surface
+    why: start log CA line changes; docs/running.md names both algorithms
+    by: cloud/20261225T065617Z
+    raised_at: 2026-12-25T06:58:52Z
+marks:
+  - step: design
+    result: pass
+    by: cloud/20261225T065617Z
+    when: 2026-12-25T06:58:52Z
+    note: RSA 2048 CA (sha256WithRSA), ECDSA P-256 leaves; algorithms chosen in tls.rs
