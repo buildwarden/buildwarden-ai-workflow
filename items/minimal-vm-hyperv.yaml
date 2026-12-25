@@ -83,6 +83,8 @@ questions:
     blocks: validate/windows-hyperv
     by: cloud/20261225T004619Z
     asked_at: 2026-12-25T00:54:30Z
+    answer: 'Use public downloads only: the Alpine file, over 1 and 8 connections, with each disk'
+    answered_at: 2026-12-25T01:29:15Z
 findings:
   - id: f1
     class: note
