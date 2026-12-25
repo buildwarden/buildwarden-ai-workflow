@@ -285,3 +285,7 @@ marks:
     by: cloud/20261225T001653Z
     when: 2026-12-25T00:18:15Z
     note: 'the pin names v0.1.0-dev.2; INTERIM is empty; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261225T001653Z
+    until: 2026-12-25T02:18:36Z
