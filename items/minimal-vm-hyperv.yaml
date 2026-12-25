@@ -249,12 +249,16 @@ marks:
     by: cloud/20261225T004619Z
     when: 2026-12-25T00:54:05Z
     note: 'f7: no item releases the Hyper-V disk; the fix is a question to Jeff'
+  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: a597e4e0d6f89deba94435aaca5a676e376a454e
+    by: cloud/20261225T012843Z
+    when: 2026-12-25T01:29:58Z
+    note: 'q3, q4 folded into the design; f7 accepted by Jeff''s q3 answer; the branch needs no change; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
 leases:
   - step: validate/windows-hyperv
     by: host:windows-hyperv/windows-desktop.attended-20261224T234706Z
     until: 2026-12-25T19:47:28Z
     released: 2026-12-25T01:01:05Z
     why: 'held for the final head and case 5''s new steps (coordinator); rounds at 3241358 and e428bb7 kept in evidence: cases 1-4 pass with the clock patch, case 5 can''t reach the host origin'
-  - step: build
-    by: cloud/20261225T012843Z
-    until: 2026-12-25T03:29:00Z
