@@ -23,7 +23,8 @@ The same case passed in the job's other targets. No other failure of it was seen
 
 - 2026-12-24: "Yes please fix that relay bug" (project chat), to be built next.
 - 2026-12-24 (q1, and a card): a response still in progress when the build completes is cut off, by
-  default. A setting to wait for it is its own item, trailing-download-timeout, after this fix.
+  default: its close can no longer be recorded, so its end is not sent. Before, the build got all of
+  it, unrecorded. A setting to wait for it is its own item, trailing-download-timeout, after this fix.
 
 ## Decided without Jeff
 
@@ -33,8 +34,9 @@ The same case passed in the job's other targets. No other failure of it was seen
   than the build received, never less.
 - `Exchange::end` is the one way a recorded response ends: it records the close, then sends the bytes
   that complete the response. An artifact's reply already came after its record, and is unchanged.
-- A response still on its way when the build completes is now cut before its end, since its close can
-  no longer be recorded. Before, the build got all of it, unrecorded.
+- A chunked response is held from its last chunk on until its trailers and final CRLF have come (f1):
+  some clients, busybox wget among them, end at the last chunk. The chunk decoder itself leaves the
+  last chunk until the body's end is whole, so a request's end goes upstream the same way.
 - A response framed by the connection's close has no last byte to hold: its end is the close, which
   already came after the record. Its bytes are still sent as they arrive, so that a stream is not
   delayed, and if its close cannot be recorded the build sees the connection close as at a normal end.
