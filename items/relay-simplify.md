@@ -59,15 +59,17 @@ Taken while building:
 
 ## Merge order
 
-1. buildwarden-specs#30.
+1. buildwarden-specs#30 (merged).
 2. Jeff's tags on its merge (made): `conformance/v0.3.0-dev.8`,
    `relay-release-forms/v0.1.0-dev.6`, `relay-shape-linux-vm/v0.1.0-dev.3`.
-3. buildwarden-relay#31, whose two release suites are pinned to those tags.
+3. buildwarden-relay#31, whose two suites moved by this item are pinned to
+   those tags.
 
-`relay-release-hyperv-disk` (relay#29) extends the same `check-pins --online`
-to the stub's source. The command, its job and its loop over the pins keep the
-trunk's shape here, so in a trial merge that code joins by itself and only the
-text that describes it conflicts: whichever merges second takes the trunk in.
+`relay-release-hyperv-disk` (relay#29) merged first, and its trunk is merged in
+here: the release's third suite, and the weekly check of the stub's source
+beside the kernel's. `trailing-download-timeout` (relay#30) changes a file of
+`crates/relay-core`, which is `crates/relay` here: whichever of #30 and #31
+merges second takes the trunk in.
 
 ## For the designer
 
