@@ -1,5 +1,9 @@
 # The close record lost when a build completes right after its last reply
 
+## What and why
+
+The ledger can lack the end of the last exchange a build received.
+
 ## What was seen
 
 relay PR 24's CI, 2026-12-25, `conformance (ubuntu-24.04-arm)`, run 51692734646, job 159794876092:
@@ -15,8 +19,18 @@ The same case passed in the job's other targets. No other failure of it was seen
   is refused, so the ledger is finished and valid but lacks the status and body hash of what the
   build got last (GUEST-49).
 
-## For the scoping
+## Decided by Jeff
 
-A completion could wait for the exchanges whose response is being sent, within a limit. For the
-relay's own replies the close could also be recorded before the last write. Found by the thread
-that builds relay-shape-linux-vm; it is not from that item's change.
+- 2026-12-24: "Yes please fix that relay bug" (project chat), to be built next.
+
+## Decided without Jeff
+
+- The close is recorded before the response's last bytes are sent, not a completion that waits for the
+  exchanges in progress: that needs a limit for a download that never ends, and could still lose a
+  record at the limit. If the last bytes then fail to reach the build, the ledger says a little more
+  than the build received, never less.
+
+## Merge order
+
+- buildwarden-relay's PR stays a draft until minimal-vm-hyperv's round on windows-hyperv has passed:
+  a merge into the trunk before then can force that round again.
