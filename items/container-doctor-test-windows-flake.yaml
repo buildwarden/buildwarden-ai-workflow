@@ -60,3 +60,6 @@ leases:
       buildwarden/buildwarden: 01b80727a7944c027bf083e06238e289ee38ae48
       buildwarden/buildwarden-driver-container: 8b0ebc8cb99efb6a9bac27cee6b57f27e0984948
     why: published
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261225T210502Z
+    until: 2026-12-25T23:05:44Z
