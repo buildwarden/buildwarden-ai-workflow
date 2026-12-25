@@ -57,6 +57,7 @@ questions:
     asked_at: 2026-12-25T17:51:06Z
     answer: 'Keep it: the weekly check stays, without its Hermit parts'
     answered_at: 2026-12-25T18:05:00Z
+    applied: c0b394151ac9d49ee050e64a75611fcca8198f77
 findings:
   - id: f1
     class: fix
