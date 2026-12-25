@@ -134,10 +134,15 @@ marks:
     by: cloud/20261225T180454Z
     when: 2026-12-25T18:52:10Z
     note: 'trunk (specs#28) merged in; hyperv-vm requires conformance v0.3.0-dev.8; CI green; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 63d354b5d0fd4a27cbfdc9a5f8a977d6b9b2c77b
+      buildwarden/buildwarden-specs: 44dc53ef13fed7d22b060b4139da9040cb59eb10
     by: cloud/20261225T180454Z
-    until: 2026-12-25T20:53:07Z
+    when: 2026-12-25T19:02:08Z
+    note: 'delta pass, no findings: trunk merge and one go.mod line'
+leases:
   - step: publish
     by: cloud/20261225T185618Z
     until: 2026-12-25T20:56:42Z
