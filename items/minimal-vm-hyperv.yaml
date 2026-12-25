@@ -148,6 +148,14 @@ findings:
     closed_at:
       buildwarden/buildwarden-relay: a597e4e0d6f89deba94435aaca5a676e376a454e
     closed_by: jeff
+  - id: f8
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-ai-workflow:items/minimal-vm-hyperv.md:113 (branch queue)
+    text: 'The last entry under "Decided without Jeff" is stale since q3: it says "The design has relay-shape-linux-vm publish the variant''s files; that item left Hyper-V''s disk to its own item, so neither has built its release". The design no longer says that ("No release carries the variant yet"), and who releases the disk is now Jeff''s decision, recorded under "Decided by Jeff" (relay-release-hyperv-disk). The note becomes the PR description, so the PR would state both. Suggest dropping that sentence and keeping the entry''s first one. No code is affected: docs/running.md''s "no release carries it" matches q3.'
+    by: cloud/20261225T012843Z
+    found_at:
+      buildwarden/buildwarden-relay: a597e4e0d6f89deba94435aaca5a676e376a454e
 marks:
   - step: design
     result: pass
