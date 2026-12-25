@@ -161,3 +161,7 @@ marks:
     by: cloud/20261225T180454Z
     when: 2026-12-25T19:02:14Z
     note: delta pass, no findings; f1, f2, f3 fixed, q1 carried
+leases:
+  - step: publish
+    by: cloud/20261225T191039Z
+    until: 2026-12-25T21:11:30Z
