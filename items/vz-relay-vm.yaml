@@ -103,6 +103,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 18c03299d38245a5ca8661be135f5f6aff7d6a13
       buildwarden/buildwarden-driver-vz: cb82224b582ab350e00f67d02a94048e9c34786e
+  - id: f5
+    class: fix
+    rule: Tests, case 8 of the design
+    where: buildwarden/buildwarden-driver-vz:AGENTS.md
+    text: 'Seen on the Mac at cb82224: relay.log begins at kernel time 0.041 s and has no ''Linux version'', ''Memory:'' or ''smp: Brought up'' line, so AGENTS.md case 12 cannot read the VM''s memory and CPUs from it and can''t pass. Find why the first lines are missing (the driver''s own loss, or the image''s hvc console on Virtualization.framework). A loss in the driver is fixed there; otherwise case 12 reads the size from something that VZ does give.'
+    by: cloud/20261225T222740Z
+    found_at:
+      buildwarden/buildwarden: 18c03299d38245a5ca8661be135f5f6aff7d6a13
+      buildwarden/buildwarden-driver-vz: cb82224b582ab350e00f67d02a94048e9c34786e
 marks:
   - step: design
     result: pass
