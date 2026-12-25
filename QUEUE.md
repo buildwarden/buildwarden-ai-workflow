@@ -11,7 +11,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | container-rust-relay | 4 | needs-host | validate/macos-finch (host:macos-finch, leased to host:macos-finch/macbook.attended-20261224T205406Z) |
 | qemu-relay-vm | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
-| relay-shape-linux-vm | 4 | working |  |
+| relay-shape-linux-vm | 4 | pr-ready | merge (machine:windows-desktop) |
 | relay-shape-oci-image | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
 | vz-relay-vm | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
 | workdir-in-context | 4 | held |  |
@@ -86,6 +86,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | build-link-base-image-option | 96 | idea |  |
 | container-pull-failure-called-driver-bug | 97 | idea |  |
 | hyperv-build-vm-clock | 98 | idea |  |
+| relay-close-lost-at-completion | 99 | idea |  |
 
 61 items have merged (`items/done/`).
 
@@ -164,6 +165,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - build-link-base-image-option: an idea to scope: make build-link pulls docker.io/library/alpine:3.20 in every case with no way to name another base image, so a native host's round stops at Docker Hub's anonymous pull limit
 - container-pull-failure-called-driver-bug: an idea to scope: The container driver reports a base image that cannot be pulled (Docker Hub's rate limit, no network, a name that does not exist) as a bug in the driver, with the address to report it, though the fix is the user's
 - hyperv-build-vm-clock: an idea to scope: The hyperv driver corrects its build VM's clock when a build starts, with its move to the relay image (evidence/minimal-vm-hyperv/guest-clock.patch)
+- relay-close-lost-at-completion: an idea to scope: The relay's ledger keeps the end of an exchange whose response the build received just before it completed: today the close is recorded after the reply, and a completion in between drops it
 
 ## Notes
 
