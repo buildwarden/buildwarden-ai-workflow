@@ -1,0 +1,3 @@
+item: vz-relay-vm-nat-leases
+title: Each vz build's relay VM takes a new DHCP lease from VZ's shared NAT with a random MAC address, which macOS's bootpd keeps for its lease time (a day by default), so a Mac that runs more builds than the NAT's pool holds in that time may find no lease and stop at the relay's boot
+priority: 104
