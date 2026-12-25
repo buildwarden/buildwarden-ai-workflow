@@ -39,7 +39,10 @@ marks:
     by: cloud/20261225T013536Z
     when: 2026-12-25T01:49:44Z
     note: 'five tests, four seen failing without the fix; the four native suites passed; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden-relay: cb5d2c79e86c74fd6d4bc098991c8a014cbda54b
     by: cloud/20261225T013536Z
-    until: 2026-12-25T03:50:03Z
+    when: 2026-12-25T01:56:00Z
+    note: 'f1: the last-chunk line is sent before the close; f2: a response in progress at completion is cut, a question to Jeff'
