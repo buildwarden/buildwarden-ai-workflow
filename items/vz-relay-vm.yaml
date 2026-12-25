@@ -35,6 +35,19 @@ work:
       - buildwarden/buildwarden-driver-vz
 hosts:
   - macos-vz
+questions:
+  - id: q1
+    text: 'Three questions on vz-relay-vm''s design; everything else is written (items/vz-relay-vm.design.md). 1. What memory should the relay VM get? It is the same question as qemu-relay-vm''s q1.1: the linux-vm shape requires at least the entry''s memory_mib (LINUXVM-11; 512 in v0.1.0-dev.3), relaysource.Get does not return it, and this item''s buildwarden entry merges after the driver. One answer can serve both items. Decision 5 and Defaults are written on option (a). 2. Should the relay VM''s 4 CPUs have an override? The brief says ''4 CPUs by default''; I read that as the driver''s fixed count, with no new key. Decision 5 and Defaults are written on option (a). 3. How should macos-vz''s round run? A claim over VZ''s NAT from a launchd agent got ''no route to host'' in minimal-vm-vz''s probe, most likely Local Network privacy, and whether the scheduled runs can be given that permission (and keep it after a rebuild) is untried. The design ends that refusal in a fixable error (Decisions 8) and its case 7 accepts either outcome. Tests is written on option (a).'
+    options:
+      - '1a (recommended): a small kit item, filed as an idea that blocks this item and qemu-relay-vm: relaysource''s Relay carries the entry''s memory_mib, and the driver boots with it. Costs a wait for that item and a later kit pin.'
+      - '1b: always 512 MiB, the pinned release''s memory_mib, the guide saying an own build must run in 512 MiB. Costs conformance for an own relay build that states more.'
+      - '2a (recommended): 4 CPUs, fixed, no key. Costs nothing now; a key can be added when someone needs fewer.'
+      - '2b: a driver key relay_cpus (and --relay-cpus), default 4. Costs a new surface to document and test.'
+      - '3a (recommended): the round is an attended session''s, as minimal-vm-vz''s was; this item needs no trial at the Mac. Costs no scheduled vz validation until the permission is tried.'
+      - '3b: you try probe.sh agent, rebuild, agent at the Mac first; the round is scheduled if the permission holds, and the claim''s network is reopened if it cannot be given. Costs a wait for your trial.'
+    blocks: design
+    by: cloud/20261225T025607Z
+    asked_at: 2026-12-25T03:26:48Z
 leases:
   - step: design
     by: cloud/20261225T025607Z
