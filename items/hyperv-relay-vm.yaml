@@ -39,17 +39,25 @@ triggers:
     why: five new relay_* keys, relay.log, doctor Relay row, new refusals; removes make relay/relay-disk targets; guide changes
     by: cloud/20261225T185618Z
     raised_at: 2026-12-25T20:15:45Z
+    reviewed_at: 2026-12-25T22:26:21Z
   - kind: security
     why: narrows what a build reaches; enables Time Synchronization host channel; changes how the relay disk is fetched and verified
     by: cloud/20261225T185618Z
     raised_at: 2026-12-25T20:15:45Z
+    reviewed_at: 2026-12-25T22:26:21Z
   - kind: departure
     why: 'Decision 14: a host''s own public address stays reachable via relay and WinNAT, documented not refused, short of the brief''s no-host-services use case'
     by: cloud/20261225T185618Z
     raised_at: 2026-12-25T20:15:45Z
+    reviewed_at: 2026-12-25T22:26:21Z
 marks:
   - step: design
     result: pass
     by: cloud/20261225T185618Z
     when: 2026-12-25T20:15:45Z
     note: driver boots the released hyperv-vm/v1 disk from relaysource; build waits on Jeff's relay pre-release (>=040b345) and kit tag (>=88824a2)
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-25T22:26:21Z
+    note: 'Jeff, card, 2026-12-25: Approve, with the host''s own public address left reachable (Decision 14)'
