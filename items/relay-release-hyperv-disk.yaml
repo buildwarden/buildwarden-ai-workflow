@@ -25,15 +25,22 @@ work:
     branch: feat/relay-release-hyperv-disk
     after:
       - buildwarden/buildwarden-specs
-leases:
-  - step: design
-    by: jeff
-    until: 2026-12-25T07:36:27Z
-    released: 2026-12-25T05:37:00Z
-    at:
-      buildwarden/buildwarden-relay: ""
-      buildwarden/buildwarden-specs: ""
-    why: handed off
-  - step: design
+triggers:
+  - kind: seam
+    why: adds the seam-8 shape spec relay-shape-hyperv-vm/v1 with schema, suite and a new relay pin
     by: cloud/20261225T065617Z
-    until: 2026-12-25T08:59:03Z
+    raised_at: 2026-12-25T07:04:42Z
+  - kind: security
+    why: changes release.yml, xtask release manifest and appliance build, and pins.toml; publishes one more built file
+    by: cloud/20261225T065617Z
+    raised_at: 2026-12-25T07:04:42Z
+  - kind: surface
+    why: new release files, relay-release.json entry, manifest.json and pins.toml keys, refusal messages, conformance command
+    by: cloud/20261225T065617Z
+    raised_at: 2026-12-25T07:04:42Z
+marks:
+  - step: design
+    result: pass
+    by: cloud/20261225T065617Z
+    when: 2026-12-25T07:04:42Z
+    note: new seam-8 shape hyperv-vm/v1 (disk, contents; amd64); disk built on the amd64 leg, tied by digest; stub licence offer
