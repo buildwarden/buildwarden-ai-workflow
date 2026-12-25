@@ -94,6 +94,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 43370aa9f8761f86814c09b0e24c89883c0b916b
       buildwarden/buildwarden-driver-qemu: 357a28ef731f541e5a3206d4be77dc07af884e62
+  - id: f4
+    class: note
+    rule: 'brief, out_of_scope: Windows guests'
+    where: buildwarden/buildwarden-driver-qemu:internal/qemu/firmware.go:58
+    text: On a Windows host, which refuses builds but not 'image prepare --os windows', no path of the firmware list can exist, so the prepare is now always refused, with the fix 'apt install ovmf'. That leaves cpuForAccel's whpx branch, kept for that prepare by its comment (vm.go), with nothing that reaches it. The trunk failed there later, at the prepared layer's flash. qemu-windows-guests should refuse prepare on Windows and drop the branch, or give the list Windows' paths.
+    by: cloud/20261225T190232Z
+    found_at:
+      buildwarden/buildwarden: 43370aa9f8761f86814c09b0e24c89883c0b916b
+      buildwarden/buildwarden-driver-qemu: 357a28ef731f541e5a3206d4be77dc07af884e62
 marks:
   - step: design
     result: pass
