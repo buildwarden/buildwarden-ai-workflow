@@ -94,3 +94,7 @@ marks:
     by: cloud/20261225T023132Z
     when: 2026-12-25T02:55:43Z
     note: 'delta from cb5d2c7: f1 and f2 fixed; note f3'
+leases:
+  - step: publish
+    by: cloud/20261225T025607Z
+    until: 2026-12-25T05:07:34Z
