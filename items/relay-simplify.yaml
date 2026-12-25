@@ -64,3 +64,7 @@ marks:
     by: cloud/20261225T152049Z
     when: 2026-12-25T17:11:57Z
     note: 'specs PR 30, relay PR 31; gate, CI, qualify and release dry run pass; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261225T171305Z
+    until: 2026-12-25T19:14:40Z
