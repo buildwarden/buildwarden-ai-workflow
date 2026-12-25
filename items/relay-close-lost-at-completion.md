@@ -22,6 +22,8 @@ The same case passed in the job's other targets. No other failure of it was seen
 ## Decided by Jeff
 
 - 2026-12-24: "Yes please fix that relay bug" (project chat), to be built next.
+- 2026-12-24 (q1, and a card): a response still in progress when the build completes is cut off, by
+  default. A setting to wait for it is its own item, trailing-download-timeout, after this fix.
 
 ## Decided without Jeff
 
