@@ -94,6 +94,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 18c03299d38245a5ca8661be135f5f6aff7d6a13
       buildwarden/buildwarden-driver-vz: cb82224b582ab350e00f67d02a94048e9c34786e
+  - id: f4
+    class: fix
+    rule: UX, Decision 8
+    where: buildwarden/buildwarden-driver-vz:internal/vz/relayvm.go:236
+    text: 'Seen on the Mac at cb82224 (early check): with Local Network access refused, the driver retries ''no route to host'' for the whole 90 s before it reports it, though the comment says macOS refuses at once and every time. Trigger: any app without the permission. Give up much sooner on that error when it persists, while still riding out a brief one just after the VM takes its address, and note the shorter wait beside Decision 8.'
+    by: cloud/20261225T222740Z
+    found_at:
+      buildwarden/buildwarden: 18c03299d38245a5ca8661be135f5f6aff7d6a13
+      buildwarden/buildwarden-driver-vz: cb82224b582ab350e00f67d02a94048e9c34786e
 marks:
   - step: design
     result: pass
