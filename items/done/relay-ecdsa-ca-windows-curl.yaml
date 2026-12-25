@@ -55,10 +55,14 @@ marks:
     by: cloud/20261225T152049Z
     when: 2026-12-25T16:18:54Z
     note: full pass; no findings; 40 chains and CRLs verified with openssl
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: d9bc4ccf89029a7eac51d264382d7adf5929bc74
+    by: machine:windows-desktop/windows-desktop.20261225T162002Z
+    when: 2026-12-25T16:20:35Z
+    note: merged as buildwarden/buildwarden-relay d429036825e926bf910b0cd763a783dc49d6b6a9
 leases:
   - step: publish
     by: cloud/20261225T152049Z
     until: 2026-12-25T18:19:14Z
-  - step: merge
-    by: machine:windows-desktop/windows-desktop.20261225T162002Z
-    until: 2026-12-25T18:20:27Z
