@@ -130,7 +130,12 @@ marks:
     by: cloud/20261225T151506Z
     when: 2026-12-25T16:47:34Z
     note: 'trunk merged into the relay branch; relay pins the unmerged specs head through INTERIM; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden: f15996d190df8ae8794ddc76cffc332ecc0552f9
+      buildwarden/buildwarden-relay: 7b97a00dea9513bf53b5a8b71f49aa0410a16924
+      buildwarden/buildwarden-specs: 34b3d829f48d9fa24c1e82bbf1edabfcf0fd4c63
     by: cloud/20261225T164821Z
-    until: 2026-12-25T18:48:29Z
+    when: 2026-12-25T16:53:10Z
+    note: 'f1, f2: a second completion during the wait answers at once; f3: GUEST-61 contradicts itself'
