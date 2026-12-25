@@ -60,13 +60,17 @@ reuse it".
 - The relay's CI pins the new suite at buildwarden-specs#31's head (`INTERIM`) until Jeff's tags.
 - Merging the specs trunk (the release's binary in container mode, no `Declared.Launches`): a
   release's image is still started in the Linux sandbox alone, so `Declared.Containers` is Linux
-  alone, as `Boots` is; the relay's pin moved to #31's new head, 2434190.
+  alone, as `Boots` is.
+- The specifications all require the harness's next development tag, `v0.3.0-dev.9` (ci's
+  check-release asks it of a change to the harness); the relay's pin replaces it with #31's head,
+  e65a6fd, and a test holds each pin module to its go.mod and go.sum, as a suite's binary was
+  once committed in one.
 
 ## Merge order
 
 1. relay-simplify and relay-release-hyperv-disk, which change the same files; then this item's
    buildwarden-specs PR.
-2. Jeff's tags: `conformance/v0.3.0-dev.N`, then `relay-shape-oci-image/v0.1.0-dev.1`.
+2. Jeff's tags: `conformance/v0.3.0-dev.9`, then `relay-shape-oci-image/v0.1.0-dev.1`.
 3. The buildwarden-relay PR, with its pins at those tags.
 4. Jeff tags `v1.0.0-dev.1`. He gave buildwarden-relay write access to the package on 2026-12-25.
 
