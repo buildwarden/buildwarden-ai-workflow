@@ -103,6 +103,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 43370aa9f8761f86814c09b0e24c89883c0b916b
       buildwarden/buildwarden-driver-qemu: 357a28ef731f541e5a3206d4be77dc07af884e62
+  - id: f5
+    class: note
+    rule: UX-01
+    where: buildwarden/buildwarden:docs/book/src/concepts/network-isolation.md:262
+    text: '''Not blocked in the other relay VMs (...), which carries a request'' should be ''which carry''. And two pages do not say which qemu driver they mean: network-isolation.md''s ''Relay VM iptables'' under ''QEMU Driver'' describes the linked copy''s relay VM alone, and cli.md''s doctor no longer mentions the relay VM assets that the linked copy still checks.'
+    by: cloud/20261225T190232Z
+    found_at:
+      buildwarden/buildwarden: 43370aa9f8761f86814c09b0e24c89883c0b916b
+      buildwarden/buildwarden-driver-qemu: 357a28ef731f541e5a3206d4be77dc07af884e62
 marks:
   - step: design
     result: pass
