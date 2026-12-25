@@ -54,6 +54,7 @@ questions:
     asked_at: 2026-12-25T16:19:38Z
     answer: 'The exact version the package names: the commit in the pinned package''s own metadata'
     answered_at: 2026-12-25T17:11:47Z
+    applied: 63d354b5d0fd4a27cbfdc9a5f8a977d6b9b2c77b
 findings:
   - id: f1
     class: fix
