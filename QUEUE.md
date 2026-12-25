@@ -15,7 +15,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | vz-relay-vm | 4 | queued | design (cloud) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| minimal-vm-hyperv | 5 | needs-jeff | build (cloud, waits for q3) |
+| minimal-vm-hyperv | 5 | needs-host | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261225T013048Z) |
 | relay-simplify | 5 | queued | design (cloud) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
@@ -87,13 +87,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | hyperv-build-vm-clock | 98 | idea |  |
 | relay-close-lost-at-completion | 99 | idea |  |
 | build-link-udp-excluded-port | 100 | idea |  |
+| relay-release-hyperv-disk | 101 | idea |  |
 
 62 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- minimal-vm-hyperv: q3 (blocks build): Two designs each assumed the other releases the Hyper-V disk, so nothing does (f7). Who should put it into relay releases, before the hyperv driver's M6 move?
-- minimal-vm-hyperv: q4 (blocks validate/windows-hyperv): Case 5's test server on the Windows host could not be reached from a relay VM (round 3; the cause is not confirmed). How should the round measure download speed?
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -172,6 +168,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - hyperv-build-vm-clock: an idea to scope: The hyperv driver corrects its build VM's clock when a build starts, with its move to the relay image (evidence/minimal-vm-hyperv/guest-clock.patch)
 - relay-close-lost-at-completion: an idea to scope: The relay's ledger keeps the end of an exchange whose response the build received just before it completed: today the close is recorded after the reply, and a completion in between drops it
 - build-link-udp-excluded-port: an idea to scope: The hyperv driver's build-link program fails at once when the TCP port it picked lies in a UDP port range Windows excludes: it listens on the same port by UDP and does not try another (evidence/minimal-vm-hyperv/windows-hyperv-3241358abef0.md, round 3)
+- relay-release-hyperv-disk: an idea to scope: A relay release carries the Hyper-V disk of the minimal Linux VM, with a specification of that image and the licence notice of the systemd stub in it, before the hyperv driver moves to the relay image (M6)
 
 ## Notes
 
