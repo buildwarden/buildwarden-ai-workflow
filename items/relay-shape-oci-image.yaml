@@ -99,6 +99,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: e525282f8b55f6ebf8d989aa0e242801c150fac2
       buildwarden/buildwarden-specs: 2434190046a17b35795436837a6ac4985e8f03da
+  - id: f5
+    class: fix
+    rule: 'consolidation: dead code'
+    where: buildwarden/buildwarden-relay:branch feat/relay-shape-oci-image, commit e525282
+    text: 'f1''s fix (a53a0fb) deletes the 16 MB suite binary from the tree, but commit e525282, which added it, is still in the branch''s history. wf merge makes a merge commit, so merging PR #32 puts the blob into the program trunk''s history for good and every clone downloads it. Trigger: git rev-list --objects origin/program/componentization..origin/feat/relay-shape-oci-image lists bw-conformance-relay-shape-oci-image. No force-push is allowed. Suggested fix: wait until buildwarden-relay#31 (relay-simplify) has merged, then start a new branch from the trunk under a new name with this branch''s net change and no binary, open a new draft PR for it, move the item''s relay work entry (branch, pr) to it, and close PR #32 with a line that names the new one. Leave the old branch: only Jeff deletes remote branches.'
+    by: cloud/20261225T191039Z
+    found_at:
+      buildwarden/buildwarden-relay: a680805d9dc1434f9e4bb206387273c63d4cfe08
+      buildwarden/buildwarden-specs: e65a6fdef27fce81e62083ca6340bdb1b3039a7f
 marks:
   - step: design
     result: pass
