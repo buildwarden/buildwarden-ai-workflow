@@ -52,6 +52,8 @@ questions:
     blocks: build
     by: cloud/20261225T152049Z
     asked_at: 2026-12-25T16:19:38Z
+    answer: 'The exact version the package names: the commit in the pinned package''s own metadata'
+    answered_at: 2026-12-25T17:11:47Z
 findings:
   - id: f1
     class: fix
