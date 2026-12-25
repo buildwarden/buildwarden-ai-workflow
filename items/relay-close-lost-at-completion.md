@@ -40,8 +40,3 @@ The same case passed in the job's other targets. No other failure of it was seen
 - A response framed by the connection's close has no last byte to hold: its end is the close, which
   already came after the record. Its bytes are still sent as they arrive, so that a stream is not
   delayed, and if its close cannot be recorded the build sees the connection close as at a normal end.
-
-## Merge order
-
-- buildwarden-relay's PR stays a draft until minimal-vm-hyperv's round on windows-hyperv has passed:
-  a merge into the trunk before then can force that round again.
