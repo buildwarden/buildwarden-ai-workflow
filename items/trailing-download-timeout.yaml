@@ -181,12 +181,12 @@ marks:
     by: cloud/20261225T172804Z
     when: 2026-12-25T17:39:11Z
     note: 'delta: f1 to f4 closed; f5 a note'
-leases:
   - step: validate/macos-any
-    by: host:macos-any/macbook.attended-20261225T174735Z
-    until: 2026-12-26T13:48:01Z
-    released: 2026-12-25T17:51:41Z
-    why: session ended
-  - step: validate/macos-any
+    result: pass
+    at:
+      buildwarden/buildwarden: f15996d190df8ae8794ddc76cffc332ecc0552f9
+      buildwarden/buildwarden-relay: 2c6d67565e6d5bc057ee06b46a475333389101cc
+      buildwarden/buildwarden-specs: 501a8ceb957e671621556f25fe5852a405819221
     by: host:macos-any/macbook.attended-20261225T175157Z
-    until: 2026-12-26T13:52:10Z
+    when: 2026-12-25T17:52:17Z
+    note: 'darwin/arm64, unprivileged, uncached, in buildwarden: make build, --help, make test 57s (38 ok), conformance collector-disk, live tests, each exit 0; a first make test failed only as it overlapped relay-vm-footprint''s on the per-user prepare lock, and passed alone; the design gives relay and specs no Mac command; evidence/trailing-download-timeout/macos-any-f15996d190df.md'
