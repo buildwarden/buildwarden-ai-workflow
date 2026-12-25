@@ -11,7 +11,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | hyperv-relay-vm | 4 | needs-jeff | build (cloud, waits for q1) |
 | qemu-relay-vm | 4 | needs-jeff |  |
-| relay-shape-oci-image | 4 | working | build (cloud, leased to cloud/20261225T191039Z) |
+| relay-shape-oci-image | 4 | pr-ready | publish (cloud) |
 | vz-relay-vm | 4 | needs-jeff |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
@@ -92,6 +92,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | qemu-tcg-cloud-image-heartbeat-lost | 109 | idea |  |
 | qemu-agents-doc-slips | 110 | idea |  |
 | cloud-golangci-lint-version | 111 | idea |  |
+| relay-release-rehearse-publish | 112 | idea |  |
 
 71 items have merged (`items/done/`).
 
@@ -185,6 +186,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - qemu-tcg-cloud-image-heartbeat-lost: an idea to scope: Under slow emulation (qemu without KVM), a warden build from alpine:3.21 with the qemu driver stopped twice with 'build guest unresponsive (no heartbeat for 30s)' (cloud container, qemu 8.2.2, driver-qemu 3d549ec, 2026-12-25); with HVF on the Mac nine such builds passed, and the cause is not known
 - qemu-agents-doc-slips: an idea to scope: driver-qemu's docs name two wrong things: AGENTS.md case 5's 'make assets' at the pin (it is 'make relay-vm', then 'ARCH=aarch64 tools/build-vm/build-initramfs.sh'), and the cache as ~/.cache/warden where macOS has ~/Library/Caches/warden (AGENTS.md case 7, docs/driver.md)
 - cloud-golangci-lint-version: an idea to scope: The cloud session's golangci-lint is 2.14.0 while buildwarden's CI pins 2.15.0, and 2.14.0 fails make lint on the trunk (SA4023 in driver/hyperv/setup.go), so every build mark of a buildwarden branch is refused there
+- relay-release-rehearse-publish: an idea to scope: A pull request's release dry run runs the publish job's image steps against a local registry, so a fault in them shows before a real tag
 
 ## Notes
 
