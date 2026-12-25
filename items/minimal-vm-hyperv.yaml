@@ -247,3 +247,6 @@ leases:
     until: 2026-12-25T19:47:28Z
     released: 2026-12-25T01:01:05Z
     why: 'held for the final head and case 5''s new steps (coordinator); rounds at 3241358 and e428bb7 kept in evidence: cases 1-4 pass with the clock patch, case 5 can''t reach the host origin'
+  - step: build
+    by: cloud/20261225T012843Z
+    until: 2026-12-25T03:29:00Z
