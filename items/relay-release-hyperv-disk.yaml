@@ -1,0 +1,3 @@
+item: relay-release-hyperv-disk
+title: A relay release carries the Hyper-V disk of the minimal Linux VM, with a specification of that image and the licence notice of the systemd stub in it, before the hyperv driver moves to the relay image (M6)
+priority: 101
