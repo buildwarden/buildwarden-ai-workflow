@@ -63,7 +63,10 @@ marks:
     by: cloud/20261225T174037Z
     when: 2026-12-25T17:46:12Z
     note: full pass, no finding
-leases:
   - step: validate/macos-any
+    result: pass
+    at:
+      buildwarden/buildwarden: 02d2c466def52a0de408c3d5e2b436347548e2a1
     by: host:macos-any/macbook.attended-20261225T174735Z
-    until: 2026-12-26T13:47:47Z
+    when: 2026-12-25T17:51:33Z
+    note: 'darwin/arm64, unprivileged, uncached: make build, --help, make test 57s (38 ok), conformance collector-disk, live tests, each exit 0; a first make test failed only as it overlapped the other item''s on the per-user prepare lock, and passed alone; evidence/relay-vm-footprint/macos-any-02d2c466def5.md'
