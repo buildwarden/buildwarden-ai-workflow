@@ -293,3 +293,7 @@ marks:
     by: cloud/20261225T001653Z
     when: 2026-12-25T00:19:47Z
     note: 'delta from relay 00186cd: the pin names v0.1.0-dev.2; no findings'
+leases:
+  - step: publish
+    by: cloud/20261225T004036Z
+    until: 2026-12-25T02:40:44Z
