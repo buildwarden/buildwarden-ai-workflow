@@ -253,6 +253,15 @@ marks:
     by: cloud/20261225T210119Z
     when: 2026-12-25T21:02:56Z
     note: 'delta pass: the merge of relay PR 31; no finding'
+  - step: validate/macos-any
+    result: pass
+    at:
+      buildwarden/buildwarden: 77d70197428a0bb9bcbd426da01ed5825d35a538
+      buildwarden/buildwarden-relay: f57e065749ad3f55f9a46f15832df1308fe4f374
+      buildwarden/buildwarden-specs: 501a8ceb957e671621556f25fe5852a405819221
+    by: host:macos-any/macbook.attended-20261225T210837Z
+    when: 2026-12-25T21:09:54Z
+    note: 'at buildwarden 77d7019, relay f57e065: make build, --help, make test (38 ok), conformance collector-disk, live tests, each exit 0 on its first run, uncached; evidence/trailing-download-timeout/macos-any-77d70197428a.md'
 leases:
   - step: publish
     by: cloud/20261225T175259Z
@@ -263,18 +272,6 @@ leases:
       buildwarden/buildwarden-relay: 2c6d67565e6d5bc057ee06b46a475333389101cc
       buildwarden/buildwarden-specs: 501a8ceb957e671621556f25fe5852a405819221
     why: the pins move first
-  - step: validate/macos-any
-    by: host:macos-any/macbook.attended-20261225T210354Z
-    until: 2026-12-26T17:04:07Z
-    released: 2026-12-25T21:05:16Z
-    at:
-      buildwarden/buildwarden: 59e0c3d6f308fe7c77a127673ed9e59559957455
-      buildwarden/buildwarden-relay: f57e065749ad3f55f9a46f15832df1308fe4f374
-      buildwarden/buildwarden-specs: 501a8ceb957e671621556f25fe5852a405819221
-    why: 'held unmarked: buildwarden PR 209 merges first and moves PR 206''s head from 59e0c3d'
   - step: build
     by: cloud/20261225T210617Z
     until: 2026-12-25T23:06:29Z
-  - step: validate/macos-any
-    by: host:macos-any/macbook.attended-20261225T210837Z
-    until: 2026-12-26T17:08:47Z
