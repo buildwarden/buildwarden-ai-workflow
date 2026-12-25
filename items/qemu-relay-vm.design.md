@@ -47,8 +47,8 @@ buildwarden-specs.
      is started;
    - CPUs: 32 on every host, `the qemu driver gives a relay VM`. Why: one number well below
      what QEMU's machines take (512 on `virt`; `q35` failed at 256, with TCG), with which the
-     pinned image started its relay on both within the claim's 90 s; no gain was measured
-     past 4. A count above the host's own is allowed: QEMU runs it.
+     pinned image started its relay on both within the claim's 90 s. Throughput was not
+     measured above 4. A count above the host's own is allowed: QEMU runs it.
 7. **The relay VM's console is kept** (LINUXVM-21) as `relay.log` in the build's output
    directory (`Start.DiagnosticsDir`), and echoed to standard error under `-v`, with every
    occurrence of the claim token replaced by `<claim token>`. What that QEMU itself writes
