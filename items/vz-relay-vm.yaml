@@ -160,6 +160,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 18c03299d38245a5ca8661be135f5f6aff7d6a13
       buildwarden/buildwarden-driver-vz: e1d418ea86270d466573a141ba6d87ae24072041
+  - id: f8
+    class: note
+    rule: UX-01
+    where: buildwarden/buildwarden:docs/book/src/guide/output.md:144
+    text: The page says that on vz relay.log is the relay VM's whole console, its kernel's lines among them. f5 found that on most boots the kernel's first lines are lost, and the driver's guide, which this sentence links to, now says so. Dropping 'whole' would make the two agree.
+    by: cloud/20261225T224524Z
+    found_at:
+      buildwarden/buildwarden: 18c03299d38245a5ca8661be135f5f6aff7d6a13
+      buildwarden/buildwarden-driver-vz: e1d418ea86270d466573a141ba6d87ae24072041
 marks:
   - step: design
     result: pass
