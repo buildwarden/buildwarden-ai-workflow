@@ -24,3 +24,29 @@ Jeff, 2026-12-23: the relay-in-a-VM experiment for vz is worth a high-priority i
 - The relay release this pins must hold relay-refuses-self-dial and the image; Jeff makes its tag.
 - NAT interfaces of concurrent builds' relay VMs share one network: say in the guide what keeps one build from another's relay.
 - minimal-vm-vz's Mac probe (`evidence/minimal-vm-vz/probe/RESULTS.md`, 2026-12-24): the image gets a lease from VZ's NAT, and the claim port answers from the Mac session but not from a launchd agent (`no route to host`, most likely Local Network privacy). This item's scheduled runs need that permission. Whether it can be given, and survives a rebuilt binary, is untried: Jeff tries it at the Mac with `probe.sh agent`, then `rebuild` and `agent` again. If it cannot, ask him about the claim's network again.
+
+## Decided without Jeff
+
+- The default source is release v0.1.0-dev.3, the one qemu-relay-vm pins: the brief asks for
+  the image qemu uses, and it is the first with the image and the refusal of private addresses.
+- The relay VM is the driver's existing Linux VM constructor without its shared directory, so
+  this item settles vz-unused-linux-vm. Its console goes to a pipe the driver reads, no longer
+  to the driver's own standard input and output.
+- The command line is `console=hvc0 panic=-1 warden.claim_token=<token>`: Virtualization.framework
+  has no reset, so a panic stops the VM instead of booting it twice with one token.
+- The buffers are 256 KiB to send and 1 MiB to receive on both ends, as the spike measured.
+- The claim endpoint is read from the relay's start line on the console, which the shape
+  guarantees (LINUXVM-20); VZ's NAT says nothing of a lease.
+- The driver connects to the endpoint itself before reporting it, so that a refusal by Local
+  Network privacy ends in a fixable error; warden's claim error cannot say why.
+- The relay's console is `relay.log`, with the claim token replaced; a relay VM that stops
+  before its claim is reported with `exited` (DRV-48), as on qemu.
+- A loopback or link-local resolver of the Mac is left out, as the other VM drivers do and
+  buildwarden's configuration page already says: a VM cannot reach the Mac's loopback. With
+  none left the build is refused with the `[vm] dns` fix; nothing stands in.
+- A CGNAT or public address of the Mac is still reached, as by today's host relay: no
+  regression, and it is relay-reaches-host-public-address's.
+- The throughput case fails at more than 1.5 times the frozen copy's median on 8 HTTPS
+  connections: the spike measured 1.2 with 4 CPUs.
+- buildwarden's docs also cover `drivers.md` and `output.md`, which describe vz's relay as a host
+  process (UX-01), beside the bootstrap page the brief names.
