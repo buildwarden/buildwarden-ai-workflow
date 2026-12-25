@@ -20,6 +20,7 @@ triggers:
     why: the branch changes internal/container/runtime_answers_test.go
     by: wf
     raised_at: 2026-12-25T20:23:40Z
+    reviewed_at: 2026-12-25T20:58:16Z
 marks:
   - step: build
     result: pass
@@ -45,3 +46,8 @@ marks:
     by: cloud/20261225T202420Z
     when: 2026-12-25T20:28:51Z
     note: full pass, no finding
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-25T20:58:16Z
+    note: 'Jeff, card, 2026-12-25: Approve'
