@@ -20,9 +20,11 @@ work:
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
     branch: feat/relay-shape-oci-image
+    pr: 31
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/relay-shape-oci-image
+    pr: 32
     after:
       - buildwarden/buildwarden-specs
 triggers:
@@ -66,7 +68,11 @@ marks:
     by: jeff
     when: 2026-12-25T18:05:44Z
     note: approved on a card, 2026-12-25
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 276162136d27ce4937370ff63810afbe49c7479c
+      buildwarden/buildwarden-specs: 9d9875761254325098345537ee4ce3517a319c08
     by: cloud/20261225T185618Z
-    until: 2026-12-25T20:57:27Z
+    when: 2026-12-25T19:30:55Z
+    note: 'specs PR 31, relay PR 32: oci-image/v1 spec and suite (6 cases), release publishes the image by digest; gate passes; suite passes on the real relay image; publish job untested until first tag; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
