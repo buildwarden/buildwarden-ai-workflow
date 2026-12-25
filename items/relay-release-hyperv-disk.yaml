@@ -12,7 +12,7 @@ brief:
     - Hyper-V on arm64.
     - Secure Boot signing.
     - Changes to the disk itself.
-  approach: "The disk gets its own specification in buildwarden-specs, as a new shape beside linux-vm/v1, whose document already says that files which do not boot on its boot channel are a shape of their own: this disk reads its values from a small CD, not the kernel command line. The release workflow then builds the disk from the exact relay binary it tested, checks it and publishes it. The release also states the licence and source of the systemd boot stub inside the disk, as it does for the kernel. GitHub's runners cannot boot Hyper-V: the release checks the disk's contents and boots it under QEMU as far as it goes without Hyper-V, and hyperv-relay-vm proves the real boot of a released disk on windows-hyperv."
+  approach: 'The disk gets its own specification in buildwarden-specs, as a new shape beside linux-vm/v1, whose document already says that files which do not boot on its boot channel are a shape of their own: this disk reads its values from a small CD, not the kernel command line. The release workflow then builds the disk from the exact relay binary it tested, checks it and publishes it. The release also states the licence and source of the systemd boot stub inside the disk, as it does for the kernel. GitHub''s runners cannot boot Hyper-V: the release checks the disk''s contents and boots it under QEMU as far as it goes without Hyper-V, and hyperv-relay-vm proves the real boot of a released disk on windows-hyperv.'
   alternatives:
     - 'Adding the disk to linux-vm/v1 as another file: every rule there about the kernel command line would need an exception.'
     - 'Having the driver assemble the disk from the published kernel and initramfs: that initramfs lacks the Hyper-V modules, and the driver would be building disks again.'
@@ -29,3 +29,8 @@ leases:
   - step: design
     by: jeff
     until: 2026-12-25T07:36:27Z
+    released: 2026-12-25T05:37:00Z
+    at:
+      buildwarden/buildwarden-relay: ""
+      buildwarden/buildwarden-specs: ""
+    why: handed off
