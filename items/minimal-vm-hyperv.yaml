@@ -74,6 +74,7 @@ questions:
     asked_at: 2026-12-25T00:54:24Z
     answer: 'A follow-up item: PR 25 merges with the disk as a CI artifact only; an idea for releasing it is saved, due before the hyperv driver moves, and Jeff scopes it later'
     answered_at: 2026-12-25T01:28:46Z
+    applied: a597e4e0d6f89deba94435aaca5a676e376a454e
   - id: q4
     text: Case 5's test server on the Windows host could not be reached from a relay VM (round 3; the cause is not confirmed). How should the round measure download speed?
     options:
