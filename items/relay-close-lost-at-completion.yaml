@@ -87,7 +87,10 @@ marks:
     by: cloud/20261225T023132Z
     when: 2026-12-25T02:50:36Z
     note: 'f1 fixed, q1 applied; the trunk with minimal-vm-hyperv merged in; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 63c548f57bb82eda067c31a18927064010810871
     by: cloud/20261225T023132Z
-    until: 2026-12-25T04:50:54Z
+    when: 2026-12-25T02:55:43Z
+    note: 'delta from cb5d2c7: f1 and f2 fixed; note f3'
