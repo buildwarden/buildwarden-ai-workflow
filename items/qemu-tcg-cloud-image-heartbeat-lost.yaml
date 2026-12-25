@@ -1,0 +1,3 @@
+item: qemu-tcg-cloud-image-heartbeat-lost
+title: Under slow emulation (qemu without KVM), a warden build from alpine:3.21 with the qemu driver stopped twice with 'build guest unresponsive (no heartbeat for 30s)' (cloud container, qemu 8.2.2, driver-qemu 3d549ec, 2026-12-25); with HVF on the Mac nine such builds passed, and the cause is not known
+priority: 109
