@@ -221,3 +221,7 @@ marks:
     by: cloud/20261225T191039Z
     when: 2026-12-25T21:58:05Z
     note: 'f6: the publish job''s tag steps read ../images from the wrong directory, so no release could be published'
+leases:
+  - step: build
+    by: cloud/20261225T191039Z
+    until: 2026-12-25T23:58:17Z
