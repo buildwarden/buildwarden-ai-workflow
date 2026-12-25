@@ -145,7 +145,11 @@ marks:
     by: cloud/20261225T171305Z
     when: 2026-12-25T17:50:59Z
     note: 'f1: socket scan misses nix and netlink-sys; f2: the kernel source check goes, a question to Jeff; f3: frame-link smoke selection lost its test'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: c0b394151ac9d49ee050e64a75611fcca8198f77
+      buildwarden/buildwarden-specs: 162c6c4b23fc024ff12e499e6721f3238309d981
     by: cloud/20261225T180454Z
-    until: 2026-12-25T20:05:33Z
+    when: 2026-12-25T18:51:09Z
+    note: 'f1, f2, f3 fixed; q1 applied; trunk merged into specs; CI, qualification and release dry run pass; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
