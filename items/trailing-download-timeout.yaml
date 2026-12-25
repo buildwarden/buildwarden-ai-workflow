@@ -190,6 +190,15 @@ marks:
     by: host:macos-any/macbook.attended-20261225T175157Z
     when: 2026-12-25T17:52:17Z
     note: 'darwin/arm64, unprivileged, uncached, in buildwarden: make build, --help, make test 57s (38 ok), conformance collector-disk, live tests, each exit 0; a first make test failed only as it overlapped relay-vm-footprint''s on the per-user prepare lock, and passed alone; the design gives relay and specs no Mac command; evidence/trailing-download-timeout/macos-any-f15996d190df.md'
+  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 59e0c3d6f308fe7c77a127673ed9e59559957455
+      buildwarden/buildwarden-relay: fb805eaa7902a66cddf80e2e14e35525bce1464b
+      buildwarden/buildwarden-specs: 501a8ceb957e671621556f25fe5852a405819221
+    by: cloud/20261225T193712Z
+    when: 2026-12-25T20:03:17Z
+    note: 'pins at the tags, INTERIM empty, trunk merged; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
 leases:
   - step: publish
     by: cloud/20261225T175259Z
@@ -200,6 +209,3 @@ leases:
       buildwarden/buildwarden-relay: 2c6d67565e6d5bc057ee06b46a475333389101cc
       buildwarden/buildwarden-specs: 501a8ceb957e671621556f25fe5852a405819221
     why: the pins move first
-  - step: build
-    by: cloud/20261225T193712Z
-    until: 2026-12-25T21:37:25Z
