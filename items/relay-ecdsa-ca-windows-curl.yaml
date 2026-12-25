@@ -55,3 +55,7 @@ marks:
     by: cloud/20261225T152049Z
     when: 2026-12-25T16:18:54Z
     note: full pass; no findings; 40 chains and CRLs verified with openssl
+leases:
+  - step: publish
+    by: cloud/20261225T152049Z
+    until: 2026-12-25T18:19:14Z
