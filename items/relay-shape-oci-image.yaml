@@ -23,8 +23,8 @@ work:
     pr: 31
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
-    branch: feat/relay-shape-oci-image
-    pr: 32
+    branch: feat/relay-shape-oci-image-2
+    pr: 33
     after:
       - buildwarden/buildwarden-specs
 triggers:
