@@ -151,6 +151,15 @@ findings:
       buildwarden/buildwarden: 18c03299d38245a5ca8661be135f5f6aff7d6a13
       buildwarden/buildwarden-driver-vz: e1d418ea86270d466573a141ba6d87ae24072041
     closed_by: cloud/20261225T223243Z
+  - id: f7
+    class: note
+    rule: UX, Decision 8
+    where: buildwarden/buildwarden-driver-vz:internal/vz/relayvm.go:67
+    text: The 10 s limit on 'no route to host' (f4's fix) also covers the first build from an app macOS has not asked about yet. If macOS shows its Local Network prompt then, someone who takes more than 10 s to allow it finds the build already ended, where 90 s would have let it go on. The error still names the setting and the next build works, so this blocks nothing. The Mac round should see whether the prompt appears; if it does, the guide could say to allow it and run the build again.
+    by: cloud/20261225T224524Z
+    found_at:
+      buildwarden/buildwarden: 18c03299d38245a5ca8661be135f5f6aff7d6a13
+      buildwarden/buildwarden-driver-vz: e1d418ea86270d466573a141ba6d87ae24072041
 marks:
   - step: design
     result: pass
