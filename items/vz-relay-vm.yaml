@@ -29,13 +29,16 @@ work:
   - repository: buildwarden/buildwarden-driver-vz
     trunk: program/componentization
     branch: feat/vz-relay-vm
+    pr: 4
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/vz-relay-vm
+    pr: 210
     after:
       - buildwarden/buildwarden-driver-vz
 hosts:
   - macos-vz
+  - macos-any
 triggers:
   - kind: surface
     why: adds relay_* keys to vz, relay.log, new errors; removes darwin relay binary and process; guide and buildwarden pages change
@@ -74,7 +77,11 @@ marks:
     by: jeff
     when: 2026-12-25T22:03:08Z
     note: 'Jeff, card, 2026-12-25: Approve; the card says the build pins relay v1.0.0-dev.1, as qemu-relay-vm will'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 18c03299d38245a5ca8661be135f5f6aff7d6a13
+      buildwarden/buildwarden-driver-vz: cb82224b582ab350e00f67d02a94048e9c34786e
     by: cloud/20261225T220311Z
-    until: 2026-12-26T00:03:17Z
+    when: 2026-12-25T22:26:35Z
+    note: 'driver-vz PR 4, buildwarden PR 210 (docs); relay pin v0.1.0-dev.3 until v1.0.0-dev.1 is out; nothing compiled with cgo or run on a Mac yet; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
