@@ -15,7 +15,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | vz-relay-vm | 4 | queued | design (cloud) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| minimal-vm-hyperv | 5 | working | build (cloud) |
+| minimal-vm-hyperv | 5 | working | build (cloud, waits for q3) |
 | relay-simplify | 5 | queued | design (cloud) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
@@ -88,6 +88,11 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-close-lost-at-completion | 99 | idea |  |
 
 62 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- minimal-vm-hyperv: q3 (blocks build): Two designs each assumed the other releases the Hyper-V disk, so nothing does (f7). Who should put it into relay releases, before the hyperv driver's M6 move?
+- minimal-vm-hyperv: q4 (blocks validate/windows-hyperv): Case 5's test server on the Windows host could not be reached from a relay VM (round 3; the cause is not confirmed). How should the round measure download speed?
 
 ## As Jeff chooses, 4: saved for scoping
 
