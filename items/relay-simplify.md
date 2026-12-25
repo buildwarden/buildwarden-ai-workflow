@@ -65,6 +65,12 @@ Taken while building:
 3. buildwarden-relay#31, pinned to the tags first: both suites' `go.mod`
    without the `replace`, `INTERIM` empty, `conformance/README.md`'s table.
 
+`trailing-download-timeout` changed the harness on the trunk under the same
+untagged `conformance/v0.3.0-dev.8`. One tag on the merge of #30 carries both;
+if dev.8 is tagged before that, #30 moves to dev.9 first (`make check` says so).
+Until the tags, #31 pins the branch's commit `6dcb22fa23a4`, from before the
+trunk was merged in: the two release suites are the same in both.
+
 `relay-release-hyperv-disk` (relay#29) extends the same `check-pins --online`
 to the stub's source. The command, its job and its loop over the pins keep the
 trunk's shape here, so in a trial merge that code joins by itself and only the
