@@ -63,3 +63,7 @@ marks:
     by: jeff
     when: 2026-12-25T02:31:41Z
     note: 'approved on a card, 2026-12-24: the fix first, then the setting'
+leases:
+  - step: build
+    by: cloud/20261225T023132Z
+    until: 2026-12-25T04:32:12Z
