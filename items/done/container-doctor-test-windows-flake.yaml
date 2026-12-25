@@ -51,6 +51,14 @@ marks:
     by: jeff
     when: 2026-12-25T20:58:16Z
     note: 'Jeff, card, 2026-12-25: Approve'
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: 01b80727a7944c027bf083e06238e289ee38ae48
+      buildwarden/buildwarden-driver-container: 8b0ebc8cb99efb6a9bac27cee6b57f27e0984948
+    by: machine:windows-desktop/windows-desktop.20261225T210502Z
+    when: 2026-12-25T21:05:58Z
+    note: merged as buildwarden/buildwarden bb638bf95acfaf586d9275ffe3cbedf5653434f9, buildwarden/buildwarden-driver-container 480bdd712be83d230edd6fa0fc53cebd2b4302f8
 leases:
   - step: publish
     by: cloud/20261225T210134Z
@@ -60,6 +68,3 @@ leases:
       buildwarden/buildwarden: 01b80727a7944c027bf083e06238e289ee38ae48
       buildwarden/buildwarden-driver-container: 8b0ebc8cb99efb6a9bac27cee6b57f27e0984948
     why: published
-  - step: merge
-    by: machine:windows-desktop/windows-desktop.20261225T210502Z
-    until: 2026-12-25T23:05:44Z
