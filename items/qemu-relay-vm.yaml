@@ -157,7 +157,11 @@ marks:
     by: cloud/20261225T190934Z
     when: 2026-12-25T19:36:58Z
     note: 'f1, f5 fixed; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: 48a0133a7dfbe01e9ce25dd84f4d606b4a70fd7f
+      buildwarden/buildwarden-driver-qemu: 3d549ecbedc18ac65c7144eb59acad254151e370
     by: cloud/20261225T193728Z
-    until: 2026-12-25T21:37:40Z
+    when: 2026-12-25T19:58:56Z
+    note: 'delta: f1 and f5 fixed; f2 to f4 notes'
