@@ -56,3 +56,7 @@ marks:
     by: cloud/20261225T165306Z
     when: 2026-12-25T17:39:14Z
     note: PR 207
+leases:
+  - step: review
+    by: cloud/20261225T174037Z
+    until: 2026-12-25T19:40:49Z
