@@ -1,0 +1,3 @@
+item: container-guide-relay-package-image
+title: The container driver's guide says no image of ghcr.io/buildwarden/relay is supported, which is untrue of the Rust relay's, from v1.0.0-dev.1 on
+priority: 106
