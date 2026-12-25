@@ -109,6 +109,12 @@ findings:
       buildwarden/buildwarden: f15996d190df8ae8794ddc76cffc332ecc0552f9
       buildwarden/buildwarden-relay: 7b97a00dea9513bf53b5a8b71f49aa0410a16924
       buildwarden/buildwarden-specs: 34b3d829f48d9fa24c1e82bbf1edabfcf0fd4c63
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden: f15996d190df8ae8794ddc76cffc332ecc0552f9
+      buildwarden/buildwarden-relay: 2c6d67565e6d5bc057ee06b46a475333389101cc
+      buildwarden/buildwarden-specs: 501a8ceb957e671621556f25fe5852a405819221
+    closed_by: cloud/20261225T165306Z
   - id: f5
     class: note
     rule: relay-claim CLAIM-57
