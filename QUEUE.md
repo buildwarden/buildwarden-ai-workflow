@@ -15,7 +15,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | vz-relay-vm | 4 | queued | design (cloud) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| minimal-vm-hyperv | 5 | working | build (cloud, waits for q3) |
+| minimal-vm-hyperv | 5 | needs-jeff | build (cloud, waits for q3) |
 | relay-simplify | 5 | queued | design (cloud) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
@@ -86,6 +86,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | container-pull-failure-called-driver-bug | 97 | idea |  |
 | hyperv-build-vm-clock | 98 | idea |  |
 | relay-close-lost-at-completion | 99 | idea |  |
+| build-link-udp-excluded-port | 100 | idea |  |
 
 62 items have merged (`items/done/`).
 
@@ -170,6 +171,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - container-pull-failure-called-driver-bug: an idea to scope: The container driver reports a base image that cannot be pulled (Docker Hub's rate limit, no network, a name that does not exist) as a bug in the driver, with the address to report it, though the fix is the user's
 - hyperv-build-vm-clock: an idea to scope: The hyperv driver corrects its build VM's clock when a build starts, with its move to the relay image (evidence/minimal-vm-hyperv/guest-clock.patch)
 - relay-close-lost-at-completion: an idea to scope: The relay's ledger keeps the end of an exchange whose response the build received just before it completed: today the close is recorded after the reply, and a completion in between drops it
+- build-link-udp-excluded-port: an idea to scope: The hyperv driver's build-link program fails at once when the TCP port it picked lies in a UDP port range Windows excludes: it listens on the same port by UDP and does not try another (evidence/minimal-vm-hyperv/windows-hyperv-3241358abef0.md, round 3)
 
 ## Notes
 
