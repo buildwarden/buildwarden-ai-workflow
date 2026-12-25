@@ -129,3 +129,7 @@ marks:
     by: cloud/20261225T171305Z
     when: 2026-12-25T17:50:59Z
     note: 'f1: socket scan misses nix and netlink-sys; f2: the kernel source check goes, a question to Jeff; f3: frame-link smoke selection lost its test'
+leases:
+  - step: build
+    by: cloud/20261225T180454Z
+    until: 2026-12-25T20:05:33Z
