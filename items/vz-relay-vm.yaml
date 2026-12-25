@@ -186,3 +186,7 @@ marks:
     by: cloud/20261225T223243Z
     when: 2026-12-25T22:45:13Z
     note: 'f1 to f6 fixed; relay pin v0.1.0-dev.3 until v1.0.0-dev.1 is out; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261225T224524Z
+    until: 2026-12-26T00:45:33Z
