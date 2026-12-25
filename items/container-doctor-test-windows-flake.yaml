@@ -1,3 +1,13 @@
 item: container-doctor-test-windows-flake
 title: 'driver/container''s TestDoctorChoosesTheRuntimeTheBuildDoes fails on CI''s windows-latest when the fake docker takes over the 1 s slowTimeouts leaves it (buildwarden''s program trunk at 88824a2d, and PR 206): the test needs a longer wait there and in buildwarden-driver-container, but buildwarden''s copy of the driver is frozen, so it is Jeff''s to say whether its test may change'
-priority: 109
+kind: fix
+priority: 5
+brief:
+  problem: driver/container's TestDoctorChoosesTheRuntimeTheBuildDoes fails on CI's windows-latest when the fake docker takes longer than the 1 s slowTimeouts gives it. Give the tests that use slowTimeouts a wait a loaded runner can meet. Only test files change, in buildwarden's frozen copy too, which Jeff allows for this fix alone (2026-12-25, on a card).
+work:
+  - repository: buildwarden/buildwarden-driver-container
+    trunk: program/componentization
+    branch: feat/container-doctor-test-windows-flake
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/container-doctor-test-windows-flake
