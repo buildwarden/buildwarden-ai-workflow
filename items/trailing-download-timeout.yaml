@@ -6,6 +6,17 @@ after:
   - relay-close-lost-at-completion
 brief:
   problem: When a build completes, the relay cuts off every recorded response still being sent, because the ledger has ended. An operator whose builds leave downloads running at the end cannot have the relay let them finish and record them.
+  use_cases:
+    - 'By default a build ends at once, and a download still running then is cut off: the build never holds a whole response that the ledger does not close.'
+    - 'An operator sets `[relay] trailing_download_timeout_seconds = 30`: downloads that finish within 30 s of the completion are recorded, and the rest are cut off.'
+    - 'An operator sets it to -1: the relay waits until every one has closed, bounded only by the build''s `--timeout`, when one is given.'
+  out_of_scope:
+    - 'The Go relay, which refuses a claim with a field it does not know.'
+    - 'New requests made after the completion, which stay refused.'
+  approach: 'One optional integer in the relay''s claim, set from `[relay] trailing_download_timeout_seconds` in warden.toml: 0, the default, waits for nothing; a positive number is the most seconds to wait; -1 waits until all have closed; any other value is refused. The relay stops taking recordable requests at the completion, waits as the value says for the recorded exchanges in progress, then ends the ledger. warden sends the field only when it is not 0, so a relay that predates it still serves every build that does not set it, and a build that sets it with such a relay fails with that relay''s refusal.'
+  alternatives:
+    - 'No setting, always cut off: simpler, but Jeff wants an operator to be able to let them finish.'
+    - 'Always wait: a download that never ends would hold every such build open.'
 work:
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
