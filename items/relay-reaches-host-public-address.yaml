@@ -1,0 +1,3 @@
+item: relay-reaches-host-public-address
+title: 'Through a VM driver''s relay, a build reaches the services its host listens on at a public address, from inside the host''s firewall: the relay refuses only private addresses, and QEMU''s user network dials from the host itself'
+priority: 103
