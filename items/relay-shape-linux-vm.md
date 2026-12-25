@@ -77,8 +77,5 @@ release. A release can carry a shape only once the shape is specified.
 
 1. buildwarden-specs#25: merged, and Jeff pushed `conformance/v0.3.0-dev.6` and
    `relay-shape-linux-vm/v0.1.0-dev.1`. The other specifications need no new tag for this item.
-2. buildwarden-specs#27, q2's correction. Then Jeff's tag `relay-shape-linux-vm/v0.1.0-dev.2`.
-   The harness it names, `conformance/v0.3.0-dev.7`, is tagged.
-3. buildwarden-relay#24, whose pin names #27's head commit until that tag exists. Moving the
-   pin to the tag empties `INTERIM`; until then no relay release can be tagged. #24 stays a
-   draft until then.
+2. buildwarden-specs#27, q2's correction: merged, and Jeff pushed `relay-shape-linux-vm/v0.1.0-dev.2`.
+3. buildwarden-relay#24, whose pins all name tags; `INTERIM` is empty.
