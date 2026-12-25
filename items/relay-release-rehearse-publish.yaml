@@ -1,0 +1,3 @@
+item: relay-release-rehearse-publish
+title: A pull request's release dry run runs the publish job's image steps against a local registry, so a fault in them shows before a real tag
+priority: 112
