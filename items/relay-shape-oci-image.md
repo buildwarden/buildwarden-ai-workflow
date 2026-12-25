@@ -66,6 +66,9 @@ reuse it".
   check-release asks it of a change to the harness); the relay's pin replaces it with #31's head,
   055761e, and a test holds each pin module to its go.mod and go.sum, as a suite's binary was
   once committed in one.
+- Every step of the publish job runs in `release/` under bash with pipefail, set once for the job,
+  and an xtask test holds it there (f6). The dry run skips the job, so its own steps were run in
+  order against a throwaway local registry, with the GitHub release calls alone stubbed.
 - buildwarden-relay#33 holds the relay's change on a new branch, to replace #32, whose history
   holds a 16 MB suite binary committed by mistake.
 
