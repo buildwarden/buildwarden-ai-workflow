@@ -105,6 +105,14 @@ findings:
     by: cloud/20261224T235057Z
     found_at:
       buildwarden/buildwarden-relay: e428bb7c7283ed3c2fc419610ae2cfb02ee1d3f9
+  - id: f6
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-ai-workflow:items/minimal-vm-hyperv.md:27 (branch queue)
+    text: 'The build VM clock correction "ships in the driver''s M6 move, not before", but only this item''s own note, design and evidence record it: no other item or idea in the queue, and not docs/program/componentization.md, names it (driver-forwards-upstream-ca covers the claim''s roots alone). Once this item is done and its files move to items/done/, the hyperv driver''s adoption of this disk without the correction fails every HTTPS fetch on a host west of UTC, as round 2 saw. Suggest an idea for the hyperv driver holding guest-clock.patch and its two tests (TestStageSeedDir, TestStageSeedDirConfiguredLink), to land with the disk''s adoption.'
+    by: cloud/20261224T235057Z
+    found_at:
+      buildwarden/buildwarden-relay: e428bb7c7283ed3c2fc419610ae2cfb02ee1d3f9
 marks:
   - step: design
     result: pass
