@@ -14,6 +14,14 @@ reuse it".
   release work. He was told that `latest` stays the Go relay's until that is retired, that
   v0.1.0 to v0.6.0 are taken, and that he gives the relay repository write access to the
   package.
+- 2026-12-25 (q1): the image's name stays consistent and does "not include rust in the name";
+  chosen on a card: `relay:v1.0.0-dev.1`, in the existing package. The relay's next pre-release is
+  v1.0.0-dev.1 and the image's tag is the release's tag. In his words: "I think I might be alright
+  with actually tagging the new relay with 1.0 while we use the pre-release tagging/versions as
+  that will be the intent once the componentization program finishes and they begin to stabilize
+  and settle". A package named `buildwarden-relay` was the other option.
+- 2026-12-25 (q1, card): "Test it as a file first" (1a): the entry carries the image as an archive
+  file too; `verify` tests it, and `publish` pushes those exact bytes.
 
 ## Decided without Jeff
 

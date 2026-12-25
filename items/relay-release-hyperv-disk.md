@@ -10,6 +10,9 @@ Briefs: https://claude.ai/artifact/9SWkcDfNHh3KNS8Zg4RDtx.
 
 - 2026-12-25 (card): "Approve both, at priority 4", this brief and hyperv-relay-vm's.
 - Design review, 2026-12-25 (card): "Approve" (seam, security, surface).
+- 2026-12-25 (q1, card): "The exact version the package names": the stub's offer links Alpine's
+  recipe at the commit the pinned package's own metadata names, not at the release's tag, so
+  that a rebuild between Alpine's releases never stops a relay release (f1).
 
 ## For the designer
 
