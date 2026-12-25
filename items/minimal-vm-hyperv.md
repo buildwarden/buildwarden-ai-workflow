@@ -22,11 +22,11 @@ Hyper-V boots only from UEFI, so it needs the same files in another format.
   trunk 84a20562 in its worktree only, uncommitted, for both disks, and case 2 uses warden-dev.
   The driver's real pin move waits for its M6 move.
 - 2026-12-24 (card, after round 2 failed on HTTPS): "Driver corrects it when the build starts".
-  The driver's start script adds the host's UTC offset to the build VM's clock; its integration
+  The driver's start script moves the build VM's clock from the host's local time to UTC; its integration
   services stay off. The round tries it locally (evidence/minimal-vm-hyperv/guest-clock.patch);
   it ships in the driver's M6 move, not before: the old relay's clock has the same error, so alone
-  it breaks HTTPS on hosts far enough east of UTC. Case 5's build in B reaches the test's origin,
-  and only it, by `[vm] upstream_allow`.
+  it breaks HTTPS on hosts far enough east of UTC. Case 5's build in B reaches the test's origin
+  by `[vm] upstream_allow`, which opens every port of that one address, the host's.
 
 ## For the designer
 
