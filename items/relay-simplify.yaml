@@ -55,6 +55,8 @@ questions:
     blocks: build
     by: cloud/20261225T171305Z
     asked_at: 2026-12-25T17:51:06Z
+    answer: 'Keep it: the weekly check stays, without its Hermit parts'
+    answered_at: 2026-12-25T18:05:00Z
 findings:
   - id: f1
     class: fix
