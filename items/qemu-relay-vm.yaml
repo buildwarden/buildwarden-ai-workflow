@@ -181,7 +181,11 @@ marks:
     by: host:macos-qemu/macbook.attended-20261225T200009Z
     when: 2026-12-25T20:16:10Z
     note: 'every case of AGENTS.md passes at 3d549ec on HVF: relay_cpus = 32 runs, build-link exit 0 in all configurations, driver suite 34 ok; no lost heartbeat in 9 finished Alpine-image builds of build-link; notes: pin has no make assets, macOS cache path in docs; evidence/qemu-relay-vm/macos-qemu-3d549ecbedc1.md'
-leases:
   - step: validate/linux-kvm
+    result: pass
+    at:
+      buildwarden/buildwarden: 48a0133a7dfbe01e9ce25dd84f4d606b4a70fd7f
+      buildwarden/buildwarden-driver-qemu: 3d549ecbedc18ac65c7144eb59acad254151e370
     by: host:linux-kvm/linux-amd64-tester1.attended-20261225T200010Z
-    until: 2026-12-26T16:00:46Z
+    when: 2026-12-25T20:52:31Z
+    note: 'Every linux-kvm case passes at driver-qemu 3d549ec / buildwarden 48a0133: doctor/setup, direct, FROM alpine:3.21 and --image builds, every end, conformance --guest linux, build-link exit 0 (1318 pass, 4 n/a, no unresponsive guest; public address carried and recorded), relay download once, manifest/wrong-digest/empty-initramfs, relay VM 512 MiB/1 CPU by default; evidence/qemu-relay-vm/linux-kvm-3d549ecbedc1.md'
