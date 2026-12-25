@@ -58,6 +58,9 @@ reuse it".
 - The publish job logs in to ghcr.io before it reads the tag, not after creating the draft, so
   that a private package's tag is read with the same credential that pushes.
 - The relay's CI pins the new suite at buildwarden-specs#31's head (`INTERIM`) until Jeff's tags.
+- Merging the specs trunk (the release's binary in container mode, no `Declared.Launches`): a
+  release's image is still started in the Linux sandbox alone, so `Declared.Containers` is Linux
+  alone, as `Boots` is; the relay's pin moved to #31's new head, 2434190.
 
 ## Merge order
 
