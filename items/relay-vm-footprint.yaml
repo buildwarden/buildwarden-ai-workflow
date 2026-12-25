@@ -24,6 +24,9 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/relay-vm-footprint
+    pr: 207
+hosts:
+  - macos-any
 triggers:
   - kind: seam
     why: driver contract gains relay_memory_mb and relay_cpus, DRV-C16 and DRV-86, a wider DRV-72 and DRV-C15, and states relay_cpus's default
@@ -46,7 +49,10 @@ marks:
     by: jeff
     when: 2026-12-25T17:26:43Z
     note: 'Jeff, card, 2026-12-25: Approve'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 02d2c466def52a0de408c3d5e2b436347548e2a1
     by: cloud/20261225T165306Z
-    until: 2026-12-25T19:26:55Z
+    when: 2026-12-25T17:39:14Z
+    note: PR 207
