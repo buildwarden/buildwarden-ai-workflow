@@ -65,7 +65,7 @@ reuse it".
    buildwarden-specs PR.
 2. Jeff's tags: `conformance/v0.3.0-dev.N`, then `relay-shape-oci-image/v0.1.0-dev.1`.
 3. The buildwarden-relay PR, with its pins at those tags.
-4. Jeff gives buildwarden-relay the role Write on the package, then tags `v1.0.0-dev.1`.
+4. Jeff tags `v1.0.0-dev.1`. He gave buildwarden-relay write access to the package on 2026-12-25.
 
 ## For the designer
 
