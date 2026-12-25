@@ -71,7 +71,9 @@ Briefs: https://claude.ai/artifact/9SWkcDfNHh3KNS8Zg4RDtx.
 ## Merge order
 
 1. buildwarden-specs#29.
-2. Jeff pushes `relay-shape-hyperv-vm/v0.1.0-dev.1`. No `conformance/` tag is needed.
+2. Jeff pushes `conformance/v0.3.0-dev.8` and `relay-shape-hyperv-vm/v0.1.0-dev.1`, both on
+   #29's merge commit: the module requires that harness, which specs#28 moved and did not tag.
+   #28's other tags go on the same commit.
 3. buildwarden-relay#29, kept a draft (not published) until its last commit moves `conformance/relay-shape-hyperv-vm` from
    the specs branch's commit to that tag and empties `INTERIM`.
 4. Jeff tags a relay pre-release, which hyperv-relay-vm adopts.
