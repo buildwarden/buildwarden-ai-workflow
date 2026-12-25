@@ -293,12 +293,17 @@ marks:
     by: cloud/20261225T001653Z
     when: 2026-12-25T00:19:47Z
     note: 'delta from relay 00186cd: the pin names v0.1.0-dev.2; no findings'
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: cd98a5d4d76f5c777997f2f5d4fbd4ff501fb638
+      buildwarden/buildwarden-specs: bddd1eb5ddeefa22d7b50482f5b803cb29d5b8b0
+    by: machine:windows-desktop/windows-desktop.20261225T004502Z
+    when: 2026-12-25T00:45:37Z
+    note: merged as buildwarden/buildwarden-relay b7194d70a2b0b929a45b4bf8423fd3c07afa3a0e, buildwarden/buildwarden-specs b4833ff54730f2ab816055f48a5b9afa8c11c870
 leases:
   - step: publish
     by: cloud/20261225T004036Z
     until: 2026-12-25T02:40:44Z
     released: 2026-12-25T00:40:48Z
     why: run ended
-  - step: merge
-    by: machine:windows-desktop/windows-desktop.20261225T004502Z
-    until: 2026-12-25T02:45:28Z
