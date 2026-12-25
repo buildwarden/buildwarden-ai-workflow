@@ -56,6 +56,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: af175c035a577d334764f43b6dbda7242963f03b
       buildwarden/buildwarden-specs: 6dcb22fa23a4eaced1282d07a8f71c78b47c6b74
+  - id: f2
+    class: fix
+    rule: 'What goes to Jeff, 6; Review: it guards the checks'
+    where: buildwarden/buildwarden-relay:xtask/src/pins.rs:99
+    text: 'A check that has nothing to do with the unikernel goes with it, and Jeff was not asked. `check-pins --online`, weekly in CI, also downloaded each file of the appliance kernel source and checked its sha256: it protects the links a release gives beside its GPLv2 source offer (relay-shape-linux-vm, Decision 9 and q1). Design Decision 8 does name `check-pins --online` and its job for removal, but as part of the unikernel, and its Security section lists what is dropped without this; the design review therefore did not say that this check ends. The note has it only under Decided without Jeff. Trigger: a source file moves or changes at its URL between two moves of the Alpine pin: the weekly job would have failed, and now nothing reports it before a release publishes the dead link, since only `appliance update` downloads the source. relay-release-hyperv-disk, in progress, adds the stub source to the same check. Suggested fix is the question: keep a weekly check of the pinned source (the forks and Hermit parts gone), or drop it and rely on `appliance update` and the copy the releaser keeps?'
+    by: cloud/20261225T171305Z
+    found_at:
+      buildwarden/buildwarden-relay: af175c035a577d334764f43b6dbda7242963f03b
+      buildwarden/buildwarden-specs: 6dcb22fa23a4eaced1282d07a8f71c78b47c6b74
 marks:
   - step: design
     result: pass
