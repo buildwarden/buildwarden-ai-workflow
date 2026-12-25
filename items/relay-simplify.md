@@ -18,6 +18,8 @@ replaces `relay-unikernel-removal` and the idea `relay-host-mode-removal`.
 - 2026-12-24: the Go relay goes entirely in the migration, so what is left of
   host mode to remove is in the specifications and the test harness.
 - Design review, 2026-12-25 (card): "Approve" (seam, security, surface; the release check's start of the binary outside the sandbox included).
+- q1, 2026-12-25 (card): keep the weekly check that the appliance kernel's source can be
+  downloaded (`check-pins --online`), without its Hermit parts.
 
 ## Decided without Jeff
 
