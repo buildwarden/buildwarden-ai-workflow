@@ -25,6 +25,17 @@ work:
     branch: feat/relay-shape-oci-image
     after:
       - buildwarden/buildwarden-specs
+questions:
+  - id: q1
+    text: 'Two parts. (1) How does the release test the image as a launcher will run it, before anything is pushed? A shape''s suite runs on the assembled release in the verify job, as relay-shape-linux-vm''s does, and pulls nothing until the release is published. The entry''s image reference names ghcr.io by digest (Design, Decision 3), and the note keeps the package''s write to the publish job, so in verify that reference does not resolve yet. The build job''s oci target already runs every relay suite on the image it built, but that is the repository''s target, not the shape''s suite on what the release publishes. The kit also refuses relay_verify for an image shape today, since an image is no file with a digest. Which shapes the entry, the suite and the workflow, so the rest of the design waits on it. (2) Which form do the Rust relay''s image tags take in ghcr.io/buildwarden/relay, beside the Go relay''s v0.1.0 to v0.6.0 and v0.7.0-dev.1 to dev.7 (Decision 7)? Recommended rust-v<version> (rust-v0.1.0-dev.3): plain beside the Go relay''s tags, at the cost of naming a language that outlives the Go relay. The other, <version> without its v (0.1.0-dev.3): no collision, but relay:0.1.0 and relay:v0.1.0 would be two different relays. Answer as, for example, ''1a, 2 rust-v''.'
+    options:
+      - '1a, 2 rust-v: the entry also carries its image as a file, an OCI archive (role archive, oci-image_<arch>.tar), published as a release asset too. verify loads it and runs the shape''s suite on it before publishing; publish pushes those exact bytes and refuses a digest that differs. Mirrors copy it, and checks reach it as a file. Costs two assets about the binary''s size, one role, and two ways to the same image, the same digest.'
+      - '1b: a job of its own after assemble pushes each image by digest only, untagged; verify pulls and runs the shape''s suite on it; publish then tags it. Costs a second job whose token writes packages, against the note, and an untagged image left in the package whenever verify fails.'
+      - '1c: the reference alone. xtask checks the image''s content in the build job, beside the oci target''s suites, and the shape''s suite runs only on a published release, after the fact. Costs a release whose image no shape suite ran as an operator would before it was published.'
+      - '2 <version>: tags without the v, such as 0.1.0-dev.3.'
+    blocks: design
+    by: cloud/20261225T025607Z
+    asked_at: 2026-12-25T03:13:26Z
 leases:
   - step: design
     by: cloud/20261225T025607Z
