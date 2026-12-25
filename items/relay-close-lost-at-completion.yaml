@@ -1,3 +1,10 @@
 item: relay-close-lost-at-completion
 title: 'The relay''s ledger keeps the end of an exchange whose response the build received just before it completed: today the close is recorded after the reply, and a completion in between drops it'
-priority: 99
+kind: fix
+priority: 3
+brief:
+  problem: 'The relay sends the build the last bytes of a response and only then records the exchange''s close. A build that completes in between ends the ledger first, so the close is refused: the ledger verifies but its last exchange stays open, without the status and body hash of what the build received (GUEST-49; build-ledger calls such a ledger incomplete). Seen once in CI, on the relay''s own 502. The fix: the close is recorded before the build can have the whole of a recorded response, for the relay''s own replies, proxied responses and the inputs it serves from its collector alike, whatever the framing (with a length, chunked, until close, no body). So no completion can come between, and no wait or timeout is added to the completion. It leaves alone what a completion does to an exchange still in progress, the record format and the specifications. Tests hold the record against the build''s last byte for each kind of response.'
+work:
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/relay-close-lost-at-completion
