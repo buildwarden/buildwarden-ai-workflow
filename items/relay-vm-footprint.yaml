@@ -1,0 +1,11 @@
+item: relay-vm-footprint
+title: The relay VM's memory and CPUs are settings, with a default and a floor, the same for every VM driver
+kind: scoped
+priority: 4
+blocks: qemu-relay-vm
+brief:
+  problem: 'A build''s relay VM has a size fixed in each driver''s code: 512 MiB for qemu and hyperv, 256 MiB for firecracker, 2 CPUs for each. Nobody can give a busy build''s relay more, and a driver cannot tell how much memory a relay release needs, because the kit does not return the figure the release states.'
+work:
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/relay-vm-footprint
