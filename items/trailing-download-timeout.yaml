@@ -81,6 +81,16 @@ findings:
       buildwarden/buildwarden: f15996d190df8ae8794ddc76cffc332ecc0552f9
       buildwarden/buildwarden-relay: 7b97a00dea9513bf53b5a8b71f49aa0410a16924
       buildwarden/buildwarden-specs: 34b3d829f48d9fa24c1e82bbf1edabfcf0fd4c63
+  - id: f4
+    class: note
+    rule: GLOBAL-01 (comments match the code)
+    where: buildwarden/buildwarden-relay:crates/relay-core/src/proxy/gates.rs:230
+    text: close() says that with nothing awaited in between, the closing record reaches the ledger before its end does. relay-native runs a multi-thread runtime, so another thread can run cut_off() and queue Finish between close() and the record being queued. The outcome is safe (the record is refused, the build does not get the last bytes, the ledger has no close), but the comment is not true there and the log then counts the exchange as ended, not cut off. By reading; not reproduced.
+    by: cloud/20261225T164821Z
+    found_at:
+      buildwarden/buildwarden: f15996d190df8ae8794ddc76cffc332ecc0552f9
+      buildwarden/buildwarden-relay: 7b97a00dea9513bf53b5a8b71f49aa0410a16924
+      buildwarden/buildwarden-specs: 34b3d829f48d9fa24c1e82bbf1edabfcf0fd4c63
 marks:
   - step: design
     result: pass
