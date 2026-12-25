@@ -46,6 +46,16 @@ triggers:
     by: cloud/20261225T025607Z
     raised_at: 2026-12-25T03:31:10Z
     reviewed_at: 2026-12-25T15:21:27Z
+findings:
+  - id: f1
+    class: fix
+    rule: Sockets in one directory (docs/invariants.md; design, Decision 4)
+    where: buildwarden/buildwarden-relay:xtask/src/sources.rs:45
+    text: 'The merge into one crate loosens the socket rule, and nothing says so. relay-core could open no socket through nix or netlink-sys because it did not depend on them; now every relay file can name both, and SOCKETS lists only tokio::net and three std::net types. Trigger: a relay file outside crates/relay/src/unix that calls nix::sys::socket::socket(..) or netlink_sys::Socket::new(..). I added both to crates/relay/src/upstream.rs in a copy of af175c0: it compiles and `cargo xtask lint-sources` reports nothing forbidden, while docs/invariants.md says the relay opens a socket only in that directory. Suggested fix: add nix::sys::socket and netlink_sys to SOCKETS (no file outside src/unix names either today), with the row in docs/invariants.md and a case in the scan test or the socket-outside-unix fixture. std::os::unix::net is worth adding with them, though the trunk let relay-core name it too.'
+    by: cloud/20261225T171305Z
+    found_at:
+      buildwarden/buildwarden-relay: af175c035a577d334764f43b6dbda7242963f03b
+      buildwarden/buildwarden-specs: 6dcb22fa23a4eaced1282d07a8f71c78b47c6b74
 marks:
   - step: design
     result: pass
