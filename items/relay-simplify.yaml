@@ -74,6 +74,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: af175c035a577d334764f43b6dbda7242963f03b
       buildwarden/buildwarden-specs: 6dcb22fa23a4eaced1282d07a8f71c78b47c6b74
+  - id: f4
+    class: note
+    rule: FORM-29 case (behaviour the trunk has)
+    where: buildwarden/buildwarden-specs:conformance/launch/release.go:273
+    text: The trunk does this too; the diff does not cause it. RunBinary without the token leaves cmd.Env nil, so the binary inherits the whole environment of the check, where every other start gives it WARDEN_CLAIM_TOKEN alone. If the operator has WARDEN_CLAIM_TOKEN set, the binary starts and a conforming release fails the case. An empty, non-nil environment would make the start what its doc comment says.
+    by: cloud/20261225T171305Z
+    found_at:
+      buildwarden/buildwarden-relay: af175c035a577d334764f43b6dbda7242963f03b
+      buildwarden/buildwarden-specs: 6dcb22fa23a4eaced1282d07a8f71c78b47c6b74
 marks:
   - step: design
     result: pass
