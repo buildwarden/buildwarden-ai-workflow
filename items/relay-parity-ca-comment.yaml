@@ -1,0 +1,3 @@
+item: relay-parity-ca-comment
+title: The parity run's comment (buildwarden-relay parity/driver/compare.go) says the two relays' CA and leaves have algorithms that differ on purpose; since relay-ecdsa-ca-windows-curl they are the same, RSA 2048 and ECDSA P-256, and are not compared only because they are random
+priority: 105
