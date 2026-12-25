@@ -66,6 +66,14 @@ questions:
     answer: '1 and 2, in words, 2026-12-25: "For the relay vm''s memory and vcpu footprint, let''s have it be configurable with sane defaults and minimum floors", and "the default on cpus maybe should be 4 or half the detected CPUs rounded up, whichever is lower": relay-vm-footprint, which holds 1a''s kit change; this item honours its two keys and default. 3, on a card in the project chat, 2026-12-25: "Try the permission first" (3b): Jeff allows it once in the Mac''s privacy settings, if macOS offers it for the background job; if not, the round is attended.'
     answered_at: 2026-12-25T16:34:06Z
     applied: design
+  - id: q2
+    text: 'Built and reviewed on relay v0.1.0-dev.3. Two things of Jeff''s come before the Mac''s rounds: the relay release v1.0.0-dev.1, which the approved card names as the pin, and the trial of the Local Network permission at the Mac (q1.3; the early check at cb82224 was refused with no route to host). Is the release out, and how did the trial go?'
+    options:
+      - 'Released, and the permission holds: move the pin, settle f8, then the scheduled round'
+      - 'Released, but the permission can''t be given to the background job: move the pin, settle f8, then an attended round'
+    blocks: all
+    by: cloud/20261225T224905Z
+    asked_at: 2026-12-25T22:49:08Z
 findings:
   - id: f1
     class: fix
