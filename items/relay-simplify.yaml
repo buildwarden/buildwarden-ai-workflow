@@ -65,6 +65,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: af175c035a577d334764f43b6dbda7242963f03b
       buildwarden/buildwarden-specs: 6dcb22fa23a4eaced1282d07a8f71c78b47c6b74
+  - id: f3
+    class: fix
+    rule: 'Review: it guards the checks (a check removed)'
+    where: buildwarden/buildwarden-relay:xtask/src/conformance.rs:333
+    text: 'The deleted test a_unikernel_runs_when_named_or_in_the_smoke_set was the only one with a target on a frame link, and that behaviour stays: `-smoke` leaves out an image on a frame link, and the default run says such a target runs only when named with -target, without offering -smoke. The two darwin appliance targets still use it. Trigger: `conformance run -smoke` on a Mac; with both `t.frames` arms of select() disabled in a copy of af175c0, all 17 conformance tests of xtask pass, so a change that has -smoke run those targets is not caught. Suggested fix: keep that half of the test on the appliance, for example own_targets() on darwin/aarch64 with Select::Smoke and Select::Default, or a frames: true target beside relay_targets().'
+    by: cloud/20261225T171305Z
+    found_at:
+      buildwarden/buildwarden-relay: af175c035a577d334764f43b6dbda7242963f03b
+      buildwarden/buildwarden-specs: 6dcb22fa23a4eaced1282d07a8f71c78b47c6b74
 marks:
   - step: design
     result: pass
