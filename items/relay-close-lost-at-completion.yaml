@@ -14,6 +14,7 @@ triggers:
     why: the branch changes crates/relay-core/src/proxy.rs, crates/relay-core/src/proxy/reserved.rs, crates/relay-core/src/proxy/tests.rs
     by: wf
     raised_at: 2026-12-25T01:49:44Z
+    reviewed_at: 2026-12-25T02:31:41Z
 questions:
   - id: q1
     text: May a response still in progress when the build completes be cut before its end (f2)? The ledger has ended by then, so its close cannot be recorded. Before the fix the build got all of it, unrecorded. The brief says the fix leaves this alone, and also that the close comes before the whole of a recorded response; the two conflict here.
@@ -57,3 +58,8 @@ marks:
     by: cloud/20261225T013536Z
     when: 2026-12-25T01:56:00Z
     note: 'f1: the last-chunk line is sent before the close; f2: a response in progress at completion is cut, a question to Jeff'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-25T02:31:41Z
+    note: 'approved on a card, 2026-12-24: the fix first, then the setting'
