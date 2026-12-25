@@ -50,6 +50,14 @@ triggers:
     by: cloud/20261225T185618Z
     raised_at: 2026-12-25T20:15:45Z
     reviewed_at: 2026-12-25T22:26:21Z
+questions:
+  - id: q1
+    text: 'The build pins two tags that don''t exist yet (Decisions 2 and 4): the relay release v1.0.0-dev.1, tagged after relay-shape-oci-image''s relay PR merges, and a buildwarden kit tag at or after 88824a2 (v0.7.0-dev.8 is the next free number). Are both pushed?'
+    options:
+      - 'Both are pushed: build'
+    blocks: build
+    by: cloud/20261225T222623Z
+    asked_at: 2026-12-25T22:26:24Z
 marks:
   - step: design
     result: pass
