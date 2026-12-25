@@ -52,6 +52,14 @@ findings:
     closed_at:
       buildwarden/buildwarden-relay: c3da1543682118fb937459884787e5c04a2d3057
     closed_by: cloud/20261225T023132Z
+  - id: f3
+    class: note
+    rule: 'security: input handling'
+    where: buildwarden/buildwarden-relay:crates/relay-core/src/http.rs:500
+    text: 'Behaviour the trunk has, which this diff does not cause: while a trailer section is not whole, each read scans all of it again for its end, so a section that trickles in costs the square of its length, up to MAX_HEAD (1 MiB). Measured on the decoder alone, release build: 1 MiB in 1000-byte reads takes 0.2 s of CPU, in 100-byte reads 2 s, the same within noise before and after this branch. An upstream or the build can spend the relay''s CPU so; what is held stays bounded (3 bytes more than before, the last chunk line). A decoder that remembers how far it has scanned would end it.'
+    by: cloud/20261225T023132Z
+    found_at:
+      buildwarden/buildwarden-relay: 63c548f57bb82eda067c31a18927064010810871
 marks:
   - step: build
     result: pass
