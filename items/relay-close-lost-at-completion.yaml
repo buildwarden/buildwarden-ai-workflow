@@ -14,6 +14,15 @@ triggers:
     why: the branch changes crates/relay-core/src/proxy.rs, crates/relay-core/src/proxy/reserved.rs, crates/relay-core/src/proxy/tests.rs
     by: wf
     raised_at: 2026-12-25T01:49:44Z
+findings:
+  - id: f1
+    class: fix
+    rule: brief
+    where: buildwarden/buildwarden-relay:crates/relay-core/src/proxy.rs:594
+    text: 'A chunked response can still reach the build whole before its close is recorded. move_body holds only the piece in which Chunked::decode reports the end, and the decoder consumes the last-chunk line "0\r\n" as soon as it has it, so when the final CRLF (or the trailer section) comes in a later read, "0\r\n" is sent to the build with no close recorded. Trigger: an upstream whose "0\r\n" and "\r\n" arrive in two reads (two segments or TLS records, or a read that ends between them), and a client that ends at the last chunk: busybox wget, the wget of Alpine, does (1.36.1 exits 0 with the body while the final CRLF is still withheld; curl, GNU wget and Python wait for it). The build completes, the ledger ends, and the close is refused: the defect this item fixes. Reproduced at cb5d2c7 with the proxy tests'' harness: upstream sends "5\r\nhello\r\n0\r\n", the build reads all of it, and the ledger ended then has no close. Suggested fix: hold the last-chunk line back with the CRLF or trailers that follow it, so that no byte from the last chunk on is sent before the close, while data chunks still go as they come; and test the end split after "0\r\n", with and without trailers (today''s chunked cases send it in one piece).'
+    by: cloud/20261225T013536Z
+    found_at:
+      buildwarden/buildwarden-relay: cb5d2c79e86c74fd6d4bc098991c8a014cbda54b
 marks:
   - step: build
     result: pass
