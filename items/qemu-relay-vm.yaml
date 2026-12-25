@@ -42,10 +42,12 @@ triggers:
     why: five relay keys under [driver.qemu] and [driver], relay.log, new refusals (KVM, firmware, VM size), new host requirements, the guide
     by: cloud/20261225T175259Z
     raised_at: 2026-12-25T18:21:24Z
+    reviewed_at: 2026-12-25T18:32:56Z
   - kind: security
     why: what a build reaches narrows (host loopback, LAN and metadata refused); a host's own public address stays reachable, documented; the claim token is kept out of relay.log
     by: cloud/20261225T175259Z
     raised_at: 2026-12-25T18:21:24Z
+    reviewed_at: 2026-12-25T18:32:56Z
 questions:
   - id: q1
     text: Two questions on qemu-relay-vm's design; everything else is written (items/qemu-relay-vm.design.md). 1. What memory should the relay VM get? The linux-vm shape requires at least the entry's memory_mib (LINUXVM-11; 512 in v0.1.0-dev.3), but the kit's relaysource.Get does not return it, and this item's buildwarden entry merges after the driver, so the driver cannot use a kit change made here. vz-relay-vm will need the same. Decision 6 is written on option (a). 2. Should this item wait until a host's own public address is refused too? The Rust relay refuses loopback, private, link-local and metadata addresses, so 10.0.2.2, the LAN and 169.254.169.254 answer 502. But on a host with a public address (the Linux machine is a droplet), QEMU's user network dials from the host itself, so a build reaches the host's services listening on that address, inside the host's firewall. Neither QEMU's user network nor the claim can refuse an address that is not private. I filed this as the idea relay-reaches-host-public-address. Decision 13 and Security are written on option (a).
@@ -67,3 +69,8 @@ marks:
     by: cloud/20261225T175259Z
     when: 2026-12-25T18:21:24Z
     note: design complete; q1 folded in, size from relay-vm-footprint
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-25T18:32:56Z
+    note: 'Jeff, card, 2026-12-25: Approve'
