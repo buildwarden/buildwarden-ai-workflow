@@ -128,6 +128,15 @@ findings:
       buildwarden/buildwarden-relay: cedce47e71a9160e4e3a371e25aee5469688299f
       buildwarden/buildwarden-specs: 055761ea1701c90db3013e77ce9de9ceb7764042
     closed_by: cloud/20261225T191039Z
+  - id: f6
+    class: fix
+    rule: 'design: Decision 7 and the publish job'
+    where: buildwarden/buildwarden-relay:.github/workflows/release.yml:355
+    text: 'The publish job cannot tag the image, so no release that carries it can be published. The step that writes ../images has working-directory: release, so the file is $GITHUB_WORKSPACE/images. The pre-check of the tag (line 355) and the step that makes and reads back the tag (line 397) have no working-directory, so their ../images is the workspace''s parent, where there is no such file. Trigger: any release tag, Jeff''s v1.0.0-dev.1 first. The pre-check''s cut fails unseen (the default shell is bash -e, with no pipefail), want is empty and it says the tag is absent; the draft is made and both digests are pushed; then the tagging step gets no refs, imagetools create --tag has no source, and the job fails with the draft and two untagged images left. A re-run ends the same. If the tag were there and right, the pre-check would call it another image and tell him to tag another version. Seen by running these steps'' own scripts with bash -e in that directory layout, with skopeo and docker stubbed: exit 1 at the tagging step; with both run from release/ they pass. The dry run skips this job, so no CI shows it. Suggested fix: working-directory: release on both steps, and set -o pipefail (or shell: bash) where a pipeline''s result decides, so that a missing file stops the job; then run the job''s steps in order from the workspace with stubbed skopeo, docker and gh before handing back, for the tag absent, right and wrong.'
+    by: cloud/20261225T191039Z
+    found_at:
+      buildwarden/buildwarden-relay: ac6d5c2682e43a4ff6bb0268f8d31e6ed06db708
+      buildwarden/buildwarden-specs: 055761ea1701c90db3013e77ce9de9ceb7764042
 marks:
   - step: design
     result: pass
