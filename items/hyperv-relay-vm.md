@@ -14,6 +14,8 @@ Briefs: https://claude.ai/artifact/9SWkcDfNHh3KNS8Zg4RDtx.
 
 ## For the designer
 
+- The relay VM's size comes from `relay_memory_mb` and `relay_cpus` (relay-vm-footprint, Jeff
+  2026-12-25), 2 CPUs by default; this driver lists and honours both keys.
 - It is after relay-ecdsa-ca-windows-curl, which gives the relay's authority an RSA key
   (Jeff, 2026-12-25). The `--write-out` build here is that item's check on Windows.
 - The build also needs a relay release that carries the disk, which Jeff tags once both

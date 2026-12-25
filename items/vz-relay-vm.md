@@ -15,6 +15,8 @@ Jeff, 2026-12-23: the relay-in-a-VM experiment for vz is worth a high-priority i
 
 ## For the designer
 
+- The relay VM's size comes from `relay_memory_mb` and `relay_cpus` (relay-vm-footprint, Jeff
+  2026-12-25), 4 CPUs by default; this driver lists and honours both keys.
 - Spike, MiB/s for HTTPS x 8: host mode 858, the VM with 1 CPU 257, with 4 CPUs 718. One connection: 242, 266, 294. Small requests a second: 7602, 5425, 4563. All with 256 KiB / 1 MiB socket buffers. The defaults (2048 / 4096) cost the 1-CPU VM about 10 %.
 - The Rust relay stalled in host mode on default buffers. The Go relay, which the driver runs today, was not tried.
 - The driver has an unused Linux VM constructor (idea vz-unused-linux-vm): use it or remove it here. It has a shared directory, which the relay VM must not have.

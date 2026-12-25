@@ -5,6 +5,7 @@ priority: 4
 after:
   - relay-release-hyperv-disk
   - relay-ecdsa-ca-windows-curl
+  - relay-vm-footprint
 brief:
   problem: The hyperv driver still builds its own relay disk from the Go relay, in WSL, and a one-line build takes 103 seconds against 45 with the released image's disk. Its build VM also reads the host's local time as UTC, so its clock is wrong by the host's offset.
   use_cases:

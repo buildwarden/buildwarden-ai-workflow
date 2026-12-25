@@ -7,6 +7,7 @@ after:
   - relay-refuses-self-dial
   - relay-shape-linux-vm
   - kit-relay-release
+  - relay-vm-footprint
 brief:
   problem: The vz driver's relay is a process on the Mac that reads the build VM's Ethernet frames and runs its own TCP/IP stack, a network path no other driver needs. The Rust relay's host mode also stalled on its first large transfer in the spike, twice of two, with the socket buffers this driver leaves at their defaults.
   use_cases:
