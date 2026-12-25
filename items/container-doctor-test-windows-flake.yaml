@@ -29,3 +29,7 @@ marks:
     by: cloud/20261225T200437Z
     when: 2026-12-25T20:23:40Z
     note: 'driver-container PR 7, buildwarden PR 209; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261225T202420Z
+    until: 2026-12-25T22:24:32Z
