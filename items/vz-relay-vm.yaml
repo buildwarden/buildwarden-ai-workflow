@@ -36,6 +36,15 @@ work:
       - buildwarden/buildwarden-driver-vz
 hosts:
   - macos-vz
+triggers:
+  - kind: surface
+    why: adds relay_* keys to vz, relay.log, new errors; removes darwin relay binary and process; guide and buildwarden pages change
+    by: cloud/20261225T185618Z
+    raised_at: 2026-12-25T20:46:50Z
+  - kind: security
+    why: build-link boundary moves from a host relay process to a relay VM on VZ shared NAT; claim over that NAT; builds lose global IPv6, loopback/link-local resolvers dropped
+    by: cloud/20261225T185618Z
+    raised_at: 2026-12-25T20:46:50Z
 questions:
   - id: q1
     text: 'Three questions on vz-relay-vm''s design; everything else is written (items/vz-relay-vm.design.md). 1. What memory should the relay VM get? It is the same question as qemu-relay-vm''s q1.1: the linux-vm shape requires at least the entry''s memory_mib (LINUXVM-11; 512 in v0.1.0-dev.3), relaysource.Get does not return it, and this item''s buildwarden entry merges after the driver. One answer can serve both items. Decision 5 and Defaults are written on option (a). 2. Should the relay VM''s 4 CPUs have an override? The brief says ''4 CPUs by default''; I read that as the driver''s fixed count, with no new key. Decision 5 and Defaults are written on option (a). 3. How should macos-vz''s round run? A claim over VZ''s NAT from a launchd agent got ''no route to host'' in minimal-vm-vz''s probe, most likely Local Network privacy, and whether the scheduled runs can be given that permission (and keep it after a rebuild) is untried. The design ends that refusal in a fixable error (Decisions 8) and its case 7 accepts either outcome. Tests is written on option (a).'
@@ -52,12 +61,9 @@ questions:
     answer: '1 and 2, in words, 2026-12-25: "For the relay vm''s memory and vcpu footprint, let''s have it be configurable with sane defaults and minimum floors", and "the default on cpus maybe should be 4 or half the detected CPUs rounded up, whichever is lower": relay-vm-footprint, which holds 1a''s kit change; this item honours its two keys and default. 3, on a card in the project chat, 2026-12-25: "Try the permission first" (3b): Jeff allows it once in the Mac''s privacy settings, if macOS offers it for the background job; if not, the round is attended.'
     answered_at: 2026-12-25T16:34:06Z
     applied: design
-leases:
+marks:
   - step: design
-    by: cloud/20261225T025607Z
-    until: 2026-12-25T05:19:41Z
-    released: 2026-12-25T03:27:21Z
-    why: waiting on q1
-  - step: design
+    result: pass
     by: cloud/20261225T185618Z
-    until: 2026-12-25T22:44:18Z
+    when: 2026-12-25T20:46:50Z
+    note: 'q1 applied: VM size from the kit''s CheckVMSize (relay_memory_mb, relay_cpus); Local Network permission tried at the Mac before the macos-vz round'
