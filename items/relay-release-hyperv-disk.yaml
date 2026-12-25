@@ -138,3 +138,6 @@ leases:
   - step: review
     by: cloud/20261225T180454Z
     until: 2026-12-25T20:53:07Z
+  - step: publish
+    by: cloud/20261225T185618Z
+    until: 2026-12-25T20:56:42Z
