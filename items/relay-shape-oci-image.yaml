@@ -76,6 +76,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: e525282f8b55f6ebf8d989aa0e242801c150fac2
       buildwarden/buildwarden-specs: 2434190046a17b35795436837a6ac4985e8f03da
+  - id: f3
+    class: note
+    rule: UX-01 (docs in the same change)
+    where: buildwarden/buildwarden-relay:image/Dockerfile:3
+    text: The Dockerfile's header still says the image 'is tagged locally and never pushed'. This change makes the release push it to ghcr.io/buildwarden/relay, so the comment is now false. The file is not in the diff.
+    by: cloud/20261225T185618Z
+    found_at:
+      buildwarden/buildwarden-relay: e525282f8b55f6ebf8d989aa0e242801c150fac2
+      buildwarden/buildwarden-specs: 2434190046a17b35795436837a6ac4985e8f03da
 marks:
   - step: design
     result: pass
