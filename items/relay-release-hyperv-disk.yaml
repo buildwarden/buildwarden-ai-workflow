@@ -43,6 +43,16 @@ triggers:
     by: cloud/20261225T065617Z
     raised_at: 2026-12-25T07:04:42Z
     reviewed_at: 2026-12-25T15:21:22Z
+findings:
+  - id: f1
+    class: fix
+    rule: What goes to Jeff
+    where: buildwarden/buildwarden-relay:xtask/src/appliance/source.rs:302
+    text: 'The refusal of a stub built since the release leaves no way to build the disk. Trigger: Alpine rebuilds systemd-efistub in v3.25 (262.2-r1, or a security fix 262.3-r0) before its next point release. Alpine keeps only the newest build, so the pinned apk is a 404; ''appliance build -platform hyperv'' stops and says to run ''cargo xtask appliance update'' (hyperv.rs:182, and CONTRIBUTING.md), and update now refuses, because the recipe at the pinned release''s tag builds r0. Until Alpine''s next point release every release run fails (its amd64 leg always builds the disk), and so do the CI jobs that build the variant on x86_64. When the rebuild comes after a point release instead, the update to that release is refused whole, a kernel CVE fix in it included. Before this diff update took the new stub (minimal-vm-hyperv''s design, ''Update''), and this design''s decision 11 says that update moves efistub_source with efistub. The note says only that the update waits. Suggested fix: name the recipe at the commit the package itself gives (.PKGINFO ''commit'', APKINDEX ''c:''; 262.2-r0 gives 50f7468187e7dd81d9359fedbac8143e5a7ceb5f, whose APKBUILD is the same as v3.25.0''s), so that the offer links the source of exactly that stub and update never needs to refuse a rebuild. The offer''s link and the ''keep the source'' commands then follow that commit. That departs from decision 10''s ''at the release''s tag'', so if it is not taken as the builder''s, or the dead end is to stay, ask Jeff.'
+    by: cloud/20261225T152049Z
+    found_at:
+      buildwarden/buildwarden-relay: ee8a94391ddda2c5f3f4d136306a4f35c762ca35
+      buildwarden/buildwarden-specs: fecebc8bf264a1a49d5e5905a51e3d6ef59e51fc
 marks:
   - step: design
     result: pass
