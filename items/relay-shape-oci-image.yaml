@@ -25,6 +25,19 @@ work:
     branch: feat/relay-shape-oci-image
     after:
       - buildwarden/buildwarden-specs
+triggers:
+  - kind: seam
+    why: it adds the seam-8 shape oci-image/v1 (relay-shape-oci-image, prefix OCIIMAGE) and extends the harness's release attachment
+    by: cloud/20261225T171305Z
+    raised_at: 2026-12-25T17:51:10Z
+  - kind: security
+    why: 'the release''s publish job gains packages: write and pushes to ghcr.io/buildwarden/relay, where the Go relay''s tags and latest live'
+    by: cloud/20261225T171305Z
+    raised_at: 2026-12-25T17:51:10Z
+  - kind: surface
+    why: new release files, manifest entry and image tag; a new -image option on release manifest; check-tag refuses versions below v1.0.0
+    by: cloud/20261225T171305Z
+    raised_at: 2026-12-25T17:51:10Z
 questions:
   - id: q1
     text: 'Two parts. (1) How does the release test the image as a launcher will run it, before anything is pushed? A shape''s suite runs on the assembled release in the verify job, as relay-shape-linux-vm''s does, and pulls nothing until the release is published. The entry''s image reference names ghcr.io by digest (Design, Decision 3), and the note keeps the package''s write to the publish job, so in verify that reference does not resolve yet. The build job''s oci target already runs every relay suite on the image it built, but that is the repository''s target, not the shape''s suite on what the release publishes. The kit also refuses relay_verify for an image shape today, since an image is no file with a digest. Which shapes the entry, the suite and the workflow, so the rest of the design waits on it. (2) Which form do the Rust relay''s image tags take in ghcr.io/buildwarden/relay, beside the Go relay''s v0.1.0 to v0.6.0 and v0.7.0-dev.1 to dev.7 (Decision 7)? Recommended rust-v<version> (rust-v0.1.0-dev.3): plain beside the Go relay''s tags, at the cost of naming a language that outlives the Go relay. The other, <version> without its v (0.1.0-dev.3): no collision, but relay:0.1.0 and relay:v0.1.0 would be two different relays. Answer as, for example, ''1a, 2 rust-v''.'
@@ -39,17 +52,9 @@ questions:
     answer: '1a: test it as a file first. 2: no ''rust'' in the name; the image is ghcr.io/buildwarden/relay:v1.0.0-dev.1, so the relay''s next pre-release is versioned v1.0.0-dev.1 and image tags are the release''s own tag. 1.0 is the intent once the componentization program finishes and the components settle'
     answered_at: 2026-12-25T17:11:51Z
     applied: design
-leases:
+marks:
   - step: design
-    by: cloud/20261225T025607Z
-    until: 2026-12-25T05:08:10Z
-    released: 2026-12-25T03:13:54Z
-    why: waiting on q1
-  - step: design
-    by: cloud/20261225T152049Z
-    until: 2026-12-25T19:12:50Z
-    released: 2026-12-25T17:13:02Z
-    why: run ended
-  - step: design
+    result: pass
     by: cloud/20261225T171305Z
-    until: 2026-12-25T19:13:38Z
+    when: 2026-12-25T17:51:10Z
+    note: oci-image/v1; relay:v1.0.0-dev.1; archive tested in verify, then pushed
