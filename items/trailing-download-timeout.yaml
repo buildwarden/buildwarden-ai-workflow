@@ -21,12 +21,17 @@ work:
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
     branch: feat/trailing-download-timeout
+    pr: 28
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/trailing-download-timeout
+    pr: 30
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/trailing-download-timeout
+    pr: 206
+hosts:
+  - macos-any
 triggers:
   - kind: seam
     why: relay-claim CLAIM-57 new; relay-guest-api GUEST-61 new and GUEST-20/-21/-39/-55 changed; collector-inputs COLLIN-30 changed
@@ -54,7 +59,12 @@ marks:
     by: jeff
     when: 2026-12-25T15:15:08Z
     note: 'Jeff, card, 2026-12-25: Approve'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: f15996d190df8ae8794ddc76cffc332ecc0552f9
+      buildwarden/buildwarden-relay: 844652548901fa19d605a40c2039fa67b6f25b3f
+      buildwarden/buildwarden-specs: 34b3d829f48d9fa24c1e82bbf1edabfcf0fd4c63
     by: cloud/20261225T151506Z
-    until: 2026-12-25T17:15:12Z
+    when: 2026-12-25T16:32:03Z
+    note: 'three draft PRs; relay pins the unmerged specs head through INTERIM; buildwarden''s suite pins stay, the Go relay fails them; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
