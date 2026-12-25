@@ -66,6 +66,16 @@ questions:
     answer: '1 and 2, in words, 2026-12-25: "For the relay vm''s memory and vcpu footprint, let''s have it be configurable with sane defaults and minimum floors", and "the default on cpus maybe should be 4 or half the detected CPUs rounded up, whichever is lower": relay-vm-footprint, which holds 1a''s kit change; this item honours its two keys and default. 3, on a card in the project chat, 2026-12-25: "Try the permission first" (3b): Jeff allows it once in the Mac''s privacy settings, if macOS offers it for the background job; if not, the round is attended.'
     answered_at: 2026-12-25T16:34:06Z
     applied: design
+findings:
+  - id: f1
+    class: fix
+    rule: completeness
+    where: buildwarden/buildwarden-driver-vz:go.mod:14
+    text: 'The change breaks the image tooling''s build. go.mod loses gvisor.dev/gvisor (it was there only through the cmd/relay tool directive), but tools/vz-image-prep/netfwd.go, which README.md and AGENTS.md list as this repository''s image tooling and personalize.go needs as .dev/vz-netfwd, imports it. The file has the build tag ignore, so go mod tidy, make lint and make test do not see it. Trigger: ''GOOS=darwin GOARCH=arm64 CGO_ENABLED=0 go build -o /dev/null tools/vz-image-prep/netfwd.go'' at cb82224 fails with ''go: updates to go.mod needed''; at the trunk (f7ade69) it builds. personalize.go and uv-build-test.go still build. Suggested fix: keep gvisor required in a way go mod tidy keeps, for example by giving netfwd.go a build tag of its own in place of ignore (tidy honours every tag but ignore), or a go.mod of its own for the tool, and say in a comment why. If the tool is to go instead, that is a question to Jeff: the design does not name it.'
+    by: cloud/20261225T222740Z
+    found_at:
+      buildwarden/buildwarden: 18c03299d38245a5ca8661be135f5f6aff7d6a13
+      buildwarden/buildwarden-driver-vz: cb82224b582ab350e00f67d02a94048e9c34786e
 marks:
   - step: design
     result: pass
