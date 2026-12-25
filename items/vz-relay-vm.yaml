@@ -148,3 +148,7 @@ marks:
     by: cloud/20261225T222740Z
     when: 2026-12-25T22:32:41Z
     note: 'f1: image tooling''s netfwd.go no longer builds; f4 to f6 from the Mac''s early check at the same head'
+leases:
+  - step: build
+    by: cloud/20261225T223243Z
+    until: 2026-12-26T00:32:52Z
