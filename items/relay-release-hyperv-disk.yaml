@@ -142,6 +142,14 @@ marks:
     by: cloud/20261225T180454Z
     when: 2026-12-25T19:02:08Z
     note: 'delta pass, no findings: trunk merge and one go.mod line'
+  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 14e7a1a676f882006df4edd48c74ba1cf3a0e661
+      buildwarden/buildwarden-specs: 44dc53ef13fed7d22b060b4139da9040cb59eb10
+    by: cloud/20261225T185618Z
+    when: 2026-12-25T19:35:52Z
+    note: '14e7a1a pins relay-shape-hyperv-vm/v0.1.0-dev.1 with conformance/v0.3.0-dev.8 and empties INTERIM (merge order step 3); gate passes; CI green but verify still running; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
 leases:
   - step: publish
     by: cloud/20261225T185618Z
@@ -154,6 +162,3 @@ leases:
   - step: publish
     by: cloud/20261225T191039Z
     until: 2026-12-25T21:11:04Z
-  - step: build
-    by: cloud/20261225T185618Z
-    until: 2026-12-25T21:31:49Z
