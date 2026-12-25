@@ -109,6 +109,11 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: e525282f8b55f6ebf8d989aa0e242801c150fac2
       buildwarden/buildwarden-specs: 2434190046a17b35795436837a6ac4985e8f03da
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden-relay: cedce47e71a9160e4e3a371e25aee5469688299f
+      buildwarden/buildwarden-specs: 055761ea1701c90db3013e77ce9de9ceb7764042
+    closed_by: cloud/20261225T191039Z
   - id: f5
     class: fix
     rule: 'consolidation: dead code'
