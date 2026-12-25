@@ -8,7 +8,17 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/relay-close-lost-at-completion
-leases:
+    pr: 27
+triggers:
+  - kind: security
+    why: the branch changes crates/relay-core/src/proxy.rs, crates/relay-core/src/proxy/reserved.rs, crates/relay-core/src/proxy/tests.rs
+    by: wf
+    raised_at: 2026-12-25T01:49:44Z
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: cb5d2c79e86c74fd6d4bc098991c8a014cbda54b
     by: cloud/20261225T013536Z
-    until: 2026-12-25T03:35:43Z
+    when: 2026-12-25T01:49:44Z
+    note: 'five tests, four seen failing without the fix; the four native suites passed; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
