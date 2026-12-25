@@ -15,6 +15,20 @@ reuse it".
   v0.1.0 to v0.6.0 are taken, and that he gives the relay repository write access to the
   package.
 
+## Decided without Jeff
+
+- The shape is `oci-image/v1`, in `relay-shape-oci-image/v1.md`, with the prefix `OCIIMAGE`:
+  FORM-15 sets the directory name, and the ledger already names the environment type so.
+- One entry per architecture, whose `image` names that platform's image by digest, not an
+  index or a tag: the manifest then names fixed content, and a launcher picks the entry as
+  it picks a binary, for its own architecture only.
+- The image is the release's binary alone, as `image/Dockerfile` makes it: `/relay` byte for
+  byte, entry point `/relay`, user 65532. The entry has no `memory_mib`: the binary's applies.
+- The launcher sets `net.ipv4.ip_unprivileged_port_start` at most 53, gives a read-only root
+  and no volume, starts the container with no restart, and claims with `upstream_dns` and
+  no `build_link`. It chooses the claim address and the interface's name.
+- A release pushes one fixed tag of its version and no moving tag.
+
 ## For the designer
 
 - buildwarden-relay's `image/Dockerfile` already makes the image, and its conformance has
