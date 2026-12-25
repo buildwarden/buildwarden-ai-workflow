@@ -94,10 +94,14 @@ marks:
     by: cloud/20261225T023132Z
     when: 2026-12-25T02:55:43Z
     note: 'delta from cb5d2c7: f1 and f2 fixed; note f3'
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 63c548f57bb82eda067c31a18927064010810871
+    by: machine:windows-desktop/windows-desktop.20261225T031002Z
+    when: 2026-12-25T03:10:32Z
+    note: merged as buildwarden/buildwarden-relay c78af9214e19d116dbe3c8929bf4ba92d9502260
 leases:
   - step: publish
     by: cloud/20261225T025607Z
     until: 2026-12-25T05:07:34Z
-  - step: merge
-    by: machine:windows-desktop/windows-desktop.20261225T031002Z
-    until: 2026-12-25T05:10:24Z
