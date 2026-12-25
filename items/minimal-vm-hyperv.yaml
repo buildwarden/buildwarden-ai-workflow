@@ -144,6 +144,10 @@ findings:
     by: cloud/20261225T004619Z
     found_at:
       buildwarden/buildwarden-relay: a597e4e0d6f89deba94435aaca5a676e376a454e
+    closed: accepted
+    closed_at:
+      buildwarden/buildwarden-relay: a597e4e0d6f89deba94435aaca5a676e376a454e
+    closed_by: jeff
 marks:
   - step: design
     result: pass
