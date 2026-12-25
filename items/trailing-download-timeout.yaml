@@ -91,6 +91,16 @@ findings:
       buildwarden/buildwarden: f15996d190df8ae8794ddc76cffc332ecc0552f9
       buildwarden/buildwarden-relay: 7b97a00dea9513bf53b5a8b71f49aa0410a16924
       buildwarden/buildwarden-specs: 34b3d829f48d9fa24c1e82bbf1edabfcf0fd4c63
+  - id: f5
+    class: note
+    rule: relay-claim CLAIM-57
+    where: buildwarden/buildwarden-relay:crates/relay-core/src/claim.rs:762
+    text: The relay refuses -0, and its unit test holds that, while the harness's claim model takes it as 0 (strconv.ParseInt) and the JSON schema admits it. No claimant sends it. Either reading is fine, but the two should agree.
+    by: cloud/20261225T164821Z
+    found_at:
+      buildwarden/buildwarden: f15996d190df8ae8794ddc76cffc332ecc0552f9
+      buildwarden/buildwarden-relay: 7b97a00dea9513bf53b5a8b71f49aa0410a16924
+      buildwarden/buildwarden-specs: 34b3d829f48d9fa24c1e82bbf1edabfcf0fd4c63
 marks:
   - step: design
     result: pass
