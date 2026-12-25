@@ -30,12 +30,29 @@ reuse it".
 - One entry per architecture, whose `image` names that platform's image by digest, not an
   index or a tag: the manifest then names fixed content, and a launcher picks the entry as
   it picks a binary, for its own architecture only.
+- In the shape the archive file is required and `image` optional, so that an operator needs no
+  registry; this project's releases carry both. A launcher uses one, never the other in its
+  place, and the archive when a check is configured, since a check reaches only files.
 - The image is the release's binary alone, as `image/Dockerfile` makes it: `/relay` byte for
   byte, entry point `/relay`, user 65532. The entry has no `memory_mib`: the binary's applies.
 - The launcher sets `net.ipv4.ip_unprivileged_port_start` at most 53, gives a read-only root
   and no volume, starts the container with no restart, and claims with `upstream_dns` and
   no `build_link`. It chooses the claim address and the interface's name.
-- A release pushes one fixed tag of its version and no moving tag.
+- The release's tag names an index of the two architectures' images, so one reference works on
+  both; a release pushes no moving tag, and refuses a tag that already names another image.
+- `release check-tag` refuses versions below 1.0.0: the package's v0 tags are the Go relay's.
+- `release manifest` names a registry only when told, by a new `-image <repository>`: an
+  operator's manifest must not name this project's package.
+- The archive is saved from the image the `oci` target's suites ran, not built again.
+- The release is made visible last, after its images and its tag are in the package.
+
+## Merge order
+
+1. relay-simplify and relay-release-hyperv-disk, which change the same files; then this item's
+   buildwarden-specs PR.
+2. Jeff's tags: `conformance/v0.3.0-dev.N`, then `relay-shape-oci-image/v0.1.0-dev.1`.
+3. The buildwarden-relay PR, with its pins at those tags.
+4. Jeff gives buildwarden-relay the role Write on the package, then tags `v1.0.0-dev.1`.
 
 ## For the designer
 
