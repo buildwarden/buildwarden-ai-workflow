@@ -1,8 +1,9 @@
 # The relay loses its unikernel and host mode, and is one crate: design
 
 Two repositories, one PR each on `program/componentization`:
-`buildwarden-specs` first, then `buildwarden-relay`. The item waits for `relay-shape-linux-vm`, which changes
-`relay-release-forms` and the release workflow.
+`buildwarden-specs` first, then `buildwarden-relay`. It starts from what
+`relay-shape-linux-vm` left: a release carries the shape `linux-vm/v1`, and
+its check boots that image in the harness's sandbox.
 
 It replaces `relay-unikernel-removal`, whose design is folded in here, and the
 idea `relay-host-mode-removal`.
@@ -59,7 +60,14 @@ idea `relay-host-mode-removal`.
     refusals, which omit `build-if` where they omitted `fd`. Why: the interface
     is read at the claim (CLAIM-54), and these cases are never claimed, so it
     needs no frame socket, privilege or sandbox. The harness's sandboxed start
-    of a release goes.
+    of a release's binary goes, and with it `hostLink`; the sandbox stays for
+    what `relay-shape-linux-vm` added, the boot of a release's image
+    (`StartVM`, `RunVM`, `Declared.Boots`), which is unchanged.
+14. **The release attachment's names say what they start:** `StartHost`,
+    `RunHost` and `Declared.HostBinary` become `StartBinary`, `RunBinary` and
+    `Declared.Binary`, the case `host-start` becomes `start`, and
+    `attach.Omissions` is `mode`, `claim-addr`, `build-if`, `token`. Why: they
+    no longer start host mode, and a name that says it would mislead.
 12. **`relay-claim`, `relay-guest-api` and the harness's host-mode support
     stay.** Why: the Go relay serves vz in host mode until `vz-relay-vm`
     merges, and buildwarden runs their host-mode cases against it. The Go
@@ -70,8 +78,11 @@ idea `relay-host-mode-removal`.
 
 **buildwarden-specs** merges first: `relay-release-forms` (text, schema, cases,
 `not-machine-checked.txt`, changelog), the harness's release launcher
-(`conformance/launch/release.go`, `attach.Release`) and the fixture relay. Then
-its development tags, which are Jeff's, and the relay's pins name them.
+(`conformance/launch/release.go`, `attach.Release`, `target.Declared`) and the
+fixture relay. The launch cases apply where the manifest names a binary of
+the harness's platform with the mode `container`. `relay-shape-linux-vm` and
+its cases do not change. Then its development tags, which are Jeff's, and the
+relay's two release suites' pins name them; its other suites' pins may stay.
 
 **buildwarden-relay** in one PR, in commits that each pass the gate: the
 unikernel; host mode; the merge into `crates/relay`, as renames so that history
@@ -80,6 +91,9 @@ follows; the lint table and the scans; the pins. Beyond the code named above:
 - targets `relay-host.toml` and `relay-unikernel-*.toml`; parity's `go-host`
   and `rust-host` pair; bench's host-mode and unikernel rows;
 - the release manifest's `modes` become `["container", "vm"]`;
+- `release check`, its text in `CONTRIBUTING.md` and the release workflow's
+  `verify` job: the binary's start needs neither root nor user namespaces,
+  and the job still runs the check as root, which the image's boots need;
 - `AGENTS.md`, `README.md`, `SECURITY.md`, `CONTRIBUTING.md`,
   `docs/running.md`, `docs/invariants.md`, `conformance/`, `bench/` and
   `parity/`'s READMEs say what is left.
@@ -91,7 +105,8 @@ tooling alone). It showed four unused items, which go: `Hasher::is_empty`,
 
 The program document's M3 row, Decisions 11 and 12, a3 and the wave 3 gate name
 host mode and the unikernel. That text is `buildwarden-ai-workflow`'s and
-Jeff's: a one-file change of its own, after this item merges.
+Jeff's: a one-file change of its own after this item merges, the idea
+`program-doc-relay-simplify`.
 
 ## What a user sees
 
@@ -108,6 +123,10 @@ Vm and container mode, the image and the VM image: nothing changes.
   published v0.1.0-dev.2 keeps `host`.
 - Contributors: `cargo xtask unikernel build` and `check-pins --online` are
   gone; `relay-core` and `relay-native` are `relay`.
+- The relay-release-forms suite: its case `host-start` is `start`; its launch
+  cases are reported not applicable when the manifest names no binary of the
+  harness's platform with the mode `container`; its failures say "in
+  container mode" where they said "in host mode".
 
 buildwarden's `live_claim_test.go` starts the published v0.1.0-dev.2 in host
 mode. It keeps passing until its pin moves to a release without the mode; the
@@ -126,6 +145,16 @@ no `unsafe` anywhere, one `forbid` table, no exception for an old crate. The one
 rule restated is the socket rule (Decision 4). Dropped with nothing left to
 hold: `incompatible_msrv` and the relay's feature-gate scan.
 
+One posture moves (Decision 11): the release check's serving start of a
+release's binary leaves the sandbox and runs, as its refusal starts already
+do, as a process of the checker's host with the check's privileges, which
+are root in the `verify` job and wherever the image's boots are run. It
+listens on loopback only and is never claimed. What holds it: in the
+workflow the binary is the one its own `build` job made, and an operator
+runs `release check` only on a release they would run; `CONTRIBUTING.md`
+says that the check runs the release's binary on this host. The image's
+boot stays in the sandbox.
+
 ## Tests
 
 - `cargo xtask gate` passes with only the pinned stable toolchain installed, and
@@ -138,7 +167,11 @@ hold: `incompatible_msrv` and the relay's feature-gate scan.
 - The vm, container and OCI targets and both architectures' VM images pass the
   pinned suites in CI, with one `qualify` run linked in the PR; `parity`'s vm
   pair passes.
-- `release check` passes on a dry-run release, and on the fixture releases a
-  binary that serves without `--build-if` fails it.
+- `release check` passes on a dry-run release, both suites, on each
+  architecture's runner: the relay-shape-linux-vm cases boot the image as
+  before. On the fixture releases a binary that serves without `--build-if`
+  fails it.
+- The harness's `release_test.go`: the container-mode start serves on
+  loopback, sandboxed and not; a VM still boots only when sandboxed.
 - `git grep -iE 'hermit|unikernel|host[- ]mode|smoltcp|relay-core|relay-native'`
   outside `spike/` finds nothing.

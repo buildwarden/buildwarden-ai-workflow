@@ -28,6 +28,12 @@ replaces `relay-unikernel-removal` and the idea `relay-host-mode-removal`.
 - The release check starts the binary in container mode on `lo` (Decision 11).
 - `spike/` stays unchanged, the M0 record (Decision 13); CI's weekly schedule
   stays, and only its `pins-online` job goes.
+- Checked against `relay-shape-linux-vm` as merged: the sandbox stays in the
+  release attachment for the image's boots, and only the binary's start
+  leaves it, so that start runs with the check's privileges, root in the
+  `verify` job (Decision 11, Security).
+- The release attachment's host-named methods, field and case are renamed
+  for what they start (Decision 14).
 
 ## For the designer
 
