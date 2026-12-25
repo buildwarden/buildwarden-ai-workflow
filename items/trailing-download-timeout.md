@@ -44,8 +44,26 @@ let them finish and record them.
 - No `cmd/collector` flag and no driver-contract change: the field is the orchestrator's, and the
   brief names warden.toml only.
 
+- buildwarden's pins do not move. The design moves them to the merged specifications, but its suites run
+  against the Go relay, which that design leaves unchanged: tried from the branch, relay-claim fails 9 cases
+  and relay-guest-api 13 in vm mode, some of them earlier changes'. `seams.md` already says so for
+  `upstream_allow`, and now for this field too. tier 1's two GLOBAL-08 findings (this pin, and the driver
+  contract, which does not change) carry a `Tier1-Allow` trailer with the reason, as `upstream_allow`'s did.
+- An exchange is waited for until the build has been sent the last of its response, not only until its
+  close is recorded: `/exit`'s answer lets the build environment stop.
+- During the wait a new recordable request is answered `503` by GUEST-61 itself, so that every relay's
+  build can tell a refusal; the harness's own relay answered `409`.
+- The harness's own relay cuts off an artifact in progress without the field, where it waited for it.
+- `warden doctor`'s help and the guide's "Building a repository you do not control" name the setting, since
+  a repository's file can set -1.
+
 ## Merge order
 
 1. buildwarden/buildwarden-specs
 2. buildwarden/buildwarden-relay
 3. buildwarden/buildwarden
+
+buildwarden-relay's pins name buildwarden-specs' unmerged head (`INTERIM`, `34b3d82`), with the harness as
+`conformance/v0.3.0-dev.8`. After buildwarden-specs merges and its tags are made (`conformance`,
+`relay-claim`, `relay-guest-api`, `collector-inputs`, `collector-outputs`, `bootstrap-config`, each its next
+`-dev`), one commit in buildwarden-relay moves the pins to them and empties `INTERIM`, before buildwarden-relay merges.
