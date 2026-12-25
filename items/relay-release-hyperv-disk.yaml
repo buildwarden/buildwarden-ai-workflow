@@ -118,7 +118,11 @@ marks:
     by: cloud/20261225T171305Z
     when: 2026-12-25T17:53:14Z
     note: 'f1, f2 fixed; q1 applied; trunk merged in; CI and release dry run pass; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 63d354b5d0fd4a27cbfdc9a5f8a977d6b9b2c77b
+      buildwarden/buildwarden-specs: ca7ae0fbe0ebad3fc9ccd02dfbb4f33dd796423a
     by: cloud/20261225T171305Z
-    until: 2026-12-25T19:53:45Z
+    when: 2026-12-25T17:55:34Z
+    note: delta pass, no findings; f1 and f2 fixed, q1 carried
