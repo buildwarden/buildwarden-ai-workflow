@@ -46,6 +46,19 @@ reuse it".
 - The archive is saved from the image the `oci` target's suites ran, not built again.
 - The release is made visible last, after its images and its tag are in the package.
 
+- The harness hands docker the archive's layout alone, its one manifest annotated with a name
+  of the harness's own in docker's full form (`docker.io/library/...`): docker 29's containerd
+  store keeps a short name as it is, under which `docker run` then finds nothing.
+- The build job saves with `docker save --platform linux/<arch>`: with docker's containerd image
+  store a plain `docker save` writes an index holding the image and a provenance attestation,
+  which is not one image manifest (OCIIMAGE-3). `release manifest` refuses such a file and says so.
+- `release manifest` reads the archive with a small tar and JSON reader of xtask's own
+  (`xtask/src/oci.rs`), adding no dependency; it reads only the manifest's digest and platform,
+  and leaves every blob's digest and the image's content to the shape's suite.
+- The publish job logs in to ghcr.io before it reads the tag, not after creating the draft, so
+  that a private package's tag is read with the same credential that pushes.
+- The relay's CI pins the new suite at buildwarden-specs#31's head (`INTERIM`) until Jeff's tags.
+
 ## Merge order
 
 1. relay-simplify and relay-release-hyperv-disk, which change the same files; then this item's
