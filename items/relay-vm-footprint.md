@@ -20,9 +20,12 @@ For his design review; each is easily changed.
 
 - The release's `memory_mib` is both the default and the floor.
 - The CPU floor is 1.
+- The host's "detected CPUs" are the logical processors its system reports to the driver's process
+  (Go's `runtime.NumCPU`): on Linux those its affinity mask allows, on macOS `hw.ncpu`, on Windows
+  those of its affinity mask. Where they cannot be counted the count is 1, so the default is 1.
 - The names `relay_memory_mb` and `relay_cpus`, after `[vm] memory_mb` and `cpus`.
 - 0 and negative values are below the floor and refused; unset is the key's absence (the brief).
-- A size the host or the hypervisor cannot give is refused, a driver's default included, never
+- A size the host or the hypervisor cannot give is refused, a default included, never
   lowered. The kit's check takes the limits from the driver; each adopting item sets its own.
 - A release that states no memory for the entry that runs gives no default: `relay_memory_mb` must
   be set. Both VM shapes require the figure, `hyperv-vm/v1` included.
@@ -43,5 +46,9 @@ For his design review; each is easily changed.
   connections 184, 360, 377; small requests a second 3685, 3591, 3194
   (evidence/relay-throughput-tuning/notes-2026-12-23.md). vz, 8 connections at 1 and 4: 257, 718; 2
   was not measured (vz-relay-vm.md).
+- The CPU default is the kit's: a driver passes none. On a host with 1 or 2 CPUs it is 1, where
+  qemu, hyperv and firecracker give 2 today; qemu-relay-vm's Linux machine has 2, so its native
+  cases run the relay with 1 unless they set the key. By the qemu figures above, 1 CPU has about
+  half the HTTPS throughput of 2.
 - A driver lists the keys only once it honours them, with a kit pin that has this change; an older
   warden refuses its `describe`.
