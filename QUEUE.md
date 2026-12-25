@@ -9,14 +9,12 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| hyperv-relay-vm | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
-| qemu-relay-vm | 4 | needs-host | validate/linux-kvm (host:linux-kvm, leased to host:linux-kvm/linux-amd64-tester1.attended-20261225T200010Z) |
+| hyperv-relay-vm | 4 | needs-jeff | build (cloud, waits for q1) |
+| qemu-relay-vm | 4 | needs-jeff |  |
 | relay-shape-oci-image | 4 | working | build (cloud, leased to cloud/20261225T191039Z) |
-| trailing-download-timeout | 4 | working | build (cloud, leased to cloud/20261225T204644Z) |
-| vz-relay-vm | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
+| vz-relay-vm | 4 | needs-jeff |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| container-doctor-test-windows-flake | 5 | needs-jeff | design-review (jeff) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
 | runtime-former-values-removal | 8 | held |  |
@@ -95,13 +93,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | qemu-agents-doc-slips | 110 | idea |  |
 | cloud-golangci-lint-version | 111 | idea |  |
 
-69 items have merged (`items/done/`).
+71 items have merged (`items/done/`).
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
-- hyperv-relay-vm: design-review: the final design review, for surface (five new relay_* keys, relay.log, doctor Relay row, new refusals; removes make relay/relay-disk targets; guide changes), security (narrows what a build reaches; enables Time Synchronization host channel; changes how the relay disk is fetched and verified), departure (Decision 14: a host's own public address stays reachable via relay and WinNAT, documented not refused, short of the brief's no-host-services use case)
-- vz-relay-vm: design-review: the final design review, for surface (adds relay_* keys to vz, relay.log, new errors; removes darwin relay binary and process; guide and buildwarden pages change), security (build-link boundary moves from a host relay process to a relay VM on VZ shared NAT; claim over that NAT; builds lose global IPv6, loopback/link-local resolvers dropped)
-- container-doctor-test-windows-flake: design-review: the final design review, for security (the branch changes internal/container/runtime_answers_test.go)
+- hyperv-relay-vm: q1 (blocks build): The build pins two tags that don't exist yet (Decisions 2 and 4): the relay release v1.0.0-dev.1, tagged after relay-shape-oci-image's relay PR merges, and a buildwarden kit tag at or after 88824a2 (v0.7.0-dev.8 is the next free number). Are both pushed?
+- qemu-relay-vm: q2 (blocks all): Every check passes on relay v0.1.0-dev.3, which lacks the ledger fix and the trailing download timeout. The plan given with the design is to move the pin to relay release v1.0.0-dev.1 before the driver merges, so both PRs stay drafts until Jeff has tagged that release (after relay PR 30 merges). Is the release out, or should the driver merge on v0.1.0-dev.3 first?
+- vz-relay-vm: q2 (blocks all): Built and reviewed on relay v0.1.0-dev.3. Two things of Jeff's come before the Mac's rounds: the relay release v1.0.0-dev.1, which the approved card names as the pin, and the trial of the Local Network permission at the Mac (q1.3; the early check at cb82224 was refused with no route to host). Is the release out, and how did the trial go?
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -208,10 +206,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/macos-qemu: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-qemu, so a round after any change of the branch re-runs the whole suite
 - validate/linux-kvm: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
 - validate/macos-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
-- trailing-download-timeout: validate/macos-any: buildwarden/buildwarden-relay lists no native.unaffected.macos-any, so every change of its branch re-runs the host
-- validate/macos-any: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
+- vz-relay-vm: validate/macos-any: buildwarden/buildwarden-driver-vz lists no native.unaffected.macos-any, so every change of its branch re-runs the host
 - the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-vz: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
+- validate/macos-any: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - validate/macos-vz: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
-- the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- validate/macos-any: the profile of buildwarden/buildwarden-driver-container at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
