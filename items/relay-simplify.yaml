@@ -119,6 +119,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: af175c035a577d334764f43b6dbda7242963f03b
       buildwarden/buildwarden-specs: 6dcb22fa23a4eaced1282d07a8f71c78b47c6b74
+  - id: f6
+    class: note
+    rule: Formatting
+    where: buildwarden/buildwarden-relay:xtask/src/pins.rs:738
+    text: The merge left one comment line of a_changed_file_of_a_pinned_source_is_an_online_problem unwrapped where its surroundings are wrapped, as in f5.
+    by: cloud/20261225T191039Z
+    found_at:
+      buildwarden/buildwarden-relay: 7b2de98723b532420a864c07b1f35455b4444373
+      buildwarden/buildwarden-specs: eb7b63957351dcecb5b57ffd3e14cfc2c41b8d47
 marks:
   - step: design
     result: pass
