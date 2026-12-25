@@ -1,0 +1,3 @@
+item: qemu-agents-doc-slips
+title: 'driver-qemu''s docs name two wrong things: AGENTS.md case 5''s ''make assets'' at the pin (it is ''make relay-vm'', then ''ARCH=aarch64 tools/build-vm/build-initramfs.sh''), and the cache as ~/.cache/warden where macOS has ~/Library/Caches/warden (AGENTS.md case 7, docs/driver.md)'
+priority: 110
