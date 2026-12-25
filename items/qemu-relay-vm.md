@@ -69,7 +69,8 @@ adoption. The brief is "Brief: the QEMU driver moves to the Rust relay"
 - At build: build-link's host listeners answer `204`, so that a carried address is told from a
   refused one, and an address the relay carries must be heard there. A router that is not private
   is someone else's: recorded, its answer relay-side. q35's own SATA controller and SMBus, which
-  QEMU cannot leave out, are allowed among the guest's devices, one of each.
+  QEMU cannot leave out, are allowed among the guest's devices, one of each, and the controller
+  only when the guest's kernel shows nothing on its ports (f1): a drive there shows nowhere else.
 - At build: buildwarden's `cli.md`, `corporate-networks.md` and `first-build.md` changed too, where
   they said that no driver takes `upstream_allow` or that qemu writes no `relay.log`.
 
