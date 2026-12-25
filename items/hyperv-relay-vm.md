@@ -32,3 +32,32 @@ Briefs: https://claude.ai/artifact/9SWkcDfNHh3KNS8Zg4RDtx.
 - `tools/build-link` expects today's reach through the relay; the Rust relay answers 502 for
   private, loopback and metadata addresses.
 - Figures to compare with: evidence/minimal-vm-hyperv/windows-hyperv-a597e4e0d6f8.md.
+
+## Decided without Jeff
+
+- The default source is the first relay pre-release with a `hyperv-vm/v1` entry, which Jeff tags
+  at or after 040b345 (it also has the RSA authority); the kit pin moves to his first kit tag at or
+  after 88824a2, since `module-check.sh` takes only a tag. Both tags come before the build.
+- `relay_shapes` accepts `hyperv-vm/v1` alone: Hyper-V boots only a disk, and the driver no longer
+  builds one.
+- The tests of the driver's own disk (its recipe, stamps and doctor rows) go with it: the brief
+  removes that behaviour.
+- `Get`'s copy is renamed to `relay-disk.vhdx` in the work directory, and the relay VM boots a
+  differencing disk over it, as today: Hyper-V opens a disk by its extension, and the cache is
+  never handed to Hyper-V.
+- The relay VM's Time Synchronization is turned on and read back (HYPERVVM-10), and
+  `relayVMScript`'s own 512 MiB and 2 CPUs go.
+- The relay VM's limits: the host's physical memory and logical processors; memory that is not a
+  multiple of 2 MiB is refused, since Hyper-V takes only that, the release's figure included.
+- The relay's console is kept as `relay.log`, the token replaced, and a relay VM read off before
+  its claim is reported with `exited` (DRV-48); a panic that halts the VM ends at the claim's
+  deadline.
+- The clock line corrects by the guest's offset minus the host's, which is the tested patch's for
+  the prepared (UTC) image and right for an `--image` disk in another zone too.
+- doctor's `Relay boot disk` row becomes a `Relay` row: the keys, the source and the size known
+  without the release.
+- build-link's relay-side lines are judged: refused addresses must answer 502 in the ledger; a
+  public host address is expected carried and recorded.
+- A host's own public address is documented as reached and not refused, as Jeff chose for qemu
+  (qemu-relay-vm, q1.2): this departs from the brief's use case on such hosts, raised for his
+  review.
