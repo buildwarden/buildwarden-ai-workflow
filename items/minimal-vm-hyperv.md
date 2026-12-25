@@ -104,3 +104,8 @@ Hyper-V boots only from UEFI, so it needs the same files in another format.
 - Build: `appliance update` takes the stub's sha256 from its download: Alpine's index gives
   none for the package file. A stub that moves alone, or changes its sha256 at one version, is
   not a simple update.
+- Build, merging the trunk with relay-shape-linux-vm: the variant's `manifest.json` carries the
+  kernel's `license` and `source_offer`, since it has the common manifest's keys, and
+  `docs/running.md` says that the variant is not of the shape `linux-vm/v1` and that no release
+  carries it. The design has relay-shape-linux-vm publish the variant's files; that item left
+  Hyper-V's disk to its own item, so neither has built its release.
