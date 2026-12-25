@@ -1,3 +1,13 @@
 item: relay-release-hyperv-disk
 title: A relay release carries the Hyper-V disk of the minimal Linux VM, with a specification of that image and the licence notice of the systemd stub in it, before the hyperv driver moves to the relay image (M6)
-priority: 101
+kind: scoped
+priority: 4
+brief:
+  problem: Relay releases carry the minimal Linux VM as a kernel and an initramfs. Hyper-V can boot neither, and the disk it can boot exists only as a CI artifact, so the hyperv driver has nothing to download.
+work:
+  - repository: buildwarden/buildwarden-specs
+    trunk: program/componentization
+    branch: feat/relay-release-hyperv-disk
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/relay-release-hyperv-disk
