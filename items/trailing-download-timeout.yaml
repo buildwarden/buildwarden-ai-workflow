@@ -208,6 +208,15 @@ marks:
     by: host:macos-any/macbook.attended-20261225T200009Z
     when: 2026-12-25T20:06:57Z
     note: 'at buildwarden 59e0c3d, relay fb805ea: make build, --help, make test 58s (38 ok), conformance collector-disk, live tests, each exit 0 on its first run, uncached; evidence/trailing-download-timeout/macos-any-59e0c3d6f308.md'
+  - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: 59e0c3d6f308fe7c77a127673ed9e59559957455
+      buildwarden/buildwarden-relay: fb805eaa7902a66cddf80e2e14e35525bce1464b
+      buildwarden/buildwarden-specs: 501a8ceb957e671621556f25fe5852a405819221
+    by: cloud/20261225T200053Z
+    when: 2026-12-25T20:21:01Z
+    note: 'delta: the pin move and the trunk merge'
 leases:
   - step: publish
     by: cloud/20261225T175259Z
@@ -218,6 +227,3 @@ leases:
       buildwarden/buildwarden-relay: 2c6d67565e6d5bc057ee06b46a475333389101cc
       buildwarden/buildwarden-specs: 501a8ceb957e671621556f25fe5852a405819221
     why: the pins move first
-  - step: review
-    by: cloud/20261225T200053Z
-    until: 2026-12-25T22:04:22Z
