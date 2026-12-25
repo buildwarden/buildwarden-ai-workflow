@@ -76,6 +76,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 43370aa9f8761f86814c09b0e24c89883c0b916b
       buildwarden/buildwarden-driver-qemu: 357a28ef731f541e5a3206d4be77dc07af884e62
+  - id: f2
+    class: note
+    rule: design, Decision 8 (DRV-48)
+    where: buildwarden/buildwarden-driver-qemu:internal/qemu/driver.go:237
+    text: 'The watch starts before ClaimRelay sends relay-started, and DRV-48 allows exited only after it. A QEMU that ended in the few microseconds between the two would be reported first, as ''the relay exited: ...''. Not seen, and hardly reachable, since QEMU takes milliseconds to fail; the firecracker driver has the same order. The kit is the place to close it: pipeHost.Exited could wait for relay-started.'
+    by: cloud/20261225T190232Z
+    found_at:
+      buildwarden/buildwarden: 43370aa9f8761f86814c09b0e24c89883c0b916b
+      buildwarden/buildwarden-driver-qemu: 357a28ef731f541e5a3206d4be77dc07af884e62
 marks:
   - step: design
     result: pass
