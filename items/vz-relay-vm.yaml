@@ -11,15 +11,15 @@ brief:
   problem: The vz driver's relay is a process on the Mac that reads the build VM's Ethernet frames and runs its own TCP/IP stack, a network path no other driver needs. The Rust relay's host mode also stalled on its first large transfer in the spike, twice of two, with the socket buffers this driver leaves at their defaults.
   use_cases:
     - 'Someone on an Apple Silicon Mac runs `warden build --driver vz`: the relay starts as a small Linux VM beside the build VM, with no sudo and no new entitlement, and the build behaves as today.'
-    - 'The image is the arm64 one from the relay''s release, the same that qemu uses.'
-    - 'A build with many connections at once is not much slower than with a relay on the host.'
-    - 'A build still cannot reach the Mac''s services or its LAN through the relay.'
+    - The image is the arm64 one from the relay's release, the same that qemu uses.
+    - A build with many connections at once is not much slower than with a relay on the host.
+    - A build still cannot reach the Mac's services or its LAN through the relay.
   out_of_scope:
     - 'Removing the Rust relay''s host mode: an item of its own afterwards, since no driver then uses it.'
-    - 'Changing today''s Go relay on vz before the move.'
-    - 'The build VM and its image.'
+    - Changing today's Go relay on vz before the move.
+    - The build VM and its image.
     - 'Further throughput work: relay-throughput-tuning.'
-  approach: 'This is the driver''s M6 adoption, with the image in place of the binary. For each build the driver starts the relay VM with one end of the socket pair and a NAT interface, waits for its address, and reports the claim endpoint on it. The relay VM has 4 CPUs by default and the socket pair larger buffers. The host relay process goes, with its signed copy and reap''s search by process name. The driver''s guide restates the build-link guarantee, buildwarden''s bootstrap mapping follows, and the native build-link validation is run again.'
+  approach: This is the driver's M6 adoption, with the image in place of the binary. For each build the driver starts the relay VM with one end of the socket pair and a NAT interface, waits for its address, and reports the claim endpoint on it. The relay VM has 4 CPUs by default and the socket pair larger buffers. The host relay process goes, with its signed copy and reap's search by process name. The driver's guide restates the build-link guarantee, buildwarden's bootstrap mapping follows, and the native build-link validation is run again.
   alternatives:
     - 'Host mode first and the VM later: it could start sooner, but vz would be moved and validated twice, and the stall fixed first.'
     - 'Host mode for good: fastest on many connections and small requests, with no second VM, at the cost of a network stack only vz uses.'
@@ -35,3 +35,7 @@ work:
       - buildwarden/buildwarden-driver-vz
 hosts:
   - macos-vz
+leases:
+  - step: design
+    by: cloud/20261225T025607Z
+    until: 2026-12-25T05:19:41Z
