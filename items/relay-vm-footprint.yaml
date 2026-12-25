@@ -56,7 +56,10 @@ marks:
     by: cloud/20261225T165306Z
     when: 2026-12-25T17:39:14Z
     note: PR 207
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: 02d2c466def52a0de408c3d5e2b436347548e2a1
     by: cloud/20261225T174037Z
-    until: 2026-12-25T19:40:49Z
+    when: 2026-12-25T17:46:12Z
+    note: full pass, no finding
