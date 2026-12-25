@@ -7,6 +7,8 @@ buildwarden `f15996d190df8ae8794ddc76cffc332ecc0552f9` (PR 206).
 The item's other heads, which its design gives no Mac command: buildwarden-relay
 `2c6d67565e6d5bc057ee06b46a475333389101cc`, buildwarden-specs
 `501a8ceb957e671621556f25fe5852a405819221`.
+Their worktrees were added after the run, as `wf` asks for one per repository to
+mark; the mark is by session `macbook.attended-20261225T175157Z`, and buildwarden's head had not moved.
 Unprivileged, no install, no container runtime; under `caffeinate -i -s` and
 `GOFLAGS=-count=1`, so no test result came from Go's cache.
 
