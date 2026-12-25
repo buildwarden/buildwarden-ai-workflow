@@ -10,14 +10,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
 | container-rust-relay | 4 | needs-host | validate/macos-finch (host:macos-finch, leased to host:macos-finch/macbook.attended-20261224T205406Z) |
-| qemu-relay-vm | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
-| relay-shape-linux-vm | 4 | pr-ready | merge (machine:windows-desktop) |
-| relay-shape-oci-image | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
-| vz-relay-vm | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
+| qemu-relay-vm | 4 | queued | design (cloud) |
+| relay-shape-oci-image | 4 | queued | design (cloud) |
+| vz-relay-vm | 4 | queued | design (cloud) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| minimal-vm-hyperv | 5 | needs-host | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261224T234706Z) |
-| relay-simplify | 5 | queued | design (cloud, waits for relay-shape-linux-vm) |
+| minimal-vm-hyperv | 5 | working | build (cloud) |
+| relay-simplify | 5 | queued | design (cloud) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
 | runtime-former-values-removal | 8 | held |  |
@@ -88,7 +87,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | hyperv-build-vm-clock | 98 | idea |  |
 | relay-close-lost-at-completion | 99 | idea |  |
 
-61 items have merged (`items/done/`).
+62 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
