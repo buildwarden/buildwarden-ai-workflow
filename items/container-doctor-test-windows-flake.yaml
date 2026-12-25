@@ -11,3 +11,7 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/container-doctor-test-windows-flake
+leases:
+  - step: build
+    by: cloud/20261225T200437Z
+    until: 2026-12-25T22:04:50Z
