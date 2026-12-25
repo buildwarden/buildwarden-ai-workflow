@@ -53,6 +53,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: ee8a94391ddda2c5f3f4d136306a4f35c762ca35
       buildwarden/buildwarden-specs: fecebc8bf264a1a49d5e5905a51e3d6ef59e51fc
+  - id: f2
+    class: fix
+    rule: brief
+    where: buildwarden/buildwarden-specs:relay-shape-hyperv-vm/v1.md:153
+    text: 'HYPERVVM-12 does not say how the seed carries the name warden-relay.conf, which plain ISO 9660 cannot hold (a hyphen, lower case, 12 characters before the dot). Trigger: a launcher written from the document makes an ISO 9660 image with no extension: ''genisoimage -V WARDENRELAY -o seed.iso dir'' stores the file as WARDEN_R.CON;1, so the image finds no warden-relay.conf and powers off (''the CD holds no warden-relay.conf''). With -J the name is kept. The hyperv driver''s seed works because it is written as ISO 9660 with Joliet (winseed.go, FileSystemsToCreate = 3), which the document, meant to be whole without the driver, leaves out; decision 6 is the seed ''as the hyperv driver writes it''. Suggested fix: require in HYPERVVM-12 that the image carry the file''s name, exactly as given, by Joliet, as the driver''s does, and that the volume label be the one of the primary volume descriptor, which is where the image reads it; say the same of the CD in docs/running.md''s ''The relay seed''.'
+    by: cloud/20261225T152049Z
+    found_at:
+      buildwarden/buildwarden-relay: ee8a94391ddda2c5f3f4d136306a4f35c762ca35
+      buildwarden/buildwarden-specs: fecebc8bf264a1a49d5e5905a51e3d6ef59e51fc
 marks:
   - step: design
     result: pass
