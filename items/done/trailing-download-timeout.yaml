@@ -271,6 +271,15 @@ marks:
     by: cloud/20261225T210617Z
     when: 2026-12-25T21:10:29Z
     note: 'trunk merged (buildwarden PR 209); the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: 77d70197428a0bb9bcbd426da01ed5825d35a538
+      buildwarden/buildwarden-relay: f57e065749ad3f55f9a46f15832df1308fe4f374
+      buildwarden/buildwarden-specs: 501a8ceb957e671621556f25fe5852a405819221
+    by: machine:windows-desktop/windows-desktop.20261225T212002Z
+    when: 2026-12-25T21:20:51Z
+    note: merged as buildwarden/buildwarden 6835c2b8f2243c7611db9e45548316bdc03651d0, buildwarden/buildwarden-relay b7a15849f4ef425fbc6de74002e3a8763406ba1d, buildwarden/buildwarden-specs 6886ae842d16cd99d08a78e0a6de762b58fb0b18
 leases:
   - step: publish
     by: cloud/20261225T175259Z
@@ -290,6 +299,3 @@ leases:
       buildwarden/buildwarden-relay: f57e065749ad3f55f9a46f15832df1308fe4f374
       buildwarden/buildwarden-specs: 501a8ceb957e671621556f25fe5852a405819221
     why: published
-  - step: merge
-    by: machine:windows-desktop/windows-desktop.20261225T212002Z
-    until: 2026-12-25T23:20:36Z
