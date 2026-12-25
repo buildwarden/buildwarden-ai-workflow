@@ -29,10 +29,15 @@ marks:
     by: cloud/20261225T200437Z
     when: 2026-12-25T20:23:40Z
     note: 'driver-container PR 7, buildwarden PR 209; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+  - step: validate/macos-any
+    result: pass
+    at:
+      buildwarden/buildwarden: 01b80727a7944c027bf083e06238e289ee38ae48
+      buildwarden/buildwarden-driver-container: 8b0ebc8cb99efb6a9bac27cee6b57f27e0984948
+    by: host:macos-any/macbook.attended-20261225T202526Z
+    when: 2026-12-25T20:28:15Z
+    note: 'at buildwarden 01b8072, driver-container 8b0ebc8: every command exit 0 on its first run, uncached; the changed test passes 3 of 3 in each repository; the flake itself is Windows-only; evidence/container-doctor-test-windows-flake/macos-any-01b80727a794.md'
 leases:
   - step: review
     by: cloud/20261225T202420Z
     until: 2026-12-25T22:24:32Z
-  - step: validate/macos-any
-    by: host:macos-any/macbook.attended-20261225T202526Z
-    until: 2026-12-26T16:25:42Z
