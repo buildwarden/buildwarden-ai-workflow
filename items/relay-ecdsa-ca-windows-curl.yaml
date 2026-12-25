@@ -6,7 +6,7 @@ brief:
   problem: The Windows image downloaded by default has curl 8.8.0, which with --write-out fails with error 43 on any site whose certificate is signed with ECDSA. The Rust relay signs every site's certificate with ECDSA, so a Windows build that uses the option would fail on every HTTPS download once its driver moves. The Go relay signs with RSA, and the same build works today.
   use_cases:
     - A Windows build that runs `curl --write-out` over HTTPS works on the Rust relay as it does on the Go relay.
-    - 'It works in any Windows image, one an operator supplies included, and when a script calls C:\Windows\System32\curl.exe by its full path.'
+    - It works in any Windows image, one an operator supplies included, and when a script calls C:\Windows\System32\curl.exe by its full path.
   out_of_scope:
     - RSA keys for the site certificates.
     - A setting to choose the algorithm.
@@ -23,3 +23,7 @@ leases:
   - step: design
     by: jeff
     until: 2026-12-25T07:37:39Z
+    released: 2026-12-25T05:37:45Z
+    at:
+      buildwarden/buildwarden-relay: ""
+    why: handed off
