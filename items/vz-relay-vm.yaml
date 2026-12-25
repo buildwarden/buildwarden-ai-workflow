@@ -140,7 +140,11 @@ marks:
     by: cloud/20261225T220311Z
     when: 2026-12-25T22:26:35Z
     note: 'driver-vz PR 4, buildwarden PR 210 (docs); relay pin v0.1.0-dev.3 until v1.0.0-dev.1 is out; nothing compiled with cgo or run on a Mac yet; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden: 18c03299d38245a5ca8661be135f5f6aff7d6a13
+      buildwarden/buildwarden-driver-vz: cb82224b582ab350e00f67d02a94048e9c34786e
     by: cloud/20261225T222740Z
-    until: 2026-12-26T00:27:49Z
+    when: 2026-12-25T22:32:41Z
+    note: 'f1: image tooling''s netfwd.go no longer builds; f4 to f6 from the Mac''s early check at the same head'
