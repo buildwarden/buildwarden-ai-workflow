@@ -9,6 +9,7 @@ Briefs: https://claude.ai/artifact/9SWkcDfNHh3KNS8Zg4RDtx.
 ## Decided by Jeff
 
 - 2026-12-25 (card): "Approve both, at priority 4", this brief and hyperv-relay-vm's.
+- Design review, 2026-12-25 (card): "Approve" (seam, security, surface).
 
 ## For the designer
 

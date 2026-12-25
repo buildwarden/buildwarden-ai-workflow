@@ -17,6 +17,7 @@ replaces `relay-unikernel-removal` and the idea `relay-host-mode-removal`.
 - 2026-12-24: the brief, approved on a card.
 - 2026-12-24: the Go relay goes entirely in the migration, so what is left of
   host mode to remove is in the specifications and the test harness.
+- Design review, 2026-12-25 (card): "Approve" (seam, security, surface; the release check's start of the binary outside the sandbox included).
 
 ## Decided without Jeff
 
