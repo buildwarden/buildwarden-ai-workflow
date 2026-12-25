@@ -29,6 +29,13 @@ The same case passed in the job's other targets. No other failure of it was seen
   exchanges in progress: that needs a limit for a download that never ends, and could still lose a
   record at the limit. If the last bytes then fail to reach the build, the ledger says a little more
   than the build received, never less.
+- `Exchange::end` is the one way a recorded response ends: it records the close, then sends the bytes
+  that complete the response. An artifact's reply already came after its record, and is unchanged.
+- A response still on its way when the build completes is now cut before its end, since its close can
+  no longer be recorded. Before, the build got all of it, unrecorded.
+- A response framed by the connection's close has no last byte to hold: its end is the close, which
+  already came after the record. Its bytes are still sent as they arrive, so that a stream is not
+  delayed, and if its close cannot be recorded the build sees the connection close as at a normal end.
 
 ## Merge order
 
