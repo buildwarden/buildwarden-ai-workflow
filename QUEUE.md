@@ -16,7 +16,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | vz-relay-vm | 4 | queued | design (cloud, waits for relay-shape-linux-vm) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| minimal-vm-hyperv | 5 | working | build (cloud, leased to cloud/20261224T235057Z) |
+| minimal-vm-hyperv | 5 | needs-host | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261224T234706Z) |
 | relay-simplify | 5 | queued | design (cloud, waits for relay-shape-linux-vm) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
@@ -85,6 +85,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | driver-kit-shadowed-key-type-unchecked | 95 | idea |  |
 | build-link-base-image-option | 96 | idea |  |
 | container-pull-failure-called-driver-bug | 97 | idea |  |
+| hyperv-build-vm-clock | 98 | idea |  |
 
 61 items have merged (`items/done/`).
 
@@ -162,6 +163,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - driver-kit-shadowed-key-type-unchecked: an idea to scope: The driver kit does not refuse a key of the wrong type in the config file when the environment (or a flag) already sets that value: with WARDEN_CTR_CLI=docker, [driver.container] cli = 1 goes unreported, though DRV-C6 has the driver refuse it
 - build-link-base-image-option: an idea to scope: make build-link pulls docker.io/library/alpine:3.20 in every case with no way to name another base image, so a native host's round stops at Docker Hub's anonymous pull limit
 - container-pull-failure-called-driver-bug: an idea to scope: The container driver reports a base image that cannot be pulled (Docker Hub's rate limit, no network, a name that does not exist) as a bug in the driver, with the address to report it, though the fix is the user's
+- hyperv-build-vm-clock: an idea to scope: The hyperv driver corrects its build VM's clock when a build starts, with its move to the relay image (evidence/minimal-vm-hyperv/guest-clock.patch)
 
 ## Notes
 
