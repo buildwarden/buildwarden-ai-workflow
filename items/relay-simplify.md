@@ -36,6 +36,34 @@ replaces `relay-unikernel-removal` and the idea `relay-host-mode-removal`.
 - The release attachment's host-named methods, field and case are renamed
   for what they start (Decision 14).
 
+Taken while building:
+
+- The harness's own test of its host-mode start uses the test binary as the
+  relay, since the fixture release has no host mode any more; the harness
+  keeps the mode (Decision 12). `Declared.Launches` goes: every host can start
+  its own platform's binary. FORM-36 lost its host wording too.
+- The weekly check that Alpine's kernel source can still be downloaded goes
+  with `check-pins --online` (Decision 8); `appliance update` makes it when the
+  pin moves.
+- The commits come in another order than the design's: the pins with the
+  unikernel, the lint table before the merge into one crate.
+- `check-pins` requires the held lints at `forbid`; `deny` no longer passes.
+- `NETWORKING`, the directory that may open a socket, is `crates/relay/src/unix`.
+- `args` and `claim` share one `Mode`. Off Linux the library allows dead code,
+  since the binary there only refuses to run.
+- A chunked body's end is a type of its own (`http::End`), and some `map_or`
+  calls changed: lints that apply now that the crate's modules are private and
+  `rust-version` is gone. No behaviour changed.
+- `bench` compares the forms in one table: there is one TCP/IP stack left.
+
+## Merge order
+
+1. buildwarden-specs#30.
+2. Jeff's tags on its merge: `conformance/v0.3.0-dev.8`,
+   `relay-release-forms/v0.1.0-dev.6`, `relay-shape-linux-vm/v0.1.0-dev.3`.
+3. buildwarden-relay#31, pinned to the tags first: both suites' `go.mod`
+   without the `replace`, `INTERIM` empty, `conformance/README.md`'s table.
+
 ## For the designer
 
 - The design was written on 2026-12-24, before `relay-shape-linux-vm` merged.
