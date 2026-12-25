@@ -215,10 +215,14 @@ marks:
     by: cloud/20261225T004619Z
     when: 2026-12-25T00:52:04Z
     note: 'trunk merged in (relay PR 24); both sides'' checks kept; hyperv disk bytes unchanged; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+  - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden-relay: a597e4e0d6f89deba94435aaca5a676e376a454e
+    by: cloud/20261225T004619Z
+    when: 2026-12-25T00:54:05Z
+    note: 'f7: no item releases the Hyper-V disk; the fix is a question to Jeff'
 leases:
   - step: validate/windows-hyperv
     by: host:windows-hyperv/windows-desktop.attended-20261224T234706Z
     until: 2026-12-25T19:47:28Z
-  - step: review
-    by: cloud/20261225T004619Z
-    until: 2026-12-25T02:52:30Z
