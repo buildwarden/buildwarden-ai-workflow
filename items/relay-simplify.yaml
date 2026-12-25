@@ -96,6 +96,11 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: af175c035a577d334764f43b6dbda7242963f03b
       buildwarden/buildwarden-specs: 6dcb22fa23a4eaced1282d07a8f71c78b47c6b74
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden-relay: c0b394151ac9d49ee050e64a75611fcca8198f77
+      buildwarden/buildwarden-specs: 6dcb22fa23a4eaced1282d07a8f71c78b47c6b74
+    closed_by: cloud/20261225T180454Z
   - id: f4
     class: note
     rule: FORM-29 case (behaviour the trunk has)
