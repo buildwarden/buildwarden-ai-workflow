@@ -18,8 +18,19 @@ For his design review; each is easily changed.
 - The release's `memory_mib` is both the default and the floor.
 - The CPU floor is 1. The defaults are 2, and 4 for vz, as its approved brief has.
 - The names `relay_memory_mb` and `relay_cpus`, after `[vm] memory_mb` and `cpus`.
+- 0 and negative values are below the floor and refused; unset is the key's absence (the brief).
+- A size the host or the hypervisor cannot give is refused, a driver's default included, never
+  lowered. The kit's check takes the limits from the driver; each adopting item sets its own.
+- A release that states no memory for the entry that runs gives no default: `relay_memory_mb` must
+  be set. Both VM shapes require the figure, `hyperv-vm/v1` included.
+- The kit reads `memory_mib` the same way in every shape and in a binary's entry, and refuses a
+  malformed one only in the entry it runs.
+- No flag and no variable.
+- The release's floor is checked in the build, after the release was read; `doctor` checks only what
+  needs no download.
+- The suite holds a driver to listing both keys or neither: it cannot see where a relay runs.
 
-## For the designer
+## For the adopting items
 
 - 512 MiB is what every test boots the image with, not a measured minimum. The amd64 image also booted
   and opened its claim port in 256 MiB under Firecracker; no build was run at that size. LINUXVM-11
@@ -29,10 +40,5 @@ For his design review; each is easily changed.
   connections 184, 360, 377; small requests a second 3685, 3591, 3194
   (evidence/relay-throughput-tuning/notes-2026-12-23.md). vz, 8 connections at 1 and 4: 257, 718; 2
   was not measured (vz-relay-vm.md).
-- Settle: a value the host cannot give (more CPUs than it has, or a vz or Firecracker limit); a
-  default above the host's CPU count; whether 0 means unset as in `[vm] cpus`, or is below the floor
-  (the brief reads it as below); whether the Hyper-V disk's entry states `memory_mib` as the
-  linux-vm shape's does; flags or variables, which the brief does not ask for.
-- The contract change touches DRV-72 and DRV-C15, the kit's readers of common keys, `warden doctor`'s
-  list, the driver suite and its fake driver.
-- A driver lists the keys only once it honours them, so the moves adopt them with their kit pin.
+- A driver lists the keys only once it honours them, with a kit pin that has this change; an older
+  warden refuses its `describe`.
