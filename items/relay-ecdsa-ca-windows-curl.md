@@ -34,3 +34,14 @@
   untrusted multi-tenant or physical environments". The key lasts one build. The design's
   Security part says what that means, container mode on a shared host included.
 - relay-guest-api fixes no algorithm (GUEST-42, GUEST-48), so no specification changes.
+
+## Decided without Jeff
+
+- The authority signs with `sha256WithRSAEncryption` (PKCS #1 v1.5, NULL parameters), not PSS:
+  what Go's x509 made for the Go relay's CA, the combination that passed curl 8.8.0.
+- The key identifier is computed from the SPKI's bit string, as RFC 5280's method 1 says for any
+  key; the P-256-only slice goes.
+- The start log's line reads `CA: RSA 2048, leaves ECDSA P-256, valid ... to ..., SHA-256 ...`,
+  and `docs/running.md` names both algorithms, so the log says what the build is served.
+- The key is made at the claim as today, not ahead of it: 35 ms median, 156 ms worst, once a
+  build, is not worth a second path.
