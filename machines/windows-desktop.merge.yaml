@@ -1,6 +1,6 @@
 # Written by native/native-tick.sh (merge). One line of reason, no logs.
 machine: windows-desktop
-last_run: 2026-12-25T02:40:02Z
-outcome: idle
-reason: "idle: no merge owed"
-since: 2026-12-25T02:40:02Z
+last_run: 2026-12-25T03:10:02Z
+outcome: merged
+reason: "merged: relay-close-lost-at-completion, container-rust-relay"
+since: 2026-12-25T03:10:02Z
