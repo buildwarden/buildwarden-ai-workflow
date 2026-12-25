@@ -47,7 +47,7 @@ buildwarden-relay at `origin/program/componentization` (c78af92); the hyperv dri
    extension: the document says, as a note and no requirement, that a launcher gives
    its copy a name ending in `.vhdx`.
 6. **The boot channel is the relay seed, as the hyperv driver writes it**: an ISO 9660
-   image with the volume label `WARDENRELAY`, holding one file `warden-relay.conf` of
+   image with Joliet, which carries the file's name exactly, with the volume label `WARDENRELAY`, holding one file `warden-relay.conf` of
    ASCII lines `warden.<key>=<value>`, each ending in LF, at most 4 KiB. Its words are
    `warden.seed=1`, always, and `linux-vm/v1`'s command-line words with their values and
    rules, restated in this document (`warden.net`, `warden.nat_ip`, `warden.nat_prefix`,
@@ -83,16 +83,22 @@ buildwarden-relay at `origin/program/componentization` (c78af92); the hyperv dri
     gains, in `uki.stub`, `license` (`LGPL-2.1-or-later`) and `source_offer`, a text
     whose one home is `appliance/stub-source-offer.txt`, filled in by the build as
     `appliance/source-offer.txt` is: the licence, Alpine's recipe `main/systemd-boot` at
-    the release's tag, the upstream files it names with their sha256, and the same
-    written three-year offer. The build reads `origin` and `license` from the pinned
-    apk's `.PKGINFO` and refuses a stub that is not `systemd-boot`'s or not
-    `LGPL-2.1-or-later`, naming the file to update: the text would no longer be true.
+    the commit the package itself names, the upstream files it names with their sha256,
+    and the same written three-year offer. The build reads `origin`, `license` and
+    `commit` from the pinned apk's `.PKGINFO` and refuses a stub that is not
+    `systemd-boot`'s or not `LGPL-2.1-or-later`, naming the file to update: the text
+    would no longer be true; and one that names no whole commit, which has no recipe to
+    link. Why the commit and not the release's tag (Jeff, q1): Alpine keeps only a
+    package's newest build and may make one between two releases, whose recipe no tag
+    has; the disk must still build. The text says the package is from Alpine's branch
+    (`3.25`), as it may be newer than the release.
     The release's notes give it under its own heading, and whoever pushes the tag keeps
     its copy, as for the kernel.
 11. **The stub's upstream files are pinned beside it**: `pins.toml` `[appliance.x86_64]`
     gains `efistub_source`, a list of `{ url, sha256 }` as `source` is (today systemd's
     `v262.2` tarball). The build fetches none of them; `appliance update` moves it with
-    `efistub`, from that recipe at the release's tag, and refuses a recipe that takes an
+    `efistub`, from that recipe at the commit the new package names, so that a package
+    built again since the release never stops an update; it refuses a recipe that takes an
     upstream file it does not know, as the kernel's does. The recipe's own files
     (`ukify.hook`, `ukify.conf`) are in the recipe's directory, which the offer links.
 
@@ -187,6 +193,7 @@ specs README too: whichever merges later takes the trunk in.
 - **`appliance build -platform hyperv`**, new refusals:
   - `appliance build: <url> is systemd-efistub of <origin>, not systemd-boot: appliance/stub-source-offer.txt names systemd-boot's recipe; update it and this check`
   - `appliance build: <url> is licensed <license>, not LGPL-2.1-or-later: appliance/stub-source-offer.txt says LGPL-2.1-or-later; update it and this check`
+  - `<url> gives "<commit>" as the commit of its recipe, not 40 lowercase hex digits: appliance/stub-source-offer.txt cannot link the stub's source`
   - `pins.toml [appliance.x86_64] has no efistub_source`
 - **`release manifest`**, new refusals, and its line `release: wrote ...` lists `the
   shape hyperv-vm/v1 for amd64`:
@@ -234,8 +241,10 @@ The release workflow's hardening is unchanged: no cache, a read-only token outsi
   knows it boots an unsigned file it has checked by its own configuration.
 - **The token** is in the seed, never on a command line: the document says who can read
   it (the host's file, the guest's init and relay).
-- **The stub's `.PKGINFO`** is read from the pinned apk only, by the build, and only to
-  refuse.
+- **The stub's `.PKGINFO`** is read from the apk whose sha256 is pinned (by `appliance
+  update`, from the one it pins), to refuse, and for the commit the offer's link and
+  `update`'s recipe are at (Jeff, q1). The commit is taken only as 40 hex digits, into a
+  URL of Alpine's own tree, so the metadata chooses a commit and no other place.
 
 ## Tests
 

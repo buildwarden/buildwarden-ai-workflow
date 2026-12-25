@@ -54,10 +54,15 @@ Briefs: https://claude.ai/artifact/9SWkcDfNHh3KNS8Zg4RDtx.
 - The document also requires that the disk's VHDX have no log to replay (HYPERVVM-3), since
   the file is shipped as built, and that the seed be the VM's only DVD drive (HYPERVVM-9),
   since the image reads the first CD it finds.
-- `appliance update` refuses a stub whose build is not the one the release tag's recipe makes:
-  the offer links that recipe, and it would be another stub's source. Alpine keeps only a
-  package's newest build, so when Alpine rebuilds `systemd-efistub` between two point releases,
-  the update waits for the next one.
+- The build and `appliance update` refuse a stub whose package names no whole commit of its
+  recipe, and `update` one whose recipe at that commit is of another version: the offer would
+  not link that stub's source.
+- The stub's offer says the package is from Alpine's branch (`3.25`), not the point release,
+  since a rebuild is newer than that; the kernel's still names the release and its tag.
+- The commit is read at build from the pinned package, and is no new key of `pins.toml` or
+  `manifest.json`; CONTRIBUTING.md's commands to keep the source read it from the offer's link.
+- HYPERVVM-12 requires Joliet, with the file's exact name, and the label in the primary volume
+  descriptor (f2): both as the hyperv driver writes the seed and the image reads it.
 - `check-pins --online` downloads and checks the stub's source too, and CI's operator release
   has the Hyper-V disk on x86_64, so that a pull request runs the new suite on a real disk.
 - The harness's own comments in buildwarden-specs still count eight specifications: a change
