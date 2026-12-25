@@ -24,13 +24,19 @@ triggers:
     why: changes the key of the authority the build trusts for every HTTPS name, in crates/; graviola RSA keygen is not side-channel safe
     by: cloud/20261225T065617Z
     raised_at: 2026-12-25T06:58:52Z
+    reviewed_at: 2026-12-25T15:20:50Z
   - kind: surface
     why: start log CA line changes; docs/running.md names both algorithms
     by: cloud/20261225T065617Z
     raised_at: 2026-12-25T06:58:52Z
+    reviewed_at: 2026-12-25T15:20:50Z
 marks:
   - step: design
     result: pass
     by: cloud/20261225T065617Z
     when: 2026-12-25T06:58:52Z
     note: RSA 2048 CA (sha256WithRSA), ECDSA P-256 leaves; algorithms chosen in tls.rs
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-25T15:20:50Z
