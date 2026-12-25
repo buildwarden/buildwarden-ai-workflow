@@ -9,6 +9,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
+| relay-close-lost-at-completion | 3 | working | design-review (jeff); build (cloud, waits for q1) |
 | container-rust-relay | 4 | needs-host | validate/macos-finch (host:macos-finch, leased to host:macos-finch/macbook.attended-20261224T205406Z) |
 | qemu-relay-vm | 4 | queued | design (cloud) |
 | relay-shape-oci-image | 4 | queued | design (cloud) |
@@ -85,11 +86,15 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | build-link-base-image-option | 96 | idea |  |
 | container-pull-failure-called-driver-bug | 97 | idea |  |
 | hyperv-build-vm-clock | 98 | idea |  |
-| relay-close-lost-at-completion | 99 | idea |  |
 | build-link-udp-excluded-port | 100 | idea |  |
 | relay-release-hyperv-disk | 101 | idea |  |
 
 62 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- relay-close-lost-at-completion: q1 (blocks build): May a response still in progress when the build completes be cut before its end (f2)? The ledger has ended by then, so its close cannot be recorded. Before the fix the build got all of it, unrecorded. The brief says the fix leaves this alone, and also that the close comes before the whole of a recorded response; the two conflict here.
+- relay-close-lost-at-completion: design-review: the final design review, for security (the branch changes crates/relay-core/src/proxy.rs, crates/relay-core/src/proxy/reserved.rs, crates/relay-core/src/proxy/tests.rs)
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -166,7 +171,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - build-link-base-image-option: an idea to scope: make build-link pulls docker.io/library/alpine:3.20 in every case with no way to name another base image, so a native host's round stops at Docker Hub's anonymous pull limit
 - container-pull-failure-called-driver-bug: an idea to scope: The container driver reports a base image that cannot be pulled (Docker Hub's rate limit, no network, a name that does not exist) as a bug in the driver, with the address to report it, though the fix is the user's
 - hyperv-build-vm-clock: an idea to scope: The hyperv driver corrects its build VM's clock when a build starts, with its move to the relay image (evidence/minimal-vm-hyperv/guest-clock.patch)
-- relay-close-lost-at-completion: an idea to scope: The relay's ledger keeps the end of an exchange whose response the build received just before it completed: today the close is recorded after the reply, and a completion in between drops it
 - build-link-udp-excluded-port: an idea to scope: The hyperv driver's build-link program fails at once when the TCP port it picked lies in a UDP port range Windows excludes: it listens on the same port by UDP and does not try another (evidence/minimal-vm-hyperv/windows-hyperv-3241358abef0.md, round 3)
 - relay-release-hyperv-disk: an idea to scope: A relay release carries the Hyper-V disk of the minimal Linux VM, with a specification of that image and the licence notice of the systemd stub in it, before the hyperv driver moves to the relay image (M6)
 
