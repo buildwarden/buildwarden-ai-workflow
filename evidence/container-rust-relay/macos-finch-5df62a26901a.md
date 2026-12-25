@@ -1,4 +1,4 @@
-# container-rust-relay: validate/macos-finch at buildwarden-driver-container 5df62a26901a, not finished
+# container-rust-relay: validate/macos-finch at buildwarden-driver-container 5df62a26901a
 
 Session `macbook.attended-20261224T203222Z` (attended; Jeff away), 2026-12-24 20:33 to 20:52Z, in the
 Claude desktop app over Remote Control, after the f3 fix. Mac, Apple M5 Max,
@@ -8,7 +8,19 @@ buildwarden `b02d34eddc14`; the frozen copy at the kit pin `84a205622f79`.
 Unprivileged, no install. Same case files as the round at `950434127184`
 (`macos-finch-950434127184.md`), all run again here.
 
-## Result: **not marked**; the step is given back
+## Result: **pass**, in three parts at the same heads
+
+| Part | When (UTC) | Session | Outcome |
+|---|---|---|---|
+| relay cases 1 to 4, driver cases, frozen copy | 2026-12-24 20:33 to 20:52 | `macbook.attended-20261224T203222Z` | pass |
+| `make driver-conformance`, base image from mirror.gcr.io | 2026-12-24 20:54 to 20:57 | `macbook.attended-20261224T205406Z` | pass |
+| `make build-link`, as documented | 2026-12-25 03:00 to 03:06 | `macbook.attended-20261224T205406Z` | pass |
+
+Both suites also ran in the first part and failed there on Docker Hub's rate
+limit; that run is described next, and the two passing runs are at the end.
+The heads were checked again before the last part and had not moved.
+
+## The first part's suites: refused by Docker Hub, step given back then
 
 Every case passed, f3's among them, but `make driver-conformance` and `make
 build-link` failed for a reason outside the change and the machine: Docker
@@ -116,5 +128,48 @@ ok   lifecycle[linux]: doctor (DRV-25)
 guest linux: pass (skipped with --skip: shell)
 ```
 
-34 ok, no FAIL, no 429. `make build-link` is still to run: its base image is
-docker.io's, so it waits for Docker Hub's limit to reset.
+34 ok, no FAIL, no 429. `make build-link` had still to run: its base image is
+docker.io's, so it waited for Docker Hub's limit to reset.
+
+## build-link, 2026-12-25 03:00:59 to 03:06:16Z (session `macbook.attended-20261224T205406Z`)
+
+Run once, as documented, pulling from Docker Hub, with no registry mirror in
+finch. Docker Hub refused nothing.
+
+```
+make build-link RUNTIME=finch BUILD_LINK_OUT=<scratch>   # exit 0, 317 s
+runtime finch on darwin/arm64
+doctor warden doctor reports each part : pass
+1 the relay answers, in build mode : pass
+1s the relay answers, in shell mode : pass
+2 nothing else answers, in build mode : pass
+2s nothing else answers, in shell mode : pass
+3 nothing of an earlier build is visible : pass
+4-network-ipv6 a broken build network refuses the build : pass
+4-network-member a broken build network refuses the build : pass
+4-build-namespace-rule a broken build namespace refuses the build : pass
+4-build-namespace-ipv6 a broken build namespace refuses the build : pass
+4-resolver-rules a broken build namespace refuses the build : pass
+4-relay-namespace-rule a broken relay namespace refuses the build : pass
+4-relay-namespace-hook-rule a broken relay namespace refuses the build : pass
+4-relay-namespace-ipv6 a broken relay namespace refuses the build : pass
+4-net-raw a broken build container refuses the build : pass
+4-host-mount a broken build container refuses the build : pass
+4-engine a remote engine refuses the build : not run (finch has no remote engine; expected with finch)
+```
+
+`4-engine` cannot run on finch by its nature (AGENTS.md, Makefile). No
+container or warden network was left.
+
+```
+### net before 03:00:58Z
+lo0 inet: 13
+real	0m0.017s
+HTTP/2 200 
+utun: 6 bridge: 1
+### net after 03:06:16Z
+lo0 inet: 13
+real	0m0.005s
+HTTP/2 200 
+utun: 6 bridge: 1
+```
