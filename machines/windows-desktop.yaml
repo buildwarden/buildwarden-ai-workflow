@@ -1,6 +1,6 @@
 # Written by native/native-tick.sh (session). One line of reason, no logs.
 machine: windows-desktop
-last_run: 2026-12-24T06:10:03Z
+last_run: 2026-12-25T00:10:03Z
 outcome: idle
-reason: "idle: nothing is owed to windows-desktop's hosts (windows-hyperv, container-any, windows-any)"
+reason: "idle: nothing is owed to windows-desktop's hosts (windows-hyperv, container-any, windows-any); detached worktree .scratch/buildwarden/buildwarden-driver-hyperv/minimal-vm-hyperv has changes"
 since: 2026-12-20T06:10:02Z
