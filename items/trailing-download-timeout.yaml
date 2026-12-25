@@ -59,6 +59,18 @@ findings:
       buildwarden/buildwarden: f15996d190df8ae8794ddc76cffc332ecc0552f9
       buildwarden/buildwarden-relay: 7b97a00dea9513bf53b5a8b71f49aa0410a16924
       buildwarden/buildwarden-specs: 34b3d829f48d9fa24c1e82bbf1edabfcf0fd4c63
+  - id: f2
+    class: fix
+    rule: collector-inputs COLLIN-35
+    where: |-
+      buildwarden/buildwarden-specs:conformance/relay/session.go:617
+      703
+    text: 'In the harness''s relay a second Complete made while the first one waits skips the wait and sends POST /v1/complete at once, while PUT /v1/ledger is still open. COLLIN-35 and COLLOUT-29 allow it only after the ledger request is done, and the collector takes the first completion as the build''s result (COLLIN-24). Trigger: a claim with trailing_download_timeout_seconds 5, an artifact in progress, two /exit requests. Reproduced: the second Complete returned in under 1 ms, the collector had /v1/complete, and the ledger''s body had not ended. The wait this diff adds makes that window as long as the claim says. Suggested fix: a later Complete waits for the first (s.done) before it signals again, with a test; consider saying in GUEST-61 or GUEST-55 what a repeated /exit gets during the wait, and a case for it, since the real relay has the matching defect.'
+    by: cloud/20261225T164821Z
+    found_at:
+      buildwarden/buildwarden: f15996d190df8ae8794ddc76cffc332ecc0552f9
+      buildwarden/buildwarden-relay: 7b97a00dea9513bf53b5a8b71f49aa0410a16924
+      buildwarden/buildwarden-specs: 34b3d829f48d9fa24c1e82bbf1edabfcf0fd4c63
 marks:
   - step: design
     result: pass
