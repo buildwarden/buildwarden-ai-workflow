@@ -85,6 +85,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 43370aa9f8761f86814c09b0e24c89883c0b916b
       buildwarden/buildwarden-driver-qemu: 357a28ef731f541e5a3206d4be77dc07af884e62
+  - id: f3
+    class: note
+    rule: 'brief, out_of_scope: Windows guests'
+    where: buildwarden/buildwarden-driver-qemu:internal/qemu/firmware.go:27
+    text: For qemu-windows-guests. On x86-64 the firmware list puts Debian's combined /usr/share/ovmf/OVMF.fd before OVMF_CODE.fd, and a Windows VM pairs the first found with the separate store efiVarsPath finds (OVMF_VARS.fd). A combined image keeps its variables inside itself, here read-only, so the Windows Boot Manager entry would not be kept in the second flash. Read from the code, not run. Linux builds use the firmware alone and are not affected.
+    by: cloud/20261225T190232Z
+    found_at:
+      buildwarden/buildwarden: 43370aa9f8761f86814c09b0e24c89883c0b916b
+      buildwarden/buildwarden-driver-qemu: 357a28ef731f541e5a3206d4be77dc07af884e62
 marks:
   - step: design
     result: pass
