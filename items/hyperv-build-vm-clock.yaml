@@ -1,0 +1,3 @@
+item: hyperv-build-vm-clock
+title: The hyperv driver corrects its build VM's clock when a build starts, with its move to the relay image (evidence/minimal-vm-hyperv/guest-clock.patch)
+priority: 98
