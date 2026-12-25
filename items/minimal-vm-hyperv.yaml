@@ -86,6 +86,7 @@ questions:
     asked_at: 2026-12-25T00:54:30Z
     answer: 'Use public downloads only: the Alpine file, over 1 and 8 connections, with each disk'
     answered_at: 2026-12-25T01:29:15Z
+    applied: a597e4e0d6f89deba94435aaca5a676e376a454e
 findings:
   - id: f1
     class: note
