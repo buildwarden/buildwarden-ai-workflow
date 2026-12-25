@@ -36,6 +36,22 @@ For his design review; each is easily changed.
   needs no download.
 - The suite holds a driver to listing both keys or neither: it cannot see where a relay runs.
 
+In the build:
+
+- The design says the kit already refuses a string for a whole number. It did not: it took a quoted
+  number in the file (`relay_cpus = "4"`) as the number, as it does a flag's text. It now refuses one
+  for every integer key. No driver has had such a key.
+- The design ignores a malformed `memory_mib` in an entry that does not run. That holds for shapes. In a
+  binary's entry the manifest's own schema (relay-release-forms) types it, so the whole manifest is
+  refused, as before this change.
+- A `memory_mib` that is whole but over 2147483647 is refused as one that "cannot be read", as a file's
+  size too long to read is: the design's message would be untrue of it.
+- The driver contract's schema does not change, since it already takes the keys' names and type. Tier 1
+  wants the two files changed together, so the commit carries a `Tier1-Allow` trailer saying why, as
+  DRV-79 to DRV-84 did.
+- The suite's file of keys a driver does not list now gives each a value of the wrong type for that key:
+  its `5` was a right value for an integer key, and would not have shown that one was read.
+
 ## For the adopting items
 
 - 512 MiB is what every test boots the image with, not a measured minimum. The amd64 image also booted
