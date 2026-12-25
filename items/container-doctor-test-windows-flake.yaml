@@ -8,10 +8,24 @@ work:
   - repository: buildwarden/buildwarden-driver-container
     trunk: program/componentization
     branch: feat/container-doctor-test-windows-flake
+    pr: 7
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/container-doctor-test-windows-flake
-leases:
+    pr: 209
+hosts:
+  - macos-any
+triggers:
+  - kind: security
+    why: the branch changes internal/container/runtime_answers_test.go
+    by: wf
+    raised_at: 2026-12-25T20:23:40Z
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 01b80727a7944c027bf083e06238e289ee38ae48
+      buildwarden/buildwarden-driver-container: 8b0ebc8cb99efb6a9bac27cee6b57f27e0984948
     by: cloud/20261225T200437Z
-    until: 2026-12-25T22:04:50Z
+    when: 2026-12-25T20:23:40Z
+    note: 'driver-container PR 7, buildwarden PR 209; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
