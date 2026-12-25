@@ -68,3 +68,52 @@ Jeff, 2026-12-23: the relay-in-a-VM experiment for vz is worth a high-priority i
   VZ VM has no command line to read.
 - buildwarden's docs also cover `drivers.md` and `output.md`, which describe vz's relay as a host
   process (UX-01), beside the bootstrap page the brief names.
+- At build: the pin is v0.1.0-dev.3 and moves to v1.0.0-dev.1, the release Jeff approved for
+  both VM drivers and which is not published yet, before the native round: one constant in
+  `internal/vz/relay.go`. The PRs stay drafts until then.
+- At build: the kit is pinned at buildwarden 6835c2b, its trunk's head.
+- At build: the relay VM's constructor has no options: its two NICs, console and entropy source
+  are fixed, so nothing can ask it for a disk, a shared directory or a socket.
+- At build: the relay VM's size is checked right after the platform, before the image.
+- At build: a relay VM that stops after its start line and before its endpoint accepts says "the
+  relay VM stopped before its relay could be claimed (<how>): ...", a wording the design lacks.
+- At build: the console is read for 1 s after the VM stopped, since Virtualization.framework may
+  hold its end longer; a VM told to stop is waited for up to 10 s, then the driver warns and ends.
+- At build: "the console's last lines" are five, ending at a kernel panic's own line, as on qemu.
+- At build: the resolvers' refusal says "the Mac has only resolvers its relay VM cannot use in
+  <file>", since the build link is no longer the one reason; its fix names `[vm] build_link` only
+  when a server is inside it.
+- At build: build-link's evidence for the guest's DHCP lease is the link's address on the guest's
+  NIC: the relay VM logs no lease, and the image bakes no address.
+- At build: in build-link, the relay's own address may refuse a port it does not serve (its
+  kernel's reset); an IPv6 address of the Mac must get the `502`, since the relay VM has none; the
+  ledger is searched for each target's host and port, and a relay-side line must be recorded too.
+- At build: build-link's holders line wants each driver to hold both ends of exactly one pair, and
+  each end to be held beside it by exactly one of Virtualization.framework's processes, not the
+  same for both. A missing pair or process fails. With no start line in build B's `relay.log`, no
+  Mac address on its NAT, or no listener there, what aims at build B is "not run", never passed.
+- At build: buildwarden's `cli.md`, `corporate-networks.md`, `network-isolation.md`,
+  `architecture.md` and `overview.md` changed too, where they said that vz's relay is a host
+  process, or that no driver takes `upstream_allow` or the relay keys.
+
+## What only the Mac has yet to prove
+
+Nothing here was compiled with cgo or run on macOS: the gates ran on Linux, with VMs that are not
+real, and the Objective-C was only parsed against hand-written stand-ins for Apple's headers.
+
+- That the driver compiles with cgo against the real SDK, links and is signed; that
+  `make build-link` compiles; and the darwin-only tests (reap on live processes, the socket
+  pair's buffers at their exact size).
+- The relay VM on Virtualization.framework: the two NICs' order as eth0 and eth1, the console on
+  the pipe with nothing lost, the entropy source, the lease from the NAT, and the start line.
+- The VM's end: a power-off, a framework error and a stop each reported once (the VM's
+  delegate), and `panic=-1` stopping the VM instead of booting it again.
+- The two limits as Virtualization.framework gives them, and the Local Network error.
+- `lsof`'s view of the pair: one Virtualization.framework process holding each end.
+- All of AGENTS.md's native cases, 1 to 12, build-link and the throughput among them.
+
+## Merge order
+
+buildwarden-driver-vz first, then buildwarden, whose pages describe and link what the first adds.
+qemu-relay-vm's buildwarden PR changes sentences beside these; the later of the two merges the
+trunk and names both drivers.
