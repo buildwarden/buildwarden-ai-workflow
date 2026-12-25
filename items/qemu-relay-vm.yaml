@@ -29,14 +29,17 @@ work:
   - repository: buildwarden/buildwarden-driver-qemu
     trunk: program/componentization
     branch: feat/qemu-relay-vm
+    pr: 4
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/qemu-relay-vm
+    pr: 208
     after:
       - buildwarden/buildwarden-driver-qemu
 hosts:
   - macos-qemu
   - linux-kvm
+  - macos-any
 triggers:
   - kind: surface
     why: five relay keys under [driver.qemu] and [driver], relay.log, new refusals (KVM, firmware, VM size), new host requirements, the guide
@@ -74,7 +77,11 @@ marks:
     by: jeff
     when: 2026-12-25T18:32:56Z
     note: 'Jeff, card, 2026-12-25: Approve'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 43370aa9f8761f86814c09b0e24c89883c0b916b
+      buildwarden/buildwarden-driver-qemu: 357a28ef731f541e5a3206d4be77dc07af884e62
     by: cloud/20261225T183259Z
-    until: 2026-12-25T20:33:09Z
+    when: 2026-12-25T19:02:24Z
+    note: 'driver PR 4, buildwarden PR 208 (docs); real builds under emulation pass, build-link left to the hosts; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
