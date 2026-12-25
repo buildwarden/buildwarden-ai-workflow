@@ -11,14 +11,14 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | hyperv-relay-vm | 4 | queued | design (cloud, waits for relay-release-hyperv-disk) |
 | qemu-relay-vm | 4 | working | design (cloud, waits for relay-vm-footprint) |
-| relay-release-hyperv-disk | 4 | working | build (cloud, leased to cloud/20261225T171305Z) |
-| relay-shape-oci-image | 4 | working | design (cloud, leased to cloud/20261225T171305Z) |
-| relay-vm-footprint | 4 | working | validate/macos-any (host:macos-any) |
-| trailing-download-timeout | 4 | needs-host | validate/macos-any (host:macos-any) |
+| relay-release-hyperv-disk | 4 | pr-ready | publish (cloud) |
+| relay-shape-oci-image | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
+| relay-vm-footprint | 4 | working | merge (cloud) |
+| trailing-download-timeout | 4 | working | build (cloud) |
 | vz-relay-vm | 4 | working | design (cloud, waits for relay-vm-footprint) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| relay-simplify | 5 | working | build (cloud) |
+| relay-simplify | 5 | needs-jeff | build (cloud, waits for q1) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
 | runtime-former-values-removal | 8 | held |  |
@@ -92,8 +92,14 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-parity-ca-comment | 105 | idea |  |
 | container-guide-relay-package-image | 106 | idea |  |
 | go-relay-image-workflow-v1-tags | 107 | idea |  |
+| hyperv-prepare-tests-share-host-lock | 108 | idea |  |
 
 66 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- relay-shape-oci-image: design-review: the final design review, for seam (it adds the seam-8 shape oci-image/v1 (relay-shape-oci-image, prefix OCIIMAGE) and extends the harness's release attachment), security (the release's publish job gains packages: write and pushes to ghcr.io/buildwarden/relay, where the Go relay's tags and latest live), surface (new release files, manifest entry and image tag; a new -image option on release manifest; check-tag refuses versions below v1.0.0)
+- relay-simplify: q1 (blocks build): Removing check-pins --online also ends the weekly check that the VM image's kernel source can still be downloaded, which is not the unikernel's (f2). Should that check stay?
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -175,6 +181,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - relay-parity-ca-comment: an idea to scope: The parity run's comment (buildwarden-relay parity/driver/compare.go) says the two relays' CA and leaves have algorithms that differ on purpose; since relay-ecdsa-ca-windows-curl they are the same, RSA 2048 and ECDSA P-256, and are not compared only because they are random
 - container-guide-relay-package-image: an idea to scope: The container driver's guide says no image of ghcr.io/buildwarden/relay is supported, which is untrue of the Rust relay's, from v1.0.0-dev.1 on
 - go-relay-image-workflow-v1-tags: an idea to scope: buildwarden's relay-image workflow pushes ghcr.io/buildwarden/relay at any v* tag, so a buildwarden v1 tag before the Go relay is retired could overwrite a Rust relay release's image tag
+- hyperv-prepare-tests-share-host-lock: an idea to scope: Two buildwarden make test runs at once under one user fail in driver/hyperv's prepare tests, which share the image-prepare lock in the user's cache folder (driver/hostlock.go)
 
 ## Notes
 
