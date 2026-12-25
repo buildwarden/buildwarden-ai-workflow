@@ -12,6 +12,15 @@ Jeff, 2026-12-23: the relay-in-a-VM experiment for vz is worth a high-priority i
 - 2026-12-23: the claim goes over the VM's network.
 - 2026-12-23: the relay VM refuses private addresses like every other (relay-refuses-self-dial).
 - 2026-12-23: priority 4, ahead of the firecracker and hyperv work.
+- 2026-12-25 (q1.1, q1.2), in words: "For the relay vm's memory and vcpu footprint, let's have it
+  be configurable with sane defaults and minimum floors", and "the default on cpus maybe should
+  be 4 or half the detected CPUs rounded up, whichever is lower". That is relay-vm-footprint,
+  merged: this driver lists and honours `relay_memory_mb` and `relay_cpus`, with the release's
+  memory and the kit's default CPUs, and has no size of its own (Decision 14).
+- 2026-12-25 (q1.3), on a card: "Try the permission first". Jeff tries the Local Network
+  permission for the background job at the Mac before the round; if macOS gives it and it holds
+  after a rebuild, the round is scheduled and the launchd case must pass, and if not, the round
+  is attended. The claim's network is not reopened.
 
 ## For the designer
 
@@ -51,5 +60,11 @@ Jeff, 2026-12-23: the relay-in-a-VM experiment for vz is worth a high-priority i
   regression, and it is relay-reaches-host-public-address's.
 - The throughput case fails at more than 1.5 times the frozen copy's median on 8 HTTPS
   connections: the spike measured 1.2 with 4 CPUs.
+- The relay VM's limits are Virtualization.framework's own maximums
+  (`maximumAllowedCPUCount`, `maximumAllowedMemorySize`): relay-vm-footprint left them to this
+  item, and they are what the framework's validation would refuse anyway, now refused first
+  with the key to set.
+- The relay VM's size is checked in a native case from its kernel's lines in `relay.log`: a
+  VZ VM has no command line to read.
 - buildwarden's docs also cover `drivers.md` and `output.md`, which describe vz's relay as a host
   process (UX-01), beside the bootstrap page the brief names.

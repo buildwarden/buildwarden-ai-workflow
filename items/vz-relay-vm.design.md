@@ -1,18 +1,18 @@
 # vz-relay-vm: design
 
 Refs: driver = buildwarden-driver-vz at `origin/program/componentization` (f7ade69),
-kit = buildwarden at `origin/program/componentization` (2818fb36), relay release
-`v0.1.0-dev.3`, shape `relay-shape-linux-vm/v1.md` in buildwarden-specs.
+kit = buildwarden at `origin/program/componentization` (88824a2, which has
+relay-vm-footprint), relay release `v0.1.0-dev.3`, shape `relay-shape-linux-vm/v1.md` in buildwarden-specs.
 
 ## Decisions
 
 1. **The brief's approach, unchanged.** This is the driver's M6 adoption, with the image in
    place of the binary. For each build the driver starts the relay VM with one end of the
    socket pair and a NAT interface, waits for its address, and reports the claim endpoint on
-   it. The relay VM has 4 CPUs by default and the socket pair larger buffers. The host relay
-   process goes, with its signed copy and reap's search by process name. The driver's guide
-   restates the build-link guarantee, buildwarden's bootstrap mapping follows, and the
-   native build-link validation is run again.
+   it. The relay VM has the shared default CPUs of relay-vm-footprint and the socket pair
+   larger buffers. The host relay process goes, with its signed copy and reap's search by
+   process name. The driver's guide restates the build-link guarantee, buildwarden's
+   bootstrap mapping follows, and the native build-link validation is run again.
 2. **The relay comes from the kit's `relaysource.Get`**, which honours `relay_source`,
    `relay_shapes` and `relay_verify`, with one default source pinned in the driver: the URL
    of release `v0.1.0-dev.3`, the one qemu-relay-vm pins, a constant moved by an ordinary
@@ -23,14 +23,14 @@ kit = buildwarden at `origin/program/componentization` (2818fb36), relay release
    image the driver builds itself.
 4. **Nothing of the host relay stays**: no relay in `make build` or `dist/`, no `cmd/relay`
    tool in `go.mod`, no `relaySource`, `copyRelay`, `startHostRelay`, ad hoc `codesign` of a
-   copy, `RelayProcess` or `relayName`. `go.mod` moves to a kit commit at or after 84a20562.
+   copy, `RelayProcess` or `relayName`. `go.mod` moves to a kit commit at or after 88824a2.
    Why: the brief removes the host relay, and the Go relay with it on this driver.
 5. **The relay VM is made by the driver's Linux VM constructor**, the one idea
    vz-unused-linux-vm names, which loses its shared directory and its use of the driver's
    standard input and output. Exactly: the entry's kernel and initramfs, unchanged, from
    the build's work directory where `Get` copied them; `VZLinuxBootLoader` with the command
-   line `console=hvc0 panic=-1 warden.claim_token=<token>` and no other word; CPUs (asked,
-   q1.2); memory (asked, q1.1); two virtio NICs, the first on the relay's end of the build's
+   line `console=hvc0 panic=-1 warden.claim_token=<token>` and no other word; the CPUs and
+   memory of Decision 14; two virtio NICs, the first on the relay's end of the build's
    socket pair, the second on `VZNATNetworkDeviceAttachment`; a virtio entropy device; a
    virtio console on a pipe the driver reads. No disk, shared directory, socket device,
    balloon, graphics or other device. Why: LINUXVM-7 to LINUXVM-12 and LINUXVM-25; `panic=-1`
@@ -74,6 +74,16 @@ kit = buildwarden at `origin/program/componentization` (2818fb36), relay release
     beside the targets of today; and the holders line becomes "each socket pair's two ends
     are held by its own driver and Virtualization.framework's processes for that build, and
     by no other process".
+14. **The relay VM's size is the kit's to decide**, from `relay_memory_mb` and `relay_cpus`,
+    which the driver lists for `run` and `doctor` (DRV-72). `relaysource.CheckVMSize` is
+    called in the probe and `doctor` without a relay, and after `Get` with it, and the VM gets
+    exactly what it returns: unset, the release's `memory_mib` (512 in the pinned release) and
+    the kit's default CPUs (4, or half the Mac's, rounded up, whichever is lower). The driver
+    has no default of its own. It gives the check two limits (DRV-86),
+    Virtualization.framework's own: `VZVirtualMachineConfiguration.maximumAllowedCPUCount`
+    and `maximumAllowedMemorySize` (in MiB, rounded down), each `Virtualization.framework
+    allows on this Mac`. Why: they are what the framework's validation refuses, and nothing
+    is cut to fit.
 
 ## How it works
 
@@ -82,12 +92,14 @@ buildwarden-driver-vz:
 ```
 probe, doctor:
     as today (platform, image and its stamp, host link, resolvers by Decision 11)
-    + the three keys read and checked (the kit's; no download)
+    + the five keys read and checked (the kit's; no download), the size by
+      CheckVMSize without a relay (Decision 14)
 
 run:
     checks; state file; work dir; describe the build environment; disk clones
     r := relaysource.Get(source, shapes, Compatible [linux-vm/v1], Arch arm64,
                          check, Dir work dir, CacheDir, Log -> "[warden] ...")
+    size := relaysource.CheckVMSize(the two values, VZ's two limits, r)   # before any VM
     the socket pair, both ends with Decision 6's buffers
     the relay VM (Decision 5): console -> relay.log, token redacted (Decision 9)
     wait for the start line -> <address>:8301 (Decision 7); VM stops -> error (Decision 10)
@@ -112,7 +124,7 @@ on no command line of the Mac and not in `relay.log`. AGENTS.md's native cases f
 (Tests).
 
 buildwarden, docs only: `docs/development/bootstrap.md`'s vz row (the build's own relay VM,
-which alone holds the other end), `configuration.md` (the three keys on vz, the "Until a
+which alone holds the other end), `configuration.md` (the five keys on vz, the "Until a
 driver has" paragraph, vz's resolvers), `drivers.md` (the VZ section's "relay as a host
 process"), and `output.md` (`relay.log` on vz is the relay VM's console). The frozen copy
 and its pages' description of it are unchanged.
@@ -126,6 +138,10 @@ release is `v0.1.0-dev.3`, and the kit is pinned by its commit.
   `run` and `doctor`, as the driver contract has them. Defaults: the pinned release's URL,
   `["linux-vm/v1"]`, `none`. `describe` lists all three, with each default in its help, and
   `capabilities.relay_shapes: ["linux-vm/v1"]`.
+- **`relay_memory_mb`, `relay_cpus`** in the same tables, for `run` and `doctor`, integers,
+  with the kit's defaults and floors (Decision 14); `describe` lists both. No flag and no
+  variable. A `warden` older than the kit pin refuses the driver for them: the guide names
+  the version it needs, and `make build` builds one.
 - Lines: `[warden] Downloading relay 0.1.0-dev.3 from <source>` (the kit's, on a download
   only).
 - **`relay.log`** in the build's output directory: the relay VM's console, the token
@@ -145,7 +161,9 @@ release is `v0.1.0-dev.3`, and the kit is pinned by its commit.
     console is in <output>/relay.log`;
   - the resolvers' refusal, unchanged in form, now also for a Mac whose only resolvers are
     loopback ones: `... the Mac has only resolvers ... : 127.0.0.1 (loopback)`;
-  - the kit's refusals of the three keys and of the release, unchanged.
+  - the kit's refusals of the five keys, of the size and of the release, unchanged. With
+    this driver's limits: `<place>: 64 is more than the 10 CPUs that Virtualization.framework
+    allows on this Mac` / `set it to 10 or less`, and the same for memory in MiB.
 - **Gone**: `dist/warden-relay-darwin-arm64` and its row in "Building from source", the
   process `warden-relay-<id>`, the errors `starting relay: ...`, and the guide's "the relay
   runs on the Mac, so a loopback resolver is reachable".
@@ -157,16 +175,20 @@ release is `v0.1.0-dev.3`, and the kit is pinned by its commit.
   or public address of the Mac (a VPN's) is still reached through VZ's NAT and recorded.
 - No exit code changes.
 - **Docs in the same change**: the guide (Requirements, Building from source, Network
-  Architecture, The build link, the relay and its keys, `relay.log`), `how-it-works.md`,
-  AGENTS.md; and buildwarden's pages above.
+  Architecture, The build link, the relay, its keys and its VM's size, `relay.log`),
+  `how-it-works.md`, AGENTS.md; and buildwarden's pages above.
 
 ## Defaults and fallbacks
 
 - The default source is the pinned release, the default entry `linux-vm/v1`, the default
   check none. A source that cannot be read is an error: nothing else is tried (the kit),
   and there is no fallback to a host relay.
-- The relay VM: CPUs as q1.2 settles (asked: 4, no override); memory as q1.1 settles (asked).
-  The build VM's defaults (4 CPUs, 8192 MiB) are unchanged.
+- The relay VM's memory: the release's figure, which is also the floor; a release that states
+  none and no `relay_memory_mb` is refused (the kit).
+- The relay VM's CPUs: the kit's default, 4 on a Mac with 7 or more CPUs; floor 1.
+- The limits: Virtualization.framework's maximums, with no override. Nothing is raised or
+  lowered to fit, a default included.
+- The build VM's defaults (4 CPUs, 8192 MiB) are unchanged.
 - The socket pair's buffers: 256 KiB and 1 MiB, no override.
 - The waits for the start line and for the connection: 90 s each, the kit's `ClaimTimeout`,
   no override.
@@ -202,7 +224,9 @@ release is `v0.1.0-dev.3`, and the kit is pinned by its commit.
 - **Unit**: the relay VM's configuration as the constructor receives it (the files, the
   command line's words exactly, the two NICs in order, entropy, console, and no shared
   directory, disk or socket device); both ends' buffer sizes; the request given to `Get`;
-  the three keys from each place they can be set, and `describe`; the start line read from
+  the five keys from each place they can be set, and `describe`; the size the constructor
+  receives, unset and set, and what the check is given (both limits; no relay in the probe
+  and `doctor`, the relay in `run`), with a refusal before any VM starts; the start line read from
   console chunks, and a console with none; the redaction, across chunks; the connection's
   verdicts, with the Local Network error for `no route to host` alone; the watch: a stop
   before the claim sends one `exited` with the last lines, none after `ClaimRelay`
@@ -210,8 +234,12 @@ release is `v0.1.0-dev.3`, and the kit is pinned by its commit.
   reap with no relay search; `tools/build-link`'s new verdicts. The contract's static
   tier covers the keys.
 - **CI**: `make lint` for Linux, macOS and Windows, `make test`, `go mod tidy`.
-- **`macos-vz`** (an Apple Silicon Mac, no sudo but case 3's), the round run as q1.3 settles
-  (asked: an attended session, as minimal-vm-vz's):
+- **`macos-vz`** (an Apple Silicon Mac, no sudo but case 3's). Before the round, Jeff tries
+  the Local Network permission at the Mac: `probe.sh agent`, then `rebuild` and `agent` again.
+  When macOS lets him give it to the background job and it holds after the rebuild, the round
+  is the machine's scheduled one and case 7 must pass; otherwise the round is an attended
+  session's, as minimal-vm-vz's, and case 7 accepts either of its outcomes. The trial and its
+  outcome are in the round's evidence.
   1. AGENTS.md's cases 1 to 7, with case 4's leftovers being no `warden-driver-vz run` and
      no Virtualization.framework VM process of the build, and case 6's comparison allowing
      the relay's download line, its version in `relay.log` and the loopback resolvers'
@@ -229,5 +257,10 @@ release is `v0.1.0-dev.3`, and the kit is pinned by its commit.
      than 1.5 times the frozen copy's;
   6. `[vm] upstream_allow` listing the Mac's LAN address: a listener there is reached and
      recorded; without it, the relay's `502`;
-  7. a build started from a launchd agent: it either passes or ends with the Local Network
-     error; any other end fails the case.
+  7. a build started from a launchd agent: it passes where the permission was given; else it
+     either passes or ends with the Local Network error. Any other end fails the case;
+  8. the relay VM's size, read from `relay.log`'s kernel lines (its memory and the CPUs it
+     brought up): with nothing set, 512 MiB and the default CPUs; with `relay_memory_mb =
+     1024` and `relay_cpus = 2`, those, and the build passes; `relay_memory_mb = 256` and a
+     `relay_cpus` above Virtualization.framework's maximum each refused with no VM started,
+     and `relay_cpus = 0` by `doctor`.
