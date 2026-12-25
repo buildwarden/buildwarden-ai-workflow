@@ -14,9 +14,8 @@ Briefs: https://claude.ai/artifact/9SWkcDfNHh3KNS8Zg4RDtx.
 
 ## For the designer
 
-- It is after relay-ecdsa-ca-windows-curl, whose remedy Jeff has not chosen yet (asked
-  2026-12-25). If his choice is only to document the failure, the brief's `--write-out` build
-  is his to change.
+- It is after relay-ecdsa-ca-windows-curl, which gives the relay's authority an RSA key
+  (Jeff, 2026-12-25). The `--write-out` build here is that item's check on Windows.
 - The build also needs a relay release that carries the disk, which Jeff tags once both
   items it is after have merged.
 - The clock: evidence/minimal-vm-hyperv/guest-clock.patch, and the two tests it changes,

@@ -15,8 +15,22 @@
 - The Go relay's CA is RSA, so such a build works today and stops working when the hyperv driver
   moves to the Rust relay, whose CA is ECDSA.
 
-## Choices for Jeff, before the hyperv driver's M6 move
+## Decided by Jeff
 
-- A newer curl in the Windows image (recommended).
-- A note in the docs.
-- An RSA CA in the Rust relay.
+- 2026-12-25 (card): "Relay signs with an RSA key again", from the brief at
+  https://claude.ai/artifact/9SWkcDfNHh3KNS8Zg4RDtx. It changes, for the authority alone, his
+  choice of ECDSA P-256 for the authority and its leaves (m2-relay-core).
+
+## For the designer
+
+- `crates/relay-core/src/tls.rs` has the key, `KEY_ALGORITHM`, the curve and `SIGNATURE`; one
+  `Key` serves the authority and the leaves today, and the key identifier assumes a P-256 point.
+  The start log's `CA: ECDSA P-256` line and its test change. relay-simplify moves this crate.
+- m2-relay-core's Decision 6 ruled RSA out for RUSTSEC-2023-0071. That advisory is about the
+  `rsa` crate, which this does not bring.
+- graviola 0.4.6 on a cloud machine (Xeon 2.1 GHz), 200 keys of 2048 bits: median 35 ms, p95
+  110 ms, worst 156 ms. An RSA signature took 0.6 ms, once per site name; P-256 took 0.02 ms.
+- graviola's README: RSA key generation "is currently not side-channel safe. Avoid doing it in
+  untrusted multi-tenant or physical environments". The key lasts one build. The design's
+  Security part says what that means, container mode on a shared host included.
+- relay-guest-api fixes no algorithm (GUEST-42, GUEST-48), so no specification changes.
