@@ -47,3 +47,5 @@ leases:
   - step: design
     by: cloud/20261225T152049Z
     until: 2026-12-25T19:12:50Z
+    released: 2026-12-25T17:13:02Z
+    why: run ended
