@@ -139,3 +139,7 @@ marks:
     by: cloud/20261225T164821Z
     when: 2026-12-25T16:53:10Z
     note: 'f1, f2: a second completion during the wait answers at once; f3: GUEST-61 contradicts itself'
+leases:
+  - step: build
+    by: cloud/20261225T165306Z
+    until: 2026-12-25T18:53:20Z
