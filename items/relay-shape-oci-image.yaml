@@ -36,6 +36,8 @@ questions:
     blocks: design
     by: cloud/20261225T025607Z
     asked_at: 2026-12-25T03:13:26Z
+    answer: '1a: test it as a file first. 2: no ''rust'' in the name; the image is ghcr.io/buildwarden/relay:v1.0.0-dev.1, so the relay''s next pre-release is versioned v1.0.0-dev.1 and image tags are the release''s own tag. 1.0 is the intent once the componentization program finishes and the components settle'
+    answered_at: 2026-12-25T17:11:51Z
 leases:
   - step: design
     by: cloud/20261225T025607Z
