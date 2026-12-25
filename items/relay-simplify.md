@@ -62,7 +62,7 @@ Taken while building:
 1. buildwarden-specs#30.
 2. Jeff's tags on its merge: `conformance/v0.3.0-dev.8`,
    `relay-release-forms/v0.1.0-dev.6`, `relay-shape-linux-vm/v0.1.0-dev.3`.
-3. buildwarden-relay#31, pinned to the tags first: both suites' `go.mod`
+3. buildwarden-relay#31, kept a draft (not published) until it is pinned to the tags: both suites' `go.mod`
    without the `replace`, `INTERIM` empty, `conformance/README.md`'s table.
 
 `trailing-download-timeout` changed the harness on the trunk under the same
