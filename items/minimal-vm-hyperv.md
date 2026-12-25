@@ -25,8 +25,12 @@ Hyper-V boots only from UEFI, so it needs the same files in another format.
   The driver's start script moves the build VM's clock from the host's local time to UTC; its integration
   services stay off. The round tries it locally (evidence/minimal-vm-hyperv/guest-clock.patch);
   it ships in the driver's M6 move, not before: the old relay's clock has the same error, so alone
-  it breaks HTTPS on hosts far enough east of UTC. Case 5's build in B reaches the test's origin
-  by `[vm] upstream_allow`, which opens every port of that one address, the host's.
+  it breaks HTTPS on hosts far enough east of UTC.
+- 2026-12-25 (q3, card): "A follow-up item" releases the Hyper-V disk: the idea
+  relay-release-hyperv-disk, due before the hyperv driver's M6 move. This item merges with
+  the disk as a CI artifact only.
+- 2026-12-25 (q4, card): "Use public downloads only" for case 5: Alpine's netboot tarball over 1
+  and 8 connections with each disk; no server on the host.
 
 ## For the designer
 
@@ -86,9 +90,8 @@ Hyper-V boots only from UEFI, so it needs the same files in another format.
   and the throughput build are kept verbatim in the evidence.
 - The round's cases: adoption first (a fail there is a driver change, Jeff's); the
   driver's `make build-link`; the relay's log times within 2 s of the host's UTC; five
-  alternated builds per disk for the claim wait and the build's time; throughput of a
-  256 MiB body from an HTTP origin on the host's NAT address and of the pinned netboot
-  tarball over HTTPS, one connection and 8.
+  alternated builds per disk for the claim wait and the build's time; throughput of
+  the pinned netboot tarball over HTTPS, one connection and 8.
 - relay-vm-announce-address is merged into this branch, and hyperv-rounds-keep-service
   into the driver's trunk, before the round.
 - Build: the disk's formats (the UKI's PE sections, FAT32, GPT, fixed VHDX) are written by

@@ -125,8 +125,9 @@ a point release that moves both is still simple. Alpine keeps only a package's n
 build, so a locked stub URL can stop resolving; `appliance build -platform hyperv` then
 stops and names `cargo xtask appliance update`.
 
-**relay-shape-linux-vm** publishes the variant's files too; the manifest says nothing of
-releases or shapes.
+**No release carries the variant yet** (Jeff, q3): relay-shape-linux-vm releases the common
+image alone, and this item leaves the disk as CI's artifact. relay-release-hyperv-disk, an
+idea Jeff scopes before the hyperv driver's M6 move, gives it a specification and a release.
 
 **On windows-hyperv**, nothing of the relay's runs but the disk: the round takes CI's
 `appliance-x86_64-hyperv` of the pushed head, puts `appliance.vhdx` beside a copy of the
@@ -279,15 +280,12 @@ The init stays the trust boundary, and nothing in the build environment reaches 
      (the relay's first console line to its claim, by the pipe's times) and the whole
      build's time (the `warden` command, start to exit), of a one-line build.
   5. **Throughput, side by side**, A and B alternated, five builds each: a build that
-     fetches, through its relay, a 256 MiB body from an HTTP origin on the host's NAT
-     address, over one connection and over 8 at once, and a public HTTPS file of the
-     pins (Alpine's netboot tarball) over one and over 8; MiB/s from the guest's
-     fetch times, and each build's ledger verifies. This relay refuses private addresses,
-     so B's throughput project, and no other project of the round, sets in its
-     `warden.toml` `[vm] upstream_allow` to the origin's one address (the host's on
-     `warden-dev`, 192.168.250.1). A's sets none: its relay refuses the key and does not
-     refuse the address. The origin runs only while case 5 does. If the host's firewall
-     keeps a relay from it, no rule is changed: the evidence says so, and it goes to Jeff.
+     fetches, through its relay, a public HTTPS file of the pins (Alpine's netboot tarball)
+     over one connection and over 8 at once (Jeff, q4); MiB/s from the guest's fetch times,
+     and each build's ledger verifies. No project of the round sets `upstream_allow` and
+     nothing listens on the host: rounds 3 and 4 found a server there out of the relay VMs'
+     reach. The internet link may cap the figures, which the evidence says; finer ones are
+     relay-throughput-tuning's.
   The evidence gives cases 4 and 5 as medians and ranges, A beside B, with the machine,
   the driver's commit and both disks' sources. No figure has a limit: a result of B
   clearly slower than A's is a question to Jeff with the figures, not a fail. The
