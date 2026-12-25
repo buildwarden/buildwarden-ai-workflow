@@ -64,6 +64,14 @@ questions:
     answer: 'Local kit for this round only: the round pins the driver to kit trunk 84a20562 in its worktree only, uncommitted, for both disks; case 2 uses warden-dev. The real pin move waits for the driver''s M6 move.'
     answered_at: 2026-12-24T23:04:02Z
     applied: 3241358abef055815c5a573a4cbb8334eb7da9d8
+  - id: q3
+    text: Two designs each assumed the other releases the Hyper-V disk, so nothing does (f7). Who should put it into relay releases, before the hyperv driver's M6 move?
+    options:
+      - 'A follow-up item: this one merges with the disk as a CI artifact only'
+      - 'This item: it gains a specification of the image and the release work'
+    blocks: build
+    by: cloud/20261225T004619Z
+    asked_at: 2026-12-25T00:54:24Z
 findings:
   - id: f1
     class: note
