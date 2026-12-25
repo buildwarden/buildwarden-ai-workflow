@@ -290,3 +290,6 @@ leases:
       buildwarden/buildwarden-relay: f57e065749ad3f55f9a46f15832df1308fe4f374
       buildwarden/buildwarden-specs: 501a8ceb957e671621556f25fe5852a405819221
     why: published
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261225T212002Z
+    until: 2026-12-25T23:20:36Z
