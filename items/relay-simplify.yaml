@@ -46,6 +46,15 @@ triggers:
     by: cloud/20261225T025607Z
     raised_at: 2026-12-25T03:31:10Z
     reviewed_at: 2026-12-25T15:21:27Z
+questions:
+  - id: q1
+    text: Removing check-pins --online also ends the weekly check that the VM image's kernel source can still be downloaded, which is not the unikernel's (f2). Should that check stay?
+    options:
+      - 'Keep it: the weekly check stays, without its Hermit parts'
+      - 'Drop it: rely on appliance update and the copy the releaser keeps'
+    blocks: build
+    by: cloud/20261225T171305Z
+    asked_at: 2026-12-25T17:51:06Z
 findings:
   - id: f1
     class: fix
