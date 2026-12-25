@@ -163,7 +163,12 @@ marks:
     by: cloud/20261225T164821Z
     when: 2026-12-25T16:53:10Z
     note: 'f1, f2: a second completion during the wait answers at once; f3: GUEST-61 contradicts itself'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: f15996d190df8ae8794ddc76cffc332ecc0552f9
+      buildwarden/buildwarden-relay: 2c6d67565e6d5bc057ee06b46a475333389101cc
+      buildwarden/buildwarden-specs: 501a8ceb957e671621556f25fe5852a405819221
     by: cloud/20261225T165306Z
-    until: 2026-12-25T18:53:20Z
+    when: 2026-12-25T17:27:02Z
+    note: 'f1, f2, f3 fixed; f4''s comment corrected; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
