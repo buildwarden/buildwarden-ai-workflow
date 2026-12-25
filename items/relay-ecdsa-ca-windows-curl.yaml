@@ -48,3 +48,7 @@ marks:
     by: cloud/20261225T152049Z
     when: 2026-12-25T16:13:27Z
     note: 'RSA 2048 authority, ECDSA leaves; relay PR 28; gate and CI pass; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261225T152049Z
+    until: 2026-12-25T18:14:22Z
