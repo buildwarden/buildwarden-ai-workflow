@@ -184,3 +184,6 @@ leases:
       buildwarden/buildwarden-relay: 14e7a1a676f882006df4edd48c74ba1cf3a0e661
       buildwarden/buildwarden-specs: 44dc53ef13fed7d22b060b4139da9040cb59eb10
     why: the pin's move owes build and review first
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261225T200502Z
+    until: 2026-12-25T22:05:46Z
