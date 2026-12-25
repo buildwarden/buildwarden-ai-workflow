@@ -195,3 +195,7 @@ marks:
     by: cloud/20261225T191039Z
     when: 2026-12-25T21:55:14Z
     note: 'clean branch (#33), docker classic store fixed, trunk merged in; gate, CI and release dry run pass, oci-image suite 6/6 on both; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261225T191039Z
+    until: 2026-12-25T23:55:45Z
