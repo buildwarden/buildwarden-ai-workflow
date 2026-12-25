@@ -69,7 +69,7 @@ let them finish and record them.
 2. buildwarden/buildwarden-relay
 3. buildwarden/buildwarden
 
-buildwarden-relay's pins name buildwarden-specs' unmerged head (`INTERIM`, `501a8ce`), with the harness as
-`conformance/v0.3.0-dev.8`. After buildwarden-specs merges and its tags are made (`conformance`,
-`relay-claim`, `relay-guest-api`, `collector-inputs`, `collector-outputs`, `bootstrap-config`, each its next
-`-dev`), one commit in buildwarden-relay moves the pins to them and empties `INTERIM`, before buildwarden-relay merges.
+buildwarden-specs#28 is merged and its tags are pushed (all at `cd9ce20`), and buildwarden-relay's pins are at them:
+`conformance/v0.3.0-dev.8`, `relay-claim/v0.2.0-dev.6`, `relay-guest-api/v0.2.0-dev.5`,
+`collector-inputs/v0.2.0-dev.5`, `collector-outputs/v0.2.0-dev.6`, `bootstrap-config/v0.2.0-dev.5`. `INTERIM` is
+empty. What is left is buildwarden-relay, then buildwarden.
