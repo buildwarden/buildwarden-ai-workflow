@@ -10,15 +10,14 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
 | hyperv-relay-vm | 4 | queued | design (cloud, waits for relay-release-hyperv-disk) |
-| qemu-relay-vm | 4 | working | design (cloud, waits for relay-vm-footprint) |
+| qemu-relay-vm | 4 | unknown | see Notes |
 | relay-release-hyperv-disk | 4 | pr-ready | publish (cloud) |
-| relay-shape-oci-image | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
-| relay-vm-footprint | 4 | working | merge (cloud) |
+| relay-shape-oci-image | 4 | working | build (cloud, leased to cloud/20261225T185618Z) |
 | trailing-download-timeout | 4 | working | build (cloud) |
-| vz-relay-vm | 4 | working | design (cloud, waits for relay-vm-footprint) |
+| vz-relay-vm | 4 | working | design (cloud) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| relay-simplify | 5 | needs-jeff | build (cloud, waits for q1) |
+| relay-simplify | 5 | pr-ready | publish (cloud) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
 | runtime-former-values-removal | 8 | held |  |
@@ -94,12 +93,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | go-relay-image-workflow-v1-tags | 107 | idea |  |
 | hyperv-prepare-tests-share-host-lock | 108 | idea |  |
 
-66 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- relay-shape-oci-image: design-review: the final design review, for seam (it adds the seam-8 shape oci-image/v1 (relay-shape-oci-image, prefix OCIIMAGE) and extends the harness's release attachment), security (the release's publish job gains packages: write and pushes to ghcr.io/buildwarden/relay, where the Go relay's tags and latest live), surface (new release files, manifest entry and image tag; a new -image option on release manifest; check-tag refuses versions below v1.0.0)
-- relay-simplify: q1 (blocks build): Removing check-pins --online also ends the weekly check that the VM image's kernel source can still be downloaded, which is not the unikernel's (f2). Should that check stay?
+67 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -194,16 +188,10 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/windows-hyperv: the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
-- qemu-relay-vm: validate/linux-kvm: buildwarden/buildwarden-driver-qemu lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
-- the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- validate/macos-qemu: the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no native.checks.macos-qemu, so a round after any change of the branch re-runs the whole suite
-- validate/linux-kvm: the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
-- validate/macos-qemu: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-qemu, so a round after any change of the branch re-runs the whole suite
-- validate/linux-kvm: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
-- validate/macos-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
-- trailing-download-timeout: validate/macos-any: buildwarden/buildwarden-specs lists no native.unaffected.macos-any, so every change of its branch re-runs the host
 - trailing-download-timeout: validate/macos-any: buildwarden/buildwarden-relay lists no native.unaffected.macos-any, so every change of its branch re-runs the host
 - validate/macos-any: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
+- validate/macos-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-vz: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/macos-vz: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
+- item qemu-relay-vm: gh api repos/buildwarden/buildwarden-driver-qemu/pulls/4 --jq {number: .number, base: .base.ref, head: .head.sha, branch: .head.ref, mergeable: (.mergeable_state // "unknown"), merge_commit: (if .merged then (.merge_commit_sha // "") else "" end), draft: (.draft // false), merged: (.merged // false)}: exit status 1: gh: GitHub access to this repository is not enabled for this session. If this is the new name of a repository that this session has, use the old name. For any other repository: If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to the repository you need, then retry. If add_repo answers that read access is already available and you need GitHub API or write access, call add_repo again with access:"push" to attach the repository with credentials. If this session has no add_repo tool, it cannot add a repository itself: use another way your instructions give to reach the repository if there is one, and otherwise say so in your answer and go on with whatever does not need it. (HTTP 403)
