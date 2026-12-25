@@ -139,3 +139,7 @@ marks:
     by: cloud/20261225T190232Z
     when: 2026-12-25T19:09:32Z
     note: 'f1: build-link accepts q35''s SATA controller without checking for a disk on it'
+leases:
+  - step: build
+    by: cloud/20261225T190934Z
+    until: 2026-12-25T21:09:44Z
