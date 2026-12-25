@@ -200,3 +200,6 @@ leases:
       buildwarden/buildwarden-relay: 2c6d67565e6d5bc057ee06b46a475333389101cc
       buildwarden/buildwarden-specs: 501a8ceb957e671621556f25fe5852a405819221
     why: the pins move first
+  - step: build
+    by: cloud/20261225T193712Z
+    until: 2026-12-25T21:37:25Z
