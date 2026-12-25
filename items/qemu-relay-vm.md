@@ -17,6 +17,44 @@ adoption. The brief is "Brief: the QEMU driver moves to the Rust relay"
 - Intel and AMD hosts means Linux with KVM. Intel Macs are left out, since no machine here
   can validate one. The brief's page says so.
 
+## Decided without Jeff
+
+- The default source is release v0.1.0-dev.3, the first with the image and the refusal of
+  private addresses; the container driver's v0.1.0-dev.2 has neither.
+- The three keys are read as the container driver reads them, in this driver's own code: a
+  driver imports no other driver, and the kit has no shared reader.
+- The relay VM boots with `-no-reboot` and `panic=-1`, so that a panic or a reset ends it
+  instead of booting it again with the same token; and with no `warden.net` word, since
+  LINUXVM-12 allows no `warden.` word beyond the token and the static ones.
+- The relay's console is kept as `relay.log` in the output directory, with the claim token
+  replaced: the kernel prints its command line, token included (seen in the trial below).
+- A relay that stops before its claim is reported with `exited` (DRV-48), which warden
+  already turns into a cancelled claim; `capabilities.exited` stays false, since the
+  contract suite's case for it ends the build VM, which is qemu-build-vm-exit-watch's.
+- One machine type per host architecture for every VM, Windows' included, which stay
+  unvalidated on x86-64; `max` in place of `qemu64` under TCG on x86-64.
+- No UEFI firmware, and a `/dev/kvm` that cannot be opened, are refused with a fix, in place
+  of QEMU's failure; the absent-`/dev/kvm` fallback to TCG is kept as it is.
+- The build VM's kernel is Alpine 3.21's linux-virt, pinned by digest like busybox.
+- buildwarden's docs also cover `drivers.md`, `output.md` (`relay.log`) and
+  `network-isolation.md`'s metadata row, which describe this driver's relay and reach
+  (UX-01), beside the configuration and bootstrap pages the brief names.
+- `loop-profile.yaml` keeps `qemu-any` as it is and adds `linux-kvm`.
+- Filed relay-reaches-host-public-address (q1.2).
+
+## Tried (2026-12-25, a cloud Linux x86-64 sandbox, Ubuntu 24.04, qemu 8.2.2, TCG, no KVM)
+
+- The v0.1.0-dev.3 amd64 image on `q35`, 2 CPUs, 512 MiB, the build link as an inherited
+  stream socket (fd 3, the driver's netdev) and the user network with the claim port
+  forwarded: `relay 0.1.0-dev.3 started: mode vm, claim address 10.0.2.15:8301, build
+  interface eth0`, and the claim port answered 404 to a GET within 6 s.
+- With no claim token: `init: stopped: warden.claim_token is missing: ...`, an ACPI S5
+  power-off, and QEMU exited 0.
+- The kernel printed `Command line:` and `Kernel command line:` with the token.
+- Ubuntu 24.04's OVMF is `/usr/share/OVMF/OVMF_CODE_4M.fd` (split) and
+  `/usr/share/ovmf/OVMF.fd` (combined); none of the driver's three x86-64 paths exists.
+- Not tried: a build VM on the other end, KVM, arm64.
+
 ## For the designer
 
 - A relay release that carries the image must exist before the build: relay-shape-linux-vm
