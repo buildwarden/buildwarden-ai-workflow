@@ -71,6 +71,16 @@ findings:
       buildwarden/buildwarden: f15996d190df8ae8794ddc76cffc332ecc0552f9
       buildwarden/buildwarden-relay: 7b97a00dea9513bf53b5a8b71f49aa0410a16924
       buildwarden/buildwarden-specs: 34b3d829f48d9fa24c1e82bbf1edabfcf0fd4c63
+  - id: f3
+    class: fix
+    rule: relay-guest-api GUEST-61
+    where: buildwarden/buildwarden-specs:relay-guest-api/v1.md:770
+    text: 'GUEST-61 contradicts itself for an exchange whose closing record is in the ledger but whose last bytes are not sent yet. Its definition says such an exchange is still in progress, so at the limit (or at once without the field) the relay MUST cut it off, with the ledger holding "its open record and no closing one", which is already false for it. Neither implementation does so: relay-core lets a CLOSING exchange go on after cut_off() (gates.rs, aborted(), and its unit test), and so does the harness (session.go, Complete). Trigger: a build that stops reading a download, so that its last bytes block after the close is recorded, when the limit passes. Suggested fix: limit the cut-off clause to exchanges with no closing record, and say that one already closed is no longer waited for at the limit but may still be sent its last bytes; say the same in docs/running.md of buildwarden-relay.'
+    by: cloud/20261225T164821Z
+    found_at:
+      buildwarden/buildwarden: f15996d190df8ae8794ddc76cffc332ecc0552f9
+      buildwarden/buildwarden-relay: 7b97a00dea9513bf53b5a8b71f49aa0410a16924
+      buildwarden/buildwarden-specs: 34b3d829f48d9fa24c1e82bbf1edabfcf0fd4c63
 marks:
   - step: design
     result: pass
