@@ -67,6 +67,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: e525282f8b55f6ebf8d989aa0e242801c150fac2
       buildwarden/buildwarden-specs: 2434190046a17b35795436837a6ac4985e8f03da
+  - id: f2
+    class: note
+    rule: 'design: Decision 7 (a tag is never moved)'
+    where: buildwarden/buildwarden-relay:.github/workflows/release.yml:370
+    text: 'The step that tags the index takes any failure of skopeo inspect as meaning the tag is absent and runs imagetools create --tag. The earlier pre-check fails closed (it treats only ''manifest unknown'' as absent and stops on anything else). The read-back afterwards would not catch a tag written by someone else between the two steps, because by then the tag names this release''s index. It is low risk: only this job writes v1+ tags, and the concurrency group serialises it. Suggested: use the same ''manifest unknown'' test here, or record the pre-check''s answer and reuse it.'
+    by: cloud/20261225T185618Z
+    found_at:
+      buildwarden/buildwarden-relay: e525282f8b55f6ebf8d989aa0e242801c150fac2
+      buildwarden/buildwarden-specs: 2434190046a17b35795436837a6ac4985e8f03da
 marks:
   - step: design
     result: pass
