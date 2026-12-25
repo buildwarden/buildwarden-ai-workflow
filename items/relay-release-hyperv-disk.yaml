@@ -171,6 +171,11 @@ leases:
   - step: publish
     by: cloud/20261225T191039Z
     until: 2026-12-25T21:11:04Z
+    released: 2026-12-25T19:37:59Z
+    at:
+      buildwarden/buildwarden-relay: 14e7a1a676f882006df4edd48c74ba1cf3a0e661
+      buildwarden/buildwarden-specs: 44dc53ef13fed7d22b060b4139da9040cb59eb10
+    why: the pin's move owes build and review first
   - step: review
     by: cloud/20261225T185618Z
     until: 2026-12-25T21:36:35Z
