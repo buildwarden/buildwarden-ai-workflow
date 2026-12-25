@@ -1,0 +1,3 @@
+item: relay-ecdsa-ca-windows-curl
+title: 'Windows curl 8.8.0 fails with error 43 on HTTPS through the Rust relay when --write-out is used: its certificate parser does not know ecdsa-with-SHA256, which the relay''s CA signs with (the Go relay''s CA is RSA); curl 8.9.0 knows it. Choose: a newer curl in the image, a note in the docs, or an RSA CA'
+priority: 102
