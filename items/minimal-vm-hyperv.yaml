@@ -193,10 +193,14 @@ marks:
     by: cloud/20261224T235057Z
     when: 2026-12-24T23:55:08Z
     note: 'trunk merged in (relay PR 26); conflicts in ci.yml and appliance.rs, both sides'' checks kept; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+  - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: e428bb7c7283ed3c2fc419610ae2cfb02ee1d3f9
+    by: cloud/20261224T235057Z
+    when: 2026-12-25T00:05:45Z
+    note: 'delta: trunk merge keeps both sides'' checks; f5, f6 notes'
 leases:
   - step: validate/windows-hyperv
     by: host:windows-hyperv/windows-desktop.attended-20261224T234706Z
     until: 2026-12-25T19:47:28Z
-  - step: review
-    by: cloud/20261224T235057Z
-    until: 2026-12-25T01:55:40Z
