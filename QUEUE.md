@@ -9,15 +9,14 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| hyperv-relay-vm | 4 | queued | design (cloud, waits for relay-release-hyperv-disk) |
-| qemu-relay-vm | 4 | unknown | see Notes |
-| relay-release-hyperv-disk | 4 | pr-ready | publish (cloud) |
-| relay-shape-oci-image | 4 | working | build (cloud, leased to cloud/20261225T185618Z) |
-| trailing-download-timeout | 4 | working | build (cloud) |
-| vz-relay-vm | 4 | working | design (cloud) |
+| hyperv-relay-vm | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
+| qemu-relay-vm | 4 | needs-host | validate/linux-kvm (host:linux-kvm, leased to host:linux-kvm/linux-amd64-tester1.attended-20261225T200010Z) |
+| relay-shape-oci-image | 4 | working | build (cloud, leased to cloud/20261225T191039Z) |
+| trailing-download-timeout | 4 | working | build (cloud, leased to cloud/20261225T204644Z) |
+| vz-relay-vm | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
-| relay-simplify | 5 | pr-ready | publish (cloud) |
+| container-doctor-test-windows-flake | 5 | needs-jeff | design-review (jeff) |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
 | runtime-former-values-removal | 8 | held |  |
@@ -92,8 +91,17 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | container-guide-relay-package-image | 106 | idea |  |
 | go-relay-image-workflow-v1-tags | 107 | idea |  |
 | hyperv-prepare-tests-share-host-lock | 108 | idea |  |
+| qemu-tcg-cloud-image-heartbeat-lost | 109 | idea |  |
+| qemu-agents-doc-slips | 110 | idea |  |
+| cloud-golangci-lint-version | 111 | idea |  |
 
-67 items have merged (`items/done/`).
+69 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- hyperv-relay-vm: design-review: the final design review, for surface (five new relay_* keys, relay.log, doctor Relay row, new refusals; removes make relay/relay-disk targets; guide changes), security (narrows what a build reaches; enables Time Synchronization host channel; changes how the relay disk is fetched and verified), departure (Decision 14: a host's own public address stays reachable via relay and WinNAT, documented not refused, short of the brief's no-host-services use case)
+- vz-relay-vm: design-review: the final design review, for surface (adds relay_* keys to vz, relay.log, new errors; removes darwin relay binary and process; guide and buildwarden pages change), security (build-link boundary moves from a host relay process to a relay VM on VZ shared NAT; claim over that NAT; builds lose global IPv6, loopback/link-local resolvers dropped)
+- container-doctor-test-windows-flake: design-review: the final design review, for security (the branch changes internal/container/runtime_answers_test.go)
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -176,6 +184,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - container-guide-relay-package-image: an idea to scope: The container driver's guide says no image of ghcr.io/buildwarden/relay is supported, which is untrue of the Rust relay's, from v1.0.0-dev.1 on
 - go-relay-image-workflow-v1-tags: an idea to scope: buildwarden's relay-image workflow pushes ghcr.io/buildwarden/relay at any v* tag, so a buildwarden v1 tag before the Go relay is retired could overwrite a Rust relay release's image tag
 - hyperv-prepare-tests-share-host-lock: an idea to scope: Two buildwarden make test runs at once under one user fail in driver/hyperv's prepare tests, which share the image-prepare lock in the user's cache folder (driver/hostlock.go)
+- qemu-tcg-cloud-image-heartbeat-lost: an idea to scope: Under slow emulation (qemu without KVM), a warden build from alpine:3.21 with the qemu driver stopped twice with 'build guest unresponsive (no heartbeat for 30s)' (cloud container, qemu 8.2.2, driver-qemu 3d549ec, 2026-12-25); with HVF on the Mac nine such builds passed, and the cause is not known
+- qemu-agents-doc-slips: an idea to scope: driver-qemu's docs name two wrong things: AGENTS.md case 5's 'make assets' at the pin (it is 'make relay-vm', then 'ARCH=aarch64 tools/build-vm/build-initramfs.sh'), and the cache as ~/.cache/warden where macOS has ~/Library/Caches/warden (AGENTS.md case 7, docs/driver.md)
+- cloud-golangci-lint-version: an idea to scope: The cloud session's golangci-lint is 2.14.0 while buildwarden's CI pins 2.15.0, and 2.14.0 fails make lint on the trunk (SA4023 in driver/hyperv/setup.go), so every build mark of a buildwarden branch is refused there
 
 ## Notes
 
@@ -188,10 +199,19 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/windows-hyperv: the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
+- qemu-relay-vm: validate/linux-kvm: buildwarden/buildwarden-driver-qemu lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
+- qemu-relay-vm: validate/macos-any: buildwarden/buildwarden-driver-qemu lists no native.unaffected.macos-any, so every change of its branch re-runs the host
+- the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
+- validate/macos-qemu: the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no native.checks.macos-qemu, so a round after any change of the branch re-runs the whole suite
+- validate/linux-kvm: the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
+- validate/macos-any: the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
+- validate/macos-qemu: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-qemu, so a round after any change of the branch re-runs the whole suite
+- validate/linux-kvm: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
+- validate/macos-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - trailing-download-timeout: validate/macos-any: buildwarden/buildwarden-relay lists no native.unaffected.macos-any, so every change of its branch re-runs the host
 - validate/macos-any: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
-- validate/macos-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-vz: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/macos-vz: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
-- item qemu-relay-vm: gh api repos/buildwarden/buildwarden-driver-qemu/pulls/4 --jq {number: .number, base: .base.ref, head: .head.sha, branch: .head.ref, mergeable: (.mergeable_state // "unknown"), merge_commit: (if .merged then (.merge_commit_sha // "") else "" end), draft: (.draft // false), merged: (.merged // false)}: exit status 1: gh: GitHub access to this repository is not enabled for this session. If this is the new name of a repository that this session has, use the old name. For any other repository: If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to the repository you need, then retry. If add_repo answers that read access is already available and you need GitHub API or write access, call add_repo again with access:"push" to attach the repository with credentials. If this session has no add_repo tool, it cannot add a repository itself: use another way your instructions give to reach the repository if there is one, and otherwise say so in your answer and go on with whatever does not need it. (HTTP 403)
+- the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
+- validate/macos-any: the profile of buildwarden/buildwarden-driver-container at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
