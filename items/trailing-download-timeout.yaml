@@ -187,3 +187,6 @@ leases:
     until: 2026-12-26T13:48:01Z
     released: 2026-12-25T17:51:41Z
     why: session ended
+  - step: validate/macos-any
+    by: host:macos-any/macbook.attended-20261225T175157Z
+    until: 2026-12-26T13:52:10Z
