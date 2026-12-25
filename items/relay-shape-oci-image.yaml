@@ -142,3 +142,7 @@ marks:
     by: cloud/20261225T185618Z
     when: 2026-12-25T20:07:39Z
     note: 'f1 fixed (stray binary removed, test guards pin dirs); specs harness moved to v0.3.0-dev.9 so check-release passes; relay pin at e65a6fd; relay gate passes; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: build
+    by: cloud/20261225T185618Z
+    until: 2026-12-25T22:16:20Z
