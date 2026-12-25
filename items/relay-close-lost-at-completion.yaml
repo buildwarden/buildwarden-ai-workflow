@@ -23,6 +23,14 @@ findings:
     by: cloud/20261225T013536Z
     found_at:
       buildwarden/buildwarden-relay: cb5d2c79e86c74fd6d4bc098991c8a014cbda54b
+  - id: f2
+    class: fix
+    rule: What goes to Jeff
+    where: buildwarden/buildwarden-relay:crates/relay-core/src/proxy.rs:709
+    text: 'The fix is a question to Jeff, not code. The brief says the fix "leaves alone what a completion does to an exchange still in progress". The branch changes it: a proxied response or an input whose body is on its way when the build completes is now cut before its last bytes and its connection closed, where the trunk delivered all of it, unrecorded. The note lists this under "Decided without Jeff" ("Before, the build got all of it, unrecorded") and docs/running.md documents it. Trigger: a download running beside POST /exit that ends after the ledger has (a_response_whose_close_cannot_be_recorded_never_reaches_its_end shows it; the trunk fails that test by sending the end). The brief''s other sentence, that the close is recorded before the build can have the whole of a recorded response, points to the cut, so the two sentences conflict for this case and the choice is his. Ask: may a response still in progress when the build completes be cut before its end? Options: yes, as built (recommended: the build never gets a whole response its ledger does not close); or no, deliver its end unrecorded after a completion, as the trunk does, and cut only when the ledger stream has failed.'
+    by: cloud/20261225T013536Z
+    found_at:
+      buildwarden/buildwarden-relay: cb5d2c79e86c74fd6d4bc098991c8a014cbda54b
 marks:
   - step: build
     result: pass
