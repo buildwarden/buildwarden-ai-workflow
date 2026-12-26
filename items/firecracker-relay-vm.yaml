@@ -57,6 +57,14 @@ findings:
     by: cloud/20261226T175104Z
     found_at:
       buildwarden/buildwarden-driver-firecracker: 93e066418beb1f5a44b3d23c8c4d9173e44586a3
+  - id: f3
+    class: fix
+    rule: 'LOOP.md Review: guards the checks'
+    where: buildwarden/buildwarden-driver-firecracker:internal/firecracker/command_test.go:52
+    text: 'TestDescribe asserted the exact set of config keys describe lists (none). The assertion is removed for TestDescribeRelayKeys, which skips any key it does not know (''if !ok { continue }''), so an unexpected key passes, and no comment says why the intent holds. Trigger: add a setting with Key driver.firecracker.extra to Settings: describe lists it and all of make test passes (tried). Suggested fix: fail in TestDescribeRelayKeys on a key that is not one of the five; if the looser check is wanted, ask Jeff.'
+    by: cloud/20261226T175104Z
+    found_at:
+      buildwarden/buildwarden-driver-firecracker: 93e066418beb1f5a44b3d23c8c4d9173e44586a3
 marks:
   - step: design
     result: pass
