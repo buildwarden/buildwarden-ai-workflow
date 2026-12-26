@@ -13,3 +13,7 @@ work:
     branch: feat/driver-statement-firecracker
 hosts:
   - linux-kvm
+leases:
+  - step: build
+    by: cloud/20261226T221045Z
+    until: 2026-12-27T00:11:40Z
