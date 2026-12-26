@@ -1,5 +1,5 @@
 item: container-relay-v1-pin
-title: The container driver still runs relay v0.1.0-dev.2, which can lose the ledger's last records and lacks the trailing download timeout
+title: The container driver runs relay release v1.0.0-dev.1 by default
 kind: fix
 priority: 4
 after:
@@ -13,6 +13,8 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/container-relay-v1-pin
+    after:
+      - buildwarden/buildwarden-driver-container
 hosts:
   - macos-any
   - macos-finch
