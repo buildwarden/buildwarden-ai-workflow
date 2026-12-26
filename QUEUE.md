@@ -9,7 +9,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| firecracker-relay-vm | 4 | needs-host | validate/linux-kvm (host:linux-kvm, leased to host:linux-kvm/linux-amd64-tester1.attended-20261226T181426Z) |
+| firecracker-relay-vm | 4 | working | validate/linux-kvm (host:linux-kvm, leased to host:linux-kvm/linux-amd64-tester1.attended-20261226T181426Z) |
 | firecracker-relay-vm-docs | 4 | queued | build (cloud, waits for firecracker-relay-vm) |
 | hyperv-relay-vm | 4 | needs-host | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261226T051027Z) |
 | hyperv-relay-vm-docs | 4 | queued | build (cloud, waits for hyperv-relay-vm) |
@@ -95,6 +95,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-bind-test-port-race | 113 | idea |  |
 | firecracker-many-builds-tuning | 114 | idea |  |
 | program-doc-registry-first | 115 | idea |  |
+| firecracker-keep-vms-names-ended-vm | 116 | idea |  |
 
 75 items have merged (`items/done/`).
 
@@ -185,6 +186,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - relay-bind-test-port-race: an idea to scope: relay's TestBindSelfIP can fail when another listener takes one of its freed ports
 - firecracker-many-builds-tuning: an idea to scope: Tune the firecracker driver for many builds at once: balance the host's CPUs and memory between relay and build VMs, by the slot count
 - program-doc-registry-first: an idea to scope: The program document puts the driver registry before the copy removals (PR 36)
+- firecracker-keep-vms-names-ended-vm: an idea to scope: --keep-vms says that the build VM is still running when it has already ended
 
 ## Notes
 
