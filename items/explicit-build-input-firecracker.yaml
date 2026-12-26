@@ -1,0 +1,15 @@
+item: explicit-build-input-firecracker
+title: The firecracker driver takes no Containerfile
+kind: fix
+priority: 4
+after:
+  - explicit-build-input
+  - driver-statement-firecracker
+brief:
+  problem: 'The firecracker driver''s part of explicit-build-input: it stops turning a Containerfile''s FROM line into a cloud image, drops the containerfile capability, takes the kit that has explicit-build-input, and its guide says to name a script, with --image or an image it prepared. Jeff approved the brief on a card, 2026-12-26: https://claude.ai/artifact/QtDcBH1wEEfffUqu6hT7th'
+work:
+  - repository: buildwarden/buildwarden-driver-firecracker
+    trunk: program/componentization
+    branch: feat/explicit-build-input-firecracker
+hosts:
+  - linux-kvm
