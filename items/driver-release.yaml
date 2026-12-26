@@ -1,0 +1,19 @@
+item: driver-release
+title: A tag releases a driver with its registry entries, qemu first
+kind: scoped
+priority: 4
+after:
+  - kit-lookups-outside-warden-tree
+  - driver-registry-suite
+brief:
+  problem: x
+work:
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/driver-release
+  - repository: buildwarden/buildwarden-driver-qemu
+    trunk: program/componentization
+    branch: feat/driver-release
+hosts:
+  - macos-qemu
+  - linux-kvm
