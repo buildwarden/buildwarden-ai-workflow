@@ -2,7 +2,7 @@
 
 Refs: driver = buildwarden-driver-qemu at `origin/program/componentization` (25bc70c),
 kit = buildwarden at `origin/program/componentization` (88824a2, which has
-relay-vm-footprint), relay release `v0.1.0-dev.3`, shape `relay-shape-linux-vm/v1.md` in
+relay-vm-footprint), relay release `v1.0.0-dev.1`, shape `relay-shape-linux-vm/v1.md` in
 buildwarden-specs.
 
 ## Decisions
@@ -18,9 +18,10 @@ buildwarden-specs.
    well as an arm64 one, and make assets builds for either. The native build-link check
    expects the host's loopback, the LAN and the metadata address to be refused. The driver's
    guide, and buildwarden's configuration and bootstrap pages, follow.
-2. **One default source, pinned in the driver**: the URL of release `v0.1.0-dev.3`, the first
-   that carries the image and refuses private addresses, a constant moved by an ordinary
-   change. Why: the relay a build gets does not depend on the day.
+2. **One default source, pinned in the driver**: the URL of release `v1.0.0-dev.1` (Jeff, q2;
+   `v0.1.0-dev.3` until then), which carries the image, refuses private addresses, keeps the
+   last exchange's end in the ledger and takes the trailing download timeout; a constant moved
+   by an ordinary change. Why: the relay a build gets does not depend on the day.
 3. **One compatible entry, `linux-vm/v1`**, which is also the default of `relay_shapes`, for
    the host's architecture (`Arch` is the host's `GOARCH`). Why: the relay VM runs the host's
    architecture, and a binary entry would need an image the driver builds itself.
@@ -131,7 +132,7 @@ nothing), `output.md` (`relay.log`), `network-isolation.md`'s metadata row and
 `bootstrap.md`'s qemu rows. The frozen copy and its pages' description of it are unchanged.
 
 **Merge order**: the driver first, then buildwarden. No tag of Jeff's is needed: the relay
-release is `v0.1.0-dev.3`, and the kit is pinned by its commit.
+release is `v1.0.0-dev.1`, and the kit is pinned by its commit.
 
 ## What a user sees
 
@@ -143,7 +144,7 @@ release is `v0.1.0-dev.3`, and the kit is pinned by its commit.
   with the defaults and floors of Decision 6; `describe` lists both. No flag and no variable.
   A `warden` older than the kit pin refuses the driver for them: the guide names the version
   it needs, and `make build` builds one.
-- Lines: `[warden] Downloading relay 0.1.0-dev.3 from <source>` (the kit's, on a download
+- Lines: `[warden] Downloading relay 1.0.0-dev.1 from <source>` (the kit's, on a download
   only).
 - **`relay.log`** in the build's output directory: the relay VM's console, the token
   replaced by `<claim token>`. With `-v` it is also on standard error, as today.
@@ -230,7 +231,7 @@ release is `v0.1.0-dev.3`, and the kit is pinned by its commit.
      relay VM, since `make assets` no longer does; the new relay's lines, its `relay.log` and
      its refusals join the differences allowed;
   2. a default build twice: the first downloads the release, the second does not; `warden
-     inspect` passes, and `relay.log` has `relay 0.1.0-dev.3 started: mode vm` and no token;
+     inspect` passes, and `relay.log` has `relay 1.0.0-dev.1 started: mode vm` and no token;
   3. `relay_source` as a local copy of the release with `relay_verify = "manifest"`, then
      `relay_verify` naming a wrong digest, which fails before any VM boots;
   4. `relay_source` as a release directory whose initramfs is an empty file: the build

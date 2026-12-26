@@ -19,6 +19,9 @@ adoption. The brief is "Brief: the QEMU driver moves to the Rust relay"
   is documented as reached through the relay; refusing it is relay-reaches-host-public-address,
   which does not block this item.
 
+- 2026-12-26 (q2), on a card: "Yes, push both". Relay v1.0.0-dev.1 is published, so the
+  driver's pin moves to it before the driver merges, and the hosts run again.
+
 ## Read from that answer, not said by Jeff
 
 - Intel and AMD hosts means Linux with KVM. Intel Macs are left out, since no machine here
@@ -26,8 +29,8 @@ adoption. The brief is "Brief: the QEMU driver moves to the Rust relay"
 
 ## Decided without Jeff
 
-- The default source is release v0.1.0-dev.3, the first with the image and the refusal of
-  private addresses; the container driver's v0.1.0-dev.2 has neither.
+- The default source was release v0.1.0-dev.3, the first with the image and the refusal of
+  private addresses, until q2's answer; the container driver's v0.1.0-dev.2 has neither.
 - The three keys are read as the container driver reads them, in this driver's own code: a
   driver imports no other driver, and the kit has no shared reader.
 - The relay VM boots with `-no-reboot` and `panic=-1`, so that a panic or a reset ends it
@@ -51,9 +54,16 @@ adoption. The brief is "Brief: the QEMU driver moves to the Rust relay"
 - The relay VM's limits: the host's physical memory, and 32 CPUs on every host, one number below
   what QEMU's machines take, not each accelerator's own maximum. relay-vm-footprint left both to
   this item. `macos-qemu` tries 32 under HVF.
-- The pinned release stays v0.1.0-dev.3, the newest. It lacks relay-close-lost-at-completion's fix
-  (the last response's end can be missing from the ledger when the build completes right after it)
-  and the RSA authority; both come with the next release's pin, an ordinary change.
+- The pinned release, v1.0.0-dev.1 (q2), brings what v0.1.0-dev.3 lacked:
+  relay-close-lost-at-completion's fix (the last response's end is in the ledger when the build
+  completes right after it), the RSA authority, and `[relay] trailing_download_timeout_seconds`.
+  Its image has dev.3's kernel, by digest, and memory; only its init and relay differ.
+- The kit pin stays 88824a2: its relaysource reads the new release's manifest, whose Hyper-V and
+  container image entries it passes over. The trailing timeout is `warden`'s to send, so it needs
+  a `warden` of 0.7.0-dev.8 or later, which the guide says; `make build`'s, at the pin, has not
+  the key.
+- buildwarden's `cli.md` and `configuration.md` say that this driver's relay takes that key: the
+  trunk merged in said that no driver's does.
 - Case 5's comparison runs the linked copy from a buildwarden checkout at the pin: this
   repository's `make assets` no longer builds the Go relay VM that copy needs.
 - At build: the driver finds the build VM's kernel and initramfs beside itself only. A buildwarden
@@ -95,6 +105,11 @@ buildwarden-driver-qemu first, then buildwarden, whose pages describe and link w
   QEMU refused 513 CPUs on `virt` (`max ... is 512`), 256 on `q35` (`APIC ID 255 is
   invalid`), and more memory than the host has (`cannot set up guest memory`, exit 1).
 - Not tried: a build VM on the other end, KVM, HVF.
+- 2026-12-26, v1.0.0-dev.1 as the driver's default, direct-boot builds under TCG on `q35`: the
+  pinned kit downloaded the release, and with `relay_verify = "manifest"` built with it; an
+  `upstream_allow` address was carried and 169.254.169.254 answered 502. With kit v0.7.0-dev.8's
+  `warden` and a 60 s trailing timeout, a download still running at the end was waited for and
+  recorded whole. All ledgers verified.
 
 ## For the designer
 
