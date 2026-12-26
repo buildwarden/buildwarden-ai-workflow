@@ -1,0 +1,10 @@
+item: driver-registry-suite
+title: The driver-registry specification has a suite, for a registry and for a client
+kind: scoped
+priority: 4
+brief:
+  problem: x
+work:
+  - repository: buildwarden/buildwarden-specs
+    trunk: program/componentization
+    branch: feat/driver-registry-suite
