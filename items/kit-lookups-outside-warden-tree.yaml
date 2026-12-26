@@ -57,6 +57,11 @@ findings:
     found_at:
       buildwarden/buildwarden: bd4a0daf625b040624a0d63e48804977e816df9f
       buildwarden/buildwarden-driver-qemu: 4d74824f1bc6eae46d11657743893b92219dcb60
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden: 201d23564238e0aae80d07d376c1ed095d034d3d
+      buildwarden/buildwarden-driver-qemu: 4d74824f1bc6eae46d11657743893b92219dcb60
+    closed_by: cloud/20261226T224327Z
 marks:
   - step: design
     result: pass
