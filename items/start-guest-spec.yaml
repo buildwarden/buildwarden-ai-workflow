@@ -1,0 +1,3 @@
+item: start-guest-spec
+title: 'The driver contract''s start message names only the guest''s system, so a driver that states two guests of one system (vm: and container:, or two architectures) cannot tell which was asked for; no driver states two today'
+priority: 120
