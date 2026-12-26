@@ -23,6 +23,9 @@ VM image in place of a VM built from the Go relay. The model is qemu-relay-vm.
 - `firecracker-firewalld-refused` is closed with this brief: build-link-firecracker took it in, and
   setup, doctor and the per-build check ask firewalld the zone of each upstream TAP.
 - buildwarden's pages are an item of their own, as he chose for hyperv-relay-vm.
+- What linux-vm-reset-machines's q1 settled (LINUXVM-22) leaves the design unchanged: a relay image
+  that stops before it reads the kernel's log halts, and its Firecracker process stays up. The
+  driver sees no exit then, so the build ends when the claim's wait does, and teardown kills the VM.
 
 ## Known
 
