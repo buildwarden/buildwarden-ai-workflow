@@ -199,7 +199,11 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261225T200010Z
     when: 2026-12-25T20:52:31Z
     note: 'Every linux-kvm case passes at driver-qemu 3d549ec / buildwarden 48a0133: doctor/setup, direct, FROM alpine:3.21 and --image builds, every end, conformance --guest linux, build-link exit 0 (1318 pass, 4 n/a, no unresponsive guest; public address carried and recorded), relay download once, manifest/wrong-digest/empty-initramfs, relay VM 512 MiB/1 CPU by default; evidence/qemu-relay-vm/linux-kvm-3d549ecbedc1.md'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 955c5e2ced36bfe69f7cb906cad19688aebd1f13
+      buildwarden/buildwarden-driver-qemu: 60cf92f3ce01dcc1e68aca52f58cd286a225756f
     by: cloud/20261226T032555Z
-    until: 2026-12-26T05:25:59Z
+    when: 2026-12-26T03:44:34Z
+    note: 'relay pin v1.0.0-dev.1; trunk merged into PR 208; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
