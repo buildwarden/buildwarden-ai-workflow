@@ -334,3 +334,6 @@ leases:
       buildwarden/buildwarden: 418f05e84389edd700a46ddac4a1d4b5351e0e1b
       buildwarden/buildwarden-driver-vz: 66ac80b584c778136835ebb5ea2c6728a29f8fc0
     why: 'the head moved to 66ac80b during the round; at 9a2b2ef case 8''s empty initramfs failed: evidence/vz-relay-vm/macos-vz-9a2b2ef75c89.md'
+  - step: validate/macos-any
+    by: host:macos-any/macbook.attended-20261226T034628Z
+    until: 2026-12-27T00:21:04Z
