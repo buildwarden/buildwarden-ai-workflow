@@ -46,7 +46,10 @@ marks:
     by: cloud/20261226T221045Z
     when: 2026-12-26T22:31:52Z
     note: full pass; note f1 (the guide's reason for refusing an old warden)
-leases:
   - step: validate/macos-vz
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-vz: e186b47a743500408f0da068abb66f572048e208
     by: host:macos-vz/macbook.attended-20261226T223641Z
-    until: 2026-12-27T18:36:47Z
+    when: 2026-12-26T22:44:08Z
+    note: 'cases 1, 2 and 5, the item''s own round: describe as the note says, one build verified, suite 35 ok; evidence/driver-statement-vz/macos-vz-e186b47a7435.md'
