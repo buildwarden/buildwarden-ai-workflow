@@ -52,3 +52,7 @@ marks:
     by: jeff
     when: 2026-12-26T23:19:45Z
     note: 'Jeff on a card, 2026-12-26: Approve all three'
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261226T232502Z
+    until: 2026-12-27T01:25:40Z
