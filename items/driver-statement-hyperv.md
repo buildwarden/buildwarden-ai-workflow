@@ -14,6 +14,8 @@ docs/service.md on `main` as the instructions (the page is there once the progra
 ## Decided by Jeff
 
 - 2026-12-26 (card): one item per machine's drivers; this one is Hyper-V's.
+- 2026-12-26 (card, q1): Jeff pushed the kit tag v0.7.0-dev.9 at 00d479da; the driver pins it, and the
+  check that refuses a pin at a commit stays as it is.
 
 ## Decided without Jeff
 
@@ -23,7 +25,7 @@ docs/service.md on `main` as the instructions (the page is there once the progra
   driver embeds is built for amd64 alone.
 - PowerShell and Hyper-V itself are not stated: `external` holds program names on `PATH` and
   services, the brief names the service alone, and `doctor` checks the rest.
-- docs/driver.md says which `warden` the driver needs: one later than 0.7.0-dev.8.
+- docs/driver.md says which `warden` the driver needs: 0.7.0-dev.9 or later.
 
 ## The installed service
 
