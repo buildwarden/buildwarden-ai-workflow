@@ -40,7 +40,12 @@ docs/design/driver-registry.md.
 - The initramfs keeps its own warden-io, so that program is in the driver twice: 2.6 MB of 43.
 - The files are not compressed, and the kit gets no shared type for them: each driver has its own few
   lines, as Hyper-V does.
+- The qemu repository gains `make test-assets`, the check of the embedded files that CI runs after
+  `make build`.
+- `buildlink.CheckStamp` takes the channel it wants, and `buildlink.StampState` the check's result,
+  so that a stamp in a file and an embedded one are judged by the same code. Only the kit called them.
 
 ## Merge order
 
 buildwarden, then buildwarden-driver-qemu.
+The driver's `go.mod` names a commit of this item's buildwarden branch, which its merge keeps.
