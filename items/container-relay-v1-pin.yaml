@@ -20,3 +20,7 @@ hosts:
   - macos-finch
   - container-any
   - linux-any
+leases:
+  - step: build
+    by: cloud/20261226T221045Z
+    until: 2026-12-27T00:21:33Z
