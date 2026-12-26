@@ -65,6 +65,15 @@ findings:
     found_at:
       buildwarden/buildwarden-relay: 34e2c563804257f129fa5829c2434baeb3081536
       buildwarden/buildwarden-specs: 2815256e9e197c2e086133dd41faa8f990108bfb
+  - id: f2
+    class: note
+    rule: design, Security (never claimable twice with one token)
+    where: buildwarden/buildwarden-specs:relay-shape-linux-vm/v1.md:196
+    text: Behaviour the trunk has; this diff does not cause it. "Ends at its first reset, whatever resets it" binds only the launcher of a machine with no power-off (LINUXVM-25). For a machine that powers off, panic= stays the launcher's free choice, and LINUXVM-23 now says that no rule has its launcher end it at a reset. With panic=1 there and a hypervisor that restarts on a reset (qemu without -no-reboot), a kernel panic boots the image again with the same token, so the claim is offered twice. A rule that every launcher ends the machine at its first reset, or gives no panic= that resets, would close it. The approved design does not ask for one, so it would be an item of its own, if Jeff wants it.
+    by: cloud/20261226T173215Z
+    found_at:
+      buildwarden/buildwarden-relay: 34e2c563804257f129fa5829c2434baeb3081536
+      buildwarden/buildwarden-specs: 2815256e9e197c2e086133dd41faa8f990108bfb
 marks:
   - step: design
     result: pass
