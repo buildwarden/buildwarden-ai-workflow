@@ -89,7 +89,11 @@ marks:
     by: jeff
     when: 2026-12-26T23:19:54Z
     note: 'Jeff on a card, 2026-12-26: Approve all three'
-leases:
   - step: validate/linux-any
+    result: pass
+    at:
+      buildwarden/buildwarden: 68cdbb852d8a8456788a2a47f8dfc1a5fa96f392
+      buildwarden/buildwarden-driver-container: c2c80b611642da792b60a2fce37356518405e43c
     by: host:linux-any/linux-amd64-tester1.attended-20261226T223641Z
-    until: 2026-12-27T18:37:03Z
+    when: 2026-12-26T23:50:01Z
+    note: 'podman and docker, rootless and rootful: default builds download and run relay 1.0.0-dev.1, trailing 30s keeps the background download whole, v0.1.0-dev.2 stops with the configuration page''s error, conformance 35 ok each (three reruns through a temporary mirror after Docker Hub 429s, removed); evidence/container-relay-v1-pin/linux-any-c2c80b611642.md'
