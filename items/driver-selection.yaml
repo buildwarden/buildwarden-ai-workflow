@@ -52,6 +52,14 @@ findings:
     by: cloud/20261226T224327Z
     found_at:
       buildwarden/buildwarden: 0e1c86de440bab7489600ebb01f384af775cde5a
+  - id: f2
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden:cmd/warden/driversel.go:174
+    text: 'A named driver that speaks only other contract versions is not refused as the design says. Trigger: a warden-driver-old on PATH whose describe has spec_version [2], and `warden build --driver old` or `warden driver which --driver old --guest plan9 --json`. Design, "The reasons, the same wherever one is shown" and "A named driver does not fit": `driver "old": speaks driver contract 2, and warden speaks 1`. Shown: `driver "old" (<path>) speaks contract versions [2], and warden speaks 1`, and in the JSON path and found are empty though the file was found and run, and guest and guest_source are empty though --guest was given (the last also for a named driver that is not installed). DRV-5 as changed asks for the first of the four that does not hold, but its version is reported before its host and guest. The otherContractError is read by meetDriver alone, so the version fix text in driverStatement.fit is unreachable outside its test. Suggested fix: for a build, a shell and driver which, put the statement of an otherContractError through the same fit, keep the found path, and resolve the guest asked for before the lookup result is reported; add the case to the named-driver tests. If the present text is wanted, that is a departure for Jeff.'
+    by: cloud/20261226T224327Z
+    found_at:
+      buildwarden/buildwarden: 0e1c86de440bab7489600ebb01f384af775cde5a
 marks:
   - step: design
     result: pass
