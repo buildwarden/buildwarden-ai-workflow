@@ -1,0 +1,12 @@
+item: firecracker-relay-vm-docs
+title: buildwarden's pages say that the firecracker driver runs the Rust relay
+kind: fix
+priority: 4
+after:
+  - firecracker-relay-vm
+brief:
+  problem: firecracker-relay-vm moves the firecracker driver to the Rust relay's released Linux VM image. buildwarden's guide and reference still describe the Go relay for it (its keys, its VM's size, relay.log, what a build reaches, its boot assets). They change once the driver has merged.
+work:
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/firecracker-relay-vm-docs
