@@ -50,7 +50,11 @@ marks:
     by: host:macos-any/macbook.attended-20261226T210932Z
     when: 2026-12-26T21:18:13Z
     note: 'at buildwarden 943df64: every command exit 0 on its first run, uncached; the specs repository has no profile, so nothing was run there; evidence/registry-design-on-trunks/macos-any-943df64d398e.md'
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: 943df64d398e5e9739fc2ae9f4be251cd6982969
+      buildwarden/buildwarden-specs: 35d1f62d06c9bcbddb1b88bb6185efa9c23dfc42
     by: machine:windows-desktop/windows-desktop.20261226T212003Z
-    until: 2026-12-26T23:20:42Z
+    when: 2026-12-26T21:20:59Z
+    note: merged as buildwarden/buildwarden b46d62a7ad1a8bf33a406c9a436acacc952316ef, buildwarden/buildwarden-specs e733025fb308a3441a06786a74083e0861acf8e8
