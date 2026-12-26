@@ -317,6 +317,14 @@ marks:
     by: cloud/20261226T041344Z
     when: 2026-12-26T04:16:43Z
     note: 'f11: a test holds that the console watch stops the VM; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+  - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: 418f05e84389edd700a46ddac4a1d4b5351e0e1b
+      buildwarden/buildwarden-driver-vz: 7979ee601dd7233f979f7b8ea82893e34421a11c
+    by: cloud/20261226T041653Z
+    when: 2026-12-26T04:18:47Z
+    note: 'delta: f11''s test; no finding'
 leases:
   - step: validate/macos-vz
     by: host:macos-vz/macbook.attended-20261226T034628Z
@@ -326,6 +334,3 @@ leases:
       buildwarden/buildwarden: 418f05e84389edd700a46ddac4a1d4b5351e0e1b
       buildwarden/buildwarden-driver-vz: 66ac80b584c778136835ebb5ea2c6728a29f8fc0
     why: 'the head moved to 66ac80b during the round; at 9a2b2ef case 8''s empty initramfs failed: evidence/vz-relay-vm/macos-vz-9a2b2ef75c89.md'
-  - step: review
-    by: cloud/20261226T041653Z
-    until: 2026-12-26T06:16:58Z
