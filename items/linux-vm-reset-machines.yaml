@@ -43,3 +43,7 @@ marks:
     by: jeff
     when: 2026-12-26T17:00:46Z
     note: 'Jeff, card, 2026-12-26: Approve both designs'
+leases:
+  - step: build
+    by: cloud/20261226T170051Z
+    until: 2026-12-26T19:01:07Z
