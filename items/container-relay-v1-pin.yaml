@@ -27,10 +27,12 @@ triggers:
     why: the branch changes internal/container/relay.go
     by: wf
     raised_at: 2026-12-26T22:32:00Z
+    reviewed_at: 2026-12-26T23:19:54Z
   - kind: surface
     why: the branch changes docs/guide.md
     by: wf
     raised_at: 2026-12-26T22:32:00Z
+    reviewed_at: 2026-12-26T23:19:54Z
 findings:
   - id: f1
     class: note
@@ -82,6 +84,11 @@ marks:
     by: host:container-any/macbook.attended-20261226T223641Z
     when: 2026-12-26T22:44:29Z
     note: same finch as macos-finch, whose cases ran once, as the item's note says; evidence/container-relay-v1-pin/container-any-c2c80b611642.md
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-26T23:19:54Z
+    note: 'Jeff on a card, 2026-12-26: Approve all three'
 leases:
   - step: validate/linux-any
     by: host:linux-any/linux-amd64-tester1.attended-20261226T223641Z
