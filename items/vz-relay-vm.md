@@ -21,6 +21,13 @@ Jeff, 2026-12-23: the relay-in-a-VM experiment for vz is worth a high-priority i
   permission for the background job at the Mac before the round; if macOS gives it and it holds
   after a rebuild, the round is scheduled and the launchd case must pass, and if not, the round
   is attended. The claim's network is not reopened.
+- 2026-12-25, on a card: "Yes, skip it for this change": the macos-vz round leaves out AGENTS.md's
+  case 3 (image prepare), which needs his `sudo`. The change touches neither the image prepare code
+  nor the `warden-io` it installs, and the case passed on 2026-12-17 (extract-vz). Later changes
+  still owe it.
+- 2026-12-25, in words: "For now I'm not going through have direct access, so using the terminal is
+  preferred": the round runs from Terminal, which macOS's Local Network privacy exempts, and does
+  not wait for the permission. An early build at e1d418e passed that way, with nobody at the Mac.
 
 ## For the designer
 
