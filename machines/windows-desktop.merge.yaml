@@ -1,6 +1,6 @@
 # Written by native/native-tick.sh (merge). One line of reason, no logs.
 machine: windows-desktop
-last_run: 2026-12-26T04:55:03Z
-outcome: idle
-reason: "idle: no merge owed"
-since: 2026-12-26T04:55:03Z
+last_run: 2026-12-26T17:50:02Z
+outcome: merged
+reason: "merged: linux-vm-reset-machines"
+since: 2026-12-26T17:50:02Z
