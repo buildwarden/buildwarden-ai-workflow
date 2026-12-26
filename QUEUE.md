@@ -13,7 +13,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | firecracker-relay-vm-docs | 4 | queued | build (cloud, waits for firecracker-relay-vm) |
 | hyperv-relay-vm | 4 | needs-host | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261226T051027Z) |
 | hyperv-relay-vm-docs | 4 | queued | build (cloud, waits for hyperv-relay-vm) |
-| linux-vm-reset-machines | 4 | needs-jeff | build (cloud, waits for q1) |
+| linux-vm-reset-machines | 4 | working | build (cloud, leased to cloud/20261226T173215Z) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
 | vm-from-host-path | 6 | held |  |
@@ -95,12 +95,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-release-rehearse-publish | 112 | idea |  |
 | relay-bind-test-port-race | 113 | idea |  |
 | firecracker-many-builds-tuning | 114 | idea |  |
+| program-doc-registry-first | 115 | idea |  |
 
 74 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- linux-vm-reset-machines: q1 (blocks build): May linux-vm/v1 differ from the approved design on the two points below, where the design states a fact that turned out wrong? 1. How the MMIO devices are described (Decision 3; LINUXVM-8, LINUXVM-9). The design says that `virtio_mmio.device=` words describe the devices, and that the order of the words is the order of the devices. On Firecracker with ACPI, which is how the driver runs it, that is not where the kernel gets them. Firecracker describes each device twice, in its ACPI tables and by a word. The kernel takes the ACPI ones, and the words then fail with "-EBUSY: can't request region" (stop-a.console and stop-b.console; Firecracker's docs/kernel-policy.md says the same, and calls the words deprecated). The words are used only with acpi=off (stop-c.console). Firecracker 1.17.0 and 1.18.0 write both in the same order, so today's driver is right either way. But another launcher could follow the design's words with its ACPI tables in another order, and its build link and upstream link would be swapped. Proposed: the devices may be described by ACPI tables, by the words, or by both in the same order, and the order the kernel finds them in is what counts, as it already is for PCI. 2. A boot that stops very early (Decision 6; LINUXVM-22). The design says that the image MUST reset a machine that cannot power off, because the released image does. The released image learns which kind of machine it is on from the kernel's log. If the boot stops before that (a failed mount, or a log that cannot be read or has lost its first records), it tries a power-off on every machine (appliance/init/src/boot.rs). On Firecracker that halts the VM, which then stays up. The relay never starts, so nothing can be claimed. Proposed: an image that stops before it knows whether the machine can power off MUST NOT reset it, and the text says that a machine with no power-off may then stay up, halted, until its launcher stops it. Otherwise the released image does not meet the rule, and only a new image and release, which the brief rules out, would. LINUXVM-8, 9 and 22 wait for the answer. The rest of the design does not depend on it and is being built.
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -188,6 +185,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - relay-release-rehearse-publish: an idea to scope: A pull request's release dry run runs the publish job's image steps against a local registry, so a fault in them shows before a real tag
 - relay-bind-test-port-race: an idea to scope: relay's TestBindSelfIP can fail when another listener takes one of its freed ports
 - firecracker-many-builds-tuning: an idea to scope: Tune the firecracker driver for many builds at once: balance the host's CPUs and memory between relay and build VMs, by the slot count
+- program-doc-registry-first: an idea to scope: The program document puts the driver registry before the copy removals (PR 36)
 
 ## Notes
 
