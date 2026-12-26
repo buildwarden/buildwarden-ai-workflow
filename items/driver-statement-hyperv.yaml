@@ -59,3 +59,7 @@ marks:
     by: cloud/20261226T224327Z
     when: 2026-12-26T23:34:35Z
     note: full pass; note f1 (the guide's reason for refusing an old warden)
+leases:
+  - step: validate/windows-hyperv
+    by: host:windows-hyperv/windows-desktop.attended-20261226T234109Z
+    until: 2026-12-27T19:42:34Z
