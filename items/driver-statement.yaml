@@ -24,16 +24,29 @@ work:
   - repository: buildwarden/buildwarden-driver-container
     trunk: program/componentization
     branch: feat/driver-statement
-    after: [buildwarden/buildwarden]
+    after:
+      - buildwarden/buildwarden
   - repository: buildwarden/buildwarden-driver-qemu
     trunk: program/componentization
     branch: feat/driver-statement
-    after: [buildwarden/buildwarden]
+    after:
+      - buildwarden/buildwarden
 hosts:
   - macos-qemu
   - linux-kvm
   - container-any
-leases:
-  - step: design
+triggers:
+  - kind: seam
+    why: the driver contract's describe gains spec_version, host, guests and external and loses contract, guest_os and vm
     by: jeff
-    until: 2026-12-26T22:24:31Z
+    raised_at: 2026-12-26T20:25:55Z
+  - kind: surface
+    why: a driver built before this change is refused; the drivers guide's text for driver authors changes
+    by: jeff
+    raised_at: 2026-12-26T20:25:55Z
+marks:
+  - step: design
+    result: pass
+    by: jeff
+    when: 2026-12-26T20:25:55Z
+    note: written in the thread after Jeff approved the brief; his final review is asked on a card
