@@ -126,10 +126,14 @@ marks:
     by: host:macos-any/macbook.attended-20261226T234135Z
     when: 2026-12-26T23:44:01Z
     note: 'at buildwarden af57807: every command exit 0 on its first run, uncached; evidence/driver-selection/macos-any-af57807daf3b.md'
-leases:
   - step: validate/macos-vz
+    result: pass
+    at:
+      buildwarden/buildwarden: af57807daf3b818740e148fbdedfdce057462a66
     by: host:macos-vz/macbook.attended-20261226T234135Z
-    until: 2026-12-27T19:41:53Z
+    when: 2026-12-26T23:44:05Z
+    note: 'at buildwarden af57807: with nothing configured a build uses vz and says so; --guest linux gives qemu, or its missing programs; evidence/driver-selection/macos-vz-af57807daf3b.md'
+leases:
   - step: validate/windows-hyperv
     by: host:windows-hyperv/windows-desktop.attended-20261226T234109Z
     until: 2026-12-27T19:42:52Z
