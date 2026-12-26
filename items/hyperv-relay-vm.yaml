@@ -132,7 +132,10 @@ marks:
     by: cloud/20261226T032615Z
     when: 2026-12-26T04:44:08Z
     note: 'PR 9 at 2417d7c; buildwarden''s docs are hyperv-relay-vm-docs; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: 2417d7c728e1304c8f3c5d80886234920ef4e24e
     by: cloud/20261226T044424Z
-    until: 2026-12-26T06:44:29Z
+    when: 2026-12-26T04:44:40Z
+    note: full review at 390c7f3, deltas at dced389 and 2417d7c by fresh reviewers; f1-f4 fixed. buildwarden's pages, reviewed with them, are now hyperv-relay-vm-docs
