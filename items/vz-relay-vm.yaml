@@ -392,3 +392,7 @@ marks:
     by: host:macos-any/macbook.attended-20261226T044011Z
     when: 2026-12-26T04:41:28Z
     note: 'at buildwarden-driver-vz 7979ee6, buildwarden e93b8e1: every command exit 0 on its first run, uncached; evidence/vz-relay-vm/macos-any-7979ee601dd7-e93b8e16e60d.md'
+leases:
+  - step: build
+    by: cloud/20261226T044137Z
+    until: 2026-12-26T06:41:41Z
