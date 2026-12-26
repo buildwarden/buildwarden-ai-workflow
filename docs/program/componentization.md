@@ -249,11 +249,12 @@ alternatives are the ones weighed in those sessions.
     the unikernel out of the relay; Jeff then archives them, and nothing is
     raised upstream.
 16. **`buildwarden-relay` goes public at M1.**
-17. **An index of known drivers** lets a driver be updated on its own
-    schedule. It is the program's last phase and needs its own design. *Amended 2026-12-26
-    (`program-doc-registry-first`):* the index is the driver registry, whose
-    design Jeff approved on 2026-12-14, and it is no longer the last phase:
-    the copies' removal (K3b) and the Go relay's retirement follow it.
+17. **An index of known drivers** lets a driver be updated on its own schedule.
+    It is the program's last phase and needs its own design. *Amended
+    2026-12-26 (`program-doc-registry-first`):* the index is the driver
+    registry, whose design Jeff approved on 2026-12-14, and it is no longer the
+    last phase: the copies' removal (K3b) and the Go relay's retirement follow
+    it.
 
 Decisions 18 and 19 are this design's.
 
@@ -1136,19 +1137,19 @@ it was approved.
 **2026-12-26, by `program-doc-registry-first`**, on a decision Jeff took that
 day. The driver registry and its adoption come before the copies' removal, so
 that no phase asks a user to install a driver by hand and each removal deletes
-code that nothing runs. The Go relay is retired after the removals, not
-before, because the copies still use it: the copied container driver compiles
-`cmd/relay`, and the VM drivers' copies run it too, in a relay VM or, for vz, as a host process.
-The costs: the copies and the Go relay stay longer; the command line and the
-defaults change before the program lands, as the registry's design lists under
-Breaks; all five drivers need another native round; and Jeff pushes at least
-one release tag per driver. That a downloaded vz binary with today's ad hoc
-signature runs on another Mac is still to be tested. Jeff took two more decisions with it:
-a pre-release `warden` may pick pre-release drivers, since everything released
-before the program lands is a pre-release; and vz's releases are built and
-signed on his Mac, not on a GitHub runner. Added: closing amendments to
-Decisions 4 and 17 and to the closing paragraph of **Order**; waves 7 and 8;
-and a bullet of the **Security note**.
+code that nothing runs. The Go relay is retired after the removals, not before,
+because the copies still use it: the copied container driver compiles
+`cmd/relay`, and the VM drivers' copies run it too, in a relay VM or, for vz,
+as a host process. The costs: the copies and the Go relay stay longer; the
+command line and the defaults change before the program lands, as the
+registry's design lists under Breaks; all five drivers need another native
+round; and Jeff pushes at least one release tag per driver. That a downloaded
+vz binary with today's ad hoc signature runs on another Mac is still to be
+tested. Jeff took two more decisions with it: a pre-release `warden` may pick
+pre-release drivers, since everything released before the program lands is a
+pre-release; and vz's releases are built and signed on his Mac, not on a GitHub
+runner. Added: closing amendments to Decisions 4 and 17 and to the closing
+paragraph of **Order**; waves 7 and 8; and a bullet of the **Security note**.
 Amended in place, with the wording each had:
 
 - The Driver index row of **Where the program ends**: "Driver index | To be
