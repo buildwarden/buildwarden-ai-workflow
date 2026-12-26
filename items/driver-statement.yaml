@@ -113,13 +113,19 @@ marks:
     by: host:macos-any/macbook.attended-20261226T210932Z
     when: 2026-12-26T21:18:21Z
     note: 'at buildwarden 67f43c7, driver-container 56d2c17, driver-qemu 2fd9e18: every command exit 0 on its first run, uncached; evidence/driver-statement/macos-any-67f43c75913b.md'
+  - step: validate/macos-qemu
+    result: pass
+    at:
+      buildwarden/buildwarden: 67f43c75913b88577f657231869b2ff367099da0
+      buildwarden/buildwarden-driver-container: 56d2c17009151de95cf167afb312796946666e27
+      buildwarden/buildwarden-driver-qemu: 2fd9e18015ca3d862b07874db71f9623ae59def0
+    by: host:macos-qemu/macbook.attended-20261226T210932Z
+    when: 2026-12-26T21:18:28Z
+    note: 'the design''s native tests: describe as designed, suite 35 ok with --guest linux, one Linux build verified; evidence/driver-statement/macos-qemu-2fd9e18015ca.md'
 leases:
   - step: validate/linux-kvm
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T210957Z
     until: 2026-12-27T17:10:10Z
-  - step: validate/macos-qemu
-    by: host:macos-qemu/macbook.attended-20261226T210932Z
-    until: 2026-12-27T17:13:25Z
   - step: validate/container-any
     by: host:container-any/macbook.attended-20261226T210932Z
     until: 2026-12-27T17:14:17Z
