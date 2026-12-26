@@ -99,7 +99,10 @@ marks:
     by: cloud/20261226T175104Z
     when: 2026-12-26T18:05:49Z
     note: 'built to the design; draft PR 4; no VM booted here (no /dev/kvm); the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden-driver-firecracker: 93e066418beb1f5a44b3d23c8c4d9173e44586a3
     by: cloud/20261226T175104Z
-    until: 2026-12-26T20:06:11Z
+    when: 2026-12-26T18:10:01Z
+    note: 'full pass: f1 to f4 to fix, f5 a note'
