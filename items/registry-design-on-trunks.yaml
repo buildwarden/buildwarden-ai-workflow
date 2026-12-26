@@ -42,3 +42,7 @@ marks:
     by: cloud/20261226T202711Z
     when: 2026-12-26T21:08:01Z
     note: full pass; note f1 (driver-registry says relay-release-forms is not yet written)
+leases:
+  - step: validate/macos-any
+    by: host:macos-any/macbook.attended-20261226T210932Z
+    until: 2026-12-27T17:09:40Z
