@@ -21,20 +21,24 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/driver-statement
+    pr: 214
   - repository: buildwarden/buildwarden-driver-container
     trunk: program/componentization
     branch: feat/driver-statement
+    pr: 8
     after:
       - buildwarden/buildwarden
   - repository: buildwarden/buildwarden-driver-qemu
     trunk: program/componentization
     branch: feat/driver-statement
+    pr: 5
     after:
       - buildwarden/buildwarden
 hosts:
   - macos-qemu
   - linux-kvm
   - container-any
+  - macos-any
 triggers:
   - kind: seam
     why: the driver contract's describe gains spec_version, host, guests and external and loses contract, guest_os and vm
@@ -46,6 +50,10 @@ triggers:
     by: jeff
     raised_at: 2026-12-26T20:25:55Z
     reviewed_at: 2026-12-26T20:26:54Z
+  - kind: security
+    why: the branch changes go.mod, go.sum, internal/container/command.go, internal/container/command_test.go
+    by: wf
+    raised_at: 2026-12-26T21:02:42Z
 marks:
   - step: design
     result: pass
@@ -57,7 +65,12 @@ marks:
     by: jeff
     when: 2026-12-26T20:26:54Z
     note: Jeff approved the design on a card, 2026-12-26
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 67f43c75913b88577f657231869b2ff367099da0
+      buildwarden/buildwarden-driver-container: 56d2c17009151de95cf167afb312796946666e27
+      buildwarden/buildwarden-driver-qemu: 2fd9e18015ca3d862b07874db71f9623ae59def0
     by: cloud/20261226T202711Z
-    until: 2026-12-26T22:27:38Z
+    when: 2026-12-26T21:02:42Z
+    note: 'describe''s new statement in the contract, suite, kit and the container and qemu drivers; gates run with mtools off PATH, as in CI: with it, the trunk''s own TestGenerateWindowsSeedFAT fails (idea qemu-windows-seed-mtools-no-partition); the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
