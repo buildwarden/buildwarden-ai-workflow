@@ -50,6 +50,8 @@ questions:
     blocks: build
     by: cloud/20261226T170051Z
     asked_at: 2026-12-26T17:02:20Z
+    answer: 'Yes, both as proposed (Jeff, decision card, 2026-12-26 17:32Z: "Yes, correct both")'
+    answered_at: 2026-12-26T17:32:12Z
 marks:
   - step: design
     result: pass
