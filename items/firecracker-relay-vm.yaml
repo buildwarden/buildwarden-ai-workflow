@@ -49,6 +49,14 @@ findings:
     by: cloud/20261226T175104Z
     found_at:
       buildwarden/buildwarden-driver-firecracker: 93e066418beb1f5a44b3d23c8c4d9173e44586a3
+  - id: f2
+    class: fix
+    rule: 'LOOP.md Review: no dead code'
+    where: buildwarden/buildwarden-driver-firecracker:internal/firecracker/relay.go:139
+    text: 'openRelayLog has no caller at this head (deadcode -test and staticcheck U1000 both name it; the repository''s golangci config disables unused, so make lint does not). Trigger: none of the diff''s paths reach it, since startRelay (driver_linux.go) makes relay.log with its own os.Create and the same error text, which duplicates it. Suggested fix: remove openRelayLog with the imports it alone needs, or have startRelay use it.'
+    by: cloud/20261226T175104Z
+    found_at:
+      buildwarden/buildwarden-driver-firecracker: 93e066418beb1f5a44b3d23c8c4d9173e44586a3
 marks:
   - step: design
     result: pass
