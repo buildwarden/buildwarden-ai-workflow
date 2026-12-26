@@ -43,6 +43,15 @@ triggers:
     by: cloud/20261226T221045Z
     raised_at: 2026-12-26T22:20:42Z
     reviewed_at: 2026-12-26T22:43:30Z
+findings:
+  - id: f1
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden:cmd/warden/driverflags.go:185
+    text: 'A line with a build flag before the command and --guest anywhere is refused, with a fix that cannot work. Trigger: `warden --guest=linux --driver qemu build .`, `warden --guest linux build .`, or `warden --output o build --guest linux .` (any flag of build that is not a persistent one, before the command). scanWords stops at a flag wardenFlagArity does not know, words stay empty, so line 185 clears guestValue/guestGiven; cobra then parses the command and --guest, and checkScan says "--guest was not read as warden''s --guest; To fix: write --guest=<value>", which is what was typed. The trunk accepts the same lines with --guest-os (run at both heads), and the driver was already chosen with the guest before it was cleared. Suggested fix: decide that the command takes no --guest only when its words are known, or find the words past build''s own flags, and add the lines to TestGuestScanAndParseAgree.'
+    by: cloud/20261226T224327Z
+    found_at:
+      buildwarden/buildwarden: 0e1c86de440bab7489600ebb01f384af775cde5a
 marks:
   - step: design
     result: pass
