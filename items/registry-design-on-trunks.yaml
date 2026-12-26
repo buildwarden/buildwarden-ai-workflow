@@ -1,0 +1,13 @@
+item: registry-design-on-trunks
+title: The program trunks of the kit and the specs get the approved driver registry design and its specification from main
+kind: fix
+priority: 4
+brief:
+  problem: 'The approved driver registry design (docs/design/driver-registry.md, buildwarden/buildwarden) and the driver-registry specification (buildwarden/buildwarden-specs, PR 17) are on main only, so work on the program trunks can neither read them nor build on them. Merge main into the program trunk of each, by a pull request. A trial merge on 2026-12-26 showed one conflict, in the specs'' README. The kit''s side also brings a routine update of github.com/klauspost/compress to 1.20.2. Nothing else changes. Jeff approved the brief on a card, 2026-12-26: https://claude.ai/artifact/BVSemYn4MFuBVmXnVf2zJA. It starts K5 (https://claude.ai/artifact/V3KEsAEj3JXUwrUJYWwWbY).'
+work:
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/registry-design-on-trunks
+  - repository: buildwarden/buildwarden-specs
+    trunk: program/componentization
+    branch: feat/registry-design-on-trunks
