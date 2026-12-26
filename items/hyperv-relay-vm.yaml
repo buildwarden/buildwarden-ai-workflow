@@ -27,6 +27,7 @@ work:
   - repository: buildwarden/buildwarden-driver-hyperv
     trunk: program/componentization
     branch: feat/hyperv-relay-vm
+    pr: 9
 hosts:
   - windows-hyperv
 triggers:
@@ -124,7 +125,10 @@ marks:
     by: jeff
     when: 2026-12-25T22:26:21Z
     note: 'Jeff, card, 2026-12-25: Approve, with the host''s own public address left reachable (Decision 14)'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: 2417d7c728e1304c8f3c5d80886234920ef4e24e
     by: cloud/20261226T032615Z
-    until: 2026-12-26T05:26:17Z
+    when: 2026-12-26T04:44:08Z
+    note: 'PR 9 at 2417d7c; buildwarden''s docs are hyperv-relay-vm-docs; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
