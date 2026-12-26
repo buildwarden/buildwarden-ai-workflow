@@ -40,13 +40,20 @@ triggers:
     why: the driver contract's describe gains spec_version, host, guests and external and loses contract, guest_os and vm
     by: jeff
     raised_at: 2026-12-26T20:25:55Z
+    reviewed_at: 2026-12-26T20:26:54Z
   - kind: surface
     why: a driver built before this change is refused; the drivers guide's text for driver authors changes
     by: jeff
     raised_at: 2026-12-26T20:25:55Z
+    reviewed_at: 2026-12-26T20:26:54Z
 marks:
   - step: design
     result: pass
     by: jeff
     when: 2026-12-26T20:25:55Z
     note: written in the thread after Jeff approved the brief; his final review is asked on a card
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-26T20:26:54Z
+    note: Jeff approved the design on a card, 2026-12-26
