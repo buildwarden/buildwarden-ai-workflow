@@ -13,7 +13,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | firecracker-relay-vm-docs | 4 | queued | build (cloud, waits for firecracker-relay-vm) |
 | hyperv-relay-vm | 4 | needs-host | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261226T051027Z) |
 | hyperv-relay-vm-docs | 4 | queued | build (cloud, waits for hyperv-relay-vm) |
-| linux-vm-reset-machines | 4 | working | build (cloud, leased to cloud/20261226T173215Z) |
+| linux-vm-reset-machines | 4 | pr-ready | merge (machine:windows-desktop) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
 | vm-from-host-path | 6 | held |  |
