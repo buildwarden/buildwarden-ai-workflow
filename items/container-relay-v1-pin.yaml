@@ -10,9 +10,11 @@ work:
   - repository: buildwarden/buildwarden-driver-container
     trunk: program/componentization
     branch: feat/container-relay-v1-pin
+    pr: 9
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/container-relay-v1-pin
+    pr: 215
     after:
       - buildwarden/buildwarden-driver-container
 hosts:
@@ -20,7 +22,21 @@ hosts:
   - macos-finch
   - container-any
   - linux-any
-leases:
+triggers:
+  - kind: security
+    why: the branch changes internal/container/relay.go
+    by: wf
+    raised_at: 2026-12-26T22:32:00Z
+  - kind: surface
+    why: the branch changes docs/guide.md
+    by: wf
+    raised_at: 2026-12-26T22:32:00Z
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 68cdbb852d8a8456788a2a47f8dfc1a5fa96f392
+      buildwarden/buildwarden-driver-container: c2c80b611642da792b60a2fce37356518405e43c
     by: cloud/20261226T221045Z
-    until: 2026-12-27T00:21:33Z
+    when: 2026-12-26T22:32:00Z
+    note: 'the default relay is v1.0.0-dev.1; gates run with mtools off PATH, as in CI; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
