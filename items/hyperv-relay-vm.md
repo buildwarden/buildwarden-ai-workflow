@@ -73,6 +73,11 @@ Briefs: https://claude.ai/artifact/9SWkcDfNHh3KNS8Zg4RDtx.
   doctor`'s output in place of the old disk's source stamp.
 - Build: one existing check of build-link's listeners now expects a request at 127.0.0.1 to be a
   stray, since the relay refuses that address.
+- Build: Hyper-V disconnects the console's pipe when the relay VM is off (error 233, seen in
+  minimal-vm-hyperv's evidence); the driver takes that for the console's end, not for a failure.
+- Build: the memory limit is the host's physical memory rounded down to an even MiB, and the fix for
+  an odd `relay_memory_mb` names only `<n+1>` where `<n-1>` is below the release's figure. The design
+  gives the host's figure and always both: either could name a value that is itself refused.
 
 ## Merge order
 
@@ -89,7 +94,8 @@ cmdlets, and the Windows files were compiled and linted. The service is not touc
   `relay.vhdx`, takes the seed, and is claimed.
 - Time Synchronization is found by its Id, turns on, and reads back on before the start.
 - The COM1 pipe is opened early enough that `relay.log` has the image's first line, by an account
-  that is not elevated; the pipe ends when the VM is off, so the teardown does not wait.
+  that is not elevated; the pipe ends when the VM is off, so the teardown does not wait
+  and no line says `relay.log` is not whole.
 - The host's processors and memory as Windows gives them, the size `Get-VM` shows, and each refusal.
 - A relay VM turned off before its claim ends the build with its last lines.
 - The guest's clock on hosts east and west of UTC, and an HTTPS fetch there; curl 8.8.0 with
