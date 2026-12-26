@@ -1,0 +1,15 @@
+item: firecracker-release
+title: A tag releases the firecracker driver
+kind: fix
+priority: 4
+after:
+  - driver-release
+  - firecracker-one-file
+brief:
+  problem: 'The firecracker driver has no release, so a registry has nothing to point to. The file carries a Linux kernel and BusyBox, so the release links to their source and offers it in writing for three years, on the relay''s terms, as qemu''s does. It follows the pattern driver-release sets: bare files, a registry entry for each made from the driver''s own describe, a dry run on a pull request labelled release, first tag v1.0.0-dev.1. Jeff approved the brief on a card, 2026-12-26: https://claude.ai/artifact/596G8AzWTJfKttwEDsS7SV'
+work:
+  - repository: buildwarden/buildwarden-driver-firecracker
+    trunk: program/componentization
+    branch: feat/firecracker-release
+hosts:
+  - linux-kvm
