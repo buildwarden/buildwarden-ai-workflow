@@ -231,3 +231,7 @@ marks:
     by: cloud/20261225T224524Z
     when: 2026-12-25T22:49:03Z
     note: 'delta: f1 to f6 closed; f7, f8 notes, f8 to be settled with the pin move'
+leases:
+  - step: build
+    by: cloud/20261226T032606Z
+    until: 2026-12-26T05:27:01Z
