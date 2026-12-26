@@ -392,6 +392,14 @@ marks:
     by: host:macos-any/macbook.attended-20261226T044011Z
     when: 2026-12-26T04:41:28Z
     note: 'at buildwarden-driver-vz 7979ee6, buildwarden e93b8e1: every command exit 0 on its first run, uncached; evidence/vz-relay-vm/macos-any-7979ee601dd7-e93b8e16e60d.md'
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: e93b8e16e60dabf2a555df621ce7968ca09e86a4
+      buildwarden/buildwarden-driver-vz: 7979ee601dd7233f979f7b8ea82893e34421a11c
+    by: machine:windows-desktop/windows-desktop.20261226T045002Z
+    when: 2026-12-26T04:50:37Z
+    note: merged as buildwarden/buildwarden 68675b0064b7bc88ebd1eb10706a9ae6055a915d, buildwarden/buildwarden-driver-vz f2a4992d0b85cf74bd2e66397fc48dd9057941e4
 leases:
   - step: build
     by: cloud/20261226T044137Z
@@ -409,6 +417,3 @@ leases:
       buildwarden/buildwarden: e93b8e16e60dabf2a555df621ce7968ca09e86a4
       buildwarden/buildwarden-driver-vz: 7979ee601dd7233f979f7b8ea82893e34421a11c
     why: published
-  - step: merge
-    by: machine:windows-desktop/windows-desktop.20261226T045002Z
-    until: 2026-12-26T06:50:22Z
