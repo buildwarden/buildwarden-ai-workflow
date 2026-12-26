@@ -6,6 +6,21 @@ after:
   - driver-selection
 brief:
   problem: warden looks in the directory for a Dockerfile, build.sh or build.ps1, and VM drivers turn a Containerfile into a script. The same project can then build different things on different machines, and once a VM is the default, a project with only a Containerfile lands on a VM driver without anyone asking for it.
+  use_cases:
+    - A project names one script for Linux and macOS guests and another for Windows guests, in one warden.toml.
+    - A developer builds with a Containerfile in Docker, and the release build runs a script in a VM.
+    - Someone runs a script in a container image without writing a Containerfile, which the container driver refuses today.
+    - Someone with only a Containerfile and nothing configured gets an error that says how to name it.
+  out_of_scope:
+    - Default file names a project would not have to configure (Jeff left that for later).
+    - How a Containerfile's RUN steps behave.
+    - Downloading drivers.
+  approach: 'As the approved registry design says ("The build input"): the input is a Containerfile, or a script with an optional image, and a Containerfile goes to container guests only. It is set on the command line, in the environment, or in warden.toml for a driver, a guest system or the project; the highest level that sets anything is used alone. A Containerfile and a script at one level, a Containerfile for a VM, and no input are errors that name the fix. qemu and firecracker stop turning a FROM line into a cloud image. The containerfile capability leaves describe; vz and hyperv drop it when they next take the kit. Beyond the design: WARDEN_IMAGE becomes the build''s image, and the container driver''s relay image takes WARDEN_RELAY_IMAGE, listed as a break; and the path of `warden build` is a directory only, a file being an error that names --dockerfile and --script.'
+  alternatives:
+    - 'Keep discovery and only warn: the input would still depend on which files happen to be there.'
+    - 'Keep Containerfiles for VM guests: ruled out in the approved design.'
+    - 'Keep WARDEN_IMAGE for the relay and call the build''s WARDEN_BUILD_IMAGE: the name would not match --image.'
+    - 'Keep accepting a file as the path of `warden build`: it brings back guessing by file name.'
 work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
@@ -13,9 +28,11 @@ work:
   - repository: buildwarden/buildwarden-driver-container
     trunk: program/componentization
     branch: feat/explicit-build-input
+    after: [buildwarden/buildwarden]
   - repository: buildwarden/buildwarden-driver-qemu
     trunk: program/componentization
     branch: feat/explicit-build-input
+    after: [buildwarden/buildwarden]
 hosts:
   - macos-vz
   - macos-qemu
