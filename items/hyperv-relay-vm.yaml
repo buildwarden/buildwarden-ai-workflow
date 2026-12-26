@@ -139,3 +139,7 @@ marks:
     by: cloud/20261226T044424Z
     when: 2026-12-26T04:44:40Z
     note: full review at 390c7f3, deltas at dced389 and 2417d7c by fresh reviewers; f1-f4 fixed. buildwarden's pages, reviewed with them, are now hyperv-relay-vm-docs
+leases:
+  - step: validate/windows-hyperv
+    by: host:windows-hyperv/windows-desktop.attended-20261226T044521Z
+    until: 2026-12-27T00:45:37Z
