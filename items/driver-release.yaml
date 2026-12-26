@@ -6,7 +6,20 @@ after:
   - kit-lookups-outside-warden-tree
   - driver-registry-suite
 brief:
-  problem: x
+  problem: No driver has been released from its own repository, so a registry has nothing to point to. An entry written by hand could disagree with its driver, and is then refused at install.
+  use_cases:
+    - Jeff pushes a tag in a driver's repository, and its release appears with nothing else to do.
+    - Someone installs a driver from a release's files and entries, with no build tools.
+    - A change to a release workflow is tried on a pull request before any tag.
+  out_of_scope:
+    - Adding entries to BuildWarden's registry, and installing from it by default.
+    - Releasing warden itself, and the Hyper-V service.
+    - The container, firecracker, hyperv and vz drivers, each its own item on this one's pattern.
+  approach: 'Tags work as the relay''s do: vX.Y.Z-dev.N on the program branch is a pre-release, vX.Y.Z on main a release, any other tag is refused, and a pull request labelled `release` does a dry run. The first is v1.0.0-dev.1. A release holds the driver itself, one file per platform and not an archive, and a registry entry for each, made from the driver''s own describe with the file''s address and SHA-256 digest. The files published are the ones the driver contract''s static checks ran on. The Mac file is built on Linux, which works out its describe from the source, and a test on the Mac checks that the two agree. The kernel and BusyBox in the qemu driver are under the GPL: the release links to their source and offers it in writing for three years, on the relay''s terms, and Jeff keeps a copy per release.'
+  alternatives:
+    - 'One shared workflow that every repository calls: each driver builds differently, and one change could break all five releases.'
+    - 'Write the registry entries by hand: they could disagree with the driver.'
+    - 'Start at v0.1.0-dev.1: the drivers would be renumbered when the program lands.'
 work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
@@ -14,6 +27,7 @@ work:
   - repository: buildwarden/buildwarden-driver-qemu
     trunk: program/componentization
     branch: feat/driver-release
+    after: [buildwarden/buildwarden]
 hosts:
   - macos-qemu
   - linux-kvm
