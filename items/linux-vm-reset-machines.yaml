@@ -52,6 +52,7 @@ questions:
     asked_at: 2026-12-26T17:02:20Z
     answer: 'Yes, both as proposed (Jeff, decision card, 2026-12-26 17:32Z: "Yes, correct both")'
     answered_at: 2026-12-26T17:32:12Z
+    applied: 2815256e9e197c2e086133dd41faa8f990108bfb
 marks:
   - step: design
     result: pass
