@@ -1,0 +1,14 @@
+item: firecracker-relay-vm
+title: The firecracker driver moves to the Rust relay's released Linux VM image
+kind: scoped
+priority: 4
+after:
+  - linux-vm-reset-machines
+brief:
+  problem: The firecracker driver's relay VM is built by hand from buildwarden's Go relay, so the driver keeps the Go relay alive, and through that relay a build reaches the host's LAN and the metadata address.
+work:
+  - repository: buildwarden/buildwarden-driver-firecracker
+    trunk: program/componentization
+    branch: feat/firecracker-relay-vm
+hosts:
+  - linux-kvm
