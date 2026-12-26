@@ -65,6 +65,16 @@ findings:
       buildwarden/buildwarden: 67f43c75913b88577f657231869b2ff367099da0
       buildwarden/buildwarden-driver-container: 56d2c17009151de95cf167afb312796946666e27
       buildwarden/buildwarden-driver-qemu: 2fd9e18015ca3d862b07874db71f9623ae59def0
+  - id: f2
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-driver-qemu:internal/qemu/command.go:57
+    text: 'On a Linux host a Windows guest also needs mtools (mformat, mcopy: internal/qemu/seedfat.go), found on PATH, and the driver fails without it. external.executables does not name it, nor do docs/driver.md''s Requirements or installation lines. The list is the one the design gives, and external cannot say that a program is needed for one guest only, so naming it would refuse Linux builds on hosts without it. The need itself is the trunk''s behaviour, not this diff''s. For qemu-windows-guests or driver-selection to settle.'
+    by: cloud/20261226T202711Z
+    found_at:
+      buildwarden/buildwarden: 67f43c75913b88577f657231869b2ff367099da0
+      buildwarden/buildwarden-driver-container: 56d2c17009151de95cf167afb312796946666e27
+      buildwarden/buildwarden-driver-qemu: 2fd9e18015ca3d862b07874db71f9623ae59def0
 marks:
   - step: design
     result: pass
