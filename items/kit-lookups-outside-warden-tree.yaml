@@ -33,7 +33,18 @@ work:
 hosts:
   - macos-qemu
   - linux-kvm
-leases:
-  - step: design
+triggers:
+  - kind: surface
+    why: the qemu driver becomes one file; make build makes everything and needs curl, cpio and at first the network; refusal messages change; inspect --verify-disks shows a direct-boot build's kernel and initrd as missing
     by: cloud/20261226T221045Z
-    until: 2026-12-27T00:12:01Z
+    raised_at: 2026-12-26T22:20:45Z
+  - kind: security
+    why: what the host puts into the build VM comes only from the driver's own file, no longer from beside it, a cache, a source tree or a compile at build time
+    by: cloud/20261226T221045Z
+    raised_at: 2026-12-26T22:20:45Z
+marks:
+  - step: design
+    result: pass
+    by: cloud/20261226T221045Z
+    when: 2026-12-26T22:20:45Z
+    note: designed; no question open
