@@ -11,22 +11,20 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | container-micro-drivers | 4 | queued | design (cloud, waits for driver-selection) |
 | container-one-file | 4 | queued | build (cloud, waits for kit-lookups-outside-warden-tree) |
-| container-relay-v1-pin | 4 | needs-host | design-review (jeff); validate/linux-any (host:linux-any, leased to host:linux-any/linux-amd64-tester1.attended-20261226T223641Z) |
+| container-relay-v1-pin | 4 | needs-host | validate/linux-any (host:linux-any, leased to host:linux-any/linux-amd64-tester1.attended-20261226T223641Z) |
 | container-release | 4 | queued | build (cloud, waits for driver-release) |
 | driver-auto-install | 4 | queued | design (cloud, waits for driver-install) |
 | driver-install | 4 | queued | design (cloud, waits for driver-registry-suite) |
 | driver-registry-suite | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | driver-release | 4 | queued | design (cloud, waits for kit-lookups-outside-warden-tree) |
-| driver-selection | 4 | working | build (cloud, leased to cloud/20261226T224327Z) |
-| driver-statement-firecracker | 4 | needs-host | design-review (jeff); validate/linux-kvm (host:linux-kvm, leased to host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z) |
-| driver-statement-hyperv | 4 | needs-jeff | build (cloud, waits for q1) |
-| driver-statement-vz | 4 | needs-jeff | design-review (jeff) |
+| driver-selection | 4 | working | validate/macos-vz (host:macos-vz); validate/linux-kvm (host:linux-kvm); validate/windows-hyperv (host:windows-hyperv); validate/macos-any (host:macos-any) |
+| driver-statement-hyperv | 4 | needs-host | design-review (jeff); validate/windows-hyperv (host:windows-hyperv) |
 | explicit-build-input | 4 | queued | design (cloud, waits for driver-selection) |
 | explicit-build-input-firecracker | 4 | queued | build (cloud, waits for explicit-build-input) |
 | firecracker-one-file | 4 | queued | build (cloud, waits for kit-lookups-outside-warden-tree) |
 | firecracker-release | 4 | queued | build (cloud, waits for driver-release) |
 | hyperv-release | 4 | queued | build (cloud, waits for driver-release) |
-| kit-lookups-outside-warden-tree | 4 | working | build (cloud, leased to cloud/20261226T224327Z) |
+| kit-lookups-outside-warden-tree | 4 | working | validate/macos-qemu (host:macos-qemu); validate/linux-kvm (host:linux-kvm); validate/macos-any (host:macos-any) |
 | registry-publish | 4 | queued | design (cloud, waits for driver-registry-suite) |
 | vz-one-file | 4 | queued | build (cloud, waits for kit-lookups-outside-warden-tree) |
 | vz-release | 4 | queued | build (cloud, waits for driver-release) |
@@ -117,15 +115,12 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | start-guest-spec | 120 | idea |  |
 | driver-repos-guest-flag-wording | 121 | idea |  |
 
-82 items have merged (`items/done/`).
+84 items have merged (`items/done/`).
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
-- container-relay-v1-pin: design-review: the final design review, for security (the branch changes internal/container/relay.go), surface (the branch changes docs/guide.md)
 - driver-registry-suite: design-review: the final design review, for seam (driver-registry/v1.md changes REG-32 and the shared conformance harness gains registry and client roles with two target formats), surface (new target file formats for role registry and role client, with new target errors and n/a reasons), security (REG-32 lets a pre-release client install a pre-release driver; the suite runs the client and stand-in executables on the tester's host and trusts a CA made for the run)
-- driver-statement-firecracker: design-review: the final design review, for security (the branch changes go.mod, go.sum, internal/firecracker/command.go, internal/firecracker/command_test.go), surface (the branch changes docs/driver.md)
-- driver-statement-hyperv: q1 (blocks build): The Hyper-V driver needs a buildwarden kit that has driver-statement (program trunk head 00d479da), and no tag has it: the newest, v0.7.0-dev.8, is from before it. This repository's make lint (.github/scripts/module-check.sh, also in CI) refuses a pin at a commit, though the program's design (Decision 4) lets driver repositories pin the kit by commit, as the qemu and container drivers do. The change is written and passes every other check; only the pin and the push wait. Will you push the tag v0.7.0-dev.9 on buildwarden at 00d479da2c8b062b4d325cba5442a2f8ebc4ffc9?
-- driver-statement-vz: design-review: the final design review, for security (the branch changes cmd/warden-driver-vz/main_test.go, go.mod, go.sum, internal/vz/command.go, internal/vz/command_test.go), surface (the branch changes cmd/warden-driver-vz/main_test.go, docs/guide.md)
+- driver-statement-hyperv: design-review: the final design review, for security (the branch changes go.mod, go.sum, internal/hyperv/command.go, internal/hyperv/driver_test.go, internal/hyperv/store_cases_test.go, internal/hyperv/testdata/describe.json), surface (the branch changes docs/driver.md, internal/hyperv/command.go)
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -247,12 +242,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-qemu: the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no native.checks.macos-qemu, so a round after any change of the branch re-runs the whole suite
 - validate/linux-kvm: the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
-- the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- validate/linux-kvm: the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/windows-hyperv: the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
-- the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- validate/macos-vz: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - explicit-build-input: validate/macos-vz: buildwarden/buildwarden-driver-container lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
 - explicit-build-input: validate/macos-qemu: buildwarden/buildwarden-driver-container lists no native.unaffected.macos-qemu, so every change of its branch re-runs the host
 - explicit-build-input: validate/linux-kvm: buildwarden/buildwarden-driver-container lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
@@ -263,4 +254,10 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/linux-kvm: the profile of buildwarden/buildwarden-driver-container at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
 - validate/macos-vz: the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/container-any: the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no native.checks.container-any, so a round after any change of the branch re-runs the whole suite
+- the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
+- validate/linux-kvm: the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
+- kit-lookups-outside-warden-tree: validate/macos-any: buildwarden/buildwarden-driver-qemu lists no native.unaffected.macos-any, so every change of its branch re-runs the host
+- validate/macos-any: the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - config.yaml names no profile for buildwarden/buildwarden-registry, so no gate runs there and no changed path raises a design review
+- the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
+- validate/macos-vz: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
