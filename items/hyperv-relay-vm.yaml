@@ -164,3 +164,7 @@ leases:
   - step: publish
     by: cloud/20261226T212944Z
     until: 2026-12-26T23:29:55Z
+    released: 2026-12-26T21:33:02Z
+    at:
+      buildwarden/buildwarden-driver-hyperv: 2417d7c728e1304c8f3c5d80886234920ef4e24e
+    why: published
