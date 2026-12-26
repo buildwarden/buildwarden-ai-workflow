@@ -97,6 +97,10 @@ findings:
     by: cloud/20261226T175104Z
     found_at:
       buildwarden/buildwarden-driver-firecracker: 93e066418beb1f5a44b3d23c8c4d9173e44586a3
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden-driver-firecracker: 2aad888d71f34e1e6a924e69c230deabe1427dc5
+    closed_by: cloud/20261226T175104Z
 marks:
   - step: design
     result: pass
