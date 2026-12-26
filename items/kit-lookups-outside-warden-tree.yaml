@@ -38,13 +38,20 @@ triggers:
     why: the qemu driver becomes one file; make build makes everything and needs curl, cpio and at first the network; refusal messages change; inspect --verify-disks shows a direct-boot build's kernel and initrd as missing
     by: cloud/20261226T221045Z
     raised_at: 2026-12-26T22:20:45Z
+    reviewed_at: 2026-12-26T22:44:25Z
   - kind: security
     why: what the host puts into the build VM comes only from the driver's own file, no longer from beside it, a cache, a source tree or a compile at build time
     by: cloud/20261226T221045Z
     raised_at: 2026-12-26T22:20:45Z
+    reviewed_at: 2026-12-26T22:44:25Z
 marks:
   - step: design
     result: pass
     by: cloud/20261226T221045Z
     when: 2026-12-26T22:20:45Z
     note: designed; no question open
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-26T22:44:25Z
+    note: 'Jeff on a card, 2026-12-26: Approve'
