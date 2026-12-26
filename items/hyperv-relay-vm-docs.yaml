@@ -18,6 +18,7 @@ triggers:
     why: the branch changes docs/book/src/guide/cli.md, docs/book/src/guide/configuration.md, docs/book/src/guide/corporate-networks.md, docs/book/src/guide/drivers.md, docs/book/src/guide/output.md
     by: wf
     raised_at: 2026-12-26T21:36:17Z
+    reviewed_at: 2026-12-26T21:54:04Z
 findings:
   - id: f1
     class: note
@@ -57,3 +58,8 @@ marks:
     by: host:macos-any/macbook.attended-20261226T213819Z
     when: 2026-12-26T21:39:35Z
     note: 'at buildwarden afdd78d: every command exit 0 on its first run, uncached; 12 files changed, 0 not Markdown; evidence/hyperv-relay-vm-docs/macos-any-afdd78d0f79b.md'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-26T21:54:04Z
+    note: 'Jeff, card, 2026-12-26: Approve'
