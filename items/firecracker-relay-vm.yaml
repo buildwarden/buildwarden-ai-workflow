@@ -205,3 +205,6 @@ leases:
     until: 2026-12-26T21:25:38Z
     released: 2026-12-26T19:25:50Z
     why: run ended
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261226T193002Z
+    until: 2026-12-26T21:30:18Z
