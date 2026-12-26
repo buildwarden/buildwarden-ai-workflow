@@ -88,39 +88,19 @@ Briefs: https://claude.ai/artifact/9SWkcDfNHh3KNS8Zg4RDtx.
 
 This item, then hyperv-relay-vm-docs, whose pages describe and link what this one adds.
 
-## The round at 2417d7c (2026-12-26)
+## What Windows showed
 
-Cases 1 to 7 passed (`evidence/hyperv-relay-vm/windows-hyperv-2417d7c728e1.md`), and the Time
-Synchronization service's Id is confirmed there. Its case 8 failed by the test's own choice of port, not
-the driver's: a relay VM takes a build's connections to an address on ports 80 and 443 alone
-(`appliance/firewall.nft` in buildwarden-relay) and drops the rest, whatever `upstream_allow` lists, so
-nothing for port 18081 could reach the relay or the ledger. No code changes; how the round goes on:
+The whole round passed at 2417d7c on 2026-12-26 (`evidence/hyperv-relay-vm/windows-hyperv-2417d7c728e1.md`):
 
-- Case 8: the host's service listens on port 80 of the host's NAT address, and the build asks
-  `http://<that address>/case8`. Without `upstream_allow`: 502, in the ledger, nothing at the service.
-  With it: 200, in the ledger. If the host's firewall keeps the relay VM from the service, a
-  temporary inbound rule for that program and port is Jeff's elevated step, removed after the round.
-- Case 6's "within vmPoll" is the watch's reading of the VM, which nothing prints; the build's end adds
-  the teardown. 8.3 s in all, with the right message, is as designed.
-- Case 7: `New-VM` gives both VMs dynamic memory on that Windows, as at the trunk. The relay's image has
-  no balloon driver, so the VM keeps its startup memory; the design states startup memory alone.
-- Case 10's lifecycle needs the service's own NAT, so it runs in the same visit as case 9's half on it.
-
-## What only windows-hyperv can prove
-
-Nothing here was run on Windows or Hyper-V: the PowerShell was run on Linux against stand-ins for the
-cmdlets, and the Windows files were compiled and linted. The service is not touched.
-
-- The release's disk, as `relay-disk.vhdx` in the work directory, boots as the parent of
-  `relay.vhdx`, takes the seed, and is claimed.
-- Time Synchronization is found by its Id, turns on, and reads back on before the start.
-- The COM1 pipe is opened early enough that `relay.log` has the image's first line, by an account
-  that is not elevated; the pipe ends when the VM is off, so the teardown does not wait
-  and no line says `relay.log` is not whole.
-- The host's processors and memory as Windows gives them, the size `Get-VM` shows, and each refusal.
-- A relay VM turned off before its claim ends the build with its last lines.
-- The guest's clock on hosts east and west of UTC, and an HTTPS fetch there; curl 8.8.0 with
-  `--write-out`.
-- build-link's verdicts in both configurations, and `[vm] upstream_allow` with the host's NAT
-  address.
-- The build's time against 45 s, and the conformance smoke.
+- One-line builds take 46.4 s at the median, against 103.2 s with the old disk.
+- The guest's clock was within 1.1 s of the host's with the host at +09:00 and at -08:00, and HTTPS and
+  curl 8.8.0's `--write-out` worked.
+- Time Synchronization's Id is confirmed: on for each relay VM, off for each build VM.
+- build-link passed on the service's NAT and on a durable network (48 lines each); the machine has no
+  public address, so that line was not applicable.
+- Case 8 failed at first by the test's choice of port: a relay VM takes a build's connections to an
+  address on ports 80 and 443 alone. On port 80 it answers 502 without `upstream_allow`, and with it
+  the build got the host's service, once the host's firewall let the relay VM in.
+- Case 6: the build ended 8.3 s after the relay VM was turned off, the teardown included.
+- `New-VM` gives both VMs dynamic memory on that Windows, as before this change. The relay's image has no
+  balloon driver, so its VM keeps its startup memory.
