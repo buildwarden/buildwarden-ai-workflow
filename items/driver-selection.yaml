@@ -105,7 +105,10 @@ marks:
     by: cloud/20261226T224327Z
     when: 2026-12-26T23:28:47Z
     note: 'full pass at 0e1c86d: f1 (--guest refused beside a build flag before the command), f2 (a named driver speaking another contract version)'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: af57807daf3b818740e148fbdedfdce057462a66
     by: cloud/20261226T224327Z
-    until: 2026-12-27T01:29:06Z
+    when: 2026-12-26T23:34:39Z
+    note: f1 to f3 fixed; gates run with mtools off PATH, as in CI
