@@ -192,7 +192,10 @@ marks:
     by: cloud/20261226T191312Z
     when: 2026-12-26T19:17:45Z
     note: delta pass, no findings open
-leases:
   - step: validate/linux-kvm
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-firecracker: bfbcc0c9a76918f15a733f2165b8b011348bdb65
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T181426Z
-    until: 2026-12-27T14:14:36Z
+    when: 2026-12-26T19:24:51Z
+    note: 'Cases 1-10 pass (run at 2aad888; bfbcc0c changes AGENTS.md and docs/driver.md only, native.unaffected): relay 1.0.0-dev.1 boots, conformance 36 ok, build-link 21/21, keep-vms by bfbcc0c''s wording; timing true-build 6.56 s at 2f33fcd vs 7.34 s at head; slots restored to 16; evidence/firecracker-relay-vm/linux-kvm-bfbcc0c9a769.md'
