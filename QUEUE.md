@@ -9,11 +9,10 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| firecracker-relay-vm | 4 | queued | design (cloud, waits for linux-vm-reset-machines) |
+| firecracker-relay-vm | 4 | needs-host | validate/linux-kvm (host:linux-kvm) |
 | firecracker-relay-vm-docs | 4 | queued | build (cloud, waits for firecracker-relay-vm) |
 | hyperv-relay-vm | 4 | needs-host | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261226T051027Z) |
 | hyperv-relay-vm-docs | 4 | queued | build (cloud, waits for hyperv-relay-vm) |
-| linux-vm-reset-machines | 4 | pr-ready | merge (machine:windows-desktop) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
 | vm-from-host-path | 6 | held |  |
@@ -97,7 +96,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | firecracker-many-builds-tuning | 114 | idea |  |
 | program-doc-registry-first | 115 | idea |  |
 
-74 items have merged (`items/done/`).
+75 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
