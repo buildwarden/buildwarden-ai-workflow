@@ -119,10 +119,14 @@ marks:
     by: cloud/20261226T224327Z
     when: 2026-12-26T23:40:13Z
     note: 'delta pass at af57807: f1 to f3 hold'
-leases:
   - step: validate/macos-any
+    result: pass
+    at:
+      buildwarden/buildwarden: af57807daf3b818740e148fbdedfdce057462a66
     by: host:macos-any/macbook.attended-20261226T234135Z
-    until: 2026-12-27T19:41:44Z
+    when: 2026-12-26T23:44:01Z
+    note: 'at buildwarden af57807: every command exit 0 on its first run, uncached; evidence/driver-selection/macos-any-af57807daf3b.md'
+leases:
   - step: validate/macos-vz
     by: host:macos-vz/macbook.attended-20261226T234135Z
     until: 2026-12-27T19:41:53Z
