@@ -349,3 +349,7 @@ marks:
     by: cloud/20261226T042554Z
     when: 2026-12-26T04:38:16Z
     note: 'trunk (qemu-relay-vm''s docs) merged into buildwarden PR 210; driver-vz unchanged; lint and test pass; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261226T043923Z
+    until: 2026-12-26T06:39:27Z
