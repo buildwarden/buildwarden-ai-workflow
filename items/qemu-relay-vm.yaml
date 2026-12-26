@@ -199,3 +199,7 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261225T200010Z
     when: 2026-12-25T20:52:31Z
     note: 'Every linux-kvm case passes at driver-qemu 3d549ec / buildwarden 48a0133: doctor/setup, direct, FROM alpine:3.21 and --image builds, every end, conformance --guest linux, build-link exit 0 (1318 pass, 4 n/a, no unresponsive guest; public address carried and recorded), relay download once, manifest/wrong-digest/empty-initramfs, relay VM 512 MiB/1 CPU by default; evidence/qemu-relay-vm/linux-kvm-3d549ecbedc1.md'
+leases:
+  - step: build
+    by: cloud/20261226T032555Z
+    until: 2026-12-26T05:25:59Z
