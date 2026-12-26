@@ -24,17 +24,25 @@ triggers:
     why: driver-registry/v1.md changes REG-32 and the shared conformance harness gains registry and client roles with two target formats
     by: cloud/20261226T225625Z
     raised_at: 2026-12-26T23:03:36Z
+    reviewed_at: 2026-12-26T23:50:06Z
   - kind: surface
     why: new target file formats for role registry and role client, with new target errors and n/a reasons
     by: cloud/20261226T225625Z
     raised_at: 2026-12-26T23:03:36Z
+    reviewed_at: 2026-12-26T23:50:06Z
   - kind: security
     why: REG-32 lets a pre-release client install a pre-release driver; the suite runs the client and stand-in executables on the tester's host and trusts a CA made for the run
     by: cloud/20261226T225625Z
     raised_at: 2026-12-26T23:03:36Z
+    reviewed_at: 2026-12-26T23:50:06Z
 marks:
   - step: design
     result: pass
     by: cloud/20261226T225625Z
     when: 2026-12-26T23:03:36Z
     note: design written; REG-32 MAY for pre-release clients; client checked as a command; no native host named
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-26T23:50:06Z
+    note: approved on the card, 2026-12-26 23:49Z
