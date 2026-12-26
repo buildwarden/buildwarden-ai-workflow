@@ -1,0 +1,3 @@
+item: registry-spec-describe-divergence
+title: The driver-registry specification's Known divergence R2 says a driver's describe does not give the statement, which is no longer so once driver-statement merges
+priority: 118
