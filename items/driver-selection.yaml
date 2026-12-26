@@ -52,6 +52,10 @@ findings:
     by: cloud/20261226T224327Z
     found_at:
       buildwarden/buildwarden: 0e1c86de440bab7489600ebb01f384af775cde5a
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden: af57807daf3b818740e148fbdedfdce057462a66
+    closed_by: cloud/20261226T224327Z
   - id: f2
     class: fix
     rule: design
