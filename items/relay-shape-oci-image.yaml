@@ -255,10 +255,15 @@ marks:
     by: cloud/20261226T003316Z
     when: 2026-12-26T01:24:21Z
     note: 'pinned to conformance/v0.3.0-dev.9 and relay-shape-oci-image/v0.1.0-dev.1; CI and release dry run pass, oci-image 6/6; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+  - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 683e9ca2897f6301c3f8cb77c8033ed83bb41832
+      buildwarden/buildwarden-specs: 055761ea1701c90db3013e77ce9de9ceb7764042
+    by: cloud/20261226T003316Z
+    when: 2026-12-26T01:25:51Z
+    note: 'delta pass, no findings: the pin''s move to the tags'
 leases:
   - step: publish
     by: cloud/20261226T003316Z
     until: 2026-12-26T02:33:54Z
-  - step: review
-    by: cloud/20261226T003316Z
-    until: 2026-12-26T03:25:01Z
