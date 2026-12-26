@@ -248,3 +248,7 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T034620Z
     when: 2026-12-26T04:21:12Z
     note: 'Every linux-kvm case passes at driver-qemu 60cf92f / buildwarden 955c5e2 on relay 1.0.0-dev.1: host, three builds, ends, conformance --guest linux, build-link exit 0 (1318 pass, 4 n/a, no unresponsive guest), release downloaded once, manifest/wrong digest/empty initramfs, relay VM 512 MiB/1 CPU default; evidence/qemu-relay-vm/linux-kvm-60cf92f3ce01.md'
+leases:
+  - step: publish
+    by: cloud/20261226T042159Z
+    until: 2026-12-26T06:22:05Z
