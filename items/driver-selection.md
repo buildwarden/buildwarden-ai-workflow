@@ -10,6 +10,7 @@ docs/design/driver-registry.md, "Guest specs" and "Selection".
 ## Decided by Jeff
 
 - 2026-12-26 (card): "Yes, file all four", at priority 4, as the briefs describe them.
+- 2026-12-26 (card): the design is approved.
 
 ## For the designer
 
