@@ -168,3 +168,6 @@ leases:
     at:
       buildwarden/buildwarden-driver-hyperv: 2417d7c728e1304c8f3c5d80886234920ef4e24e
     why: published
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261226T213503Z
+    until: 2026-12-26T23:35:28Z
