@@ -26,6 +26,20 @@ VM image in place of a VM built from the Go relay. The model is qemu-relay-vm.
 - What linux-vm-reset-machines's q1 settled (LINUXVM-22) leaves the design unchanged: a relay image
   that stops before it reads the kernel's log halts, and its Firecracker process stays up. The
   driver sees no exit then, so the build ends when the claim's wait does, and teardown kills the VM.
+- Every stop of the relay VM is reported in the early stop's form, not only one before its claim.
+- `lastLines` gives 8 lines, not qemu's 5: the kernel's and Firecracker's own closing lines come
+  after the reason.
+- Both VMs' consoles are followed from their private files, the build VM's too, so `-v` with
+  `--keep-vms` breaks no pipe under either.
+- `doctor` prints its whole report before it refuses the relay VM's size, and adds no line for it.
+- `tools/build-link` tells the relay's refusal from a dial that failed by the reason in
+  `relay.log`, since both are `502`. So "carried" holds on a host with no metadata service. A
+  host whose gateway is not private also tries 192.168.255.254. Its `upstream_allow` build is
+  direct boot only: the key changes the relay, not the slot.
+- `hold-tap`'s always-true error check is gone from `tools/build-link`: the trunk's own `make lint`
+  fails on it under Go 1.27, though not in CI (Go 1.26).
+- AGENTS.md's timing case uses the head's kernel and launcher, and case 5's Go relay initramfs, for
+  the trunk's builds, so that no kernel is built twice.
 
 ## Known
 
