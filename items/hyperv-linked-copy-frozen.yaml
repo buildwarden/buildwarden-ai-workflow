@@ -1,0 +1,3 @@
+item: hyperv-linked-copy-frozen
+title: buildwarden's AGENTS.md declares every driver's copy frozen but the hyperv driver's
+priority: 119
