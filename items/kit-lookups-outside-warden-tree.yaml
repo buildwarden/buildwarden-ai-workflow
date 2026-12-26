@@ -47,6 +47,16 @@ triggers:
     by: cloud/20261226T221045Z
     raised_at: 2026-12-26T22:20:45Z
     reviewed_at: 2026-12-26T22:44:25Z
+findings:
+  - id: f1
+    class: fix
+    rule: 'Review: no dead code left by the change'
+    where: buildwarden/buildwarden:driver/hostlink.go:75
+    text: 'driver.CheckLauncherStamp is orphaned by this change. On the trunk LauncherStamp.Check called it; the diff moves its message into Check and keeps the function as a wrapper that calls Check back. Trigger: at this head nothing but its own test calls it (grep in buildwarden, frozen copies included, and in the qemu, vz, firecracker, hyperv, container and relay repositories at program/componentization). Suggested fix: remove it, and have TestCheckLauncherStamp call LauncherStamp{What, Path, Rebuild}.Check() with the same expectations, which keeps what the test protects.'
+    by: cloud/20261226T224327Z
+    found_at:
+      buildwarden/buildwarden: bd4a0daf625b040624a0d63e48804977e816df9f
+      buildwarden/buildwarden-driver-qemu: 4d74824f1bc6eae46d11657743893b92219dcb60
 marks:
   - step: design
     result: pass
