@@ -13,6 +13,8 @@ configuration and CLI pages say so.
   v1.0.0-dev.1 next, since the older release can miss the ledger's last records when a build ends and
   lacks his download timeout.
 
+The new release also makes each build's CA key RSA 2048, where v0.1.0-dev.2 used ECDSA.
+
 ## Decided without Jeff
 
 - Nothing but the pinned URL changes in the driver's code: the new release has the same entry
