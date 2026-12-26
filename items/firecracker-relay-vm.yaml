@@ -133,7 +133,10 @@ marks:
     by: cloud/20261226T175104Z
     when: 2026-12-26T18:12:06Z
     note: 'f1 to f5 fixed at 2aad888; the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-firecracker: 2aad888d71f34e1e6a924e69c230deabe1427dc5
     by: cloud/20261226T175104Z
-    until: 2026-12-26T20:12:20Z
+    when: 2026-12-26T18:13:24Z
+    note: delta pass, no findings open
