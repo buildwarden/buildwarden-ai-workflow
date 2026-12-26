@@ -22,6 +22,15 @@ triggers:
     why: the branch changes cmd/warden-driver-vz/main_test.go, docs/guide.md
     by: wf
     raised_at: 2026-12-26T22:20:49Z
+findings:
+  - id: f1
+    class: note
+    rule: Documentation accuracy (docs/development/README.md)
+    where: buildwarden/buildwarden-driver-vz:docs/guide.md:49
+    text: 'The guide gives the wrong cause for the refusal by warden 0.7.0-dev.8 and older: it says describe states its host and guest ''in fields they do not know'', but the old describe schema ignores unknown fields; those wardens refuse the driver because describe no longer has the ''contract'' field they require, which is the field their error names. The version requirement itself is right. Suggested: ''refuse the driver, whose describe no longer has the contract field they require''. The container driver''s docs, already merged, use the same wording.'
+    by: cloud/20261226T221045Z
+    found_at:
+      buildwarden/buildwarden-driver-vz: e186b47a743500408f0da068abb66f572048e208
 marks:
   - step: build
     result: pass
