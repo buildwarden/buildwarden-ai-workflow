@@ -24,3 +24,7 @@ marks:
     by: cloud/20261226T202711Z
     when: 2026-12-26T21:01:12Z
     note: 'main merged into both program trunks'' branches; gates run with mtools off PATH, as in CI: with it, the trunk''s own TestGenerateWindowsSeedFAT fails (idea qemu-windows-seed-mtools-no-partition); config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
+leases:
+  - step: review
+    by: cloud/20261226T202711Z
+    until: 2026-12-26T23:02:38Z
