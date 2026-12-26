@@ -24,6 +24,7 @@ questions:
     asked_at: 2026-12-26T22:15:29Z
     answer: 'Yes, push the tag (card, 2026-12-26): v0.7.0-dev.9 is pushed at 00d479da'
     answered_at: 2026-12-26T23:20:43Z
+    applied: 617d3d9dcf7cddaa2c2fe86bb5e0f4922b03824f
 leases:
   - step: build
     by: cloud/20261226T221045Z
