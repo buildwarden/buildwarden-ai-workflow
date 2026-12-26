@@ -12,6 +12,8 @@ Brief: https://claude.ai/artifact/Gaw5d67X68y11JNSPbTdVp.
   directory or an https address from the start.
 - 2026-12-26 (card on K5's plan): a pre-release `warden` may pick pre-release drivers, so REG-32
   changes.
+- 2026-12-26 (card, design review): approved the design as written, its seam, surface and
+  security changes.
 
 ## Decided without Jeff
 
