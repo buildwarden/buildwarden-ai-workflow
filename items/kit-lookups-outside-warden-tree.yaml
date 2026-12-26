@@ -1,3 +1,18 @@
 item: kit-lookups-outside-warden-tree
 title: The kit's lookups of a driver's guest binaries and boot assets (driver.GuestBinary, relayvm.Find) fall back to warden's source tree and name it in their fix, which a driver binary built in its own repository does not have, and under which it silently takes the frozen copy's assets
-priority: 51
+kind: scoped
+priority: 4
+after:
+  - driver-statement
+brief:
+  problem: x
+work:
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/kit-lookups-outside-warden-tree
+  - repository: buildwarden/buildwarden-driver-qemu
+    trunk: program/componentization
+    branch: feat/kit-lookups-outside-warden-tree
+hosts:
+  - macos-qemu
+  - linux-kvm
