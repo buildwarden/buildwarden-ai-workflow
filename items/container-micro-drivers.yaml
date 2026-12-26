@@ -1,0 +1,20 @@
+item: container-micro-drivers
+title: 'The container driver is three drivers: finch, podman and docker'
+kind: scoped
+priority: 4
+after:
+  - driver-selection
+  - explicit-build-input
+  - container-one-file
+brief:
+  problem: x
+work:
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/container-micro-drivers
+  - repository: buildwarden/buildwarden-driver-container
+    trunk: program/componentization
+    branch: feat/container-micro-drivers
+hosts:
+  - macos-finch
+  - container-any
