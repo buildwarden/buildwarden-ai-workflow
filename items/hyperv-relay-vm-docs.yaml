@@ -50,7 +50,10 @@ marks:
     by: cloud/20261226T213723Z
     when: 2026-12-26T21:37:33Z
     note: full review at 07170a9, its fix finding settled in the delta reviewed at afdd78d; two notes
-leases:
   - step: validate/macos-any
+    result: pass
+    at:
+      buildwarden/buildwarden: afdd78d0f79b418d2f04fd65b6fb3ec7d246704d
     by: host:macos-any/macbook.attended-20261226T213819Z
-    until: 2026-12-27T17:38:26Z
+    when: 2026-12-26T21:39:35Z
+    note: 'at buildwarden afdd78d: every command exit 0 on its first run, uncached; 12 files changed, 0 not Markdown; evidence/hyperv-relay-vm-docs/macos-any-afdd78d0f79b.md'
