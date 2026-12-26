@@ -17,3 +17,22 @@ docs/design/driver-registry.md, "Guest specs" and "Selection".
   default, on the program trunk only. The brief told Jeff so.
 - A linked or bundled copy counts as installed here; that ends with K5's `install = "auto"` step.
 - DRV-5, DRV-11, DRV-38 and the reserved flag `guest-os` change, as the design's "Rules" lists.
+
+## Decided without Jeff
+
+- The configurable preference list (`[drivers] prefer`, `[drivers.guest.<os>] prefer`,
+  `WARDEN_DRIVER_PREFER`) is in this item: the approved design lists it as the list's override. The
+  variable's names are separated by commas.
+- Only `build` and `shell` ask a named driver to fit, so that `doctor` can still explain a missing
+  program and `clean` still works without it.
+- With no driver named, `doctor`, `setup`, `image prepare` and `clean` use the driver a build would.
+- `warden shell` does not move to the container driver by itself: it is selected as a build is, and
+  the error names the command that opens a container shell.
+- An installed candidate that is broken stops the command; it is not passed over.
+- `warden` keeps the linked copies' hosts and needs in a table of its own, since the frozen rows
+  state no `external`. The linked Hyper-V copy needs Hyper-V's own service, `vmms`, and not
+  `warden`'s network service, which it can do without.
+- The linked Hyper-V copy states Windows guests alone; driver-statement had it state Linux too,
+  which the guide says it does not run.
+- `warden driver which` has `--json` (UX-02), and `warden driver list` marks only a named driver,
+  since it runs none.
