@@ -1,0 +1,16 @@
+item: container-release
+title: A tag releases the finch, podman and docker drivers
+kind: fix
+priority: 4
+after:
+  - driver-release
+  - container-micro-drivers
+brief:
+  problem: 'The container driver has no release, so a registry has nothing to point to. One file per platform serves the three names, with an entry for each name. The release also publishes the two helper images, and the released driver names them by digest; Jeff has to give this repository write access to the two existing packages, which belong to buildwarden/buildwarden. It follows the pattern driver-release sets: bare files, a registry entry for each made from the driver''s own describe, a dry run on a pull request labelled release, first tag v1.0.0-dev.1. Jeff approved the brief on a card, 2026-12-26: https://claude.ai/artifact/596G8AzWTJfKttwEDsS7SV'
+work:
+  - repository: buildwarden/buildwarden-driver-container
+    trunk: program/componentization
+    branch: feat/container-release
+hosts:
+  - macos-finch
+  - container-any
