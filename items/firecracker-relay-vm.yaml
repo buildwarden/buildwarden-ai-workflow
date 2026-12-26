@@ -40,6 +40,15 @@ triggers:
     by: jeff
     raised_at: 2026-12-26T17:51:30Z
     reviewed_at: 2026-12-26T17:51:39Z
+findings:
+  - id: f1
+    class: fix
+    rule: GLOBAL-07
+    where: buildwarden/buildwarden-driver-firecracker:internal/firecracker/preflight.go:267
+    text: 'Two host-independent unit tests now fail off Linux. requestPreflight and doctorWith read the host''s memory (relay.size), and hostmem_other.go returns an error there, so TestRequestPreflightDNS (preflight_test.go) and TestDoctorCommand (command_test.go), which use supportedHost so that they run on every platform (hostCheck''s comment) but not useHostMemory, get ''reading this host''s memory: the firecracker driver does not read it on darwin''. Trigger: make test on macOS or Windows; reproduced on Linux by giving physicalMemoryMiB the body it has there. CI tests on Linux only, so it stays green. Suggested fix: useHostMemory(t, ...) in both tests (or in supportedHost).'
+    by: cloud/20261226T175104Z
+    found_at:
+      buildwarden/buildwarden-driver-firecracker: 93e066418beb1f5a44b3d23c8c4d9173e44586a3
 marks:
   - step: design
     result: pass
