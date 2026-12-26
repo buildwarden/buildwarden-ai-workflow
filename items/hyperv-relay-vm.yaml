@@ -160,3 +160,7 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261226T051027Z
     when: 2026-12-26T21:27:43Z
     note: 'all ten cases at 2417d7c over two rounds at this head: 1-7 in the first; 8 on port 80 (502 without upstream_allow, 200 with), 9 on warden-dev and on the service''s NAT (48 pass each), 10 (25 ok) in the second; host restored; evidence/hyperv-relay-vm/windows-hyperv-2417d7c728e1.md'
+leases:
+  - step: publish
+    by: cloud/20261226T212944Z
+    until: 2026-12-26T23:29:55Z
