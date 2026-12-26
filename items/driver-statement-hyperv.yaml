@@ -66,7 +66,10 @@ marks:
     by: jeff
     when: 2026-12-26T23:49:29Z
     note: approved on the card, 2026-12-26 23:48Z
-leases:
   - step: validate/windows-hyperv
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: 617d3d9dcf7cddaa2c2fe86bb5e0f4922b03824f
     by: host:windows-hyperv/windows-desktop.attended-20261226T234109Z
-    until: 2026-12-27T19:42:34Z
+    when: 2026-12-26T23:59:47Z
+    note: 'all five cases at 617d3d9 on the durable network warden-dev, no elevation: describe states windows/amd64, vm:windows/amd64 and BuildWardenHyperVService; doctor ready; static 21 ok; smoke 26 ok; host as found; evidence/driver-statement-hyperv/windows-hyperv-617d3d9dcf7c.md'
