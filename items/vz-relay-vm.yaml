@@ -257,10 +257,15 @@ marks:
     by: host:macos-any/macbook.attended-20261226T034628Z
     when: 2026-12-26T03:48:08Z
     note: 'at buildwarden-driver-vz 9a2b2ef, buildwarden 418f05e: every command exit 0 on its first run, uncached; evidence/vz-relay-vm/macos-any-9a2b2ef75c89.md'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: 418f05e84389edd700a46ddac4a1d4b5351e0e1b
+      buildwarden/buildwarden-driver-vz: 9a2b2ef75c89e1580b4c32557a73c448a78c0e7f
     by: cloud/20261226T034719Z
-    until: 2026-12-26T05:47:22Z
+    when: 2026-12-26T03:53:13Z
+    note: 'delta: the pin move to v1.0.0-dev.1; f8, f9 closed'
+leases:
   - step: validate/macos-vz
     by: host:macos-vz/macbook.attended-20261226T034628Z
     until: 2026-12-26T23:48:17Z
