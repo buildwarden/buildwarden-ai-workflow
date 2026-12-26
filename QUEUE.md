@@ -9,7 +9,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| firecracker-relay-vm-docs | 4 | working | design-review (jeff); validate/macos-any (host:macos-any, leased to host:macos-any/macbook.attended-20261226T193949Z) |
+| firecracker-relay-vm-docs | 4 | pr-ready | merge (machine:windows-desktop) |
 | hyperv-relay-vm | 4 | needs-host | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261226T051027Z) |
 | hyperv-relay-vm-docs | 4 | queued | build (cloud, waits for hyperv-relay-vm) |
 | registry-design-on-trunks | 4 | queued | build (cloud) |
@@ -94,18 +94,10 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-release-rehearse-publish | 112 | idea |  |
 | relay-bind-test-port-race | 113 | idea |  |
 | firecracker-many-builds-tuning | 114 | idea |  |
-| program-doc-registry-first | 115 | pr-ready | merge (jeff) |
+| program-doc-registry-first | 115 | working | merge (cloud) |
 | firecracker-keep-vms-names-ended-vm | 116 | idea |  |
 
 76 items have merged (`items/done/`).
-
-## Needs Jeff, 1: only he can finish these
-
-- program-doc-registry-first: merge: buildwarden/buildwarden-ai-workflow#36 into main
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- firecracker-relay-vm-docs: design-review: the final design review, for surface (the branch changes docs/book/src/guide/cli.md, docs/book/src/guide/configuration.md, docs/book/src/guide/corporate-networks.md, docs/book/src/guide/drivers.md, docs/book/src/guide/output.md)
 
 ## As Jeff chooses, 4: saved for scoping
 
