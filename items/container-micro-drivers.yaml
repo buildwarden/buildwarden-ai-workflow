@@ -7,7 +7,21 @@ after:
   - explicit-build-input
   - container-one-file
 brief:
-  problem: x
+  problem: The container driver works with any of three runtimes and picks one itself. Once warden picks drivers, that makes two selection steps with different rules, and a registry entry could not say which program the driver needs.
+  use_cases:
+    - On a Mac with Finch, a container build uses finch and says so.
+    - '`--driver podman` means Podman, and the error says what is missing when it is not installed.'
+    - '`warden driver which` explains why docker was or was not chosen, as for any other driver.'
+  out_of_scope:
+    - Other runtimes, such as nerdctl.
+    - Installing or publishing the drivers.
+    - How a build runs once its runtime is known.
+    - Retiring the name container, which happens when the frozen copy in buildwarden/buildwarden is removed.
+  approach: 'As the approved registry design says ("Micro-drivers"): one file whose name, and so its runtime, comes from its own file name; under any other name it stops and lists the three; make build writes all three. finch, podman and docker take container''s place at the end of warden''s preference list. The drivers have no detection, no --runtime, WARDEN_CTR_CLI or cli key: each is an error that names --driver. Each driver reads its own section of warden.toml, such as [driver.podman] relay_image; start_finch_vm becomes [driver.finch] start_vm; the old keys are errors that name the new ones. Until the frozen copy is removed, --driver container still runs that copy with its own settings, and warden never picks it by itself.'
+  alternatives:
+    - 'Three separate programs: they would share nearly all their code and be three files to build and check.'
+    - 'Keep container as an alias that picks a runtime: ruled out in the approved design, since it keeps the second selection step.'
+    - 'Retire container in this item: buildwarden''s integration tests, which run on the copy, would have to move first.'
 work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
@@ -15,6 +29,7 @@ work:
   - repository: buildwarden/buildwarden-driver-container
     trunk: program/componentization
     branch: feat/container-micro-drivers
+    after: [buildwarden/buildwarden]
 hosts:
   - macos-finch
   - container-any
