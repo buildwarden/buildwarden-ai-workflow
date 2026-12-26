@@ -58,14 +58,15 @@ reuse it".
   and leaves every blob's digest and the image's content to the shape's suite.
 - The publish job logs in to ghcr.io before it reads the tag, not after creating the draft, so
   that a private package's tag is read with the same credential that pushes.
-- The relay's CI pins the new suite at buildwarden-specs#31's head (`INTERIM`) until Jeff's tags.
+- The relay pins the new suite at Jeff's tag, `relay-shape-oci-image/v0.1.0-dev.1`. While the item
+  was built it named buildwarden-specs#31's head (`INTERIM`), which is empty again.
 - Merging the specs trunk (the release's binary in container mode, no `Declared.Launches`): a
   release's image is still started in the Linux sandbox alone, so `Declared.Containers` is Linux
   alone, as `Boots` is.
 - The specifications all require the harness's next development tag, `v0.3.0-dev.9` (ci's
-  check-release asks it of a change to the harness); the relay's pin replaces it with #31's head,
-  055761e, and a test holds each pin module to its go.mod and go.sum, as a suite's binary was
-  once committed in one.
+  check-release asks it of a change to the harness), and the relay's pin of this suite takes it at
+  that tag, with no replace line; the other pins stay at `v0.3.0-dev.8`. A test holds each pin
+  module to its go.mod and go.sum, as a suite's binary was once committed in one.
 - Every step of the publish job runs in `release/` under bash with pipefail, set once for the job,
   and an xtask test holds it there (f6). The dry run skips the job, so its own steps were run in
   order against a throwaway local registry, with the GitHub release calls alone stubbed.
@@ -74,9 +75,9 @@ reuse it".
 
 ## Merge order
 
-1. relay-simplify and relay-release-hyperv-disk have merged. This item's buildwarden-specs PR.
-2. Jeff's tags: `conformance/v0.3.0-dev.9`, then `relay-shape-oci-image/v0.1.0-dev.1`.
-3. The buildwarden-relay PR (#33), kept a draft (not published) until its pins are at those tags.
+1. relay-simplify, relay-release-hyperv-disk and this item's buildwarden-specs#31 have merged.
+2. Jeff's tags `conformance/v0.3.0-dev.9` and `relay-shape-oci-image/v0.1.0-dev.1` are pushed.
+3. The buildwarden-relay PR (#33), whose pins are at those tags.
 4. Jeff tags `v1.0.0-dev.1`. He gave buildwarden-relay write access to the package on 2026-12-25.
 
 ## For the designer
