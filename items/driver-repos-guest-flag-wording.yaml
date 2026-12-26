@@ -1,0 +1,3 @@
+item: driver-repos-guest-flag-wording
+title: The vz and Firecracker drivers' guide, messages and the qemu driver's win-image-prep README still say --guest-os, which driver-selection replaces with --guest
+priority: 121
