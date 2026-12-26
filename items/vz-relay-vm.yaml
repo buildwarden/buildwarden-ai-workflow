@@ -226,6 +226,15 @@ findings:
       buildwarden/buildwarden: 418f05e84389edd700a46ddac4a1d4b5351e0e1b
       buildwarden/buildwarden-driver-vz: 7979ee601dd7233f979f7b8ea82893e34421a11c
     closed_by: cloud/20261226T041344Z
+  - id: f12
+    class: note
+    rule: UX-01
+    where: buildwarden/buildwarden:docs/book/src/guide/configuration.md:797
+    text: 'The page no longer says that the relay VM of the qemu copy linked into warden refuses no private address; network-isolation.md still does. Suggested: ''Until a driver has, and in the copy of qemu linked into warden, the relay VM refuses none of them; a build that sets the key stops, as it does with every bundled copy''.'
+    by: cloud/20261226T043923Z
+    found_at:
+      buildwarden/buildwarden: e93b8e16e60dabf2a555df621ce7968ca09e86a4
+      buildwarden/buildwarden-driver-vz: 7979ee601dd7233f979f7b8ea82893e34421a11c
 marks:
   - step: design
     result: pass
