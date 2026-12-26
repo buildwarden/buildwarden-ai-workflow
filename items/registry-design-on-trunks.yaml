@@ -42,7 +42,11 @@ marks:
     by: cloud/20261226T202711Z
     when: 2026-12-26T21:08:01Z
     note: full pass; note f1 (driver-registry says relay-release-forms is not yet written)
-leases:
   - step: validate/macos-any
+    result: pass
+    at:
+      buildwarden/buildwarden: 943df64d398e5e9739fc2ae9f4be251cd6982969
+      buildwarden/buildwarden-specs: 35d1f62d06c9bcbddb1b88bb6185efa9c23dfc42
     by: host:macos-any/macbook.attended-20261226T210932Z
-    until: 2026-12-27T17:09:40Z
+    when: 2026-12-26T21:18:13Z
+    note: 'at buildwarden 943df64: every command exit 0 on its first run, uncached; the specs repository has no profile, so nothing was run there; evidence/registry-design-on-trunks/macos-any-943df64d398e.md'
