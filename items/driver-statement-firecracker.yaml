@@ -11,9 +11,23 @@ work:
   - repository: buildwarden/buildwarden-driver-firecracker
     trunk: program/componentization
     branch: feat/driver-statement-firecracker
+    pr: 5
 hosts:
   - linux-kvm
-leases:
+triggers:
+  - kind: security
+    why: the branch changes go.mod, go.sum, internal/firecracker/command.go, internal/firecracker/command_test.go
+    by: wf
+    raised_at: 2026-12-26T22:21:08Z
+  - kind: surface
+    why: the branch changes docs/driver.md
+    by: wf
+    raised_at: 2026-12-26T22:21:08Z
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-firecracker: 729d3691c1bf51d197a9d04c84908a3d2d18c0eb
     by: cloud/20261226T221045Z
-    until: 2026-12-27T00:11:40Z
+    when: 2026-12-26T22:21:08Z
+    note: 'the driver''s describe states its guests and needs, on the kit at 00d479d; gates run with mtools off PATH, as in CI; the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
