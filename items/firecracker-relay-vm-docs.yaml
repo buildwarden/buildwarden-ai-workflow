@@ -18,6 +18,7 @@ triggers:
     why: the branch changes docs/book/src/guide/cli.md, docs/book/src/guide/configuration.md, docs/book/src/guide/corporate-networks.md, docs/book/src/guide/drivers.md, docs/book/src/guide/output.md
     by: wf
     raised_at: 2026-12-26T19:36:49Z
+    reviewed_at: 2026-12-26T20:23:15Z
 marks:
   - step: build
     result: pass
@@ -40,7 +41,8 @@ marks:
     by: host:macos-any/macbook.attended-20261226T193949Z
     when: 2026-12-26T19:41:11Z
     note: 'at buildwarden 835aba9: every command exit 0 on its first run, uncached; the change is 12 Markdown files; evidence/firecracker-relay-vm-docs/macos-any-835aba94fdf6.md'
-leases:
   - step: design-review
+    result: pass
     by: jeff
-    until: 2026-12-26T22:23:11Z
+    when: 2026-12-26T20:23:15Z
+    note: 'Jeff, card, 2026-12-26 20:22Z: Approve the guide changes'
