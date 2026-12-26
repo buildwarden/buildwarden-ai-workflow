@@ -1,6 +1,6 @@
 # Written by native/native-tick.sh (merge). One line of reason, no logs.
 machine: windows-desktop
-last_run: 2026-12-26T04:45:02Z
-outcome: waiting
-reason: "waiting: vz-relay-vm waits for CI on buildwarden/buildwarden#210"
-since: 2026-12-26T04:45:02Z
+last_run: 2026-12-26T04:50:03Z
+outcome: merged
+reason: "merged: vz-relay-vm"
+since: 2026-12-26T04:50:03Z
