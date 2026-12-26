@@ -179,6 +179,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 18c03299d38245a5ca8661be135f5f6aff7d6a13
       buildwarden/buildwarden-driver-vz: e1d418ea86270d466573a141ba6d87ae24072041
+  - id: f9
+    class: fix
+    rule: Decision 2, Jeff's card
+    where: buildwarden/buildwarden-driver-vz:internal/vz/relay.go
+    text: The relay pin is v0.1.0-dev.3, and Jeff approved v1.0.0-dev.1, which is published now (q2). A default build runs the older relay, without the ledger fix. Move the pin and what names it, and settle f8 with it.
+    by: cloud/20261226T032606Z
+    found_at:
+      buildwarden/buildwarden: 18c03299d38245a5ca8661be135f5f6aff7d6a13
+      buildwarden/buildwarden-driver-vz: e1d418ea86270d466573a141ba6d87ae24072041
 marks:
   - step: design
     result: pass
