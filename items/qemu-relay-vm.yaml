@@ -252,3 +252,8 @@ leases:
   - step: publish
     by: cloud/20261226T042159Z
     until: 2026-12-26T06:22:05Z
+    released: 2026-12-26T04:22:29Z
+    at:
+      buildwarden/buildwarden: 955c5e2ced36bfe69f7cb906cad19688aebd1f13
+      buildwarden/buildwarden-driver-qemu: 60cf92f3ce01dcc1e68aca52f58cd286a225756f
+    why: published
