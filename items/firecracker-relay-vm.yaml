@@ -152,10 +152,14 @@ marks:
     by: cloud/20261226T175104Z
     when: 2026-12-26T18:13:24Z
     note: delta pass, no findings open
+  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-firecracker: 2c49e7e4b582669fce88b389b90f38061d13b5e5
+    by: cloud/20261226T191312Z
+    when: 2026-12-26T19:14:41Z
+    note: 'f6: --keep-vms wording at 2c49e7e; docs and AGENTS.md only; the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
 leases:
   - step: validate/linux-kvm
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T181426Z
     until: 2026-12-27T14:14:36Z
-  - step: build
-    by: cloud/20261226T191312Z
-    until: 2026-12-26T21:13:27Z
