@@ -10,6 +10,15 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/hyperv-relay-vm
+findings:
+  - id: f1
+    class: note
+    rule: UX-01
+    where: buildwarden/buildwarden:docs/book/src/guide/cli.md:345
+    text: cli.md on doctor's slot switches, setup's --slots, the warden-dev default network and warden hyperv service, and configuration.md's comment on [driver.hyperv] network, describe the copy linked into warden without saying so; the driver from its own repository has none of them. The trunk had this already.
+    by: cloud/20261226T213557Z
+    found_at:
+      buildwarden/buildwarden: afdd78d0f79b418d2f04fd65b6fb3ec7d246704d
 leases:
   - step: build
     by: cloud/20261226T213547Z
