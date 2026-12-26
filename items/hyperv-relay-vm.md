@@ -11,6 +11,10 @@ Briefs: https://claude.ai/artifact/9SWkcDfNHh3KNS8Zg4RDtx.
 - 2026-12-23: hyperv goes straight to the released image.
 - 2026-12-24 (card): the driver corrects the build VM's clock when the build starts.
 - 2026-12-25 (card): "Approve both, at priority 4", this brief and relay-release-hyperv-disk's.
+- 2026-12-26 (q1, card): "Yes, push both": relay v1.0.0-dev.1 and kit v0.7.0-dev.8 are published.
+- 2026-12-26 (card): "Yes, split the docs out": buildwarden's pages (PR 211, written and reviewed
+  with this item) are the item hyperv-relay-vm-docs, after this one, so that the Mac, which
+  buildwarden's changes owe a run, needs no clone of this driver.
 
 ## For the designer
 
@@ -82,9 +86,7 @@ Briefs: https://claude.ai/artifact/9SWkcDfNHh3KNS8Zg4RDtx.
 
 ## Merge order
 
-1. buildwarden-driver-hyperv
-2. buildwarden (docs only). It edits some of the lines that the open docs PRs of qemu-relay-vm and
-   vz-relay-vm edit, so the later ones to merge name each driver there.
+This item, then hyperv-relay-vm-docs, whose pages describe and link what this one adds.
 
 ## What only windows-hyperv can prove
 

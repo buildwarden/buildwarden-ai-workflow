@@ -9,4 +9,4 @@ brief:
 work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
-    branch: feat/hyperv-relay-vm-docs
+    branch: feat/hyperv-relay-vm
