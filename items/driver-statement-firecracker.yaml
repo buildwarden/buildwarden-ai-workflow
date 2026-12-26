@@ -38,7 +38,10 @@ marks:
     by: cloud/20261226T221045Z
     when: 2026-12-26T22:31:56Z
     note: full pass, no findings
-leases:
   - step: validate/linux-kvm
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-firecracker: 729d3691c1bf51d197a9d04c84908a3d2d18c0eb
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
-    until: 2026-12-27T18:36:52Z
+    when: 2026-12-26T23:04:07Z
+    note: 'the item''s round: describe states host linux/amd64, guests vm:linux/amd64, external firecracker; driver list beside warden; conformance qualification 37 ok, statement ok; a direct build and inspect pass; evidence/driver-statement-firecracker/linux-kvm-729d3691c1bf.md'
