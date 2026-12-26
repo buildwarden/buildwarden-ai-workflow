@@ -16,10 +16,19 @@ Firecracker's rule to its own item, this one.
 ## Decided without Jeff
 
 - No case is added to the suite, so no tag, relay pin or release is needed.
+- buildwarden-specs has no `make lint`, which the design names: `make check`, what its CI runs,
+  is run instead.
+- LINUXVM-25 says "at its first reset, whatever resets it", since a kernel panic with `panic=`
+  resets the machine too.
+
+## Merge order
+
+1. buildwarden-specs, then 2. buildwarden-relay. Neither waits for a tag.
 
 ## Tried
 
 - 2026-12-24, linux-amd64-tester1, Firecracker 1.18.0 (evidence: the console logs): the kernel's
-  devices come from `virtio_mmio.device=` words, its clock from `kvm-clock`, and ACPI reports `S0`
-  alone. With a reset in place of the power-off, Firecracker exits in about 3 s, only with
+  clock is `kvm-clock`, and ACPI reports `S0` alone. Its devices come from Firecracker's ACPI
+  tables, and the `virtio_mmio.device=` words that name them again fail with `-EBUSY`; the words
+  serve only with `acpi=off` (q1, point 1). With a reset in place of the power-off, Firecracker exits in about 3 s, only with
   `reboot=k`.
