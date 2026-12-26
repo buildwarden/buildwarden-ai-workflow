@@ -44,6 +44,10 @@ docs/design/driver-registry.md, "Guest specs" and "Selection".
 - Built: a driver that speaks only other contract versions is read loosely, its versions first, so
   that it is passed over whatever form the rest of its `describe` has. The contract says so (DRV-38).
 - Built: an empty `WARDEN_GUEST` or `WARDEN_DRIVER_PREFER` counts as unset, as `WARDEN_DRIVER` does.
+- Built: a `[drivers.guest.<os>]` whose name no guest's system can have, such as `Windows`, is
+  refused when the lists of the file are used; the design's list of errors does not name it (f3).
+- Built: a driver of another contract version is refused in the design's words on every command, so
+  `doctor` and `clean` of a named one show them too, with its path.
 - `image prepare --os` keeps its default per driver: it does not follow `WARDEN_GUEST`.
 - Tier 1 asks for a schema change with every change to the contract's text (RELAY-05). The design
   has none, so a commit carries a `Tier1-Allow` trailer with that reason. It must reach the trunk:
