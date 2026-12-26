@@ -1,6 +1,6 @@
 # Written by native/native-tick.sh (merge). One line of reason, no logs.
 machine: windows-desktop
-last_run: 2026-12-26T21:55:02Z
-outcome: merged
-reason: "merged: hyperv-relay-vm-docs"
-since: 2026-12-26T21:55:02Z
+last_run: 2026-12-26T22:00:02Z
+outcome: waiting
+reason: "waiting: driver-statement waits for CI on buildwarden/buildwarden#214"
+since: 2026-12-26T22:00:02Z
