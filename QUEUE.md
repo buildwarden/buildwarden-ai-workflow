@@ -10,7 +10,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
 | driver-selection | 4 | queued | design (cloud, waits for driver-statement) |
-| driver-statement | 4 | needs-host | design-review (jeff); validate/linux-kvm (host:linux-kvm, leased to host:linux-kvm/linux-amd64-tester1.attended-20261226T210957Z) |
+| driver-statement | 4 | needs-host | validate/linux-kvm (host:linux-kvm, leased to host:linux-kvm/linux-amd64-tester1.attended-20261226T210957Z) |
 | driver-statement-firecracker | 4 | queued | build (cloud, waits for driver-statement) |
 | driver-statement-hyperv | 4 | queued | build (cloud, waits for driver-statement) |
 | driver-statement-vz | 4 | queued | build (cloud, waits for driver-statement) |
@@ -105,10 +105,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | registry-spec-describe-divergence | 118 | idea |  |
 
 78 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- driver-statement: design-review: the final design review, for security (the branch changes go.mod, go.sum, internal/container/command.go, internal/container/command_test.go)
 
 ## As Jeff chooses, 4: saved for scoping
 
