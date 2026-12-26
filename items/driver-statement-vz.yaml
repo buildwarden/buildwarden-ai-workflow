@@ -10,9 +10,23 @@ work:
   - repository: buildwarden/buildwarden-driver-vz
     trunk: program/componentization
     branch: feat/driver-statement-vz
+    pr: 5
 hosts:
   - macos-vz
-leases:
+triggers:
+  - kind: security
+    why: the branch changes cmd/warden-driver-vz/main_test.go, go.mod, go.sum, internal/vz/command.go, internal/vz/command_test.go
+    by: wf
+    raised_at: 2026-12-26T22:20:49Z
+  - kind: surface
+    why: the branch changes cmd/warden-driver-vz/main_test.go, docs/guide.md
+    by: wf
+    raised_at: 2026-12-26T22:20:49Z
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-vz: e186b47a743500408f0da068abb66f572048e208
     by: cloud/20261226T221045Z
-    until: 2026-12-27T00:11:33Z
+    when: 2026-12-26T22:20:49Z
+    note: 'the driver''s describe states its guests and needs, on the kit at 00d479d; gates run with mtools off PATH, as in CI; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
