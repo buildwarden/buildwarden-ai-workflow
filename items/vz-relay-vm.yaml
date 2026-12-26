@@ -341,7 +341,11 @@ marks:
     by: host:macos-vz/macbook.attended-20261226T042255Z
     when: 2026-12-26T04:37:45Z
     note: every case of AGENTS.md but 3 passes at 7979ee6 on relay v1.0.0-dev.1; case 3 (image prepare, sudo) left out, not passed, as Jeff agreed for this change; the reboot loop is fixed (3 of 3); case 11 ends with the Local Network error, accepted; evidence/vz-relay-vm/macos-vz-7979ee601dd7.md
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: e93b8e16e60dabf2a555df621ce7968ca09e86a4
+      buildwarden/buildwarden-driver-vz: 7979ee601dd7233f979f7b8ea82893e34421a11c
     by: cloud/20261226T042554Z
-    until: 2026-12-26T06:25:59Z
+    when: 2026-12-26T04:38:16Z
+    note: 'trunk (qemu-relay-vm''s docs) merged into buildwarden PR 210; driver-vz unchanged; lint and test pass; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
