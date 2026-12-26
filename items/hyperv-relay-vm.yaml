@@ -146,7 +146,10 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261226T044521Z
     when: 2026-12-26T05:08:41Z
     note: 'case 8: a build cannot reach a service on the host''s NAT address (192.168.250.1, warden-dev) at all, curl (28) connect timeout, with or without [vm] upstream_allow; no 502, nothing in the ledger, nothing in relay.log; cases 1-7 pass (build median 46.4 s; Time Synchronization Id 2497F4DE... confirmed); 9 not run; 10 static passes, VM part needs the service''s NAT; evidence/hyperv-relay-vm/windows-hyperv-2417d7c728e1.md'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: 2417d7c728e1304c8f3c5d80886234920ef4e24e
     by: host:windows-hyperv/windows-desktop.attended-20261226T051027Z
-    until: 2026-12-27T01:10:33Z
+    when: 2026-12-26T05:10:36Z
+    note: 'no change at 2417d7c: validate/windows-hyperv''s case 8 failed on the test''s port (18081), which a relay VM does not take; the code is as reviewed; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
