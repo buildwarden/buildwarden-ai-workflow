@@ -8,17 +8,17 @@ brief:
   problem: The firecracker driver's relay VM is built by hand from buildwarden's Go relay, so the driver keeps the Go relay alive, and through that relay a build reaches the host's LAN and the metadata address.
   use_cases:
     - 'Someone runs `warden build --driver firecracker`: the driver downloads the relay image once, keeps it, and the build behaves as today.'
-    - 'Someone behind a mirror, or with their own relay build, points `relay_source` at it, and the driver uses that source and no other.'
-    - 'A build cannot reach the LAN or the metadata address through the relay, except the addresses in `[vm] upstream_allow`.'
-    - 'When the relay VM fails to boot, the build stops at once and shows the relay''s own reason.'
+    - Someone behind a mirror, or with their own relay build, points `relay_source` at it, and the driver uses that source and no other.
+    - A build cannot reach the LAN or the metadata address through the relay, except the addresses in `[vm] upstream_allow`.
+    - When the relay VM fails to boot, the build stops at once and shows the relay's own reason.
   out_of_scope:
-    - 'arm64 hosts.'
-    - 'The build VM''s own 6.1 kernel, which stays.'
+    - arm64 hosts.
+    - The build VM's own 6.1 kernel, which stays.
     - 'An unpacked relay kernel: firecracker-unpacked-kernel.'
     - 'Opening a service of the build host to a build: the slot rules block the host whatever upstream_allow lists.'
     - 'Balancing CPUs and memory for many builds at once: firecracker-many-builds-tuning.'
-    - 'buildwarden''s pages, which are firecracker-relay-vm-docs, and the frozen copy of this driver there.'
-  approach: 'This is the driver''s M6 adoption, the same move as the qemu driver''s. The driver gets the image with the kit''s relaysource.Get, honours the five relay keys, defaults to the pinned release v1.0.0-dev.1 and boots its files unchanged, with the shared default memory and CPUs. The relay''s console is kept as relay.log without the claim token. The slots, their rules and the build VM stay as they are. linux-kvm validates it unattended.'
+    - buildwarden's pages, which are firecracker-relay-vm-docs, and the frozen copy of this driver there.
+  approach: This is the driver's M6 adoption, the same move as the qemu driver's. The driver gets the image with the kit's relaysource.Get, honours the five relay keys, defaults to the pinned release v1.0.0-dev.1 and boots its files unchanged, with the shared default memory and CPUs. The relay's console is kept as relay.log without the claim token. The slots, their rules and the build VM stay as they are. linux-kvm validates it unattended.
   alternatives:
     - 'Keep 256 MiB and 2 CPUs for this driver: it would differ from the other drivers. Jeff keeps the shared defaults, with tuning for many builds later (2026-12-26).'
     - 'buildwarden''s pages in this item: the Mac would then need a clone of a driver it cannot run.'
@@ -28,3 +28,7 @@ work:
     branch: feat/firecracker-relay-vm
 hosts:
   - linux-kvm
+leases:
+  - step: design
+    by: jeff
+    until: 2026-12-26T19:51:28Z
