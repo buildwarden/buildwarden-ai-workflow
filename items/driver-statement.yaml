@@ -104,3 +104,7 @@ marks:
     by: cloud/20261226T202711Z
     when: 2026-12-26T21:08:09Z
     note: full pass; notes f1 (qemu lists guests on a Windows build that refuses every build), f2 (mtools not named for a Windows guest on Linux)
+leases:
+  - step: validate/macos-any
+    by: host:macos-any/macbook.attended-20261226T210932Z
+    until: 2026-12-27T17:09:50Z
