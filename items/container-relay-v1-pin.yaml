@@ -58,3 +58,7 @@ marks:
     by: cloud/20261226T221045Z
     when: 2026-12-26T22:35:41Z
     note: full pass; note f1 (the item's note omits that a build's CA key is now RSA 2048)
+leases:
+  - step: validate/macos-any
+    by: host:macos-any/macbook.attended-20261226T223641Z
+    until: 2026-12-27T18:36:58Z
