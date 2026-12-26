@@ -153,7 +153,11 @@ alternatives are the ones weighed in those sessions.
    link it changes. The copy each driver leaves in `buildwarden/buildwarden`
    is frozen, with no fixes, security fixes included, until a later step
    removes it (K3b). Publishing each driver to the registry and install is a
-   later step per driver, once the driver-management design lands.
+   later step per driver, once the driver-management design lands. *Amended
+   2026-12-26 (`program-doc-registry-first`):* that design has landed, as
+   [Driver registry, selection and install](https://github.com/buildwarden/buildwarden/blob/main/docs/design/driver-registry.md),
+   and K5 builds it before any copy is removed. A documented manual install
+   step is no longer enough for K3b.
 5. **`warden` finds a driver binary the way git finds a subcommand, and stays
    the orchestrator.** It keeps the session, the collector and the reporting,
    and calls the driver's commands for primitives: start the relay, create the
@@ -245,8 +249,12 @@ alternatives are the ones weighed in those sessions.
     the unikernel out of the relay; Jeff then archives them, and nothing is
     raised upstream.
 16. **`buildwarden-relay` goes public at M1.**
-17. **An index of known drivers** lets a driver be updated on its own
-    schedule. It is the program's last phase and needs its own design.
+17. **An index of known drivers** lets a driver be updated on its own schedule.
+    It is the program's last phase and needs its own design. *Amended
+    2026-12-26 (`program-doc-registry-first`):* the index is the driver
+    registry, whose design Jeff approved on 2026-12-14, and it is no longer the
+    last phase: the copies' removal (K3b) and the Go relay's retirement follow
+    it.
 
 Decisions 18 and 19 are this design's.
 
@@ -336,10 +344,12 @@ what was drafted and what was decided.
 | Collector | With the kit for now | Go | The disk collector, behind its specification |
 | Executor and guest-side pieces | With the kit for now | Go | `warden-io`; `linuxguest`, `winguest` |
 | Drivers | One repository each: container, qemu, vz, hyperv, firecracker | Go | One driver, as its own binary that speaks the driver contract; the project's own are built on the kit |
-| Driver index | To be designed (K5) | n/a | Known drivers and their current releases |
+| Driver registry | `buildwarden/buildwarden-registry` (K5) | Static files, and a Go tool that checks and compiles them | One entry per released build of a driver (amended 2026-12-26) |
 
 The Go relay (`relay/`, `cmd/relay`, `tools/relay-vm`) stays in this
-repository until every driver has adopted the Rust relay, and is then retired.
+repository until every driver has adopted the Rust relay and the drivers' frozen
+copies, which still use it, are removed (K3b). It is then retired. *Amended
+2026-12-26.*
 
 ### BuildWarden is a reference implementation
 
@@ -405,9 +415,9 @@ no M4.
 | K1 | The driver command contract, its conformance suite and the kit, including the relay source. `warden` runs a driver binary; the container driver is one, and every driver's build runs through `warden`'s build sequence. | An unmodified `warden` runs a driver it was not built with, and the suite passes against the container driver. |
 | K2 | Every driver but Hyper-V (K3) converts to a binary where it is not one (qemu, firecracker) and moves to its own repository in one step, onto that repository's `program/componentization`, one item each: `extract-container`, `extract-qemu`, `extract-vz`, `extract-firecracker`, side by side with each other and with K3. The driver specification and suite move to the specs repository. *Amended 2026-12-14.* | Each of the four passes the driver suite and its native validation from its own repository, and an unmodified `warden` runs each as a separate binary. *Amended 2026-12-14.* |
 | K3 | `extract-hyperv`, the pilot: convert the Hyper-V driver to a binary in `buildwarden/buildwarden-driver-hyperv`, converting and moving in one step, with its privileged service a separately versioned binary in that repository. It runs side by side with K2's four, and none waits for it. The driver linked into `warden` stays, frozen, until K3b removes it. *Amended 2026-12-14.* | It passes native validation from its own repository. |
-| K3b | Remove each driver's frozen copy from `buildwarden/buildwarden`, the linked ones (qemu, firecracker, hyperv) and the in-tree binaries (container, vz) alike, one step per driver, each scoped once the driver-management design lands: at least a documented install step, at most the driver index (K5). *Amended 2026-12-14.* | `warden` links no driver and `buildwarden/buildwarden` builds none, each driver is installed as that design says, and `buildwarden/buildwarden` holds the kit, the collector, the executor, `warden`, the book and, until M6 retires it, the Go relay. *Amended 2026-12-14.* |
+| K3b | Remove each driver's frozen copy from `buildwarden/buildwarden`, the linked ones (qemu, firecracker, hyperv) and the in-tree binaries (container, vz) alike, one step per driver, each once K5 has that driver installed from the registry on its native machine, so that what is removed is code nothing runs. *Amended 2026-12-14, 2026-12-26.* | `warden` links no driver and `buildwarden/buildwarden` builds none, each driver is installed from the registry, and `buildwarden/buildwarden` holds the kit, the collector, the executor, `warden`, the book and, until M6's last step retires it, the Go relay. *Amended 2026-12-14, 2026-12-26.* |
 | K4 | Folded into K2 and K3: each driver moves in its own extraction. *Amended 2026-12-14.* | K2's and K3's done-when; what `buildwarden/buildwarden` then holds is K3b's. *Amended 2026-12-14.* |
-| K5 | The driver index. | `warden` can report and fetch a newer release of one driver binary. |
+| K5 | The driver registry and every driver's adoption of it, as [its design](https://github.com/buildwarden/buildwarden/blob/main/docs/design/driver-registry.md) says, steps 1 to 6: guest specs, the new `describe` fields and selection; the explicit build input; the container driver as `finch`, `podman` and `docker`; the registry's conformance check; `warden driver install`; the published registry, each driver's release workflow that submits its entries to it, and `install = "auto"`. It starts by bringing that design and the registry's specification from `main` onto the program trunks. Three things that design leaves out come with it: each driver becomes one self-contained file; vz's releases are built and signed on Jeff's Mac and uploaded in an attended step; and a frozen copy no longer counts as installed. A `warden` that is itself a pre-release may pick a pre-release driver as the newest, and any other `warden` never does; the registry's specification (REG-32) changes to say so. The relay's own registry, the design's step 7, is not in the program. *Amended 2026-12-26.* | On each driver's native machine, a `warden` with no driver installed selects that driver, fetches it from the published registry and builds with it; and `warden` can report and fetch a newer release of one driver. *Amended 2026-12-26.* |
 
 **Track R, relay** (items in the one queue that name the relay repository, once P1 lets the queue hold them)
 
@@ -419,7 +429,7 @@ no M4.
 | M2 appliance | `m2-relay-appliance`: the qemu appliance and the VM-image launcher. |
 | M3 | Host mode over the frame path, on Linux alone (a3), and the minimal Linux VM on qemu, amd64 and arm64, in the appliance's place (`relay-minimal-vm`). The Hermit unikernel on qemu, built first with throughput measured, stays until `relay-unikernel-removal` takes it out. Follow-on items, each after `relay-minimal-vm` and none of them in wave 3's gate: `minimal-vm-vz`, `minimal-vm-firecracker-vz` (firecracker alone), `minimal-vm-hyperv` (the same files as a UEFI boot disk), `relay-shape-linux-vm` (the image specified as a release shape and published with each relay release) and `relay-unikernel-removal`. Beside them `relay-linux-only` takes the Mac binary, its release job and the Mac-only code out of the relay. *Amended 2026-12-23.* |
 | M5 | Truststore endpoints, JKS and PKCS12: specified first in buildwarden-specs, then served by relay-core, unrecorded, with integration tests against keytool. It absorbs S2. |
-| M6 | Reconciliation: one "adopt relay version X" item per driver, each an item in the one queue that names that driver's repository, in which the Rust relay's release becomes the driver's default relay source (a default, not a preferred source: GLOBAL-12). qemu, vz, firecracker and hyperv adopt the released minimal Linux VM image directly, each once a release carries what its hypervisor boots; container uses the relay binary, its binary entry, and can go first. Then the Go relay is retired, and `cmd/warden-io/jks.go` with it: the executor stops writing `certs.jks`. Any other shape is adopted driver by driver afterwards. With it, `driver-forwards-upstream-ca`: each driver sends `upstream_ca_certs`, and `upstream_dns` for container. *Amended 2026-12-23.* |
+| M6 | Reconciliation: one "adopt relay version X" item per driver, each an item in the one queue that names that driver's repository, in which the Rust relay's release becomes the driver's default relay source (a default, not a preferred source: GLOBAL-12). qemu, vz, firecracker and hyperv adopt the released minimal Linux VM image directly, each once a release carries what its hypervisor boots; container uses the relay binary, its binary entry, and can go first. Its last step, after K3b, retires the Go relay, and `cmd/warden-io/jks.go` with it: the executor stops writing `certs.jks`. Any other shape is adopted driver by driver afterwards. With it, `driver-forwards-upstream-ca`: each driver sends `upstream_ca_certs`, and `upstream_dns` for container. *Amended 2026-12-23, 2026-12-26.* |
 
 **Order**
 
@@ -430,8 +440,10 @@ no M4.
 | 2 | S3, K1, M2 | `warden` runs a driver binary; the suite passes |
 | 3 | K2 and K3, the five extractions side by side, each driver's `build-link-<driver>` after its own extraction; M3 to `relay-minimal-vm` (amended 2026-12-14, 2026-12-21, 2026-12-23) | Every driver runs as a binary from its own repository and proves the build-link guarantee there; the minimal Linux VM on qemu, and host mode, pass the suites (amended 2026-12-14, 2026-12-23) |
 | 4 | M5 (amended 2026-12-14) | The Rust relay serves the truststores (amended 2026-12-14) |
-| 5 | M6 per driver; beside it, M3's follow-on items (amended 2026-12-14, 2026-12-23) | Go relay retired |
-| 6 | K5 | Driver index live |
+| 5 | M6 per driver; beside it, M3's follow-on items (amended 2026-12-14, 2026-12-23) | Every driver runs the Rust relay from its own repository (amended 2026-12-26) |
+| 6 | K5 (amended 2026-12-26) | Every driver is installed from the published registry on its native machine (amended 2026-12-26) |
+| 7 | K3b per driver (added 2026-12-26) | `warden` links no driver and `buildwarden/buildwarden` builds none |
+| 8 | M6's last step (added 2026-12-26) | Go relay retired |
 
 What sets the order: S1 comes before M1's real work, because the relay has no
 written target until then. K1 does not depend on the relay and can start as
@@ -453,7 +465,13 @@ hypervisor's item too (`minimal-vm-vz`, `minimal-vm-firecracker-vz`,
 2026-12-23 (`program-doc-relay-linux-only`):* vz's, `vz-relay-vm`, waits for
 `relay-refuses-self-dial` too, so that a build cannot reach the Mac's
 services or its LAN through the relay, and for `kit-relay-release`, which
-fetches the image from a release.
+fetches the image from a release. *Amended 2026-12-26
+(`program-doc-registry-first`):* K5 comes before K3b, and the Go relay's
+retirement after both, because the frozen copies still use the Go relay. K5's
+items need not wait for wave 5 as a whole: only the ones that change the
+Firecracker or the Hyper-V driver wait for that driver's M6 adoption. A
+driver's K3b step waits for K5's done-when for that driver alone. K3b and
+registry and install publishing therefore have a wave now.
 
 **Later, not scheduled.** The program's job is to leave each of these easy:
 alternative collectors and a collector repository (seam 2; the collector's
@@ -530,8 +548,8 @@ approved in the design of the item shown (Decision 18).
 
 ### Risks
 
-- **Two relays until M6.** Every seam change lands twice. The freeze keeps
-  other seam changes out.
+- **Two relays until the end of M6**, which since 2026-12-26 is after K3b.
+  Every seam change lands twice. The freeze keeps other seam changes out.
 - **Three Hermit forks with deliberate deviations**, such as fail-closed
   entropy, that will not go upstream. The risk ends when
   `relay-unikernel-removal` merges. *Amended 2026-12-23.*
@@ -551,12 +569,14 @@ approved in the design of the item shown (Decision 18).
 
 *Amended 2026-12-14 (`program-doc-driver-extraction`):* three risks added.
 
-- **Frozen copies until K3b.** A copy left in `buildwarden/buildwarden` gets
-  no fixes, security fixes included, until it is removed. Meanwhile
+- **Frozen copies until K3b**, which since 2026-12-26 waits for K5. A copy
+  left in `buildwarden/buildwarden` gets no fixes, security fixes included,
+  until it is removed. Until K5 stops counting a copy as installed,
   `install.sh` installs the frozen container binary beside `warden`, and
   `warden` runs a linked copy when no binary of that name is on `PATH` or
-  beside it. A fix lands only in the driver's repository and reaches a user
-  only through its binary.
+  beside it; from then until K3b the copies are code that nothing runs. A fix
+  lands only in the driver's repository and reaches a user only through its
+  binary.
 - **A driver is proven only with a `warden` at its kit pin.** Its validation
   builds both at that commit; nothing shows that a `warden` at another commit
   runs it.
@@ -762,6 +782,10 @@ item's own PR changes rules and documentation only.
   driver contract (DRV-79 to DRV-83), and each driver's own item proves it in
   native validation and states which of its configurations rest on host
   configuration.
+- **`warden` fetches a missing driver by default** (K5), says so first, and
+  runs it with the host user's privileges. The registry it reads is a default
+  the operator can replace or turn off, and a digest its entry gives is
+  enforced. *Added 2026-12-26.*
 - **Drivers from outside the project** (K1 onward) run with the host user's
   privileges like any driver. `warden` runs whichever binary of that name it
   finds, and records it; it cannot make an integrator's driver safe. The
@@ -1106,6 +1130,44 @@ amendments to Decision 11, a3 and the closing paragraph of **Order**, and
   "The vz row's wording does not change: its relay stays a host process at M6,
   and "one socketpair NIC to the relay" would describe a relay in a VM as
   well."
+
+This entry does not amend the **Archive summary**, which records the design as
+it was approved.
+
+**2026-12-26, by `program-doc-registry-first`**, on a decision Jeff took that
+day. The driver registry and its adoption come before the copies' removal, so
+that no phase asks a user to install a driver by hand and each removal deletes
+code that nothing runs. The Go relay is retired after the removals, not before,
+because the copies still use it: the copied container driver compiles
+`cmd/relay`, and the VM drivers' copies run it too, in a relay VM or, for vz,
+as a host process. The costs: the copies and the Go relay stay longer; the
+command line and the defaults change before the program lands, as the
+registry's design lists under Breaks; all five drivers need another native
+round; and Jeff pushes at least one release tag per driver. That a downloaded
+vz binary with today's ad hoc signature runs on another Mac is still to be
+tested. Jeff took two more decisions with it: a pre-release `warden` may pick
+pre-release drivers, since everything released before the program lands is a
+pre-release; and vz's releases are built and signed on his Mac, not on a GitHub
+runner. Added: closing amendments to Decisions 4 and 17 and to the closing
+paragraph of **Order**; waves 7 and 8; and a bullet of the **Security note**.
+Amended in place, with the wording each had:
+
+- The Driver index row of **Where the program ends**: "Driver index | To be
+  designed (K5) | n/a | Known drivers and their current releases"; and the
+  paragraph under the table: "... until every driver has adopted the Rust
+  relay, and is then retired."
+- The K3b row: "... each scoped once the driver-management design lands: at
+  least a documented install step, at most the driver index (K5).", done when
+  "... each driver is installed as that design says, and ... until M6 retires
+  it, the Go relay."
+- The K5 row: "The driver index.", done when "`warden` can report and fetch a
+  newer release of one driver binary."
+- The M6 row: "Then the Go relay is retired, and `cmd/warden-io/jks.go` with
+  it ...".
+- **Order**, wave 5's gate: "Go relay retired"; and wave 6: "K5 | Driver index
+  live".
+- **Risks**: "**Two relays until M6.**"; and "**Frozen copies until K3b.** ...
+  until it is removed. Meanwhile `install.sh` installs ...".
 
 This entry does not amend the **Archive summary**, which records the design as
 it was approved.
