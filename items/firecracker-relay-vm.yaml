@@ -28,7 +28,18 @@ work:
     branch: feat/firecracker-relay-vm
 hosts:
   - linux-kvm
-leases:
-  - step: design
+triggers:
+  - kind: surface
+    why: five relay keys, relay.log, new messages, two assets gone
     by: jeff
-    until: 2026-12-26T19:51:28Z
+    raised_at: 2026-12-26T17:51:30Z
+  - kind: security
+    why: where the relay comes from, what a build reaches, the claim token in relay.log
+    by: jeff
+    raised_at: 2026-12-26T17:51:30Z
+marks:
+  - step: design
+    result: pass
+    by: jeff
+    when: 2026-12-26T17:51:30Z
+    note: drafted in the sitting, unchanged since d6e431e
