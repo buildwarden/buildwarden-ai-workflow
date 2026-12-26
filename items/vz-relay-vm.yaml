@@ -212,6 +212,15 @@ findings:
       buildwarden/buildwarden: 418f05e84389edd700a46ddac4a1d4b5351e0e1b
       buildwarden/buildwarden-driver-vz: 66ac80b584c778136835ebb5ea2c6728a29f8fc0
     closed_by: cloud/20261226T035749Z
+  - id: f11
+    class: fix
+    rule: completeness, Decision 5 (f10)
+    where: buildwarden/buildwarden-driver-vz:internal/vz/relayvm_unix_test.go:257
+    text: 'No test holds the part of f10''s fix that keeps the relay VM to one boot: that watchBoot itself stops the VM when its console says that the boot is over. Trigger: delete the ''r.halt()'' that ends watchBoot (internal/vz/relayvm.go:199) at 66ac80b; go test ./internal/vz still passes, 3 runs of 3. The build would then only report the end by exited and leave a VM that resets booting on, with the same token, until warden''s stop has first stopped the build VM. TestRelayBootEnds says in its comment that the driver stops the VM, but it reads the report and then has startRelay''s failure path or its own r.stop() stop the VM, so it cannot tell the two apart. The code is right as it stands. Suggested fix: in TestRelayBootEnds''s ''in the claim'' and ''after the claim'' cases, assert that the VM was already told to stop when exited arrives, before the claim returns and before r.stop() (useRelayVM''s onStop, or the script''s stop channel), and once in all.'
+    by: cloud/20261226T040634Z
+    found_at:
+      buildwarden/buildwarden: 418f05e84389edd700a46ddac4a1d4b5351e0e1b
+      buildwarden/buildwarden-driver-vz: 66ac80b584c778136835ebb5ea2c6728a29f8fc0
 marks:
   - step: design
     result: pass
