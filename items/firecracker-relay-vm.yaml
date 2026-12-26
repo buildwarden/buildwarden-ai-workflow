@@ -140,3 +140,7 @@ marks:
     by: cloud/20261226T175104Z
     when: 2026-12-26T18:13:24Z
     note: delta pass, no findings open
+leases:
+  - step: validate/linux-kvm
+    by: host:linux-kvm/linux-amd64-tester1.attended-20261226T181426Z
+    until: 2026-12-27T14:14:36Z
