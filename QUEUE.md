@@ -9,7 +9,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| firecracker-relay-vm-docs | 4 | working | design-review (jeff); validate/macos-any (host:macos-any) |
+| firecracker-relay-vm-docs | 4 | working | design-review (jeff); validate/macos-any (host:macos-any, leased to host:macos-any/macbook.attended-20261226T193949Z) |
 | hyperv-relay-vm | 4 | needs-host | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261226T051027Z) |
 | hyperv-relay-vm-docs | 4 | queued | build (cloud, waits for hyperv-relay-vm) |
 | registry-design-on-trunks | 4 | queued | build (cloud) |
@@ -94,10 +94,14 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-release-rehearse-publish | 112 | idea |  |
 | relay-bind-test-port-race | 113 | idea |  |
 | firecracker-many-builds-tuning | 114 | idea |  |
-| program-doc-registry-first | 115 | working | build (cloud, leased to cloud/20261226T193610Z) |
+| program-doc-registry-first | 115 | pr-ready | merge (jeff) |
 | firecracker-keep-vms-names-ended-vm | 116 | idea |  |
 
 76 items have merged (`items/done/`).
+
+## Needs Jeff, 1: only he can finish these
+
+- program-doc-registry-first: merge: buildwarden/buildwarden-ai-workflow#36 into main
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
