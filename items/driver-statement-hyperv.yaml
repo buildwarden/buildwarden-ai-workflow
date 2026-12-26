@@ -1,0 +1,15 @@
+item: driver-statement-hyperv
+title: The hyperv driver's describe gives its statement
+kind: fix
+priority: 4
+after:
+  - driver-statement
+  - hyperv-relay-vm
+brief:
+  problem: 'The hyperv driver''s part of driver-statement, on its own so that the driver''s move to the Rust relay is not disturbed. It takes the kit that has driver-statement and states its guests and its needs: its guests, and its helper service by its registered name. No change to how it builds. Jeff approved the briefs on a card, 2026-12-26 (https://claude.ai/artifact/BVSemYn4MFuBVmXnVf2zJA), and on a second card one item per machine''s drivers.'
+work:
+  - repository: buildwarden/buildwarden-driver-hyperv
+    trunk: program/componentization
+    branch: feat/driver-statement-hyperv
+hosts:
+  - windows-hyperv
