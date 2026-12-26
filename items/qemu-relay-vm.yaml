@@ -132,6 +132,15 @@ findings:
       buildwarden/buildwarden: 48a0133a7dfbe01e9ce25dd84f4d606b4a70fd7f
       buildwarden/buildwarden-driver-qemu: 3d549ecbedc18ac65c7144eb59acad254151e370
     closed_by: cloud/20261225T190934Z
+  - id: f6
+    class: note
+    rule: UX-01
+    where: buildwarden/buildwarden-driver-qemu:docs/driver.md:30
+    text: 'The guide says that the warden ''make build'' builds does not have trailing_download_timeout_seconds, but not what happens when it is set there: that warden ignores the key without a word (seen at 60cf92f with the pinned kit''s warden, trailing_download_timeout_seconds = 30 in warden.toml: the build passes and no line mentions the wait), so downloads still running at the end are cut off as with 0. ''and ignores that one'' in place of ''and not that one'' would say so. The trunk''s warden prints the wait and sends it; the next kit pin move closes this.'
+    by: cloud/20261226T034706Z
+    found_at:
+      buildwarden/buildwarden: 955c5e2ced36bfe69f7cb906cad19688aebd1f13
+      buildwarden/buildwarden-driver-qemu: 60cf92f3ce01dcc1e68aca52f58cd286a225756f
 marks:
   - step: design
     result: pass
