@@ -137,7 +137,12 @@ marks:
     by: jeff
     when: 2026-12-26T21:20:33Z
     note: 'Jeff on a card, 2026-12-26: Approve (the security trigger: the container and qemu drivers'' code changes)'
-leases:
   - step: validate/linux-kvm
+    result: pass
+    at:
+      buildwarden/buildwarden: 67f43c75913b88577f657231869b2ff367099da0
+      buildwarden/buildwarden-driver-container: 56d2c17009151de95cf167afb312796946666e27
+      buildwarden/buildwarden-driver-qemu: 2fd9e18015ca3d862b07874db71f9623ae59def0
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T210957Z
-    until: 2026-12-27T17:10:10Z
+    when: 2026-12-26T21:40:01Z
+    note: describe states host linux/amd64, guests, external; a trunk-built driver is refused naming spec_version; conformance --guest linux 35 ok; qemu cases 1-4, 6-8 pass (5 is macos-qemu's), build-link exit 0; evidence/driver-statement/linux-kvm-67f43c75913b.md
