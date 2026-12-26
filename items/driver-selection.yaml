@@ -1,0 +1,16 @@
+item: driver-selection
+title: warden picks the installed driver that fits the guest asked for and the machine
+kind: scoped
+priority: 4
+after:
+  - driver-statement
+brief:
+  problem: warden uses the container driver unless told otherwise, so a user has to know which driver suits their machine and guest.
+work:
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/driver-selection
+hosts:
+  - macos-vz
+  - linux-kvm
+  - windows-hyperv
