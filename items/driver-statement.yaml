@@ -155,3 +155,7 @@ marks:
     by: cloud/20261226T214036Z
     when: 2026-12-26T21:46:32Z
     note: 'the program trunk merged in, clean; gates run with mtools off PATH, as in CI (idea qemu-windows-seed-mtools-no-partition); the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: build
+    by: cloud/20261226T215558Z
+    until: 2026-12-26T23:56:23Z
