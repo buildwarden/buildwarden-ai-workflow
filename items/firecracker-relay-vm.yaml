@@ -152,3 +152,6 @@ leases:
   - step: validate/linux-kvm
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T181426Z
     until: 2026-12-27T14:14:36Z
+  - step: build
+    by: cloud/20261226T191312Z
+    until: 2026-12-26T21:13:27Z
