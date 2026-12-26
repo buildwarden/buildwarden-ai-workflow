@@ -71,6 +71,15 @@ findings:
     found_at:
       buildwarden/buildwarden: aa41541bc84020544ca2a56e9161f2445bc5dd14
       buildwarden/buildwarden-driver-hyperv: 390c7f38982eec8187301a969a87324acfb2b2a2
+  - id: f2
+    class: note
+    rule: UX (fixable errors)
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/relay.go:140
+    text: 'A size refusal''s fix can name a value that is itself refused: ''set it to <m> or less'' where the host''s memory in MiB is odd (Windows'' own figure often is), and ''set it to <n-1> or <n+1>'' where n-1 is below the release''s figure or n+1 above the host''s. The next run''s message then leads to a good value. The even-memory texts are the design''s; giving the kit the host''s memory rounded down to even as its limit would close the first.'
+    by: cloud/20261226T034730Z
+    found_at:
+      buildwarden/buildwarden: aa41541bc84020544ca2a56e9161f2445bc5dd14
+      buildwarden/buildwarden-driver-hyperv: 390c7f38982eec8187301a969a87324acfb2b2a2
 marks:
   - step: design
     result: pass
