@@ -89,7 +89,11 @@ marks:
     by: cloud/20261226T224327Z
     when: 2026-12-26T23:28:53Z
     note: 'full pass: f1 (CheckLauncherStamp orphaned)'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 201d23564238e0aae80d07d376c1ed095d034d3d
+      buildwarden/buildwarden-driver-qemu: 4d74824f1bc6eae46d11657743893b92219dcb60
     by: cloud/20261226T224327Z
-    until: 2026-12-27T01:29:19Z
+    when: 2026-12-26T23:36:52Z
+    note: 'f1 fixed; gates run with mtools off PATH, as in CI; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
