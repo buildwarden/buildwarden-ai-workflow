@@ -15,6 +15,16 @@ work:
     pr: 33
 hosts:
   - macos-any
+findings:
+  - id: f1
+    class: note
+    rule: brief
+    where: buildwarden/buildwarden-specs:driver-registry/v1.md:359
+    text: 'Not true on this trunk once merged: v1.md says the relay release-forms specification ''is not yet written'', and the program trunk holds relay-release-forms/v1.md and three shape documents. REG-18 leaves the names of the forms to that specification, which names none ''oci'' as the example entry has: it speaks of binaries and of shapes such as oci-image/v1. The branch is right to leave the document as main has it: the brief says nothing else changes, and an edit of a specification is Jeff''s. It belongs with the change of the REG text K5 already owes (REG-32), or with the idea registry-spec-describe-divergence.'
+    by: cloud/20261226T202711Z
+    found_at:
+      buildwarden/buildwarden: 943df64d398e5e9739fc2ae9f4be251cd6982969
+      buildwarden/buildwarden-specs: 35d1f62d06c9bcbddb1b88bb6185efa9c23dfc42
 marks:
   - step: build
     result: pass
