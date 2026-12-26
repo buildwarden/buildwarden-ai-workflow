@@ -9,7 +9,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| firecracker-relay-vm | 4 | needs-host | validate/linux-kvm (host:linux-kvm) |
+| firecracker-relay-vm | 4 | needs-host | validate/linux-kvm (host:linux-kvm, leased to host:linux-kvm/linux-amd64-tester1.attended-20261226T181426Z) |
 | firecracker-relay-vm-docs | 4 | queued | build (cloud, waits for firecracker-relay-vm) |
 | hyperv-relay-vm | 4 | needs-host | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261226T051027Z) |
 | hyperv-relay-vm-docs | 4 | queued | build (cloud, waits for hyperv-relay-vm) |
