@@ -10,3 +10,7 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/hyperv-relay-vm
+leases:
+  - step: build
+    by: cloud/20261226T213547Z
+    until: 2026-12-26T23:35:53Z
