@@ -1,3 +1,20 @@
 item: container-relay-v1-pin
 title: The container driver still runs relay v0.1.0-dev.2, which can lose the ledger's last records and lacks the trailing download timeout
-priority: 120
+kind: fix
+priority: 4
+after:
+  - driver-statement
+brief:
+  problem: The container driver runs relay release v0.1.0-dev.2 by default, while every VM driver runs v1.0.0-dev.1. The older release can lose the ledger's last records when a build ends (relay-close-lost-at-completion) and does not take trailing_download_timeout_seconds. Its default moves to v1.0.0-dev.1, and the driver's guide and buildwarden's pages say so.
+work:
+  - repository: buildwarden/buildwarden-driver-container
+    trunk: program/componentization
+    branch: feat/container-relay-v1-pin
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/container-relay-v1-pin
+hosts:
+  - macos-any
+  - macos-finch
+  - container-any
+  - linux-any
