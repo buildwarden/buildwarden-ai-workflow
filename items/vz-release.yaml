@@ -1,0 +1,15 @@
+item: vz-release
+title: One command on Jeff's Mac releases the vz driver
+kind: fix
+priority: 4
+after:
+  - driver-release
+  - vz-one-file
+brief:
+  problem: 'The vz driver has no release, so a registry has nothing to point to, and GitHub''s Mac runners are not used. The tag makes a draft release; one command on the Mac then builds and signs the driver, uploads it with its entry, and publishes. Notarizing with Apple is out of scope. It follows the pattern driver-release sets: bare files, a registry entry for each made from the driver''s own describe, a dry run on a pull request labelled release, first tag v1.0.0-dev.1. Jeff approved the brief on a card, 2026-12-26: https://claude.ai/artifact/596G8AzWTJfKttwEDsS7SV'
+work:
+  - repository: buildwarden/buildwarden-driver-vz
+    trunk: program/componentization
+    branch: feat/vz-release
+hosts:
+  - macos-vz
