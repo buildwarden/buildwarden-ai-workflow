@@ -235,6 +235,15 @@ findings:
     found_at:
       buildwarden/buildwarden: e93b8e16e60dabf2a555df621ce7968ca09e86a4
       buildwarden/buildwarden-driver-vz: 7979ee601dd7233f979f7b8ea82893e34421a11c
+  - id: f13
+    class: note
+    rule: UX-01
+    where: buildwarden/buildwarden:docs/book/src/guide/configuration.md:866
+    text: The vz guide it links to for the default relay source names only 'the one warden-driver-vz describe prints', not v1.0.0-dev.1, and does not mention trailing_download_timeout_seconds. One line in the driver's guide when that branch next moves.
+    by: cloud/20261226T043923Z
+    found_at:
+      buildwarden/buildwarden: e93b8e16e60dabf2a555df621ce7968ca09e86a4
+      buildwarden/buildwarden-driver-vz: 7979ee601dd7233f979f7b8ea82893e34421a11c
 marks:
   - step: design
     result: pass
