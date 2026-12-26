@@ -11,3 +11,7 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/linux-vm-reset-machines
+leases:
+  - step: design
+    by: jeff
+    until: 2026-12-26T18:56:05Z
