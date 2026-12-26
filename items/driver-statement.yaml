@@ -164,3 +164,7 @@ marks:
     by: cloud/20261226T215558Z
     when: 2026-12-26T22:00:23Z
     note: 'the program trunk merged in again, documentation only; gates run with mtools off PATH, as in CI; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261226T221002Z
+    until: 2026-12-27T00:10:25Z
