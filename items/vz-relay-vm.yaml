@@ -278,3 +278,6 @@ leases:
   - step: validate/macos-vz
     by: host:macos-vz/macbook.attended-20261226T034628Z
     until: 2026-12-26T23:48:17Z
+  - step: build
+    by: cloud/20261226T035749Z
+    until: 2026-12-26T05:58:00Z
