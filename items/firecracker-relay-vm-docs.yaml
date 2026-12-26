@@ -40,3 +40,7 @@ marks:
     by: host:macos-any/macbook.attended-20261226T193949Z
     when: 2026-12-26T19:41:11Z
     note: 'at buildwarden 835aba9: every command exit 0 on its first run, uncached; the change is 12 Markdown files; evidence/firecracker-relay-vm-docs/macos-any-835aba94fdf6.md'
+leases:
+  - step: design-review
+    by: jeff
+    until: 2026-12-26T22:23:11Z
