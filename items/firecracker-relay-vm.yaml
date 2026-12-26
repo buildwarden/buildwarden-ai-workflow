@@ -26,6 +26,7 @@ work:
   - repository: buildwarden/buildwarden-driver-firecracker
     trunk: program/componentization
     branch: feat/firecracker-relay-vm
+    pr: 4
 hosts:
   - linux-kvm
 triggers:
@@ -50,7 +51,10 @@ marks:
     by: jeff
     when: 2026-12-26T17:51:39Z
     note: 'Jeff, card, 2026-12-26: Approve both designs'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-firecracker: 93e066418beb1f5a44b3d23c8c4d9173e44586a3
     by: cloud/20261226T175104Z
-    until: 2026-12-26T19:51:52Z
+    when: 2026-12-26T18:05:49Z
+    note: 'built to the design; draft PR 4; no VM booted here (no /dev/kvm); the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
