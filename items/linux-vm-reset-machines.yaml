@@ -26,13 +26,20 @@ triggers:
     why: 'linux-vm/v1 gains rules for a machine that ends by a reset: MMIO devices, KVM''s clock, reboot=k'
     by: jeff
     raised_at: 2026-12-26T16:56:29Z
+    reviewed_at: 2026-12-26T17:00:46Z
   - kind: security
     why: a machine that resets could offer its claim twice; the launcher must end it at its first reset
     by: jeff
     raised_at: 2026-12-26T16:56:29Z
+    reviewed_at: 2026-12-26T17:00:46Z
 marks:
   - step: design
     result: pass
     by: jeff
     when: 2026-12-26T16:56:29Z
     note: drafted in the sitting
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-26T17:00:46Z
+    note: 'Jeff, card, 2026-12-26: Approve both designs'
