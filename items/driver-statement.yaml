@@ -54,6 +54,17 @@ triggers:
     why: the branch changes go.mod, go.sum, internal/container/command.go, internal/container/command_test.go
     by: wf
     raised_at: 2026-12-26T21:02:42Z
+findings:
+  - id: f1
+    class: note
+    rule: DRV-37
+    where: buildwarden/buildwarden-driver-qemu:internal/qemu/command.go:39
+    text: 'guests() states vm:linux and vm:windows whatever the build''s platform, so a Windows build of this driver states guests on host windows/<arch> that its run, probe and doctor all refuse there (docs/driver.md, Requirements). DRV-37, as this item words it, has guests be ones the driver runs on that host. The design''s table gives the guests with no exception, DRV-84 lets a driver refuse a listed guest a host cannot run, and no Windows build is made or acted on today, so it blocks nothing. It starts to matter with driver-selection or a registry entry: publish no Windows entry of this driver, or have that build refuse to describe itself.'
+    by: cloud/20261226T202711Z
+    found_at:
+      buildwarden/buildwarden: 67f43c75913b88577f657231869b2ff367099da0
+      buildwarden/buildwarden-driver-container: 56d2c17009151de95cf167afb312796946666e27
+      buildwarden/buildwarden-driver-qemu: 2fd9e18015ca3d862b07874db71f9623ae59def0
 marks:
   - step: design
     result: pass
