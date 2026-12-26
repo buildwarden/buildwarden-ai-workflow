@@ -29,13 +29,16 @@ relay-vm-footprint), relay release `v1.0.0-dev.1`, shape `relay-shape-linux-vm/v
    vz-unused-linux-vm names, which loses its shared directory and its use of the driver's
    standard input and output. Exactly: the entry's kernel and initramfs, unchanged, from
    the build's work directory where `Get` copied them; `VZLinuxBootLoader` with the command
-   line `console=hvc0 panic=-1 warden.claim_token=<token>` and no other word; the CPUs and
+   line `console=hvc0 panic=0 warden.claim_token=<token>` and no other word; the CPUs and
    memory of Decision 14; two virtio NICs, the first on the relay's end of the build's
    socket pair, the second on `VZNATNetworkDeviceAttachment`; a virtio entropy device; a
    virtio console on a pipe the driver reads. No disk, shared directory, socket device,
-   balloon, graphics or other device. Why: LINUXVM-7 to LINUXVM-12 and LINUXVM-25; `panic=-1`
-   turns a panic into a reset, and Virtualization.framework has no reset: the VM stops, and
-   never boots twice with one token.
+   balloon, graphics or other device. Why: LINUXVM-7 to LINUXVM-12 and LINUXVM-25. The
+   VM gets one boot, so that one token is never claimed twice. Virtualization.framework boots
+   a VM that resets again and reports nothing of it (seen on the Mac, f10), so `panic=0`
+   keeps a kernel that panicked where it is, and the driver stops the VM when its console
+   says that the boot is over: a panic, a restart the kernel announces, or the kernel
+   starting its init a second time.
 6. **Both ends of the socket pair get `SO_SNDBUF` 256 KiB and `SO_RCVBUF` 1 MiB** before
    Virtualization.framework takes them. Both stay close-on-exec, and both are now the
    driver's alone, given to Virtualization.framework and to no process. Why: the brief's
@@ -57,9 +60,10 @@ relay-vm-footprint), relay release `v1.0.0-dev.1`, shape `relay-shape-linux-vm/v
    occurrence of the claim token replaced by `<claim token>`. Why: the kernel prints its
    command line, token included.
 10. **A relay VM that stops before its claim ends the build with the console's last lines.**
-    Before the endpoint is reported, that is the run's error. From then until `ClaimRelay`
-    returns, the driver sends `exited` with `which: relay` (DRV-48), and warden cancels the
-    claim. `capabilities.exited` stays false: the build VM is not watched here.
+    Before the endpoint is reported, that is the run's error. From then until the driver
+    stops the VM, it sends `exited` with `which: relay` (DRV-48), and warden cancels the
+    claim or fails the build (f10): a VM that is gone closes no connection.
+    `capabilities.exited` stays false: the build VM is not watched here.
 11. **The relay's resolvers drop loopback and link-local servers**: the rule becomes
     `resolvers.Rules(resolvers.Loopback, resolvers.LinkLocal, resolvers.BuildLink(link))`,
     for the Mac's `/etc/resolv.conf` and `[vm] dns` alike. With none left the build is
@@ -106,9 +110,8 @@ run:
     connect to it from the driver (Decision 8)
     watch := driver.WatchExit(host, ExitedRelay, the relay VM's stop, last console lines)
     host.ClaimRelay(claim tcp <address>:8301, claim_values as today, guest darwin)
-    watch()
     the build VM, as today, on the build's end; Started; Wait
-    stop the build VM, then the relay VM; close both ends
+    stop the build VM; watch(); stop the relay VM; close both ends
 
 reap <id>: the run process (as today), then the work directories
 ```
@@ -149,7 +152,8 @@ release `v1.0.0-dev.1`, and the kit's `v0.7.0-dev.8`.
 - New errors, through warden's `ERROR:` and `To fix:` lines:
   - `the relay VM stopped before its relay started (<how>): <the console's last lines,
     joined by " / ">; its console is in <output>/relay.log`, where `<how>` is `it powered
-    off` or `Virtualization.framework stopped it: <error>`;
+    off`, `Virtualization.framework stopped it: <error>`, `its kernel panicked`, `its
+    kernel restarted it` or `it was reset and booted again`;
   - after the endpoint is reported, warden's `the relay exited before it was claimed: the
     relay VM stopped (<how>): ...`, the same detail;
   - `the relay VM printed no start line within 90 s; its console is in <output>/relay.log`;
@@ -229,8 +233,9 @@ release `v1.0.0-dev.1`, and the kit's `v0.7.0-dev.8`.
   and `doctor`, the relay in `run`), with a refusal before any VM starts; the start line read from
   console chunks, and a console with none; the redaction, across chunks; the connection's
   verdicts, with the Local Network error for `no route to host` alone; the watch: a stop
-  before the claim sends one `exited` with the last lines, none after `ClaimRelay`
-  returned; the resolver rule (a loopback-only Mac refused, a link-local one dropped);
+  before the claim or after it sends one `exited` with the last lines, none for the driver's
+  own stop; each way a boot ends (f10); the resolver rule (a loopback-only Mac refused, a
+  link-local one dropped);
   reap with no relay search; `tools/build-link`'s new verdicts. The contract's static
   tier covers the keys.
 - **CI**: `make lint` for Linux, macOS and Windows, `make test`, `go mod tidy`.

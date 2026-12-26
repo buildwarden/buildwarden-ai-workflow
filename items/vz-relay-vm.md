@@ -53,8 +53,7 @@ Jeff, 2026-12-23: the relay-in-a-VM experiment for vz is worth a high-priority i
 - The relay VM is the driver's existing Linux VM constructor without its shared directory, so
   this item settles vz-unused-linux-vm. Its console goes to a pipe the driver reads, no longer
   to the driver's own standard input and output.
-- The command line is `console=hvc0 panic=-1 warden.claim_token=<token>`: Virtualization.framework
-  has no reset, so a panic stops the VM instead of booting it twice with one token.
+- The command line is `console=hvc0 panic=0 warden.claim_token=<token>` (f10, below).
 - The buffers are 256 KiB to send and 1 MiB to receive on both ends, as the spike measured.
 - The claim endpoint is read from the relay's start line on the console, which the shape
   guarantees (LINUXVM-20); VZ's NAT says nothing of a lease.
@@ -116,6 +115,29 @@ Jeff, 2026-12-23: the relay-in-a-VM experiment for vz is worth a high-priority i
   nothing. So `make relay-vm-size` makes a copy of the release whose VM prints its kernel's whole
   log and powers off, and the native case reads the size, and the token's redaction, there; that
   a build passes with the two keys set is a second build. Booted under QEMU, not yet on a Mac.
+- At build (f10): the relay VM gets one boot. Decision 5 said that Virtualization.framework has no
+  reset and gave the kernel `panic=-1`; on the Mac the framework booted a panicking relay VM 1005
+  times with one token. Its API has no event or setting for a reset. So the kernel stays where it
+  panics (`panic=0`, whatever the release's kernel defaults to), and the driver stops the VM at the
+  console's word: the panic (after 1 s, for its trace), `reboot: Restarting system`, or a second
+  `Run /init`, which every reset leads to. A reset cannot be prevented, only cut short: the second
+  boot of one that is no panic is stopped at its first init line at the latest.
+- What the console's word is worth: only the release's kernel, init and relay write there; a build
+  that had the relay log a panic's text would fail its own build. The panic's text comes twice,
+  the second time with the kernel's other CPUs stopped, so another writer cannot break up both.
+  When the line never comes (a panic before the console works), the kernel is halted, not reset,
+  and the waits bound it: 90 s for the start line, 90 s for the claim, and after it warden's 30 s
+  without a heartbeat or, before the build VM's first, its connection's TCP keepalive (Go's
+  defaults, about 2.5 minutes).
+- What resets this image's VM, from its source: its init only where the kernel reports no PSCI, and
+  Virtualization.framework gives PSCI; it never falls back to a reset when a power-off fails, but
+  sleeps. No sysrq from the console, which has no input, and no watchdog device or module.
+- At build (f10): Decision 10 watched the relay VM until its claim; now it is until the driver stops
+  it. A VM that is gone closes no connection, so a relay that ended mid-build would show only as
+  silence, for up to those 2.5 minutes. `capabilities.exited` stays false.
+- At build (f10): `make relay-vm-reset` makes a release whose VM only resets itself, unannounced, for
+  AGENTS.md's case 8. Under QEMU, which boots a reset VM again too, the driver's code ended the
+  empty initramfs, this one and case 12's as it should, in 5 to 8 s of an emulated boot.
 - At build (f1): the image tool `netfwd.go` has the build tag `netfwd` in place of `ignore`, so
   that `go mod tidy` keeps gvisor; a test builds the three image tools for a Mac.
 - At build (f2): build-link's case 2 leaves out the ports the relay serves at its own address
@@ -130,11 +152,15 @@ A default build at e1d418e, with relay v0.1.0-dev.3, passed on a Mac from Termin
 the build link and the teardown work there. An earlier check at cb82224 had shown that everything
 compiles with cgo and that `make test` passes. Still to prove, at the new pins:
 
-- The VM's other ends: a power-off and a framework error each reported once (the VM's
-  delegate), and `panic=-1` stopping the VM instead of booting it again.
-- The two limits as Virtualization.framework refuses past them, and the Local Network error's 10 s.
+- The end of a relay VM that panics or resets (f10): case 8's empty initramfs and its
+  `relay-vm-reset` release, at the new head.
+- The VM stopped by a framework error, and the Local Network error's 10 s.
 - `lsof`'s view of the pair: one Virtualization.framework process holding each end.
-- AGENTS.md's native cases, 1 to 12 but 3 (Jeff's card), build-link and the throughput among them.
+- AGENTS.md's native cases 5, 7, 9, 10 and 11, build-link and the throughput among them.
+
+The round at 9a2b2ef has shown to pass: macos-any; case 1; cases 2 and 8 but for 8's empty
+initramfs (f10); case 4's three ends; case 6; case 12 with its defaults, set values and three
+refusals. A round after f10's change runs them all again.
 
 ## Merge order
 
