@@ -1,3 +1,10 @@
 item: program-doc-registry-first
 title: The program document puts the driver registry before the copy removals (PR 36)
+kind: fix
 priority: 115
+brief:
+  problem: 'The componentization program document retires the Go relay in wave 5, has the driver index (K5) last, and gives the removal of the frozen driver copies (K3b) no wave and a manual install step. Jeff decided on 2026-12-26 that the driver registry and every driver''s adoption of it (K5) come first, then the copy removals, then the Go relay''s retirement, then landing; that a pre-release warden may pick pre-release drivers; and that vz''s releases are built and signed on his Mac. The fix amends the document to say so. Brief: https://claude.ai/artifact/V3KEsAEj3JXUwrUJYWwWbY'
+work:
+  - repository: buildwarden/buildwarden-ai-workflow
+    trunk: main
+    branch: feat/program-doc-registry-first
