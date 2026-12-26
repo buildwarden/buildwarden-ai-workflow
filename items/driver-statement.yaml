@@ -114,3 +114,6 @@ leases:
   - step: validate/macos-qemu
     by: host:macos-qemu/macbook.attended-20261226T210932Z
     until: 2026-12-27T17:13:25Z
+  - step: validate/container-any
+    by: host:container-any/macbook.attended-20261226T210932Z
+    until: 2026-12-27T17:14:17Z
