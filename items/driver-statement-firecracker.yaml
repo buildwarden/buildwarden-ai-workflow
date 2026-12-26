@@ -31,7 +31,10 @@ marks:
     by: cloud/20261226T221045Z
     when: 2026-12-26T22:21:08Z
     note: 'the driver''s describe states its guests and needs, on the kit at 00d479d; gates run with mtools off PATH, as in CI; the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-firecracker: 729d3691c1bf51d197a9d04c84908a3d2d18c0eb
     by: cloud/20261226T221045Z
-    until: 2026-12-27T00:21:22Z
+    when: 2026-12-26T22:31:56Z
+    note: full pass, no findings
