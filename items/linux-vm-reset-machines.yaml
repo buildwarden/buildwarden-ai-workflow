@@ -93,7 +93,11 @@ marks:
     by: cloud/20261226T173215Z
     when: 2026-12-26T17:44:28Z
     note: 'q1 applied: LINUXVM-8, 9, 22 and the early-stop text; specs PR 32, relay PR 34; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 34e2c563804257f129fa5829c2434baeb3081536
+      buildwarden/buildwarden-specs: 2815256e9e197c2e086133dd41faa8f990108bfb
     by: cloud/20261226T173215Z
-    until: 2026-12-26T19:44:55Z
+    when: 2026-12-26T17:46:51Z
+    note: full pass, two notes (f1, f2), no fix finding
