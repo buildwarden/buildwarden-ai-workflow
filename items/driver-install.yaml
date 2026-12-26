@@ -1,0 +1,17 @@
+item: driver-install
+title: warden installs a driver from a configured registry
+kind: scoped
+priority: 4
+after:
+  - driver-registry-suite
+  - driver-selection
+brief:
+  problem: x
+work:
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/driver-install
+hosts:
+  - macos-any
+  - linux-any
+  - windows-any
