@@ -1,11 +1,26 @@
 item: kit-lookups-outside-warden-tree
-title: The kit's lookups of a driver's guest binaries and boot assets (driver.GuestBinary, relayvm.Find) fall back to warden's source tree and name it in their fix, which a driver binary built in its own repository does not have, and under which it silently takes the frozen copy's assets
+title: 'A driver is one file: the kit takes guest files from the driver, and qemu embeds its own'
 kind: scoped
 priority: 4
 after:
   - driver-statement
 brief:
-  problem: x
+  problem: Most drivers need other files beside them, or a BuildWarden source tree, before they can build. The registry installs one file per driver, so a driver downloaded alone would fail its first build. The kit's lookup of guest programs and boot assets also falls back to a source tree, where a driver from its own repository can silently take the frozen copy's files.
+  use_cases:
+    - Someone copies a single driver file to a fresh machine, and it builds.
+    - A driver never picks up guest files from an unrelated source tree or an older copy.
+    - A driver's digest covers everything of its own that it runs.
+  out_of_scope:
+    - Release workflows and publishing.
+    - The relay, which each driver already downloads from a release.
+    - Programs the user installs, such as qemu or firecracker.
+    - The frozen copies, which keep today's lookup until they are removed.
+    - The container, vz and firecracker drivers, each its own item.
+  approach: A driver embeds its guest files when it is built, as the Hyper-V driver does today, and the kit takes those files from the driver instead of searching for them. A driver built without its files says so and names the fix, and looks nowhere else. qemu embeds warden-io for Linux and Windows guests, and the kernel, initramfs and link-channel stamp of its direct-boot build VM.
+  alternatives:
+    - 'Download the guest files on first use: a second download that the registry''s digest does not cover, and an offline machine could not build.'
+    - 'Install an archive with several files: the approved registry design and its specification say one executable.'
+    - 'Look files up on PATH and then beside the program, as prebuilt-artifacts was approved to: a driver would again be more than one file.'
 work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
@@ -13,6 +28,7 @@ work:
   - repository: buildwarden/buildwarden-driver-qemu
     trunk: program/componentization
     branch: feat/kit-lookups-outside-warden-tree
+    after: [buildwarden/buildwarden]
 hosts:
   - macos-qemu
   - linux-kvm
