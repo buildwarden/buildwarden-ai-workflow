@@ -333,18 +333,15 @@ marks:
     by: host:macos-any/macbook.attended-20261226T034628Z
     when: 2026-12-26T04:22:17Z
     note: 'at buildwarden-driver-vz 7979ee6, buildwarden 418f05e: every command exit 0 on its first run, uncached; evidence/vz-relay-vm/macos-any-7979ee601dd7.md'
-leases:
   - step: validate/macos-vz
-    by: host:macos-vz/macbook.attended-20261226T034628Z
-    until: 2026-12-26T23:48:17Z
-    released: 2026-12-26T04:08:47Z
+    result: pass
     at:
       buildwarden/buildwarden: 418f05e84389edd700a46ddac4a1d4b5351e0e1b
-      buildwarden/buildwarden-driver-vz: 66ac80b584c778136835ebb5ea2c6728a29f8fc0
-    why: 'the head moved to 66ac80b during the round; at 9a2b2ef case 8''s empty initramfs failed: evidence/vz-relay-vm/macos-vz-9a2b2ef75c89.md'
-  - step: validate/macos-vz
+      buildwarden/buildwarden-driver-vz: 7979ee601dd7233f979f7b8ea82893e34421a11c
     by: host:macos-vz/macbook.attended-20261226T042255Z
-    until: 2026-12-27T00:23:03Z
+    when: 2026-12-26T04:37:45Z
+    note: every case of AGENTS.md but 3 passes at 7979ee6 on relay v1.0.0-dev.1; case 3 (image prepare, sudo) left out, not passed, as Jeff agreed for this change; the reboot loop is fixed (3 of 3); case 11 ends with the Local Network error, accepted; evidence/vz-relay-vm/macos-vz-7979ee601dd7.md
+leases:
   - step: build
     by: cloud/20261226T042554Z
     until: 2026-12-26T06:25:59Z
