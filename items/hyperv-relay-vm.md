@@ -76,8 +76,9 @@ Briefs: https://claude.ai/artifact/9SWkcDfNHh3KNS8Zg4RDtx.
 - Build: Hyper-V disconnects the console's pipe when the relay VM is off (error 233, seen in
   minimal-vm-hyperv's evidence); the driver takes that for the console's end, not for a failure.
 - Build: the memory limit is the host's physical memory rounded down to an even MiB, and the fix for
-  an odd `relay_memory_mb` names only `<n+1>` where `<n-1>` is below the release's figure. The design
-  gives the host's figure and always both: either could name a value that is itself refused.
+  a `relay_memory_mb` of 1 names only 2. The design gives the host's figure and always both: either
+  could name a value that is itself refused. An odd value is refused before the release is read, so
+  `<n-1>` can still be below the release's figure; the next run's refusal then names that figure.
 
 ## Merge order
 
