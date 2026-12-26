@@ -147,3 +147,7 @@ leases:
   - step: build
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
     until: 2026-12-27T19:59:24Z
+    released: 2026-12-26T23:59:28Z
+    at:
+      buildwarden/buildwarden: af57807daf3b818740e148fbdedfdce057462a66
+    why: the fix is a choice in Decision 9's table (state the linked qemu copy only where -machine virt runs, i.e. arm64 hosts) or in the case; nothing to test only here, and the cloud can build it
