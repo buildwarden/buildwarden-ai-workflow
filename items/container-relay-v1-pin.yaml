@@ -74,10 +74,15 @@ marks:
     by: host:macos-finch/macbook.attended-20261226T223641Z
     when: 2026-12-26T22:44:21Z
     note: 'the note''s cases: relay 1.0.0-dev.1 by default, the trailing download recorded whole, v0.1.0-dev.2 refused at the claim, suite 35 ok with --skip shell; evidence/container-relay-v1-pin/macos-finch-c2c80b611642.md'
+  - step: validate/container-any
+    result: pass
+    at:
+      buildwarden/buildwarden: 68cdbb852d8a8456788a2a47f8dfc1a5fa96f392
+      buildwarden/buildwarden-driver-container: c2c80b611642da792b60a2fce37356518405e43c
+    by: host:container-any/macbook.attended-20261226T223641Z
+    when: 2026-12-26T22:44:29Z
+    note: same finch as macos-finch, whose cases ran once, as the item's note says; evidence/container-relay-v1-pin/container-any-c2c80b611642.md
 leases:
   - step: validate/linux-any
     by: host:linux-any/linux-amd64-tester1.attended-20261226T223641Z
     until: 2026-12-27T18:37:03Z
-  - step: validate/container-any
-    by: host:container-any/macbook.attended-20261226T223641Z
-    until: 2026-12-27T18:37:15Z
