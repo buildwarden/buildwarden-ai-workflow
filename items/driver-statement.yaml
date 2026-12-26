@@ -122,10 +122,16 @@ marks:
     by: host:macos-qemu/macbook.attended-20261226T210932Z
     when: 2026-12-26T21:18:28Z
     note: 'the design''s native tests: describe as designed, suite 35 ok with --guest linux, one Linux build verified; evidence/driver-statement/macos-qemu-2fd9e18015ca.md'
+  - step: validate/container-any
+    result: pass
+    at:
+      buildwarden/buildwarden: 67f43c75913b88577f657231869b2ff367099da0
+      buildwarden/buildwarden-driver-container: 56d2c17009151de95cf167afb312796946666e27
+      buildwarden/buildwarden-driver-qemu: 2fd9e18015ca3d862b07874db71f9623ae59def0
+    by: host:container-any/macbook.attended-20261226T210932Z
+    when: 2026-12-26T21:18:36Z
+    note: 'with finch, the design''s native tests: describe as designed, suite 35 ok with --skip shell, one Linux build verified; evidence/driver-statement/container-any-56d2c1700915.md'
 leases:
   - step: validate/linux-kvm
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T210957Z
     until: 2026-12-27T17:10:10Z
-  - step: validate/container-any
-    by: host:container-any/macbook.attended-20261226T210932Z
-    until: 2026-12-27T17:14:17Z
