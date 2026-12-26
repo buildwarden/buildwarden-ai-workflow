@@ -6,6 +6,17 @@ after:
   - driver-statement
 brief:
   problem: warden uses the container driver unless told otherwise, so a user has to know which driver suits their machine and guest.
+  use_cases:
+    - '`warden build` on an Apple Silicon Mac uses vz with nothing configured, and says so.'
+    - '`warden build --guest windows` uses a driver that runs Windows on this machine.'
+    - '`warden driver which` shows what a build would use and why the others were passed over.'
+  out_of_scope:
+    - Installing drivers, and reading a registry.
+    - The explicit build input, which is the next item.
+  approach: 'As the approved registry design says: --guest replaces --guest-os; the default guest is the host''s own platform as a VM; the first driver in the preference list that fits is used; and nothing falls through to another driver after that. A driver named explicitly is the only candidate. Until the container driver is split, container stands at the end of the built-in list in place of finch, podman and docker.'
+  alternatives:
+    - 'Trying the next driver when the chosen one fails: another driver is a different environment, so the failure has to be seen.'
+    - 'Keeping the container driver as the default until the registry is live: it would mean changing the default twice.'
 work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization

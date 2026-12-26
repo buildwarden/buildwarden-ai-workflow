@@ -4,6 +4,19 @@ kind: scoped
 priority: 4
 brief:
   problem: A driver's describe does not say which host it is built for, which guests it runs in full, or what it needs on the host. warden cannot choose between drivers without that, and the registry specification (REG-28) cannot be met.
+  use_cases:
+    - warden reads what each installed driver fits without starting a build on it.
+    - A driver's release makes its registry entry from the driver itself, so the two cannot disagree.
+    - Someone writing a driver states only its guests and its needs; the kit fills in the host.
+  out_of_scope:
+    - Choosing a driver, and any change to flags.
+    - Splitting the container driver.
+    - Anything that installs a driver or reads a registry.
+    - 'The vz, Firecracker and Hyper-V drivers: an item each, after this one, so that every machine has the repositories of the items it checks.'
+  approach: describe gains spec_version, host, guests and external, as the approved registry design has them, and loses contract, guest_os and vm. The driver contract changes first, then its suite, the kit, and the drivers. The frozen copies in the kit give the same statement, with no change to how they build. The containerfile capability stays until the explicit build input lands, because warden still reads it. The container driver states no required program for now, since it accepts any of three; that ends when it is split.
+  alternatives:
+    - 'A version 2 of the contract: version 1 is still marked unstable, and no driver has been released against it.'
+    - 'Accepting the old and new fields for a while: every driver is built and tested with the warden it pins, so nothing needs the overlap.'
 work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
@@ -11,9 +24,11 @@ work:
   - repository: buildwarden/buildwarden-driver-container
     trunk: program/componentization
     branch: feat/driver-statement
+    after: [buildwarden/buildwarden]
   - repository: buildwarden/buildwarden-driver-qemu
     trunk: program/componentization
     branch: feat/driver-statement
+    after: [buildwarden/buildwarden]
 hosts:
   - macos-qemu
   - linux-kvm
