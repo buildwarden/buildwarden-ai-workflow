@@ -13,6 +13,15 @@ work:
     branch: feat/driver-statement-hyperv
 hosts:
   - windows-hyperv
+questions:
+  - id: q1
+    text: 'The Hyper-V driver needs a buildwarden kit that has driver-statement (program trunk head 00d479da), and no tag has it: the newest, v0.7.0-dev.8, is from before it. This repository''s make lint (.github/scripts/module-check.sh, also in CI) refuses a pin at a commit, though the program''s design (Decision 4) lets driver repositories pin the kit by commit, as the qemu and container drivers do. The change is written and passes every other check; only the pin and the push wait. Will you push the tag v0.7.0-dev.9 on buildwarden at 00d479da2c8b062b4d325cba5442a2f8ebc4ffc9?'
+    options:
+      - Yes, I push v0.7.0-dev.9 at 00d479da; the driver pins it and the check stays as it is (as for hyperv-relay-vm)
+      - 'No tag: change module-check.sh, its test and make pin-core here to accept a commit of buildwarden too, as the other driver repositories do'
+    blocks: build
+    by: cloud/20261226T221045Z
+    asked_at: 2026-12-26T22:15:29Z
 leases:
   - step: build
     by: cloud/20261226T221045Z
