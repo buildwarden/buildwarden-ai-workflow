@@ -106,3 +106,7 @@ marks:
     by: cloud/20261226T175104Z
     when: 2026-12-26T18:10:01Z
     note: 'full pass: f1 to f4 to fix, f5 a note'
+leases:
+  - step: build
+    by: cloud/20261226T175104Z
+    until: 2026-12-26T20:10:14Z
