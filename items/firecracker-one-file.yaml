@@ -1,0 +1,15 @@
+item: firecracker-one-file
+title: 'The firecracker driver is one file: it embeds warden-io and its boot assets'
+kind: fix
+priority: 4
+after:
+  - kit-lookups-outside-warden-tree
+  - driver-statement-firecracker
+brief:
+  problem: 'The firecracker driver''s part of kit-lookups-outside-warden-tree, so that a driver downloaded alone builds. It embeds warden-io and the kernel, initramfs and link-channel stamp of its direct-boot build VM; a driver built without them says so and names the fix. State how much larger the driver gets. Check: the driver alone in an empty directory runs a build. Jeff approved the brief on a card, 2026-12-26: https://claude.ai/artifact/PGjjeRVVgfHdGNNJbWibGL'
+work:
+  - repository: buildwarden/buildwarden-driver-firecracker
+    trunk: program/componentization
+    branch: feat/firecracker-one-file
+hosts:
+  - linux-kvm
