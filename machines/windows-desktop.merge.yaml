@@ -1,6 +1,6 @@
 # Written by native/native-tick.sh (merge). One line of reason, no logs.
 machine: windows-desktop
-last_run: 2026-12-26T22:15:02Z
-outcome: idle
-reason: "idle: no merge owed"
-since: 2026-12-26T22:15:02Z
+last_run: 2026-12-26T23:25:02Z
+outcome: merged
+reason: "merged: driver-statement-firecracker, driver-statement-vz"
+since: 2026-12-26T23:25:02Z
