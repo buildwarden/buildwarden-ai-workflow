@@ -1,0 +1,15 @@
+item: vz-one-file
+title: 'The vz driver is one file: it embeds warden-io'
+kind: fix
+priority: 4
+after:
+  - kit-lookups-outside-warden-tree
+  - driver-statement-vz
+brief:
+  problem: 'The vz driver''s part of kit-lookups-outside-warden-tree, so that a driver downloaded alone works. It embeds the macOS warden-io that image prepare installs; a driver built without it says so and names the fix. Check: the driver alone in an empty directory prepares an image and runs a build; preparing needs Jeff at the Mac if it still asks for sudo. Jeff approved the brief on a card, 2026-12-26: https://claude.ai/artifact/PGjjeRVVgfHdGNNJbWibGL'
+work:
+  - repository: buildwarden/buildwarden-driver-vz
+    trunk: program/componentization
+    branch: feat/vz-one-file
+hosts:
+  - macos-vz
