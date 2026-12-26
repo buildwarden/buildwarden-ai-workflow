@@ -1,0 +1,14 @@
+item: container-one-file
+title: 'The container driver is one file: it embeds warden-io'
+kind: fix
+priority: 4
+after:
+  - kit-lookups-outside-warden-tree
+brief:
+  problem: 'The container driver''s part of kit-lookups-outside-warden-tree, so that a driver downloaded alone builds. It embeds warden-io when it is built and never compiles it or looks for it beside itself; a driver built without it says so and names the fix. Its two helper images stay images: a release names them by digest, and a development build makes them from the driver''s source. Check: the driver alone in an empty directory runs a build. Jeff approved the brief on a card, 2026-12-26: https://claude.ai/artifact/PGjjeRVVgfHdGNNJbWibGL'
+work:
+  - repository: buildwarden/buildwarden-driver-container
+    trunk: program/componentization
+    branch: feat/container-one-file
+hosts:
+  - container-any
