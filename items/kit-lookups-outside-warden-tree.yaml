@@ -105,3 +105,7 @@ marks:
     by: cloud/20261226T224327Z
     when: 2026-12-26T23:40:19Z
     note: 'delta pass at 201d235: f1 holds'
+leases:
+  - step: validate/macos-any
+    by: host:macos-any/macbook.attended-20261226T234135Z
+    until: 2026-12-27T19:42:04Z
