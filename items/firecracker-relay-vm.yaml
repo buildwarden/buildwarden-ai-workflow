@@ -43,3 +43,7 @@ marks:
     by: jeff
     when: 2026-12-26T17:51:30Z
     note: drafted in the sitting, unchanged since d6e431e
+leases:
+  - step: design-review
+    by: jeff
+    until: 2026-12-26T19:51:36Z
