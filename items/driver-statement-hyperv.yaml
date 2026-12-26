@@ -35,6 +35,15 @@ questions:
     answer: 'Yes, push the tag (card, 2026-12-26): v0.7.0-dev.9 is pushed at 00d479da'
     answered_at: 2026-12-26T23:20:43Z
     applied: 617d3d9dcf7cddaa2c2fe86bb5e0f4922b03824f
+findings:
+  - id: f1
+    class: note
+    rule: DRV-38
+    where: buildwarden/buildwarden-driver-hyperv:docs/driver.md:27
+    text: 'The new sentence is right that a warden older than 0.7.0-dev.9 refuses the driver, but the reason it implies is not the one: the older schema allows fields it does not know. It refuses because describe no longer has contract, capabilities.vm and capabilities.guest_os, which that schema requires, and its message names a missing field. Suggest: ''an older one refuses the driver, whose describe no longer has the fields it requires (contract)''.'
+    by: cloud/20261226T224327Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 617d3d9dcf7cddaa2c2fe86bb5e0f4922b03824f
 marks:
   - step: build
     result: pass
