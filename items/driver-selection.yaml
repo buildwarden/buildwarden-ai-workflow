@@ -86,7 +86,10 @@ marks:
     by: cloud/20261226T224327Z
     when: 2026-12-26T23:20:58Z
     note: built to the approved design; gates run with mtools off PATH, as in CI
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden: 0e1c86de440bab7489600ebb01f384af775cde5a
     by: cloud/20261226T224327Z
-    until: 2026-12-27T01:23:28Z
+    when: 2026-12-26T23:28:47Z
+    note: 'full pass at 0e1c86d: f1 (--guest refused beside a build flag before the command), f2 (a named driver speaking another contract version)'
