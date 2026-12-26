@@ -42,8 +42,9 @@ VM image in place of a VM built from the Go relay. The model is qemu-relay-vm.
   the trunk's builds, so that no kernel is built twice.
 - The design's Tests item 6 said that with `--keep-vms` both VMs still run after the driver ends.
   Native case 3 and the guide now say that the relay VM does: a finished build's VM ends with its
-  script (its init exits, the kernel panics and resets), on the trunk too, as the linux-kvm round
-  at 2aad888 saw. The case still protects that what is kept outlives the driver and that `warden
+  script, on the trunk too, as the linux-kvm round at 2aad888 saw. By the code, the guest resets
+  (direct boot: warden-io, its init, exits and the kernel panics; a disk image: the seed's last
+  command is `reboot -f`). The case still protects that what is kept outlives the driver and that `warden
   clean` removes it.
 
 ## Known
