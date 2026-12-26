@@ -13,9 +13,11 @@ relay = buildwarden-relay at `origin/program/componentization` (5ea81f8), releas
    beside qemu and Virtualization. Why: `arm64` has PSCI's power-off everywhere, and no image has
    been booted on Firecracker for it.
 3. **Devices (LINUXVM-8, LINUXVM-9).** On `amd64` the two network devices and the entropy device
-   may instead all be virtio over MMIO, each described to the kernel by a `virtio_mmio.device=`
-   word that the hypervisor puts on the command line. The order of those words is the order of
-   the devices. All on PCI or all on MMIO, never a mix. Why: it is what was tried.
+   may instead all be virtio over MMIO, described to the kernel by ACPI tables, by a
+   `virtio_mmio.device=` word each on the command line, or by both in the same order. The order
+   the kernel finds them in is what counts, as it already is for PCI. All on PCI or all on MMIO,
+   never a mix. Why: it is what was tried. Firecracker gives both, and the kernel takes the ACPI
+   ones; the words serve only with `acpi=off` (q1).
 4. **Clock (LINUXVM-10).** On `amd64`, the CMOS real-time clock or KVM's paravirtual clock.
    Why: Firecracker has no CMOS clock, and the image takes the time from KVM's.
 5. **The machine's end (LINUXVM-25).** A machine either powers off, as now, or, on `amd64` with no
@@ -24,7 +26,10 @@ relay = buildwarden-relay at `origin/program/componentization` (5ea81f8), releas
    a second boot would offer the claim again with the same token.
 6. **The image (LINUXVM-22, LINUXVM-23).** Where they say "power the machine off": the image MUST
    power it off where its kernel can, and otherwise MUST reset it. It MUST NOT reset a machine
-   that can power off. Why: that is what the released image does.
+   that can power off. An image that stops before it knows whether the machine can power off
+   MUST NOT reset it: it uses the power-off, and a machine that has none may then stay up,
+   halted, until its launcher stops it. Why: that is what the released image does; the relay
+   never started, so nothing can be claimed (q1).
 7. **The line limit (LINUXVM-24)** counts the words the hypervisor adds.
 8. **No case is added to the suite.** The harness's machine powers off, so `not-machine-checked.txt`
    says that the reset is the image builder's to check: relay's `cargo xtask appliance check`
@@ -37,7 +42,8 @@ relay = buildwarden-relay at `origin/program/componentization` (5ea81f8), releas
   "such as Firecracker's" gone from what is outside the document; `CHANGELOG.md` under v0.1.0;
   `not-machine-checked.txt`.
 - **relay**, docs only: `docs/running.md` "How the VM ends" no longer says that the shape allows
-  only machines that power off and that no launcher may rely on the reset.
+  only machines that power off and that no launcher may rely on the reset, and says how a boot
+  that stops before the init knows its machine ends.
 
 **Merge order**: specs, then relay. Neither waits for a tag.
 

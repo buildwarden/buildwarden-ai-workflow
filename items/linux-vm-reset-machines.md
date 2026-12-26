@@ -12,6 +12,10 @@ Firecracker's rule to its own item, this one.
 - 2026-12-26: the brief, approved in words in the thread "Move Firecracker driver to new relay".
   Priority 4.
 - 2026-12-26, on a card: "Approve both designs", this one and firecracker-relay-vm's.
+- 2026-12-26, on a card (q1): "Yes, correct both". Devices over MMIO may be described by ACPI
+  tables, by `virtio_mmio.device=` words or by both in the same order, and the order the kernel
+  finds them in counts. An image that stops before it knows whether the machine can power off
+  never resets it; one with no power-off may then stay up, halted, until its launcher stops it.
 
 ## Decided without Jeff
 
@@ -30,5 +34,5 @@ Firecracker's rule to its own item, this one.
 - 2026-12-24, linux-amd64-tester1, Firecracker 1.18.0 (evidence: the console logs): the kernel's
   clock is `kvm-clock`, and ACPI reports `S0` alone. Its devices come from Firecracker's ACPI
   tables, and the `virtio_mmio.device=` words that name them again fail with `-EBUSY`; the words
-  serve only with `acpi=off` (q1, point 1). With a reset in place of the power-off, Firecracker exits in about 3 s, only with
+  serve only with `acpi=off` (q1). With a reset in place of the power-off, Firecracker exits in about 3 s, only with
   `reboot=k`.
