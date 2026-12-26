@@ -1,0 +1,20 @@
+item: driver-statement
+title: A driver's describe states its host, its guests, its contract versions and what it needs on the host
+kind: scoped
+priority: 4
+brief:
+  problem: A driver's describe does not say which host it is built for, which guests it runs in full, or what it needs on the host. warden cannot choose between drivers without that, and the registry specification (REG-28) cannot be met.
+work:
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/driver-statement
+  - repository: buildwarden/buildwarden-driver-container
+    trunk: program/componentization
+    branch: feat/driver-statement
+  - repository: buildwarden/buildwarden-driver-qemu
+    trunk: program/componentization
+    branch: feat/driver-statement
+hosts:
+  - macos-qemu
+  - linux-kvm
+  - container-any
