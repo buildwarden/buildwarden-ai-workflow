@@ -60,6 +60,7 @@ questions:
     asked_at: 2026-12-25T22:26:24Z
     answer: 'Jeff, card in the project chat, 2026-12-26: "Yes, push both" (relay v1.0.0-dev.1 and kit v0.7.0-dev.8), whose text says the QEMU, vz and Hyper-V moves then continue; both are published: build'
     answered_at: 2026-12-26T03:25:52Z
+    applied: 0ebc1d858c182be6cb021692868ab6053f70a29d
 marks:
   - step: design
     result: pass
