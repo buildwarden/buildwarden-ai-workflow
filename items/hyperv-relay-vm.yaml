@@ -71,3 +71,7 @@ marks:
     by: jeff
     when: 2026-12-25T22:26:21Z
     note: 'Jeff, card, 2026-12-25: Approve, with the host''s own public address left reachable (Decision 14)'
+leases:
+  - step: build
+    by: cloud/20261226T032615Z
+    until: 2026-12-26T05:26:17Z
