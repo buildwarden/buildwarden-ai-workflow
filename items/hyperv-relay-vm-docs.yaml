@@ -67,3 +67,7 @@ leases:
   - step: publish
     by: cloud/20261226T215406Z
     until: 2026-12-26T23:54:12Z
+    released: 2026-12-26T21:54:17Z
+    at:
+      buildwarden/buildwarden: afdd78d0f79b418d2f04fd65b6fb3ec7d246704d
+    why: published
