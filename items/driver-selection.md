@@ -37,3 +37,15 @@ docs/design/driver-registry.md, "Guest specs" and "Selection".
   which the guide says it does not run.
 - `warden driver which` has `--json` (UX-02), and `warden driver list` marks only a named driver,
   since it runs none.
+- Built: a command with no `--guest` (`doctor`, `clean`, `setup`, `image prepare`) names
+  `WARDEN_GUEST` in the "no driver fits" fix, where the design's text says `--guest`.
+- Built: `driver which` on a broken candidate prints what it found, with that candidate's reason,
+  and then the error; in JSON `driver` is null. Its `config:` line is on stderr, as elsewhere.
+- Built: a driver that speaks only other contract versions is read loosely, its versions first, so
+  that it is passed over whatever form the rest of its `describe` has. The contract says so (DRV-38).
+- Built: an empty `WARDEN_GUEST` or `WARDEN_DRIVER_PREFER` counts as unset, as `WARDEN_DRIVER` does.
+- `image prepare --os` keeps its default per driver: it does not follow `WARDEN_GUEST`.
+- Tier 1 asks for a schema change with every change to the contract's text (RELAY-05). The design
+  has none, so a commit carries a `Tier1-Allow` trailer with that reason. It must reach the trunk:
+  a squash merge has to keep the line.
+- `tools/win-image-prep/README.md` still says `--guest-os`: the directory is frozen.
