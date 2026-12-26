@@ -1,0 +1,15 @@
+item: driver-statement-firecracker
+title: The firecracker driver's describe gives its statement
+kind: fix
+priority: 4
+after:
+  - driver-statement
+  - firecracker-relay-vm
+brief:
+  problem: 'The firecracker driver''s part of driver-statement, on its own so that the driver''s move to the Rust relay is not disturbed. It takes the kit that has driver-statement and states its guests and its needs: vm:linux/amd64, and the program firecracker. No change to how it builds. Jeff approved the briefs on a card, 2026-12-26 (https://claude.ai/artifact/BVSemYn4MFuBVmXnVf2zJA), and on a second card one item per machine''s drivers.'
+work:
+  - repository: buildwarden/buildwarden-driver-firecracker
+    trunk: program/componentization
+    branch: feat/driver-statement-firecracker
+hosts:
+  - linux-kvm
