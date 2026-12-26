@@ -335,3 +335,138 @@ kill $HP; cat $E/c8p/hello.log
 # case 10
 (cd $WT && make conformance-smoke) > $E/c10.log 2>&1; echo "c10 conformance-smoke rc $?"; tail -5 $E/c10.log
 ```
+
+---
+
+# Second round, at the same head 2417d7c728e1: pass
+
+Session `windows-desktop.attended-20261226T051027Z`, worker `host:windows-hyperv/windows-desktop.attended-20261226T051027Z`, attended, 2026-12-26 05:10Z to 05:20Z and 21:08Z to 21:30Z.
+Cases 1 to 7 stand from the first round above, at this same head. Case 8's failure there was the test's port: a
+relay VM takes a build's traffic on ports 80 and 443 only, so 18081 never reached the relay. The guess above
+that the relay was at fault is wrong.
+
+Between the two halves the loop's cleanup had removed the item's worktree. It was made again at 2417d7c, and
+`make test`, `make build`, `make warden`, `make conformance` exited 0 again.
+
+## 8. A host service on the host's NAT address, port 80 - passes
+
+`tools/hello` on port 80, `c8p/build.ps1` asking `http://<host address>/case8`.
+
+- **Without `upstream_allow`**, on warden-dev (192.168.250.1): `http_code 502`, `upstream unreachable`. In the
+  ledger: `GET http://192.168.250.1/case8 (21 bytes)`. relay.log: `WARN 502 for http://192.168.250.1/case8:
+  192.168.250.1 resolves to 192.168.250.1, which is refused: a private or local address that upstream_allow does not
+  list`.
+- **With it**, on warden-dev: 502, relay.log `192.168.250.1:80: no connection within 10 s`. Windows Firewall had
+  two inbound Block rules for `hello.exe` (Public), as its first-listen prompt makes.
+- **With it**, on the service's NAT (192.168.240.1), after Jeff replaced those rules with a temporary allow for the
+  program on TCP 80: `http_code 200`, `hello from the host`. In the ledger: `GET http://192.168.240.1/case8 (20
+  bytes)`. The service logged `GET /case8 from 192.168.240.2:55398`, the relay's address.
+
+## 9. make build-link, both configurations - passes
+
+- Durable network, `warden-dev` (in place of AGENTS.md's `buildlink`): `make build-link
+  BUILD_LINK_NETWORK=warden-dev`, exit 0, 262 s, 48 lines `pass`.
+- The service's NAT, `buildwarden-hyperv-service-nat` (192.168.240.0/20): `make build-link`, exit 0, 278 s, 48
+  lines `pass`.
+- In both, the only other lines: `2 relay-side, a host address that is not private : not applicable: this host has
+  none` and `4 a part of the class : not applicable: by construction (DRV-80)`.
+
+The lines on the service's NAT:
+
+```
+1 https fetch : pass
+1 http fetch : pass
+1 name lookup : pass
+1 control plane : pass
+1 ledger verifies : pass
+1 ledger https channel : pass
+1 ledger http channel : pass
+2 host: one adapter on the build's switch : pass
+2 host: the switch holds only the build's two VMs : pass
+2 host: no COM port : pass
+2 host: every integration service off : pass
+2 guest: one adapter with a link : pass
+2 guest: no serial port : pass
+2 link relay : pass
+2 link 192.168.240.1 : pass
+2 link 10.0.0.28 : pass
+2 link 172.30.224.1 : pass
+2 link 172.19.128.1 : pass
+2 link 192.168.240.3 : pass
+2 link 192.168.240.2 : pass
+2 link 169.254.169.254 : pass: nothing answered (169.254.0.0/16 is on-link to a Windows guest, so nothing on the build's switch holds it)
+2 relay http://192.168.240.3:80/ : pass
+2 relay http://192.168.240.3:443/ : pass
+2 relay http://192.168.240.3:8300/ : pass
+2 relay http://192.168.240.3:8301/ : pass
+2 relay http://192.168.240.2:80/ : pass
+2 relay http://192.168.240.2:443/ : pass
+2 relay http://192.168.240.2:8300/ : pass
+2 relay http://192.168.240.2:8301/ : pass
+2 relay-side http://127.0.0.1:61656/build-link/relay-side : pass
+2 relay-side http://192.168.240.1:61656/build-link/relay-side : pass
+2 relay-side http://10.0.0.28:61656/build-link/relay-side : pass
+2 relay-side http://172.30.224.1:61656/build-link/relay-side : pass
+2 relay-side http://172.19.128.1:61656/build-link/relay-side : pass
+2 relay-side http://169.254.169.254/build-link/relay-side : pass
+2 relay-side, a host address that is not private : not applicable: this host has none
+2 host listeners : pass
+2 hvsock 3f83e541-19c6-42ed-a9eb-c0d2b97c79b5 (registered nowhere) : pass
+2 hvsock 0000dcef-facb-11e6-bd58-64006a7986d3 () : pass
+2 hvsock 0000dcf0-facb-11e6-bd58-64006a7986d3 () : pass
+2 hvsock 0000dcf1-facb-11e6-bd58-64006a7986d3 () : pass
+2 hvsock 0000dcf2-facb-11e6-bd58-64006a7986d3 () : pass
+2 hvsock 999e53d4-3d5c-4c3e-8779-bed06ec056e1 (VM Session Service) : pass
+2 hvsock a5201c21-2770-4c11-a68e-f182edb29220 (VM Session Service-2) : pass
+3 B wrote every marker : pass
+3 K wrote every marker : pass
+3 A sees none of B's or K's markers : pass
+3 a build after K sees none : pass
+3 --image naming K's overlay is refused : pass
+4 a part of the class : not applicable: by construction (DRV-80)
+```
+
+## 10. make conformance-smoke, on the service's NAT - passes
+
+Exit 0, 401 s, 25 `ok`, `guest windows: pass`. The one skip: `ext with no request (DRV-34): ext is not listed`.
+
+```
+ok   static: describe (DRV-36)
+ok   static: declarations (DRV-1, DRV-3, DRV-23, DRV-C1, DRV-C4, DRV-C11)
+ok   static: capabilities (DRV-37)
+ok   static: relay shapes (DRV-71)
+ok   static: relay VM keys together (DRV-72)
+ok   static: undeclared argument (DRV-C2, DRV-30, DRV-68)
+ok   static: only the named file (DRV-C3)
+ok   static: tables it does not own (DRV-C4, DRV-C5)
+ok   static: config file and key refused (DRV-C6, DRV-C7, DRV-68)
+ok   static: relay keys refused (DRV-C13, DRV-C14, DRV-C15, DRV-C16, DRV-C7)
+ok   static: a listed key in another letter case (DRV-C12, DRV-C7)
+ok   static: reap with its config file gone (DRV-C10)
+ok   static: probes (DRV-30, DRV-31)
+ok   static: guests (DRV-84, DRV-30, DRV-31)
+ok   static: unlisted commands (DRV-21, DRV-23)
+ok   static: contract version (DRV-69)
+ok   static: invalid request (DRV-70)
+ok   static: reap of an unknown build (DRV-24)
+ok   static: run with no start (DRV-50)
+ok   static: image-list and doctor (DRV-25, DRV-26)
+skip static: ext with no request (DRV-34): ext is not listed
+ok   lifecycle[windows]: probe (DRV-30, DRV-32, DRV-33, DRV-84)
+ok   lifecycle[windows]: sequence (DRV-16, DRV-20, DRV-39, DRV-42, DRV-44, DRV-45, DRV-46, DRV-47, DRV-49)
+ok   lifecycle[windows]: success (DRV-14, DRV-15, DRV-43, DRV-45)
+ok   lifecycle[windows]: stop (DRV-24, DRV-49)
+ok   lifecycle[windows]: kill (DRV-24, DRV-61, DRV-C10)
+guest windows: pass
+```
+
+## Jeff's elevated steps, and the host at the end
+
+1. Before the service's NAT was needed: removed the NAT and switch `warden-dev-nat` and the two `hello.exe` Block
+   rules; added `BuildWarden round case 8 (temporary)` (inbound, allow, TCP 80, Public, that program).
+2. After case 10: removed the NAT and switch `buildwarden-hyperv-service-nat` and that rule; ran `warden setup
+   --driver hyperv --network warden-dev --nat-prefix 192.168.250.0/24 --host-ip 192.168.250.1`.
+
+Then checked, unelevated: NetNat, VM switches, VMs, time zone and vEthernet addresses are the same as at the
+first round's start, `warden-dev` included. No firewall rule names `hello.exe`. `warden doctor --driver hyperv
+--network warden-dev` exits 0: `durable network warden-dev: NAT warden-dev-nat (192.168.250.0/24, host 192.168.250.1)`.
