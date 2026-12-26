@@ -33,17 +33,20 @@ triggers:
     why: five relay keys, relay.log, new messages, two assets gone
     by: jeff
     raised_at: 2026-12-26T17:51:30Z
+    reviewed_at: 2026-12-26T17:51:39Z
   - kind: security
     why: where the relay comes from, what a build reaches, the claim token in relay.log
     by: jeff
     raised_at: 2026-12-26T17:51:30Z
+    reviewed_at: 2026-12-26T17:51:39Z
 marks:
   - step: design
     result: pass
     by: jeff
     when: 2026-12-26T17:51:30Z
     note: drafted in the sitting, unchanged since d6e431e
-leases:
   - step: design-review
+    result: pass
     by: jeff
-    until: 2026-12-26T19:51:36Z
+    when: 2026-12-26T17:51:39Z
+    note: 'Jeff, card, 2026-12-26: Approve both designs'
