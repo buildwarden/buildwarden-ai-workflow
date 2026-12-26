@@ -8,10 +8,19 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/registry-design-on-trunks
+    pr: 213
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
     branch: feat/registry-design-on-trunks
-leases:
+    pr: 33
+hosts:
+  - macos-any
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 943df64d398e5e9739fc2ae9f4be251cd6982969
+      buildwarden/buildwarden-specs: 35d1f62d06c9bcbddb1b88bb6185efa9c23dfc42
     by: cloud/20261226T202711Z
-    until: 2026-12-26T22:27:22Z
+    when: 2026-12-26T21:01:12Z
+    note: 'main merged into both program trunks'' branches; gates run with mtools off PATH, as in CI: with it, the trunk''s own TestGenerateWindowsSeedFAT fails (idea qemu-windows-seed-mtools-no-partition); config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review'
