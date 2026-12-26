@@ -65,6 +65,14 @@ findings:
     by: cloud/20261226T175104Z
     found_at:
       buildwarden/buildwarden-driver-firecracker: 93e066418beb1f5a44b3d23c8c4d9173e44586a3
+  - id: f4
+    class: fix
+    rule: design, Decision 11
+    where: buildwarden/buildwarden-driver-firecracker:tools/build-link/link.go:280
+    text: 'lanChecks takes every gateway that is not RFC 1918 as one the relay carries, but the relay refuses link-local addresses too (buildwarden-relay v1.0.0-dev.1, upstream.rs in_ranges). Trigger: sudo dist/build-link on a host whose default route is via a link-local IPv4 gateway such as 169.254.1.1: the relay rightly answers 502 ''which is refused'', and case 2 fails with ''relay.log does not say the relay tried it'' (tried with the tool''s judge; the trunk took any answer there). Suggested fix: judge a link-local gateway by refusedByRelay as a private one, with a row in TestLANChecks.'
+    by: cloud/20261226T175104Z
+    found_at:
+      buildwarden/buildwarden-driver-firecracker: 93e066418beb1f5a44b3d23c8c4d9173e44586a3
 marks:
   - step: design
     result: pass
