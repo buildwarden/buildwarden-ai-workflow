@@ -88,6 +88,24 @@ Briefs: https://claude.ai/artifact/9SWkcDfNHh3KNS8Zg4RDtx.
 
 This item, then hyperv-relay-vm-docs, whose pages describe and link what this one adds.
 
+## The round at 2417d7c (2026-12-26)
+
+Cases 1 to 7 passed (`evidence/hyperv-relay-vm/windows-hyperv-2417d7c728e1.md`), and the Time
+Synchronization service's Id is confirmed there. Its case 8 failed by the test's own choice of port, not
+the driver's: a relay VM takes a build's connections to an address on ports 80 and 443 alone
+(`appliance/firewall.nft` in buildwarden-relay) and drops the rest, whatever `upstream_allow` lists, so
+nothing for port 18081 could reach the relay or the ledger. No code changes; how the round goes on:
+
+- Case 8: the host's service listens on port 80 of the host's NAT address, and the build asks
+  `http://<that address>/case8`. Without `upstream_allow`: 502, in the ledger, nothing at the service.
+  With it: 200, in the ledger. If the host's firewall keeps the relay VM from the service, a
+  temporary inbound rule for that program and port is Jeff's elevated step, removed after the round.
+- Case 6's "within vmPoll" is the watch's reading of the VM, which nothing prints; the build's end adds
+  the teardown. 8.3 s in all, with the right message, is as designed.
+- Case 7: `New-VM` gives both VMs dynamic memory on that Windows, as at the trunk. The relay's image has
+  no balloon driver, so the VM keeps its startup memory; the design states startup memory alone.
+- Case 10's lifecycle needs the service's own NAT, so it runs in the same visit as case 9's half on it.
+
 ## What only windows-hyperv can prove
 
 Nothing here was run on Windows or Hyper-V: the PowerShell was run on Linux against stand-ins for the
