@@ -1,0 +1,3 @@
+item: container-relay-v1-pin
+title: The container driver still runs relay v0.1.0-dev.2, which can lose the ledger's last records and lacks the trailing download timeout
+priority: 120
