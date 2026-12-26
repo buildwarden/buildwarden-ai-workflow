@@ -1,0 +1,13 @@
+item: linux-vm-reset-machines
+title: The relay image's shape linux-vm/v1 allows a machine that ends by a reset, as Firecracker's does
+kind: scoped
+priority: 4
+brief:
+  problem: linux-vm/v1 allows only a machine that powers itself off, with its devices on a PCI bus and a CMOS clock. Firecracker has none of these, so its driver could not run the released image within the shape's rules, though the image boots there.
+work:
+  - repository: buildwarden/buildwarden-specs
+    trunk: program/componentization
+    branch: feat/linux-vm-reset-machines
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/linux-vm-reset-machines
