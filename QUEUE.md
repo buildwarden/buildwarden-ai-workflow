@@ -9,8 +9,11 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
+| firecracker-relay-vm | 4 | queued | design (cloud, waits for linux-vm-reset-machines) |
+| firecracker-relay-vm-docs | 4 | queued | build (cloud, waits for firecracker-relay-vm) |
 | hyperv-relay-vm | 4 | needs-host | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261226T051027Z) |
 | hyperv-relay-vm-docs | 4 | queued | build (cloud, waits for hyperv-relay-vm) |
+| linux-vm-reset-machines | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
 | vm-from-host-path | 6 | held |  |
@@ -19,7 +22,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-exit-code-unreadable | 9 | held |  |
 | qemu-build-vm-exit-watch | 11 | idea |  |
 | qemu-windows-guests | 12 | idea |  |
-| firecracker-firewalld-refused | 13 | idea |  |
 | proxy-bypasses-relay | 14 | idea |  |
 | relay-no-collector-redirects | 15 | idea |  |
 | executor-initialize-conformance | 16 | idea |  |
@@ -92,8 +94,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | cloud-golangci-lint-version | 111 | idea |  |
 | relay-release-rehearse-publish | 112 | idea |  |
 | relay-bind-test-port-race | 113 | idea |  |
+| firecracker-many-builds-tuning | 114 | idea |  |
 
 74 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- linux-vm-reset-machines: design-review: the final design review, for seam (linux-vm/v1 gains rules for a machine that ends by a reset: MMIO devices, KVM's clock, reboot=k), security (a machine that resets could offer its claim twice; the launcher must end it at its first reset)
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -108,7 +115,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - relay-exit-code-unreadable: q1 (a hold, resumes program-end): FLOW-20 freeze: not a program item and not exempt (not a fix for a regression on main under FLOW-09, nor a security fix). Resume when Jeff says, or when the freeze ends. Recommended: resume it
 - qemu-build-vm-exit-watch: an idea to scope: The qemu driver does not watch the build VM, so a guest that powers off without completing waits for --timeout instead of failing at once
 - qemu-windows-guests: an idea to scope: The qemu driver supports Windows guests
-- firecracker-firewalld-refused: an idea to scope: Firecracker setup and doctor refuse on any host running firewalld, even after the upstream TAPs are in the trusted zone the fix names
 - proxy-bypasses-relay: an idea to scope: The executor and the reference claimant honour HTTP_PROXY and NO_PROXY, so a build's requests, and the claim with its tokens, can reach a proxy in place of the relay
 - relay-no-collector-redirects: an idea to scope: The relay follows no redirect from the collector on inputs, signals or outputs
 - executor-initialize-conformance: an idea to scope: At M6's last step, the executor's initialize and bootstrap.Parse meet executor-initialize and bootstrap-config, vz stops passing --ip, and the executor gets its conformance suite
@@ -181,6 +187,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - cloud-golangci-lint-version: an idea to scope: The cloud session's golangci-lint is 2.14.0 while buildwarden's CI pins 2.15.0, and 2.14.0 fails make lint on the trunk (SA4023 in driver/hyperv/setup.go), so every build mark of a buildwarden branch is refused there
 - relay-release-rehearse-publish: an idea to scope: A pull request's release dry run runs the publish job's image steps against a local registry, so a fault in them shows before a real tag
 - relay-bind-test-port-race: an idea to scope: relay's TestBindSelfIP can fail when another listener takes one of its freed ports
+- firecracker-many-builds-tuning: an idea to scope: Tune the firecracker driver for many builds at once: balance the host's CPUs and memory between relay and build VMs, by the slot count
 
 ## Notes
 
@@ -190,5 +197,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/macos-vz: the profile of buildwarden/buildwarden at main lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at main lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
 - validate/qemu-any: the profile of buildwarden/buildwarden at main lists no native.checks.qemu-any, so a round after any change of the branch re-runs the whole suite
+- the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
+- validate/linux-kvm: the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/windows-hyperv: the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
