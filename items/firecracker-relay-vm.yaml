@@ -113,6 +113,14 @@ findings:
     closed_at:
       buildwarden/buildwarden-driver-firecracker: 2c49e7e4b582669fce88b389b90f38061d13b5e5
     closed_by: cloud/20261226T191312Z
+  - id: f7
+    class: fix
+    rule: UX-01
+    where: buildwarden/buildwarden-driver-firecracker:docs/driver.md:420
+    text: 'The reason given for the end of the build VM is false for a disk-image build. docs/driver.md says "its init exits when the script ends, and the VM with it", and AGENTS.md case 3 (line 79) "its init exits with the script, so its kernel panics and resets". That is the direct-boot launcher only (tools/firecracker-vm/init). Trigger: a build of the guide''s own first example, FROM ubuntu:24.04, with --keep-vms: warden-io runs under the image''s init as a cloud-init runcmd, and the last runcmd line, reboot -f (linuxguest.Reboot, internal/firecracker/deliver_linux.go:76), resets the VM; no init exits and no kernel panics. What is left (the relay VM alone) is right for both, so the case''s expectation and its intent stand. Suggested fix: in the guide, "it resets when the script ends, which ends the VM"; in case 3, name both ways (direct boot: init exits, the kernel panics and resets; disk image: the seed''s reboot -f), or only that the guest resets when its script ends. The same words are in the item''s note.'
+    by: cloud/20261226T191312Z
+    found_at:
+      buildwarden/buildwarden-driver-firecracker: 2c49e7e4b582669fce88b389b90f38061d13b5e5
 marks:
   - step: design
     result: pass
