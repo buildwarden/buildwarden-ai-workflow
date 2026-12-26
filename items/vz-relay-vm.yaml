@@ -74,6 +74,8 @@ questions:
     blocks: all
     by: cloud/20261225T224905Z
     asked_at: 2026-12-25T22:49:08Z
+    answer: 'Jeff, card in the project chat, 2026-12-26: "Yes, push both" (relay v1.0.0-dev.1 and kit v0.7.0-dev.8), whose text says the QEMU, vz and Hyper-V moves then continue; both are published. The permission trial: Jeff, in words, 2026-12-25: "For now I''m not going through have direct access, so using the terminal is preferred", so the round runs from Terminal, and on a card he left case 3 out of it. Move the pin, settle f8, then that round'
+    answered_at: 2026-12-26T03:25:49Z
 findings:
   - id: f1
     class: fix
