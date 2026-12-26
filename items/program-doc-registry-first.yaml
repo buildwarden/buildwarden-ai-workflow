@@ -28,3 +28,7 @@ marks:
     by: jeff
     when: 2026-12-26T19:40:23Z
     note: 'Jeff on a card, 2026-12-26: Approve it, as a fix'
+leases:
+  - step: review
+    by: cloud/20261226T193610Z
+    until: 2026-12-26T21:40:33Z
