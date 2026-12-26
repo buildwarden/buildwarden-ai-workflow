@@ -179,6 +179,11 @@ findings:
     found_at:
       buildwarden/buildwarden: 18c03299d38245a5ca8661be135f5f6aff7d6a13
       buildwarden/buildwarden-driver-vz: e1d418ea86270d466573a141ba6d87ae24072041
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden: 418f05e84389edd700a46ddac4a1d4b5351e0e1b
+      buildwarden/buildwarden-driver-vz: 9a2b2ef75c89e1580b4c32557a73c448a78c0e7f
+    closed_by: cloud/20261226T032606Z
   - id: f9
     class: fix
     rule: Decision 2, Jeff's card
