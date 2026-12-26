@@ -61,3 +61,7 @@ marks:
     by: cloud/20261226T224327Z
     when: 2026-12-26T23:20:58Z
     note: built to the approved design; gates run with mtools off PATH, as in CI
+leases:
+  - step: review
+    by: cloud/20261226T224327Z
+    until: 2026-12-27T01:23:28Z
