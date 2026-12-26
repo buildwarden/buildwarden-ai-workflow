@@ -1,0 +1,12 @@
+item: registry-publish
+title: BuildWarden's driver registry is published, and one command adds a release to it
+kind: scoped
+priority: 4
+after:
+  - driver-registry-suite
+brief:
+  problem: x
+work:
+  - repository: buildwarden/buildwarden-registry
+    trunk: program/componentization
+    branch: feat/registry-publish
