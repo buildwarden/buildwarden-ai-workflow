@@ -3,7 +3,7 @@
 - **Machine:** `linux-amd64-tester1` (host `buildwarden-linux-kvm-tester1`), Ubuntu 24.04 on
   x86-64. KVM, QEMU 8.2.2, and Firecracker v1.18.0 at `/usr/local/bin/firecracker`. The host's
   16 Firecracker slots were used and not changed.
-- **Session:** `linux-amd64-tester1.attended-20261226T223641Z`, 2026-12-26 23:50 to 00:20 UTC.
+- **Session:** `linux-amd64-tester1.attended-20261226T223641Z`, 2026-12-26 23:50 to 23:58 UTC.
 - **Head:** buildwarden/buildwarden `feat/driver-selection` at
   `af57807daf3b818740e148fbdedfdce057462a66` (PR 217), the head of the second build and
   review marks. The worktree was clean and detached at `origin/feat/driver-selection`.
