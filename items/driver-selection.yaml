@@ -60,6 +60,14 @@ findings:
     by: cloud/20261226T224327Z
     found_at:
       buildwarden/buildwarden: 0e1c86de440bab7489600ebb01f384af775cde5a
+  - id: f3
+    class: note
+    rule: explicit configuration (AGENTS.md, Principles)
+    where: buildwarden/buildwarden:cmd/warden/driversel.go:117
+    text: 'A list under a system no guest can have is ignored in silence: `[drivers.guest.Windows]` or `[drivers.guest."linux/arm64"]` is never read, and the build uses [drivers] prefer or the built-in list. warden reports no unknown key of its own on the trunk either, so this is the existing behaviour reaching a new table; the selection line and `driver which` show the resulting driver, not that the list was skipped.'
+    by: cloud/20261226T224327Z
+    found_at:
+      buildwarden/buildwarden: 0e1c86de440bab7489600ebb01f384af775cde5a
 marks:
   - step: design
     result: pass
