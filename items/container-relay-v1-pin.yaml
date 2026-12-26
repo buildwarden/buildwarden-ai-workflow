@@ -31,6 +31,16 @@ triggers:
     why: the branch changes docs/guide.md
     by: wf
     raised_at: 2026-12-26T22:32:00Z
+findings:
+  - id: f1
+    class: note
+    rule: The note
+    where: buildwarden/buildwarden-driver-container:internal/container/relay.go:24
+    text: 'The item''s note gives two effects of the new default (the ledger''s last records, trailing_download_timeout_seconds) but not a third that the commit message does: each build''s CA now has an RSA 2048 key, where v0.1.0-dev.2 gave it an ECDSA one (leaves stay ECDSA P-256). It is the same relay the VM drivers run; the PR description should say it.'
+    by: cloud/20261226T221045Z
+    found_at:
+      buildwarden/buildwarden: 68cdbb852d8a8456788a2a47f8dfc1a5fa96f392
+      buildwarden/buildwarden-driver-container: c2c80b611642da792b60a2fce37356518405e43c
 marks:
   - step: build
     result: pass
