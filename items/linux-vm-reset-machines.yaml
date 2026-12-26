@@ -4,6 +4,16 @@ kind: scoped
 priority: 4
 brief:
   problem: linux-vm/v1 allows only a machine that powers itself off, with its devices on a PCI bus and a CMOS clock. Firecracker has none of these, so its driver could not run the released image within the shape's rules, though the image boots there.
+  use_cases:
+    - 'The firecracker driver boots the released linux-vm/v1 image and keeps to the shape''s document.'
+    - 'Someone writing a launcher for another machine with no power-off reads what it must do so that a relay is never claimed twice.'
+  out_of_scope:
+    - 'arm64 machines with no power-off: no image has been booted on one.'
+    - 'A change to the entry, its files, the boot words or the image, and so a new release or tag.'
+  approach: 'Add rules to the same document for an amd64 machine that ends by a reset: its devices over virtio MMIO, KVM''s clock, reboot=k, and a launcher that ends the machine at its first reset and never boots it again. The relay''s docs follow.'
+  alternatives:
+    - 'A shape of its own for Firecracker: it would publish the same files twice.'
+    - 'No change, with the driver outside the shape''s rules: the document would then say that the image cannot be used where it is.'
 work:
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
