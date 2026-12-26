@@ -12,14 +12,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | container-micro-drivers | 4 | queued | design (cloud, waits for driver-selection) |
 | container-one-file | 4 | queued | build (cloud, waits for kit-lookups-outside-warden-tree) |
 | driver-selection | 4 | queued | design (cloud, waits for driver-statement) |
-| driver-statement | 4 | pr-ready | merge (machine:windows-desktop, waits for GitHub to report buildwarden/buildwarden#214 mergeable) |
+| driver-statement | 4 | working |  |
 | driver-statement-firecracker | 4 | queued | build (cloud, waits for driver-statement) |
 | driver-statement-hyperv | 4 | queued | build (cloud, waits for driver-statement) |
 | driver-statement-vz | 4 | queued | build (cloud, waits for driver-statement) |
 | explicit-build-input | 4 | queued | design (cloud, waits for driver-selection) |
 | explicit-build-input-firecracker | 4 | queued | build (cloud, waits for explicit-build-input) |
 | firecracker-one-file | 4 | queued | build (cloud, waits for kit-lookups-outside-warden-tree) |
-| hyperv-relay-vm-docs | 4 | working | merge (cloud) |
 | kit-lookups-outside-warden-tree | 4 | queued | design (cloud, waits for driver-statement) |
 | vz-one-file | 4 | queued | build (cloud, waits for kit-lookups-outside-warden-tree) |
 | workdir-in-context | 4 | held |  |
@@ -106,8 +105,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | qemu-windows-seed-mtools-no-partition | 117 | idea |  |
 | registry-spec-describe-divergence | 118 | idea |  |
 | hyperv-linked-copy-frozen | 119 | idea |  |
+| container-relay-v1-pin | 120 | idea |  |
 
-80 items have merged (`items/done/`).
+81 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -198,6 +198,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - qemu-windows-seed-mtools-no-partition: an idea to scope: On Linux with mtools installed, the qemu driver's Windows seed disk has no partition table, which its own comments say Windows needs, and TestGenerateWindowsSeedFAT fails (driver-qemu's code and the kit's frozen copy); CI has no mtools, so it skips the test
 - registry-spec-describe-divergence: an idea to scope: The driver-registry specification's Known divergence R2 says a driver's describe does not give the statement, which is no longer so once driver-statement merges
 - hyperv-linked-copy-frozen: an idea to scope: buildwarden's AGENTS.md declares every driver's copy frozen but the hyperv driver's
+- container-relay-v1-pin: an idea to scope: The container driver still runs relay v0.1.0-dev.2, which can lose the ledger's last records and lacks the trailing download timeout
 
 ## Notes
 
