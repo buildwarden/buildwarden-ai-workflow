@@ -71,3 +71,6 @@ leases:
     at:
       buildwarden/buildwarden: afdd78d0f79b418d2f04fd65b6fb3ec7d246704d
     why: published
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261226T215502Z
+    until: 2026-12-26T23:55:28Z
