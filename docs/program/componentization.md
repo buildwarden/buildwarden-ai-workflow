@@ -416,7 +416,7 @@ no M4.
 | K3 | `extract-hyperv`, the pilot: convert the Hyper-V driver to a binary in `buildwarden/buildwarden-driver-hyperv`, converting and moving in one step, with its privileged service a separately versioned binary in that repository. It runs side by side with K2's four, and none waits for it. The driver linked into `warden` stays, frozen, until K3b removes it. *Amended 2026-12-14.* | It passes native validation from its own repository. |
 | K3b | Remove each driver's frozen copy from `buildwarden/buildwarden`, the linked ones (qemu, firecracker, hyperv) and the in-tree binaries (container, vz) alike, one step per driver, each once K5 has that driver installed from the registry on its native machine, so that what is removed is code nothing runs. *Amended 2026-12-14, 2026-12-26.* | `warden` links no driver and `buildwarden/buildwarden` builds none, each driver is installed from the registry, and `buildwarden/buildwarden` holds the kit, the collector, the executor, `warden`, the book and, until M6's last step retires it, the Go relay. *Amended 2026-12-14, 2026-12-26.* |
 | K4 | Folded into K2 and K3: each driver moves in its own extraction. *Amended 2026-12-14.* | K2's and K3's done-when; what `buildwarden/buildwarden` then holds is K3b's. *Amended 2026-12-14.* |
-| K5 | The driver registry and every driver's adoption of it, as [its design](https://github.com/buildwarden/buildwarden/blob/main/docs/design/driver-registry.md) says, steps 1 to 6: guest specs, the new `describe` fields and selection; the explicit build input; the container driver as `finch`, `podman` and `docker`; the registry's conformance check; `warden driver install`; the published registry and `install = "auto"`. Three things that design leaves out come with it: each driver becomes one self-contained file; each driver gets a release that makes its registry entries, vz's built and signed on Jeff's Mac and uploaded in an attended step; and a frozen copy no longer counts as installed. A `warden` that is itself a pre-release may pick a pre-release driver as the newest, and any other `warden` never does; the registry's specification (REG-32) changes to say so. The relay's own registry, the design's step 7, is not in the program. *Amended 2026-12-26.* | On each driver's native machine, a `warden` with no driver installed selects that driver, fetches it from the published registry and builds with it; and `warden` can report and fetch a newer release of one driver. *Amended 2026-12-26.* |
+| K5 | The driver registry and every driver's adoption of it, as [its design](https://github.com/buildwarden/buildwarden/blob/main/docs/design/driver-registry.md) says, steps 1 to 6: guest specs, the new `describe` fields and selection; the explicit build input; the container driver as `finch`, `podman` and `docker`; the registry's conformance check; `warden driver install`; the published registry, each driver's release workflow that submits its entries to it, and `install = "auto"`. It starts by bringing that design and the registry's specification from `main` onto the program trunks. Three things that design leaves out come with it: each driver becomes one self-contained file; vz's releases are built and signed on Jeff's Mac and uploaded in an attended step; and a frozen copy no longer counts as installed. A `warden` that is itself a pre-release may pick a pre-release driver as the newest, and any other `warden` never does; the registry's specification (REG-32) changes to say so. The relay's own registry, the design's step 7, is not in the program. *Amended 2026-12-26.* | On each driver's native machine, a `warden` with no driver installed selects that driver, fetches it from the published registry and builds with it; and `warden` can report and fetch a newer release of one driver. *Amended 2026-12-26.* |
 
 **Track R, relay** (items in the one queue that name the relay repository, once P1 lets the queue hold them)
 
@@ -547,8 +547,8 @@ approved in the design of the item shown (Decision 18).
 
 ### Risks
 
-- **Two relays until the end of M6**, which since 2026-12-26 is after K3b. Every seam change lands twice. The freeze keeps
-  other seam changes out.
+- **Two relays until the end of M6**, which since 2026-12-26 is after K3b.
+  Every seam change lands twice. The freeze keeps other seam changes out.
 - **Three Hermit forks with deliberate deviations**, such as fail-closed
   entropy, that will not go upstream. The risk ends when
   `relay-unikernel-removal` merges. *Amended 2026-12-23.*
@@ -568,12 +568,14 @@ approved in the design of the item shown (Decision 18).
 
 *Amended 2026-12-14 (`program-doc-driver-extraction`):* three risks added.
 
-- **Frozen copies until K3b**, which since 2026-12-26 waits for K5. A copy left in `buildwarden/buildwarden` gets
-  no fixes, security fixes included, until it is removed. Meanwhile
+- **Frozen copies until K3b**, which since 2026-12-26 waits for K5. A copy
+  left in `buildwarden/buildwarden` gets no fixes, security fixes included,
+  until it is removed. Until K5 stops counting a copy as installed,
   `install.sh` installs the frozen container binary beside `warden`, and
   `warden` runs a linked copy when no binary of that name is on `PATH` or
-  beside it. A fix lands only in the driver's repository and reaches a user
-  only through its binary.
+  beside it; from then until K3b the copies are code that nothing runs. A fix
+  lands only in the driver's repository and reaches a user only through its
+  binary.
 - **A driver is proven only with a `warden` at its kit pin.** Its validation
   builds both at that commit; nothing shows that a `warden` at another commit
   runs it.
@@ -779,6 +781,10 @@ item's own PR changes rules and documentation only.
   driver contract (DRV-79 to DRV-83), and each driver's own item proves it in
   native validation and states which of its configurations rest on host
   configuration.
+- **`warden` fetches a missing driver by default** (K5), says so first, and
+  runs it with the host user's privileges. The registry it reads is a default
+  the operator can replace or turn off, and a digest its entry gives is
+  enforced. *Added 2026-12-26.*
 - **Drivers from outside the project** (K1 onward) run with the host user's
   privileges like any driver. `warden` runs whichever binary of that name it
   finds, and records it; it cannot make an integrator's driver safe. The
@@ -1132,12 +1138,17 @@ day. The driver registry and its adoption come before the copies' removal, so
 that no phase asks a user to install a driver by hand and each removal deletes
 code that nothing runs. The Go relay is retired after the removals, not
 before, because the copies still use it: the copied container driver compiles
-`cmd/relay`, and the VM drivers' relay VM is packed from it. The cost is that
-the copies and the Go relay stay longer. Jeff took two more decisions with it:
+`cmd/relay`, and the VM drivers' copies run it too, in a relay VM or, for vz, as a host process.
+The costs: the copies and the Go relay stay longer; the command line and the
+defaults change before the program lands, as the registry's design lists under
+Breaks; all five drivers need another native round; and Jeff pushes at least
+one release tag per driver. That a downloaded vz binary with today's ad hoc
+signature runs on another Mac is still to be tested. Jeff took two more decisions with it:
 a pre-release `warden` may pick pre-release drivers, since everything released
 before the program lands is a pre-release; and vz's releases are built and
 signed on his Mac, not on a GitHub runner. Added: closing amendments to
-Decisions 4 and 17 and to the closing paragraph of **Order**; waves 7 and 8.
+Decisions 4 and 17 and to the closing paragraph of **Order**; waves 7 and 8;
+and a bullet of the **Security note**.
 Amended in place, with the wording each had:
 
 - The Driver index row of **Where the program ends**: "Driver index | To be
@@ -1154,7 +1165,8 @@ Amended in place, with the wording each had:
   it ...".
 - **Order**, wave 5's gate: "Go relay retired"; and wave 6: "K5 | Driver index
   live".
-- **Risks**: "**Two relays until M6.**" and "**Frozen copies until K3b.**"
+- **Risks**: "**Two relays until M6.**"; and "**Frozen copies until K3b.** ...
+  until it is removed. Meanwhile `install.sh` installs ...".
 
 This entry does not amend the **Archive summary**, which records the design as
 it was approved.
