@@ -46,3 +46,7 @@ marks:
     by: jeff
     when: 2026-12-26T23:50:06Z
     note: approved on the card, 2026-12-26 23:49Z
+leases:
+  - step: build
+    by: cloud/20261226T234953Z
+    until: 2026-12-27T01:50:21Z
