@@ -61,6 +61,16 @@ questions:
     answer: 'Jeff, card in the project chat, 2026-12-26: "Yes, push both" (relay v1.0.0-dev.1 and kit v0.7.0-dev.8), whose text says the QEMU, vz and Hyper-V moves then continue; both are published: build'
     answered_at: 2026-12-26T03:25:52Z
     applied: 0ebc1d858c182be6cb021692868ab6053f70a29d
+findings:
+  - id: f1
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/relayconsole.go:86
+    text: 'relay.log''s normal end is taken for a failure, so every build warns that its console is not whole. Trigger: any build without --keep-vms, once the teardown turns the relay VM off. Hyper-V then ends the COM1 pipe with ERROR_PIPE_NOT_CONNECTED (233): the item''s own evidence has it for both consoles it shows to their end (evidence/minimal-vm-hyperv/windows-hyperv-3241358abef0.md:80 and :290, ''No process is on the other end of the pipe.''). go-winio v0.6.2 maps only ERROR_BROKEN_PIPE to io.EOF (file.go:237-243), so io.Copy returns 233, c.err is set, the reading ended by itself (cut is false), and close prints ''[warden] warning: the relay VM''s console is not whole in <output>\relay.log: No process is on the other end of the pipe.'' after a console that was read whole. Reproduced on Linux with a reader that ends in errno 233. docs/driver.md says that line means part of the console could not be read. Fix: treat 233 as the pipe''s end in openPipe''s reader (relay_windows.go), with a comment saying Hyper-V disconnects the pipe when the VM is off. TestOpenPipe''s server closes its handle, which gives ERROR_BROKEN_PIPE, so it cannot catch this: test the mapping with a server that calls DisconnectNamedPipe, or a reader that returns the errno.'
+    by: cloud/20261226T034730Z
+    found_at:
+      buildwarden/buildwarden: aa41541bc84020544ca2a56e9161f2445bc5dd14
+      buildwarden/buildwarden-driver-hyperv: 390c7f38982eec8187301a969a87324acfb2b2a2
 marks:
   - step: design
     result: pass
