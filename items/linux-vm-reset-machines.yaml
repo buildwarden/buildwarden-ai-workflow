@@ -18,9 +18,11 @@ work:
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
     branch: feat/linux-vm-reset-machines
+    pr: 32
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/linux-vm-reset-machines
+    pr: 34
 triggers:
   - kind: seam
     why: 'linux-vm/v1 gains rules for a machine that ends by a reset: MMIO devices, KVM''s clock, reboot=k'
@@ -64,12 +66,11 @@ marks:
     by: jeff
     when: 2026-12-26T17:00:46Z
     note: 'Jeff, card, 2026-12-26: Approve both designs'
-leases:
   - step: build
-    by: cloud/20261226T170051Z
-    until: 2026-12-26T19:01:07Z
-    released: 2026-12-26T17:14:42Z
-    why: waiting on q1
-  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 34e2c563804257f129fa5829c2434baeb3081536
+      buildwarden/buildwarden-specs: 2815256e9e197c2e086133dd41faa8f990108bfb
     by: cloud/20261226T173215Z
-    until: 2026-12-26T19:32:23Z
+    when: 2026-12-26T17:44:28Z
+    note: 'q1 applied: LINUXVM-8, 9, 22 and the early-stop text; specs PR 32, relay PR 34; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
