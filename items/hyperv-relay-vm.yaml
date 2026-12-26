@@ -153,7 +153,10 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261226T051027Z
     when: 2026-12-26T05:10:36Z
     note: 'no change at 2417d7c: validate/windows-hyperv''s case 8 failed on the test''s port (18081), which a relay VM does not take; the code is as reviewed; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: validate/windows-hyperv
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: 2417d7c728e1304c8f3c5d80886234920ef4e24e
     by: host:windows-hyperv/windows-desktop.attended-20261226T051027Z
-    until: 2026-12-27T01:11:38Z
+    when: 2026-12-26T21:27:43Z
+    note: 'all ten cases at 2417d7c over two rounds at this head: 1-7 in the first; 8 on port 80 (502 without upstream_allow, 200 with), 9 on warden-dev and on the service''s NAT (48 pass each), 10 (25 ok) in the second; host restored; evidence/hyperv-relay-vm/windows-hyperv-2417d7c728e1.md'
