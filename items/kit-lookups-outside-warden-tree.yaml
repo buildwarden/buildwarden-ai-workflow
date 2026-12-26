@@ -66,3 +66,7 @@ marks:
     by: cloud/20261226T224327Z
     when: 2026-12-26T23:23:32Z
     note: 'built to the approved design; gates run with mtools off PATH, as in CI; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261226T224327Z
+    until: 2026-12-27T01:25:14Z
