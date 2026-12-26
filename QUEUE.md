@@ -9,10 +9,10 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| firecracker-relay-vm | 4 | pr-ready | merge (machine:windows-desktop) |
-| firecracker-relay-vm-docs | 4 | queued | build (cloud, waits for firecracker-relay-vm) |
+| firecracker-relay-vm-docs | 4 | working | design-review (jeff); validate/macos-any (host:macos-any) |
 | hyperv-relay-vm | 4 | needs-host | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261226T051027Z) |
 | hyperv-relay-vm-docs | 4 | queued | build (cloud, waits for hyperv-relay-vm) |
+| registry-design-on-trunks | 4 | queued | build (cloud) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
 | vm-from-host-path | 6 | held |  |
@@ -94,10 +94,14 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-release-rehearse-publish | 112 | idea |  |
 | relay-bind-test-port-race | 113 | idea |  |
 | firecracker-many-builds-tuning | 114 | idea |  |
-| program-doc-registry-first | 115 | idea |  |
+| program-doc-registry-first | 115 | working | build (cloud, leased to cloud/20261226T193610Z) |
 | firecracker-keep-vms-names-ended-vm | 116 | idea |  |
 
-75 items have merged (`items/done/`).
+76 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- firecracker-relay-vm-docs: design-review: the final design review, for surface (the branch changes docs/book/src/guide/cli.md, docs/book/src/guide/configuration.md, docs/book/src/guide/corporate-networks.md, docs/book/src/guide/drivers.md, docs/book/src/guide/output.md)
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -185,7 +189,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - relay-release-rehearse-publish: an idea to scope: A pull request's release dry run runs the publish job's image steps against a local registry, so a fault in them shows before a real tag
 - relay-bind-test-port-race: an idea to scope: relay's TestBindSelfIP can fail when another listener takes one of its freed ports
 - firecracker-many-builds-tuning: an idea to scope: Tune the firecracker driver for many builds at once: balance the host's CPUs and memory between relay and build VMs, by the slot count
-- program-doc-registry-first: an idea to scope: The program document puts the driver registry before the copy removals (PR 36)
 - firecracker-keep-vms-names-ended-vm: an idea to scope: --keep-vms says that the build VM is still running when it has already ended
 
 ## Notes
@@ -196,7 +199,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/macos-vz: the profile of buildwarden/buildwarden at main lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at main lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
 - validate/qemu-any: the profile of buildwarden/buildwarden at main lists no native.checks.qemu-any, so a round after any change of the branch re-runs the whole suite
-- the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- validate/linux-kvm: the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
+- validate/macos-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/windows-hyperv: the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
+- the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
