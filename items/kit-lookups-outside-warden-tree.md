@@ -13,6 +13,7 @@ docs/design/driver-registry.md.
 - 2026-12-26 (card): "Yes, file all four", at priority 4, embedding included. For drivers in their
   own repositories this replaces the lookup he approved on 2026-11-15 in `prebuilt-artifacts` (PATH,
   then beside the program). That item stays held until the program ends; its design is revised then.
+- 2026-12-26 (card): the design is approved.
 
 ## For the designer
 
