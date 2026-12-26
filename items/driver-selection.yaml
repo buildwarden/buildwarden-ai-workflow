@@ -25,7 +25,22 @@ hosts:
   - macos-vz
   - linux-kvm
   - windows-hyperv
-leases:
-  - step: design
+triggers:
+  - kind: seam
+    why: 'version 1 of the driver contract changes in place: Selection, DRV-5, DRV-11, DRV-12, DRV-38, and the reserved flag guest-os becomes guest'
     by: cloud/20261226T221045Z
-    until: 2026-12-27T00:11:55Z
+    raised_at: 2026-12-26T22:20:42Z
+  - kind: surface
+    why: new --guest, WARDEN_GUEST, [runtime] guest, the preference list settings and warden driver which; --guest-os is removed; the default driver and guest change
+    by: cloud/20261226T221045Z
+    raised_at: 2026-12-26T22:20:42Z
+  - kind: security
+    why: a build with nothing configured moves from a container to a VM, and describe runs on several installed drivers instead of one
+    by: cloud/20261226T221045Z
+    raised_at: 2026-12-26T22:20:42Z
+marks:
+  - step: design
+    result: pass
+    by: cloud/20261226T221045Z
+    when: 2026-12-26T22:20:42Z
+    note: designed; no question open
