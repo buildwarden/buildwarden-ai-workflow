@@ -7,4 +7,5 @@ brief:
 work:
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
-    branch: feat/program-doc-registry-first
+    branch: claude/project-thread-3rvssz
+    pr: 36
