@@ -114,7 +114,7 @@ Jeff, 2026-12-23: the relay-in-a-VM experiment for vz is worth a high-priority i
   Mac's log, in Linux 7.3's source and in 8 of 9 boots of the image under QEMU; the driver loses
   nothing. So `make relay-vm-size` makes a copy of the release whose VM prints its kernel's whole
   log and powers off, and the native case reads the size, and the token's redaction, there; that
-  a build passes with the two keys set is a second build. Booted under QEMU, not yet on a Mac.
+  a build passes with the two keys set is a second build.
 - At build (f10): the relay VM gets one boot. Decision 5 said that Virtualization.framework has no
   reset and gave the kernel `panic=-1`; on the Mac the framework booted a panicking relay VM 1005
   times with one token. Its API has no event or setting for a reset. So the kernel stays where it
@@ -145,30 +145,19 @@ Jeff, 2026-12-23: the relay-in-a-VM experiment for vz is worth a high-priority i
 - At build (f3): the relay VM's stop is waited for 10 s at most even when Virtualization.framework
   never answers it. The build VM's stop is as it was.
 
-## What only the Mac has yet to prove
+## What the Mac showed
 
-The whole round at 9a2b2ef, with the pins this change has, ran on 2026-12-26 from Terminal with
-nobody at the Mac (`evidence/vz-relay-vm/macos-vz-9a2b2ef75c89.md`). It failed in one place, case
-8's empty initramfs, which f10 has since changed. Still to prove, at the new head:
+The whole round but case 3 (Jeff's word above) passed at 7979ee6 on 2026-12-26, from Terminal with
+nobody at the Mac (`evidence/vz-relay-vm/macos-vz-7979ee601dd7.md`), so f10's one boot is proven
+there: the empty initramfs ends the build in 1 to 2 s with one panic, and `relay-vm-reset`'s
+release within 1 s at its second `Run /init`, three times each.
 
-- The relay VM's one boot (f10): case 8's empty initramfs, which must end the build within seconds
-  with one boot in `relay.log`, and its `relay-vm-reset` release. Until then `panic=0` and the
-  driver's stop have run only under QEMU and in the unit tests.
-- The other cases again, since f10 changed the relay VM's command line and what watches it.
-
-No case brings about a VM that Virtualization.framework itself stops with an error, or a panic
-after the claim: only the unit tests cover those.
-
-What that round showed:
-
-- As expected: cases 1, 2, 4 to 7, 10 and 12, and the rest of case 8. The suite passed for the
-  macOS guest; build-link had 255 passes and no failure.
-- Case 9 was within its limit, at 0.97 times the frozen copy's median, but the Mac alone was no
-  faster: the internet link, about 200 Mbit/s, set both figures. It shows that the relay VM is no
-  bottleneck there, not which driver is faster.
+- Case 9 was within its limit, at 0.93 times the frozen copy's median, but the internet link, about
+  200 Mbit/s, set both figures: the relay VM is no bottleneck there, not which driver is faster.
 - Case 11 ended in the Local Network error, after 11 s, which the case accepts. A build that passes
   from a launchd agent has not been seen: that needs the permission.
-- Case 3 was left out, on Jeff's word above.
+- No case brings about a VM that Virtualization.framework itself stops with an error, or a panic
+  after the claim: only the unit tests cover those.
 
 ## Merge order
 
