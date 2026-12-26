@@ -10,7 +10,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
 | driver-selection | 4 | queued | design (cloud, waits for driver-statement) |
-| driver-statement | 4 | working | design (cloud, leased to jeff) |
+| driver-statement | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | driver-statement-firecracker | 4 | queued | build (cloud, waits for driver-statement) |
 | driver-statement-hyperv | 4 | queued | build (cloud, waits for driver-statement) |
 | driver-statement-vz | 4 | queued | build (cloud, waits for driver-statement) |
@@ -98,10 +98,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-release-rehearse-publish | 112 | idea |  |
 | relay-bind-test-port-race | 113 | idea |  |
 | firecracker-many-builds-tuning | 114 | idea |  |
-| program-doc-registry-first | 115 | working | merge (cloud) |
 | firecracker-keep-vms-names-ended-vm | 116 | idea |  |
 
-77 items have merged (`items/done/`).
+78 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- driver-statement: design-review: the final design review, for seam (the driver contract's describe gains spec_version, host, guests and external and loses contract, guest_os and vm), surface (a driver built before this change is refused; the drivers guide's text for driver authors changes)
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -221,4 +224,3 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/windows-hyperv: the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-vz: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
-- the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
