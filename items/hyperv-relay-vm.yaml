@@ -80,6 +80,15 @@ findings:
     found_at:
       buildwarden/buildwarden: aa41541bc84020544ca2a56e9161f2445bc5dd14
       buildwarden/buildwarden-driver-hyperv: 390c7f38982eec8187301a969a87324acfb2b2a2
+  - id: f3
+    class: note
+    rule: design
+    where: buildwarden/buildwarden:docs/book/src/guide/cli.md:305
+    text: '''Every VM driver''s doctor also prints ... the Hyper-V relay boot VHDX'' and its ''missing or stale stamp ... is BLOCKED'' (cli.md:305-313) now hold for the linked copy of the hyperv driver alone, and the page does not say so there, as it does for the relay''s keys at :248. The same holds of ''the Hyper-V relay boot disk ... stay'' under warden clean (:442).'
+    by: cloud/20261226T034730Z
+    found_at:
+      buildwarden/buildwarden: aa41541bc84020544ca2a56e9161f2445bc5dd14
+      buildwarden/buildwarden-driver-hyperv: 390c7f38982eec8187301a969a87324acfb2b2a2
 marks:
   - step: design
     result: pass
