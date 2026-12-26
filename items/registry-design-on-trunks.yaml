@@ -11,3 +11,7 @@ work:
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
     branch: feat/registry-design-on-trunks
+leases:
+  - step: build
+    by: cloud/20261226T202711Z
+    until: 2026-12-26T22:27:22Z
