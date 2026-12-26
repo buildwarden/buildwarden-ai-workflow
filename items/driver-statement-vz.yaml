@@ -18,10 +18,12 @@ triggers:
     why: the branch changes cmd/warden-driver-vz/main_test.go, go.mod, go.sum, internal/vz/command.go, internal/vz/command_test.go
     by: wf
     raised_at: 2026-12-26T22:20:49Z
+    reviewed_at: 2026-12-26T23:19:39Z
   - kind: surface
     why: the branch changes cmd/warden-driver-vz/main_test.go, docs/guide.md
     by: wf
     raised_at: 2026-12-26T22:20:49Z
+    reviewed_at: 2026-12-26T23:19:39Z
 findings:
   - id: f1
     class: note
@@ -53,3 +55,8 @@ marks:
     by: host:macos-vz/macbook.attended-20261226T223641Z
     when: 2026-12-26T22:44:08Z
     note: 'cases 1, 2 and 5, the item''s own round: describe as the note says, one build verified, suite 35 ok; evidence/driver-statement-vz/macos-vz-e186b47a7435.md'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-26T23:19:39Z
+    note: 'Jeff on a card, 2026-12-26: Approve all three'
