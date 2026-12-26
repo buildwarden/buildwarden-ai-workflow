@@ -61,3 +61,39 @@ Briefs: https://claude.ai/artifact/9SWkcDfNHh3KNS8Zg4RDtx.
 - A host's own public address is documented as reached and not refused, as Jeff chose for qemu
   (qemu-relay-vm, q1.2): this departs from the brief's use case on such hosts, raised for his
   review.
+- Build: the relay is v1.0.0-dev.1 and the kit v0.7.0-dev.8. `Get`, run against the real release
+  from Linux, gave its `hyperv-vm/v1` disk and 512 MiB, checked by its manifest.
+- Build: Time Synchronization is found by the service's Id, since its name is in Windows' language.
+- Build: a gone relay VM is reported as one that powered off, as the build VM is; the watch waits
+  up to 2 s for the console's last output.
+- Build: `relay.log` ends when the teardown has turned the relay VM off; with `--keep-vms`, when the
+  build ends. A line on standard error says when part of the console could not be read.
+- Build: build-link also asks the relay for its own loopback, and fails when a listener at a refused
+  address hears anything, or the one at a carried address nothing. Its evidence records `warden
+  doctor`'s output in place of the old disk's source stamp.
+- Build: one existing check of build-link's listeners now expects a request at 127.0.0.1 to be a
+  stray, since the relay refuses that address.
+
+## Merge order
+
+1. buildwarden-driver-hyperv
+2. buildwarden (docs only). It edits some of the lines that the open docs PRs of qemu-relay-vm and
+   vz-relay-vm edit, so the later ones to merge name each driver there.
+
+## What only windows-hyperv can prove
+
+Nothing here was run on Windows or Hyper-V: the PowerShell was run on Linux against stand-ins for the
+cmdlets, and the Windows files were compiled and linted. The service is not touched.
+
+- The release's disk, as `relay-disk.vhdx` in the work directory, boots as the parent of
+  `relay.vhdx`, takes the seed, and is claimed.
+- Time Synchronization is found by its Id, turns on, and reads back on before the start.
+- The COM1 pipe is opened early enough that `relay.log` has the image's first line, by an account
+  that is not elevated; the pipe ends when the VM is off, so the teardown does not wait.
+- The host's processors and memory as Windows gives them, the size `Get-VM` shows, and each refusal.
+- A relay VM turned off before its claim ends the build with its last lines.
+- The guest's clock on hosts east and west of UTC, and an HTTPS fetch there; curl 8.8.0 with
+  `--write-out`.
+- build-link's verdicts in both configurations, and `[vm] upstream_allow` with the host's NAT
+  address.
+- The build's time against 45 s, and the conformance smoke.
