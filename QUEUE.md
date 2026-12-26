@@ -11,7 +11,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | hyperv-relay-vm | 4 | needs-jeff | build (cloud, waits for q1) |
 | qemu-relay-vm | 4 | needs-jeff |  |
-| relay-shape-oci-image | 4 | pr-ready | publish (cloud) |
+| relay-shape-oci-image | 4 | pr-ready | merge (machine:windows-desktop) |
 | vz-relay-vm | 4 | needs-jeff |  |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
