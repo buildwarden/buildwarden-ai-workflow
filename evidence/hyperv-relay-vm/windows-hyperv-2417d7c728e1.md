@@ -470,3 +470,7 @@ guest windows: pass
 Then checked, unelevated: NetNat, VM switches, VMs, time zone and vEthernet addresses are the same as at the
 first round's start, `warden-dev` included. No firewall rule names `hello.exe`. `warden doctor --driver hyperv
 --network warden-dev` exits 0: `durable network warden-dev: NAT warden-dev-nat (192.168.250.0/24, host 192.168.250.1)`.
+
+Not undone: inbound firewall rules naming this worktree's `dist\build-link.exe` (two), as Windows' first-listen
+prompt makes. Earlier rounds left the same kind for `build-link-hyperv`, `minimal-vm-hyperv` and `origin.exe`.
+Removing them needs elevation; Jeff has the command.
