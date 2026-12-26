@@ -104,10 +104,16 @@ marks:
     by: cloud/20261226T202711Z
     when: 2026-12-26T21:08:09Z
     note: full pass; notes f1 (qemu lists guests on a Windows build that refuses every build), f2 (mtools not named for a Windows guest on Linux)
-leases:
   - step: validate/macos-any
+    result: pass
+    at:
+      buildwarden/buildwarden: 67f43c75913b88577f657231869b2ff367099da0
+      buildwarden/buildwarden-driver-container: 56d2c17009151de95cf167afb312796946666e27
+      buildwarden/buildwarden-driver-qemu: 2fd9e18015ca3d862b07874db71f9623ae59def0
     by: host:macos-any/macbook.attended-20261226T210932Z
-    until: 2026-12-27T17:09:50Z
+    when: 2026-12-26T21:18:21Z
+    note: 'at buildwarden 67f43c7, driver-container 56d2c17, driver-qemu 2fd9e18: every command exit 0 on its first run, uncached; evidence/driver-statement/macos-any-67f43c75913b.md'
+leases:
   - step: validate/linux-kvm
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T210957Z
     until: 2026-12-27T17:10:10Z
