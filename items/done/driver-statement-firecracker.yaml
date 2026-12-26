@@ -52,7 +52,10 @@ marks:
     by: jeff
     when: 2026-12-26T23:19:45Z
     note: 'Jeff on a card, 2026-12-26: Approve all three'
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-firecracker: 729d3691c1bf51d197a9d04c84908a3d2d18c0eb
     by: machine:windows-desktop/windows-desktop.20261226T232502Z
-    until: 2026-12-27T01:25:40Z
+    when: 2026-12-26T23:25:48Z
+    note: merged as buildwarden/buildwarden-driver-firecracker 05db28a7a2889110d5f0eafb6b6e7559394f431a
