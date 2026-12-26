@@ -101,6 +101,14 @@ findings:
     closed_at:
       buildwarden/buildwarden-driver-firecracker: 2aad888d71f34e1e6a924e69c230deabe1427dc5
     closed_by: cloud/20261226T175104Z
+  - id: f6
+    class: fix
+    rule: UX-01
+    where: buildwarden/buildwarden-driver-firecracker:AGENTS.md case 3, docs/driver.md --keep-vms paragraph
+    text: 'The linux-kvm round at 2aad888 saw that --keep-vms leaves the relay VM running, but not the build VM of a finished build: its init exits when the script ends, the kernel panics on that, and with reboot=k its Firecracker process exits 0. The trunk (2f33fcd) does the same, for a direct-boot and a FROM ubuntu:24.04 build. Case 3, new on this branch, expects pgrep -x firecracker to list two, and docs/driver.md says that both VMs are left running. Correct both to what happens. The case''s intent stays: what is kept outlives the driver (the relay VM, its console going on in relay.console), and warden clean then removes it. No code change: the line that names the ended build VM as running is the trunk''s own and gets an item.'
+    by: cloud/20261226T191312Z
+    found_at:
+      buildwarden/buildwarden-driver-firecracker: 2aad888d71f34e1e6a924e69c230deabe1427dc5
 marks:
   - step: design
     result: pass
