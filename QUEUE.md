@@ -17,14 +17,14 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | driver-install | 4 | queued | design (cloud, waits for driver-registry-suite) |
 | driver-registry-suite | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | driver-release | 4 | queued | design (cloud, waits for kit-lookups-outside-warden-tree) |
-| driver-selection | 4 | working | validate/macos-vz (host:macos-vz); validate/linux-kvm (host:linux-kvm); validate/windows-hyperv (host:windows-hyperv); validate/macos-any (host:macos-any) |
-| driver-statement-hyperv | 4 | needs-host | design-review (jeff); validate/windows-hyperv (host:windows-hyperv) |
+| driver-selection | 4 | needs-host | validate/linux-kvm (host:linux-kvm); validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261226T234109Z) |
+| driver-statement-hyperv | 4 | needs-host | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261226T234109Z) |
 | explicit-build-input | 4 | queued | design (cloud, waits for driver-selection) |
 | explicit-build-input-firecracker | 4 | queued | build (cloud, waits for explicit-build-input) |
 | firecracker-one-file | 4 | queued | build (cloud, waits for kit-lookups-outside-warden-tree) |
 | firecracker-release | 4 | queued | build (cloud, waits for driver-release) |
 | hyperv-release | 4 | queued | build (cloud, waits for driver-release) |
-| kit-lookups-outside-warden-tree | 4 | working | validate/macos-qemu (host:macos-qemu); validate/linux-kvm (host:linux-kvm); validate/macos-any (host:macos-any) |
+| kit-lookups-outside-warden-tree | 4 | needs-host | validate/macos-qemu (host:macos-qemu, leased to host:macos-qemu/macbook.attended-20261226T234135Z); validate/linux-kvm (host:linux-kvm); validate/macos-any (host:macos-any, leased to host:macos-any/macbook.attended-20261226T234135Z) |
 | registry-publish | 4 | queued | design (cloud, waits for driver-registry-suite) |
 | vz-one-file | 4 | queued | build (cloud, waits for kit-lookups-outside-warden-tree) |
 | vz-release | 4 | queued | build (cloud, waits for driver-release) |
@@ -120,7 +120,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
 - driver-registry-suite: design-review: the final design review, for seam (driver-registry/v1.md changes REG-32 and the shared conformance harness gains registry and client roles with two target formats), surface (new target file formats for role registry and role client, with new target errors and n/a reasons), security (REG-32 lets a pre-release client install a pre-release driver; the suite runs the client and stand-in executables on the tester's host and trusts a CA made for the run)
-- driver-statement-hyperv: design-review: the final design review, for security (the branch changes go.mod, go.sum, internal/hyperv/command.go, internal/hyperv/driver_test.go, internal/hyperv/store_cases_test.go, internal/hyperv/testdata/describe.json), surface (the branch changes docs/driver.md, internal/hyperv/command.go)
 
 ## As Jeff chooses, 4: saved for scoping
 
