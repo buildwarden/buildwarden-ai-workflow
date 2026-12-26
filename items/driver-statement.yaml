@@ -146,7 +146,12 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T210957Z
     when: 2026-12-26T21:40:01Z
     note: describe states host linux/amd64, guests, external; a trunk-built driver is refused naming spec_version; conformance --guest linux 35 ok; qemu cases 1-4, 6-8 pass (5 is macos-qemu's), build-link exit 0; evidence/driver-statement/linux-kvm-67f43c75913b.md
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: c66c034df59d9aa7cd501cf5c8cdb69cf9e8f829
+      buildwarden/buildwarden-driver-container: 56d2c17009151de95cf167afb312796946666e27
+      buildwarden/buildwarden-driver-qemu: 2fd9e18015ca3d862b07874db71f9623ae59def0
     by: cloud/20261226T214036Z
-    until: 2026-12-26T23:41:19Z
+    when: 2026-12-26T21:46:32Z
+    note: 'the program trunk merged in, clean; gates run with mtools off PATH, as in CI (idea qemu-windows-seed-mtools-no-partition); the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
