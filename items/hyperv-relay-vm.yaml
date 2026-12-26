@@ -104,6 +104,15 @@ findings:
       buildwarden/buildwarden: 99ddbb0339534bf15717e950b198d65aa36f65f0
       buildwarden/buildwarden-driver-hyperv: dced389777100191c94f03c5a85db21bab94539c
     closed_by: cloud/20261226T032615Z
+  - id: f4
+    class: fix
+    rule: dead code
+    where: buildwarden/buildwarden-driver-hyperv:internal/hyperv/relay.go:138
+    text: 'f2''s fix is only partly real: the new branch for a set odd memory at the release''s figure (`r != nil && size.MemoryMiB == r.MemoryMiB`) cannot be reached in the driver, and docs/driver.md:404 states what it would print. plan (probe.go:114) and doctor (doctor.go:138) call relaySize with a nil relay and refuse every set odd relay_memory_mb there, before fetchRelay (run.go:159) calls it with one; only TestRelaySize''s case "a release''s odd figure, set" reaches it, by calling relaySize directly. Trigger: `relay_memory_mb = 511` with the default release (512 MiB), or 641 with a release that states 641: the refusal still says "set it to 510 or 512" (or "640 or 642"), whose lower value the next run refuses as below the floor, while the guide says the fix names `<n+1>` alone where `<n-1>` is below what the release states. The note''s line under "Decided without Jeff" claims the same. Fix: make the behaviour and the text agree. Either drop the `r != nil` half, its test case, the guide''s clause and the note''s claim, keeping the case of 1 (before the relay is got its figure is not known, and the next refusal names it), or, before the relay is got, give a fix that names no value it cannot vouch for, in all four places, with a test through plan. The host-limit half of f2 (an odd host figure) is really fixed.'
+    by: cloud/20261226T034730Z
+    found_at:
+      buildwarden/buildwarden: 99ddbb0339534bf15717e950b198d65aa36f65f0
+      buildwarden/buildwarden-driver-hyperv: dced389777100191c94f03c5a85db21bab94539c
 marks:
   - step: design
     result: pass
