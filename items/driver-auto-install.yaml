@@ -1,0 +1,22 @@
+item: driver-auto-install
+title: warden downloads the driver a build needs from BuildWarden's registry
+kind: scoped
+priority: 4
+after:
+  - driver-install
+  - registry-publish
+  - driver-release
+  - container-release
+  - firecracker-release
+  - hyperv-release
+  - vz-release
+brief:
+  problem: x
+work:
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/driver-auto-install
+hosts:
+  - macos-vz
+  - linux-kvm
+  - windows-hyperv
