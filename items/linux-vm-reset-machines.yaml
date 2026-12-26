@@ -55,6 +55,16 @@ questions:
     answer: 'Yes, both as proposed (Jeff, decision card, 2026-12-26 17:32Z: "Yes, correct both")'
     answered_at: 2026-12-26T17:32:12Z
     applied: 2815256e9e197c2e086133dd41faa8f990108bfb
+findings:
+  - id: f1
+    class: note
+    rule: design, How it works (CHANGELOG.md under v0.1.0)
+    where: buildwarden/buildwarden-specs:relay-shape-linux-vm/CHANGELOG.md:19
+    text: 'The entry says that v0.1.0-dev.2 allowed only a machine that powers itself off. So did v0.1.0-dev.3, the newest tag and the one buildwarden-relay pins: its v1.md is the trunk''s, word for word. A reader at dev.3 could take the new rules to be in it. "The pre-releases up to v0.1.0-dev.3" would be exact. Line 27 is also 95 characters long where the file wraps at about 80.'
+    by: cloud/20261226T173215Z
+    found_at:
+      buildwarden/buildwarden-relay: 34e2c563804257f129fa5829c2434baeb3081536
+      buildwarden/buildwarden-specs: 2815256e9e197c2e086133dd41faa8f990108bfb
 marks:
   - step: design
     result: pass
