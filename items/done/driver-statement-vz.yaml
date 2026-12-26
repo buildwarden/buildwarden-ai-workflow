@@ -60,7 +60,10 @@ marks:
     by: jeff
     when: 2026-12-26T23:19:39Z
     note: 'Jeff on a card, 2026-12-26: Approve all three'
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-vz: e186b47a743500408f0da068abb66f572048e208
     by: machine:windows-desktop/windows-desktop.20261226T232502Z
-    until: 2026-12-27T01:26:05Z
+    when: 2026-12-26T23:26:14Z
+    note: merged as buildwarden/buildwarden-driver-vz 4753cf8afc5a946c32b9e0c889d90cdb1b38415b
