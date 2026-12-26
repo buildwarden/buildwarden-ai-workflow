@@ -46,12 +46,16 @@ marks:
     by: jeff
     when: 2026-12-26T20:23:15Z
     note: 'Jeff, card, 2026-12-26 20:22Z: Approve the guide changes'
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: 835aba94fdf6b8d1d1732de9373377ae08ce51ad
+    by: cloud/20261226T202530Z
+    when: 2026-12-26T20:25:40Z
+    note: merged as buildwarden/buildwarden 62055ebde1b0725130c5db463a289850c206ebc5
 leases:
   - step: publish
     by: cloud/20261226T202305Z
     until: 2026-12-26T22:23:27Z
     released: 2026-12-26T20:23:39Z
     why: run ended
-  - step: merge
-    by: cloud/20261226T202530Z
-    until: 2026-12-26T22:25:37Z
