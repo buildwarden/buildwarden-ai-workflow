@@ -43,3 +43,7 @@ marks:
     by: cloud/20261226T224327Z
     when: 2026-12-26T23:29:22Z
     note: 'describe states host, guest and the network service; kit v0.7.0-dev.9; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261226T224327Z
+    until: 2026-12-27T01:29:46Z
