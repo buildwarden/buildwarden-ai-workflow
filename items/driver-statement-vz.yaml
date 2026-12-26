@@ -1,0 +1,14 @@
+item: driver-statement-vz
+title: The vz driver's describe gives its statement
+kind: fix
+priority: 4
+after:
+  - driver-statement
+brief:
+  problem: 'The vz driver''s part of driver-statement, on its own so that the Linux tester, which has no clone of vz, can check driver-statement. It takes the kit that has driver-statement and states its guests and its needs: vm:darwin/arm64, and no external program. No change to how it builds. Jeff approved the briefs on a card, 2026-12-26 (https://claude.ai/artifact/BVSemYn4MFuBVmXnVf2zJA), and on a second card one item per machine''s drivers.'
+work:
+  - repository: buildwarden/buildwarden-driver-vz
+    trunk: program/componentization
+    branch: feat/driver-statement-vz
+hosts:
+  - macos-vz
