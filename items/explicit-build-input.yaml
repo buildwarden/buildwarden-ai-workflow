@@ -1,0 +1,23 @@
+item: explicit-build-input
+title: 'A build''s input is named, never found: a Containerfile for container guests, or a script with an optional image'
+kind: scoped
+priority: 4
+after:
+  - driver-selection
+brief:
+  problem: warden looks in the directory for a Dockerfile, build.sh or build.ps1, and VM drivers turn a Containerfile into a script. The same project can then build different things on different machines, and once a VM is the default, a project with only a Containerfile lands on a VM driver without anyone asking for it.
+work:
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/explicit-build-input
+  - repository: buildwarden/buildwarden-driver-container
+    trunk: program/componentization
+    branch: feat/explicit-build-input
+  - repository: buildwarden/buildwarden-driver-qemu
+    trunk: program/componentization
+    branch: feat/explicit-build-input
+hosts:
+  - macos-vz
+  - macos-qemu
+  - linux-kvm
+  - container-any
