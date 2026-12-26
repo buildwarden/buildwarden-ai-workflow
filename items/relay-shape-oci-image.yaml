@@ -247,3 +247,7 @@ marks:
     by: cloud/20261225T191039Z
     when: 2026-12-25T23:13:11Z
     note: delta pass, no findings; publish steps rerun against a local registry
+leases:
+  - step: publish
+    by: cloud/20261226T003316Z
+    until: 2026-12-26T02:33:54Z
