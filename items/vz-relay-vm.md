@@ -147,20 +147,28 @@ Jeff, 2026-12-23: the relay-in-a-VM experiment for vz is worth a high-priority i
 
 ## What only the Mac has yet to prove
 
-A default build at e1d418e, with relay v0.1.0-dev.3, passed on a Mac from Terminal in 14 s:
-`warden inspect` verified it, and nothing was left behind. So the lease from the NAT, the claim,
-the build link and the teardown work there. An earlier check at cb82224 had shown that everything
-compiles with cgo and that `make test` passes. Still to prove, at the new pins:
+The whole round at 9a2b2ef, with the pins this change has, ran on 2026-12-26 from Terminal with
+nobody at the Mac (`evidence/vz-relay-vm/macos-vz-9a2b2ef75c89.md`). It failed in one place, case
+8's empty initramfs, which f10 has since changed. Still to prove, at the new head:
 
-- The end of a relay VM that panics or resets (f10): case 8's empty initramfs and its
-  `relay-vm-reset` release, at the new head.
-- The VM stopped by a framework error, and the Local Network error's 10 s.
-- `lsof`'s view of the pair: one Virtualization.framework process holding each end.
-- AGENTS.md's native cases 5, 7, 9, 10 and 11, build-link and the throughput among them.
+- The relay VM's one boot (f10): case 8's empty initramfs, which must end the build within seconds
+  with one boot in `relay.log`, and its `relay-vm-reset` release. Until then `panic=0` and the
+  driver's stop have run only under QEMU and in the unit tests.
+- The other cases again, since f10 changed the relay VM's command line and what watches it.
 
-The round at 9a2b2ef has shown to pass: macos-any; case 1; cases 2 and 8 but for 8's empty
-initramfs (f10); case 4's three ends; case 6; case 12 with its defaults, set values and three
-refusals. A round after f10's change runs them all again.
+No case brings about a VM that Virtualization.framework itself stops with an error, or a panic
+after the claim: only the unit tests cover those.
+
+What that round showed:
+
+- As expected: cases 1, 2, 4 to 7, 10 and 12, and the rest of case 8. The suite passed for the
+  macOS guest; build-link had 255 passes and no failure.
+- Case 9 was within its limit, at 0.97 times the frozen copy's median, but the Mac alone was no
+  faster: the internet link, about 200 Mbit/s, set both figures. It shows that the relay VM is no
+  bottleneck there, not which driver is faster.
+- Case 11 ended in the Local Network error, after 11 s, which the case accepts. A build that passes
+  from a launchd agent has not been seen: that needs the permission.
+- Case 3 was left out, on Jeff's word above.
 
 ## Merge order
 
