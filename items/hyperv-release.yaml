@@ -1,0 +1,15 @@
+item: hyperv-release
+title: A tag releases the hyperv driver
+kind: fix
+priority: 4
+after:
+  - driver-release
+  - driver-statement-hyperv
+brief:
+  problem: 'The hyperv driver has no release, so a registry has nothing to point to; its CI builds an archive, where a registry needs the bare executable. Driver tags are v*, beside the service''s own service/v*, whose release does not change. It follows the pattern driver-release sets: bare files, a registry entry for each made from the driver''s own describe, a dry run on a pull request labelled release, first tag v1.0.0-dev.1. Jeff approved the brief on a card, 2026-12-26: https://claude.ai/artifact/596G8AzWTJfKttwEDsS7SV'
+work:
+  - repository: buildwarden/buildwarden-driver-hyperv
+    trunk: program/componentization
+    branch: feat/hyperv-release
+hosts:
+  - windows-hyperv
