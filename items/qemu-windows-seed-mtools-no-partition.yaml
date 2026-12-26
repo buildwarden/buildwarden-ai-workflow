@@ -1,0 +1,3 @@
+item: qemu-windows-seed-mtools-no-partition
+title: On Linux with mtools installed, the qemu driver's Windows seed disk has no partition table, which its own comments say Windows needs, and TestGenerateWindowsSeedFAT fails (driver-qemu's code and the kit's frozen copy); CI has no mtools, so it skips the test
+priority: 117
