@@ -63,6 +63,13 @@ marks:
     by: jeff
     when: 2026-12-26T21:54:04Z
     note: 'Jeff, card, 2026-12-26: Approve'
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: afdd78d0f79b418d2f04fd65b6fb3ec7d246704d
+    by: machine:windows-desktop/windows-desktop.20261226T215502Z
+    when: 2026-12-26T21:55:36Z
+    note: merged as buildwarden/buildwarden b1f54f06848fc678ea01a75ccd8fda396bd619c4
 leases:
   - step: publish
     by: cloud/20261226T215406Z
@@ -71,6 +78,3 @@ leases:
     at:
       buildwarden/buildwarden: afdd78d0f79b418d2f04fd65b6fb3ec7d246704d
     why: published
-  - step: merge
-    by: machine:windows-desktop/windows-desktop.20261226T215502Z
-    until: 2026-12-26T23:55:28Z
