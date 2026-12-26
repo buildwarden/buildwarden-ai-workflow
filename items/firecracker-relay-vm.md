@@ -14,6 +14,9 @@ VM image in place of a VM built from the Go relay. The model is qemu-relay-vm.
   tuning and balancing capacity between relay and guest vms). Otherwise, it's approved". So the
   relay VM's size follows the shared rules; the later item is firecracker-many-builds-tuning.
   Priority 4.
+- 2026-12-26, on a card: "Approve both designs", this one and linux-vm-reset-machines's, as written
+  at that date. `wf` takes no mark here until that item merges: this is his final design review, to be
+  marked then if the design has not changed.
 
 ## Decided without Jeff
 

@@ -11,6 +11,7 @@ Firecracker's rule to its own item, this one.
 
 - 2026-12-26: the brief, approved in words in the thread "Move Firecracker driver to new relay".
   Priority 4.
+- 2026-12-26, on a card: "Approve both designs", this one and firecracker-relay-vm's.
 
 ## Decided without Jeff
 
