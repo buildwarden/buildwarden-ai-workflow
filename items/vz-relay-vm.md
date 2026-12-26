@@ -28,6 +28,8 @@ Jeff, 2026-12-23: the relay-in-a-VM experiment for vz is worth a high-priority i
 - 2026-12-25, in words: "For now I'm not going through have direct access, so using the terminal is
   preferred": the round runs from Terminal, which macOS's Local Network privacy exempts, and does
   not wait for the permission. An early build at e1d418e passed that way, with nobody at the Mac.
+- 2026-12-26 (q2), on a card: "Yes, push both": the relay release v1.0.0-dev.1 and the kit's tag
+  v0.7.0-dev.8, which this driver now pins.
 
 ## For the designer
 
@@ -46,8 +48,8 @@ Jeff, 2026-12-23: the relay-in-a-VM experiment for vz is worth a high-priority i
 
 ## Decided without Jeff
 
-- The default source is release v0.1.0-dev.3, the one qemu-relay-vm pins: the brief asks for
-  the image qemu uses, and it is the first with the image and the refusal of private addresses.
+- The default source is one release, the one qemu-relay-vm pins, since the brief asks for the
+  image qemu uses: v1.0.0-dev.1, on Jeff's word (q2).
 - The relay VM is the driver's existing Linux VM constructor without its shared directory, so
   this item settles vz-unused-linux-vm. Its console goes to a pipe the driver reads, no longer
   to the driver's own standard input and output.
@@ -75,10 +77,14 @@ Jeff, 2026-12-23: the relay-in-a-VM experiment for vz is worth a high-priority i
   VZ VM has no command line to read.
 - buildwarden's docs also cover `drivers.md` and `output.md`, which describe vz's relay as a host
   process (UX-01), beside the bootstrap page the brief names.
-- At build: the pin is v0.1.0-dev.3 and moves to v1.0.0-dev.1, the release Jeff approved for
-  both VM drivers and which is not published yet, before the native round: one constant in
-  `internal/vz/relay.go`. The PRs stay drafts until then.
-- At build: the kit is pinned at buildwarden 6835c2b, its trunk's head.
+- At build (f9): the relay pin is v1.0.0-dev.1, one constant in `internal/vz/relay.go`. It has
+  what v0.1.0-dev.3 lacks: the relay records a response's end before it sends its last bytes, and
+  its authority has an RSA key. Its manifest has new entries (a Hyper-V disk, container images);
+  the kit reads it and takes `linux-vm/v1` for arm64, 512 MiB as before, with and without
+  `relay_verify = "manifest"`. Under QEMU that image boots to its start line.
+- At build (f9): the kit is pinned at the tag v0.7.0-dev.8, the commit 6835c2b that was pinned
+  before, so the guide asks for `warden` 0.7.0-dev.8 or later.
+- At build (f8): buildwarden's `output.md` no longer calls vz's `relay.log` the VM's whole console.
 - At build: the relay VM's constructor has no options: its two NICs, console and entropy source
   are fixed, so nothing can ask it for a disk, a shared directory or a socket.
 - At build: the relay VM's size is checked right after the platform, before the image.
@@ -119,17 +125,16 @@ Jeff, 2026-12-23: the relay-in-a-VM experiment for vz is worth a high-priority i
 
 ## What only the Mac has yet to prove
 
-An early check on a Mac at cb82224 showed that everything compiles with cgo, that `make test`
-passes there, and that the relay VM boots, takes its lease from the NAT and prints its start line
-in under a second. That Mac's app lacks the Local Network permission, so nothing after the claim
-has run. Still to prove:
+A default build at e1d418e, with relay v0.1.0-dev.3, passed on a Mac from Terminal in 14 s:
+`warden inspect` verified it, and nothing was left behind. So the lease from the NAT, the claim,
+the build link and the teardown work there. An earlier check at cb82224 had shown that everything
+compiles with cgo and that `make test` passes. Still to prove, at the new pins:
 
-- The build link's NIC as eth0: that frames pass between the two VMs.
-- The VM's end: a power-off, a framework error and a stop each reported once (the VM's
+- The VM's other ends: a power-off and a framework error each reported once (the VM's
   delegate), and `panic=-1` stopping the VM instead of booting it again.
-- The two limits as Virtualization.framework gives them, and the Local Network error.
+- The two limits as Virtualization.framework refuses past them, and the Local Network error's 10 s.
 - `lsof`'s view of the pair: one Virtualization.framework process holding each end.
-- All of AGENTS.md's native cases, 1 to 12, build-link and the throughput among them.
+- AGENTS.md's native cases, 1 to 12 but 3 (Jeff's card), build-link and the throughput among them.
 
 ## Merge order
 
