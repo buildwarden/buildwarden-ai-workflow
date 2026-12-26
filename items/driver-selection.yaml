@@ -93,3 +93,7 @@ marks:
     by: cloud/20261226T224327Z
     when: 2026-12-26T23:28:47Z
     note: 'full pass at 0e1c86d: f1 (--guest refused beside a build flag before the command), f2 (a named driver speaking another contract version)'
+leases:
+  - step: build
+    by: cloud/20261226T224327Z
+    until: 2026-12-27T01:29:06Z
