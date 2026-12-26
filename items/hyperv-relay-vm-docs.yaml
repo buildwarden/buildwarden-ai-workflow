@@ -1,0 +1,12 @@
+item: hyperv-relay-vm-docs
+title: buildwarden's pages say that the hyperv driver runs the Rust relay
+kind: fix
+priority: 4
+after:
+  - hyperv-relay-vm
+brief:
+  problem: hyperv-relay-vm moves the hyperv driver to the Rust relay's released Hyper-V disk. buildwarden's guide and reference still describe the Go relay for it. The pages were written and reviewed with that item (buildwarden PR 211) and follow it once the driver has merged.
+work:
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/hyperv-relay-vm-docs
