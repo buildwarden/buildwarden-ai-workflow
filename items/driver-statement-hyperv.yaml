@@ -11,8 +11,18 @@ work:
   - repository: buildwarden/buildwarden-driver-hyperv
     trunk: program/componentization
     branch: feat/driver-statement-hyperv
+    pr: 10
 hosts:
   - windows-hyperv
+triggers:
+  - kind: security
+    why: the branch changes go.mod, go.sum, internal/hyperv/command.go, internal/hyperv/driver_test.go, internal/hyperv/store_cases_test.go, internal/hyperv/testdata/describe.json
+    by: wf
+    raised_at: 2026-12-26T23:29:22Z
+  - kind: surface
+    why: the branch changes docs/driver.md, internal/hyperv/command.go
+    by: wf
+    raised_at: 2026-12-26T23:29:22Z
 questions:
   - id: q1
     text: 'The Hyper-V driver needs a buildwarden kit that has driver-statement (program trunk head 00d479da), and no tag has it: the newest, v0.7.0-dev.8, is from before it. This repository''s make lint (.github/scripts/module-check.sh, also in CI) refuses a pin at a commit, though the program''s design (Decision 4) lets driver repositories pin the kit by commit, as the qemu and container drivers do. The change is written and passes every other check; only the pin and the push wait. Will you push the tag v0.7.0-dev.9 on buildwarden at 00d479da2c8b062b4d325cba5442a2f8ebc4ffc9?'
@@ -25,12 +35,11 @@ questions:
     answer: 'Yes, push the tag (card, 2026-12-26): v0.7.0-dev.9 is pushed at 00d479da'
     answered_at: 2026-12-26T23:20:43Z
     applied: 617d3d9dcf7cddaa2c2fe86bb5e0f4922b03824f
-leases:
+marks:
   - step: build
-    by: cloud/20261226T221045Z
-    until: 2026-12-27T00:11:48Z
-    released: 2026-12-26T22:20:38Z
-    why: waiting on q1
-  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: 617d3d9dcf7cddaa2c2fe86bb5e0f4922b03824f
     by: cloud/20261226T224327Z
-    until: 2026-12-27T01:20:55Z
+    when: 2026-12-26T23:29:22Z
+    note: 'describe states host, guest and the network service; kit v0.7.0-dev.9; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
