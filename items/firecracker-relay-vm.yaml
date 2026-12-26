@@ -185,10 +185,14 @@ marks:
     by: cloud/20261226T191312Z
     when: 2026-12-26T19:17:09Z
     note: 'f7: wording at bfbcc0c; docs and AGENTS.md only; the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+  - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-firecracker: bfbcc0c9a76918f15a733f2165b8b011348bdb65
+    by: cloud/20261226T191312Z
+    when: 2026-12-26T19:17:45Z
+    note: delta pass, no findings open
 leases:
   - step: validate/linux-kvm
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T181426Z
     until: 2026-12-27T14:14:36Z
-  - step: review
-    by: cloud/20261226T191312Z
-    until: 2026-12-26T21:17:17Z
