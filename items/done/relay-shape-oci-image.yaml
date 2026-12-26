@@ -263,12 +263,17 @@ marks:
     by: cloud/20261226T003316Z
     when: 2026-12-26T01:25:51Z
     note: 'delta pass, no findings: the pin''s move to the tags'
+  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: 683e9ca2897f6301c3f8cb77c8033ed83bb41832
+      buildwarden/buildwarden-specs: 055761ea1701c90db3013e77ce9de9ceb7764042
+    by: machine:windows-desktop/windows-desktop.20261226T013002Z
+    when: 2026-12-26T01:30:39Z
+    note: merged as buildwarden/buildwarden-relay 5ea81f8311df2b084c1469a82cf88d07c581b72f, buildwarden/buildwarden-specs 2ec2f2867ff1422172f3f546f6f18c212fb2a595
 leases:
   - step: publish
     by: cloud/20261226T003316Z
     until: 2026-12-26T03:26:02Z
     released: 2026-12-26T01:26:26Z
     why: run ended
-  - step: merge
-    by: machine:windows-desktop/windows-desktop.20261226T013002Z
-    until: 2026-12-26T03:30:30Z
