@@ -5,7 +5,16 @@ priority: 4
 after:
   - driver-registry-suite
 brief:
-  problem: x
+  problem: BuildWarden's registry has no entries and is not published anywhere, so warden has nothing to install from.
+  use_cases:
+    - warden reads BuildWarden's registry at one https address.
+    - Jeff adds a driver's release to the registry with one command and a pull request.
+  out_of_scope:
+    - warden's reading of the registry.
+    - A driver's release adding itself to the registry.
+  approach: 'The registry is a GitHub Pages site, https://buildwarden.github.io/buildwarden-registry/, rebuilt when an entry merges: from program/componentization until the program lands, and from main after that. One command copies the entries from a driver''s release, runs the checks and opens a pull request, which Jeff merges. Entries are never changed afterwards, only withdrawn. The compiled files pass the driver-registry suite.'
+  alternatives:
+    - 'Have each driver''s release add itself: every driver repository would need a credential that can write to the registry.'
 work:
   - repository: buildwarden/buildwarden-registry
     trunk: program/componentization

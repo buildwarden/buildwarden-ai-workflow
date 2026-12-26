@@ -11,7 +11,19 @@ after:
   - hyperv-release
   - vz-release
 brief:
-  problem: x
+  problem: Someone still has to name a registry and install a driver before the first build, and warden still counts the frozen driver copies built into it as installed, so it would never download the released ones.
+  use_cases:
+    - Someone with only warden runs a build. It names the driver it picked and where it comes from, downloads it, and builds.
+    - The next build uses the installed driver and contacts no registry.
+    - 'A company sets `install = "never"` and installs a fixed set ahead of time.'
+  out_of_scope:
+    - Removing the frozen copies, which comes right after this.
+    - Installing what a driver needs, such as qemu.
+    - Automatic upgrades; an installed driver stays until someone upgrades it.
+  approach: '`install = "auto"` becomes the default: warden picks a driver as before, and downloads it, saying so first, if it is not installed; `never` turns that off. BuildWarden''s registry is the default. The frozen copies stop counting as installed: naming qemu gets the released driver, and only `--driver container` still runs its copy until K3b. No config file sets the registries or the folder drivers are kept in; they come from the environment or the built-in defaults, and warden.toml keeps [drivers] prefer and install. BuildWarden''s registry refuses an entry without a digest; an entry of another registry without one is installed unchecked (REG-27).'
+  alternatives:
+    - 'Let warden.toml name a registry: `warden build` in a cloned repository could then download and run a program that repository chose.'
+    - 'Ask before each download: builds in CI cannot answer, and the design says a fresh machine works without a setup step.'
 work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
