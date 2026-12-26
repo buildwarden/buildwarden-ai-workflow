@@ -25,14 +25,17 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/kit-lookups-outside-warden-tree
+    pr: 216
   - repository: buildwarden/buildwarden-driver-qemu
     trunk: program/componentization
     branch: feat/kit-lookups-outside-warden-tree
+    pr: 6
     after:
       - buildwarden/buildwarden
 hosts:
   - macos-qemu
   - linux-kvm
+  - macos-any
 triggers:
   - kind: surface
     why: the qemu driver becomes one file; make build makes everything and needs curl, cpio and at first the network; refusal messages change; inspect --verify-disks shows a direct-boot build's kernel and initrd as missing
@@ -55,7 +58,11 @@ marks:
     by: jeff
     when: 2026-12-26T22:44:25Z
     note: 'Jeff on a card, 2026-12-26: Approve'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: bd4a0daf625b040624a0d63e48804977e816df9f
+      buildwarden/buildwarden-driver-qemu: 4d74824f1bc6eae46d11657743893b92219dcb60
     by: cloud/20261226T224327Z
-    until: 2026-12-27T00:44:42Z
+    when: 2026-12-26T23:23:32Z
+    note: 'built to the approved design; gates run with mtools off PATH, as in CI; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
