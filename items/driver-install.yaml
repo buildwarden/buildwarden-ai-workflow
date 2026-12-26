@@ -6,7 +6,19 @@ after:
   - driver-registry-suite
   - driver-selection
 brief:
-  problem: x
+  problem: Someone gets a driver today by building it or copying a file into place. No program reads a registry.
+  use_cases:
+    - Someone names a registry in warden.toml, runs `warden driver install qemu`, and the next build uses it.
+    - A team copies a registry to a shared folder and installs from there with no internet access.
+    - Someone sees which installed drivers have a newer version, and upgrades them when they choose to.
+  out_of_scope:
+    - Installing during a build, and BuildWarden's own registry as the default; both come with its publication.
+    - Signatures or keys.
+    - What a driver needs on the machine, such as qemu or a Windows service; the error gives the driver's instructions page.
+  approach: 'As the approved registry design says ("The registry", "Install"): install, uninstall, refresh, outdated and upgrade join `warden driver`. Drivers go into a per-user folder that lookup reads after PATH and before warden''s own folder; [drivers] dir moves it. [drivers] registries or WARDEN_REGISTRIES names the registries in order, each a directory or an https address; with none, install stops and says how to name one. After a download warden runs the driver''s describe and refuses a driver that does not match its entry. A digest in an entry must match the file. A registry entry with no digest is installed unchecked, with no warning (REG-27; Jeff, 2026-12-14). install prints the registry and the address it downloads from, and the guide says plainly that a project''s warden.toml can name the registry, so installing inside someone else''s project trusts that project''s choice.'
+  alternatives:
+    - 'Directories only, with web addresses later: the specification requires a client to accept both, so warden would fail the suite.'
+    - 'Warn when an entry has no digest: the specification forbids it unless the user turned it on.'
 work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization

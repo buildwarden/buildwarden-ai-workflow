@@ -3,7 +3,18 @@ title: The driver-registry specification has a suite, for a registry and for a c
 kind: scoped
 priority: 4
 brief:
-  problem: x
+  problem: The registry specification is written, but nothing checks that a registry, or a program that reads one, follows it.
+  use_cases:
+    - Someone who runs a registry checks its files before publishing them.
+    - warden's reading of a registry is checked against the specification.
+  out_of_scope:
+    - The install command, which is driver-install.
+    - The stricter rules BuildWarden's own registry has for a submission.
+    - Signatures or keys.
+  approach: 'The suite checks a registry (a directory of files, or an https address) and a client, warden being the first. The specification changes in one place: a pre-release client may pick a pre-release driver when no version is named; a released client still does not (REG-32).'
+  alternatives:
+    - 'Rely on the checker in buildwarden/buildwarden-registry: it checks stricter rules than the specification, and it cannot check a client.'
+    - 'One item for the suite and the command: the command needs a tagged version of the suite.'
 work:
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
