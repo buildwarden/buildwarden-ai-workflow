@@ -16,6 +16,7 @@ docs/service.md on `main` as the instructions (the page is there once the progra
 - 2026-12-26 (card): one item per machine's drivers; this one is Hyper-V's.
 - 2026-12-26 (card, q1): Jeff pushed the kit tag v0.7.0-dev.9 at 00d479da; the driver pins it, and the
   check that refuses a pin at a commit stays as it is.
+- 2026-12-26 (card, design review): approved the statement at 617d3d9, its security and surface changes.
 
 ## Decided without Jeff
 
