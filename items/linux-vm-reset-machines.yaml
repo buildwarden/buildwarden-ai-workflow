@@ -69,3 +69,6 @@ leases:
     until: 2026-12-26T19:01:07Z
     released: 2026-12-26T17:14:42Z
     why: waiting on q1
+  - step: build
+    by: cloud/20261226T173215Z
+    until: 2026-12-26T19:32:23Z
