@@ -31,3 +31,7 @@ marks:
     by: cloud/20261227T012901Z
     when: 2026-12-27T01:57:40Z
     note: 'embeds kernel, initramfs and warden-io, 13.0 to 64.8 MB; real kernel built in CI only; the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261227T012901Z
+    until: 2026-12-27T03:58:36Z
