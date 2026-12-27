@@ -359,6 +359,13 @@ marks:
     by: host:linux-any/linux-amd64-tester1.attended-20261226T223641Z
     when: 2026-12-27T20:40:17Z
     note: 'warden-client conformance 25/25; directory registry of the fake at 1.0.0 and 1.1.0: install, list, build, outdated, upgrade, uninstall, and upgrade/uninstall refused during a build that then succeeds; qemu 1.0.0-dev.1 installed, which/list/build with its digest in driver.json, gone from which after uninstall; sudo list shows the user''s driver, sudo install refused leaving nothing'
+  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: efb6b87f29870a1939a1b7e1feb954f2a1ce962b
+    by: cloud/20261227T210205Z
+    when: 2026-12-27T21:23:37Z
+    note: explicit-build-input merged in; gates run with mtools off PATH
 leases:
   - step: publish
     by: cloud/20261227T210205Z
@@ -367,6 +374,3 @@ leases:
     at:
       buildwarden/buildwarden: debce705ecdafbd7b14a85e2f0b7effb1abfeeb4
     why: 'its trunk moved: build is owed first'
-  - step: build
-    by: cloud/20261227T210205Z
-    until: 2026-12-27T23:16:44Z
