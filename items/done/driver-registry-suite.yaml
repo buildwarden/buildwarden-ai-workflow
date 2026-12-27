@@ -170,7 +170,10 @@ marks:
     by: cloud/20261227T012901Z
     when: 2026-12-27T02:02:25Z
     note: 'delta at d45bf74: f6 fixed; note f7 stays open'
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-specs: d45bf74be2f49b8753248cf64251d89752ca8c81
     by: machine:windows-desktop/windows-desktop.20261227T021002Z
-    until: 2026-12-27T04:10:30Z
+    when: 2026-12-27T02:10:38Z
+    note: merged as buildwarden/buildwarden-specs 5436476a2ceea8e8b4183edc10fbbfe4f5cf453c
