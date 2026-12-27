@@ -188,7 +188,11 @@ marks:
     by: host:macos-qemu/macbook.attended-20261227T173311Z
     when: 2026-12-27T17:47:59Z
     note: every case at driver-qemu 0a558de, 10 included with the file of dry run 52144217091; build-link 1038 pass, 0 fail on its first run; case 5 on a second run, the pin's VM files missing at first; evidence/driver-release/macos-qemu-0a558de311b6.md
-leases:
   - step: validate/linux-kvm
+    result: fail
+    at:
+      buildwarden/buildwarden: cc59c6f33d551dc806005efb173471d66499f0fe
+      buildwarden/buildwarden-driver-qemu: 0a558de311b625a38779f1b38f133696c3ee2840
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
-    until: 2026-12-28T13:26:02Z
+    when: 2026-12-27T18:01:47Z
+    note: 'make test in driver-qemu exits 2: internal/qemu TestHostProcesses and TestReapLiveProcesses fail under load (2 of 2 make test runs; pass alone). origin/program/componentization (68bf1fe) fails the same way (1 of 2 make test, 5 of 60 under load). sleeper (procs_live_test.go:20) reads /proc/<pid>/exe right after Start and gets the test binary, not the copy. Every case 1-4, 6-10 passed; case 5 and Windows guests not run.'
