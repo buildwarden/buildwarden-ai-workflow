@@ -96,6 +96,15 @@ findings:
     found_at:
       buildwarden/buildwarden: cc59c6f33d551dc806005efb173471d66499f0fe
       buildwarden/buildwarden-driver-qemu: dd19ffde6640647d4bbb560ff4f8e7d474724201
+  - id: f4
+    class: note
+    rule: 'design: Security'
+    where: buildwarden/buildwarden-driver-qemu:docs/releasing.md:8
+    text: 'Not caused by the diff, and the texts are true, but the q1 card did not say it: the rule ''release tags reserved'' lets one GitHub app by (app id 1236702) as well as an organization admin, in the driver''s and the relay''s repositories. GitHub answered this cloud session''s own read of the rule with current_user_can_bypass ''always'', so the loop''s cloud sessions'' credentials can create vX.Y.Z tags too, not only pre-release ones; only LOOP.md''s ''Never'' stops them. Jeff can take the app off the rule''s bypass list in each repository if he wants vX.Y.Z to be an admin''s alone.'
+    by: cloud/20261227T121106Z
+    found_at:
+      buildwarden/buildwarden: cc59c6f33d551dc806005efb173471d66499f0fe
+      buildwarden/buildwarden-driver-qemu: dd19ffde6640647d4bbb560ff4f8e7d474724201
 marks:
   - step: design
     result: pass
