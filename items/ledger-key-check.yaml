@@ -1,0 +1,10 @@
+item: ledger-key-check
+title: warden checks that the ledger it receives is signed by the key the relay reported when claimed, and the documentation says the provider signs the ledger
+kind: scoped
+priority: 31
+brief:
+  problem: The relay reports its ledger key in the claim's reply, but warden never compares it with the key in the ledger it receives, so someone who altered the ledger on the way could sign it again with a key of their own. The documentation also does not say plainly that the ledger's own signature shows only that its records happened in that order, and that a provider attests to a ledger by signing the whole of it.
+work:
+  - repository: buildwarden/buildwarden
+    trunk: main
+    branch: feat/ledger-key-check
