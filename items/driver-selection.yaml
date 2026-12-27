@@ -155,3 +155,6 @@ leases:
     at:
       buildwarden/buildwarden: af57807daf3b818740e148fbdedfdce057462a66
     why: the fix is a choice in Decision 9's table (state the linked qemu copy only where -machine virt runs, i.e. arm64 hosts) or in the case; nothing to test only here, and the cloud can build it
+  - step: build
+    by: cloud/20261227T025612Z
+    until: 2026-12-27T04:56:30Z
