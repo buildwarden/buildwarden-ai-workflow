@@ -6,6 +6,18 @@ after:
   - explicit-build-input
 brief:
   problem: A VM build in Ubuntu needs warden image prepare first, then --image with the file it printed. That path differs per machine, so one warden.toml cannot name the image for every machine.
+  use_cases:
+    - A warden.toml says image = "ubuntu:24.04", and every machine uses its own prepared copy or prepares one first.
+    - Someone names no image, and the build uses the driver's default, such as Windows Server 2025 on hyperv or the macOS image already prepared on vz.
+    - A driver cannot prepare the image by itself, and the build stops with the command or file the person must supply.
+  out_of_scope:
+    - Preparing an image from a web address named in a config file.
+    - The input's levels and rules, which are explicit-build-input's.
+    - The old copies' code, which stays frozen.
+  approach: 'A VM build takes an image by name. It uses the copy already prepared for that name, or prepares it first and says so. It prepares nothing when: it is turned off (--no-auto-prepare, or the matching setting); the image is a file path; the name is already prepared (moving to newer media is a separate setting, off by default); no image is named and the driver has no default; the name is too vague or needs a file only the person has, such as a Windows install ISO for qemu; or it needs rights the person lacks, as vz does (sudo). Each stop says what to do. Only names of the driver''s own list are fetched automatically.'
+  alternatives:
+    - 'Names without automatic preparation: every machine would still need a command run first.'
+    - 'Fetch any web address a config file names: a cloned project could make warden fetch any image.'
 work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
