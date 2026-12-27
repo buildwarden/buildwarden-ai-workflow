@@ -62,3 +62,7 @@ marks:
     by: cloud/20261227T174716Z
     when: 2026-12-27T18:45:29Z
     note: built, CI green; the warden-client conformance target passes 25 of 25; gates run with mtools off PATH
+leases:
+  - step: review
+    by: cloud/20261227T174716Z
+    until: 2026-12-27T20:48:00Z
