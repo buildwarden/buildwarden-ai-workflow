@@ -45,6 +45,14 @@ findings:
     by: cloud/20261226T234953Z
     found_at:
       buildwarden/buildwarden-specs: d52942bc1e3150d5a9cefd4da7037871d915caac
+  - id: f2
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden-specs:driver-registry/cases/client_side.go:357
+    text: 'Two checks of the client cases have no faulty client that needs them, against decisions 9 and 10 and the Tests section ("each faulty client fails the case for its fault"). Trigger, seen by mutation on a copy: (a) with outcome.names checking nothing, the tests lose silent-yanked alone, so nothing protects that a refusal names the base (REG-1), the location and both digests (REG-26), the member (REG-28) or the file''s place (REG-38); (b) with outcome.unread checking nothing, every test of driver-registry/cases still passes, so nothing protects that a later registry''s file is not read (REG-35, REG-36, REG-41). The design lists the faulty client "reads a later registry''s file of an owned name"; modelclient.ReadsLater is said to read every registry''s file, but only moves on when no entry qualifies, and fails by what it keeps. Suggested: a fault that refuses without naming what it refuses, held to refuses-other-bases, digest-differs, statement-differs and refuses-a-bad-file; and one that reads the later file and still uses the first registry, held to first-registry-owns.'
+    by: cloud/20261226T234953Z
+    found_at:
+      buildwarden/buildwarden-specs: d52942bc1e3150d5a9cefd4da7037871d915caac
 marks:
   - step: design
     result: pass
