@@ -12,8 +12,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | container-micro-drivers | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | container-release | 4 | queued | build (cloud, waits for container-micro-drivers) |
 | driver-auto-install | 4 | queued | design (cloud, waits for driver-install) |
-| driver-install | 4 | working | validate/linux-any (host:linux-any); validate/windows-any (host:windows-any) |
-| explicit-build-input-firecracker | 4 | working | design-review (jeff); validate/linux-kvm (host:linux-kvm); review (cloud) |
+| driver-install | 4 | pr-ready | merge (machine:windows-desktop) |
+| explicit-build-input-firecracker | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | firecracker-release | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | hyperv-release | 4 | needs-jeff | build (cloud, waits for q1) |
