@@ -49,8 +49,8 @@ docs/design/driver-registry.md, "The registry" and "Install".
 - `install <name>` leaves an installed driver alone; `upgrade`, or a version given by number, replaces it.
 - One version of a driver is installed at a time, and no record is kept beside it. `warden driver list`
   shows versions by asking the drivers, where it ran none before.
-- A driver is not replaced or removed while a build runs with it, or while `warden clean` still needs
-  it. This is the same on every system.
+- A driver is not replaced or removed while a build of the same user runs with it, or while `warden
+  clean` still needs it. This is the same on every system.
 - A relative directory is refused for both variables: a cloned repository could otherwise supply a
   driver. The specification says only "the path of a directory".
 - `install` reads the registry every time; `outdated` and `upgrade` use the copy, and say its date.
@@ -67,8 +67,9 @@ docs/design/driver-registry.md, "The registry" and "Install".
 - Build: `clean --cache` spares the drivers' folder where it lies inside the cache (Windows).
 - Build: the refusal of the two config keys holds where the config file is read for its values. `image list`,
   `image verify` and `warden <driver> ...` do not check them.
-- Build: the driver files keep a `.lock` file beside them, which stays. A build that root ran by itself is not seen
-  by a user's install as one that uses the driver.
+- Build: the driver files keep a `.lock` file beside them, which stays.
+- Build: an interrupted `warden driver` command exits 130, as an interrupted build does, where the design has
+  0 or 1 alone.
 - Build: golang.org/x/mod is a new dependency, for the order of versions.
 - Build: the `conformance` workflow gains the job `client`, on Linux and Windows. That suite runs against
   `warden` alone. On macOS the host `macos-any` runs it, with `make conformance TARGETS=warden-client`.

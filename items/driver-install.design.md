@@ -33,7 +33,10 @@ Two kinds of driver share a name today, and this text keeps them apart:
 6. **Nothing replaces or removes a driver that a build still needs.** `install`, `upgrade` and
    `uninstall` stop when the record of a build names that file: the build may be running, or `warden
    clean` may need the driver to clean up after it. On Windows a running program's file cannot be
-   replaced in any case.
+   replaced in any case. Only the builds of the user who runs the command are seen. In a folder that
+   several users share, those of the others are not checked, in both directions: root's command does
+   not see a user's build, nor a user's command root's or another user's. The guide and the help of the
+   three commands say so; none prints it or refuses for it (Jeff, 2026-12-27, q1 and q2).
 7. **Under `sudo`, the folder is the one of the user who ran `sudo`.** `sudo warden setup --driver
    firecracker` and `sudo warden image prepare --driver vz` must run the driver that user's builds run.
    With root's own folder they would use the old copies without a word. This item's five commands refuse
@@ -79,7 +82,8 @@ has no step 2, and a command that installs stops and asks for `WARDEN_DRIVER_DIR
 home, and `XDG_DATA_HOME` counts only when `HOME` is still theirs, as the firecracker driver does for
 its locks. `install`, `uninstall`, `upgrade`, `outdated` and `refresh` then stop: they would leave
 root's files in the user's folder and cache. With `WARDEN_DRIVER_DIR` given to `sudo`, all of them run,
-which is how to keep one folder for a whole machine. Root logged in as itself uses root's folder.
+which is how to keep one folder for a whole machine; the builds of its other users are then not
+checked (Decision 6). Root logged in as itself uses root's folder.
 
 ### Installing
 
@@ -91,7 +95,7 @@ install <name>[@<version>]..., each in turn; the first that fails stops, those b
                  a registry that fails, or has the name and no entry that qualifies, is the end
              the entry of that version, or the newest that qualifies (REG-32)
     stop if the entry's spec_version shares nothing with warden's
-    stop if a build still needs the installed file (Decision 6)
+    stop if a build of this user still needs the installed file (Decision 6)
     say the registry, and the address the driver comes from
     fetch it into a scratch directory inside the folder, as warden-driver-<name>
     compare its digest, when the entry has one
@@ -224,9 +228,9 @@ A line under the table names the folder. `--json` gains `version`, empty when it
 | A registry fails, or its file is not valid | the file's place and what is wrong | try again later, or tell the registry's operator |
 | The digest differs | the entry, the address and both digests | tell the registry's operator; nothing was installed |
 | `describe` differs from the entry | the member, and both values | the same |
-| A running build uses the driver | `build k3v9x2ab is running with qemu 1.0.0` | wait for it, or stop it |
+| A running build of the same user uses the driver | `build k3v9x2ab is running with qemu 1.0.0` | wait for it, or stop it |
 | Windows holds the file for another program | `<file> is in use` | end the program that runs it |
-| An ended build left its record | `build k3v9x2ab, which ended early or was kept, still needs qemu 1.0.0` | `warden clean --driver qemu` |
+| An ended build of the same user left its record | `build k3v9x2ab, which ended early or was kept, still needs qemu 1.0.0` | `warden clean --driver qemu` |
 | Under `sudo` | `drivers are installed for one user, and this is sudo` | run it without `sudo`: `sudo warden` finds your drivers; for a folder of the whole machine give `sudo` `WARDEN_DRIVER_DIR=<directory>` |
 | `upgrade` or `uninstall` of a name not in the folder | `qemu is not installed in <folder>`, and, when there is one, the file or old copy builds use, which `warden driver` does not manage | `warden driver install qemu`, for `upgrade` |
 
