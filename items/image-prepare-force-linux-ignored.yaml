@@ -1,0 +1,3 @@
+item: image-prepare-force-linux-ignored
+title: 'warden image prepare --force does nothing for a Linux cloud image: the qemu driver declares the flag as re-acquiring a valid cached copy, and returns the cached one in silence'
+priority: 134
