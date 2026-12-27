@@ -27,3 +27,7 @@ hosts:
   - macos-any
   - linux-any
   - windows-any
+leases:
+  - step: design
+    by: cloud/20261227T080046Z
+    until: 2026-12-27T10:01:19Z
