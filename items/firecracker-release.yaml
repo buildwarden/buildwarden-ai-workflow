@@ -13,3 +13,7 @@ work:
     branch: feat/firecracker-release
 hosts:
   - linux-kvm
+leases:
+  - step: build
+    by: cloud/20261227T195559Z
+    until: 2026-12-27T21:56:44Z
