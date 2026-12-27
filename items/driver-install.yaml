@@ -229,7 +229,10 @@ marks:
     by: cloud/20261227T174716Z
     when: 2026-12-27T19:19:40Z
     note: 'delta pass from c8336242 at 154b979a: f2 and f3 fixed; f1 only in part. f9: three other mistyped registry addresses still print the password. 3 notes (f10-f12)'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 0ce3434b3891e29068cdc2db524eacebbb8c0702
     by: cloud/20261227T174716Z
-    until: 2026-12-27T21:19:53Z
+    when: 2026-12-27T19:28:50Z
+    note: f9, f11, f12 fixed by one rule for an @ in a registry's address; gates run with mtools off PATH
