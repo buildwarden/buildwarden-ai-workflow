@@ -19,10 +19,12 @@ triggers:
     why: the branch changes .github/workflows/ci.yml, Makefile, cmd/warden-driver-firecracker/main.go, cmd/warden-driver-firecracker/main_test.go, go.mod, go.sum, internal/firecracker/buildlink_test.go, internal/firecracker/command_test.go, internal/firecracker/deliver_linux.go, internal/firecracker/doctor.go, internal/firecracker/driver_linux.go, internal/firecracker/environment.go, internal/firecracker/guestfiles/.gitignore, internal/firecracker/guestfiles/embedded.go, internal/firecracker/guestfiles/embedded_test.go, internal/firecracker/guestfiles/guestfiles.go, internal/firecracker/guestfiles/stub.go, internal/firecracker/guestfiles/stub_test.go, internal/firecracker/guestfiles_linux_test.go, internal/firecracker/guestfiles_test.go, internal/firecracker/preflight.go, internal/firecracker/preflight_test.go, internal/firecracker/relay_test.go, tools/build-link/main.go, tools/firecracker-vm/build-kernel.sh
     by: wf
     raised_at: 2026-12-27T01:57:40Z
+    reviewed_at: 2026-12-27T06:50:54Z
   - kind: surface
     why: the branch changes cmd/warden-driver-firecracker/main.go, cmd/warden-driver-firecracker/main_test.go, docs/driver.md, docs/installation.md
     by: wf
     raised_at: 2026-12-27T01:57:40Z
+    reviewed_at: 2026-12-27T06:50:54Z
 findings:
   - id: f1
     class: note
@@ -78,3 +80,8 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
     when: 2026-12-27T02:51:15Z
     note: 'AGENTS cases 1-11 pass: one file (alone, no source tree, no go) doctor ok, direct and Ubuntu builds with the embedded files'' digests, also with junk and a buildwarden go.mod; plain go build refused; conformance 37 ok; build-link 21 pass; timing 7.30 s at the merge base, 7.87 s at the head; the STOP-driver end has nothing left for clean to kill, the same at the merge base; slots restored to 16; evidence/firecracker-one-file/linux-kvm-1a2d0cfa8fc4.md'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-27T06:50:54Z
+    note: approved on the card, 2026-12-27
