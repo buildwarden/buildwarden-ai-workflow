@@ -85,6 +85,14 @@ findings:
     by: cloud/20261227T174716Z
     found_at:
       buildwarden/buildwarden: c83362426aeab8a206a1182c4086d3dd6c2e4d27
+  - id: f6
+    class: note
+    rule: 'design: What a user sees (exit codes)'
+    where: buildwarden/buildwarden:cmd/warden/driverinstall.go:133
+    text: The design says the five commands exit 0 or 1; an interrupted one exits 130. That is the exit code cli.md already gives for an interrupted build, and it is documented and tested, but the note has no line for it.
+    by: cloud/20261227T174716Z
+    found_at:
+      buildwarden/buildwarden: c83362426aeab8a206a1182c4086d3dd6c2e4d27
 marks:
   - step: design
     result: pass
