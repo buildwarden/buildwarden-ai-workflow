@@ -1,3 +1,18 @@
 item: vm-image-by-prepared-name
 title: warden build --image could take the name of a prepared VM image, such as ubuntu:24.04, so a project's warden.toml need not name a file that differs per machine
-priority: 125
+kind: scoped
+priority: 4
+after:
+  - explicit-build-input
+brief:
+  problem: A VM build in Ubuntu needs warden image prepare first, then --image with the file it printed. That path differs per machine, so one warden.toml cannot name the image for every machine.
+work:
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/vm-image-by-prepared-name
+  - repository: buildwarden/buildwarden-driver-qemu
+    trunk: program/componentization
+    branch: feat/vm-image-by-prepared-name
+hosts:
+  - macos-qemu
+  - linux-kvm
