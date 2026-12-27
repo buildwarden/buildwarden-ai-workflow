@@ -48,6 +48,14 @@ findings:
     by: cloud/20261227T064939Z
     found_at:
       buildwarden/buildwarden-registry: adc7d69ab896feebe3228e44d87a3e0bbbb19266
+  - id: f3
+    class: note
+    rule: surface
+    where: buildwarden/buildwarden-registry:README.md:93
+    text: 'The README gives the command as ''go run ./cmd/registry add'' and says it exits 2 when it is called wrongly. go run turns every failure into exit code 1 (seen: the built program exits 2, the same call by go run exits 1 and prints ''exit status 2''). The code is right; the sentence holds only for the built program.'
+    by: cloud/20261227T064939Z
+    found_at:
+      buildwarden/buildwarden-registry: adc7d69ab896feebe3228e44d87a3e0bbbb19266
 marks:
   - step: design
     result: pass
