@@ -55,22 +55,10 @@ marks:
     by: jeff
     when: 2026-12-27T06:50:49Z
     note: approved on the card, 2026-12-27
-leases:
   - step: validate/macos-vz
-    by: host:macos-vz/macbook.attended-20261227T020402Z
-    until: 2026-12-27T22:04:20Z
-    released: 2026-12-27T02:08:32Z
+    result: pass
     at:
       buildwarden/buildwarden-driver-vz: 5c9772cc8d92693d9d85c271d7fad043792c8d53
-    why: cases 1 to 6 of the note pass at 5c9772c, evidence/vz-one-file/macos-vz-5c9772cc8d92.md; case 7, image prepare under sudo, is Jeff's to run
-  - step: validate/macos-vz
-    by: host:macos-vz/macbook.20261227T124005Z
-    until: 2026-12-28T13:11:08Z
-    released: 2026-12-27T17:11:32Z
-    at:
-      buildwarden/buildwarden-driver-vz: 5c9772cc8d92693d9d85c271d7fad043792c8d53
-    why: case 7 (lone driver image prepare under sudo) needs Jeff at the Mac; the command is in evidence/vz-one-file/macos-vz-5c9772cc8d92.md; cases 1 to 6 passed at 5c9772c in the attended round; this unattended session could not fetch or run git (permission refused), so nothing was re-run
-    stalled: true
-  - step: validate/macos-vz
     by: host:macos-vz/macbook.attended-20261227T171614Z
-    until: 2026-12-28T13:16:21Z
+    when: 2026-12-27T17:33:07Z
+    note: 'every case of AGENTS.md''s macos-vz list at 5c9772c, case 3 with Jeff''s sudo command: the refreshed image''s warden-io is the embedded one; evidence/vz-one-file/macos-vz-5c9772cc8d92.md'
