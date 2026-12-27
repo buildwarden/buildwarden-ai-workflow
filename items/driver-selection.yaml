@@ -92,6 +92,14 @@ findings:
     closed_at:
       buildwarden/buildwarden: af57807daf3b818740e148fbdedfdce057462a66
     closed_by: cloud/20261226T224327Z
+  - id: f4
+    class: fix
+    rule: UX-04
+    where: buildwarden/buildwarden:cmd/warden/driverfit.go:119
+    text: 'A named qemu on x86-64 Windows or an Intel Mac is refused with a fix that cannot work. Trigger: `warden build --driver qemu .` (or [runtime] driver = "qemu", or `driver which --driver qemu`) on windows/amd64 or darwin/amd64 with only the linked copy. Shown (fit run for both platforms at 952ff1d): "runs on darwin/arm64, linux/arm64, windows/arm64, not windows/amd64", "To fix: install the driver''s file for windows/amd64, or name another driver with --driver". That driver refuses a Windows host (buildwarden-driver-qemu, hostRefusal) and does not support Intel Macs, as linkedNeeds'' own comment says, so the first half sends the user after a file that does not help. This delta causes it: at af57807 the copy was stated for every host and never reached this text. UX-04 (MUST) asks for the change that resolves the error. The guide says the same in two lines the delta adds: getting-started/installation.md:26 ("On an x86-64 host it also requires the driver''s own binary") and guide/configuration.md:960 ("on x86-64 it needs the driver''s own warden-driver-qemu"), true of x86-64 Linux alone. Suggested fix: for a linked copy with no file known for this host, leave "install the driver''s file" out and say to name another driver (or drop --driver); say "x86-64 Linux" in the two pages; add the named case on windows/amd64 and darwin/amd64 to TestNothingFitsSaysWhatToInstall or TestFitReasons, which has the named fix on linux/amd64 alone.'
+    by: cloud/20261227T064939Z
+    found_at:
+      buildwarden/buildwarden: 952ff1dbec0b8cbbee2f5e879e71372dfdc001e2
 marks:
   - step: design
     result: pass
