@@ -36,6 +36,9 @@ docs/design/driver-registry.md, "The registry".
   text, so it is several lines long.
 - Built: the head check is a script inside the workflow, since that job runs no code of the
   repository. A test takes it from there and runs it.
+- Built: `queue: max` on the publish runs, so that no waiting run is cancelled. By default an old run
+  that is run again could cancel the newest commit's and then deploy nothing (f1). GitHub keeps up to
+  100 waiting runs this way.
 - Built: the site's artifact has the run attempt in its name and is kept for 30 days. GitHub's
   deploy step refuses a run that has two of one name, which running all of a run again would make.
 - Built: `.gitattributes` keeps git from converting an entry's line endings on a Windows clone.
