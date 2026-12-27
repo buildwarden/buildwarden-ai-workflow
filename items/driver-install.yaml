@@ -92,6 +92,10 @@ findings:
     by: cloud/20261227T174716Z
     found_at:
       buildwarden/buildwarden: c83362426aeab8a206a1182c4086d3dd6c2e4d27
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden: b8a7cc4ded348c62f63b761adc2d9ef2688356d9
+    closed_by: cloud/20261227T185616Z
   - id: f4
     class: note
     rule: 'design: Errors (the two config keys)'
