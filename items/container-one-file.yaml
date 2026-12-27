@@ -47,3 +47,7 @@ marks:
     by: cloud/20261227T012901Z
     when: 2026-12-27T02:02:30Z
     note: full pass; note f1 (doctor does not check the holder image can be made; the same on the trunk)
+leases:
+  - step: validate/macos-any
+    by: host:macos-any/macbook.attended-20261227T020402Z
+    until: 2026-12-27T22:04:10Z
