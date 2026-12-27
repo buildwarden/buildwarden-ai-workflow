@@ -164,3 +164,7 @@ marks:
     by: cloud/20261227T171935Z
     when: 2026-12-27T17:21:20Z
     note: 'utmps and skalibs from Alpine''s own copy, as Jeff decided; gates run with mtools off PATH; the dry run at 0a558de is the check of the two files; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261227T171935Z
+    until: 2026-12-27T19:23:18Z
