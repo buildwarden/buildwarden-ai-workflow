@@ -1,0 +1,3 @@
+item: warden-test-driver-folders-left
+title: 'cmd/warden''s tests leave their warden-test-driver-* folders in the temporary directory: over 100 on the Mac, 2026-12-27 (testdriver_test.go makes it with os.MkdirTemp)'
+priority: 132
