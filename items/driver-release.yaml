@@ -148,6 +148,14 @@ marks:
     by: cloud/20261227T121106Z
     when: 2026-12-27T12:42:28Z
     note: 'delta from buildwarden b090e1aa / buildwarden-driver-qemu 506c4415: f1 and f2 are fixed, q1 is carried; notes f3, f4; the release dry run is red only because skarnet.org did not answer'
+  - step: validate/macos-any
+    result: pass
+    at:
+      buildwarden/buildwarden: cc59c6f33d551dc806005efb173471d66499f0fe
+      buildwarden/buildwarden-driver-qemu: dd19ffde6640647d4bbb560ff4f8e7d474724201
+    by: host:macos-any/macbook.attended-20261227T164617Z
+    when: 2026-12-27T16:47:52Z
+    note: buildwarden's five macOS commands at cc59c6f (39 packages ok) and driver-qemu's make build and make test at dd19ffd (6 ok) exit 0, uncached; evidence/driver-release/macos-any-cc59c6f33d55.md
 leases:
   - step: build
     by: cloud/20261227T145716Z
@@ -157,6 +165,3 @@ leases:
       buildwarden/buildwarden: cc59c6f33d551dc806005efb173471d66499f0fe
       buildwarden/buildwarden-driver-qemu: dd19ffde6640647d4bbb560ff4f8e7d474724201
     why: CI red only from skarnet.org unreachable (utmps source fetch in release dry run assemble job); no code change; re-run job once host answers
-  - step: validate/macos-any
-    by: host:macos-any/macbook.attended-20261227T164617Z
-    until: 2026-12-28T12:46:23Z
