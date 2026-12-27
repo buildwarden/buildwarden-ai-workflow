@@ -65,3 +65,7 @@ marks:
     by: cloud/20261227T064939Z
     when: 2026-12-27T07:23:56Z
     note: 'kit b090e1a, qemu 506c441; dry run green (run 52073531526); gates run with mtools off PATH, as in CI; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261227T064939Z
+    until: 2026-12-27T09:25:39Z
