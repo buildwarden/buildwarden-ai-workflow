@@ -140,10 +140,14 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
     when: 2026-12-26T23:58:56Z
     note: 'case ''without firecracker a build uses qemu'': selection is right, but the linked qemu copy it selects cannot boot on x86-64 (always -machine virt: ''unsupported machine type''), so every default build on a Linux host without firecracker fails; origin/program/componentization 00d479d fails the same with --driver qemu; with the qemu driver''s own binary on PATH the build passes; Decision 9 states the linked qemu for every host; all other cases pass; evidence/driver-selection/linux-kvm-af57807daf3b.md'
-leases:
   - step: validate/windows-hyperv
+    result: pass
+    at:
+      buildwarden/buildwarden: af57807daf3b818740e148fbdedfdce057462a66
     by: host:windows-hyperv/windows-desktop.attended-20261226T234109Z
-    until: 2026-12-27T19:42:52Z
+    when: 2026-12-27T00:06:12Z
+    note: 'all three cases at af57807, nothing configured, no elevation: build --guest windows and build with no --guest use hyperv (linked) and pass; driver which --guest linux passes hyperv over for its guests; evidence/driver-selection/windows-hyperv-af57807daf3b.md'
+leases:
   - step: build
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
     until: 2026-12-27T19:59:24Z
