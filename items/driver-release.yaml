@@ -172,3 +172,7 @@ marks:
     by: cloud/20261227T171935Z
     when: 2026-12-27T17:24:48Z
     note: 'delta from buildwarden-driver-qemu dd19ffd (buildwarden unchanged at cc59c6f): utmps and skalibs come from Alpine''s distfiles with the sums unchanged, as Jeff decided; release dry run 52144217091 is green at 0a558de and both files matched; no new finding; f3 and f4 remain notes'
+leases:
+  - step: validate/linux-kvm
+    by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
+    until: 2026-12-28T13:26:02Z
