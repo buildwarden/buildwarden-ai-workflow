@@ -57,6 +57,18 @@ docs/design/driver-registry.md, "The registry" and "Install".
   The suite needs it there, and it saves a variable of our own.
 - Nothing is retried, and there is no progress bar.
 - A driver without what it needs, such as QEMU, is installed, and the last line names what is missing.
+- Build: `uninstall` without a version prints the removed file and no version, where the design's example has
+  one: it runs no driver it is about to remove.
+- Build: SSL_CERT_FILE and SSL_CERT_DIR are read by `warden` itself on Linux too, and replace the machine's
+  certificates there as elsewhere, so that one rule holds on every system.
+- Build: `clean --cache` spares the drivers' folder where it lies inside the cache (Windows).
+- Build: the refusal of the two config keys holds where the config file is read for its values. `image list`,
+  `image verify` and `warden <driver> ...` do not check them.
+- Build: the driver files keep a `.lock` file beside them, which stays. A build that root ran by itself is not seen
+  by a user's install as one that uses the driver.
+- Build: golang.org/x/mod is a new dependency, for the order of versions.
+- Build: the `conformance` workflow gains the job `client`, on Linux and Windows. That suite runs against
+  `warden` alone. On macOS the host `macos-any` runs it, with `make conformance TARGETS=warden-client`.
 
 ## Overlaps
 
@@ -65,5 +77,7 @@ docs/design/driver-registry.md, "The registry" and "Install".
   `cmd/warden/config.go`. Neither needs the other's decisions. Whichever merges second merges the trunk in.
 - driver-release's `cmd/driver-release` in this repository has the form of an entry, of a version and of
   a digest. Use its definitions rather than a second set, or move them where both can.
+  Built: they are in `driver/registry` (File, Entry, ValidVersion, Digest, the schema's copy). The second of the
+  two to merge makes `cmd/driver-release` use them, and drops its own schema copy and patterns.
 - driver-auto-install builds on this: the default registry, `[drivers] install`, builds that read the
   copy, the entry in `driver.json`, and what `--driver <name>@<version>` does.
