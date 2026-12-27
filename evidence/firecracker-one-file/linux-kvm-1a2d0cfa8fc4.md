@@ -2,7 +2,7 @@
 
 - **Machine:** `linux-amd64-tester1` (host `buildwarden-linux-kvm-tester1`), Ubuntu 24.04 on
   x86-64, Linux 6.8.0-155-generic, KVM, Firecracker v1.18.0, 2 vCPUs, 8 GB.
-- **Session:** `linux-amd64-tester1.attended-20261226T223641Z`, 2026-12-27 02:04 to 03:05 UTC.
+- **Session:** `linux-amd64-tester1.attended-20261226T223641Z`, 2026-12-27 02:04 to 02:51 UTC.
 - **Head:** buildwarden/buildwarden-driver-firecracker `feat/firecracker-one-file` at
   `1a2d0cfa8fc4915eae169d845a73af45ddac591b` (PR 6), the head the build and review marks
   name, unchanged at the end. Its kit pin is buildwarden `529d25b22543`.
