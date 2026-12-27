@@ -1,0 +1,3 @@
+item: native-git-refused-by-path-form
+title: A native session's git on the clones is refused unless written git -C .dev/checkouts/... from the root, and rev-parse and status in any form; it stalled vz-one-file on 2026-12-27. Say the relative form in the native skill and allow the two read-only commands
+priority: 130
