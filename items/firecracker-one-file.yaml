@@ -85,3 +85,7 @@ marks:
     by: jeff
     when: 2026-12-27T06:50:54Z
     note: approved on the card, 2026-12-27
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261227T065502Z
+    until: 2026-12-27T08:55:28Z
