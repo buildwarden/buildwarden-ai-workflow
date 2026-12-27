@@ -62,7 +62,10 @@ marks:
     by: host:macos-vz/macbook.attended-20261227T171614Z
     when: 2026-12-27T17:33:07Z
     note: 'every case of AGENTS.md''s macos-vz list at 5c9772c, case 3 with Jeff''s sudo command: the refreshed image''s warden-io is the embedded one; evidence/vz-one-file/macos-vz-5c9772cc8d92.md'
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-vz: 5c9772cc8d92693d9d85c271d7fad043792c8d53
     by: machine:windows-desktop/windows-desktop.20261227T174002Z
-    until: 2026-12-27T19:40:25Z
+    when: 2026-12-27T17:40:33Z
+    note: merged as buildwarden/buildwarden-driver-vz 8fe1920d25455533a97754bccc023dcf8e69e436
