@@ -32,3 +32,10 @@ work:
     branch: feat/relay-post-quantum-certificates
     after:
       - buildwarden/buildwarden-specs
+questions:
+  - id: q1
+    text: 'Jeff, 2026-12-27: designed now, built after the componentization program lands'
+    blocks: all
+    resumes: program-end
+    by: jeff
+    asked_at: 2026-12-27T18:50:54Z
