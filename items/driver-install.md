@@ -30,6 +30,8 @@ docs/design/driver-registry.md, "The registry" and "Install".
 - 2026-12-27 (card, q1 and q2, one question): "Only document it": the guide and the commands' help say that
   in a folder shared by several users the builds of other users are not checked. Nothing is printed when a
   command runs, and none refuses.
+- 2026-12-27 (card, q3, on f13): "Accept them, don't print them": a registry's https address with an `@` in
+  its path is accepted, and no message shows it: it is "registry 2", by its place in the list.
 
 ## For the designer
 
