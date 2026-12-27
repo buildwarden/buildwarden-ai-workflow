@@ -23,6 +23,15 @@ triggers:
     why: the branch changes cmd/warden-driver-container/static_test.go, docs/guide.md, docs/how-it-works.md
     by: wf
     raised_at: 2026-12-27T01:56:39Z
+findings:
+  - id: f1
+    class: note
+    rule: brief
+    where: buildwarden/buildwarden-driver-container:internal/container/command.go:251
+    text: 'Trunk behaviour the diff does not cause: doctor does not check that a development driver can make its holder image. dist/''s driver copied out of its source tree passes doctor (with a runtime up, warden prints ok), and its first build is then refused with ''holder image: building ./cmd/warden-pause from source: ... is not inside a buildwarden-driver-container source tree''. On the trunk the same copy passed doctor and was refused at warden-io. The guide and the build''s message both say that such a driver needs its source tree.'
+    by: cloud/20261227T012901Z
+    found_at:
+      buildwarden/buildwarden-driver-container: 834c2639f01addd2d1d7ce5d7551e215e02a9af8
 marks:
   - step: build
     result: pass
