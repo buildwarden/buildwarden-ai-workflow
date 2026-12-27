@@ -1,7 +1,9 @@
 item: relay-parallel-hashing
 title: The relay hashes a payload with its four ledger hashes in parallel when it has CPUs to spare
-kind: scoped
-priority: 32
+kind: fix
+priority: 9
+after:
+  - relay-post-quantum-certificates
 brief:
   problem: The relay feeds every byte to blake2b, sha256, sha1 and md5 one after another on the task that moves the body, so one connection cannot pass about 195 MiB/s on a 2.1 GHz core with SHA instructions, however many CPUs are idle.
   use_cases:
