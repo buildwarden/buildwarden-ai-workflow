@@ -146,6 +146,14 @@ findings:
     by: cloud/20261227T174716Z
     found_at:
       buildwarden/buildwarden: c83362426aeab8a206a1182c4086d3dd6c2e4d27
+  - id: f9
+    class: fix
+    rule: 'design: Reading a registry (no message shows a password)'
+    where: buildwarden/buildwarden:driver/registry/registry.go:59
+    text: 'f1 is not wholly fixed: its four forms no longer show the password, but others do. Each was run with this head''s warden, "driver install fake". (1) The scheme forgotten but its slashes kept, //ana:hunter2@reg.example.com/drivers: on Linux and macOS filepath.IsAbs takes it as a directory, and the error is: no registry has a driver "fake" (read: /ana:hunter2@reg.example.com/drivers). (2) A "/" in the password or token, https://hunt/er2@reg.example.com/x or https://ana:12/hunter2@reg.example.com/x: it parses with the host "hunt" (or "ana"), and the error prints https://hunt/er2@reg.example.com/x/drivers/fake.json. (3) The @ written as %40, https://ana:hunter2%40reg.example.com/x: refused, and shown whole, as the test is for a literal @. In a CI job each goes to its log, against the design, ParseList''s doc and configuration.md ("used and never shown"). Suggested fix: in ParseList refuse, by its place, a value that begins with "//" and has an @, and an https address with an @ after its host (in its path), saying that a "/" in a password is written %2F; count %40 as an @ where a value is shown (quoted too, for a location); add the three forms to TestParseListRefuses.'
+    by: cloud/20261227T174716Z
+    found_at:
+      buildwarden/buildwarden: 154b979ae4ba491667e63d26a9003d800866340e
 marks:
   - step: design
     result: pass
