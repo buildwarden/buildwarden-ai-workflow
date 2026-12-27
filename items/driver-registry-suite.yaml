@@ -97,6 +97,14 @@ findings:
     closed_at:
       buildwarden/buildwarden-specs: 626f46a96e9e1f87be009573176261c8b06ed5e5
     closed_by: cloud/20261226T234953Z
+  - id: f6
+    class: fix
+    rule: REG-39
+    where: buildwarden/buildwarden-specs:driver-registry/cases/registry_cases.go:44
+    text: 'The new decode passes every number of the file through a float64, so the suite now fails registries that conform, and that passed at d52942b (9 of 9). Triggers, both run with the built command on a registry that is good otherwise: (a) a driver file with a member the document does not name whose value is 1e400, valid JSON that REG-39 lets a registry carry; (b) an entry with "spec_version":[1,9223372036854775807], a positive integer (REG-15), which the float64 rounds up past an int. In each, driver-files passes, as the schema does, and driver-names, one-entry-for-a-version-and-host, versions-are-semantic, locations and limits fail with "since it is not a driver file (see the case driver-files)". Suggested: decode with UseNumber and rewrite only a number whose fraction is zero and that is written with one, leaving every other number as it stands; and a test that has a large number in an unknown member.'
+    by: cloud/20261226T234953Z
+    found_at:
+      buildwarden/buildwarden-specs: 626f46a96e9e1f87be009573176261c8b06ed5e5
 marks:
   - step: design
     result: pass
