@@ -255,3 +255,7 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261227T075202Z
     when: 2026-12-27T07:57:47Z
     note: 'whole round at aac3578, nothing configured, no elevation: both builds use hyperv and pass; driver which --guest linux exits 1, hyperv passed over for its guests, qemu for its hosts, fix ends with --guest container:linux; evidence/driver-selection/windows-hyperv-aac35786c28a.md'
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261227T080002Z
+    until: 2026-12-27T10:00:28Z
