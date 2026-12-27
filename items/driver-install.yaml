@@ -359,3 +359,7 @@ marks:
     by: host:linux-any/linux-amd64-tester1.attended-20261226T223641Z
     when: 2026-12-27T20:40:17Z
     note: 'warden-client conformance 25/25; directory registry of the fake at 1.0.0 and 1.1.0: install, list, build, outdated, upgrade, uninstall, and upgrade/uninstall refused during a build that then succeeds; qemu 1.0.0-dev.1 installed, which/list/build with its digest in driver.json, gone from which after uninstall; sudo list shows the user''s driver, sudo install refused leaving nothing'
+leases:
+  - step: publish
+    by: cloud/20261227T210205Z
+    until: 2026-12-27T23:02:38Z
