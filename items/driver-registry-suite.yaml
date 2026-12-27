@@ -53,6 +53,14 @@ findings:
     by: cloud/20261226T234953Z
     found_at:
       buildwarden/buildwarden-specs: d52942bc1e3150d5a9cefd4da7037871d915caac
+  - id: f3
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-specs:conformance/registry/registry.go:197
+    text: 'In a directory a read has no bound of its own: Source.read ignores its context there, so ReadLimit holds over https alone, where the design has "bounded time per file" and conformance/CHANGELOG.md says each file is read "within registry.ReadLimit". With a FIFO at drivers/a.json the case ends only by the runner''s limit, after 2m10s, with a message that does not name the file, and as Read holds the lock, each later case that reads waits as long. The case limit still bounds it and it is reported as a failure. Opening regular files only, or saying that the bound is for https, would settle it.'
+    by: cloud/20261226T234953Z
+    found_at:
+      buildwarden/buildwarden-specs: d52942bc1e3150d5a9cefd4da7037871d915caac
 marks:
   - step: design
     result: pass
