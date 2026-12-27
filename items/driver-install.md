@@ -70,6 +70,10 @@ docs/design/driver-registry.md, "The registry" and "Install".
 - Build: the driver files keep a `.lock` file beside them, which stays.
 - Build: an interrupted `warden driver` command exits 130, as an interrupted build does, where the design has
   0 or 1 alone.
+- Build: a registry with an `@` anywhere but after an address's user is refused, unless it is the path of a
+  directory that is there, since a mistyped password can end at it. So an address with an `@` in its path is
+  refused, and a folder with one that is not mounted is an error and not passed over.
+- Build: the error of a refused location in a registry's file names the entry, and not the location.
 - Build: golang.org/x/mod is a new dependency, for the order of versions.
 - Build: the `conformance` workflow gains the job `client`, on Linux and Windows. That suite runs against
   `warden` alone. On macOS the host `macos-any` runs it, with `make conformance TARGETS=warden-client`.

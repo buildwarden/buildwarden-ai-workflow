@@ -124,7 +124,9 @@ install <name>[@<version>]..., each in turn; the first that fails stops, those b
 - A registry's file has 30 seconds in all and 4 MiB. A driver's file has a minute without a byte, and
   an hour in all. Nothing is retried: the command can be run again.
 - A base with a query or a fragment is refused. A user and password in a base are used. No message
-  shows a password, or the address a redirect led to.
+  shows a password, or the address a redirect led to. One rule keeps this for a base that is mistyped: an
+  `@`, or `%40`, is accepted only after an address's user, or in the path of a directory that is there.
+  A refused base is shown only when the whole list has no `@`; else the error gives its place in the list.
 - **The copy.** Each driver file that was read and is valid is kept in `warden`'s cache directory,
   for each registry apart, with when it was read; so is a registry's not having a name. A relative
   location still resolves against the registry, not the copy. `outdated` and `upgrade` read the
@@ -218,7 +220,7 @@ A line under the table names the folder. `--json` gains `version`, empty when it
 | When | Error | Fix |
 |---|---|---|
 | No registry is named | `no driver registry is configured` | set `WARDEN_REGISTRIES` to a registry's https address or directory, such as `WARDEN_REGISTRIES=/srv/warden-registry`; separate several by commas |
-| A registry that is neither form, or a part that is empty or given twice | `WARDEN_REGISTRIES: "http://..." is not an https address or an absolute directory` | the two forms |
+| A registry that is neither form, or a part that is empty or given twice | `WARDEN_REGISTRIES: "http://..." is not an https address or an absolute directory`; with an `@` in the list, `registry 2 (not shown, as the list has an @ in it)` in place of the value, and which characters to escape | the two forms |
 | A relative `WARDEN_DRIVER_DIR`, on any command that looks up a driver | `WARDEN_DRIVER_DIR: "drivers" is not an absolute path` | make it absolute |
 | `[drivers] registries` in a config file | `[drivers] registries in <file>: a config file does not say where drivers come from` | set `WARDEN_REGISTRIES` in the environment, and remove the key |
 | `[drivers] dir` in a config file | `[drivers] dir in <file>: a config file does not say where drivers are kept` | set `WARDEN_DRIVER_DIR` in the environment, and remove the key |
