@@ -4,6 +4,20 @@ kind: scoped
 priority: 6
 brief:
   problem: The relay's HTTPS interception uses classical certificates only, on both sides. Toward the build it has one RSA authority, and relay-claim, relay-guest-api and executor-initialize each assume exactly one, which 1.0 would fix in place. Toward upstream sites it cannot check an ML-DSA certificate, because its TLS library (rustls-graviola 0.4.6) has no ML-DSA.
+  use_cases:
+    - A build whose tools support ML-DSA (OpenSSL 3.5 and what uses it) connects through the relay with a post-quantum certificate, and one whose tools do not (OpenSSL 3.0, Java 21) connects with a classical one, with nothing configured.
+    - An operator whose build tools break on the second authority turns the post-quantum one off.
+    - A build fetches from a private site whose certificate chain is signed with ML-DSA, through an upstream root the operator configured.
+  out_of_scope:
+    - Signing the ledger with anything but Ed25519. Its signature shows the order of its records; a provider attests by signing the whole ledger.
+    - Merkle Tree Certificates, which public sites are heading for. The format is a draft with no rustls support, and an optional claim member can add it after 1.0.
+    - Requiring the post-quantum key exchange upstream, since major registries do not all offer it yet.
+    - Choosing a FIPS-validated build of the library. The item notes what one would need and does not adopt it.
+  approach: The relay makes two authorities for each build, one classical and one ML-DSA-65, and answers each connection with the kind the client's signature schemes accept. An operator can turn the post-quantum one off. Its TLS moves from graviola to aws-lc-rs, a named exception to the pure-Rust rule, which also lets it check ML-DSA chains upstream. The specifications change first. relay-claim, relay-guest-api and executor-initialize allow two authorities, everything that installs one installs both, and the build side's hybrid key exchange (X25519MLKEM768) is stated and tested. The new library's throughput is measured against graviola's.
+  alternatives:
+    - 'One authority for each build, classical or post-quantum as the operator picks. Turned down: smaller specification changes, but a post-quantum build then breaks on OpenSSL 3.0 and Java 21.'
+    - 'Keep graviola and add the ml-dsa crate. Turned down for aws-lc-rs: it stays pure Rust, but the crate says it has had no independent audit, and it would decide which upstream sites to trust.'
+    - 'Wait for graviola to gain ML-DSA. Turned down: 0.4.6 has none and no plan is published.'
 work:
   - repository: buildwarden/buildwarden-specs
     trunk: main
@@ -11,6 +25,10 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: main
     branch: feat/relay-post-quantum-certificates
+    after:
+      - buildwarden/buildwarden-specs
   - repository: buildwarden/buildwarden
     trunk: main
     branch: feat/relay-post-quantum-certificates
+    after:
+      - buildwarden/buildwarden-specs
