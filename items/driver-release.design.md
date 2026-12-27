@@ -160,7 +160,7 @@ today:
 | The kernel and the initramfs's eight modules, Alpine's `linux-virt` 6.12.120-r0 | GPL-2.0-only | kernel.org's `linux-6.12` and `patch-6.12.120`; Alpine's `main/linux-lts` |
 | BusyBox, Alpine's `busybox-static` 1.37.0-r15 | GPL-2.0-only | busybox.net's file; Alpine's `main/busybox` |
 | musl 1.2.5-r12, linked into that BusyBox | MIT | musl's file; Alpine's `main/musl` |
-| utmps 0.1.2.3-r2 and skalibs 2.14.3.0-r0, linked into it too | ISC | skarnet.org's files; Alpine's recipes |
+| utmps 0.1.2.3-r2 and skalibs 2.14.3.0-r0, linked into it too | ISC | Alpine's copies of skarnet.org's files, at distfiles.alpinelinux.org; Alpine's recipes |
 | Go's runtime and library, in the driver and the three `warden-io` | BSD-3-Clause | its text is enough |
 | The driver's Go modules | MIT, BSD-3-Clause, Apache-2.0 | their texts are enough |
 
@@ -172,7 +172,8 @@ of Alpine's `aports` it was built from, and each upstream file's URL with the SH
 gives. `build-initramfs.sh` compares the two downloaded packages' own metadata (version, recipe,
 commit, licence) with it and stops when they differ: whoever moves a package must move its source. The
 packages do not record the three libraries' versions, so the file says to take the ones the branch had
-when BusyBox was built.
+when BusyBox was built. utmps and skalibs are downloaded from Alpine's distfiles, not from skarnet.org,
+which the release's dry run could not reach (Jeff, 2026-12-27); the sums are the same, and there is no fallback.
 
 `tools/build-vm/fetch-sources.sh <dir>` downloads all of it, the recipes' directories included, and
 checks each file. The release runs it, so none is published with a link that is already dead. Jeff
