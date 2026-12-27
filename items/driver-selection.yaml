@@ -124,6 +124,14 @@ findings:
     by: cloud/20261227T064939Z
     found_at:
       buildwarden/buildwarden: aac35786c28a403e32e8453fa9cb210574e9b1c2
+  - id: f7
+    class: note
+    rule: UX-04
+    where: buildwarden/buildwarden:cmd/warden/driverfit.go
+    text: On x86-64 Windows, driver which --guest linux begins its fix with 'install what one of them lacks', but nothing in the list can be installed there to run a Linux VM; only the --guest container:linux hint helps. Seen by the windows-hyperv round.
+    by: cloud/20261227T075812Z
+    found_at:
+      buildwarden/buildwarden: aac35786c28a403e32e8453fa9cb210574e9b1c2
 marks:
   - step: design
     result: pass
