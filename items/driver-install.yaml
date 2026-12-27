@@ -241,6 +241,14 @@ findings:
     closed_at:
       buildwarden/buildwarden: d4e328577e0bcdee781302e408c9942c1a107a5e
     closed_by: cloud/20261227T193656Z
+  - id: f17
+    class: note
+    rule: 'design: Reading a registry (a file under it as "files/qemu of registry 2")'
+    where: buildwarden/buildwarden:driver/registry/registry.go:187
+    text: 'For a registry named by its place, "shown" compares the host name and not the port. Run: the registry https://localhost:9901/r@1 lists the location https://localhost:9903/r@1/files/none; install says it downloads "from files/none of registry 1", and the error names the same, though the file is on another server of that host. It takes an address with an @, and a location on the same host, the same path and another port. Nothing secret is shown. Comparing the port too (443 when there is none) and naming such a location "on the host of registry 1", with its port, would close it.'
+    by: cloud/20261227T193656Z
+    found_at:
+      buildwarden/buildwarden: d4e328577e0bcdee781302e408c9942c1a107a5e
 marks:
   - step: design
     result: pass
