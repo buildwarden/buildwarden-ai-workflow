@@ -3,16 +3,30 @@ title: 'A failed build is never reported as success: each RUN runs in its own sh
 kind: scoped
 priority: 4
 after:
-  - program-land
+- program-land
 brief:
-  problem: PLACEHOLDER
+  problem: 'A build can fail and still pass in CI, in four ways. `RUN false && echo x` passes when another RUN follows it, and `RUN exit 0` skips every later step and passes. relay-guest-api does not say what a relay does with an exit code it cannot read: the Rust relay records a failure, another could record success. warden''s collector records a result with no exit code as success. And warden exits with the build''s code unchanged, of which Linux and macOS keep the low 8 bits, so 256 becomes 0.'
+  use_cases:
+  - A Containerfile that fails under `docker build` fails under warden at the same step.
+  - A Windows guest's build that exits 256 fails the CI job that ran it.
+  - Someone writing their own relay learns from the conformance suite that an unreadable code must be a failure.
+  out_of_scope:
+  - The SHELL instruction and other Containerfile features warden does not support.
+  - Strict reading of the claim (claim-strict-read).
+  approach: 'The translator runs each RUN as its own `/bin/sh -c`, exactly as Docker does; COPY, ENV, ARG and WORKDIR stay in the outer script. The specification, first, requires a relay to record an unreadable exit code, and a completion with no code (success today), as a failure, with conformance cases. The collector refuses a completion that has no exit code or is not a proper object. When a failing code would become 0 on the host, warden exits 1 and still prints the real code. For users: RUN lines that rely on bash stop working on Debian-like images, and a variable exported in one RUN no longer reaches the next, both as in Docker.'
+  alternatives:
+  - 'Add `set -e` inside each RUN. Turned down: it would catch more failures, but builds would behave differently from Docker.'
 work:
-  - repository: buildwarden/buildwarden-specs
-    trunk: main
-    branch: feat/failed-build-never-passes
-  - repository: buildwarden/buildwarden-relay
-    trunk: main
-    branch: feat/failed-build-never-passes
-  - repository: buildwarden/buildwarden
-    trunk: main
-    branch: feat/failed-build-never-passes
+- repository: buildwarden/buildwarden-specs
+  trunk: main
+  branch: feat/failed-build-never-passes
+- repository: buildwarden/buildwarden-relay
+  trunk: main
+  branch: feat/failed-build-never-passes
+  after:
+  - buildwarden/buildwarden-specs
+- repository: buildwarden/buildwarden
+  trunk: main
+  branch: feat/failed-build-never-passes
+  after:
+  - buildwarden/buildwarden-specs
