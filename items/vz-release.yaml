@@ -31,3 +31,7 @@ marks:
     by: cloud/20261227T195559Z
     when: 2026-12-27T20:32:28Z
     note: 'PR 7, release dry run 52167009630 green; the Mac''s half owed to macos-vz; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261227T195559Z
+    until: 2026-12-27T22:33:29Z
