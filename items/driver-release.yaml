@@ -200,3 +200,8 @@ leases:
   - step: build
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
     until: 2026-12-28T14:02:01Z
+    released: 2026-12-27T18:02:07Z
+    at:
+      buildwarden/buildwarden: cc59c6f33d551dc806005efb173471d66499f0fe
+      buildwarden/buildwarden-driver-qemu: 0a558de311b625a38779f1b38f133696c3ee2840
+    why: a test-helper race in driver-qemu internal/qemu (sleeper reads /proc/<pid>/exe before the child's exec shows); the trunk has it too, so the cloud should fix the helper, e.g. wait until exe is the copy; this host reproduces it under make test
