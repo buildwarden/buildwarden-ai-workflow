@@ -68,3 +68,7 @@ marks:
     by: jeff
     when: 2026-12-27T06:50:44Z
     note: approved on the card, 2026-12-27
+leases:
+  - step: build
+    by: host:container-any/macbook.attended-20261227T065110Z
+    until: 2026-12-28T02:51:17Z
