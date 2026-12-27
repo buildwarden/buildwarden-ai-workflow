@@ -70,4 +70,5 @@ container, vz beside it); the others are the drivers from their own repositories
 ## Merge order
 
 buildwarden first, then buildwarden-driver-container and buildwarden-driver-qemu in either order.
-Both drivers pin the kit to this item's buildwarden branch; they move to the merge commit after it.
+Both drivers pin the kit at 22f95f5b8d33, this item's tested head, which the merge brings into the trunk;
+the pin moves on with the next kit tag.
