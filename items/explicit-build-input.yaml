@@ -76,6 +76,16 @@ findings:
       buildwarden/buildwarden: 4399c9d6b0aadd43b93ffe5faf4e425ba0869531
       buildwarden/buildwarden-driver-container: 8253e4644766d563cd6d3c8097d141bcd47f099c
       buildwarden/buildwarden-driver-qemu: 6ab804c09cefddb50ebc7c81dafdb9289c3b4a22
+  - id: f2
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden:cmd/warden/drivercall.go:178
+    text: 'Decision 8 has no test that fails without it. TestDriverEnvironment calls driverEnviron() alone; nothing checks that a driver process is given that environment. Trigger: with cmd.Env = os.Environ() put back at all four places (describe, command, probeRun, startRun) go test ./cmd/warden still passes, while the old container copy beside warden would then take a user''s WARDEN_IMAGE=alpine:3.21 for its relay and ignore WARDEN_RELAY_IMAGE in silence. The design''s "Tests" asks for what a driver is sent: its environment with each variable set, unset and both. Fix: have the test driver binary (testdriver_test.go) or the stub of the e2e tests report WARDEN_IMAGE and WARDEN_RELAY_IMAGE as it received them, and assert them for the probe of run, run, and a one-shot command such as doctor.'
+    by: cloud/20261227T174716Z
+    found_at:
+      buildwarden/buildwarden: 4399c9d6b0aadd43b93ffe5faf4e425ba0869531
+      buildwarden/buildwarden-driver-container: 8253e4644766d563cd6d3c8097d141bcd47f099c
+      buildwarden/buildwarden-driver-qemu: 6ab804c09cefddb50ebc7c81dafdb9289c3b4a22
 marks:
   - step: design
     result: pass
