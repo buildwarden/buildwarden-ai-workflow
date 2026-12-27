@@ -25,14 +25,17 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/explicit-build-input
+    pr: 219
   - repository: buildwarden/buildwarden-driver-container
     trunk: program/componentization
     branch: feat/explicit-build-input
+    pr: 11
     after:
       - buildwarden/buildwarden
   - repository: buildwarden/buildwarden-driver-qemu
     trunk: program/componentization
     branch: feat/explicit-build-input
+    pr: 8
     after:
       - buildwarden/buildwarden
 hosts:
@@ -40,6 +43,7 @@ hosts:
   - macos-qemu
   - linux-kvm
   - container-any
+  - macos-any
 triggers:
   - kind: seam
     why: 'the driver contract changes: capabilities.containerfile leaves it, start.image and start.base_image are one per kind of guest, the relay variable is renamed; schema and suite follow'
@@ -72,7 +76,12 @@ marks:
     by: jeff
     when: 2026-12-27T17:32:09Z
     note: '2026-12-27, in the cloud loop thread: "That is exactly right", with image names and automatic preparation as a follow-up'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 4399c9d6b0aadd43b93ffe5faf4e425ba0869531
+      buildwarden/buildwarden-driver-container: 8253e4644766d563cd6d3c8097d141bcd47f099c
+      buildwarden/buildwarden-driver-qemu: 6ab804c09cefddb50ebc7c81dafdb9289c3b4a22
     by: cloud/20261227T174716Z
-    until: 2026-12-27T19:47:29Z
+    when: 2026-12-27T18:42:37Z
+    note: 'built in three repositories, CI green; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
