@@ -31,3 +31,7 @@ marks:
     by: cloud/20261227T012901Z
     when: 2026-12-27T01:56:39Z
     note: 'embeds warden-io; the driver alone passes the smoke builds in CI; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261227T012901Z
+    until: 2026-12-27T03:57:59Z
