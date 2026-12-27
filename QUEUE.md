@@ -12,9 +12,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | container-micro-drivers | 4 | queued | design (cloud, waits for explicit-build-input) |
 | container-release | 4 | queued | build (cloud, waits for driver-release) |
 | driver-auto-install | 4 | queued | design (cloud, waits for driver-install) |
-| driver-install | 4 | working | build (cloud) |
-| driver-release | 4 | working | build (cloud, leased to cloud/20261227T174716Z) |
-| explicit-build-input | 4 | working | build (cloud) |
+| driver-install | 4 | working | build (cloud, waits for q1) |
+| driver-release | 4 | working | validate/macos-qemu (host:macos-qemu); validate/linux-kvm (host:linux-kvm); validate/macos-any (host:macos-any); review (cloud, leased to cloud/20261227T174716Z) |
+| explicit-build-input | 4 | working | build (cloud, leased to cloud/20261227T174716Z) |
 | explicit-build-input-firecracker | 4 | queued | build (cloud, waits for explicit-build-input) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | firecracker-release | 4 | queued | build (cloud, waits for driver-release) |
@@ -115,6 +115,11 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | warden-test-driver-folders-left | 132 | idea |  |
 
 93 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- driver-install: q1 (blocks build): f2 (Decision 6, 'nothing replaces or removes a driver that a build still needs'): the check reads the build records of the user who runs install, upgrade or uninstall (driver.LockDir(), in that user's cache). In a folder shared between users (WARDEN_DRIVER_DIR, which the sudo error and cli.md suggest for a whole-machine install), sudo warden driver install fake@1.1.0 or uninstall fake succeeds while ana's build, run against that folder, still needs the file; the reverse (a root build not seen by ana's install) is already in the note. Records of other users cannot be read reliably (other homes, permissions). What depends on the answer: the wording in cli.md, the commands' help and the note, and whether the three commands gain a refusal or a warning. Which do you want?
+- driver-install: q2 (blocks review): f2: with one drivers' folder for a whole machine, sudo warden driver install, upgrade and uninstall see only root's own builds, so they can replace or remove a driver that another user's build is using. Warn, refuse, or document?
 
 ## As Jeff chooses, 4: saved for scoping
 
