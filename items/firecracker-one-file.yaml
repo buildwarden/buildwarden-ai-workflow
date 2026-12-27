@@ -32,6 +32,14 @@ findings:
     by: cloud/20261227T012901Z
     found_at:
       buildwarden/buildwarden-driver-firecracker: 1a2d0cfa8fc4915eae169d845a73af45ddac591b
+  - id: f2
+    class: note
+    rule: Pre-existing behaviour, not caused by the diff
+    where: buildwarden/buildwarden-driver-firecracker:tools/firecracker-vm/build-kernel.sh:54
+    text: The script extracts the kernel source straight into .cache/linux-<version> and later skips the extraction when that directory exists. An interrupted extraction therefore leaves a partial tree that every later run builds in, and fails, until someone deletes it. The trunk has this; it matters more now that every make build runs the script, and neither make clean nor the guide clears it. Extracting to a .part name and renaming, as the downloads do, would close it.
+    by: cloud/20261227T012901Z
+    found_at:
+      buildwarden/buildwarden-driver-firecracker: 1a2d0cfa8fc4915eae169d845a73af45ddac591b
 marks:
   - step: build
     result: pass
