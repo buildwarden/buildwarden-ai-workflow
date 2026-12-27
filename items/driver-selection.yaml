@@ -182,7 +182,10 @@ marks:
     by: cloud/20261227T064939Z
     when: 2026-12-27T07:21:52Z
     note: 'q1 applied: the qemu copy compiled into warden is stated for arm64 hosts only; gates run with mtools off PATH, as in CI'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden: 952ff1dbec0b8cbbee2f5e879e71372dfdc001e2
     by: cloud/20261227T064939Z
-    until: 2026-12-27T09:25:24Z
+    when: 2026-12-27T07:41:33Z
+    note: 'delta at 952ff1d: f4 (install advice wrong for windows/amd64 and darwin/amd64); note f5'
