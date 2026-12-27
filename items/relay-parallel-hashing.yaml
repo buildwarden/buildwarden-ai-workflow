@@ -4,6 +4,18 @@ kind: scoped
 priority: 32
 brief:
   problem: The relay feeds every byte to blake2b, sha256, sha1 and md5 one after another on the task that moves the body, so one connection cannot pass about 195 MiB/s on a 2.1 GHz core with SHA instructions, however many CPUs are idle.
+  use_cases:
+    - A build downloads one large file through a relay with two or more CPUs, and the transfer is no longer held to one core's hashing speed.
+    - A relay with one CPU, or with every CPU busy, is no slower than today.
+  out_of_scope:
+    - The hash list, which stays blake2b, sha256, sha1 and md5, and making it configurable.
+    - Faster hash implementations. aws-lc's were measured and are no faster together.
+    - The virtual network's limits, which relay-throughput-tuning holds.
+  approach: Once a body is large enough, md5 and blake2b each run on a thread of their own, beside sha256 and sha1, and only while the relay has CPUs to spare; any other body is hashed as today. The record's hash block is unchanged and the close still waits for it. In a spike one connection went from about 143 to 226 MiB/s over HTTPS on 2 to 4 CPUs, with no loss on one CPU.
+  alternatives:
+    - 'Parallel for every large body, with no limit. Turned down: in the spike it cost 6 to 9% on one CPU and up to about 20% with eight connections at once.'
+    - 'Only md5 apart. Turned down: about 188 MiB/s, against 226 with blake2b apart too.'
+    - 'Drop md5 from the default hashes. Turned down by Jeff: registries such as Maven publish it, and artifacts are matched by it.'
 work:
   - repository: buildwarden/buildwarden-relay
     trunk: main
