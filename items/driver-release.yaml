@@ -180,10 +180,15 @@ marks:
     by: host:macos-any/macbook.attended-20261227T173311Z
     when: 2026-12-27T17:36:25Z
     note: buildwarden's five macOS commands at cc59c6f (39 packages ok) and driver-qemu's make build and make test at 0a558de (6 ok) exit 0, uncached; evidence/driver-release/macos-any-cc59c6f33d55-0a558de311b6.md
+  - step: validate/macos-qemu
+    result: pass
+    at:
+      buildwarden/buildwarden: cc59c6f33d551dc806005efb173471d66499f0fe
+      buildwarden/buildwarden-driver-qemu: 0a558de311b625a38779f1b38f133696c3ee2840
+    by: host:macos-qemu/macbook.attended-20261227T173311Z
+    when: 2026-12-27T17:47:59Z
+    note: every case at driver-qemu 0a558de, 10 included with the file of dry run 52144217091; build-link 1038 pass, 0 fail on its first run; case 5 on a second run, the pin's VM files missing at first; evidence/driver-release/macos-qemu-0a558de311b6.md
 leases:
   - step: validate/linux-kvm
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
     until: 2026-12-28T13:26:02Z
-  - step: validate/macos-qemu
-    by: host:macos-qemu/macbook.attended-20261227T173311Z
-    until: 2026-12-28T13:33:23Z
