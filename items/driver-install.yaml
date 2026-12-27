@@ -338,3 +338,7 @@ marks:
     by: cloud/20261227T195559Z
     when: 2026-12-27T20:32:21Z
     note: 'delta pass from d4e32857 at debce705: cmd/driver-release on driver/registry''s definitions gives the same output, errors and files as the trunk''s in 772 runs; the registry client gives the same results on 234 entries; no new findings'
+leases:
+  - step: validate/windows-any
+    by: host:windows-any/windows-desktop.attended-20261227T203338Z
+    until: 2026-12-28T16:33:57Z
