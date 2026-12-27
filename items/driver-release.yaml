@@ -156,15 +156,11 @@ marks:
     by: host:macos-any/macbook.attended-20261227T164617Z
     when: 2026-12-27T16:47:52Z
     note: buildwarden's five macOS commands at cc59c6f (39 packages ok) and driver-qemu's make build and make test at dd19ffd (6 ok) exit 0, uncached; evidence/driver-release/macos-any-cc59c6f33d55.md
-leases:
   - step: build
-    by: cloud/20261227T145716Z
-    until: 2026-12-27T16:57:32Z
-    released: 2026-12-27T15:01:26Z
+    result: pass
     at:
       buildwarden/buildwarden: cc59c6f33d551dc806005efb173471d66499f0fe
-      buildwarden/buildwarden-driver-qemu: dd19ffde6640647d4bbb560ff4f8e7d474724201
-    why: CI red only from skarnet.org unreachable (utmps source fetch in release dry run assemble job); no code change; re-run job once host answers
-  - step: build
+      buildwarden/buildwarden-driver-qemu: 0a558de311b625a38779f1b38f133696c3ee2840
     by: cloud/20261227T171935Z
-    until: 2026-12-27T19:19:44Z
+    when: 2026-12-27T17:21:20Z
+    note: 'utmps and skalibs from Alpine''s own copy, as Jeff decided; gates run with mtools off PATH; the dry run at 0a558de is the check of the two files; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
