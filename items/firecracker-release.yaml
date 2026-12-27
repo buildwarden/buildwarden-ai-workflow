@@ -11,9 +11,23 @@ work:
   - repository: buildwarden/buildwarden-driver-firecracker
     trunk: program/componentization
     branch: feat/firecracker-release
+    pr: 7
 hosts:
   - linux-kvm
-leases:
+triggers:
+  - kind: security
+    why: the branch changes .github/workflows/release.yml, Makefile, cmd/warden-driver-firecracker/describe_test.go, go.mod, go.sum, internal/firecracker/command.go, internal/firecracker/driver_linux.go, tools/firecracker-vm/build-initramfs.sh, tools/firecracker-vm/build-kernel.sh, tools/firecracker-vm/fetch-sources.sh, tools/firecracker-vm/kernel_config_test.go, tools/firecracker-vm/source-offer.txt, tools/firecracker-vm/sources, tools/firecracker-vm/sources_test.go
+    by: wf
+    raised_at: 2026-12-27T20:17:52Z
+  - kind: surface
+    why: the branch changes cmd/warden-driver-firecracker/describe_test.go, docs/driver.md, docs/installation.md, docs/releasing.md
+    by: wf
+    raised_at: 2026-12-27T20:17:52Z
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-firecracker: 0e509ef971a1defca9ec8603fca0c2f674f39701
     by: cloud/20261227T195559Z
-    until: 2026-12-27T21:56:44Z
+    when: 2026-12-27T20:17:52Z
+    note: 'PR 7, release dry run 52163829797 green; the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
