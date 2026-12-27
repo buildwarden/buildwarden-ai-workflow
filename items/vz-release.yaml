@@ -32,6 +32,14 @@ findings:
     by: cloud/20261227T195559Z
     found_at:
       buildwarden/buildwarden-driver-vz: c8d43718def31668b33dd4378bb047603295ff8f
+  - id: f2
+    class: fix
+    rule: Security
+    where: buildwarden/buildwarden-driver-vz:tools/release/release.sh:61
+    text: 'The script says that nothing of the caller''s Go environment decides what is built, and unsets five variables only; what else the caller exports still changes the published file or skips a check, and no later check sees it. TRIGGER 1: GOEXPERIMENT, GOARM64, CGO_CPPFLAGS, CC or SDKROOT exported in the shell. The review ran the same unset/export lines and a -trimpath build of a clean clone on Linux, with and without GOEXPERIMENT, CGO_CPPFLAGS and the architecture level (GOAMD64 there, GOARM64 on a Mac): two different files, both with vcs.revision of the commit and vcs.modified=false, so line 97 passes both. TRIGGER 2: MAKEFLAGS, which make release itself exports to the script: under `make -i release TAG=<tag>`, or MAKEFLAGS=i in the environment, each `make -C "$src"` ignores errors, so test-assets or the static tier can fail and the script goes on to publish, though the notes say that the checks passed (shown with a stand-in makefile and script). A variable given on the command line, as KIT=, is passed on the same way. FIX: unset MAKEFLAGS (with MFLAGS and MAKEOVERRIDES) before the first make, and clear every variable that go env names and the C compiler''s, or run the build under env -i with the few it needs (PATH, HOME, TMPDIR, the proxy ones, CODESIGN_IDENTITY); and have the test''s scene export some of them and require that the stand-ins do not see them.'
+    by: cloud/20261227T195559Z
+    found_at:
+      buildwarden/buildwarden-driver-vz: c8d43718def31668b33dd4378bb047603295ff8f
 marks:
   - step: build
     result: pass
