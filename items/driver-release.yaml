@@ -157,3 +157,6 @@ leases:
       buildwarden/buildwarden: cc59c6f33d551dc806005efb173471d66499f0fe
       buildwarden/buildwarden-driver-qemu: dd19ffde6640647d4bbb560ff4f8e7d474724201
     why: CI red only from skarnet.org unreachable (utmps source fetch in release dry run assemble job); no code change; re-run job once host answers
+  - step: validate/macos-any
+    by: host:macos-any/macbook.attended-20261227T164617Z
+    until: 2026-12-28T12:46:23Z
