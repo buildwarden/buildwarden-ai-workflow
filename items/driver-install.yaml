@@ -54,3 +54,7 @@ marks:
     by: jeff
     when: 2026-12-27T17:47:17Z
     note: '2026-12-27, in the cloud loop thread: the checksum is checked during installation, and sudo warden uses the user''s installed driver'
+leases:
+  - step: build
+    by: cloud/20261227T174716Z
+    until: 2026-12-27T19:47:37Z
