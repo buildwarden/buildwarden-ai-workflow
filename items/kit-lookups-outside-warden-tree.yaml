@@ -113,10 +113,15 @@ marks:
     by: host:macos-any/macbook.attended-20261226T234135Z
     when: 2026-12-27T00:10:13Z
     note: every command exit 0 on its first run, uncached; evidence/kit-lookups-outside-warden-tree/macos-any-4d74824f1bc6.md
-leases:
   - step: validate/macos-qemu
+    result: pass
+    at:
+      buildwarden/buildwarden: 201d23564238e0aae80d07d376c1ed095d034d3d
+      buildwarden/buildwarden-driver-qemu: 4d74824f1bc6eae46d11657743893b92219dcb60
     by: host:macos-qemu/macbook.attended-20261226T234135Z
-    until: 2026-12-27T19:42:14Z
+    when: 2026-12-27T00:10:19Z
+    note: 'every case of AGENTS.md, one file among them; build-link failed its first run (two DNS probes of one build unanswered, one the reference: 19 fail) and passed whole on its second, as the trunk did; evidence/kit-lookups-outside-warden-tree/macos-qemu-4d74824f1bc6.md'
+leases:
   - step: validate/linux-kvm
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
     until: 2026-12-27T19:50:37Z
