@@ -29,16 +29,36 @@ docs/design/driver-registry.md, "The registry".
   branch.
 - Withdrawing an entry stays an edit by hand, in a pull request; the README says how.
 - The site has no page of its own at its address, which answers 404.
+- Built: `add` works on a detached commit, so there is no local branch to remove or to run into.
+- Built: an asset named `registry-entry-*.json` whose name is in another form than its content gives is
+  refused, not passed over.
+- Built: when only the last step fails, the `gh pr create` line comes with the pull request's whole
+  text, so it is several lines long.
+- Built: the head check is a script inside the workflow, since that job runs no code of the
+  repository. A test takes it from there and runs it.
+- Built: the site's artifact has the run attempt in its name and is kept for 30 days. GitHub's
+  deploy step refuses a run that has two of one name, which running all of a run again would make.
+- Built: `.gitattributes` keeps git from converting an entry's line endings on a Windows clone.
+- Built: `make test` runs the suite too, over a registry with no entries and one with several drivers.
+- `ci.yml` and `flow18.yml` keep their actions pinned by tag: only the new workflow is pinned by commit.
 
 ## Needs Jeff
 
-- Before the build: the tags `conformance/v0.3.0-dev.10`, then `driver-registry/v0.1.0-dev.1`, in
-  buildwarden-specs. The suite cannot be pinned without them, and driver-install needs them too.
-- Before this item's pull request merges, which windows-desktop does by itself: in
-  buildwarden-registry's settings, Pages with the source "GitHub Actions", then in the environment
-  `github-pages` the branch `program/componentization` as one that may deploy, `main` removed. If it
-  merges first, the publish run is red; he makes the settings and runs it again. If the repository
-  is private, it has to be public first.
-- After each driver's release: `registry add`, then merging the pull request it opens.
+- Done, 2026-12-27: the two tags of buildwarden-specs that the suite is pinned at.
+- Before this item merges, in buildwarden-registry's settings, in this order:
+  1. Pages: the source "GitHub Actions".
+  2. Environments, `github-pages`: "Selected branches and tags", with `program/componentization`
+     added and `main` removed.
+  3. Last, Rules: a ruleset for `program/componentization` with what the one for `main` has: a pull
+     request needed, the check `ci-ok` required, no force-push and no deletion. This branch has none
+     today, unlike the program branches of the relay, the specifications and qemu. Without it anyone
+     who can write to the repository can push to the branch and so change what is published, and
+     windows-desktop does not merge a trunk that requires no check.
+  The repository is public already. If 1 or 2 is missing when it merges, the publish run is red: he
+  makes the setting and runs the failed jobs again.
+- After the merge: see that the `publish` run is green. It is the first proof of the deployment and of
+  the address, which nothing before the merge can test.
+- After each driver's release: in a clone of buildwarden-registry on `program/componentization`, `go
+  run ./cmd/registry add buildwarden/<repository> <tag>`, then merge the pull request it opens.
 - At the landing: let `main` deploy to `github-pages` before the merge, and remove
   `program/componentization` after it.
