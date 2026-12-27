@@ -63,3 +63,7 @@ marks:
     by: cloud/20261227T012901Z
     when: 2026-12-27T02:02:39Z
     note: full pass; notes f1 (guide wording), f2 (interrupted kernel extraction; f3 is its duplicate)
+leases:
+  - step: validate/linux-kvm
+    by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
+    until: 2026-12-27T22:04:24Z
