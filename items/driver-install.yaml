@@ -53,6 +53,14 @@ findings:
     by: cloud/20261227T174716Z
     found_at:
       buildwarden/buildwarden: c83362426aeab8a206a1182c4086d3dd6c2e4d27
+  - id: f2
+    class: fix
+    rule: 'design: Decision 6 (nothing replaces or removes a driver that a build still needs)'
+    where: buildwarden/buildwarden:cmd/warden/driverinuse.go:19
+    text: 'In the whole-machine folder that the design, the sudo error and cli.md recommend, the check protects no user''s build. checkUnused reads the build records of driver.LockDir(), which is in the cache of the user who runs the command: under sudo on Linux that is root''s. Trigger, run with two homes: ana''s build holds its lock with WARDEN_DRIVER_DIR=<shared>; "warden driver uninstall fake" by ana is refused, but "sudo WARDEN_DRIVER_DIR=<shared> warden driver install fake@1.1.0" and then "uninstall fake" both succeed and say nothing. A build of ana''s that ended early then has no driver, or another version, to clean up with. The note names only the reverse case (a build of root''s not seen by a user''s install), and cli.md promises the check without condition. The fix is a question to Jeff, since Decision 6 is the approved design: accept that only the builds of the user who runs the command are seen, and say so in cli.md, the help and the note for both directions; or have these commands say so, or refuse, when the folder is shared.'
+    by: cloud/20261227T174716Z
+    found_at:
+      buildwarden/buildwarden: c83362426aeab8a206a1182c4086d3dd6c2e4d27
 marks:
   - step: design
     result: pass
