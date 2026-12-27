@@ -166,7 +166,12 @@ marks:
     by: cloud/20261227T174716Z
     when: 2026-12-27T19:08:10Z
     note: 'f1 and f2 fixed; kit pins moved; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: 760dce0627020514c82f5b7e3deb53679f034d04
+      buildwarden/buildwarden-driver-container: 942db1d662946c96d636a5e7da8ca4cf6f0f5129
+      buildwarden/buildwarden-driver-qemu: ad5d22e5d20e7bb96d1fb401ab408230100105b0
     by: cloud/20261227T174716Z
-    until: 2026-12-27T21:08:58Z
+    when: 2026-12-27T19:13:29Z
+    note: 'delta pass: f1 and f2 are really fixed (undoing either fix makes its tests fail); the two driver deltas only move the kit pin; no new finding; f3, f4 and f5 stay notes'
