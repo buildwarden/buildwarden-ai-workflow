@@ -229,7 +229,12 @@ marks:
     by: host:macos-qemu/macbook.attended-20261227T203409Z
     when: 2026-12-27T21:01:14Z
     note: every case at driver-qemu 230d77f, 10 included with the file of dry run 52167560082, and the old copy's builds; build-link 785 pass, 0 fail; case 3 on a second run, the session's script at fault; evidence/explicit-build-input/macos-qemu-230d77fbd265.md
-leases:
   - step: validate/linux-kvm
+    result: pass
+    at:
+      buildwarden/buildwarden: 22f95f5b8d33fe2429e4bcf396938223f26db017
+      buildwarden/buildwarden-driver-container: 5dc5cebc8de1c2d094326bfceeabb015c90a1b60
+      buildwarden/buildwarden-driver-qemu: 230d77fbd265f14b5116c4dd3843ee05c6054583
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
-    until: 2026-12-28T16:40:36Z
+    when: 2026-12-27T21:13:38Z
+    note: 'qemu driver cases 1-4, 6-10 pass at 230d77f (every build names --script/--image; --dockerfile and no-input refused with 0 QEMU; build-link 995 pass 0 fail; case 10 from dry run 52167560082); old firecracker copy: direct boot and --script --image of the prepared ubuntu:24.04 pass, refusals hold. Not run: case 5, Windows guests, the old qemu copy (does not run on linux/amd64), container driver (container-any)'
