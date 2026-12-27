@@ -10,19 +10,18 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
 | container-micro-drivers | 4 | queued | design (cloud, waits for driver-selection) |
-| container-one-file | 4 | needs-jeff | design-review (jeff); build (host:container-any, waits for design-review) |
+| container-one-file | 4 | working | validate/container-any (host:container-any); validate/macos-any (host:macos-any) |
 | container-release | 4 | queued | build (cloud, waits for driver-release) |
 | driver-auto-install | 4 | queued | design (cloud, waits for driver-install) |
 | driver-install | 4 | queued | design (cloud, waits for driver-selection) |
-| driver-release | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
-| driver-selection | 4 | working | build (cloud, waits for q1) |
+| driver-release | 4 | working | build (cloud, leased to cloud/20261227T064939Z) |
+| driver-selection | 4 | working | build (cloud, leased to cloud/20261227T064939Z) |
 | explicit-build-input | 4 | queued | design (cloud, waits for driver-selection) |
 | explicit-build-input-firecracker | 4 | queued | build (cloud, waits for explicit-build-input) |
-| firecracker-one-file | 4 | needs-jeff | design-review (jeff) |
 | firecracker-release | 4 | queued | build (cloud, waits for driver-release) |
 | hyperv-release | 4 | queued | build (cloud, waits for driver-release) |
-| registry-publish | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
-| vz-one-file | 4 | needs-host | design-review (jeff); validate/macos-vz (host:macos-vz) |
+| registry-publish | 4 | working | build (cloud, leased to cloud/20261227T064939Z) |
+| vz-one-file | 4 | needs-host | validate/macos-vz (host:macos-vz) |
 | vz-release | 4 | queued | build (cloud, waits for driver-release) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
@@ -114,16 +113,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | firecracker-stop-case-wording | 123 | idea |  |
 | firecracker-keep-vms-says-running | 124 | idea |  |
 
-88 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- container-one-file: design-review: the final design review, for security (the branch changes .github/workflows/ci.yml, Makefile, cmd/warden-driver-container/static_test.go, go.mod, go.sum, internal/container/buildlink_test.go, internal/container/command.go, internal/container/container.go, internal/container/guestfiles/.gitignore, internal/container/guestfiles/embedded.go, internal/container/guestfiles/embedded_test.go, internal/container/guestfiles/guestfiles.go, internal/container/guestfiles/stub.go, internal/container/guestfiles/stub_test.go, internal/container/guestfiles_test.go, internal/container/images.go, internal/container/sourcetree.go, internal/container/sourcetree_test.go, tools/build-link/main.go), surface (the branch changes cmd/warden-driver-container/static_test.go, docs/guide.md, docs/how-it-works.md)
-- driver-release: design-review: the final design review, for surface (new releases with named files, the installation page's From a release, make build VERSION, the maintainers' program driver-release, describe's version and instructions link), security (a new workflow whose publish job can write releases and publishes programs that others run)
-- driver-selection: q1 (blocks build): Decision 9's table states the linked qemu copy for every host, and the linux-kvm case says that with a PATH lacking firecracker a build uses qemu. linux-kvm found the selection right but the build fails: the linked copy always starts QEMU with -machine virt (driver/qemu/vm.go:38, :110), an Arm machine that qemu-system-x86_64 lacks, so on any linux/amd64 host without firecracker every default build now fails at boot (before, the default there was a container build). The trunk fails the same with --driver qemu; the linked copy is frozen, so fixing its x86 machine belongs to buildwarden-driver-qemu, whose own binary on PATH passes the same build. Changing the table changes a default and that native case, so it is yours. Which should the branch do? (Depends on it: linked.go's linkedNeeds, the drivers guide's table, the design's Decision 9 and linux-kvm case, and their tests.)
-- firecracker-one-file: design-review: the final design review, for security (the branch changes .github/workflows/ci.yml, Makefile, cmd/warden-driver-firecracker/main.go, cmd/warden-driver-firecracker/main_test.go, go.mod, go.sum, internal/firecracker/buildlink_test.go, internal/firecracker/command_test.go, internal/firecracker/deliver_linux.go, internal/firecracker/doctor.go, internal/firecracker/driver_linux.go, internal/firecracker/environment.go, internal/firecracker/guestfiles/.gitignore, internal/firecracker/guestfiles/embedded.go, internal/firecracker/guestfiles/embedded_test.go, internal/firecracker/guestfiles/guestfiles.go, internal/firecracker/guestfiles/stub.go, internal/firecracker/guestfiles/stub_test.go, internal/firecracker/guestfiles_linux_test.go, internal/firecracker/guestfiles_test.go, internal/firecracker/preflight.go, internal/firecracker/preflight_test.go, internal/firecracker/relay_test.go, tools/build-link/main.go, tools/firecracker-vm/build-kernel.sh), surface (the branch changes cmd/warden-driver-firecracker/main.go, cmd/warden-driver-firecracker/main_test.go, docs/driver.md, docs/installation.md)
-- registry-publish: design-review: the final design review, for security (publishes the list of programs warden will install by default, and adds the one workflow that may change it), surface (a public address, the command registry add with its messages and exit codes, make conformance, README changes)
-- vz-one-file: design-review: the final design review, for security (the branch changes .github/workflows/ci.yml, Makefile, cmd/warden-driver-vz/kit_test.go, go.mod, go.sum, internal/vz/command.go, internal/vz/driver.go, internal/vz/guestfiles/.gitignore, internal/vz/guestfiles/embedded.go, internal/vz/guestfiles/embedded_test.go, internal/vz/guestfiles/guestfiles.go, internal/vz/guestfiles/stub.go, internal/vz/guestfiles/stub_test.go, internal/vz/guestfiles_test.go, internal/vz/image.go, internal/vz/relay_test.go), surface (the branch changes cmd/warden-driver-vz/kit_test.go, docs/guide.md, docs/how-it-works.md)
+89 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
