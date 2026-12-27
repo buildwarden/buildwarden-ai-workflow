@@ -1,3 +1,15 @@
 item: collector-failure-fails-open
 title: A collector failure on build-script, bootstrap or cwd reaches the build as 404, so a bootstrap config that failed to load reads as no config and exclusive trust silently becomes append (fails open)
+kind: scoped
 priority: 5
+after:
+  - program-land
+brief:
+  problem: PLACEHOLDER
+work:
+  - repository: buildwarden/buildwarden-specs
+    trunk: main
+    branch: feat/collector-failure-fails-open
+  - repository: buildwarden/buildwarden-relay
+    trunk: main
+    branch: feat/collector-failure-fails-open
