@@ -1,0 +1,3 @@
+item: firecracker-keep-vms-says-running
+title: Firecracker's --keep-vms says it left the build VM running when its VMM has already ended (seen in evidence/firecracker-one-file)
+priority: 124
