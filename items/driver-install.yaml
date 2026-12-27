@@ -74,6 +74,8 @@ questions:
     blocks: all
     by: wf
     asked_at: 2026-12-27T19:34:17Z
+    answer: 'Accept them, don''t print them (Jeff, card, 2026-12-27): a registry''s https address with an @ in its path is accepted, as REG-1 requires, and never shown: every message, a failed read included, names it by its place, as "registry 2". Fix f13 so, and f14; then review again.'
+    answered_at: 2026-12-27T19:36:59Z
 findings:
   - id: f1
     class: fix
