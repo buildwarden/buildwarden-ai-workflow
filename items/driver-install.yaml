@@ -32,17 +32,25 @@ triggers:
     why: the driver contract's lookup gains the install folder; warden becomes the driver-registry specification's first client
     by: cloud/20261227T080046Z
     raised_at: 2026-12-27T08:07:57Z
+    reviewed_at: 2026-12-27T17:47:17Z
   - kind: security
     why: warden downloads a program and runs it on the host; an entry with no digest is installed unchecked; sudo warden runs a driver from a folder the user can write to
     by: cloud/20261227T080046Z
     raised_at: 2026-12-27T08:07:57Z
+    reviewed_at: 2026-12-27T17:47:17Z
   - kind: surface
     why: five new warden driver commands, two environment variables, versions in driver list, errors for two config keys
     by: cloud/20261227T080046Z
     raised_at: 2026-12-27T08:07:57Z
+    reviewed_at: 2026-12-27T17:47:17Z
 marks:
   - step: design
     result: pass
     by: cloud/20261227T080046Z
     when: 2026-12-27T08:07:57Z
     note: designed; no question open
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-27T17:47:17Z
+    note: '2026-12-27, in the cloud loop thread: the checksum is checked during installation, and sudo warden uses the user''s installed driver'
