@@ -236,3 +236,7 @@ marks:
     by: cloud/20261227T174716Z
     when: 2026-12-27T19:28:50Z
     note: f9, f11, f12 fixed by one rule for an @ in a registry's address; gates run with mtools off PATH
+leases:
+  - step: review
+    by: cloud/20261227T174716Z
+    until: 2026-12-27T21:31:21Z
