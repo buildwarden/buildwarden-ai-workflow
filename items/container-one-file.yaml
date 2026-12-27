@@ -54,7 +54,10 @@ marks:
     by: host:macos-any/macbook.attended-20261227T020402Z
     when: 2026-12-27T02:05:59Z
     note: make build and make test exit 0 on their first run, uncached; evidence/container-one-file/macos-any-834c2639f01a.md
-leases:
   - step: validate/container-any
+    result: fail
+    at:
+      buildwarden/buildwarden-driver-container: 834c2639f01addd2d1d7ce5d7551e215e02a9af8
     by: host:container-any/macbook.attended-20261227T020402Z
-    until: 2026-12-27T22:06:07Z
+    when: 2026-12-27T02:14:29Z
+    note: 'one-file case 3: the refusal does not name ./cmd/warden-pause, as AGENTS.md and the guide have it, because the kit sends only the inner FixableError''s message; the trunk does the same; every other case passes; evidence/container-one-file/container-any-834c2639f01a.md'
