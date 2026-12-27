@@ -43,8 +43,8 @@ Brief: https://claude.ai/artifact/Gaw5d67X68y11JNSPbTdVp.
   client. Without it both would read "in-process".
 - Built, a fault found on the way: an `exec` target with no `env` and no `pass_env` got the whole of
   the harness's environment, and now gets none, as the format always said.
-- Built: the suite takes `1.0` for the integer 1 in a registry's files, as the two schemas do. The
-  document does not say, and its text is unchanged.
+- Built: the suite takes `1.0` for the integer 1 in a registry's files, and an integer of any size, as
+  the two schemas do. The document does not say, and its text is unchanged.
 - Built: a file in a directory is read within the same 30 s bound as one over `https`. A read that
   nothing can interrupt (a FIFO) is left behind when the bound passes.
 - Left as it is: the document's R2 still says that `describe` does not give the statement. That holds
