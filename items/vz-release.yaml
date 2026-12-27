@@ -13,3 +13,7 @@ work:
     branch: feat/vz-release
 hosts:
   - macos-vz
+leases:
+  - step: build
+    by: cloud/20261227T195559Z
+    until: 2026-12-27T22:20:54Z
