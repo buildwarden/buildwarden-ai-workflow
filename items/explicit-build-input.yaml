@@ -157,7 +157,12 @@ marks:
     by: cloud/20261227T174716Z
     when: 2026-12-27T18:57:03Z
     note: 'full pass: f1 (--image scratch for a script is not refused early, as the design says) and f2 (no test fails if drivers stop getting the relay-variable environment) are open; f3, f4, f5 are notes'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 760dce0627020514c82f5b7e3deb53679f034d04
+      buildwarden/buildwarden-driver-container: 942db1d662946c96d636a5e7da8ca4cf6f0f5129
+      buildwarden/buildwarden-driver-qemu: ad5d22e5d20e7bb96d1fb401ab408230100105b0
     by: cloud/20261227T174716Z
-    until: 2026-12-27T20:57:21Z
+    when: 2026-12-27T19:08:10Z
+    note: 'f1 and f2 fixed; kit pins moved; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
