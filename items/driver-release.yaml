@@ -56,6 +56,15 @@ findings:
     found_at:
       buildwarden/buildwarden: b090e1aa0fa9d54d187cdf158dc8adbecb636915
       buildwarden/buildwarden-driver-qemu: 506c441576416468482cf5dc7bb79e277cf8557e
+  - id: f2
+    class: note
+    rule: 'design: driver-release check'
+    where: buildwarden/buildwarden:cmd/driver-release/entry.go:299
+    text: 'check accepts an entry whose location has something between its digest marks: ''...warden-driver-qemu-linux-amd64#sha256:x#sha256:<the file''s digest>'' passes with exit 0 (tried on a built qemu driver), since it cuts at the first mark and then compares only the end. entry never writes such a location and qemu''s publish job compares the whole location, so nothing here reaches it; comparing the text after the first mark with the digest would close it for the drivers that follow.'
+    by: cloud/20261227T064939Z
+    found_at:
+      buildwarden/buildwarden: b090e1aa0fa9d54d187cdf158dc8adbecb636915
+      buildwarden/buildwarden-driver-qemu: 506c441576416468482cf5dc7bb79e277cf8557e
 marks:
   - step: design
     result: pass
