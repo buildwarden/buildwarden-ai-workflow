@@ -61,6 +61,14 @@ findings:
     by: cloud/20261227T174716Z
     found_at:
       buildwarden/buildwarden: c83362426aeab8a206a1182c4086d3dd6c2e4d27
+  - id: f3
+    class: fix
+    rule: 'design: Reading a registry (clean --cache never removes an installed driver)'
+    where: buildwarden/buildwarden:cmd/warden/clean.go:151
+    text: 'removeAllBut finds a kept folder with filepath.Rel, which ignores letter case on Windows, and then spares it with slices.Contains, which does not. Trigger, by reading the code: on Windows WARDEN_DRIVER_DIR=c:\users\ana\appdata\local\warden\tools where LOCALAPPDATA is C:\Users\Ana\AppData\Local; "warden clean --cache" walks into the folder, as "." is local, finds no equal string, and deletes each installed driver in it, against the design, the help and cli.md ("Installed drivers stay"). dirSize has the same comparison. Suggested fix: decide "is this the folder" by the same Rel (a result of "."), or by sameFile, in both functions, with a test that runs on Windows with the case changed.'
+    by: cloud/20261227T174716Z
+    found_at:
+      buildwarden/buildwarden: c83362426aeab8a206a1182c4086d3dd6c2e4d27
 marks:
   - step: design
     result: pass
