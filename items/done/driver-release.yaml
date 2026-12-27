@@ -245,7 +245,11 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
     when: 2026-12-27T19:44:47Z
     note: 'race fix holds: 180 stressed runs of the two tests 0 fail, make test 6 of 6 exit 0; cases 1-4, 6-10 pass; case 5 (macos-qemu) and Windows guests not run'
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: cc59c6f33d551dc806005efb173471d66499f0fe
+      buildwarden/buildwarden-driver-qemu: 0aea97485ac43e73882d2e8985995a9d03a7b8db
     by: machine:windows-desktop/windows-desktop.20261227T195502Z
-    until: 2026-12-27T21:55:38Z
+    when: 2026-12-27T19:55:52Z
+    note: merged as buildwarden/buildwarden 63ff63c1b2d8ab56d96fb733a23ac4a9551981f3, buildwarden/buildwarden-driver-qemu 7ce53e8c72d8fbbdbd9f1143ba6b820cbeb58a54
