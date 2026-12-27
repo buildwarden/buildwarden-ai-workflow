@@ -77,6 +77,14 @@ findings:
     by: cloud/20261227T174716Z
     found_at:
       buildwarden/buildwarden: c83362426aeab8a206a1182c4086d3dd6c2e4d27
+  - id: f5
+    class: note
+    rule: 'design: Decision 7 (old copies used without a word)'
+    where: buildwarden/buildwarden:cmd/warden/driverdir.go:78
+    text: Releases are built with CGO_ENABLED=0, so os/user reads only /etc/passwd on Linux. For a user from LDAP or SSSD, sudo warden cannot find the home directory, the lookup has no installed-drivers step, and an old copy runs with no message (warden driver list alone says there is no folder). The design allows "no default can be formed", but names other causes for it.
+    by: cloud/20261227T174716Z
+    found_at:
+      buildwarden/buildwarden: c83362426aeab8a206a1182c4086d3dd6c2e4d27
 marks:
   - step: design
     result: pass
