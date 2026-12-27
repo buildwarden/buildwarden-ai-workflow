@@ -23,6 +23,15 @@ triggers:
     why: the branch changes cmd/warden-driver-vz/describe_test.go, docs/guide.md, docs/releasing.md
     by: wf
     raised_at: 2026-12-27T20:32:28Z
+findings:
+  - id: f1
+    class: fix
+    rule: brief
+    where: buildwarden/buildwarden-driver-vz:docs/guide.md:17
+    text: 'The guide tells a released driver''s user to use a flag that the newest released warden refuses. "From a release" (line 70) and the release notes (release.yml line 92) ask for `warden` v0.7.0-dev.9 or later; lines 17-20, which this diff changes from --guest-os, say that `--guest darwin` is accepted and quote the refusal of another guest. TRIGGER: warden v0.7.0-dev.9, the latest release and the one install.sh can give, with this driver on PATH: `warden build --driver vz --guest darwin` ends with `unknown flag --guest for driver "vz"`, exit 1, while --guest-os is taken. Run by the review with a warden built from the tag v0.7.0-dev.9 and one from the kit pin 63ff63c1; --guest came with buildwarden 11a021ee, after that tag. The driver itself is found by dev.9, and a build with neither flag is as before. FIX: say in those lines that v0.7.0-dev.9 has --guest-os with the same values and its own message, and that --guest is in later versions; or name as the needed version the first that has --guest, in the guide and in the notes.'
+    by: cloud/20261227T195559Z
+    found_at:
+      buildwarden/buildwarden-driver-vz: c8d43718def31668b33dd4378bb047603295ff8f
 marks:
   - step: build
     result: pass
