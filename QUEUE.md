@@ -12,9 +12,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | container-micro-drivers | 4 | queued | design (cloud, waits for explicit-build-input) |
 | container-release | 4 | queued | build (cloud, waits for driver-release) |
 | driver-auto-install | 4 | queued | design (cloud, waits for driver-install) |
-| driver-install | 4 | working | build (cloud, waits for q1) |
-| driver-release | 4 | working | validate/macos-qemu (host:macos-qemu); validate/linux-kvm (host:linux-kvm); validate/macos-any (host:macos-any); review (cloud, leased to cloud/20261227T174716Z) |
-| explicit-build-input | 4 | working | build (cloud, leased to cloud/20261227T174716Z) |
+| driver-install | 4 | working |  |
+| driver-release | 4 | needs-host | validate/linux-kvm (host:linux-kvm, leased to host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z) |
+| explicit-build-input | 4 | needs-host | validate/macos-vz (host:macos-vz); validate/macos-qemu (host:macos-qemu); validate/linux-kvm (host:linux-kvm); validate/container-any (host:container-any); validate/macos-any (host:macos-any) |
 | explicit-build-input-firecracker | 4 | queued | build (cloud, waits for explicit-build-input) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | firecracker-release | 4 | queued | build (cloud, waits for driver-release) |
@@ -44,6 +44,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-upstream-http2 | 29 | idea |  |
 | ledger-key-check | 31 | held |  |
 | prepared-image-metadata-file | 32 | idea |  |
+| relay-parallel-hashing | 32 | held |  |
 | clean-doc-stale-containers | 33 | idea |  |
 | relay-collector-roots | 34 | idea |  |
 | driver-sighup-skips-teardown | 37 | idea |  |
@@ -113,13 +114,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | native-git-refused-by-path-form | 130 | idea |  |
 | guide-for-infrastructure-providers | 131 | idea |  |
 | warden-test-driver-folders-left | 132 | idea |  |
+| windows-script-extension-lost | 133 | idea |  |
 
 93 items have merged (`items/done/`).
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
-- driver-install: q1 (blocks build): f2 (Decision 6, 'nothing replaces or removes a driver that a build still needs'): the check reads the build records of the user who runs install, upgrade or uninstall (driver.LockDir(), in that user's cache). In a folder shared between users (WARDEN_DRIVER_DIR, which the sudo error and cli.md suggest for a whole-machine install), sudo warden driver install fake@1.1.0 or uninstall fake succeeds while ana's build, run against that folder, still needs the file; the reverse (a root build not seen by ana's install) is already in the note. Records of other users cannot be read reliably (other homes, permissions). What depends on the answer: the wording in cli.md, the commands' help and the note, and whether the three commands gain a refusal or a warning. Which do you want?
-- driver-install: q2 (blocks review): f2: with one drivers' folder for a whole machine, sudo warden driver install, upgrade and uninstall see only root's own builds, so they can replace or remove a driver that another user's build is using. Warn, refuse, or document?
+- driver-install: q3 (blocks all): review failed 3 times in a row; the last time: delta pass from 154b979a at 0ce3434b: f9's forms, f11 and f12 fixed; f13 the new @ rule refuses valid https registry addresses (REG-1), a question for Jeff; f14 an @ escaped twice in the host is still shown; 2 notes (f15, f16). What changes before it is tried again?
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -147,6 +148,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - relay-upstream-http2: an idea to scope: Relay upstream over HTTP/2: the recorder renders the decoded HPACK fields into the plain-text, uncompressed HTTP/1.1-form header block that is both captured and hashed (order, names as received, repeated fields and cookie crumbs as separate lines, pseudo-headers onto the start line, the missing reason phrase), with the rendering rule written into the metadata spec. Additive: M2 stays HTTP/1.1 upstream, as Go does.
 - ledger-key-check: q1 (a hold, resumes program-end): Jeff, 2026-12-27: designed now, built after the componentization program lands
 - prepared-image-metadata-file: an idea to scope: A prepared image may carry an optional metadata file that names the image's hash, so that it is not confused with another image's when found apart from it, and is used as the image's metadata; prepared_by is then that metadata, not signed content of the vm-disk-chain payload (GLOBAL-12), and an image prepared once and shared between hosts (uploaded to S3, say) has a defined provenance
+- relay-parallel-hashing: q1 (a hold, resumes program-end): Not program work: built after the componentization program lands, as the other relay items filed on 2026-12-27
 - clean-doc-stale-containers: an idea to scope: The CLI and drivers guides still say warden clean removes leftover containers and checks the runtime setting under qemu and vz, which configuration.md and clean.go say it no longer does
 - relay-collector-roots: an idea to scope: Roots for an https collector_url: the Rust relay has no built-in roots, so M2 refuses an https direct collector at start (500); give the claim a way to name the collector's roots, kept apart from upstream_ca_certs (the build's trust).
 - driver-sighup-skips-teardown: an idea to scope: A driver binary that receives SIGHUP ends without teardown: seen on vz when warden died while the driver was stopped (orphaned process group); nothing was left there, but qemu's VMs are child processes that could outlive it
@@ -216,6 +218,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - native-git-refused-by-path-form: an idea to scope: A native session's git on the clones is refused unless written git -C .dev/checkouts/... from the root, and rev-parse and status in any form; it stalled vz-one-file on 2026-12-27. Say the relative form in the native skill and allow the two read-only commands
 - guide-for-infrastructure-providers: an idea to scope: The guide should tell build infrastructure providers that they author warden.toml (drivers per guest system, provisioning, limits), and that BuildWarden is not a pass-through interface to different CI/CD providers (Jeff, 2026-12-27)
 - warden-test-driver-folders-left: an idea to scope: cmd/warden's tests leave their warden-test-driver-* folders in the temporary directory: over 100 on the Mac, 2026-12-27 (testdriver_test.go makes it with os.MkdirTemp)
+- windows-script-extension-lost: an idea to scope: A script for a Windows guest is always staged as build.ps1 and run by PowerShell, so --script build.bat fails there, while the conda-forge example says .cmd and .bat run via cmd
 
 ## Notes
 
