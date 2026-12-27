@@ -19,6 +19,14 @@ docs/design/driver-registry.md, "The registry" and "Install".
   `dir`: amend docs/design/driver-registry.md in this item. The reason is driver-contract's
   decision 5: no config file names a driver by path, so a cloned repository cannot point `warden`
   at a program it ships.
+- 2026-12-27 (cloud loop thread, design review), the design is approved with:
+  - "the checksum needs to be checked during the installation phase and should remove the download before
+    installing if the checksum mismatches. Checking before running is almost certainly going overboard as
+    someone who swaps out the file could likely swap the checksums it checks." So no build checks an
+    installed driver's digest, and a mismatch leaves no download behind.
+  - On `sudo warden`: "it should be the installed one from the user's perspective. If another user has the
+    ability to change a sudo-authorized user's files and home-directory, the chance they wouldn't also have
+    sudo privileges is low enough I don't think it's a security boundary worth enforcing". Decision 7 stands.
 
 ## For the designer
 
