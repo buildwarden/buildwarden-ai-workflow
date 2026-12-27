@@ -129,3 +129,7 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
     when: 2026-12-27T00:29:08Z
     note: 'case 9 one file: the driver alone outside any source tree, no go on PATH: doctor ok, direct and FROM alpine builds pass with the embedded files'' digests, also with junk files and a buildwarden go.mod; image verify names no work dir; a plain go build is refused; AGENTS cases 1-4, 6-8 pass (5 is macos-qemu''s); evidence/kit-lookups-outside-warden-tree/linux-kvm-201d23564238.md'
+leases:
+  - step: build
+    by: cloud/20261226T234953Z
+    until: 2026-12-27T02:46:21Z
