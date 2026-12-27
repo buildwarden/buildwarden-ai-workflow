@@ -68,6 +68,7 @@ questions:
     asked_at: 2026-12-27T18:57:36Z
     answer: 'Only document it (Jeff, card, 2026-12-27): the guide and the commands'' help say that with WARDEN_DRIVER_DIR set other users'' builds are not checked, in both directions; nothing is printed when a command runs, and none refuses.'
     answered_at: 2026-12-27T19:05:42Z
+    applied: 154b979ae4ba491667e63d26a9003d800866340e
 findings:
   - id: f1
     class: fix
