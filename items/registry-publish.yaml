@@ -49,3 +49,7 @@ marks:
     by: cloud/20261227T064939Z
     when: 2026-12-27T07:34:46Z
     note: adc7d69; make test, check and conformance pass, CI green; the publish workflow first runs at the merge; config.yaml names no profile for buildwarden/buildwarden-registry, so no gate runs there and no changed path raises a design review
+leases:
+  - step: review
+    by: cloud/20261227T064939Z
+    until: 2026-12-27T09:35:01Z
