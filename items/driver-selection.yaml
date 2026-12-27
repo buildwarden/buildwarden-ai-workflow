@@ -116,6 +116,14 @@ findings:
     closed_at:
       buildwarden/buildwarden: aac35786c28a403e32e8453fa9cb210574e9b1c2
     closed_by: cloud/20261227T064939Z
+  - id: f6
+    class: note
+    rule: UX-04
+    where: buildwarden/buildwarden:cmd/warden/driverfit.go:133
+    text: 'A linked copy named on another host, with a guest no driver here runs, is told only to name another driver, which cannot help. Seen: on linux/amd64, warden driver which --driver qemu --guest darwin (a build gives the same) says ''To fix: name another driver with --driver''; what helps is asking for another guest. It blocks nothing: the host is the first of the four checks and the design''s text gives this fix, the next driver named says to ask for a guest it runs, and the fix before this delta (install warden-driver-qemu) did not help either. If the text is touched again, a guest outside the driver''s own could add ''ask for a guest it runs with --guest''.'
+    by: cloud/20261227T064939Z
+    found_at:
+      buildwarden/buildwarden: aac35786c28a403e32e8453fa9cb210574e9b1c2
 marks:
   - step: design
     result: pass
