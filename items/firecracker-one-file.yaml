@@ -48,6 +48,14 @@ findings:
     by: cloud/20261227T012901Z
     found_at:
       buildwarden/buildwarden-driver-firecracker: 1a2d0cfa8fc4915eae169d845a73af45ddac591b
+  - id: f4
+    class: note
+    rule: The brief
+    where: buildwarden/buildwarden-driver-firecracker:internal/firecracker/guestfiles/guestfiles.go
+    text: 'A build is about 0.57 s (7.8%) slower: 7.87 s against 7.30 s at 05db28a, three runs each on linux-kvm. The likely cost, not measured apart, is writing the 42.7 MiB kernel into each build''s work directory.'
+    by: cloud/20261227T025154Z
+    found_at:
+      buildwarden/buildwarden-driver-firecracker: 1a2d0cfa8fc4915eae169d845a73af45ddac591b
 marks:
   - step: build
     result: pass
