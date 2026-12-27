@@ -10,20 +10,20 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
 | container-micro-drivers | 4 | queued | design (cloud, waits for driver-selection) |
-| container-one-file | 4 | needs-host | design-review (jeff); validate/container-any (host:container-any); validate/macos-any (host:macos-any) |
+| container-one-file | 4 | needs-host | design-review (jeff); validate/container-any (host:container-any); validate/macos-any (host:macos-any, leased to host:macos-any/macbook.attended-20261227T020402Z) |
 | container-release | 4 | queued | build (cloud, waits for driver-release) |
 | driver-auto-install | 4 | queued | design (cloud, waits for driver-install) |
 | driver-install | 4 | queued | design (cloud, waits for driver-registry-suite) |
-| driver-registry-suite | 4 | working |  |
+| driver-registry-suite | 4 | pr-ready | merge (machine:windows-desktop) |
 | driver-release | 4 | queued | design (cloud, waits for driver-registry-suite) |
 | driver-selection | 4 | working | build (cloud) |
 | explicit-build-input | 4 | queued | design (cloud, waits for driver-selection) |
 | explicit-build-input-firecracker | 4 | queued | build (cloud, waits for explicit-build-input) |
-| firecracker-one-file | 4 | needs-host | design-review (jeff); validate/linux-kvm (host:linux-kvm) |
+| firecracker-one-file | 4 | needs-host | design-review (jeff); validate/linux-kvm (host:linux-kvm, leased to host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z) |
 | firecracker-release | 4 | queued | build (cloud, waits for driver-release) |
 | hyperv-release | 4 | queued | build (cloud, waits for driver-release) |
 | registry-publish | 4 | queued | design (cloud, waits for driver-registry-suite) |
-| vz-one-file | 4 | needs-host | design-review (jeff); validate/macos-vz (host:macos-vz) |
+| vz-one-file | 4 | needs-host | design-review (jeff); validate/macos-vz (host:macos-vz, leased to host:macos-vz/macbook.attended-20261227T020402Z) |
 | vz-release | 4 | queued | build (cloud, waits for driver-release) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
