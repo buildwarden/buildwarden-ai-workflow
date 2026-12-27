@@ -125,7 +125,8 @@ firecracker: firecracker is not on PATH`.
 The reasons, the same wherever one is shown:
 
 - `not installed`, with any file the lookup skipped and why
-- `runs on windows/amd64, not linux/amd64`; a linked copy names every host it runs on
+- `runs on windows/amd64, not linux/amd64`; for a copy linked into `warden`, `the copy linked into
+  warden runs on ...` with every host it runs on, since the driver's own file may run on others
 - `runs vm:linux/arm64, vm:windows/arm64, not vm:darwin/arm64`
 - `speaks driver contract 2, and warden speaks 1`
 - `qemu-img is not on PATH`; `the Windows service vmms is not registered`; every missing one is named
@@ -134,7 +135,7 @@ The reasons, the same wherever one is shown:
 
     ERROR: no driver fits vm:darwin/arm64 (this machine's own):
       vz: not installed
-      hyperv: runs on windows/amd64, not darwin/arm64
+      hyperv: the copy linked into warden runs on windows/amd64, not darwin/arm64
       ...
     To fix: install what one of them lacks, ask for another guest with --guest, or name a driver
     with --driver
@@ -145,9 +146,9 @@ tools` on Windows, and on x86-64 Linux the qemu driver's own file. There, withou
 
     ERROR: no driver fits vm:linux/amd64 (this machine's own):
       vz: not installed
-      hyperv: runs on windows/amd64, not linux/amd64
+      hyperv: the copy linked into warden runs on windows/amd64, not linux/amd64
       firecracker: firecracker is not on PATH
-      qemu: runs on darwin/arm64, linux/arm64, windows/arm64, not linux/amd64
+      qemu: the copy linked into warden runs on darwin/arm64, linux/arm64, windows/arm64, not linux/amd64
       container: runs container:linux/amd64, not vm:linux/amd64
     To fix: install firecracker, or warden-driver-qemu
     (https://github.com/buildwarden/buildwarden-driver-qemu), ask for another guest with --guest, or
@@ -157,7 +158,10 @@ When the guest is the default one or a Linux VM, the fix ends with `; a containe
 container:linux`.
 
 **A named driver does not fit**, exit 1. The error is `driver "qemu"` and the reason. The fix for a
-guest is to ask for one the driver runs, or to name another driver. For a missing program or service
+guest is to ask for one the driver runs, or to name another driver. For a
+linked copy on a host it does not run on, it is to install the driver's own file where one is known
+to run there and takes the guest, or to name another driver; elsewhere, to name another driver alone.
+For a missing program or service
 it is the driver's `external.instructions`, when it gives them, else to install what is named.
 
 **`warden shell` on a driver with no shell**: today's refusal, with the fix `use warden build, or
@@ -169,7 +173,7 @@ and exits 1.
 
     driver: qemu for vm:linux/amd64 (driver: first that fits; guest: this machine's own)
       vz           not installed
-      hyperv       runs on windows/amd64, not linux/amd64
+      hyperv       the copy linked into warden runs on windows/amd64, not linux/amd64
       firecracker  firecracker is not on PATH
       qemu         fits (/home/ana/bin/warden-driver-qemu)
       container    not considered

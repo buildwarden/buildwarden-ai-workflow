@@ -60,6 +60,14 @@ docs/design/driver-registry.md, "Guest specs" and "Selection".
   guest, since nothing runs a Linux VM on x86-64 Windows.
 - Built (q1): `--driver qemu` with only the linked copy on x86-64 stops a build before it starts,
   with the same reason. `doctor` and `clean` of it work as before.
+- Built (f4): a linked copy named on a host it does not run on is told to install the driver's own
+  file only where that file runs and takes the guest, which is qemu on x86-64 Linux; elsewhere, only
+  to name another driver.
+- Built: a linked copy's reason for its host starts with `the copy linked into warden`, where the
+  design said only `runs on ...`: read alone, qemu's could be taken for `warden-driver-qemu`'s,
+  which runs on x86-64 Linux. The design's text is changed to match.
+- Built (f5): the drivers guide says that on arm64 Windows `warden` picks the linked qemu copy, and
+  that no qemu driver is supported on a Windows host.
 - `image prepare --os` keeps its default per driver: it does not follow `WARDEN_GUEST`.
 - Tier 1 asks for a schema change with every change to the contract's text (RELAY-05). The design
   has none, so a commit carries a `Tier1-Allow` trailer with that reason. It must reach the trunk:
@@ -68,11 +76,11 @@ docs/design/driver-registry.md, "Guest specs" and "Selection".
 
 ## Native cases owed
 
-At 952ff1d every host owes its whole round again, since `cmd/warden/` changed. None is carried.
+At aac3578 every host owes its whole round again, since `cmd/warden/` changed. None is carried.
 
 - `linux-kvm` (x86-64), nothing configured: (1) a build uses Firecracker; (2) with neither
   `firecracker` nor `warden-driver-qemu` on `PATH`, `driver which` and a build exit 1 before anything
-  is made, qemu's reason is `runs on darwin/arm64, linux/arm64, windows/arm64, not linux/amd64`, and
+  is made, qemu's reason is `the copy linked into warden runs on darwin/arm64, linux/arm64, windows/arm64, not linux/amd64`, and
   the fix names `firecracker` and `warden-driver-qemu`; (3) on that `PATH`, `driver which --guest
   windows` exits 1 and names `warden-driver-qemu`; (4) with `warden-driver-qemu`, built from
   buildwarden-driver-qemu, added to it, `driver which` gives qemu from `PATH`, and a build uses it and
