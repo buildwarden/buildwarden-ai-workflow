@@ -17,6 +17,11 @@ docs/design/driver-registry.md, "The registry".
 - 2026-12-27 (card, design review): the design is approved.
 - 2026-12-27 (card, q1): "Yes, keep it like the relay": anyone with write access may push a driver's
   pre-release tag; the design's Security note and docs/releasing.md are corrected to say so.
+- 2026-12-27 (cloud loop thread, on skarnet.org being unreachable and a backup source): "I don't want to
+  bother doing a full file-by-file check and as I'm not familiar with skarnet, I'm not sure others would
+  find it as trustworthy anyway even if it is the true source. I'd at *best* compare against alpine's
+  offered source." So utmps and skalibs come from Alpine's own copy (distfiles.alpinelinux.org), in place
+  of skarnet.org, held to the sums of Alpine's recipes; no second source, and no fallback.
 
 ## For the designer
 
