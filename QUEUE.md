@@ -10,11 +10,10 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
 | container-micro-drivers | 4 | queued | design (cloud, waits for driver-selection) |
-| container-one-file | 4 | working | merge (cloud) |
 | container-release | 4 | queued | build (cloud, waits for driver-release) |
 | driver-auto-install | 4 | queued | design (cloud, waits for driver-install) |
 | driver-install | 4 | queued | design (cloud, waits for driver-selection) |
-| driver-release | 4 | working | build (cloud) |
+| driver-release | 4 | needs-jeff | build (cloud, waits for q1) |
 | driver-selection | 4 | pr-ready | merge (machine:windows-desktop) |
 | explicit-build-input | 4 | queued | design (cloud, waits for driver-selection) |
 | explicit-build-input-firecracker | 4 | queued | build (cloud, waits for explicit-build-input) |
@@ -113,7 +112,11 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | firecracker-stop-case-wording | 123 | idea |  |
 | firecracker-keep-vms-says-running | 124 | idea |  |
 
-89 items have merged (`items/done/`).
+90 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- driver-release: q1 (blocks build): f1: the approved design says only Jeff can push a v* tag, but the rulesets reserve only vX.Y.Z; v*-dev.* and v*-rc.* are open to anyone with write access, as in the relay. Keep that, or restrict pre-release tags too? (On a card in the cloud loop thread.)
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -223,7 +226,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-finch: the profile of buildwarden/buildwarden-driver-container at program/componentization lists no native.checks.macos-finch, so a round after any change of the branch re-runs the whole suite
 - validate/container-any: the profile of buildwarden/buildwarden-driver-container at program/componentization lists no native.checks.container-any, so a round after any change of the branch re-runs the whole suite
-- validate/macos-any: the profile of buildwarden/buildwarden-driver-container at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - validate/macos-vz: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/linux-kvm: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
