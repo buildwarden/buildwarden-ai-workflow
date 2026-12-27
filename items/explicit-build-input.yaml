@@ -96,6 +96,16 @@ findings:
       buildwarden/buildwarden: 4399c9d6b0aadd43b93ffe5faf4e425ba0869531
       buildwarden/buildwarden-driver-container: 8253e4644766d563cd6d3c8097d141bcd47f099c
       buildwarden/buildwarden-driver-qemu: 6ab804c09cefddb50ebc7c81dafdb9289c3b4a22
+  - id: f4
+    class: note
+    rule: brief
+    where: buildwarden/buildwarden:examples/conda-forge-win/README.md:8
+    text: 'Trunk behaviour, not caused by the diff: a script for a Windows guest is always staged as build.ps1 (driver.StageBuildScript) and so run by PowerShell, whatever its name. With --script now the only way in, --script build.bat fails there, while this README, edited here, still says that .cmd and .bat run via cmd.'
+    by: cloud/20261227T174716Z
+    found_at:
+      buildwarden/buildwarden: 4399c9d6b0aadd43b93ffe5faf4e425ba0869531
+      buildwarden/buildwarden-driver-container: 8253e4644766d563cd6d3c8097d141bcd47f099c
+      buildwarden/buildwarden-driver-qemu: 6ab804c09cefddb50ebc7c81dafdb9289c3b4a22
 marks:
   - step: design
     result: pass
