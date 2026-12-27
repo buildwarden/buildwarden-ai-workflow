@@ -56,6 +56,14 @@ findings:
     by: cloud/20261227T064939Z
     found_at:
       buildwarden/buildwarden-registry: adc7d69ab896feebe3228e44d87a3e0bbbb19266
+  - id: f4
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-registry:.github/workflows/publish.yml:48
+    text: 'Not confirmed by this review: that the commits pinned for actions/upload-pages-artifact (184611a, v5.0.1) and actions/deploy-pages (368f825, v5.0.1, the action that runs with the Pages permissions) are those releases. This session has no access to the actions'' repositories, and no other BuildWarden repository pins either one. The pins of checkout, setup-go and download-artifact are the same as the other BuildWarden repositories'' pins. Compare the two with their release pages before the merge.'
+    by: cloud/20261227T064939Z
+    found_at:
+      buildwarden/buildwarden-registry: adc7d69ab896feebe3228e44d87a3e0bbbb19266
 marks:
   - step: design
     result: pass
