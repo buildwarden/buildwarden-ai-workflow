@@ -32,6 +32,15 @@ start-up time and image size.
   `evidence/m3-relay-unikernel/linux-kvm-9859c3d29325.md`.
 - Jeff is fine with targeting modern processors, perhaps with a compatibility
   build beside the default one.
+- aws-lc's hashes do not lift the ceiling (2026-12-27, one 2.1 GHz cloud core with SHA
+  instructions, 16 KiB chunks, MiB/s, today's crates against aws-lc 0.48.0): blake2b 778 and
+  454, sha256 1,262 and 1,253, sha1 1,428 and 1,458, md5 428 and 588, all four 195 and 186.
+  Only its md5 is faster, by about 35%, and aws-lc-rs's safe API has neither md5 nor blake2b, so
+  using it needs `unsafe` calls into aws-lc-sys. ARM, and CPUs without SHA instructions, are
+  not measured.
+- md5 is about 45% of the hashing time there. Estimates from those figures, not run: the four
+  without md5, about 360 MiB/s per core; md5 on a second core beside the other three, a little
+  over 400 for one connection, with no CPU saved.
 
 ## First steps
 
