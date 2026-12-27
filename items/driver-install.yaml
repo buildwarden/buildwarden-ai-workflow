@@ -352,7 +352,10 @@ marks:
     by: host:windows-any/windows-desktop.attended-20261227T203338Z
     when: 2026-12-27T20:40:00Z
     note: 'at debce70, no elevation: warden-client 25 of 25; install, list, build, outdated, upgrade, uninstall with two versions of the fake; upgrade and uninstall refused during a build, which finished, and while the file runs by hand (is in use); evidence/driver-install/windows-any-debce705ecda.md'
-leases:
   - step: validate/linux-any
+    result: pass
+    at:
+      buildwarden/buildwarden: debce705ecdafbd7b14a85e2f0b7effb1abfeeb4
     by: host:linux-any/linux-amd64-tester1.attended-20261226T223641Z
-    until: 2026-12-28T16:34:30Z
+    when: 2026-12-27T20:40:17Z
+    note: 'warden-client conformance 25/25; directory registry of the fake at 1.0.0 and 1.1.0: install, list, build, outdated, upgrade, uninstall, and upgrade/uninstall refused during a build that then succeeds; qemu 1.0.0-dev.1 installed, which/list/build with its digest in driver.json, gone from which after uninstall; sudo list shows the user''s driver, sudo install refused leaving nothing'
