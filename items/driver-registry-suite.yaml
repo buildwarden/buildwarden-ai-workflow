@@ -102,3 +102,7 @@ marks:
     by: cloud/20261226T234953Z
     when: 2026-12-27T00:45:27Z
     note: 'full pass at d52942b: f1 (names-match-files reads outside the base), f2 (checks no faulty client protects); notes f3, f4, f5'
+leases:
+  - step: build
+    by: cloud/20261226T234953Z
+    until: 2026-12-27T02:45:40Z
