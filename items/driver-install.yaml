@@ -373,6 +373,13 @@ marks:
     by: cloud/20261227T210205Z
     when: 2026-12-27T21:29:17Z
     note: 'delta pass from debce705 at efb6b87f: the merge of explicit-build-input resolves its two text conflicts by keeping both sides and changes nothing else; an installed driver works with the named build input (run by hand on Linux with the fake); no new findings'
+  - step: validate/linux-any
+    result: pass
+    at:
+      buildwarden/buildwarden: efb6b87f29870a1939a1b7e1feb954f2a1ce962b
+    by: host:linux-any/linux-amd64-tester1.attended-20261226T223641Z
+    when: 2026-12-27T21:34:27Z
+    note: 'at efb6b87 with explicit inputs: warden-client conformance 25/25; fake 1.0.0/1.1.0 registry: install, list, --dockerfile build, outdated, upgrade, uninstall, and upgrade/uninstall refused during a build that then succeeds; qemu 1.0.0-dev.1 install/which/list, --script build with its digest in driver.json, gone after uninstall; sudo list shows the user''s driver, sudo install refused'
 leases:
   - step: publish
     by: cloud/20261227T210205Z
@@ -381,9 +388,6 @@ leases:
     at:
       buildwarden/buildwarden: debce705ecdafbd7b14a85e2f0b7effb1abfeeb4
     why: 'its trunk moved: build is owed first'
-  - step: validate/linux-any
-    by: host:linux-any/linux-amd64-tester1.attended-20261226T223641Z
-    until: 2026-12-28T17:29:57Z
   - step: validate/windows-any
     by: host:windows-any/windows-desktop.attended-20261227T212953Z
     until: 2026-12-28T17:30:12Z
