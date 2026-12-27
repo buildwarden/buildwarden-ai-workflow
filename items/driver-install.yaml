@@ -249,6 +249,14 @@ findings:
     by: cloud/20261227T193656Z
     found_at:
       buildwarden/buildwarden: d4e328577e0bcdee781302e408c9942c1a107a5e
+  - id: f18
+    class: note
+    rule: 'design: Reading a registry (errors say what kind of failure it was)'
+    where: buildwarden/buildwarden:driver/registry/fetch.go:241
+    text: 'The errors stay actionable (run: no such host, refused, certificate for another host or by an unknown authority, no https, TLS version, cut short, 401, 500, proxy unreachable, proxy 407), but one misleads: when the registry answers with a redirect and the host it leads to fails, the error is "https://reg.example/drivers/fake.json: no such host", and reads as if the registry''s own host were not there. Go''s text named the other host. Saying "after a redirect: no such host" would tell the two apart and still show no address. What fits no kind (a server that speaks neither TLS nor HTTP, a SOCKS proxy that fails) gives only "the connection failed, or its answer is not valid".'
+    by: cloud/20261227T193656Z
+    found_at:
+      buildwarden/buildwarden: d4e328577e0bcdee781302e408c9942c1a107a5e
 marks:
   - step: design
     result: pass
