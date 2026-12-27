@@ -109,6 +109,14 @@ findings:
     closed_at:
       buildwarden/buildwarden-specs: d45bf74be2f49b8753248cf64251d89752ca8c81
     closed_by: cloud/20261227T012901Z
+  - id: f7
+    class: note
+    rule: REG-39
+    where: buildwarden/buildwarden-specs:driver-registry/cases/registry_cases.go
+    text: 'Go''s decoder matches member names without regard to case, so a conforming registry with an unknown member such as "Location": 5 can fail a case. Read in the code by the builder, not run; the same at d52942b.'
+    by: cloud/20261227T012901Z
+    found_at:
+      buildwarden/buildwarden-specs: d45bf74be2f49b8753248cf64251d89752ca8c81
 marks:
   - step: design
     result: pass
