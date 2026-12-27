@@ -21,3 +21,30 @@ docs/design/driver-registry.md, "Micro-drivers" and "Breaks".
 - The kit derives a multi-call driver's name from its file name (`.exe` on Windows).
 - The container driver's CI runs Docker only: add Podman. buildwarden's integration.yml runs on the
   frozen copy, with `--runtime`, and stays as it is.
+
+## Decided without Jeff
+
+"The old copy" is the container driver buildwarden still builds from its own frozen source; it alone keeps
+the name `container`.
+
+- `warden`, not the drivers, gives the errors for the old settings, since the contract has a driver ignore
+  every table but its own. They are refused whenever finch, podman or docker runs, even beside the new key:
+  one file cannot serve the old copy's settings and the three.
+- `[build.driver.container]` is refused the same way when the build's input would come from it. The brief
+  does not name it; without the error it would be passed over in silence.
+- `container` still works in a preference list someone wrote, as they named it.
+- With only the old copy installed, as a release has it, `--guest container:linux` with no driver named now
+  stops. That follows from the brief; the error names the three files and `--driver container`.
+- `warden clean` passes every build this user has running, not only those of the driver it cleans: the old
+  copy and a new driver can share a runtime, and each would otherwise remove the other's live build. This
+  changes the driver contract (DRV-58).
+- The old copy's `clean` can still remove another user's running build of the three on a shared runtime: it
+  knows only its own process name, and is frozen. The guide says so.
+- A stopped runtime is met at the build's first call to it, as a named one is today, so the output directory
+  is left.
+- `WARDEN_RELAY_IMAGE` stays, for whichever of the three runs.
+- `integration.yml` stays on the old copy, but its two builds that name no driver must now name it.
+
+## Merge order
+
+buildwarden first, then buildwarden-driver-container, which moves its kit pin to it.
