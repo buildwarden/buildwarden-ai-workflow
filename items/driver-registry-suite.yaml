@@ -61,6 +61,14 @@ findings:
     by: cloud/20261226T234953Z
     found_at:
       buildwarden/buildwarden-specs: d52942bc1e3150d5a9cefd4da7037871d915caac
+  - id: f4
+    class: note
+    rule: REG-7
+    where: buildwarden/buildwarden-specs:driver-registry/cases/registry_cases.go:49
+    text: 'A names file with "registry_version": 1.0 is valid by v1.names.schema.json (JSON Schema takes 1.0 for the integer 1), and the harness''s model client accepts the same number in a driver file, but the suite decodes it into a Go int and fails 8 of the 9 registry cases with "cannot unmarshal number 1.0". The document does not say whether 1.0 is "the integer 1", so either reading may be meant; the schema and the decoder should agree.'
+    by: cloud/20261226T234953Z
+    found_at:
+      buildwarden/buildwarden-specs: d52942bc1e3150d5a9cefd4da7037871d915caac
 marks:
   - step: design
     result: pass
