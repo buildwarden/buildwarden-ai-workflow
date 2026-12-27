@@ -33,7 +33,20 @@ Brief: https://claude.ai/artifact/Gaw5d67X68y11JNSPbTdVp.
 - No native host: the first darwin and windows run of the client cases is driver-install's
   native validation against `warden`, as its note plans.
 
+- Built: the REG-28 case compares every member of a statement but `relay`, which the driver
+  contract's `describe` does not give; the document says so.
+- Built: the origin also listens in plain `http`, on `127.0.0.1` alone. A case sees there whether a
+  client takes an `http` base or follows a redirect to `http`, which nothing else shows.
+- Built: a `[registry] base` with a query or a fragment is an error, since no registry file's place
+  takes either (REG-2).
+- Built: the report's launcher field says `directory` or `https` for a registry and `exec` for a
+  client. Without it both would read "in-process".
+- Built, a fault found on the way: an `exec` target with no `env` and no `pass_env` got the whole of
+  the harness's environment, and now gets none, as the format always said.
+- Left as it is: the document's R2 still says that `describe` does not give the statement. That holds
+  for `buildwarden/buildwarden`'s `main` and no longer for its program trunk.
+
 ## After the merge
 
-- Jeff tags driver-registry (its next version), and the harness too if it changed; driver-install
-  pins it.
+- The harness changed: Jeff tags `conformance/v0.3.0-dev.10` first, which every specification's
+  `go.mod` here requires, then `driver-registry/v0.1.0-dev.<next>`; driver-install pins it.
