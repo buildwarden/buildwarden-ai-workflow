@@ -190,6 +190,14 @@ findings:
     closed_at:
       buildwarden/buildwarden: 0ce3434b3891e29068cdc2db524eacebbb8c0702
     closed_by: cloud/20261227T174716Z
+  - id: f13
+    class: fix
+    rule: 'driver-registry REG-1; LOOP.md: What goes to Jeff'
+    where: buildwarden/buildwarden:driver/registry/registry.go:94
+    text: 'The new rule refuses a valid registry address. REG-1: a client MUST accept a base that is an https URL, and the brief and the design take "an https address"; an @ is an ordinary character of a URL path. Trigger, run: WARDEN_REGISTRIES=https://cdn.jsdelivr.net/gh/acme/registry@1.2.0 (also https://unpkg.com/@acme/registry), then any command that reads registries: "has an @ after its host, which a registry''s address cannot have". %40 is refused too, so there is no way to write such an address, and hosts that serve name@version are a usual way to serve static files. The suite does not see it (it leaves out other forms of base). configuration.md says it, but no answer of Jeff''s does: the design''s line and the note''s were added with this fix. The previous finding (f9) suggested the refusal and did not weigh REG-1. The fix is the question to Jeff: (a) accept such an address, and never show it: name it by its place, in the errors of reading it too, as the host can then be the start of a password; (b) keep the refusal, and have the specification allow it first. The other half of the rule, a directory with an @ that is not there is an error, breaks no requirement and is documented: no finding.'
+    by: cloud/20261227T174716Z
+    found_at:
+      buildwarden/buildwarden: 0ce3434b3891e29068cdc2db524eacebbb8c0702
 marks:
   - step: design
     result: pass
