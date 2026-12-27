@@ -238,7 +238,12 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
     when: 2026-12-27T21:13:38Z
     note: 'qemu driver cases 1-4, 6-10 pass at 230d77f (every build names --script/--image; --dockerfile and no-input refused with 0 QEMU; build-link 995 pass 0 fail; case 10 from dry run 52167560082); old firecracker copy: direct boot and --script --image of the prepared ubuntu:24.04 pass, refusals hold. Not run: case 5, Windows guests, the old qemu copy (does not run on linux/amd64), container driver (container-any)'
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: 22f95f5b8d33fe2429e4bcf396938223f26db017
+      buildwarden/buildwarden-driver-container: 5dc5cebc8de1c2d094326bfceeabb015c90a1b60
+      buildwarden/buildwarden-driver-qemu: 230d77fbd265f14b5116c4dd3843ee05c6054583
     by: machine:windows-desktop/windows-desktop.20261227T211502Z
-    until: 2026-12-27T23:15:35Z
+    when: 2026-12-27T21:15:55Z
+    note: merged as buildwarden/buildwarden 0bfc1cfd9def066bf836a1c2cb3d7df79763f34b, buildwarden/buildwarden-driver-container f2c55f65e34f9734cb7c27b50a7505eb1682ba5c, buildwarden/buildwarden-driver-qemu 085b766d7b4fdce68e9124d44d6bd545415a714a
