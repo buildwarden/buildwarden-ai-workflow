@@ -41,6 +41,10 @@ start-up time and image size.
 - md5 is about 45% of the hashing time there. Estimates from those figures, not run: the four
   without md5, about 360 MiB/s per core; md5 on a second core beside the other three, a little
   over 400 for one connection, with no CPU saved.
+- md5 stays in the default hashes (Jeff, 2026-12-27). The set is what older and newer package
+  registries publish, so that an artifact can be matched to its registry's metadata without
+  downloading and hashing it again; Maven, for one, needs md5. He plans to let providers
+  configure the list at some point. So the route to try here is hashing in parallel.
 
 ## First steps
 
