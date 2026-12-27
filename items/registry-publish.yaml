@@ -31,6 +31,15 @@ triggers:
     by: cloud/20261227T021050Z
     raised_at: 2026-12-27T02:17:18Z
     reviewed_at: 2026-12-27T06:51:01Z
+findings:
+  - id: f1
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden-registry:.github/workflows/publish.yml:24
+    text: 'The newest commit can go unpublished while the run that says so is green. The group keeps one waiting run (GitHub''s default, queue: single), and a run that starts waiting cancels the one already waiting, whichever commit it is of. The comment ''GitHub keeps the newest, whose commit has every entry of the others'' is not true of an old run that is run again, and GitHub does not guarantee order between runs started close together. Trigger: the run of commit B is deploying or waiting in served (up to 15 minutes), the run of C, the branch''s head, waits; an older red run A is run again from its page, as the README tells a reader to do. A cancels C, then finds it is not the head and stops green, with the notice that C''s run publishes. C''s run is cancelled, so its entry, or its withdrawal of one, is not published until someone notices. Merging several drivers'' releases in a row makes this likely, and a withdrawal that does not go out leaves a withdrawn driver offered. Suggested fix: ''queue: max'' in the concurrency block, which cancels no waiting run (GitHub''s workflow syntax, concurrency.queue; allowed with cancel-in-progress: false), the head check then passing over the old ones; correct the comment, and have a test hold the line.'
+    by: cloud/20261227T064939Z
+    found_at:
+      buildwarden/buildwarden-registry: adc7d69ab896feebe3228e44d87a3e0bbbb19266
 marks:
   - step: design
     result: pass
