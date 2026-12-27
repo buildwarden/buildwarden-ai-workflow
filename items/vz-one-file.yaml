@@ -25,6 +25,14 @@ triggers:
     by: wf
     raised_at: 2026-12-27T01:57:32Z
     reviewed_at: 2026-12-27T06:50:49Z
+questions:
+  - id: q1
+    text: 'validate/macos-vz was given back twice in a row with no new commit (at buildwarden/buildwarden-driver-vz 5c9772cc8d92693d9d85c271d7fad043792c8d53); the last time: case 7 (lone driver image prepare under sudo) needs Jeff at the Mac; the command is in evidence/vz-one-file/macos-vz-5c9772cc8d92.md; cases 1 to 6 passed at 5c9772c in the attended round; this unattended session could not fetch or run git (permission refused), so nothing was re-run. What changes before it is tried again?'
+    options:
+      - retry it as it is
+    blocks: all
+    by: host:macos-vz/macbook.20261227T124005Z
+    asked_at: 2026-12-27T17:11:32Z
 marks:
   - step: build
     result: pass
@@ -56,3 +64,8 @@ leases:
   - step: validate/macos-vz
     by: host:macos-vz/macbook.20261227T124005Z
     until: 2026-12-28T13:11:08Z
+    released: 2026-12-27T17:11:32Z
+    at:
+      buildwarden/buildwarden-driver-vz: 5c9772cc8d92693d9d85c271d7fad043792c8d53
+    why: case 7 (lone driver image prepare under sudo) needs Jeff at the Mac; the command is in evidence/vz-one-file/macos-vz-5c9772cc8d92.md; cases 1 to 6 passed at 5c9772c in the attended round; this unattended session could not fetch or run git (permission refused), so nothing was re-run
+    stalled: true
