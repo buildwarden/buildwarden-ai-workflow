@@ -18,7 +18,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | driver-selection | 4 | working | build (cloud) |
 | explicit-build-input | 4 | queued | design (cloud, waits for driver-selection) |
 | explicit-build-input-firecracker | 4 | queued | build (cloud, waits for explicit-build-input) |
-| firecracker-one-file | 4 | needs-host | design-review (jeff); validate/linux-kvm (host:linux-kvm, leased to host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z) |
+| firecracker-one-file | 4 | needs-jeff | design-review (jeff) |
 | firecracker-release | 4 | queued | build (cloud, waits for driver-release) |
 | hyperv-release | 4 | queued | build (cloud, waits for driver-release) |
 | registry-publish | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
@@ -111,6 +111,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | start-guest-spec | 120 | idea |  |
 | driver-repos-guest-flag-wording | 121 | idea |  |
 | registry-spec-published-divergence | 122 | idea |  |
+| firecracker-stop-case-wording | 123 | idea |  |
+| firecracker-keep-vms-says-running | 124 | idea |  |
 
 88 items have merged (`items/done/`).
 
@@ -214,6 +216,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - start-guest-spec: an idea to scope: The driver contract's start message names only the guest's system, so a driver that states two guests of one system (vm: and container:, or two architectures) cannot tell which was asked for; no driver states two today
 - driver-repos-guest-flag-wording: an idea to scope: The vz and Firecracker drivers' guide, messages and the qemu driver's win-image-prep README still say --guest-os, which driver-selection replaces with --guest
 - registry-spec-published-divergence: an idea to scope: The driver-registry specification's Known divergence R4 says BuildWarden's registry publishes nothing, which is no longer so once registry-publish merges
+- firecracker-stop-case-wording: an idea to scope: Firecracker's AGENTS.md: the stopped-driver end case leaves no VMM for clean to kill, so its wording is out of date (seen in evidence/firecracker-one-file, the same at 05db28a)
+- firecracker-keep-vms-says-running: an idea to scope: Firecracker's --keep-vms says it left the build VM running when its VMM has already ended (seen in evidence/firecracker-one-file)
 
 ## Notes
 
