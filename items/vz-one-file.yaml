@@ -19,10 +19,12 @@ triggers:
     why: the branch changes .github/workflows/ci.yml, Makefile, cmd/warden-driver-vz/kit_test.go, go.mod, go.sum, internal/vz/command.go, internal/vz/driver.go, internal/vz/guestfiles/.gitignore, internal/vz/guestfiles/embedded.go, internal/vz/guestfiles/embedded_test.go, internal/vz/guestfiles/guestfiles.go, internal/vz/guestfiles/stub.go, internal/vz/guestfiles/stub_test.go, internal/vz/guestfiles_test.go, internal/vz/image.go, internal/vz/relay_test.go
     by: wf
     raised_at: 2026-12-27T01:57:32Z
+    reviewed_at: 2026-12-27T06:50:49Z
   - kind: surface
     why: the branch changes cmd/warden-driver-vz/kit_test.go, docs/guide.md, docs/how-it-works.md
     by: wf
     raised_at: 2026-12-27T01:57:32Z
+    reviewed_at: 2026-12-27T06:50:49Z
 marks:
   - step: build
     result: pass
@@ -38,6 +40,11 @@ marks:
     by: cloud/20261227T012901Z
     when: 2026-12-27T02:02:35Z
     note: full pass, no findings
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-27T06:50:49Z
+    note: approved on the card, 2026-12-27
 leases:
   - step: validate/macos-vz
     by: host:macos-vz/macbook.attended-20261227T020402Z
