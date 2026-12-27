@@ -105,6 +105,15 @@ findings:
     found_at:
       buildwarden/buildwarden: cc59c6f33d551dc806005efb173471d66499f0fe
       buildwarden/buildwarden-driver-qemu: dd19ffde6640647d4bbb560ff4f8e7d474724201
+  - id: f5
+    class: note
+    rule: Build (a comment says why)
+    where: buildwarden/buildwarden-driver-qemu:internal/qemu/procs_live_test.go:20
+    text: The fix holds whatever the cause, but the cause is not established, and the comment does not quite cover it. linux-kvm's failing read was /proc/<pid>/exe, while the comment's one Linux example is the command name, which is set late in an exec. As I know the kernel's order (from memory, not checked on that machine), the executable is replaced before the close-on-exec that lets Go's Start return, so that example does not explain a stale exe. Neither the builder nor this review reproduced the failure (40 runs of the two tests under load, before and after the change, all pass). The helper now reads the table only after the child's own program has written to it, which is after any exec, and it fails naming the file if the table still disagrees; linux-kvm's next make test under load is the proof. No driver code depends on the read that failed.
+    by: cloud/20261227T174716Z
+    found_at:
+      buildwarden/buildwarden: cc59c6f33d551dc806005efb173471d66499f0fe
+      buildwarden/buildwarden-driver-qemu: 0aea97485ac43e73882d2e8985995a9d03a7b8db
 marks:
   - step: design
     result: pass
