@@ -73,3 +73,7 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261226T234109Z
     when: 2026-12-26T23:59:47Z
     note: 'all five cases at 617d3d9 on the durable network warden-dev, no elevation: describe states windows/amd64, vm:windows/amd64 and BuildWardenHyperVService; doctor ready; static 21 ok; smoke 26 ok; host as found; evidence/driver-statement-hyperv/windows-hyperv-617d3d9dcf7c.md'
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261227T003503Z
+    until: 2026-12-27T02:36:05Z
