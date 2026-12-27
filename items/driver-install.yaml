@@ -127,10 +127,14 @@ marks:
     by: cloud/20261227T174716Z
     when: 2026-12-27T18:45:29Z
     note: built, CI green; the warden-client conformance target passes 25 of 25; gates run with mtools off PATH
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden: c83362426aeab8a206a1182c4086d3dd6c2e4d27
     by: cloud/20261227T174716Z
-    until: 2026-12-27T20:48:00Z
+    when: 2026-12-27T18:57:08Z
+    note: 'full pass at c8336242: f1 a mistyped registry address prints its password; f2 install with sudo into a shared folder does not see users'' builds (Jeff''s answer); f3 clean --cache can delete installed drivers on Windows; 5 notes'
+leases:
   - step: build
     by: cloud/20261227T185616Z
     until: 2026-12-27T20:56:38Z
