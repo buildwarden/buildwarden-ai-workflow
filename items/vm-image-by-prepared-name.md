@@ -32,3 +32,27 @@ the file it printed. That path differs per machine, so a shared `warden.toml` ca
 - Firecracker converts its default image on the first build today; qemu with no image is a direct boot.
 - A driver whose own repository must change (firecracker, hyperv, vz) gets an item of its own, as
   explicit-build-input-firecracker is: no machine but the cloud has every driver's repository.
+
+## Decided without Jeff
+
+"An old copy" is a driver built from buildwarden's own tree; a "separate driver" is one from its own
+repository.
+
+- Checked, on "`warden` may be able to do most of this for every driver, the old copies included": it can
+  do most, but a driver has to say which names it takes and whether one is prepared, which `image-prepare`
+  cannot today. Both are added to the contract.
+- The old copies therefore take no names. The refusal says that the driver is an old copy and gives the two
+  ways on: the separate driver, or `warden image prepare` and the file.
+- Each driver states its list of names. A name must match it exactly; any other value is a file. `ubuntu`
+  and `ubuntu:latest` are refused as too vague, with the names they could mean.
+- qemu's list is alpine:3.21, debian:bookworm, ubuntu:22.04 and ubuntu:24.04.
+- The settings are `--no-auto-prepare` with `[vm] auto_prepare`, and `--auto-update` with `[vm]
+  auto_update`. With both, at one level, the build is refused.
+- An update that cannot be checked stops the build rather than using the older copy.
+- `warden` prepares before the build starts, so preparing takes nothing from `--timeout`; the host is
+  checked before the download.
+- qemu states no default image: with none named, a Linux build stays a direct boot.
+
+## Merge order
+
+buildwarden first, then buildwarden-driver-qemu.
