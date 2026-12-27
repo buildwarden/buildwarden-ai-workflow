@@ -175,3 +175,7 @@ marks:
     by: cloud/20261227T174716Z
     when: 2026-12-27T19:13:29Z
     note: 'delta pass: f1 and f2 are really fixed (undoing either fix makes its tests fail); the two driver deltas only move the kit pin; no new finding; f3, f4 and f5 stay notes'
+leases:
+  - step: build
+    by: cloud/20261227T195559Z
+    until: 2026-12-27T21:56:15Z
