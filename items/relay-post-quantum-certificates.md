@@ -42,3 +42,10 @@ Its files are in this branch's history at 819f5941. What still bears on this ite
 - It adds the hybrid groups graviola lacks, SecP256r1MLKEM768 and SecP384r1MLKEM1024.
 - aws-lc-rs 1.19.0 brings aws-lc-sys 0.47.0, cc, cmake and pkg-config, which `deny.toml`
   bans. Its licences are unchecked.
+
+## Decided without Jeff, in the draft design
+
+- The switch is `[relay] post_quantum_ca` in `warden.toml`, on by default (decision 3).
+- A TLS 1.2 client always gets the classical chain (decision 2).
+- The relay offers ML-DSA upstream only when the claim holds an ML-DSA root (decision 8).
+- graviola goes entirely (decision 10).
