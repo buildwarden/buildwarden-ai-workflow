@@ -198,6 +198,14 @@ findings:
     by: cloud/20261227T174716Z
     found_at:
       buildwarden/buildwarden: 0ce3434b3891e29068cdc2db524eacebbb8c0702
+  - id: f14
+    class: fix
+    rule: 'design: Reading a registry (an @ is accepted only after an address''s user)'
+    where: buildwarden/buildwarden:driver/registry/registry.go:94
+    text: 'The rule tests the path and not the host. Trigger, run at this head: https://hidden%2540reg.example.com/x (a token whose @ is escaped twice) is accepted, as Go takes %25 in a host, and is then shown whole, as https://hidden%2540reg.example.com/x. The same @ in the path is refused, and the comment on "at" says it is known however often it is escaped. Unlikely to be typed, but one line closes it. Suggested fix: test u.Host with hasAt as well, and add the form to TestParseListHidesPasswords.'
+    by: cloud/20261227T174716Z
+    found_at:
+      buildwarden/buildwarden: 0ce3434b3891e29068cdc2db524eacebbb8c0702
 marks:
   - step: design
     result: pass
