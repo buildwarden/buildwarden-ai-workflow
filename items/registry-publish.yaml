@@ -24,13 +24,20 @@ triggers:
     why: publishes the list of programs warden will install by default, and adds the one workflow that may change it
     by: cloud/20261227T021050Z
     raised_at: 2026-12-27T02:17:18Z
+    reviewed_at: 2026-12-27T06:51:01Z
   - kind: surface
     why: a public address, the command registry add with its messages and exit codes, make conformance, README changes
     by: cloud/20261227T021050Z
     raised_at: 2026-12-27T02:17:18Z
+    reviewed_at: 2026-12-27T06:51:01Z
 marks:
   - step: design
     result: pass
     by: cloud/20261227T021050Z
     when: 2026-12-27T02:17:18Z
     note: designed; no question open
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-27T06:51:01Z
+    note: approved on the card, 2026-12-27
