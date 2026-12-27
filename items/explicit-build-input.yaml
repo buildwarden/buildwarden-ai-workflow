@@ -72,3 +72,7 @@ marks:
     by: jeff
     when: 2026-12-27T17:32:09Z
     note: '2026-12-27, in the cloud loop thread: "That is exactly right", with image names and automatic preparation as a follow-up'
+leases:
+  - step: build
+    by: cloud/20261227T174716Z
+    until: 2026-12-27T19:47:29Z
