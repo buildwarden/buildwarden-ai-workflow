@@ -57,6 +57,7 @@ questions:
     asked_at: 2026-12-27T07:59:05Z
     answer: 'Yes, keep it like the relay: anyone with write access can push a driver''s pre-release tag (v*-dev.*, v*-rc.*). Correct the design''s Security note and docs/releasing.md.'
     answered_at: 2026-12-27T12:11:38Z
+    applied: dd19ffde6640647d4bbb560ff4f8e7d474724201
 findings:
   - id: f1
     class: fix
