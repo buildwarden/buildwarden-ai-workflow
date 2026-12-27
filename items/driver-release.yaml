@@ -148,3 +148,7 @@ marks:
     by: cloud/20261227T121106Z
     when: 2026-12-27T12:42:28Z
     note: 'delta from buildwarden b090e1aa / buildwarden-driver-qemu 506c4415: f1 and f2 are fixed, q1 is carried; notes f3, f4; the release dry run is red only because skarnet.org did not answer'
+leases:
+  - step: build
+    by: cloud/20261227T145716Z
+    until: 2026-12-27T16:57:32Z
