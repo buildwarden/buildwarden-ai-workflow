@@ -48,6 +48,14 @@ findings:
     by: cloud/20261227T195559Z
     found_at:
       buildwarden/buildwarden-driver-vz: c8d43718def31668b33dd4378bb047603295ff8f
+  - id: f4
+    class: note
+    rule: completeness
+    where: buildwarden/buildwarden-driver-vz:tools/release/release_test.go:140
+    text: 'The stand-in codesign never fails, and the one make fails only for driver-conformance: with `codesign --verify --strict` (release.sh line 90) or `make test-assets` (line 88) removed, every test still passes. A fault for each in TestRefuses would hold them.'
+    by: cloud/20261227T195559Z
+    found_at:
+      buildwarden/buildwarden-driver-vz: c8d43718def31668b33dd4378bb047603295ff8f
 marks:
   - step: build
     result: pass
