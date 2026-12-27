@@ -13,3 +13,7 @@ work:
     branch: feat/vz-one-file
 hosts:
   - macos-vz
+leases:
+  - step: build
+    by: cloud/20261227T012901Z
+    until: 2026-12-27T03:29:49Z
