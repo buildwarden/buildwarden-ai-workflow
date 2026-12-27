@@ -13,6 +13,15 @@ work:
     branch: feat/hyperv-release
 hosts:
   - windows-hyperv
+questions:
+  - id: q1
+    text: 'The Hyper-V driver''s release needs a buildwarden kit that has driver-release (program trunk head 63ff63c1, merged today), and no tag has it: the newest, v0.7.0-dev.9, is from before it. You kept this repository''s rule that the kit pin is a tag, twice (k3-hyperv-binary q2; driver-statement-hyperv q1: ''the check stays as it is''), so the pin cannot be the trunk''s commit, as the qemu driver''s is. The workflow, code and documents do not depend on the answer; the pin, the dry run and the Windows round wait. At 63ff63c1 the driver compiles and its tests pass, tried in a scratch copy. Will you push the tag v0.7.0-dev.10 on buildwarden at 63ff63c1b2d8ab56d96fb733a23ac4a9551981f3?'
+    options:
+      - Yes, I push v0.7.0-dev.10 at 63ff63c1; the driver pins it and the check stays as it is
+      - 'No tag: change module-check.sh, its test and make pin-core here to accept a commit of buildwarden too, as the other driver repositories do'
+    blocks: build
+    by: cloud/20261227T195559Z
+    asked_at: 2026-12-27T20:00:05Z
 leases:
   - step: build
     by: cloud/20261227T195559Z
