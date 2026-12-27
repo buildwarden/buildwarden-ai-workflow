@@ -10,17 +10,17 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
 | container-micro-drivers | 4 | queued | design (cloud, waits for driver-selection) |
-| container-one-file | 4 | working | validate/container-any (host:container-any); validate/macos-any (host:macos-any) |
+| container-one-file | 4 | working | merge (cloud) |
 | container-release | 4 | queued | build (cloud, waits for driver-release) |
 | driver-auto-install | 4 | queued | design (cloud, waits for driver-install) |
 | driver-install | 4 | queued | design (cloud, waits for driver-selection) |
-| driver-release | 4 | working | build (cloud, leased to cloud/20261227T064939Z) |
-| driver-selection | 4 | working | build (cloud, leased to cloud/20261227T064939Z) |
+| driver-release | 4 | working | build (cloud) |
+| driver-selection | 4 | working | validate/macos-vz (host:macos-vz); validate/linux-kvm (host:linux-kvm); validate/windows-hyperv (host:windows-hyperv); validate/macos-any (host:macos-any) |
 | explicit-build-input | 4 | queued | design (cloud, waits for driver-selection) |
 | explicit-build-input-firecracker | 4 | queued | build (cloud, waits for explicit-build-input) |
 | firecracker-release | 4 | queued | build (cloud, waits for driver-release) |
 | hyperv-release | 4 | queued | build (cloud, waits for driver-release) |
-| registry-publish | 4 | working | build (cloud, leased to cloud/20261227T064939Z) |
+| registry-publish | 4 | pr-ready | merge (machine:windows-desktop) |
 | vz-one-file | 4 | needs-host | validate/macos-vz (host:macos-vz) |
 | vz-release | 4 | queued | build (cloud, waits for driver-release) |
 | workdir-in-context | 4 | held |  |
@@ -232,10 +232,12 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/macos-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - validate/linux-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.linux-any, so a round after any change of the branch re-runs the whole suite
 - validate/windows-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.windows-any, so a round after any change of the branch re-runs the whole suite
+- driver-release: validate/macos-any: buildwarden/buildwarden-driver-qemu lists no native.unaffected.macos-any, so every change of its branch re-runs the host
 - validate/macos-qemu: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-qemu, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-qemu: the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no native.checks.macos-qemu, so a round after any change of the branch re-runs the whole suite
 - validate/linux-kvm: the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
+- validate/macos-any: the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - explicit-build-input: validate/macos-vz: buildwarden/buildwarden-driver-container lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
 - explicit-build-input: validate/macos-qemu: buildwarden/buildwarden-driver-container lists no native.unaffected.macos-qemu, so every change of its branch re-runs the host
 - explicit-build-input: validate/linux-kvm: buildwarden/buildwarden-driver-container lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
