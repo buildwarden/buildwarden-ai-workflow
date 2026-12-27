@@ -100,6 +100,14 @@ findings:
     by: cloud/20261227T064939Z
     found_at:
       buildwarden/buildwarden: 952ff1dbec0b8cbbee2f5e879e71372dfdc001e2
+  - id: f5
+    class: note
+    rule: UX-01
+    where: buildwarden/buildwarden:docs/book/src/guide/drivers.md:530
+    text: 'The guide now says two things of qemu on arm64 Windows: the comparison table here and concepts/architecture.md:10 drop Windows from qemu''s platforms, while the linked copies'' table (drivers.md:59) and warden''s reason list windows/arm64, where a default build selects the copy. The frozen copy''s own comment (driver/qemu, procGroupAttr) says it is not a supported Windows host driver. The hosts are the ones Jeff approved in q1 and no host here can run the case, so nothing is asked of this branch but one consistent sentence, if the pages are touched again.'
+    by: cloud/20261227T064939Z
+    found_at:
+      buildwarden/buildwarden: 952ff1dbec0b8cbbee2f5e879e71372dfdc001e2
 marks:
   - step: design
     result: pass
