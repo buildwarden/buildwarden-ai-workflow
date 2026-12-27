@@ -213,7 +213,11 @@ marks:
     by: cloud/20261227T174716Z
     when: 2026-12-27T18:57:42Z
     note: 'the test helper waits until its child runs its own program; no driver code changed; the tester''s failure was not reproduced here; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: cc59c6f33d551dc806005efb173471d66499f0fe
+      buildwarden/buildwarden-driver-qemu: 0aea97485ac43e73882d2e8985995a9d03a7b8db
     by: cloud/20261227T174716Z
-    until: 2026-12-27T20:59:25Z
+    when: 2026-12-27T19:05:50Z
+    note: 'delta from buildwarden-driver-qemu 0a558de (buildwarden unchanged at cc59c6f): the test helper waits for its child''s own output before reading the process table; no assertion loosened, no driver code changed; linux-kvm''s failure not reproduced here, so its rerun is the proof; f3, f4, f5 are notes'
