@@ -20,3 +20,30 @@ docs/design/driver-registry.md, "The build input".
   since `warden` translates the Containerfile.
 - examples/ holds two Windows directories that rely on finding build.ps1.
 - driver/linuxguest's FROM lookup is also what `image prepare` uses to fetch cloud images.
+
+## Decided without Jeff
+
+"An old copy" is a driver built from buildwarden's own tree (qemu, firecracker, hyperv inside `warden`;
+container, vz beside it); the others are the drivers from their own repositories.
+
+- A script in a container needs an image: neither container driver, old or new, has a default one.
+  `warden` refuses it before anything is made. The brief calls the image optional; it still is for a VM.
+- Every build prints an `input:` line, which also names the levels it did not use. It is how someone
+  whose old `WARDEN_IMAGE` meant the relay sees it, when the build does not stop.
+- The old container copy cannot learn `WARDEN_RELAY_IMAGE`, so `warden` gives drivers that value under
+  the old name as well, and never the user's `WARDEN_IMAGE`. This ends with the old copies (K3b).
+- An image alone, or beside a Containerfile, is an error; so is an empty flag.
+- A relative path is taken from the directory `warden` runs in, the rule the config file already has.
+- For a VM, `--image` takes a file, not a catalog name such as `ubuntu:24.04`: the file that `warden
+  image prepare` prints. Taking the name of a prepared image is saved as an idea.
+- An image name for a container that is not a reference (it starts with `-`, or has a space) is refused,
+  a `FROM` included. That is the second half of the held item workdir-in-context.
+- The qemu driver's native build-link check loses its host-path `FROM` cases, as that form is gone;
+  every other case stays, its cached image now given with `--image`.
+- The contract keeps `image` and `base_image`, one per kind of guest, so the old container copy runs a
+  script in an image unchanged. The kit still prints `containerfile` for the old copies; `warden`
+  ignores it.
+
+## Merge order
+
+buildwarden first, then buildwarden-driver-container and buildwarden-driver-qemu in either order.
