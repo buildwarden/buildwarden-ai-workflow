@@ -211,10 +211,16 @@ marks:
     by: host:macos-vz/macbook.attended-20261227T203409Z
     when: 2026-12-27T20:52:42Z
     note: the design's three cases with the old vz copy at 22f95f5; evidence/explicit-build-input/macos-vz-22f95f5b8d33.md
-leases:
   - step: validate/container-any
+    result: pass
+    at:
+      buildwarden/buildwarden: 22f95f5b8d33fe2429e4bcf396938223f26db017
+      buildwarden/buildwarden-driver-container: 5dc5cebc8de1c2d094326bfceeabb015c90a1b60
+      buildwarden/buildwarden-driver-qemu: 230d77fbd265f14b5116c4dd3843ee05c6054583
     by: host:container-any/macbook.attended-20261227T203409Z
-    until: 2026-12-28T16:34:40Z
+    when: 2026-12-27T20:52:50Z
+    note: every case with finch at driver-container 5dc5ceb, the input's again with the old copy at 22f95f5; suite 35 ok, build-link passes; doctor on a second run, the driver named; evidence/explicit-build-input/container-any-5dc5cebc8de1.md
+leases:
   - step: validate/macos-qemu
     by: host:macos-qemu/macbook.attended-20261227T203409Z
     until: 2026-12-28T16:34:50Z
