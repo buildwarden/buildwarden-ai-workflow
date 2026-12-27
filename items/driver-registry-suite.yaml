@@ -36,6 +36,15 @@ triggers:
     by: cloud/20261226T225625Z
     raised_at: 2026-12-26T23:03:36Z
     reviewed_at: 2026-12-26T23:50:06Z
+findings:
+  - id: f1
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden-specs:driver-registry/cases/registry_cases.go:140
+    text: 'names-match-files reads the driver file of every name in drivers.json without first checking that it is a driver name, so it leaves the registry. Trigger: a directory registry whose drivers.json is {"registry_version":1,"names":["../../outside"]}, with a file outside.json beside the base: the case opens that file, which is not under the base, and PASSES for REG-8 though the registry has no driver file (run with the built command; names-file and driver-names fail for the name). Over https the same name makes a request outside the base. Decision 4 and the README say that the suite reads the registry''s own files and nothing else. eachDriver has the guard already. Suggested: skip or fail a name that driverName does not match here too, before Read, and add a fixture fault with such a name.'
+    by: cloud/20261226T234953Z
+    found_at:
+      buildwarden/buildwarden-specs: d52942bc1e3150d5a9cefd4da7037871d915caac
 marks:
   - step: design
     result: pass
