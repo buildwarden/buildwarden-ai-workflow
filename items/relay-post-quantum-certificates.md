@@ -31,3 +31,14 @@ https://claude.ai/artifact/SgPA8xpriQeNSY1w8YXGiX
   wanted a FIPS-validated build; this item only notes what one would need.
 - The work entries name `main`, which holds the program's code once it has landed.
   Until then the code to read is on `program/componentization`.
+
+## From `relay-tls-aws-lc-rs`
+
+Its files are in this branch's history at 819f5941. What still bears on this item:
+
+- Jeff's reason for saving it (2026-12-10): a FIPS-validated provider opens government
+  infrastructure in a way the pure-Rust providers may not match. aws-lc-rs has a FIPS
+  variant, built from aws-lc-fips-sys; its validated targets are unchecked.
+- It adds the hybrid groups graviola lacks, SecP256r1MLKEM768 and SecP384r1MLKEM1024.
+- aws-lc-rs 1.19.0 brings aws-lc-sys 0.47.0, cc, cmake and pkg-config, which `deny.toml`
+  bans. Its licences are unchecked.
