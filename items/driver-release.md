@@ -23,3 +23,36 @@ docs/design/driver-registry.md, "The registry".
   tag is pushed: say what a release does then.
 - Check every program in the initramfs for its licence, not only the kernel and BusyBox.
 - Native check: the dry run's file, installed alone, runs a build.
+
+## Decided without Jeff
+
+- linux/arm64 is released too, though no machine of ours has run a build with it: the guide names that
+  host. GitHub's arm64 Linux runs the static checks on the file, and the notes and guide say the rest.
+- A Mac file of a later release is not run on a Mac before it is published. The dry run's file is, in
+  this item; after that a test in `make test`, and `warden`'s own check at install, hold it.
+- When Alpine has removed a pinned package, the release fails, nothing is published, and that version
+  number is left unused. There is no copy to fall back to. `docs/releasing.md` says how to look first.
+- BusyBox has three more libraries linked into it: musl (MIT), utmps and skalibs (ISC). The source
+  links, the offer and the copy Jeff keeps cover them.
+- The release has a file of licence texts, `third-party-licenses.txt`, with the offer at its head. The
+  relay's releases only link the GPL's text. Someone who installs through a registry gets the driver
+  file alone, so they find the offer on the release's page, as with the relay's images.
+- The source is pinned by the SHA-512s in Alpine's recipes, and the release downloads and checks all
+  of it before it publishes. One script does that and makes Jeff's copy.
+- A released driver links its installation page at its own tag, as `main` has no such page yet and an
+  entry never changes.
+- What the five releases share is a program in the kit, `driver-release`, not a shared workflow.
+- A dry run is version `0.0.0-dryrun`, since an entry takes no `dev`, and builds the pull request's
+  head, not its merge.
+- No build of a VM in the release workflow: the native hosts do that on the item.
+
+## Needs Jeff
+
+- After the merge: push the tag `v1.0.0-dev.1` on `program/componentization`.
+- For each release: run `tools/build-vm/fetch-sources.sh` and keep the copy for three years.
+- Optional: GitHub's "immutable releases" setting on the repository, which locks a published release's
+  files and tag. The workflow already publishes the way it asks for.
+
+## Merge order
+
+buildwarden, then buildwarden-driver-qemu.
