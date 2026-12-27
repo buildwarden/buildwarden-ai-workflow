@@ -13,3 +13,7 @@ work:
     branch: feat/hyperv-release
 hosts:
   - windows-hyperv
+leases:
+  - step: build
+    by: cloud/20261227T195559Z
+    until: 2026-12-27T21:56:54Z
