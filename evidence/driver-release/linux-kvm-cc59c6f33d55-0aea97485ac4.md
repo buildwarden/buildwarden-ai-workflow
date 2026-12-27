@@ -1,6 +1,6 @@
 # driver-release: validate/linux-kvm at buildwarden cc59c6f33d55, driver-qemu 0aea97485ac4
 
-Session `linux-amd64-tester1.attended-20261226T223641Z`, 2026-12-27 19:10 to 19:55Z, on
+Session `linux-amd64-tester1.attended-20261226T223641Z`, 2026-12-27 19:10 to 19:44Z, on
 `buildwarden-linux-kvm-tester1`: Ubuntu 24.04, Linux 6.8.0-155, x86-64, 2 vCPU, 8 GB, KVM,
 QEMU 8.2.2, Go 1.27.5. Both worktrees detached and clean at the pushed heads: buildwarden
 `cc59c6f33d551dc806005efb173471d66499f0fe` (PR 218, unchanged) and buildwarden-driver-qemu
