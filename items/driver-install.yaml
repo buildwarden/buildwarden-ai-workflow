@@ -186,6 +186,10 @@ findings:
     by: cloud/20261227T174716Z
     found_at:
       buildwarden/buildwarden: 154b979ae4ba491667e63d26a9003d800866340e
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden: 0ce3434b3891e29068cdc2db524eacebbb8c0702
+    closed_by: cloud/20261227T174716Z
 marks:
   - step: design
     result: pass
