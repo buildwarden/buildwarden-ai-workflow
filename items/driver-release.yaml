@@ -122,3 +122,7 @@ marks:
     by: cloud/20261227T121106Z
     when: 2026-12-27T12:37:05Z
     note: 'q1 applied, f1 and f2 fixed, trunk merged in; gates run with mtools off PATH; the release dry run at dd19ffd is red on skarnet.org being unreachable; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261227T121106Z
+    until: 2026-12-27T14:38:34Z
