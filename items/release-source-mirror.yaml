@@ -1,0 +1,3 @@
+item: release-source-mirror
+title: A driver's release dry run and publish fail whenever one pinned upstream source host (skarnet.org for utmps and skalibs) is down, as on 2026-12-27 for 3h on PR buildwarden-driver-qemu#7; decide whether fetch-sources.sh should also take a mirror such as Alpine's distfiles, which the design's No fallback rule now refuses
+priority: 128
