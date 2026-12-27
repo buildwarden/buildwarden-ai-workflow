@@ -122,7 +122,10 @@ marks:
     by: cloud/20261226T234953Z
     when: 2026-12-27T00:45:27Z
     note: 'full pass at d52942b: f1 (names-match-files reads outside the base), f2 (checks no faulty client protects); notes f3, f4, f5'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-specs: 626f46a96e9e1f87be009573176261c8b06ed5e5
     by: cloud/20261226T234953Z
-    until: 2026-12-27T02:45:40Z
+    when: 2026-12-27T01:14:13Z
+    note: f1 to f5 fixed at 626f46a; PROGRAM=1 make check passes, CI green; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
