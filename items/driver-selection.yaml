@@ -159,19 +159,10 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261226T234109Z
     when: 2026-12-27T00:06:12Z
     note: 'all three cases at af57807, nothing configured, no elevation: build --guest windows and build with no --guest use hyperv (linked) and pass; driver which --guest linux passes hyperv over for its guests; evidence/driver-selection/windows-hyperv-af57807daf3b.md'
-leases:
   - step: build
-    by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
-    until: 2026-12-27T19:59:24Z
-    released: 2026-12-26T23:59:28Z
+    result: pass
     at:
-      buildwarden/buildwarden: af57807daf3b818740e148fbdedfdce057462a66
-    why: the fix is a choice in Decision 9's table (state the linked qemu copy only where -machine virt runs, i.e. arm64 hosts) or in the case; nothing to test only here, and the cloud can build it
-  - step: build
-    by: cloud/20261227T025612Z
-    until: 2026-12-27T04:56:30Z
-    released: 2026-12-27T03:06:20Z
-    why: waiting on q1
-  - step: build
+      buildwarden/buildwarden: 952ff1dbec0b8cbbee2f5e879e71372dfdc001e2
     by: cloud/20261227T064939Z
-    until: 2026-12-27T09:20:51Z
+    when: 2026-12-27T07:21:52Z
+    note: 'q1 applied: the qemu copy compiled into warden is stated for arm64 hosts only; gates run with mtools off PATH, as in CI'
