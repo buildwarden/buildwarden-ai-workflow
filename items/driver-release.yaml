@@ -237,7 +237,11 @@ marks:
     by: host:macos-qemu/macbook.attended-20261227T190957Z
     when: 2026-12-27T19:23:47Z
     note: every case at driver-qemu 0aea974, 10 included with the file of dry run 52155829530, each on its first run; build-link 1038 pass, 0 fail; evidence/driver-release/macos-qemu-0aea97485ac4.md
-leases:
   - step: validate/linux-kvm
+    result: pass
+    at:
+      buildwarden/buildwarden: cc59c6f33d551dc806005efb173471d66499f0fe
+      buildwarden/buildwarden-driver-qemu: 0aea97485ac43e73882d2e8985995a9d03a7b8db
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
-    until: 2026-12-28T15:10:26Z
+    when: 2026-12-27T19:44:47Z
+    note: 'race fix holds: 180 stressed runs of the two tests 0 fail, make test 6 of 6 exit 0; cases 1-4, 6-10 pass; case 5 (macos-qemu) and Windows guests not run'
