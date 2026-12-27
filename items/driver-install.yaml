@@ -395,3 +395,6 @@ leases:
     at:
       buildwarden/buildwarden: debce705ecdafbd7b14a85e2f0b7effb1abfeeb4
     why: 'its trunk moved: build is owed first'
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261227T214002Z
+    until: 2026-12-27T23:40:28Z
