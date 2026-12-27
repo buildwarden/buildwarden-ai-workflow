@@ -193,3 +193,7 @@ marks:
     by: cloud/20261227T195559Z
     when: 2026-12-27T20:32:16Z
     note: 'delta pass: the trunk merges resolve cleanly and driver-release''s leftovers are adapted; no new finding; f3, f4 and f5 stay notes'
+leases:
+  - step: validate/macos-any
+    by: host:macos-any/macbook.attended-20261227T203409Z
+    until: 2026-12-28T16:34:28Z
