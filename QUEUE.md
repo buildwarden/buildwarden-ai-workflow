@@ -13,12 +13,12 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | container-release | 4 | queued | build (cloud, waits for driver-release) |
 | driver-auto-install | 4 | queued | design (cloud, waits for driver-install) |
 | driver-install | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
-| driver-release | 4 | needs-jeff | build (cloud, waits for q1) |
+| driver-release | 4 | working | build (cloud) |
 | explicit-build-input | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | explicit-build-input-firecracker | 4 | queued | build (cloud, waits for explicit-build-input) |
 | firecracker-release | 4 | queued | build (cloud, waits for driver-release) |
 | hyperv-release | 4 | queued | build (cloud, waits for driver-release) |
-| registry-publish | 4 | unknown | see Notes |
+| registry-publish | 4 | pr-ready | merge (machine:windows-desktop) |
 | vz-one-file | 4 | needs-host | validate/macos-vz (host:macos-vz) |
 | vz-release | 4 | queued | build (cloud, waits for driver-release) |
 | workdir-in-context | 4 | held |  |
@@ -119,7 +119,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
 - driver-install: design-review: the final design review, for seam (the driver contract's lookup gains the install folder; warden becomes the driver-registry specification's first client), security (warden downloads a program and runs it on the host; an entry with no digest is installed unchecked; sudo warden runs a driver from a folder the user can write to), surface (five new warden driver commands, two environment variables, versions in driver list, errors for two config keys)
-- driver-release: q1 (blocks build): f1: the approved design says only Jeff can push a v* tag, but the rulesets reserve only vX.Y.Z; v*-dev.* and v*-rc.* are open to anyone with write access, as in the relay. Keep that, or restrict pre-release tags too? (On a card in the cloud loop thread.)
 - explicit-build-input: design-review: the final design review, for seam (the driver contract changes: capabilities.containerfile leaves it, start.image and start.base_image are one per kind of guest, the relay variable is renamed; schema and suite follow), security (a repository's warden.toml can now name a build's script, Containerfile and image; an image name that would read as an option is refused), surface (new flags, variables and warden.toml tables, an input line on every build, new errors, four breaks), departure (the brief calls a script's image optional; for a container the design requires one, since no container driver has a default)
 
 ## As Jeff chooses, 4: saved for scoping
@@ -261,6 +260,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/linux-kvm: the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/windows-hyperv: the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
+- config.yaml names no profile for buildwarden/buildwarden-registry, so no gate runs there and no changed path raises a design review
 - the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-vz: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
-- item registry-publish: gh api repos/buildwarden/buildwarden-registry/pulls/2 --jq {number: .number, base: .base.ref, head: .head.sha, branch: .head.ref, mergeable: (.mergeable_state // "unknown"), merge_commit: (if .merged then (.merge_commit_sha // "") else "" end), draft: (.draft // false), merged: (.merged // false)}: exit status 1: gh: GitHub access to this repository is not enabled for this session. If this is the new name of a repository that this session has, use the old name. For any other repository: If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to the repository you need, then retry. If add_repo answers that read access is already available and you need GitHub API or write access, call add_repo again with access:"push" to attach the repository with credentials. If this session has no add_repo tool, it cannot add a repository itself: use another way your instructions give to reach the repository if there is one, and otherwise say so in your answer and go on with whatever does not need it. (HTTP 403)
