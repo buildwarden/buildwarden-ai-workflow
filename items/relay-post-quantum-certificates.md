@@ -19,6 +19,8 @@ https://claude.ai/artifact/SgPA8xpriQeNSY1w8YXGiX
   one operating system to support, Linux.
 - 2026-12-27: designed now, built first after the componentization program lands; 1.0
   waits for it.
+- 2026-12-27: the draft design, as written. On resume it is checked against the code as it
+  is then; only what changed goes back to him.
 
 ## Decided without Jeff
 

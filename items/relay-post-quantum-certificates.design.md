@@ -1,6 +1,6 @@
 # relay-post-quantum-certificates: design
 
-Draft, 2026-12-27, written against `program/componentization` (specs, relay `1f8432f`,
+Approved by Jeff, 2026-12-27; written against `program/componentization` (specs, relay `1f8432f`,
 buildwarden). The item is held until the program lands: on resume, check it against the code
 as it is then, before it is marked.
 
