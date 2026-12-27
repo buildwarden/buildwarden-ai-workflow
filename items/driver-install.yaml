@@ -294,7 +294,10 @@ marks:
     by: cloud/20261227T174716Z
     when: 2026-12-27T19:34:17Z
     note: 'delta pass from 154b979a at 0ce3434b: f9''s forms, f11 and f12 fixed; f13 the new @ rule refuses valid https registry addresses (REG-1), a question for Jeff; f14 an @ escaped twice in the host is still shown; 2 notes (f15, f16)'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: d4e328577e0bcdee781302e408c9942c1a107a5e
     by: cloud/20261227T193656Z
-    until: 2026-12-27T21:37:16Z
+    when: 2026-12-27T19:50:27Z
+    note: 'q3 applied, f13, f14, f16 fixed: one function says how a registry is shown; gates run with mtools off PATH'
