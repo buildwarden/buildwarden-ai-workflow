@@ -23,6 +23,7 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/driver-install
+    pr: 220
 hosts:
   - macos-any
   - linux-any
@@ -54,7 +55,10 @@ marks:
     by: jeff
     when: 2026-12-27T17:47:17Z
     note: '2026-12-27, in the cloud loop thread: the checksum is checked during installation, and sudo warden uses the user''s installed driver'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: c83362426aeab8a206a1182c4086d3dd6c2e4d27
     by: cloud/20261227T174716Z
-    until: 2026-12-27T20:22:27Z
+    when: 2026-12-27T18:45:29Z
+    note: built, CI green; the warden-client conformance target passes 25 of 25; gates run with mtools off PATH
