@@ -154,6 +154,14 @@ findings:
     by: cloud/20261227T174716Z
     found_at:
       buildwarden/buildwarden: 154b979ae4ba491667e63d26a9003d800866340e
+  - id: f10
+    class: note
+    rule: 'design: Reading a registry (clean --cache never removes an installed driver)'
+    where: buildwarden/buildwarden:cmd/warden/clean.go:169
+    text: 'f3 is fixed for letter case on Windows. The comparison is still of names, not of folders: a WARDEN_DRIVER_DIR inside the cache that is named through a link, by a Windows short name (ANA~1), or in other letter case on macOS is still not known, and clean --cache deletes the drivers in it. By reading, not run. It takes a folder the user put in the cache under another name; the drivers can be installed again. sameFile (cmd/warden/driverinuse.go) would cover these.'
+    by: cloud/20261227T174716Z
+    found_at:
+      buildwarden/buildwarden: 154b979ae4ba491667e63d26a9003d800866340e
 marks:
   - step: design
     result: pass
