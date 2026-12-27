@@ -3,13 +3,26 @@ title: A collector failure on build-script, bootstrap or cwd reaches the build a
 kind: scoped
 priority: 5
 after:
-  - program-land
+- program-land
 brief:
-  problem: PLACEHOLDER
+  problem: The relay fetches the bootstrap settings only when the build asks for them. If that fetch fails it answers 404, the build reads that as no settings, and it trusts the image's own roots as well as the relay's certificate. bootstrap-config requires that answer today (BOOTCFG-3). A failed build script or context fetch also reads as 404; that stops the build, but with a misleading reason.
+  use_cases:
+  - The collector fails while the relay is starting, and warden stops before any build runs, naming the bootstrap settings as the cause.
+  - A build with no bootstrap settings still runs with the default.
+  - A context file that could not be fetched is reported as a failed fetch, not a missing file.
+  out_of_scope:
+  - New bootstrap settings.
+  - Retrying a failed collector (collector-reconnect-resume).
+  - The executor's own strictness (executor-initialize-conformance).
+  approach: 'While it handles the claim, the relay fetches the settings from the collector and keeps them. The collector saying there are none is a valid answer; any other failure fails the claim. The build is served the kept copy, recorded in the ledger as today; the relay still does not read the document, and the build still refuses one it cannot parse. For the build script and context files the relay answers 404 only when the collector did, and a gateway error for any other failure. The specifications change first: bootstrap-config, relay-claim and relay-guest-api, with conformance cases. The design sets a time limit for the fetch that fits inside the claim''s own.'
+  alternatives:
+  - 'Only change the relay''s answer to an error when the build asks. Turned down: it also fails closed, but later, after the build environment has started.'
 work:
-  - repository: buildwarden/buildwarden-specs
-    trunk: main
-    branch: feat/collector-failure-fails-open
-  - repository: buildwarden/buildwarden-relay
-    trunk: main
-    branch: feat/collector-failure-fails-open
+- repository: buildwarden/buildwarden-specs
+  trunk: main
+  branch: feat/collector-failure-fails-open
+- repository: buildwarden/buildwarden-relay
+  trunk: main
+  branch: feat/collector-failure-fails-open
+  after:
+  - buildwarden/buildwarden-specs
