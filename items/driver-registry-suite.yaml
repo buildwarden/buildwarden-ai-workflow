@@ -69,6 +69,14 @@ findings:
     by: cloud/20261226T234953Z
     found_at:
       buildwarden/buildwarden-specs: d52942bc1e3150d5a9cefd4da7037871d915caac
+  - id: f5
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-specs:driver-registry/v1.md:421
+    text: 'The list of what the client cases leave out (decision 8) misses two: REG-41, that a client does not take another host''s entry in place of a refused one (no case has a refused entry beside another host''s); and REG-38, the requirements of "An entry" that no bad entry breaks, such as REG-19 (an external that is not an object).'
+    by: cloud/20261226T234953Z
+    found_at:
+      buildwarden/buildwarden-specs: d52942bc1e3150d5a9cefd4da7037871d915caac
 marks:
   - step: design
     result: pass
