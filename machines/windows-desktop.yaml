@@ -1,6 +1,6 @@
 # Written by native/native-tick.sh (session). One line of reason, no logs.
 machine: windows-desktop
-last_run: 2026-12-27T06:10:03Z
+last_run: 2026-12-27T12:10:02Z
 outcome: idle
-reason: "idle: nothing is owed to windows-desktop's hosts (windows-hyperv, container-any, windows-any)"
+reason: "idle: nothing is owed to windows-desktop's hosts (windows-hyperv, container-any, windows-any); not merged: registry-publish (wf: the ruleset of program/componentization in buildwarden/buildwarden-regi"
 since: 2026-12-20T06:10:02Z
