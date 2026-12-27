@@ -11,9 +11,23 @@ work:
   - repository: buildwarden/buildwarden-driver-vz
     trunk: program/componentization
     branch: feat/vz-release
+    pr: 7
 hosts:
   - macos-vz
-leases:
+triggers:
+  - kind: security
+    why: the branch changes .github/workflows/release.yml, Makefile, cmd/warden-driver-vz/describe_test.go, go.mod, go.sum, tools/release/release.sh, tools/release/release_test.go
+    by: wf
+    raised_at: 2026-12-27T20:32:28Z
+  - kind: surface
+    why: the branch changes cmd/warden-driver-vz/describe_test.go, docs/guide.md, docs/releasing.md
+    by: wf
+    raised_at: 2026-12-27T20:32:28Z
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-vz: c8d43718def31668b33dd4378bb047603295ff8f
     by: cloud/20261227T195559Z
-    until: 2026-12-27T22:20:54Z
+    when: 2026-12-27T20:32:28Z
+    note: 'PR 7, release dry run 52167009630 green; the Mac''s half owed to macos-vz; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
