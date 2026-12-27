@@ -363,3 +363,7 @@ leases:
   - step: publish
     by: cloud/20261227T210205Z
     until: 2026-12-27T23:02:38Z
+    released: 2026-12-27T21:16:34Z
+    at:
+      buildwarden/buildwarden: debce705ecdafbd7b14a85e2f0b7effb1abfeeb4
+    why: 'its trunk moved: build is owed first'
