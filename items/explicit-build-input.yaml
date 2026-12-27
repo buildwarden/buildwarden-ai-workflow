@@ -65,6 +65,17 @@ triggers:
     by: cloud/20261227T080046Z
     raised_at: 2026-12-27T08:07:54Z
     reviewed_at: 2026-12-27T17:32:09Z
+findings:
+  - id: f1
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden:cmd/warden/input.go:293
+    text: 'A script with the image "scratch" is not refused. The design ("How it works") says of the resolved image, for a container guest: refuse no image, scratch, or a value that is not an image reference, whichever form named it. The code refuses scratch only as a Containerfile''s FROM (containerfileAt); resolveAt checks a script''s image for being empty and for its shape alone. Trigger: warden build --guest container:linux --script build.sh --image scratch (or WARDEN_IMAGE=scratch with WARDEN_SCRIPT, or image = "scratch" in a table) prints "input: script build.sh in scratch (--script, --image)" and goes on to the driver, so with a runtime running the output directory and the relay are made before the runtime refuses to pull scratch. Fix: refuse it in resolveAt with the script-needs-an-image error or one like it, naming what set it, and add the case to TestInputRefusals.'
+    by: cloud/20261227T174716Z
+    found_at:
+      buildwarden/buildwarden: 4399c9d6b0aadd43b93ffe5faf4e425ba0869531
+      buildwarden/buildwarden-driver-container: 8253e4644766d563cd6d3c8097d141bcd47f099c
+      buildwarden/buildwarden-driver-qemu: 6ab804c09cefddb50ebc7c81dafdb9289c3b4a22
 marks:
   - step: design
     result: pass
