@@ -105,10 +105,15 @@ marks:
     by: cloud/20261226T224327Z
     when: 2026-12-26T23:40:19Z
     note: 'delta pass at 201d235: f1 holds'
-leases:
   - step: validate/macos-any
+    result: pass
+    at:
+      buildwarden/buildwarden: 201d23564238e0aae80d07d376c1ed095d034d3d
+      buildwarden/buildwarden-driver-qemu: 4d74824f1bc6eae46d11657743893b92219dcb60
     by: host:macos-any/macbook.attended-20261226T234135Z
-    until: 2026-12-27T19:42:04Z
+    when: 2026-12-27T00:10:13Z
+    note: every command exit 0 on its first run, uncached; evidence/kit-lookups-outside-warden-tree/macos-any-4d74824f1bc6.md
+leases:
   - step: validate/macos-qemu
     by: host:macos-qemu/macbook.attended-20261226T234135Z
     until: 2026-12-27T19:42:14Z
