@@ -49,4 +49,4 @@ Brief: https://claude.ai/artifact/Gaw5d67X68y11JNSPbTdVp.
 ## After the merge
 
 - The harness changed: Jeff tags `conformance/v0.3.0-dev.10` first, which every specification's
-  `go.mod` here requires, then `driver-registry/v0.1.0-dev.<next>`; driver-install pins it.
+  `go.mod` here requires, then `driver-registry/v0.1.0-dev.1`; driver-install pins it.
