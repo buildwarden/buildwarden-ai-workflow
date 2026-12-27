@@ -129,3 +129,7 @@ marks:
     by: cloud/20261226T234953Z
     when: 2026-12-27T01:14:13Z
     note: f1 to f5 fixed at 626f46a; PROGRAM=1 make check passes, CI green; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
+leases:
+  - step: review
+    by: cloud/20261226T234953Z
+    until: 2026-12-27T03:14:27Z
