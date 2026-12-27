@@ -69,6 +69,14 @@ findings:
     by: cloud/20261227T174716Z
     found_at:
       buildwarden/buildwarden: c83362426aeab8a206a1182c4086d3dd6c2e4d27
+  - id: f4
+    class: note
+    rule: 'design: Errors (the two config keys)'
+    where: buildwarden/buildwarden:cmd/warden/image.go:423
+    text: 'The design has the two config-file errors stop every command that looks up a driver; image list, image verify and warden <driver> ... do not check them. The note says so, configuration.md is worded to match, and the keys have no effect in those commands, so nothing unsafe follows: a key there is silent, not obeyed.'
+    by: cloud/20261227T174716Z
+    found_at:
+      buildwarden/buildwarden: c83362426aeab8a206a1182c4086d3dd6c2e4d27
 marks:
   - step: design
     result: pass
