@@ -331,3 +331,7 @@ marks:
     by: cloud/20261227T195559Z
     when: 2026-12-27T20:17:58Z
     note: trunk merged in; cmd/driver-release uses driver/registry's definitions; gates run with mtools off PATH
+leases:
+  - step: review
+    by: cloud/20261227T195559Z
+    until: 2026-12-27T22:20:27Z
