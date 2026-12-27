@@ -1,0 +1,18 @@
+item: failed-build-never-passes
+title: 'A failed build is never reported as success: each RUN runs in its own shell, and an exit code that is unreadable, missing or a multiple of 256 counts as a failure'
+kind: scoped
+priority: 4
+after:
+  - program-land
+brief:
+  problem: PLACEHOLDER
+work:
+  - repository: buildwarden/buildwarden-specs
+    trunk: main
+    branch: feat/failed-build-never-passes
+  - repository: buildwarden/buildwarden-relay
+    trunk: main
+    branch: feat/failed-build-never-passes
+  - repository: buildwarden/buildwarden
+    trunk: main
+    branch: feat/failed-build-never-passes
