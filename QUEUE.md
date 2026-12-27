@@ -9,13 +9,12 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| container-micro-drivers | 4 | queued | design (cloud, waits for driver-selection) |
+| container-micro-drivers | 4 | queued | design (cloud, waits for explicit-build-input) |
 | container-release | 4 | queued | build (cloud, waits for driver-release) |
 | driver-auto-install | 4 | queued | design (cloud, waits for driver-install) |
-| driver-install | 4 | queued | design (cloud, waits for driver-selection) |
+| driver-install | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | driver-release | 4 | needs-jeff | build (cloud, waits for q1) |
-| driver-selection | 4 | pr-ready | merge (machine:windows-desktop) |
-| explicit-build-input | 4 | queued | design (cloud, waits for driver-selection) |
+| explicit-build-input | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | explicit-build-input-firecracker | 4 | queued | build (cloud, waits for explicit-build-input) |
 | firecracker-release | 4 | queued | build (cloud, waits for driver-release) |
 | hyperv-release | 4 | queued | build (cloud, waits for driver-release) |
@@ -111,12 +110,17 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | registry-spec-published-divergence | 122 | idea |  |
 | firecracker-stop-case-wording | 123 | idea |  |
 | firecracker-keep-vms-says-running | 124 | idea |  |
+| vm-image-by-prepared-name | 125 | idea |  |
+| build-context-key-unread | 126 | idea |  |
+| registry-spec-client-divergence | 127 | idea |  |
 
-90 items have merged (`items/done/`).
+91 items have merged (`items/done/`).
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
+- driver-install: design-review: the final design review, for seam (the driver contract's lookup gains the install folder; warden becomes the driver-registry specification's first client), security (warden downloads a program and runs it on the host; an entry with no digest is installed unchecked; sudo warden runs a driver from a folder the user can write to), surface (five new warden driver commands, two environment variables, versions in driver list, errors for two config keys)
 - driver-release: q1 (blocks build): f1: the approved design says only Jeff can push a v* tag, but the rulesets reserve only vX.Y.Z; v*-dev.* and v*-rc.* are open to anyone with write access, as in the relay. Keep that, or restrict pre-release tags too? (On a card in the cloud loop thread.)
+- explicit-build-input: design-review: the final design review, for seam (the driver contract changes: capabilities.containerfile leaves it, start.image and start.base_image are one per kind of guest, the relay variable is renamed; schema and suite follow), security (a repository's warden.toml can now name a build's script, Containerfile and image; an image name that would read as an option is refused), surface (new flags, variables and warden.toml tables, an input line on every build, new errors, four breaks), departure (the brief calls a script's image optional; for a container the design requires one, since no container driver has a default)
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -212,6 +216,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - registry-spec-published-divergence: an idea to scope: The driver-registry specification's Known divergence R4 says BuildWarden's registry publishes nothing, which is no longer so once registry-publish merges
 - firecracker-stop-case-wording: an idea to scope: Firecracker's AGENTS.md: the stopped-driver end case leaves no VMM for clean to kill, so its wording is out of date (seen in evidence/firecracker-one-file, the same at 05db28a)
 - firecracker-keep-vms-says-running: an idea to scope: Firecracker's --keep-vms says it left the build VM running when its VMM has already ended (seen in evidence/firecracker-one-file)
+- vm-image-by-prepared-name: an idea to scope: warden build --image could take the name of a prepared VM image, such as ubuntu:24.04, so a project's warden.toml need not name a file that differs per machine
+- build-context-key-unread: an idea to scope: The configuration guide documents [build] context, and warden reads the key nowhere: a value set there is ignored in silence
+- registry-spec-client-divergence: an idea to scope: The driver-registry specification's Known divergence R1 says there is no reference client, which is no longer so once driver-install merges
 
 ## Notes
 
