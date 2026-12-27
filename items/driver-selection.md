@@ -11,6 +11,9 @@ docs/design/driver-registry.md, "Guest specs" and "Selection".
 
 - 2026-12-26 (card): "Yes, file all four", at priority 4, as the briefs describe them.
 - 2026-12-26 (card): the design is approved.
+- 2026-12-27 (card, q1): the linked qemu copy is offered on arm64 hosts only, since it can't boot on
+  x86-64. There the qemu driver from its own repository is used if installed; with no VM driver
+  installed the build stops and says what to install. This corrects Decision 9's table.
 
 ## For the designer
 
