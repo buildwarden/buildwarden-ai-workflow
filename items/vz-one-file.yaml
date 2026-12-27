@@ -71,3 +71,6 @@ leases:
       buildwarden/buildwarden-driver-vz: 5c9772cc8d92693d9d85c271d7fad043792c8d53
     why: case 7 (lone driver image prepare under sudo) needs Jeff at the Mac; the command is in evidence/vz-one-file/macos-vz-5c9772cc8d92.md; cases 1 to 6 passed at 5c9772c in the attended round; this unattended session could not fetch or run git (permission refused), so nothing was re-run
     stalled: true
+  - step: validate/macos-vz
+    by: host:macos-vz/macbook.attended-20261227T171614Z
+    until: 2026-12-28T13:16:21Z
