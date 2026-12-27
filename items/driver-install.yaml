@@ -217,3 +217,7 @@ marks:
     by: cloud/20261227T174716Z
     when: 2026-12-27T19:19:40Z
     note: 'delta pass from c8336242 at 154b979a: f2 and f3 fixed; f1 only in part. f9: three other mistyped registry addresses still print the password. 3 notes (f10-f12)'
+leases:
+  - step: build
+    by: cloud/20261227T174716Z
+    until: 2026-12-27T21:19:53Z
