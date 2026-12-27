@@ -324,3 +324,7 @@ marks:
     by: cloud/20261227T193656Z
     when: 2026-12-27T19:55:03Z
     note: 'delta pass from 0ce3434b at d4e32857: q3 carried; f13, f14, f16 fixed (own forms run on the built binary); 2 new notes (f17, f18)'
+leases:
+  - step: build
+    by: cloud/20261227T195559Z
+    until: 2026-12-27T21:56:24Z
