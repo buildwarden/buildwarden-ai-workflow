@@ -87,6 +87,15 @@ findings:
       buildwarden/buildwarden: cc59c6f33d551dc806005efb173471d66499f0fe
       buildwarden/buildwarden-driver-qemu: dd19ffde6640647d4bbb560ff4f8e7d474724201
     closed_by: cloud/20261227T121106Z
+  - id: f3
+    class: note
+    rule: documentation follows the code (the kit pin)
+    where: buildwarden/buildwarden-driver-qemu:tools/win-image-prep/README.md:128
+    text: 'The kit pin moved past driver-selection, whose warden refuses --guest-os (''--guest-os is now --guest''), and this README still names ''warden build --guest-os windows'' as the next step. It blocks nothing: the line is a plan for Windows guests, which are not validated from this repository, and warden''s refusal says what to write. Suggested: ''--guest windows''.'
+    by: cloud/20261227T121106Z
+    found_at:
+      buildwarden/buildwarden: cc59c6f33d551dc806005efb173471d66499f0fe
+      buildwarden/buildwarden-driver-qemu: dd19ffde6640647d4bbb560ff4f8e7d474724201
 marks:
   - step: design
     result: pass
