@@ -1,0 +1,3 @@
+item: firecracker-stop-case-wording
+title: 'Firecracker''s AGENTS.md: the stopped-driver end case leaves no VMM for clean to kill, so its wording is out of date (seen in evidence/firecracker-one-file, the same at 05db28a)'
+priority: 123
