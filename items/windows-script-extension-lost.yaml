@@ -1,0 +1,3 @@
+item: windows-script-extension-lost
+title: A script for a Windows guest is always staged as build.ps1 and run by PowerShell, so --script build.bat fails there, while the conda-forge example says .cmd and .bat run via cmd
+priority: 133
