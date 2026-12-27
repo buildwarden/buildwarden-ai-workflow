@@ -133,3 +133,6 @@ leases:
   - step: build
     by: cloud/20261226T234953Z
     until: 2026-12-27T02:46:21Z
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261227T010002Z
+    until: 2026-12-27T03:00:28Z
