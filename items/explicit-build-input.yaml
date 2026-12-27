@@ -238,3 +238,7 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
     when: 2026-12-27T21:13:38Z
     note: 'qemu driver cases 1-4, 6-10 pass at 230d77f (every build names --script/--image; --dockerfile and no-input refused with 0 QEMU; build-link 995 pass 0 fail; case 10 from dry run 52167560082); old firecracker copy: direct boot and --script --image of the prepared ubuntu:24.04 pass, refusals hold. Not run: case 5, Windows guests, the old qemu copy (does not run on linux/amd64), container driver (container-any)'
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261227T211502Z
+    until: 2026-12-27T23:15:35Z
