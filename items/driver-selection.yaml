@@ -226,6 +226,13 @@ marks:
     by: host:macos-any/macbook.attended-20261227T075225Z
     when: 2026-12-27T07:54:23Z
     note: the five macOS commands exit 0 at aac3578, 38 packages ok, uncached; evidence/driver-selection/macos-any-aac35786c28a.md
+  - step: validate/macos-vz
+    result: pass
+    at:
+      buildwarden/buildwarden: aac35786c28a403e32e8453fa9cb210574e9b1c2
+    by: host:macos-vz/macbook.attended-20261227T075225Z
+    when: 2026-12-27T07:54:27Z
+    note: 'both cases pass at aac3578: a build with nothing configured uses vz and says so, which --guest linux gives the linked qemu; evidence/driver-selection/macos-vz-aac35786c28a.md'
 leases:
   - step: validate/windows-hyperv
     by: host:windows-hyperv/windows-desktop.attended-20261227T075202Z
@@ -233,6 +240,3 @@ leases:
   - step: validate/linux-kvm
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
     until: 2026-12-28T03:52:37Z
-  - step: validate/macos-vz
-    by: host:macos-vz/macbook.attended-20261227T075225Z
-    until: 2026-12-28T03:52:44Z
