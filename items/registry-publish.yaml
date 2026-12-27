@@ -112,7 +112,10 @@ marks:
     by: cloud/20261227T064939Z
     when: 2026-12-27T07:46:22Z
     note: 'b666922: f1 to f4 closed; make test, check and conformance pass, CI green; config.yaml names no profile for buildwarden/buildwarden-registry, so no gate runs there and no changed path raises a design review'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-registry: b666922cf882ba76a897a0cb895aaeec1595e2cd
     by: cloud/20261227T064939Z
-    until: 2026-12-27T09:48:22Z
+    when: 2026-12-27T07:51:24Z
+    note: 'delta at b666922: f1 to f4 hold, no findings'
