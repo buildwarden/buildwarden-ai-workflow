@@ -63,6 +63,9 @@ container, vz beside it); the others are the drivers from their own repositories
   TestBuildLooksForNoInput and the staging tests.
 - A script whose image is `scratch` is refused with an error of its own, `scratch (--image) is no image
   to run build.sh in`: the design refuses it and gives no words for it.
+- driver-release's trunk merged in: the qemu release's native case takes the file `image prepare`
+  prints, not `FROM alpine:3.21`; its notes and installation page ask for a `warden` later than
+  v0.7.0-dev.9, which refuses this driver, so the driver's first release needs a newer `warden` tag.
 
 ## Merge order
 
