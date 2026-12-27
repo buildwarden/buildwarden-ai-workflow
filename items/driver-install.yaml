@@ -162,6 +162,14 @@ findings:
     by: cloud/20261227T174716Z
     found_at:
       buildwarden/buildwarden: 154b979ae4ba491667e63d26a9003d800866340e
+  - id: f11
+    class: note
+    rule: 'design: Reading a registry (no message shows the address a redirect led to)'
+    where: buildwarden/buildwarden:driver/registry/fetch.go:267
+    text: 'Not in this delta; seen while checking f1. When a redirect''s Location does not parse, Go''s error holds it whole, and get passes that error on: failed to parse Location header "https://cdn.example/%zz?sig=..." (run against net/http, Go 1.26.3). It takes a server that sends a malformed address.'
+    by: cloud/20261227T174716Z
+    found_at:
+      buildwarden/buildwarden: 154b979ae4ba491667e63d26a9003d800866340e
 marks:
   - step: design
     result: pass
