@@ -1,3 +1,0 @@
-item: disk-collector-lenient-completion
-title: The disk collector reads the completion leniently, and a completion with no exit_code is recorded as success
-priority: 17

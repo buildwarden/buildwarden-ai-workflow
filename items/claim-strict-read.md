@@ -11,7 +11,7 @@ stay a MAY, and a later minor version of relay-claim narrows them to a MUST refu
 reference relies on it, which is after M6 retires the Go relay. The Rust relay's strict
 read is M2's (noted on `m2-relay-core`); this is the buildwarden-specs version and its suite
 cases. The other a21 narrowings could ride with it: BOOTCFG-14 (with
-`executor-initialize-conformance`) and COLLIN-23 (with `disk-collector-lenient-completion`).
+`executor-initialize-conformance`) and COLLIN-23 (with `failed-build-never-passes`).
 
 ## Decided by Jeff
 
