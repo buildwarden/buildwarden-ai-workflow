@@ -40,6 +40,14 @@ findings:
     by: cloud/20261227T195559Z
     found_at:
       buildwarden/buildwarden-driver-vz: c8d43718def31668b33dd4378bb047603295ff8f
+  - id: f3
+    class: note
+    rule: Documentation
+    where: buildwarden/buildwarden-driver-vz:docs/guide.md:156
+    text: '`sudo warden image prepare`, for a driver from a release, rests on sudo keeping the user''s PATH: install.sh puts warden in ~/.local/bin, and the driver goes beside it. macOS''s own sudoers sets no secure_path as far as the review knows, but nothing here can run it, and case 14 runs without sudo, so it is unproved; a Mac whose sudoers sets one answers `sudo: warden: command not found`. The trunk''s guide has the same command further down. `sudo "$(command -v warden)" image prepare --driver vz` works in both cases. The session on macos-vz can settle it without sudo rights by reading what Jeff''s `sudo -V` or /etc/sudoers says.'
+    by: cloud/20261227T195559Z
+    found_at:
+      buildwarden/buildwarden-driver-vz: c8d43718def31668b33dd4378bb047603295ff8f
 marks:
   - step: build
     result: pass
