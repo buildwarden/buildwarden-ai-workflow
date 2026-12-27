@@ -43,6 +43,15 @@ triggers:
     by: cloud/20261226T221045Z
     raised_at: 2026-12-26T22:20:42Z
     reviewed_at: 2026-12-26T22:43:30Z
+questions:
+  - id: q1
+    text: 'Decision 9''s table states the linked qemu copy for every host, and the linux-kvm case says that with a PATH lacking firecracker a build uses qemu. linux-kvm found the selection right but the build fails: the linked copy always starts QEMU with -machine virt (driver/qemu/vm.go:38, :110), an Arm machine that qemu-system-x86_64 lacks, so on any linux/amd64 host without firecracker every default build now fails at boot (before, the default there was a container build). The trunk fails the same with --driver qemu; the linked copy is frozen, so fixing its x86 machine belongs to buildwarden-driver-qemu, whose own binary on PATH passes the same build. Changing the table changes a default and that native case, so it is yours. Which should the branch do? (Depends on it: linked.go''s linkedNeeds, the drivers guide''s table, the design''s Decision 9 and linux-kvm case, and their tests.)'
+    options:
+      - 'State the linked qemu copy on arm64 hosts only (where -machine virt runs): on linux/amd64 it is passed over with ''runs on darwin/arm64, linux/arm64, windows/arm64, not linux/amd64'', so a host without firecracker or a qemu driver binary stops with ''no driver fits'' and its container hint; the linux-kvm case runs its qemu steps with warden-driver-qemu on PATH, which keeps its intent (qemu after firecracker)'
+      - Keep the table as approved and change only the linux-kvm case to put warden-driver-qemu on PATH; default builds on linux/amd64 without firecracker keep failing at boot with the linked copy until K2 replaces it
+    blocks: build
+    by: cloud/20261227T025612Z
+    asked_at: 2026-12-27T03:06:05Z
 findings:
   - id: f1
     class: fix
