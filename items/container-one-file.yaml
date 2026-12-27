@@ -75,7 +75,10 @@ marks:
     by: cloud/20261227T065610Z
     when: 2026-12-27T07:00:35Z
     note: 'case 3''s refusal now names ./cmd/warden-pause: FixableError keeps the whole context chain; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-container: 166762440a32416bb07a35d404e294a8a91ae187
     by: cloud/20261227T065610Z
-    until: 2026-12-27T09:00:56Z
+    when: 2026-12-27T07:01:43Z
+    note: 'delta from 834c2639: inContext keeps the holder context in the FixableError''s message; test checks what the kit sends'
