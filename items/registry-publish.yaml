@@ -64,6 +64,10 @@ findings:
     by: cloud/20261227T064939Z
     found_at:
       buildwarden/buildwarden-registry: adc7d69ab896feebe3228e44d87a3e0bbbb19266
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden-registry: b666922cf882ba76a897a0cb895aaeec1595e2cd
+    closed_by: cloud/20261227T064939Z
   - id: f4
     class: note
     rule: design
