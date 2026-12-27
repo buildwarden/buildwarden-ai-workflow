@@ -1,6 +1,6 @@
 # Written by native/native-tick.sh (merge). One line of reason, no logs.
 machine: windows-desktop
-last_run: 2026-12-27T00:40:02Z
-outcome: idle
-reason: "idle: no merge owed"
-since: 2026-12-27T00:40:02Z
+last_run: 2026-12-27T00:50:02Z
+outcome: waiting
+reason: "waiting: kit-lookups-outside-warden-tree waits for CI on buildwarden/buildwarden#216"
+since: 2026-12-27T00:50:02Z
