@@ -1,0 +1,3 @@
+item: guide-for-infrastructure-providers
+title: The guide should tell build infrastructure providers that they author warden.toml (drivers per guest system, provisioning, limits), and that BuildWarden is not a pass-through interface to different CI/CD providers (Jeff, 2026-12-27)
+priority: 131
