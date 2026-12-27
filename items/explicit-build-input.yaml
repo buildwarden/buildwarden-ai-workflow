@@ -86,6 +86,16 @@ findings:
       buildwarden/buildwarden: 4399c9d6b0aadd43b93ffe5faf4e425ba0869531
       buildwarden/buildwarden-driver-container: 8253e4644766d563cd6d3c8097d141bcd47f099c
       buildwarden/buildwarden-driver-qemu: 6ab804c09cefddb50ebc7c81dafdb9289c3b4a22
+  - id: f3
+    class: note
+    rule: Review
+    where: buildwarden/buildwarden:cmd/warden/stage_test.go:39
+    text: 'Tests removed that neither the design nor the note names: TestStageBuildBaseImage, the six TestResolvePath_* and the two TestResolveBuildInput* (the note names TestCharacterizeContainerfileImage, the design TestStageBuildScriptPrecedence). What they protected is gone by the brief (discovery, a file as the path, a FROM for a VM) or is held by TestInputRefusals (FROM scratch, no FROM), TestBuildContext, TestBuildLooksForNoInput and the staged goldens, so no intent is lost. A line in the note would let Jeff see it.'
+    by: cloud/20261227T174716Z
+    found_at:
+      buildwarden/buildwarden: 4399c9d6b0aadd43b93ffe5faf4e425ba0869531
+      buildwarden/buildwarden-driver-container: 8253e4644766d563cd6d3c8097d141bcd47f099c
+      buildwarden/buildwarden-driver-qemu: 6ab804c09cefddb50ebc7c81dafdb9289c3b4a22
 marks:
   - step: design
     result: pass
