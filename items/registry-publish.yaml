@@ -89,3 +89,7 @@ marks:
     by: cloud/20261227T064939Z
     when: 2026-12-27T07:41:43Z
     note: 'full pass: f1 (a re-run can cancel the newest commit''s publish run); notes f2, f3, f4'
+leases:
+  - step: build
+    by: cloud/20261227T064939Z
+    until: 2026-12-27T09:42:20Z
