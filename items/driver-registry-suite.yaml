@@ -93,6 +93,10 @@ findings:
     by: cloud/20261226T234953Z
     found_at:
       buildwarden/buildwarden-specs: d52942bc1e3150d5a9cefd4da7037871d915caac
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden-specs: 626f46a96e9e1f87be009573176261c8b06ed5e5
+    closed_by: cloud/20261226T234953Z
 marks:
   - step: design
     result: pass
