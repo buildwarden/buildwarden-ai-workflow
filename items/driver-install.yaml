@@ -210,7 +210,10 @@ marks:
     by: cloud/20261227T174716Z
     when: 2026-12-27T19:15:49Z
     note: 'f1, f3 fixed; q1/q2 applied: shared folder limit documented (f2); f8 fixed; gates run with mtools off PATH'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden: 154b979ae4ba491667e63d26a9003d800866340e
     by: cloud/20261227T174716Z
-    until: 2026-12-27T21:17:20Z
+    when: 2026-12-27T19:19:40Z
+    note: 'delta pass from c8336242 at 154b979a: f2 and f3 fixed; f1 only in part. f9: three other mistyped registry addresses still print the password. 3 notes (f10-f12)'
