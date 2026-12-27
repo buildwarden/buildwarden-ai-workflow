@@ -164,7 +164,11 @@ marks:
     by: cloud/20261227T171935Z
     when: 2026-12-27T17:21:20Z
     note: 'utmps and skalibs from Alpine''s own copy, as Jeff decided; gates run with mtools off PATH; the dry run at 0a558de is the check of the two files; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: cc59c6f33d551dc806005efb173471d66499f0fe
+      buildwarden/buildwarden-driver-qemu: 0a558de311b625a38779f1b38f133696c3ee2840
     by: cloud/20261227T171935Z
-    until: 2026-12-27T19:23:18Z
+    when: 2026-12-27T17:24:48Z
+    note: 'delta from buildwarden-driver-qemu dd19ffd (buildwarden unchanged at cc59c6f): utmps and skalibs come from Alpine''s distfiles with the sums unchanged, as Jeff decided; release dry run 52144217091 is green at 0a558de and both files matched; no new finding; f3 and f4 remain notes'
