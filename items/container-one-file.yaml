@@ -10,9 +10,24 @@ work:
   - repository: buildwarden/buildwarden-driver-container
     trunk: program/componentization
     branch: feat/container-one-file
+    pr: 10
 hosts:
   - container-any
-leases:
+  - macos-any
+triggers:
+  - kind: security
+    why: the branch changes .github/workflows/ci.yml, Makefile, cmd/warden-driver-container/static_test.go, go.mod, go.sum, internal/container/buildlink_test.go, internal/container/command.go, internal/container/container.go, internal/container/guestfiles/.gitignore, internal/container/guestfiles/embedded.go, internal/container/guestfiles/embedded_test.go, internal/container/guestfiles/guestfiles.go, internal/container/guestfiles/stub.go, internal/container/guestfiles/stub_test.go, internal/container/guestfiles_test.go, internal/container/images.go, internal/container/sourcetree.go, internal/container/sourcetree_test.go, tools/build-link/main.go
+    by: wf
+    raised_at: 2026-12-27T01:56:39Z
+  - kind: surface
+    why: the branch changes cmd/warden-driver-container/static_test.go, docs/guide.md, docs/how-it-works.md
+    by: wf
+    raised_at: 2026-12-27T01:56:39Z
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-container: 834c2639f01addd2d1d7ce5d7551e215e02a9af8
     by: cloud/20261227T012901Z
-    until: 2026-12-27T03:29:40Z
+    when: 2026-12-27T01:56:39Z
+    note: 'embeds warden-io; the driver alone passes the smoke builds in CI; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
