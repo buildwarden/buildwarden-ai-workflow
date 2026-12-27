@@ -220,10 +220,16 @@ marks:
     by: host:container-any/macbook.attended-20261227T203409Z
     when: 2026-12-27T20:52:50Z
     note: every case with finch at driver-container 5dc5ceb, the input's again with the old copy at 22f95f5; suite 35 ok, build-link passes; doctor on a second run, the driver named; evidence/explicit-build-input/container-any-5dc5cebc8de1.md
-leases:
   - step: validate/macos-qemu
+    result: pass
+    at:
+      buildwarden/buildwarden: 22f95f5b8d33fe2429e4bcf396938223f26db017
+      buildwarden/buildwarden-driver-container: 5dc5cebc8de1c2d094326bfceeabb015c90a1b60
+      buildwarden/buildwarden-driver-qemu: 230d77fbd265f14b5116c4dd3843ee05c6054583
     by: host:macos-qemu/macbook.attended-20261227T203409Z
-    until: 2026-12-28T16:34:50Z
+    when: 2026-12-27T21:01:14Z
+    note: every case at driver-qemu 230d77f, 10 included with the file of dry run 52167560082, and the old copy's builds; build-link 785 pass, 0 fail; case 3 on a second run, the session's script at fault; evidence/explicit-build-input/macos-qemu-230d77fbd265.md
+leases:
   - step: validate/linux-kvm
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
     until: 2026-12-28T16:40:36Z
