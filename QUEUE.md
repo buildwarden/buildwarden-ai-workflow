@@ -10,20 +10,20 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
 | container-micro-drivers | 4 | queued | design (cloud, waits for driver-selection) |
-| container-one-file | 4 | queued | build (cloud) |
+| container-one-file | 4 | needs-host | design-review (jeff); validate/container-any (host:container-any); validate/macos-any (host:macos-any) |
 | container-release | 4 | queued | build (cloud, waits for driver-release) |
 | driver-auto-install | 4 | queued | design (cloud, waits for driver-install) |
 | driver-install | 4 | queued | design (cloud, waits for driver-registry-suite) |
-| driver-registry-suite | 4 | working | build (cloud) |
+| driver-registry-suite | 4 | working |  |
 | driver-release | 4 | queued | design (cloud, waits for driver-registry-suite) |
 | driver-selection | 4 | working | build (cloud) |
 | explicit-build-input | 4 | queued | design (cloud, waits for driver-selection) |
 | explicit-build-input-firecracker | 4 | queued | build (cloud, waits for explicit-build-input) |
-| firecracker-one-file | 4 | queued | build (cloud) |
+| firecracker-one-file | 4 | needs-host | design-review (jeff); validate/linux-kvm (host:linux-kvm) |
 | firecracker-release | 4 | queued | build (cloud, waits for driver-release) |
 | hyperv-release | 4 | queued | build (cloud, waits for driver-release) |
 | registry-publish | 4 | queued | design (cloud, waits for driver-registry-suite) |
-| vz-one-file | 4 | queued | build (cloud) |
+| vz-one-file | 4 | needs-host | design-review (jeff); validate/macos-vz (host:macos-vz) |
 | vz-release | 4 | queued | build (cloud, waits for driver-release) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
@@ -113,6 +113,12 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | driver-repos-guest-flag-wording | 121 | idea |  |
 
 87 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- container-one-file: design-review: the final design review, for security (the branch changes .github/workflows/ci.yml, Makefile, cmd/warden-driver-container/static_test.go, go.mod, go.sum, internal/container/buildlink_test.go, internal/container/command.go, internal/container/container.go, internal/container/guestfiles/.gitignore, internal/container/guestfiles/embedded.go, internal/container/guestfiles/embedded_test.go, internal/container/guestfiles/guestfiles.go, internal/container/guestfiles/stub.go, internal/container/guestfiles/stub_test.go, internal/container/guestfiles_test.go, internal/container/images.go, internal/container/sourcetree.go, internal/container/sourcetree_test.go, tools/build-link/main.go), surface (the branch changes cmd/warden-driver-container/static_test.go, docs/guide.md, docs/how-it-works.md)
+- firecracker-one-file: design-review: the final design review, for security (the branch changes .github/workflows/ci.yml, Makefile, cmd/warden-driver-firecracker/main.go, cmd/warden-driver-firecracker/main_test.go, go.mod, go.sum, internal/firecracker/buildlink_test.go, internal/firecracker/command_test.go, internal/firecracker/deliver_linux.go, internal/firecracker/doctor.go, internal/firecracker/driver_linux.go, internal/firecracker/environment.go, internal/firecracker/guestfiles/.gitignore, internal/firecracker/guestfiles/embedded.go, internal/firecracker/guestfiles/embedded_test.go, internal/firecracker/guestfiles/guestfiles.go, internal/firecracker/guestfiles/stub.go, internal/firecracker/guestfiles/stub_test.go, internal/firecracker/guestfiles_linux_test.go, internal/firecracker/guestfiles_test.go, internal/firecracker/preflight.go, internal/firecracker/preflight_test.go, internal/firecracker/relay_test.go, tools/build-link/main.go, tools/firecracker-vm/build-kernel.sh), surface (the branch changes cmd/warden-driver-firecracker/main.go, cmd/warden-driver-firecracker/main_test.go, docs/driver.md, docs/installation.md)
+- vz-one-file: design-review: the final design review, for security (the branch changes .github/workflows/ci.yml, Makefile, cmd/warden-driver-vz/kit_test.go, go.mod, go.sum, internal/vz/command.go, internal/vz/driver.go, internal/vz/guestfiles/.gitignore, internal/vz/guestfiles/embedded.go, internal/vz/guestfiles/embedded_test.go, internal/vz/guestfiles/guestfiles.go, internal/vz/guestfiles/stub.go, internal/vz/guestfiles/stub_test.go, internal/vz/guestfiles_test.go, internal/vz/image.go, internal/vz/relay_test.go), surface (the branch changes cmd/warden-driver-vz/kit_test.go, docs/guide.md, docs/how-it-works.md)
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -219,6 +225,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-finch: the profile of buildwarden/buildwarden-driver-container at program/componentization lists no native.checks.macos-finch, so a round after any change of the branch re-runs the whole suite
 - validate/container-any: the profile of buildwarden/buildwarden-driver-container at program/componentization lists no native.checks.container-any, so a round after any change of the branch re-runs the whole suite
+- validate/macos-any: the profile of buildwarden/buildwarden-driver-container at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - validate/macos-vz: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/linux-kvm: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
