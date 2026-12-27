@@ -8,3 +8,10 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: main
     branch: feat/relay-parallel-hashing
+questions:
+  - id: q1
+    text: 'Not program work: built after the componentization program lands, as the other relay items filed on 2026-12-27'
+    blocks: all
+    resumes: program-end
+    by: jeff
+    asked_at: 2026-12-27T19:18:35Z
