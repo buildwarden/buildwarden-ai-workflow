@@ -197,3 +197,6 @@ leases:
   - step: validate/macos-any
     by: host:macos-any/macbook.attended-20261227T203409Z
     until: 2026-12-28T16:34:28Z
+  - step: validate/container-any
+    by: host:container-any/macbook.attended-20261227T203409Z
+    until: 2026-12-28T16:34:40Z
