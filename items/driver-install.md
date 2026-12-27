@@ -28,3 +28,34 @@ docs/design/driver-registry.md, "The registry" and "Install".
 - Native checks: install, replace and remove on macOS, Linux and Windows, with the driver running on
   Windows. None needs Jeff. The driver-registry suite's client cases run against `warden`.
 - Its pin needs the tag driver-registry-suite's note names.
+
+## Decided without Jeff
+
+- Under `sudo`, `warden` looks in the folder of the user who ran it, so that `sudo warden setup` and
+  `sudo warden image prepare` run the driver that user's builds run, and not an old copy built into
+  `warden`. The five new commands refuse `sudo`, unless it is given WARDEN_DRIVER_DIR. The design's
+  Security section says what this means for root.
+- `install <name>` leaves an installed driver alone; `upgrade`, or a version given by number, replaces it.
+- One version of a driver is installed at a time, and no record is kept beside it. `warden driver list`
+  shows versions by asking the drivers, where it ran none before.
+- A driver is not replaced or removed while a build runs with it, or while `warden clean` still needs
+  it. This is the same on every system.
+- A relative directory is refused for both variables: a cloned repository could otherwise supply a
+  driver. The specification says only "the path of a directory".
+- `install` reads the registry every time; `outdated` and `upgrade` use the copy, and say its date.
+- WARDEN_REGISTRIES is separated by commas, as WARDEN_DRIVER_PREFER is.
+- A `[drivers] registries` or `dir` key stops every command that looks up a driver, not only installs.
+- SSL_CERT_FILE and SSL_CERT_DIR work on macOS and Windows too. Go 1.27 does this; `warden` is on 1.26.
+  The suite needs it there, and it saves a variable of our own.
+- Nothing is retried, and there is no progress bar.
+- A driver without what it needs, such as QEMU, is installed, and the last line names what is missing.
+
+## Overlaps
+
+- explicit-build-input, designed at the same time, edits the same pages: `docs/design/driver-registry.md`
+  (its "The build input", here "Install"), `cli.md`, `configuration.md`, `overview.md`, and
+  `cmd/warden/config.go`. Neither needs the other's decisions. Whichever merges second merges the trunk in.
+- driver-release's `cmd/driver-release` in this repository has the form of an entry, of a version and of
+  a digest. Use its definitions rather than a second set, or move them where both can.
+- driver-auto-install builds on this: the default registry, `[drivers] install`, builds that read the
+  copy, the entry in `driver.json`, and what `--driver <name>@<version>` does.
