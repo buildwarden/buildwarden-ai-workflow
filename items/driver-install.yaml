@@ -90,6 +90,10 @@ findings:
     by: cloud/20261227T174716Z
     found_at:
       buildwarden/buildwarden: c83362426aeab8a206a1182c4086d3dd6c2e4d27
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden: 154b979ae4ba491667e63d26a9003d800866340e
+    closed_by: cloud/20261227T174716Z
   - id: f3
     class: fix
     rule: 'design: Reading a registry (clean --cache never removes an installed driver)'
