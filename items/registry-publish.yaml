@@ -40,6 +40,14 @@ findings:
     by: cloud/20261227T064939Z
     found_at:
       buildwarden/buildwarden-registry: adc7d69ab896feebe3228e44d87a3e0bbbb19266
+  - id: f2
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-registry:.github/workflows/publish.yml:92
+    text: 'Running only the failed jobs of an old run again can still go red. When its deploy passed and its served failed, served runs alone, with newest=true kept from the first attempt, and compares the old compiled files with a site a later merge has changed: red after 15 minutes, holding the publish group for that time. Nothing is deployed, so the site is right, but the README''s ''running an old one again changes nothing'' does not prepare a reader for it.'
+    by: cloud/20261227T064939Z
+    found_at:
+      buildwarden/buildwarden-registry: adc7d69ab896feebe3228e44d87a3e0bbbb19266
 marks:
   - step: design
     result: pass
