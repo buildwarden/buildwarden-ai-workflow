@@ -220,10 +220,17 @@ buildwarden is needed.
 
 ## Security
 
-The boundary is who can publish a program that others run. Only Jeff can push a `v*` tag (the
-repository's tag rules, unchanged), a dry run never publishes, and the only job with a token that can
-write runs no code of the repository. The packages are held to pinned SHA-256s and the published files
-to the digests the checks ran on. A digest shows that a file is the one released, not who made it:
+The boundary is who can publish a program that others run. Whoever can push a tag can publish, with no
+other approval, and that is as with the relay (Jeff, q1). Anyone with write access to the driver's
+repository can push a pre-release's tag, `v*-dev.*` or `v*-rc.*`. Only `vX.Y.Z` is reserved, to an
+admin of the organization and the one GitHub app the rule lets by. No tag can be moved or deleted. A
+tag runs the `release.yml` of its own commit, so `check-tag` guards against a mistake, not against
+someone with write access. The loop's rule, not GitHub, keeps agents from making a tag. This item
+changes no tag rule.
+
+A dry run never publishes, and the only job with a token that can write runs no code of the
+repository. The packages are held to pinned SHA-256s and the published files to the digests the checks
+ran on. A digest shows that a file is the one released, not who made it:
 nothing is signed, as the relay's releases are not. The driver's behaviour, the build link and the
 relay do not change.
 

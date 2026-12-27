@@ -2,7 +2,7 @@
 
 ## What and why
 
-Each driver repository publishes its driver and the registry entries for it when Jeff pushes a tag.
+Each driver repository publishes its driver and the registry entries for it when a tag is pushed.
 This item sets the pattern in the kit and qemu; container-release, firecracker-release,
 hyperv-release and vz-release follow it. Row 7 of K5's plan.
 Brief: https://claude.ai/artifact/596G8AzWTJfKttwEDsS7SV. Registry design: buildwarden's
@@ -59,6 +59,12 @@ docs/design/driver-registry.md, "The registry".
   system, and texts a module keeps beside code it took from elsewhere.
 - Built: the kit's change to `describe` carries a `Tier1-Allow: GLOBAL-08` trailer: the driver contract
   does not change, by Decision 3.
+- Built (f1, q1): the rule that reserves `vX.Y.Z` also lets one GitHub app by, not only an
+  organization's admin, as in the relay's repository; the texts say so.
+- Built (f2): `driver-release check` holds all that follows the location's first digest mark to the
+  file's digest, not its end alone.
+- Built: the qemu driver's kit pin now has driver-selection, so its guide says that `warden`'s old
+  compiled-in copy of the driver boots VMs on arm64 hosts only.
 - No build of a VM in the release workflow: the native hosts do that on the item.
 
 ## Needs Jeff
