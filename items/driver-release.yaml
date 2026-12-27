@@ -24,14 +24,17 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/driver-release
+    pr: 218
   - repository: buildwarden/buildwarden-driver-qemu
     trunk: program/componentization
     branch: feat/driver-release
+    pr: 7
     after:
       - buildwarden/buildwarden
 hosts:
   - macos-qemu
   - linux-kvm
+  - macos-any
 triggers:
   - kind: surface
     why: new releases with named files, the installation page's From a release, make build VERSION, the maintainers' program driver-release, describe's version and instructions link
@@ -54,7 +57,11 @@ marks:
     by: jeff
     when: 2026-12-27T06:50:58Z
     note: approved on the card, 2026-12-27
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: b090e1aa0fa9d54d187cdf158dc8adbecb636915
+      buildwarden/buildwarden-driver-qemu: 506c441576416468482cf5dc7bb79e277cf8557e
     by: cloud/20261227T064939Z
-    until: 2026-12-27T09:21:05Z
+    when: 2026-12-27T07:23:56Z
+    note: 'kit b090e1a, qemu 506c441; dry run green (run 52073531526); gates run with mtools off PATH, as in CI; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
