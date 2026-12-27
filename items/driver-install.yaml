@@ -317,7 +317,10 @@ marks:
     by: cloud/20261227T193656Z
     when: 2026-12-27T19:50:27Z
     note: 'q3 applied, f13, f14, f16 fixed: one function says how a registry is shown; gates run with mtools off PATH'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: d4e328577e0bcdee781302e408c9942c1a107a5e
     by: cloud/20261227T193656Z
-    until: 2026-12-27T21:52:48Z
+    when: 2026-12-27T19:55:03Z
+    note: 'delta pass from 0ce3434b at d4e32857: q3 carried; f13, f14, f16 fixed (own forms run on the built binary); 2 new notes (f17, f18)'
