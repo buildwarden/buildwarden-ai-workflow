@@ -54,3 +54,7 @@ marks:
     by: host:macos-any/macbook.attended-20261227T020402Z
     when: 2026-12-27T02:05:59Z
     note: make build and make test exit 0 on their first run, uncached; evidence/container-one-file/macos-any-834c2639f01a.md
+leases:
+  - step: validate/container-any
+    by: host:container-any/macbook.attended-20261227T020402Z
+    until: 2026-12-27T22:06:07Z
