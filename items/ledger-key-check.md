@@ -22,3 +22,9 @@ Brief: https://claude.ai/artifact/SgPA8xpriQeNSY1w8YXGiX ("The ledger")
 - Priority 31, that of `ledger-pq-signature`, which it replaces.
 - It does not take in `guide-for-infrastructure-providers`, still an idea; whichever is
   built second reads the other's text.
+
+## From `ledger-pq-signature`
+
+Dropped by Jeff, 2026-12-27, superseding his 2026-12-10 choice of a composite signature on
+every record. Its survey of how readers assume Ed25519 is in this branch's history at 819f5941,
+should a second scheme be wanted; the format already names its scheme.
