@@ -85,3 +85,7 @@ marks:
     by: cloud/20261227T174716Z
     when: 2026-12-27T18:42:37Z
     note: 'built in three repositories, CI green; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261227T174716Z
+    until: 2026-12-27T20:45:04Z
