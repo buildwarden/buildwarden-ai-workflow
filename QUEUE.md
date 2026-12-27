@@ -13,13 +13,12 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | container-release | 4 | queued | build (cloud, waits for driver-release) |
 | driver-auto-install | 4 | queued | design (cloud, waits for driver-install) |
 | driver-install | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
-| driver-release | 4 | working | build (cloud) |
+| driver-release | 4 | needs-host | validate/macos-qemu (host:macos-qemu); validate/linux-kvm (host:linux-kvm); validate/macos-any (host:macos-any) |
 | explicit-build-input | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | explicit-build-input-firecracker | 4 | queued | build (cloud, waits for explicit-build-input) |
 | firecracker-release | 4 | queued | build (cloud, waits for driver-release) |
 | hyperv-release | 4 | queued | build (cloud, waits for driver-release) |
-| registry-publish | 4 | unknown | see Notes |
-| vz-one-file | 4 | needs-host | validate/macos-vz (host:macos-vz) |
+| vz-one-file | 4 | needs-host | validate/macos-vz (host:macos-vz, leased to host:macos-vz/macbook.attended-20261227T171614Z) |
 | vz-release | 4 | queued | build (cloud, waits for driver-release) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | idea |  |
@@ -114,8 +113,10 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | build-context-key-unread | 126 | idea |  |
 | registry-spec-client-divergence | 127 | idea |  |
 | release-source-mirror | 128 | idea |  |
+| native-merge-hides-missing-clone | 129 | idea |  |
+| native-git-refused-by-path-form | 130 | idea |  |
 
-91 items have merged (`items/done/`).
+92 items have merged (`items/done/`).
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
@@ -220,6 +221,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - build-context-key-unread: an idea to scope: The configuration guide documents [build] context, and warden reads the key nowhere: a value set there is ignored in silence
 - registry-spec-client-divergence: an idea to scope: The driver-registry specification's Known divergence R1 says there is no reference client, which is no longer so once driver-install merges
 - release-source-mirror: an idea to scope: A driver's release dry run and publish fail whenever one pinned upstream source host (skarnet.org for utmps and skalibs) is down, as on 2026-12-27 for 3h on PR buildwarden-driver-qemu#7; decide whether fetch-sources.sh should also take a mirror such as Alpine's distfiles, which the design's No fallback rule now refuses
+- native-merge-hides-missing-clone: an idea to scope: The native merge task logs 'idle: no merge owed' when the machine lacks a clone of the repository whose merge is owed (Windows, registry PR 2, 2026-12-27); wf native -check does fail on it
+- native-git-refused-by-path-form: an idea to scope: A native session's git on the clones is refused unless written git -C .dev/checkouts/... from the root, and rev-parse and status in any form; it stalled vz-one-file on 2026-12-27. Say the relative form in the native skill and allow the two read-only commands
 
 ## Notes
 
@@ -264,4 +267,3 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/windows-hyperv: the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-vz: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
-- item registry-publish: gh api repos/buildwarden/buildwarden-registry/pulls/2 --jq {number: .number, base: .base.ref, head: .head.sha, branch: .head.ref, mergeable: (.mergeable_state // "unknown"), merge_commit: (if .merged then (.merge_commit_sha // "") else "" end), draft: (.draft // false), merged: (.merged // false)}: exit status 1: gh: GitHub access to this repository is not enabled for this session. If this is the new name of a repository that this session has, use the old name. For any other repository: If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to the repository you need, then retry. If add_repo answers that read access is already available and you need GitHub API or write access, call add_repo again with access:"push" to attach the repository with credentials. If this session has no add_repo tool, it cannot add a repository itself: use another way your instructions give to reach the repository if there is one, and otherwise say so in your answer and go on with whatever does not need it. (HTTP 403)
