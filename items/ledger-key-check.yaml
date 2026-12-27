@@ -4,6 +4,15 @@ kind: scoped
 priority: 31
 brief:
   problem: The relay reports its ledger key in the claim's reply, but warden never compares it with the key in the ledger it receives, so someone who altered the ledger on the way could sign it again with a key of their own. The documentation also does not say plainly that the ledger's own signature shows only that its records happened in that order, and that a provider attests to a ledger by signing the whole of it.
+  use_cases:
+    - A ledger altered and signed again between the relay and warden fails the build, with an error that names both keys.
+    - A provider reading the ledger specification or the guide learns that they attest to a ledger by signing the whole of it, after any cut, with a certificate of their own, post-quantum if they choose.
+  out_of_scope:
+    - A new signature scheme, a mandatory final signature, or signing records in batches. A ledger may be cut after the artifacts that matter, by design, and a signature on every record is what allows it.
+    - Pinning a relay's key ahead of time, or proving which provider ran a build.
+  approach: warden keeps the ledger key from the claim's reply and compares it with the key in the header of the ledger it receives; a difference fails the build. The ledger specification and the guide say what the ledger's signature shows and that the provider signs the whole ledger.
+  alternatives:
+    - 'Post-quantum signatures on every record (the idea ledger-pq-signature). Turned down: the signature shows order, not who made the ledger, and the provider''s own signature can be post-quantum.'
 work:
   - repository: buildwarden/buildwarden
     trunk: main
