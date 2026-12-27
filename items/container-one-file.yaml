@@ -96,3 +96,7 @@ marks:
     by: host:container-any/macbook.attended-20261227T073509Z
     when: 2026-12-27T07:42:01Z
     note: every case of the list passes at 1667624, one-file case 3 included; finch, conformance 35 ok, shell skipped as the list has it; evidence/container-one-file/container-any-166762440a32.md
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261227T074503Z
+    until: 2026-12-27T09:45:39Z
