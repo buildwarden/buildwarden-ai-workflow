@@ -381,3 +381,6 @@ leases:
     at:
       buildwarden/buildwarden: debce705ecdafbd7b14a85e2f0b7effb1abfeeb4
     why: 'its trunk moved: build is owed first'
+  - step: validate/linux-any
+    by: host:linux-any/linux-amd64-tester1.attended-20261226T223641Z
+    until: 2026-12-28T17:29:57Z
