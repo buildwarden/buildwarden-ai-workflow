@@ -172,13 +172,18 @@ marks:
     by: cloud/20261227T171935Z
     when: 2026-12-27T17:24:48Z
     note: 'delta from buildwarden-driver-qemu dd19ffd (buildwarden unchanged at cc59c6f): utmps and skalibs come from Alpine''s distfiles with the sums unchanged, as Jeff decided; release dry run 52144217091 is green at 0a558de and both files matched; no new finding; f3 and f4 remain notes'
+  - step: validate/macos-any
+    result: pass
+    at:
+      buildwarden/buildwarden: cc59c6f33d551dc806005efb173471d66499f0fe
+      buildwarden/buildwarden-driver-qemu: 0a558de311b625a38779f1b38f133696c3ee2840
+    by: host:macos-any/macbook.attended-20261227T173311Z
+    when: 2026-12-27T17:36:25Z
+    note: buildwarden's five macOS commands at cc59c6f (39 packages ok) and driver-qemu's make build and make test at 0a558de (6 ok) exit 0, uncached; evidence/driver-release/macos-any-cc59c6f33d55-0a558de311b6.md
 leases:
   - step: validate/linux-kvm
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
     until: 2026-12-28T13:26:02Z
-  - step: validate/macos-any
-    by: host:macos-any/macbook.attended-20261227T173311Z
-    until: 2026-12-28T13:33:16Z
   - step: validate/macos-qemu
     by: host:macos-qemu/macbook.attended-20261227T173311Z
     until: 2026-12-28T13:33:23Z
