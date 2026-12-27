@@ -57,6 +57,12 @@ container, vz beside it); the others are the drivers from their own repositories
 - The container driver's `make build-link` now names that driver: `warden` picks a VM where one fits.
 - The test of a Containerfile's `FROM` as a VM's image (TestCharacterizeContainerfileImage) went with
   the lookup; another holds which image field each kind of guest gets.
+- More tests went with what they tested, none of which exists any more: TestStageBuildBaseImage (a
+  `FROM` for a VM), the six TestResolvePath_* (a file as the path) and the two TestResolveBuildInput*
+  (the lookup). What still holds of them is in TestInputRefusals, TestBuildContext,
+  TestBuildLooksForNoInput and the staging tests.
+- A script whose image is `scratch` is refused with an error of its own, `scratch (--image) is no image
+  to run build.sh in`: the design refuses it and gives no words for it.
 
 ## Merge order
 
