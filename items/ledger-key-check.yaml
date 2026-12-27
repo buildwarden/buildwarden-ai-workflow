@@ -17,3 +17,10 @@ work:
   - repository: buildwarden/buildwarden
     trunk: main
     branch: feat/ledger-key-check
+questions:
+  - id: q1
+    text: 'Jeff, 2026-12-27: designed now, built after the componentization program lands'
+    blocks: all
+    resumes: program-end
+    by: jeff
+    asked_at: 2026-12-27T18:50:57Z
