@@ -11,6 +11,9 @@ docs/design/driver-registry.md, "The build input".
 
 - 2026-12-26 (card): "Yes, with both recommendations": both items at priority 4; the relay image's
   variable becomes WARDEN_RELAY_IMAGE; `warden build` takes a directory only.
+- 2026-12-27 (cloud loop thread, design review): "That is exactly right": the design is approved. Images
+  named as `ubuntu:24.04`, prepared automatically by default, are a follow-up item (the idea
+  vm-image-by-prepared-name), not this one.
 
 ## For the designer
 
