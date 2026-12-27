@@ -27,6 +27,9 @@ docs/design/driver-registry.md, "The registry" and "Install".
   - On `sudo warden`: "it should be the installed one from the user's perspective. If another user has the
     ability to change a sudo-authorized user's files and home-directory, the chance they wouldn't also have
     sudo privileges is low enough I don't think it's a security boundary worth enforcing". Decision 7 stands.
+- 2026-12-27 (card, q1 and q2, one question): "Only document it": the guide and the commands' help say that
+  in a folder shared by several users the builds of other users are not checked. Nothing is printed when a
+  command runs, and none refuses.
 
 ## For the designer
 
