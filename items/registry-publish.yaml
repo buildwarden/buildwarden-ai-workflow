@@ -19,3 +19,7 @@ work:
   - repository: buildwarden/buildwarden-registry
     trunk: program/componentization
     branch: feat/registry-publish
+leases:
+  - step: design
+    by: cloud/20261227T021050Z
+    until: 2026-12-27T04:11:32Z
