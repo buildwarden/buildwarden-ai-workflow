@@ -37,13 +37,20 @@ triggers:
     why: new releases with named files, the installation page's From a release, make build VERSION, the maintainers' program driver-release, describe's version and instructions link
     by: cloud/20261227T021050Z
     raised_at: 2026-12-27T02:17:14Z
+    reviewed_at: 2026-12-27T06:50:58Z
   - kind: security
     why: a new workflow whose publish job can write releases and publishes programs that others run
     by: cloud/20261227T021050Z
     raised_at: 2026-12-27T02:17:14Z
+    reviewed_at: 2026-12-27T06:50:58Z
 marks:
   - step: design
     result: pass
     by: cloud/20261227T021050Z
     when: 2026-12-27T02:17:14Z
     note: designed; no question open
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-27T06:50:58Z
+    note: approved on the card, 2026-12-27
