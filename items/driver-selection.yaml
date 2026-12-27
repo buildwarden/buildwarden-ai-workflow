@@ -212,7 +212,10 @@ marks:
     by: cloud/20261227T064939Z
     when: 2026-12-27T07:46:27Z
     note: f4 and f5 fixed at aac3578; gates run with mtools off PATH, as in CI
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: aac35786c28a403e32e8453fa9cb210574e9b1c2
     by: cloud/20261227T064939Z
-    until: 2026-12-27T09:48:35Z
+    when: 2026-12-27T07:51:28Z
+    note: 'delta at aac3578: f4 and f5 hold; note f6'
