@@ -84,7 +84,8 @@ later; what the old copies call there keeps its results.
 
 **buildwarden-driver-qemu**: takes the kit; states the list; answers the three requests above; the direct
 boot, the Windows layer and the judging of an image's chain do not change. A name's image is judged as
-any file is.
+any file is. The UEFI firmware, looked for only once a build has begun today, is checked in the probe of a
+build that boots an image, one to come included.
 
 **The drivers that get their own items** fit the contract so, and nothing of theirs is built here:
 
