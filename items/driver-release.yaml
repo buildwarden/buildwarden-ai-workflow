@@ -32,7 +32,18 @@ work:
 hosts:
   - macos-qemu
   - linux-kvm
-leases:
-  - step: design
+triggers:
+  - kind: surface
+    why: new releases with named files, the installation page's From a release, make build VERSION, the maintainers' program driver-release, describe's version and instructions link
     by: cloud/20261227T021050Z
-    until: 2026-12-27T04:11:20Z
+    raised_at: 2026-12-27T02:17:14Z
+  - kind: security
+    why: a new workflow whose publish job can write releases and publishes programs that others run
+    by: cloud/20261227T021050Z
+    raised_at: 2026-12-27T02:17:14Z
+marks:
+  - step: design
+    result: pass
+    by: cloud/20261227T021050Z
+    when: 2026-12-27T02:17:14Z
+    note: designed; no question open
