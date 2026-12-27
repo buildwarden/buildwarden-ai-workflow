@@ -46,7 +46,19 @@ container, vz beside it); the others are the drivers from their own repositories
 - The contract keeps `image` and `base_image`, one per kind of guest, so the old container copy runs a
   script in an image unchanged. The kit still prints `containerfile` for the old copies; `warden`
   ignores it.
+- Building it: the fixes name the config file in use when `--config` or `WARDEN_CONFIG` chose it, and
+  say how a VM driver's name is dropped (`--driver`, `WARDEN_DRIVER` or `[runtime] driver`).
+- A file that cannot be read, or a Containerfile instruction `warden` cannot translate, now stops the
+  build before anything is made, as the design's errors do.
+- `WARDEN_IMAGE` is in every driver's environment, empty when no relay image is set, so that a driver
+  never meets the user's value.
+- `dockerfile` joins the flag names a driver may not declare, as `script` and `image` are.
+- The old container copy's errors still say `WARDEN_IMAGE`; the guide says so.
+- The container driver's `make build-link` now names that driver: `warden` picks a VM where one fits.
+- The test of a Containerfile's `FROM` as a VM's image (TestCharacterizeContainerfileImage) went with
+  the lookup; another holds which image field each kind of guest gets.
 
 ## Merge order
 
 buildwarden first, then buildwarden-driver-container and buildwarden-driver-qemu in either order.
+Both drivers pin the kit to this item's buildwarden branch; they move to the merge commit after it.
