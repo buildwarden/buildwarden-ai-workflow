@@ -42,3 +42,7 @@ leases:
   - step: validate/macos-vz
     by: host:macos-vz/macbook.attended-20261227T020402Z
     until: 2026-12-27T22:04:20Z
+    released: 2026-12-27T02:08:32Z
+    at:
+      buildwarden/buildwarden-driver-vz: 5c9772cc8d92693d9d85c271d7fad043792c8d53
+    why: cases 1 to 6 of the note pass at 5c9772c, evidence/vz-one-file/macos-vz-5c9772cc8d92.md; case 7, image prepare under sudo, is Jeff's to run
