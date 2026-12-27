@@ -45,21 +45,30 @@ triggers:
     why: 'the driver contract changes: capabilities.containerfile leaves it, start.image and start.base_image are one per kind of guest, the relay variable is renamed; schema and suite follow'
     by: cloud/20261227T080046Z
     raised_at: 2026-12-27T08:07:54Z
+    reviewed_at: 2026-12-27T17:32:09Z
   - kind: security
     why: a repository's warden.toml can now name a build's script, Containerfile and image; an image name that would read as an option is refused
     by: cloud/20261227T080046Z
     raised_at: 2026-12-27T08:07:54Z
+    reviewed_at: 2026-12-27T17:32:09Z
   - kind: surface
     why: new flags, variables and warden.toml tables, an input line on every build, new errors, four breaks
     by: cloud/20261227T080046Z
     raised_at: 2026-12-27T08:07:54Z
+    reviewed_at: 2026-12-27T17:32:09Z
   - kind: departure
     why: the brief calls a script's image optional; for a container the design requires one, since no container driver has a default
     by: cloud/20261227T080046Z
     raised_at: 2026-12-27T08:07:54Z
+    reviewed_at: 2026-12-27T17:32:09Z
 marks:
   - step: design
     result: pass
     by: cloud/20261227T080046Z
     when: 2026-12-27T08:07:54Z
     note: designed; no question open
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-27T17:32:09Z
+    note: '2026-12-27, in the cloud loop thread: "That is exactly right", with image names and automatic preparation as a follow-up'
