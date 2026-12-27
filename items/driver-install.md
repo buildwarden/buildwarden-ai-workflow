@@ -92,7 +92,9 @@ docs/design/driver-registry.md, "The registry" and "Install".
   `cmd/warden/config.go`. Neither needs the other's decisions. Whichever merges second merges the trunk in.
 - driver-release's `cmd/driver-release` in this repository has the form of an entry, of a version and of
   a digest. Use its definitions rather than a second set, or move them where both can.
-  Built: they are in `driver/registry` (File, Entry, ValidVersion, Digest, the schema's copy). The second of the
-  two to merge makes `cmd/driver-release` use them, and drops its own schema copy and patterns.
+  Built: they are in `driver/registry`, and `cmd/driver-release`, which merged first, uses them: `Entry`,
+  `ValidVersion`, `DigestMark` and `Digest`, and in its test the schema's copy. What it writes, prints and
+  refuses is unchanged. Its module needs golang.org/x/mod now, which a driver's repository gets in its go.mod
+  when it moves its kit pin.
 - driver-auto-install builds on this: the default registry, `[drivers] install`, builds that read the
   copy, the entry in `driver.json`, and what `--driver <name>@<version>` does.
