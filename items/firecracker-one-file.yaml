@@ -23,6 +23,15 @@ triggers:
     why: the branch changes cmd/warden-driver-firecracker/main.go, cmd/warden-driver-firecracker/main_test.go, docs/driver.md, docs/installation.md
     by: wf
     raised_at: 2026-12-27T01:57:40Z
+findings:
+  - id: f1
+    class: note
+    rule: 'Standards: user documentation'
+    where: buildwarden/buildwarden-driver-firecracker:docs/installation.md:82
+    text: The upgrading paragraph says of the four old files in dist/ that nothing reads them now and they can be removed. The frozen firecracker copy linked into warden still reads them beside warden, and the same section's last paragraph says when that copy runs (warden finds no warden-driver-firecracker). A reader who removes them and then falls back to the linked copy loses its boot assets. Suggest 'This driver no longer reads them'. The merged qemu guide has the same words.
+    by: cloud/20261227T012901Z
+    found_at:
+      buildwarden/buildwarden-driver-firecracker: 1a2d0cfa8fc4915eae169d845a73af45ddac591b
 marks:
   - step: build
     result: pass
