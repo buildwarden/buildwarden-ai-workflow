@@ -32,6 +32,14 @@ findings:
     by: cloud/20261227T195559Z
     found_at:
       buildwarden/buildwarden-driver-firecracker: 0e509ef971a1defca9ec8603fca0c2f674f39701
+  - id: f2
+    class: note
+    rule: GLOBAL-01
+    where: buildwarden/buildwarden-driver-firecracker:tools/firecracker-vm/sources_test.go:213
+    text: 'The comment of TestFetchSources has one line of about 125 characters ("directory, their upstream files and the licence texts in those, and downloads nothing it has; and it stops, saying which,") among lines wrapped at 80: wrap it again.'
+    by: cloud/20261227T195559Z
+    found_at:
+      buildwarden/buildwarden-driver-firecracker: 0e509ef971a1defca9ec8603fca0c2f674f39701
 marks:
   - step: build
     result: pass
