@@ -64,7 +64,10 @@ marks:
     by: cloud/20261227T195559Z
     when: 2026-12-27T20:32:28Z
     note: 'PR 7, release dry run 52167009630 green; the Mac''s half owed to macos-vz; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden-driver-vz: c8d43718def31668b33dd4378bb047603295ff8f
     by: cloud/20261227T195559Z
-    until: 2026-12-27T22:33:29Z
+    when: 2026-12-27T20:37:51Z
+    note: 'full pass at c8d43718: f1 (the guide''s --guest is refused by warden v0.7.0-dev.9, the version it asks for) and f2 (the caller''s environment can change the released file or skip a check); notes f3, f4'
