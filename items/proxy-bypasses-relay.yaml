@@ -3,16 +3,31 @@ title: The executor and the reference claimant honour HTTP_PROXY and NO_PROXY, s
 kind: scoped
 priority: 6
 after:
-  - program-land
+- program-land
 brief:
-  problem: PLACEHOLDER
+  problem: With HTTP_PROXY set, warden sends the claim and its two tokens to the proxy when the relay is not on loopback (Firecracker, Hyper-V and vz), and accepts the proxy's answer as the relay's, certificate included. Inside a build, warden-io follows the same variables, and podman copies the host's into the build container, where the build has no route to the proxy and fails.
+  use_cases:
+  - A developer behind a company proxy runs a Firecracker, Hyper-V or vz build, and the claim goes straight to the local relay.
+  - The same developer runs a container build under podman, and the host's proxy settings do not reach the build.
+  - The relay's release still downloads through that proxy.
+  out_of_scope:
+  - A proxy between the relay and the internet.
+  - 'A proxy setting for future cloud drivers: one that needs it asks for it explicitly, when the first is designed.'
+  approach: warden connects directly for the claim, as its tunnel to the relay already does; the claim is made in one place, so every driver gets this. warden-io connects directly to the relay for all its requests. The container driver stops podman from passing the host's proxy variables into the build. Downloads that go out to the internet keep following the proxy settings. relay-claim, first, says that a claimant does not use a proxy taken from its environment.
+  alternatives:
+  - 'A switch in each local driver. Turned down: the drivers do not make the claim, so it would be the same rule written five times.'
+  - 'Keep the claim following the proxy (Jeff, 2026-12-18, relay-claim-attempt-timeout q1, 2b). Replaced on 2026-12-27: the tunnel already ignores the proxy, so a setup that needs one does not work.'
 work:
-  - repository: buildwarden/buildwarden-specs
-    trunk: main
-    branch: feat/proxy-bypasses-relay
-  - repository: buildwarden/buildwarden
-    trunk: main
-    branch: feat/proxy-bypasses-relay
-  - repository: buildwarden/buildwarden-driver-container
-    trunk: main
-    branch: feat/proxy-bypasses-relay
+- repository: buildwarden/buildwarden-specs
+  trunk: main
+  branch: feat/proxy-bypasses-relay
+- repository: buildwarden/buildwarden
+  trunk: main
+  branch: feat/proxy-bypasses-relay
+  after:
+  - buildwarden/buildwarden-specs
+- repository: buildwarden/buildwarden-driver-container
+  trunk: main
+  branch: feat/proxy-bypasses-relay
+  after:
+  - buildwarden/buildwarden

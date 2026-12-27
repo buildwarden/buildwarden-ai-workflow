@@ -2,6 +2,10 @@
 
 ## What and why
 
+The brief is in the item's file. Brief: https://claude.ai/artifact/7UV81DhQPU3AwRGixy395x. The findings behind it: https://claude.ai/artifact/QE95yAgHyGMjryAAXMZgRD.
+It takes in `podman-proxy-env-in-build`, dropped the same day: podman's `--http-proxy`
+defaults to true, so the build container inherits the host's proxy variables.
+
 Filed 2026-12-09 from the old loop's `backlog/native-gaps.yaml` and `backlog/observations.yaml`, on the frozen `workflow` branch of buildwarden/buildwarden (the cut-over's step 11), on Jeff's word.
 
 The relay is meant to be the build's one network path, but two clients use Go's default
@@ -25,3 +29,6 @@ S2 was folded into the relay-only M5 on 2026-12-03. The fix is small: a transpor
 
 - 2026-12-09: after the program. He treats it as a bug more than anything else, so it does not
   break the freeze.
+- 2026-12-27: setting up a local relay never follows the proxy environment. This replaces his
+  choice of 2026-12-18 (`relay-claim-attempt-timeout` q1, 2b).
+- 2026-12-27: approved the brief as written, to start after the program lands.
