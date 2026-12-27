@@ -103,3 +103,7 @@ marks:
     by: cloud/20261227T064939Z
     when: 2026-12-27T07:41:39Z
     note: 'full pass: f1 (the design says only Jeff can push a pre-release tag; the rulesets don''t); note f2'
+leases:
+  - step: build
+    by: cloud/20261227T121106Z
+    until: 2026-12-27T14:11:52Z
