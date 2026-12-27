@@ -1,0 +1,16 @@
+item: relay-post-quantum-certificates
+title: The relay presents and accepts post-quantum (ML-DSA) certificates beside classical ones, on aws-lc-rs; the specifications allow two authorities before 1.0
+kind: scoped
+priority: 6
+brief:
+  problem: The relay's HTTPS interception uses classical certificates only, on both sides. Toward the build it has one RSA authority, and relay-claim, relay-guest-api and executor-initialize each assume exactly one, which 1.0 would fix in place. Toward upstream sites it cannot check an ML-DSA certificate, because its TLS library (rustls-graviola 0.4.6) has no ML-DSA.
+work:
+  - repository: buildwarden/buildwarden-specs
+    trunk: main
+    branch: feat/relay-post-quantum-certificates
+  - repository: buildwarden/buildwarden-relay
+    trunk: main
+    branch: feat/relay-post-quantum-certificates
+  - repository: buildwarden/buildwarden
+    trunk: main
+    branch: feat/relay-post-quantum-certificates
