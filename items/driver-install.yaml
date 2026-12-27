@@ -54,6 +54,8 @@ questions:
     blocks: build
     by: cloud/20261227T185616Z
     asked_at: 2026-12-27T18:57:24Z
+    answer: 'Only document it (Jeff, card, 2026-12-27): the guide and the commands'' help say that with WARDEN_DRIVER_DIR set other users'' builds are not checked, in both directions; nothing is printed when a command runs, and none refuses.'
+    answered_at: 2026-12-27T19:05:37Z
   - id: q2
     text: 'f2: with one drivers'' folder for a whole machine, sudo warden driver install, upgrade and uninstall see only root''s own builds, so they can replace or remove a driver that another user''s build is using. Warn, refuse, or document?'
     options:
