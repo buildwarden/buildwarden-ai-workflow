@@ -16,6 +16,8 @@ Brief: https://claude.ai/artifact/SgPA8xpriQeNSY1w8YXGiX ("The ledger")
 - 2026-12-27: a ledger may be cut short by design, so that a long build, check and test
   run can drop what follows the artifacts that matter.
 - 2026-12-27: the brief, including this check and closing `ledger-pq-signature`.
+- 2026-12-27: the draft design, as written. On resume it is checked against the code as it
+  is then; only what changed goes back to him.
 
 ## Decided without Jeff
 

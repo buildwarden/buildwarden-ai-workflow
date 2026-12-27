@@ -1,6 +1,6 @@
 # ledger-key-check: design
 
-Draft, 2026-12-27, written against buildwarden's `program/componentization`. The item is held
+Approved by Jeff, 2026-12-27; written against buildwarden's `program/componentization`. The item is held
 until the program lands: on resume, check it against the code as it is then.
 
 ## Decisions
