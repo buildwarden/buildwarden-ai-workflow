@@ -90,6 +90,9 @@ docs/design/driver-registry.md, "The registry" and "Install".
 - explicit-build-input, designed at the same time, edits the same pages: `docs/design/driver-registry.md`
   (its "The build input", here "Install"), `cli.md`, `configuration.md`, `overview.md`, and
   `cmd/warden/config.go`. Neither needs the other's decisions. Whichever merges second merges the trunk in.
+  Built: it merged first (buildwarden 219) and is merged in here. Only the lists of variables in README and
+  `configuration.md` conflicted; both keep the variables of both items. An installed driver builds from a
+  named Containerfile or script, and its own `[build.driver.<name>]` table. The native cases name theirs.
 - driver-release's `cmd/driver-release` in this repository has the form of an entry, of a version and of
   a digest. Use its definitions rather than a second set, or move them where both can.
   Built: they are in `driver/registry`, and `cmd/driver-release`, which merged first, uses them: `Entry`,

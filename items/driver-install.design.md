@@ -306,6 +306,10 @@ versions of a stand-in driver, install, `list`, a build, `outdated`, `upgrade` a
 `upgrade` and an `uninstall` during a build of that driver, both of which stop and leave the build to
 finish. The evidence keeps each command's output.
 
+Every build of these cases names its input, as explicit-build-input requires and nothing is found: the
+stand-in runs in a container guest, so `--dockerfile <file>`, or `--script <file> --image alpine:3.21`;
+qemu is a VM, so `--script <file>`, with `--image` only for a prepared disk image.
+
 - `macos-any` and `linux-any`: the driver from buildwarden-driver-qemu, stamped `1.0.0-dev.1` at link
   time, installed from a directory registry; `driver which` gives it, a `--driver qemu` build passes, and
   `driver.json` has its digest. After `uninstall`, `driver which` no longer gives that file. Both machines
