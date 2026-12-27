@@ -184,7 +184,12 @@ marks:
     by: cloud/20261227T195559Z
     when: 2026-12-27T20:15:39Z
     note: 'trunk merged in, driver-release''s cases adapted; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: 22f95f5b8d33fe2429e4bcf396938223f26db017
+      buildwarden/buildwarden-driver-container: 5dc5cebc8de1c2d094326bfceeabb015c90a1b60
+      buildwarden/buildwarden-driver-qemu: 230d77fbd265f14b5116c4dd3843ee05c6054583
     by: cloud/20261227T195559Z
-    until: 2026-12-27T22:20:11Z
+    when: 2026-12-27T20:32:16Z
+    note: 'delta pass: the trunk merges resolve cleanly and driver-release''s leftovers are adapted; no new finding; f3, f4 and f5 stay notes'
