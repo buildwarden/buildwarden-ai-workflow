@@ -178,3 +178,7 @@ marks:
     by: cloud/20261227T174716Z
     when: 2026-12-27T19:15:49Z
     note: 'f1, f3 fixed; q1/q2 applied: shared folder limit documented (f2); f8 fixed; gates run with mtools off PATH'
+leases:
+  - step: review
+    by: cloud/20261227T174716Z
+    until: 2026-12-27T21:17:20Z
