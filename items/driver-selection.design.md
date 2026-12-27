@@ -33,13 +33,18 @@
    passed over.
 9. **`warden` states what each linked copy needs**, in a table of its own beside the linked drivers'
    rows, since the frozen rows do not change and state no `external`. Without it a Linux host would
-   select Hyper-V, and every host would select Firecracker before qemu.
+   select Hyper-V, every host would select Firecracker before qemu, and an x86-64 host would select
+   a qemu copy that cannot boot there.
 
    | Linked copy | Hosts | Must be there |
    |---|---|---|
    | hyperv | `windows/amd64` | the service `vmms`, which Hyper-V itself registers |
    | firecracker | `linux/amd64` | `firecracker` |
-   | qemu | every host | `qemu-img` and the `qemu-system-*` of the host's architecture |
+   | qemu | `darwin/arm64`, `linux/arm64`, `windows/arm64` | `qemu-img` and `qemu-system-aarch64` |
+
+   The linked qemu copy can only start QEMU's Arm machine, so it is stated for arm64 hosts alone. On
+   x86-64 it is passed over with the ordinary reason of a driver for another host, and the qemu
+   driver's own binary is used if installed.
 
    The linked Hyper-V copy also builds without `warden`'s own network service, so that is not on its
    line. The driver from its own repository states that service, and needs it.
@@ -120,7 +125,7 @@ firecracker: firecracker is not on PATH`.
 The reasons, the same wherever one is shown:
 
 - `not installed`, with any file the lookup skipped and why
-- `runs on windows/amd64, not linux/amd64`
+- `runs on windows/amd64, not linux/amd64`; a linked copy names every host it runs on
 - `runs vm:linux/arm64, vm:windows/arm64, not vm:darwin/arm64`
 - `speaks driver contract 2, and warden speaks 1`
 - `qemu-img is not on PATH`; `the Windows service vmms is not registered`; every missing one is named
@@ -134,7 +139,21 @@ The reasons, the same wherever one is shown:
     To fix: install what one of them lacks, ask for another guest with --guest, or name a driver
     with --driver
 
-When the guest is the default one, the fix ends with `; a container build is --guest
+In place of `what one of them lacks`, the fix names what to install on this machine for that guest,
+where `warden` knows it: the missing programs, `Hyper-V, a Windows feature, with its management
+tools` on Windows, and on x86-64 Linux the qemu driver's own file. There, without Firecracker:
+
+    ERROR: no driver fits vm:linux/amd64 (this machine's own):
+      vz: not installed
+      hyperv: runs on windows/amd64, not linux/amd64
+      firecracker: firecracker is not on PATH
+      qemu: runs on darwin/arm64, linux/arm64, windows/arm64, not linux/amd64
+      container: runs container:linux/amd64, not vm:linux/amd64
+    To fix: install firecracker, or warden-driver-qemu
+    (https://github.com/buildwarden/buildwarden-driver-qemu), ask for another guest with --guest, or
+    name a driver with --driver; a container build is --guest container:linux
+
+When the guest is the default one or a Linux VM, the fix ends with `; a container build is --guest
 container:linux`.
 
 **A named driver does not fit**, exit 1. The error is `driver "qemu"` and the reason. The fix for a
@@ -152,7 +171,7 @@ and exits 1.
       vz           not installed
       hyperv       runs on windows/amd64, not linux/amd64
       firecracker  firecracker is not on PATH
-      qemu         fits (linked into warden)
+      qemu         fits (/home/ana/bin/warden-driver-qemu)
       container    not considered
 
 A named driver is the one line. `--json` prints one object: `{"guest", "guest_source", "driver",
@@ -200,7 +219,8 @@ No fallback. The list is read once, before anything is made, and no failure move
 ## Tests
 
 - **The rule**, as tables over given hosts and statements: each reason and their order; each host of
-  the built-in list with everything installed and with each need missing; the list's three places;
+  the built-in list with everything installed and with each need missing, and what the error then
+  says to install; x86-64 Linux with the qemu driver's own binary; the list's three places;
   a named driver with and without a guest; a broken candidate stopping the selection; nothing after
   the selected driver described; a mixed set of a binary, a bundled copy and a linked one.
 - **The guest spec**: every form, its default parts, and each malformed one at each place.
@@ -217,10 +237,14 @@ nothing configured, and each build's `driver.json`.
 
 - `macos-vz`: `warden build` of a directory with a `build.sh`, nothing configured, uses vz and prints
   the line. `driver which --guest linux` gives qemu, or `qemu-img is not on PATH` where it is absent.
-- `linux-kvm`: the same build uses Firecracker. With a `PATH` that lacks `firecracker`, `driver
-  which` gives qemu, and a build uses it. `--driver firecracker` on that `PATH` stops with the
-  reason, and `warden doctor --driver firecracker` still runs. `driver which --guest windows` gives
-  qemu.
+- `linux-kvm` (x86-64): the same build uses Firecracker. With a `PATH` that lacks both `firecracker`
+  and `warden-driver-qemu`, `driver which` and a build exit 1, qemu's reason is its hosts, and the
+  fix names `firecracker` and `warden-driver-qemu`; `driver which --guest windows` exits 1 and its
+  fix names `warden-driver-qemu`. With `warden-driver-qemu`, built from its own repository, on that
+  `PATH`, `driver which` gives it and a build uses it and passes, and `driver which --guest windows`
+  gives it too. `--driver firecracker` on a `PATH` without `firecracker` stops with the reason, and
+  `warden doctor --driver firecracker` still runs.
 - `windows-hyperv`: `warden build --guest windows` of a directory with a `build.ps1` uses hyperv, and
-  so does the same build with no `--guest`. `driver which --guest linux` passes hyperv over for its
-  guests.
+  so does the same build with no `--guest`. `driver which --guest linux`, with no
+  `warden-driver-qemu` installed, exits 1: it passes hyperv over for its guests and qemu for its
+  hosts, and the fix ends with the container build.

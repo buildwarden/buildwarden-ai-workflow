@@ -51,8 +51,36 @@ docs/design/driver-registry.md, "Guest specs" and "Selection".
   refused when the lists of the file are used; the design's list of errors does not name it (f3).
 - Built: a driver of another contract version is refused in the design's words on every command, so
   `doctor` and `clean` of a named one show them too, with its path.
+- Built (q1): when nothing fits, the fix names what to install on this machine for that guest, where
+  the design's text said "what one of them lacks". On x86-64 Linux it names `firecracker` and
+  `warden-driver-qemu` with its repository; on Windows it names Hyper-V, also for a named `hyperv`.
+  It does not name the qemu driver on Windows, which that driver refuses, or on an Intel Mac, which
+  it does not support.
+- Built (q1): the fix's container hint is shown for any Linux VM asked for, not only the default
+  guest, since nothing runs a Linux VM on x86-64 Windows.
+- Built (q1): `--driver qemu` with only the linked copy on x86-64 stops a build before it starts,
+  with the same reason. `doctor` and `clean` of it work as before.
 - `image prepare --os` keeps its default per driver: it does not follow `WARDEN_GUEST`.
 - Tier 1 asks for a schema change with every change to the contract's text (RELAY-05). The design
   has none, so a commit carries a `Tier1-Allow` trailer with that reason. It must reach the trunk:
   a squash merge has to keep the line.
 - `tools/win-image-prep/README.md` still says `--guest-os`: the directory is frozen.
+
+## Native cases owed
+
+At 952ff1d every host owes its whole round again, since `cmd/warden/` changed. None is carried.
+
+- `linux-kvm` (x86-64), nothing configured: (1) a build uses Firecracker; (2) with neither
+  `firecracker` nor `warden-driver-qemu` on `PATH`, `driver which` and a build exit 1 before anything
+  is made, qemu's reason is `runs on darwin/arm64, linux/arm64, windows/arm64, not linux/amd64`, and
+  the fix names `firecracker` and `warden-driver-qemu`; (3) on that `PATH`, `driver which --guest
+  windows` exits 1 and names `warden-driver-qemu`; (4) with `warden-driver-qemu`, built from
+  buildwarden-driver-qemu, added to it, `driver which` gives qemu from `PATH`, and a build uses it and
+  passes; (5) there, `driver which --guest windows` gives qemu; (6) without `firecracker`, a build with
+  `--driver firecracker` stops with the reason, and (7) `doctor --driver firecracker` still runs.
+- `windows-hyperv`: (1) `build --guest windows` and (2) a build with no `--guest` use hyperv; (3)
+  `driver which --guest linux`, with no `warden-driver-qemu` installed, exits 1, passing hyperv over
+  for its guests and qemu for its hosts, and the fix ends with `--guest container:linux`.
+- `macos-vz`: (1) a build uses vz and says so; (2) `driver which --guest linux` gives the linked qemu,
+  or names the missing programs. Neither expectation changed.
+- `macos-any`: the commands of `testing.md`, "macOS". None changed.
