@@ -44,6 +44,15 @@ triggers:
     by: cloud/20261227T080046Z
     raised_at: 2026-12-27T08:07:57Z
     reviewed_at: 2026-12-27T17:47:17Z
+findings:
+  - id: f1
+    class: fix
+    rule: 'design: Reading a registry (no message shows a password)'
+    where: buildwarden/buildwarden:driver/registry/registry.go:75
+    text: 'The error of a WARDEN_REGISTRIES that cannot be read prints the password in it, against the design ("No message shows a password"), ParseList''s own doc and configuration.md ("used and never shown"). withoutSecrets strips a user only after a "://" and cuts the query first. Triggers, each run: ana:hunter2@reg.example.com/drivers (the scheme forgotten) prints the whole value; so does https:/ana:hunter2@host/x; https://ana:hunter2,x@host/x (a comma in the password, which splits the list) prints "https://ana:hunter2"; https://ana:hunt?er2@host/x prints "https://ana:hunt?...". In a CI job this goes to its log. checkLocation shares the function. Suggested fix: do not echo a refused value from which a user cannot be reliably removed: name it by its position in the list, or show it only when the whole variable holds no "@"; add these forms to TestParseListRefuses.'
+    by: cloud/20261227T174716Z
+    found_at:
+      buildwarden/buildwarden: c83362426aeab8a206a1182c4086d3dd6c2e4d27
 marks:
   - step: design
     result: pass
