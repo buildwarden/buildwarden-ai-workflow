@@ -331,7 +331,10 @@ marks:
     by: cloud/20261227T195559Z
     when: 2026-12-27T20:17:58Z
     note: trunk merged in; cmd/driver-release uses driver/registry's definitions; gates run with mtools off PATH
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: debce705ecdafbd7b14a85e2f0b7effb1abfeeb4
     by: cloud/20261227T195559Z
-    until: 2026-12-27T22:20:27Z
+    when: 2026-12-27T20:32:21Z
+    note: 'delta pass from d4e32857 at debce705: cmd/driver-release on driver/registry''s definitions gives the same output, errors and files as the trunk''s in 772 runs; the registry client gives the same results on 234 entries; no new findings'
