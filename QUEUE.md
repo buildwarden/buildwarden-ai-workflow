@@ -15,7 +15,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | driver-auto-install | 4 | queued | design (cloud, waits for driver-install) |
 | driver-install | 4 | queued | design (cloud, waits for driver-selection) |
 | driver-release | 4 | working | build (cloud) |
-| driver-selection | 4 | working | validate/macos-vz (host:macos-vz); validate/linux-kvm (host:linux-kvm); validate/windows-hyperv (host:windows-hyperv); validate/macos-any (host:macos-any) |
+| driver-selection | 4 | pr-ready | merge (machine:windows-desktop) |
 | explicit-build-input | 4 | queued | design (cloud, waits for driver-selection) |
 | explicit-build-input-firecracker | 4 | queued | build (cloud, waits for explicit-build-input) |
 | firecracker-release | 4 | queued | build (cloud, waits for driver-release) |
