@@ -89,7 +89,10 @@ marks:
     by: host:macos-any/macbook.attended-20261227T073509Z
     when: 2026-12-27T07:36:42Z
     note: make build and make test exit 0 at 1667624, 4 packages ok, uncached; evidence/container-one-file/macos-any-166762440a32.md
-leases:
   - step: validate/container-any
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-container: 166762440a32416bb07a35d404e294a8a91ae187
     by: host:container-any/macbook.attended-20261227T073509Z
-    until: 2026-12-28T03:35:28Z
+    when: 2026-12-27T07:42:01Z
+    note: every case of the list passes at 1667624, one-file case 3 included; finch, conformance 35 ok, shell skipped as the list has it; evidence/container-one-file/container-any-166762440a32.md
