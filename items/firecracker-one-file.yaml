@@ -11,9 +11,23 @@ work:
   - repository: buildwarden/buildwarden-driver-firecracker
     trunk: program/componentization
     branch: feat/firecracker-one-file
+    pr: 6
 hosts:
   - linux-kvm
-leases:
+triggers:
+  - kind: security
+    why: the branch changes .github/workflows/ci.yml, Makefile, cmd/warden-driver-firecracker/main.go, cmd/warden-driver-firecracker/main_test.go, go.mod, go.sum, internal/firecracker/buildlink_test.go, internal/firecracker/command_test.go, internal/firecracker/deliver_linux.go, internal/firecracker/doctor.go, internal/firecracker/driver_linux.go, internal/firecracker/environment.go, internal/firecracker/guestfiles/.gitignore, internal/firecracker/guestfiles/embedded.go, internal/firecracker/guestfiles/embedded_test.go, internal/firecracker/guestfiles/guestfiles.go, internal/firecracker/guestfiles/stub.go, internal/firecracker/guestfiles/stub_test.go, internal/firecracker/guestfiles_linux_test.go, internal/firecracker/guestfiles_test.go, internal/firecracker/preflight.go, internal/firecracker/preflight_test.go, internal/firecracker/relay_test.go, tools/build-link/main.go, tools/firecracker-vm/build-kernel.sh
+    by: wf
+    raised_at: 2026-12-27T01:57:40Z
+  - kind: surface
+    why: the branch changes cmd/warden-driver-firecracker/main.go, cmd/warden-driver-firecracker/main_test.go, docs/driver.md, docs/installation.md
+    by: wf
+    raised_at: 2026-12-27T01:57:40Z
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-firecracker: 1a2d0cfa8fc4915eae169d845a73af45ddac591b
     by: cloud/20261227T012901Z
-    until: 2026-12-27T03:30:00Z
+    when: 2026-12-27T01:57:40Z
+    note: 'embeds kernel, initramfs and warden-io, 13.0 to 64.8 MB; real kernel built in CI only; the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
