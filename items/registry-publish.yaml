@@ -19,6 +19,7 @@ work:
   - repository: buildwarden/buildwarden-registry
     trunk: program/componentization
     branch: feat/registry-publish
+    pr: 2
 triggers:
   - kind: security
     why: publishes the list of programs warden will install by default, and adds the one workflow that may change it
@@ -41,7 +42,10 @@ marks:
     by: jeff
     when: 2026-12-27T06:51:01Z
     note: approved on the card, 2026-12-27
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-registry: adc7d69ab896feebe3228e44d87a3e0bbbb19266
     by: cloud/20261227T064939Z
-    until: 2026-12-27T09:21:18Z
+    when: 2026-12-27T07:34:46Z
+    note: adc7d69; make test, check and conformance pass, CI green; the publish workflow first runs at the merge; config.yaml names no profile for buildwarden/buildwarden-registry, so no gate runs there and no changed path raises a design review
