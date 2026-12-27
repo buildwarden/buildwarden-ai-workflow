@@ -114,7 +114,11 @@ marks:
     by: cloud/20261227T064939Z
     when: 2026-12-27T07:41:39Z
     note: 'full pass: f1 (the design says only Jeff can push a pre-release tag; the rulesets don''t); note f2'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: cc59c6f33d551dc806005efb173471d66499f0fe
+      buildwarden/buildwarden-driver-qemu: dd19ffde6640647d4bbb560ff4f8e7d474724201
     by: cloud/20261227T121106Z
-    until: 2026-12-27T14:11:52Z
+    when: 2026-12-27T12:37:05Z
+    note: 'q1 applied, f1 and f2 fixed, trunk merged in; gates run with mtools off PATH; the release dry run at dd19ffd is red on skarnet.org being unreachable; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
