@@ -119,12 +119,10 @@ marks:
     by: cloud/20261227T064939Z
     when: 2026-12-27T07:51:24Z
     note: 'delta at b666922: f1 to f4 hold, no findings'
-leases:
   - step: merge
-    by: machine:windows-desktop/windows-desktop.20261227T121002Z
-    until: 2026-12-27T14:10:41Z
-    released: 2026-12-27T12:10:46Z
-    why: not merged; the next run tries again
-  - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-registry: b666922cf882ba76a897a0cb895aaeec1595e2cd
     by: machine:windows-desktop/windows-desktop.20261227T171002Z
-    until: 2026-12-27T19:10:28Z
+    when: 2026-12-27T17:10:36Z
+    note: merged as buildwarden/buildwarden-registry 874dc49438db2093898baaed20c130e1db2b5fe1
