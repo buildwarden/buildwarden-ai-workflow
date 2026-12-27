@@ -221,10 +221,15 @@ marks:
     by: cloud/20261227T174716Z
     when: 2026-12-27T19:05:50Z
     note: 'delta from buildwarden-driver-qemu 0a558de (buildwarden unchanged at cc59c6f): the test helper waits for its child''s own output before reading the process table; no assertion loosened, no driver code changed; linux-kvm''s failure not reproduced here, so its rerun is the proof; f3, f4, f5 are notes'
-leases:
   - step: validate/macos-any
+    result: pass
+    at:
+      buildwarden/buildwarden: cc59c6f33d551dc806005efb173471d66499f0fe
+      buildwarden/buildwarden-driver-qemu: 0aea97485ac43e73882d2e8985995a9d03a7b8db
     by: host:macos-any/macbook.attended-20261227T190957Z
-    until: 2026-12-28T15:10:07Z
+    when: 2026-12-27T19:23:40Z
+    note: buildwarden's five macOS commands at cc59c6f (39 packages ok) and driver-qemu's make build and make test at 0aea974 (6 ok) exit 0, uncached; evidence/driver-release/macos-any-cc59c6f33d55-0aea97485ac4.md
+leases:
   - step: validate/macos-qemu
     by: host:macos-qemu/macbook.attended-20261227T190957Z
     until: 2026-12-28T15:10:18Z
