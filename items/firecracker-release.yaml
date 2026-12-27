@@ -23,6 +23,15 @@ triggers:
     why: the branch changes cmd/warden-driver-firecracker/describe_test.go, docs/driver.md, docs/installation.md, docs/releasing.md
     by: wf
     raised_at: 2026-12-27T20:17:52Z
+findings:
+  - id: f1
+    class: fix
+    rule: GLOBAL-09
+    where: buildwarden/buildwarden-driver-firecracker:docs/installation.md:42
+    text: 'The guide for a released driver ends in a command that does not run on a default install. It says "beside `warden`, where `sudo warden` finds it too: `sudo` has a `PATH` of its own", then "First-time setup" is `sudo warden setup --driver firecracker` and `sudo warden doctor`. TRIGGER: warden installed by buildwarden''s install.sh with its defaults, which puts it in ~/.local/bin (install.sh line 5), on Debian or Ubuntu, the hosts the guide names: sudo''s secure_path has no ~/.local/bin, so the shell answers `sudo: warden: command not found` and no network slot is made. Because sudo has a PATH of its own, it is warden itself that is not found, not only the driver. Before this change the setup was `sudo dist/warden setup`, which runs. FIX: give the path in the commands of "First-time setup", as `sudo "$(command -v warden)" setup --driver firecracker` and the same for doctor, there and in line 90, and in the release notes (release.yml line 137); and correct the sentence at line 42, e.g. that the installed warden run by its path finds the driver beside itself under sudo. The older `sudo warden setup` in docs/driver.md and in the driver''s fix texts is as the trunk has it.'
+    by: cloud/20261227T195559Z
+    found_at:
+      buildwarden/buildwarden-driver-firecracker: 0e509ef971a1defca9ec8603fca0c2f674f39701
 marks:
   - step: build
     result: pass
