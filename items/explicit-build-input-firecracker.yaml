@@ -23,6 +23,15 @@ triggers:
     why: the branch changes docs/driver.md, docs/installation.md
     by: wf
     raised_at: 2026-12-27T21:23:31Z
+findings:
+  - id: f1
+    class: fix
+    rule: 'docs/driver.md, Images: an image with a backing file or an external data file is refused (the conversion gate, checkImageInfo)'
+    where: buildwarden/buildwarden-driver-firecracker:internal/firecracker/images.go:130
+    text: 'EnsureRaw returns any source recorded as ''prepared'' as if it were this driver''s raw image, but sourceInfo also reads the cloud image cache (~/.cache/warden/images), which the qemu driver shares and where it records its installed Windows base, a qcow2, as ''prepared'' with no parent (kit: driver/qemu/environment.go recordPreparedWindows). Trigger: on a host where ''warden image prepare --driver qemu --os windows'' has run, ''warden build --driver firecracker --script build.sh --image ~/.cache/warden/images/windows-amd64.qcow2''. The qcow2 skips qemu-img info and the conversion and is taken as a raw disk. Seen with a test at 41fd4fe3: EnsureRaw returns the .qcow2 itself, and rootPartUUID then says ''no GPT header (not a GPT disk image)'', which is false of that image; the trunk converts it and judges its partitions. No host file is read this way today, since Firecracker is always given the file as raw, but the gate now rests on what another driver records. Suggested fix: return the source as it is only when it is this driver''s own conversion (its record is in this driver''s LayerCache and the file is in ImageDir), with a test that a ''prepared'' qcow2 in linuxguest''s cache still reaches the conversion.'
+    by: cloud/20261227T213530Z
+    found_at:
+      buildwarden/buildwarden-driver-firecracker: 41fd4fe349c6718216613e382aecc6c7050bace6
 marks:
   - step: build
     result: pass
