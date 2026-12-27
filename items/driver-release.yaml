@@ -27,7 +27,12 @@ work:
   - repository: buildwarden/buildwarden-driver-qemu
     trunk: program/componentization
     branch: feat/driver-release
-    after: [buildwarden/buildwarden]
+    after:
+      - buildwarden/buildwarden
 hosts:
   - macos-qemu
   - linux-kvm
+leases:
+  - step: design
+    by: cloud/20261227T021050Z
+    until: 2026-12-27T04:11:20Z
