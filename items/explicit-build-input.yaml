@@ -175,7 +175,12 @@ marks:
     by: cloud/20261227T174716Z
     when: 2026-12-27T19:13:29Z
     note: 'delta pass: f1 and f2 are really fixed (undoing either fix makes its tests fail); the two driver deltas only move the kit pin; no new finding; f3, f4 and f5 stay notes'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 22f95f5b8d33fe2429e4bcf396938223f26db017
+      buildwarden/buildwarden-driver-container: 5dc5cebc8de1c2d094326bfceeabb015c90a1b60
+      buildwarden/buildwarden-driver-qemu: 230d77fbd265f14b5116c4dd3843ee05c6054583
     by: cloud/20261227T195559Z
-    until: 2026-12-27T21:56:15Z
+    when: 2026-12-27T20:15:39Z
+    note: 'trunk merged in, driver-release''s cases adapted; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
