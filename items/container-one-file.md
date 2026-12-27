@@ -12,6 +12,8 @@ Brief: https://claude.ai/artifact/PGjjeRVVgfHdGNNJbWibGL.
 
 - 2026-12-26 (card): the brief. The two helper images stay images: a release names them by digest,
   and a development build still makes them from the driver's source.
+- 2026-12-27 (card, design review): approved: the driver embeds its guest files and refuses to run
+  without them.
 
 ## Decided without Jeff
 

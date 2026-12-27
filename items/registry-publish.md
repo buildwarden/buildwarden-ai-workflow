@@ -10,6 +10,7 @@ docs/design/driver-registry.md, "The registry".
 ## Decided by Jeff
 
 - 2026-12-26 (card): "Yes to both", at priority 4.
+- 2026-12-27 (card, design review): the design is approved.
 
 ## Decided without Jeff
 

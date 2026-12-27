@@ -10,6 +10,8 @@ Brief: https://claude.ai/artifact/PGjjeRVVgfHdGNNJbWibGL.
 ## Decided by Jeff
 
 - 2026-12-26 (card): the brief.
+- 2026-12-27 (card, design review): approved: the driver embeds its guest files and refuses to run
+  without them.
 
 ## Decided without Jeff
 

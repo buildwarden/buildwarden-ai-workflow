@@ -14,6 +14,7 @@ docs/design/driver-registry.md, "The registry".
   terms for the kernel's source. He said earlier that the relay's wording may change once other
   maintainers and a lawyer have seen it; the drivers follow any change.
 - 2026-12-26 (card on K5's plan): no GitHub Mac runners; vz's releases are built on his Mac.
+- 2026-12-27 (card, design review): the design is approved.
 
 ## For the designer
 
