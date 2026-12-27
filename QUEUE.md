@@ -12,26 +12,26 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | container-micro-drivers | 4 | queued | design (cloud, waits for explicit-build-input) |
 | container-release | 4 | queued | build (cloud, waits for driver-release) |
 | driver-auto-install | 4 | queued | design (cloud, waits for driver-install) |
-| driver-install | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
-| driver-release | 4 | needs-host | validate/macos-qemu (host:macos-qemu); validate/linux-kvm (host:linux-kvm); validate/macos-any (host:macos-any) |
-| explicit-build-input | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
+| driver-install | 4 | working | build (cloud) |
+| driver-release | 4 | working | build (cloud, leased to cloud/20261227T174716Z) |
+| explicit-build-input | 4 | working | build (cloud) |
 | explicit-build-input-firecracker | 4 | queued | build (cloud, waits for explicit-build-input) |
+| failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | firecracker-release | 4 | queued | build (cloud, waits for driver-release) |
 | hyperv-release | 4 | queued | build (cloud, waits for driver-release) |
-| vz-one-file | 4 | needs-host | validate/macos-vz (host:macos-vz, leased to host:macos-vz/macbook.attended-20261227T171614Z) |
+| vm-image-by-prepared-name | 4 | queued | design (cloud, waits for explicit-build-input) |
 | vz-release | 4 | queued | build (cloud, waits for driver-release) |
 | workdir-in-context | 4 | held |  |
-| collector-failure-fails-open | 5 | idea |  |
+| collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
+| proxy-bypasses-relay | 6 | queued | design (cloud, waits for program-land) |
+| relay-post-quantum-certificates | 6 | held |  |
 | vm-from-host-path | 6 | held |  |
 | configuration-bugfixes | 7 | held |  |
 | runtime-former-values-removal | 8 | held |  |
-| relay-exit-code-unreadable | 9 | held |  |
 | qemu-build-vm-exit-watch | 11 | idea |  |
 | qemu-windows-guests | 12 | idea |  |
-| proxy-bypasses-relay | 14 | idea |  |
 | relay-no-collector-redirects | 15 | idea |  |
 | executor-initialize-conformance | 16 | idea |  |
-| disk-collector-lenient-completion | 17 | idea |  |
 | disk-collector-refusal-ends-session | 18 | idea |  |
 | claim-strict-read | 19 | idea |  |
 | relay-gate-hardening | 21 | idea |  |
@@ -42,8 +42,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | collector-reconnect-resume | 27 | idea |  |
 | specs-no-profile-no-seam-review | 28 | idea |  |
 | relay-upstream-http2 | 29 | idea |  |
-| relay-tls-aws-lc-rs | 30 | idea |  |
-| ledger-pq-signature | 31 | idea |  |
+| ledger-key-check | 31 | held |  |
 | prepared-image-metadata-file | 32 | idea |  |
 | clean-doc-stale-containers | 33 | idea |  |
 | relay-collector-roots | 34 | idea |  |
@@ -60,7 +59,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | hyperv-service-native-host-calls | 54 | idea |  |
 | vz-unused-linux-vm | 56 | idea |  |
 | warden-driver-failed-after-claim | 57 | idea |  |
-| podman-proxy-env-in-build | 58 | idea |  |
 | relay-dns-not-in-ledger | 59 | idea |  |
 | containerfile-across-drivers | 60 | idea |  |
 | qemu-image-chain-layers | 61 | idea |  |
@@ -79,7 +77,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | appliance-check-capture-missed | 85 | idea |  |
 | relay-vm-image-repository | 88 | idea |  |
 | relay-vm-kernel-updates | 89 | idea |  |
-| containerfile-run-chain-failure-ignored | 90 | idea |  |
 | firecracker-unpacked-kernel | 91 | idea |  |
 | host-mode-specs-removal | 92 | idea |  |
 | program-doc-relay-simplify | 93 | idea |  |
@@ -109,19 +106,15 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | registry-spec-published-divergence | 122 | idea |  |
 | firecracker-stop-case-wording | 123 | idea |  |
 | firecracker-keep-vms-says-running | 124 | idea |  |
-| vm-image-by-prepared-name | 125 | idea |  |
 | build-context-key-unread | 126 | idea |  |
 | registry-spec-client-divergence | 127 | idea |  |
 | release-source-mirror | 128 | idea |  |
 | native-merge-hides-missing-clone | 129 | idea |  |
 | native-git-refused-by-path-form | 130 | idea |  |
+| guide-for-infrastructure-providers | 131 | idea |  |
+| warden-test-driver-folders-left | 132 | idea |  |
 
-92 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- driver-install: design-review: the final design review, for seam (the driver contract's lookup gains the install folder; warden becomes the driver-registry specification's first client), security (warden downloads a program and runs it on the host; an entry with no digest is installed unchecked; sudo warden runs a driver from a folder the user can write to), surface (five new warden driver commands, two environment variables, versions in driver list, errors for two config keys)
-- explicit-build-input: design-review: the final design review, for seam (the driver contract changes: capabilities.containerfile leaves it, start.image and start.base_image are one per kind of guest, the relay variable is renamed; schema and suite follow), security (a repository's warden.toml can now name a build's script, Containerfile and image; an image name that would read as an option is refused), surface (new flags, variables and warden.toml tables, an input line on every build, new errors, four breaks), departure (the brief calls a script's image optional; for a container the design requires one, since no container driver has a default)
+93 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -129,17 +122,14 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - relay-claim-attempt-timeout: q2 (a hold, resumes program-end): Jeff, 2026-12-18: postponed, since the scoped ARP-broadcasting fix (relay-init-announce-address) covers the Windows startup slowness; it can happen after the program
 - prebuilt-artifacts: q10 (a hold, resumes program-end): (q1 in the old loop) Hold (Jeff, 2026-11-21), replacing the K1 hold: until the componentization program (FLOW-20) completes. The componentization program (FLOW-20) is the north star until it completes (Jeff, 2026-11-21): work not part of the component split waits; there is no release before the program ends and usage is low, so this item is cheaper done on the post-split structure. On resume the item returns to Design once for the delta the program's structure brings (K1's and later phases': the lookup beside the driver, relaysource, what a driver binary reports for host-files.json, BOOT-02), and that delta is reviewed (FLOW-06, FLOW-19). Recommended: resume: the componentization program has completed (name the process item that retired FLOW-20); the item goes back to Design for the delta
 - workdir-in-context: q1 (a hold, resumes program-end): Hold (Jeff, 2026-11-21), replacing the K1 hold: until the componentization program (FLOW-20) completes. The componentization program (FLOW-20) is the north star until it completes (Jeff, 2026-11-21): work not part of the component split waits; there is no release before the program ends and usage is low, so this item is cheaper done on the post-split structure. On resume the item returns to Design once for the delta the program's structure brings (K1's and later phases': newRequest's refusal, the kit's work-directory backstop, the FROM check under the base image, start.base_image), and that delta is reviewed (FLOW-06, FLOW-19). Recommended: resume: the componentization program has completed (name the process item that retired FLOW-20); the item goes back to Design for the delta
-- collector-failure-fails-open: an idea to scope: A collector failure on build-script, bootstrap or cwd reaches the build as 404, so a bootstrap config that failed to load reads as no config and exclusive trust silently becomes append (fails open)
+- relay-post-quantum-certificates: q1 (a hold, resumes program-end): Jeff, 2026-12-27: designed now, built after the componentization program lands
 - vm-from-host-path: q1 (a hold, resumes program-end): Hold (Jeff, 2026-11-21): until the componentization program (FLOW-20) completes, though a security fix. The componentization program (FLOW-20) is the north star until it completes (Jeff, 2026-11-21): work not part of the component split waits; there is no release before the program ends and usage is low, so this item is cheaper done on the post-split structure. On resume, the design is written against the post-split qemu and firecracker drivers. Recommended: resume: the componentization program has completed (name the process item that retired FLOW-20)
 - configuration-bugfixes: q1 (a hold, resumes program-end): FLOW-20 freeze: not a program item and not exempt. Resume when Jeff says, or when the freeze ends. Recommended: resume it
 - runtime-former-values-removal: q1 (a hold, resumes the change that prepares 1.0): Held until 1.0 (runtime-cli-project-path a4 (d), Jeff, 2026-11-15): resume in the change that prepares 1.0, and not before runtime-cli-project-path's PR has merged. Not a program item and not exempt from the FLOW-20 freeze. Recommended: resume it
-- relay-exit-code-unreadable: q1 (a hold, resumes program-end): FLOW-20 freeze: not a program item and not exempt (not a fix for a regression on main under FLOW-09, nor a security fix). Resume when Jeff says, or when the freeze ends. Recommended: resume it
 - qemu-build-vm-exit-watch: an idea to scope: The qemu driver does not watch the build VM, so a guest that powers off without completing waits for --timeout instead of failing at once
 - qemu-windows-guests: an idea to scope: The qemu driver supports Windows guests
-- proxy-bypasses-relay: an idea to scope: The executor and the reference claimant honour HTTP_PROXY and NO_PROXY, so a build's requests, and the claim with its tokens, can reach a proxy in place of the relay
 - relay-no-collector-redirects: an idea to scope: The relay follows no redirect from the collector on inputs, signals or outputs
 - executor-initialize-conformance: an idea to scope: At M6's last step, the executor's initialize and bootstrap.Parse meet executor-initialize and bootstrap-config, vz stops passing --ip, and the executor gets its conformance suite
-- disk-collector-lenient-completion: an idea to scope: The disk collector reads the completion leniently, and a completion with no exit_code is recorded as success
 - disk-collector-refusal-ends-session: an idea to scope: The disk collector refuses a capture before reading its body, so its trailer ends the relay's tunnel and the whole session
 - claim-strict-read: an idea to scope: relay-claim's CLAIM-18 and CLAIM-28 let a relay read a claim body leniently: narrow them to a MUST refuse, with suite cases, once the Go relay is retired
 - relay-gate-hardening: an idea to scope: Relay gate hardening: the open notes of M1's reviews (f8, f18, f22, f30 if not done, f31, and what later reviews file as notes)
@@ -150,8 +140,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - collector-reconnect-resume: an idea to scope: Relay reconnects to the collector after a ledger-stream failure and resumes recording, without affecting the build inside. Until then M2 fails closed: once the stream fails, the relay refuses further proxying and reports the failure at completion.
 - specs-no-profile-no-seam-review: an idea to scope: buildwarden-specs has no loop profile, so a change to a seam specification there raises no design review and reaches the program trunk unseen by Jeff (COLLOUT-26 in ledgerfirst-handler-order): give it a profile whose triggers.seam covers its specification documents
 - relay-upstream-http2: an idea to scope: Relay upstream over HTTP/2: the recorder renders the decoded HPACK fields into the plain-text, uncompressed HTTP/1.1-form header block that is both captured and hashed (order, names as received, repeated fields and cookie crumbs as separate lines, pseudo-headers onto the start line, the missing reason phrase), with the rendering rule written into the metadata spec. Additive: M2 stays HTTP/1.1 upstream, as Go does.
-- relay-tls-aws-lc-rs: an idea to scope: Relay TLS on aws-lc-rs: a FIPS-validated provider that opens government infrastructure, with every hybrid group and ML-DSA, as a named exception to the pure-Rust rule (cc, cmake). Switch early if rustls-graviola blocks the Hermit build of the relay (M3).
-- ledger-pq-signature: an idea to scope: Post-quantum ledger signing: a new ledger v1 scheme (composite ML-DSA-65 + Ed25519 per record, or periodic ML-DSA seal records), the claim member for the PQ key, scheme dispatch in every reader (Go kit, warden inspect, both suites), and out-of-band pinning of the PQ key. Runs alongside M2, which signs ed25519-sha512 through a scheme-generic signer.
+- ledger-key-check: q1 (a hold, resumes program-end): Jeff, 2026-12-27: designed now, built after the componentization program lands
 - prepared-image-metadata-file: an idea to scope: A prepared image may carry an optional metadata file that names the image's hash, so that it is not confused with another image's when found apart from it, and is used as the image's metadata; prepared_by is then that metadata, not signed content of the vm-disk-chain payload (GLOBAL-12), and an image prepared once and shared between hosts (uploaded to S3, say) has a defined provenance
 - clean-doc-stale-containers: an idea to scope: The CLI and drivers guides still say warden clean removes leftover containers and checks the runtime setting under qemu and vz, which configuration.md and clean.go say it no longer does
 - relay-collector-roots: an idea to scope: Roots for an https collector_url: the Rust relay has no built-in roots, so M2 refuses an https direct collector at start (500); give the claim a way to name the collector's roots, kept apart from upstream_ca_certs (the build's trust).
@@ -168,14 +157,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - hyperv-service-native-host-calls: an idea to scope: The Hyper-V network service calls the host natively (WMI) in place of PowerShell
 - vz-unused-linux-vm: an idea to scope: The vz driver keeps an unused Linux VM constructor (NewLinuxVM, vz_create_linux_vm, with NAT and a shared directory) from when its relay ran in a VM; remove it (internal/vz/vm.go, vz_darwin_arm64.*, vz_stub.go)
 - warden-driver-failed-after-claim: an idea to scope: warden at v0.7.0-dev.6 reports 'lost the connection to the relay' when a driver fails after relay-started (DRV-54's fourth row), losing the driver's fixable error, as the container driver's teardown removes the relay before the kit sends failed
-- podman-proxy-env-in-build: an idea to scope: Under podman the container driver's build container inherits the host's HTTP_PROXY and HTTPS_PROXY (podman's --http-proxy defaults to true), so a build's HTTP clients aim at a proxy the build namespace cannot reach instead of the relay
 - relay-dns-not-in-ledger: an idea to scope: buildwarden's overview.md says the relay records the build's DNS lookups, but the relay writes no ledger record for them and build-ledger v1 has none
 - containerfile-across-drivers: an idea to scope: One Containerfile across drivers: a local-development Containerfile whose script release builds reuse, with the image overridden or a driver-specific FROM (today a Containerfile is per driver; Windows' PowerShell rules may differ)
 - qemu-image-chain-layers: an idea to scope: A qemu build from an --image or a host-path FROM describes in its environment (vm-disk-chain) only the image's top file, not its backing chain, so the ledger does not cover the backing files' content
 - shell-hold-deadlock: an idea to scope: warden shell dies after about 90 s idle: warden-io --hold's holdForShell ends in select {}, which Go's runtime declares a deadlock once no timer is left, killing the build container (kit cmd/warden-io/initialize.go, trunk too; seen on macos-finch in build-link-container's evidence)
 - check-purpose-lines: an idea to scope: Every scenario a validation tool checks (the build-link tools' cases and lines, and their guide entries) carries at least a one-sentence reason: what it is necessary for or what it prevents. After the componentization program completes.
 - allow-tag-through-direct-approval: an idea to scope: An agent may create a tag under Jeff's explicit approval, given as an attended action during the release
-- relay-claim-warden-adoption: an idea to scope: warden adopts relay-claim-attempt-timeout's /healthz and startup times: relaycfg's bounded dials (1 s, retried to ~120 s), the health check gating a single claim (refuse a relay without a 200 answer, keep following the proxy env), --verbose startup times, the Go relay's /healthz, then the drivers' relays; after relay-claim-attempt-timeout (Jeff, q1)
+- relay-claim-warden-adoption: an idea to scope: warden adopts relay-claim-attempt-timeout's /healthz and startup times: relaycfg's bounded dials (1 s, retried to ~120 s), the health check gating a single claim (refuse a relay without a 200 answer, never through the proxy env), --verbose startup times, the Go relay's /healthz, then the drivers' relays; after relay-claim-attempt-timeout (Jeff, q1)
 - relay-base-image-check-cadence: an idea to scope: The container driver's relay-from-source build (container.go, FROM alpine:latest) checks the base image against Docker Hub on every build, so a build-link run makes about twenty checks and hits the anonymous pull limit (429s on linux-amd64-tester1, 2026-12-18: docker rootful cases 3 and 4, docker rootless case 4): check it at a cadence, at most once an hour (Jeff)
 - native-tick-removes-leased-worktree: an idea to scope: native-tick.sh's clean_worktrees removes every clean detached worktree under .scratch, whatever its item, so a scheduled tick deletes the worktree an attended native session is validating in (it checks out origin/<branch> detached, as the native skill says) while that session's lease is live: at 2026-12-20T00:10Z the windows-desktop tick removed .scratch/buildwarden/buildwarden-driver-hyperv/build-link-hyperv mid-round, leased to host:windows-hyperv/windows-desktop.attended-20261220T000501Z until 20:05Z; keep a detached worktree whose item is open, or whose item's step a live lease holds
 - relay-vm-bootcfg-second-fetch-unrecorded: an idea to scope: relay-vm intermittently records only one of two /bootstrap fetches as a 200 body (BOOTCFG-1/2 conformance, 1 of 6 runs at relay 6eae5136d69a on linux-amd64-tester1, 2026-12-20; evidence/m3-relay-host-mode/linux-kvm-6eae5136d69a.md)
@@ -187,7 +175,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - appliance-check-capture-missed: an idea to scope: appliance check: its upstream capture can miss a DHCP DISCOVER (9 of 10) and stop the check
 - relay-vm-image-repository: an idea to scope: The relay VM images move to a repository of their own, so that a kernel update is released without a relay release
 - relay-vm-kernel-updates: an idea to scope: The relay VM image takes kernel security fixes at least as fast as Alpine ships them: today it moves only with Alpine's point releases, and by hand until the program reaches main
-- containerfile-run-chain-failure-ignored: an idea to scope: A Containerfile RUN whose && chain fails before its last command does not fail the build when another RUN follows: warden runs every RUN in one set -e script, where `RUN false && echo x` is passed over
 - firecracker-unpacked-kernel: an idea to scope: Give Firecracker an unpacked copy of the relay image's kernel (about 50 MB more), if skipping the unpacking at boot proves a large enough part of the relay's start to be worth it
 - host-mode-specs-removal: an idea to scope: Host mode leaves relay-claim, relay-guest-api and the conformance harness, once vz has moved to the Linux VM and nothing runs it (the Go relay goes whole in the migration)
 - program-doc-relay-simplify: an idea to scope: The program document stops naming the unikernel and host mode as forms of the relay, once relay-simplify has merged
@@ -217,12 +204,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - registry-spec-published-divergence: an idea to scope: The driver-registry specification's Known divergence R4 says BuildWarden's registry publishes nothing, which is no longer so once registry-publish merges
 - firecracker-stop-case-wording: an idea to scope: Firecracker's AGENTS.md: the stopped-driver end case leaves no VMM for clean to kill, so its wording is out of date (seen in evidence/firecracker-one-file, the same at 05db28a)
 - firecracker-keep-vms-says-running: an idea to scope: Firecracker's --keep-vms says it left the build VM running when its VMM has already ended (seen in evidence/firecracker-one-file)
-- vm-image-by-prepared-name: an idea to scope: warden build --image could take the name of a prepared VM image, such as ubuntu:24.04, so a project's warden.toml need not name a file that differs per machine
 - build-context-key-unread: an idea to scope: The configuration guide documents [build] context, and warden reads the key nowhere: a value set there is ignored in silence
 - registry-spec-client-divergence: an idea to scope: The driver-registry specification's Known divergence R1 says there is no reference client, which is no longer so once driver-install merges
 - release-source-mirror: an idea to scope: A driver's release dry run and publish fail whenever one pinned upstream source host (skarnet.org for utmps and skalibs) is down, as on 2026-12-27 for 3h on PR buildwarden-driver-qemu#7; decide whether fetch-sources.sh should also take a mirror such as Alpine's distfiles, which the design's No fallback rule now refuses
 - native-merge-hides-missing-clone: an idea to scope: The native merge task logs 'idle: no merge owed' when the machine lacks a clone of the repository whose merge is owed (Windows, registry PR 2, 2026-12-27); wf native -check does fail on it
 - native-git-refused-by-path-form: an idea to scope: A native session's git on the clones is refused unless written git -C .dev/checkouts/... from the root, and rev-parse and status in any form; it stalled vz-one-file on 2026-12-27. Say the relative form in the native skill and allow the two read-only commands
+- guide-for-infrastructure-providers: an idea to scope: The guide should tell build infrastructure providers that they author warden.toml (drivers per guest system, provisioning, limits), and that BuildWarden is not a pass-through interface to different CI/CD providers (Jeff, 2026-12-27)
+- warden-test-driver-folders-left: an idea to scope: cmd/warden's tests leave their warden-test-driver-* folders in the temporary directory: over 100 on the Mac, 2026-12-27 (testdriver_test.go makes it with os.MkdirTemp)
 
 ## Notes
 
@@ -256,9 +244,11 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - explicit-build-input: validate/linux-kvm: buildwarden/buildwarden-driver-container lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
 - explicit-build-input: validate/macos-vz: buildwarden/buildwarden-driver-qemu lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
 - explicit-build-input: validate/container-any: buildwarden/buildwarden-driver-qemu lists no native.unaffected.container-any, so every change of its branch re-runs the host
+- explicit-build-input: validate/macos-any: buildwarden/buildwarden-driver-qemu lists no native.unaffected.macos-any, so every change of its branch re-runs the host
 - validate/macos-vz: the profile of buildwarden/buildwarden-driver-container at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/macos-qemu: the profile of buildwarden/buildwarden-driver-container at program/componentization lists no native.checks.macos-qemu, so a round after any change of the branch re-runs the whole suite
 - validate/linux-kvm: the profile of buildwarden/buildwarden-driver-container at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
+- validate/macos-any: the profile of buildwarden/buildwarden-driver-container at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - validate/macos-vz: the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/container-any: the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no native.checks.container-any, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
