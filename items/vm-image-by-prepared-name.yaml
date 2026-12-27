@@ -28,7 +28,22 @@ work:
 hosts:
   - macos-qemu
   - linux-kvm
-leases:
-  - step: design
+triggers:
+  - kind: seam
+    why: the driver contract gains capabilities.images, for_build and update on image-prepare, and image_pending on run's probe
     by: cloud/20261227T210205Z
-    until: 2026-12-27T23:17:39Z
+    raised_at: 2026-12-27T21:23:28Z
+  - kind: surface
+    why: 'new flags --no-auto-prepare and --auto-update, keys [vm] auto_prepare and auto_update, image names in --image, WARDEN_IMAGE and image, a new image: line and new errors'
+    by: cloud/20261227T210205Z
+    raised_at: 2026-12-27T21:23:28Z
+  - kind: security
+    why: a cloned repository's warden.toml can now make warden download an image on the host, only from the driver's own fixed https addresses; raised on doubt
+    by: cloud/20261227T210205Z
+    raised_at: 2026-12-27T21:23:28Z
+marks:
+  - step: design
+    result: pass
+    by: cloud/20261227T210205Z
+    when: 2026-12-27T21:23:28Z
+    note: designed; no open question
