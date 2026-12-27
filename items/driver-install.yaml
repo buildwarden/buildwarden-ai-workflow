@@ -171,12 +171,10 @@ marks:
     by: cloud/20261227T174716Z
     when: 2026-12-27T18:57:08Z
     note: 'full pass at c8336242: f1 a mistyped registry address prints its password; f2 install with sudo into a shared folder does not see users'' builds (Jeff''s answer); f3 clean --cache can delete installed drivers on Windows; 5 notes'
-leases:
   - step: build
-    by: cloud/20261227T185616Z
-    until: 2026-12-27T20:56:38Z
-    released: 2026-12-27T19:04:40Z
-    why: waiting on q1
-  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 154b979ae4ba491667e63d26a9003d800866340e
     by: cloud/20261227T174716Z
-    until: 2026-12-27T21:09:16Z
+    when: 2026-12-27T19:15:49Z
+    note: 'f1, f3 fixed; q1/q2 applied: shared folder limit documented (f2); f8 fixed; gates run with mtools off PATH'
