@@ -170,6 +170,14 @@ findings:
     by: cloud/20261227T174716Z
     found_at:
       buildwarden/buildwarden: 154b979ae4ba491667e63d26a9003d800866340e
+  - id: f12
+    class: note
+    rule: GLOBAL-01 (comments)
+    where: buildwarden/buildwarden:driver/registry/registry_test.go:56
+    text: Three test comments name the loop's finding ids (f1 here and in cmd/warden/driverinstall_test.go:479, f3 at :752), which a reader of the product repository cannot look up. The comments say enough without them.
+    by: cloud/20261227T174716Z
+    found_at:
+      buildwarden/buildwarden: 154b979ae4ba491667e63d26a9003d800866340e
 marks:
   - step: design
     result: pass
