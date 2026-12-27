@@ -189,3 +189,7 @@ marks:
     by: cloud/20261227T064939Z
     when: 2026-12-27T07:41:33Z
     note: 'delta at 952ff1d: f4 (install advice wrong for windows/amd64 and darwin/amd64); note f5'
+leases:
+  - step: build
+    by: cloud/20261227T064939Z
+    until: 2026-12-27T09:42:04Z
