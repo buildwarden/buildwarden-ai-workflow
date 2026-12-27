@@ -45,6 +45,18 @@ docs/design/driver-registry.md, "The registry".
 - What the five releases share is a program in the kit, `driver-release`, not a shared workflow.
 - A dry run is version `0.0.0-dryrun`, since an entry takes no `dev`, and builds the pull request's
   head, not its merge.
+- Built: the driver no longer holds the builder's paths, and that took `-trimpath` in
+  `build-initramfs.sh` too, for the `warden-io` inside the initramfs.
+- Built: each recipe in `tools/build-vm/sources` is pinned at the commit that built its package, five
+  commits and not one. Each also names its licence texts, which `fetch-sources.sh` takes out of the
+  downloaded source for `third-party-licenses.txt`, so that they are always of the version released.
+- Built: `fetch-sources.sh` takes the recipes with git, which checks them against their commit, and
+  requires the recipe to give the version and the SHA-512s pinned.
+- Built: `driver-release check` also refuses an entry whose bytes or name are not those `entry`
+  writes, since registry-publish copies them as they are. `licenses` covers the modules of every
+  system, and texts a module keeps beside code it took from elsewhere.
+- Built: the kit's change to `describe` carries a `Tier1-Allow: GLOBAL-08` trailer: the driver contract
+  does not change, by Decision 3.
 - No build of a VM in the release workflow: the native hosts do that on the item.
 
 ## Needs Jeff
@@ -56,4 +68,5 @@ docs/design/driver-registry.md, "The registry".
 
 ## Merge order
 
-buildwarden, then buildwarden-driver-qemu.
+buildwarden, then buildwarden-driver-qemu. The driver's `go.mod` names a commit of this item's
+buildwarden branch, which its merge keeps.
