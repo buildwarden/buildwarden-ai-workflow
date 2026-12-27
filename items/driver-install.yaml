@@ -301,3 +301,7 @@ marks:
     by: cloud/20261227T193656Z
     when: 2026-12-27T19:50:27Z
     note: 'q3 applied, f13, f14, f16 fixed: one function says how a registry is shown; gates run with mtools off PATH'
+leases:
+  - step: review
+    by: cloud/20261227T193656Z
+    until: 2026-12-27T21:52:48Z
