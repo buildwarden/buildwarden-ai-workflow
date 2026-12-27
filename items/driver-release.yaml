@@ -46,6 +46,16 @@ triggers:
     by: cloud/20261227T021050Z
     raised_at: 2026-12-27T02:17:14Z
     reviewed_at: 2026-12-27T06:50:58Z
+findings:
+  - id: f1
+    class: fix
+    rule: 'Security (REVIEW: a security bound); What goes to Jeff, 4'
+    where: buildwarden/buildwarden-driver-qemu:docs/releasing.md:3
+    text: 'The security basis of the publish job is not what the approved design says. The design''s Security note says ''Only Jeff can push a v* tag (the repository''s tag rules, unchanged)'', and docs/releasing.md and release.yml''s header say a maintainer pushes the tag. GitHub''s ruleset ''release tags reserved'' (27863627, read by GET) excludes v*-dev.* and v*-rc.* from its creation rule, and no other tag rule limits who creates one, so anyone with write access to the repository can create such a tag; only vX.Y.Z is reserved to an organization admin. The relay''s design (m6-relay-release, Security) told Jeff this; this one tells him the opposite, and he approved it so. Trigger: a login or a session with write access, not Jeff, pushes v1.0.0-dev.1 on a commit of program/componentization: check-tag passes and the publish job (contents: write) makes the release public with no approval of his. Suggested fix: the question to Jeff, not code: (a) keep the rulesets as they are, as with the relay, and correct the design''s Security note, with docs/releasing.md saying who can push a pre-release tag; or (b) he reserves -dev.N and -rc.N in this repository''s ruleset (or puts the publish job behind an environment he approves), so that the note is true.'
+    by: cloud/20261227T064939Z
+    found_at:
+      buildwarden/buildwarden: b090e1aa0fa9d54d187cdf158dc8adbecb636915
+      buildwarden/buildwarden-driver-qemu: 506c441576416468482cf5dc7bb79e277cf8557e
 marks:
   - step: design
     result: pass
