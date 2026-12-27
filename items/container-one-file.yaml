@@ -75,3 +75,7 @@ marks:
     by: cloud/20261227T065610Z
     when: 2026-12-27T07:00:35Z
     note: 'case 3''s refusal now names ./cmd/warden-pause: FixableError keeps the whole context chain; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261227T065610Z
+    until: 2026-12-27T09:00:56Z
