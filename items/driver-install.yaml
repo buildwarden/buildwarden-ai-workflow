@@ -93,6 +93,14 @@ findings:
     by: cloud/20261227T174716Z
     found_at:
       buildwarden/buildwarden: c83362426aeab8a206a1182c4086d3dd6c2e4d27
+  - id: f7
+    class: note
+    rule: 'LOOP.md: Review (duplication)'
+    where: buildwarden/buildwarden:driver/registry/fetch.go:277
+    text: The https fetch (a redirect only to https, a stall limit, an error without the address) is a second one beside driver/relaysource/download.go, which has the same three parts. They differ in retries, certificates and the redirect count (relaysource stops one earlier), so a merge is not free.
+    by: cloud/20261227T174716Z
+    found_at:
+      buildwarden/buildwarden: c83362426aeab8a206a1182c4086d3dd6c2e4d27
 marks:
   - step: design
     result: pass
