@@ -33,6 +33,8 @@ questions:
     blocks: all
     by: host:macos-vz/macbook.20261227T124005Z
     asked_at: 2026-12-27T17:11:32Z
+    answer: 'Jeff ran case 7''s command (image prepare under sudo) at the Mac: "done with the command on the mac" (2026-12-27). Finish case 7 with the build without sudo, then mark the step.'
+    answered_at: 2026-12-27T17:15:49Z
 marks:
   - step: build
     result: pass
