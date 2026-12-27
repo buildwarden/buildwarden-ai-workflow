@@ -204,3 +204,7 @@ marks:
     by: cloud/20261227T064939Z
     when: 2026-12-27T07:46:27Z
     note: f4 and f5 fixed at aac3578; gates run with mtools off PATH, as in CI
+leases:
+  - step: review
+    by: cloud/20261227T064939Z
+    until: 2026-12-27T09:48:35Z
