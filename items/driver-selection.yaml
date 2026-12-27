@@ -240,7 +240,10 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
     when: 2026-12-27T07:54:54Z
     note: 'cases 1-7 of the note pass: firecracker by default; with neither firecracker nor warden-driver-qemu, driver which and a build exit 1 before anything is made, qemu''s reason its arm64 hosts, the fix naming both; --guest windows names warden-driver-qemu; with it on PATH qemu is selected from PATH and builds; --driver firecracker stops with the reason and doctor still runs; evidence/driver-selection/linux-kvm-aac35786c28a.md'
-leases:
   - step: validate/windows-hyperv
+    result: pass
+    at:
+      buildwarden/buildwarden: aac35786c28a403e32e8453fa9cb210574e9b1c2
     by: host:windows-hyperv/windows-desktop.attended-20261227T075202Z
-    until: 2026-12-28T03:52:20Z
+    when: 2026-12-27T07:57:47Z
+    note: 'whole round at aac3578, nothing configured, no elevation: both builds use hyperv and pass; driver which --guest linux exits 1, hyperv passed over for its guests, qemu for its hosts, fix ends with --guest container:linux; evidence/driver-selection/windows-hyperv-aac35786c28a.md'
