@@ -69,6 +69,11 @@ questions:
     answer: 'Only document it (Jeff, card, 2026-12-27): the guide and the commands'' help say that with WARDEN_DRIVER_DIR set other users'' builds are not checked, in both directions; nothing is printed when a command runs, and none refuses.'
     answered_at: 2026-12-27T19:05:42Z
     applied: 154b979ae4ba491667e63d26a9003d800866340e
+  - id: q3
+    text: 'review failed 3 times in a row; the last time: delta pass from 154b979a at 0ce3434b: f9''s forms, f11 and f12 fixed; f13 the new @ rule refuses valid https registry addresses (REG-1), a question for Jeff; f14 an @ escaped twice in the host is still shown; 2 notes (f15, f16). What changes before it is tried again?'
+    blocks: all
+    by: wf
+    asked_at: 2026-12-27T19:34:17Z
 findings:
   - id: f1
     class: fix
@@ -268,7 +273,10 @@ marks:
     by: cloud/20261227T174716Z
     when: 2026-12-27T19:28:50Z
     note: f9, f11, f12 fixed by one rule for an @ in a registry's address; gates run with mtools off PATH
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden: 0ce3434b3891e29068cdc2db524eacebbb8c0702
     by: cloud/20261227T174716Z
-    until: 2026-12-27T21:31:21Z
+    when: 2026-12-27T19:34:17Z
+    note: 'delta pass from 154b979a at 0ce3434b: f9''s forms, f11 and f12 fixed; f13 the new @ rule refuses valid https registry addresses (REG-1), a question for Jeff; f14 an @ escaped twice in the host is still shown; 2 notes (f15, f16)'
