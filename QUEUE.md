@@ -11,8 +11,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | container-micro-drivers | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | container-release | 4 | queued | build (cloud, waits for container-micro-drivers) |
-| driver-auto-install | 4 | queued | design (cloud, waits for driver-install) |
-| driver-install | 4 | pr-ready | merge (machine:windows-desktop) |
+| driver-auto-install | 4 | queued | design (cloud, waits for container-release) |
 | explicit-build-input-firecracker | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | firecracker-release | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
@@ -115,7 +114,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | windows-script-extension-lost | 133 | idea |  |
 | image-prepare-force-linux-ignored | 134 | idea |  |
 
-95 items have merged (`items/done/`).
+96 items have merged (`items/done/`).
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
@@ -241,11 +240,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/macos-vz: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/linux-kvm: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
-- driver-install: validate/linux-any: buildwarden/buildwarden lists no native.unaffected.linux-any, so every change of its branch re-runs the host
-- driver-install: validate/windows-any: buildwarden/buildwarden lists no native.unaffected.windows-any, so every change of its branch re-runs the host
-- validate/macos-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
-- validate/linux-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.linux-any, so a round after any change of the branch re-runs the whole suite
-- validate/windows-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.windows-any, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/linux-kvm: the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
