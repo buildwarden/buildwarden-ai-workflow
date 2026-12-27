@@ -1,3 +1,18 @@
 item: proxy-bypasses-relay
 title: The executor and the reference claimant honour HTTP_PROXY and NO_PROXY, so a build's requests, and the claim with its tokens, can reach a proxy in place of the relay
-priority: 14
+kind: scoped
+priority: 6
+after:
+  - program-land
+brief:
+  problem: PLACEHOLDER
+work:
+  - repository: buildwarden/buildwarden-specs
+    trunk: main
+    branch: feat/proxy-bypasses-relay
+  - repository: buildwarden/buildwarden
+    trunk: main
+    branch: feat/proxy-bypasses-relay
+  - repository: buildwarden/buildwarden-driver-container
+    trunk: main
+    branch: feat/proxy-bypasses-relay
