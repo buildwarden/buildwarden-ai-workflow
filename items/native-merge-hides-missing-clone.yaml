@@ -1,0 +1,3 @@
+item: native-merge-hides-missing-clone
+title: 'The native merge task logs ''idle: no merge owed'' when the machine lacks a clone of the repository whose merge is owed (Windows, registry PR 2, 2026-12-27); wf native -check does fail on it'
+priority: 129
