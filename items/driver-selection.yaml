@@ -54,6 +54,7 @@ questions:
     asked_at: 2026-12-27T03:06:05Z
     answer: 'Yes, offer it on Arm only (card, 2026-12-27): the linked qemu copy is stated for arm64 hosts only; on x86-64 warden uses the separate qemu driver if it is installed, and with no VM driver installed the build stops and says what to install.'
     answered_at: 2026-12-27T06:49:45Z
+    applied: 952ff1dbec0b8cbbee2f5e879e71372dfdc001e2
 findings:
   - id: f1
     class: fix
