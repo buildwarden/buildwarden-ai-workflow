@@ -28,13 +28,19 @@ work:
   - repository: buildwarden/buildwarden-driver-container
     trunk: program/componentization
     branch: feat/explicit-build-input
-    after: [buildwarden/buildwarden]
+    after:
+      - buildwarden/buildwarden
   - repository: buildwarden/buildwarden-driver-qemu
     trunk: program/componentization
     branch: feat/explicit-build-input
-    after: [buildwarden/buildwarden]
+    after:
+      - buildwarden/buildwarden
 hosts:
   - macos-vz
   - macos-qemu
   - linux-kvm
   - container-any
+leases:
+  - step: design
+    by: cloud/20261227T080046Z
+    until: 2026-12-27T10:01:29Z
