@@ -175,13 +175,17 @@ marks:
     by: cloud/20261228T193337Z
     when: 2026-12-28T23:23:27Z
     note: 'PR 223 at 7a06e58: f1 to f5 fixed; gates run with mtools off PATH'
+  - step: validate/linux-kvm
+    result: pass
+    at:
+      buildwarden/buildwarden: 7a06e58970a005b369f99d32838c94c05181d11b
+    by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
+    when: 2026-12-28T23:28:10Z
+    note: 'Whole round again at 7a06e58970a0: cases 1-6 and 9-12 pass against the live registry; build -vh, build --help=true and --version build leave the drivers'' folder empty. Not run: 7, 8 (macos-vz), 13, 14 (windows-hyperv). Evidence: evidence/driver-auto-install/linux-kvm-7a06e58970a0.md'
 leases:
   - step: review
     by: cloud/20261228T193337Z
     until: 2026-12-29T01:25:40Z
-  - step: validate/linux-kvm
-    by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
-    until: 2026-12-29T19:26:02Z
   - step: validate/macos-any
     by: host:macos-any/macbook.attended-20261228T232602Z
     until: 2026-12-29T19:26:06Z
