@@ -45,6 +45,9 @@ Brief: https://claude.ai/artifact/596G8AzWTJfKttwEDsS7SV.
   merge daeedd2e with the same files. It needs no tag. `warden` v0.7.0-dev.10 runs a driver that is named, but
   does not pick one by itself (tried); the guide and the notes say so.
 - The repository got the label `release`, as the other drivers' have.
+- finch finds no image by `<name>@<digest>`, so a released driver pulled its helper images in every build there. It
+  is now asked again by the digest alone, and the image counts only when its `RepoDigests` hold that very name, so
+  that one from another repository is not taken for it. docker and podman keep their one lookup.
 
 ## Native round
 
