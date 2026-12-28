@@ -11,10 +11,25 @@ work:
   - repository: buildwarden/buildwarden-driver-container
     trunk: program/componentization
     branch: feat/container-release
+    pr: 13
 hosts:
   - macos-finch
   - container-any
-leases:
+  - macos-any
+triggers:
+  - kind: security
+    why: the branch changes .github/workflows/release.yml, Makefile, cmd/warden-driver-container/release_test.go, cmd/warden-driver-container/static_test.go, go.mod, internal/container/command.go, internal/container/container.go, internal/container/images.go, tools/netns-image/check-packages.sh, tools/netns-image/fetch-sources.sh, tools/netns-image/source-offer.txt, tools/netns-image/sources, tools/netns-image/sources_test.go, tools/statement/main.go, tools/statement/main_test.go
+    by: wf
+    raised_at: 2026-12-28T16:59:05Z
+  - kind: surface
+    why: the branch changes cmd/warden-driver-container/release_test.go, cmd/warden-driver-container/static_test.go, docs/guide.md, docs/how-it-works.md, docs/releasing.md
+    by: wf
+    raised_at: 2026-12-28T16:59:05Z
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-container: 57d68c2bbcb27ab5067ff44caca850b5706efea5
     by: cloud/20261228T163704Z
-    until: 2026-12-28T18:37:24Z
+    when: 2026-12-28T16:59:05Z
+    note: 'PR 13 at 57d68c2, release dry run 52340839162 green; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
