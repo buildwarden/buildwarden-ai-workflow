@@ -320,7 +320,11 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
     when: 2026-12-28T17:44:27Z
     note: 'Whole round again at buildwarden a580b0391137, driver-qemu 7c794f1a25a3: cases 1-4, 6-9 and 11 pass (name refusals run first); build link 995 pass; proxy step with GitHub in NO_PROXY passes. Not run: 5 and 11''s last part (macos-qemu), 10 (no release label), Windows guests. Evidence: evidence/vm-image-by-prepared-name/linux-kvm-a580b0391137-7c794f1a25a3.md'
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: a580b03911377a1248be26456d2f0ab547195f0e
+      buildwarden/buildwarden-driver-qemu: 7c794f1a25a350089c5dfcea0f4f75a3fcb8202d
     by: machine:windows-desktop/windows-desktop.20261228T175003Z
-    until: 2026-12-28T19:50:26Z
+    when: 2026-12-28T17:50:40Z
+    note: merged as buildwarden/buildwarden 2e0a1eae9d84708f9944f6195840b2922f1d8e62, buildwarden/buildwarden-driver-qemu 0d2db5419fe0458c0e64ed1edacb9aa742631d52
