@@ -44,6 +44,14 @@ findings:
     by: cloud/20261228T042843Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: cf2a29a9798cc29fb40ec3c26f744a3904b399ce
+  - id: f2
+    class: fix
+    rule: 'brief: the guide works for who installs a release'
+    where: buildwarden/buildwarden-driver-hyperv:docs/service.md:17
+    text: 'The only way the new text gives to get the network service does not run on a default Windows install: ''make service in this repository, with Go''. Windows has no make, and no page says it is needed. No service/v* release exists, and no build runs without the service, so this blocks everyone who takes the driver''s release. TRIGGER: a user with Windows and Go follows the release notes (''until there is one, build it from this repository'', release.yml:127) or docs/driver.md to ''Get it'' and types make service in PowerShell: the command is not found. FIX: give the command make runs, which needs Go alone, from a copy of this repository at the driver''s tag: go build -o dist\warden-hyperv-service.exe ./cmd/warden-hyperv-service (it builds at cf2a29a), and say how to get that copy (git clone or the tag''s source archive); keep make service as the maintainers'' form.'
+    by: cloud/20261228T042843Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: cf2a29a9798cc29fb40ec3c26f744a3904b399ce
 marks:
   - step: build
     result: pass
