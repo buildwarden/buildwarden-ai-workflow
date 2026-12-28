@@ -9,11 +9,11 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| container-release | 4 | needs-host | design-review (jeff); validate/macos-finch (host:macos-finch, leased to host:macos-finch/macbook.attended-20261228T170936Z); validate/container-any (host:container-any, leased to host:container-any/windows-desktop.attended-20261228T170931Z); validate/macos-any (host:macos-any, leased to host:macos-any/macbook.attended-20261228T170936Z) |
+| container-release | 4 | needs-jeff | design-review (jeff); build (host:macos-finch, waits for design-review) |
 | driver-auto-install | 4 | queued | design (cloud, waits for container-release) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | firecracker-slot-record-dropped-silently | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
-| vm-image-by-prepared-name | 4 | working | validate/macos-qemu (host:macos-qemu, leased to host:macos-qemu/macbook.attended-20261228T170936Z); validate/linux-kvm (host:linux-kvm, leased to host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z); validate/macos-any (host:macos-any, leased to host:macos-any/macbook.attended-20261228T170936Z) |
+| vm-image-by-prepared-name | 4 | pr-ready | merge (machine:windows-desktop) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
 | proxy-bypasses-relay | 6 | queued | design (cloud, waits for program-land) |
