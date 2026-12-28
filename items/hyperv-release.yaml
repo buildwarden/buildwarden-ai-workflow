@@ -81,6 +81,10 @@ findings:
     by: cloud/20261228T042843Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: cf2a29a9798cc29fb40ec3c26f744a3904b399ce
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden-driver-hyperv: f6b927b2ecbd90c4187615af1b2990ffb9a03f0b
+    closed_by: cloud/20261228T054758Z
 marks:
   - step: build
     result: pass
