@@ -50,7 +50,10 @@ marks:
     by: cloud/20261228T193337Z
     when: 2026-12-28T22:23:31Z
     note: 'full pass at 4938785: the dry run''s archive holds everything sources pins and is among exactly the 22 files the publish job expects; note f1'
-leases:
   - step: validate/macos-any
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-container: 4938785078ba562a4fdda8410105adccd8f5f7b8
     by: host:macos-any/macbook.attended-20261228T222426Z
-    until: 2026-12-29T18:24:31Z
+    when: 2026-12-28T22:25:16Z
+    note: 'make build and make test exit 0 at 4938785078ba. Evidence: evidence/container-release-sources/macos-any-4938785078ba.md'
