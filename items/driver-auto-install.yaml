@@ -189,13 +189,17 @@ marks:
     by: host:macos-any/macbook.attended-20261228T232602Z
     when: 2026-12-28T23:28:27Z
     note: 'The five commands of testing.md, macOS, exit 0 at 7a06e58970a0. Evidence: evidence/driver-auto-install/macos-any-7a06e58970a0.md'
+  - step: validate/macos-vz
+    result: pass
+    at:
+      buildwarden/buildwarden: 7a06e58970a005b369f99d32838c94c05181d11b
+    by: host:macos-vz/macbook.attended-20261228T232602Z
+    when: 2026-12-28T23:28:30Z
+    note: 'Cases 1 to 8 pass again at 7a06e58970a0 against the live registry; build -vh, build --help=true and --version build download nothing. Evidence: evidence/driver-auto-install/macos-vz-7a06e58970a0.md'
 leases:
   - step: review
     by: cloud/20261228T193337Z
     until: 2026-12-29T01:25:40Z
-  - step: validate/macos-vz
-    by: host:macos-vz/macbook.attended-20261228T232602Z
-    until: 2026-12-29T19:26:11Z
   - step: validate/windows-hyperv
     by: host:windows-hyperv/windows-desktop.attended-20261228T232602Z
     until: 2026-12-29T19:26:15Z
