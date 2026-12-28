@@ -28,10 +28,12 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/driver-auto-install
+    pr: 223
 hosts:
   - macos-vz
   - linux-kvm
   - windows-hyperv
+  - macos-any
 triggers:
   - kind: departure
     why: 'installed drivers are tried before the registry, and a build reads the registry live: both differ from the registry design approved 2026-12-14'
@@ -63,7 +65,10 @@ marks:
     result: pass
     by: jeff
     when: 2026-12-28T21:08:14Z
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: c4e6d25aab5b6980dc1d701bf40aa3426b0a4616
     by: cloud/20261228T193337Z
-    until: 2026-12-29T00:04:01Z
+    when: 2026-12-28T22:04:03Z
+    note: 'PR 223 at c4e6d25: ci green; the firecracker workflow is red until the Firecracker driver''s registry entry is published; gates run with mtools off PATH'
