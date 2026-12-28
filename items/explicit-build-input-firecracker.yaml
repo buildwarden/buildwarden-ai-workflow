@@ -111,3 +111,6 @@ leases:
     at:
       buildwarden/buildwarden-driver-firecracker: 9bcaa6f5a16c8deb447eddfdc4ada0931954e58c
     why: an intermittent loss of a kept build's record on linux-kvm (1 in 5); finding its cause needs reading the driver's keep and record code, which the cloud can do; this host reruns case 6 when asked
+  - step: build
+    by: cloud/20261228T064558Z
+    until: 2026-12-28T08:46:24Z
