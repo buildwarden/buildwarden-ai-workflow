@@ -1,0 +1,24 @@
+item: old-drivers-removal
+title: Remove the old drivers and the Go relay from warden, and reorganize its code
+kind: scoped
+priority: 4
+after:
+  - driver-auto-install
+brief:
+  problem: buildwarden/buildwarden still holds all five old, pre-componentization drivers and the old Go relay they run, about 50,000 of its 146,000 lines, which nothing needs once warden installs the separate drivers; they force warden to keep two ways of running a driver, and its code is one large package.
+work:
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/old-drivers-removal
+  - repository: buildwarden/buildwarden-specs
+    trunk: program/componentization
+    branch: feat/old-drivers-removal
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/old-drivers-removal
+hosts:
+  - macos-vz
+  - macos-finch
+  - macos-any
+  - windows-hyperv
+  - linux-kvm
