@@ -57,7 +57,10 @@ marks:
     by: host:macos-any/macbook.attended-20261228T222426Z
     when: 2026-12-28T22:25:16Z
     note: 'make build and make test exit 0 at 4938785078ba. Evidence: evidence/container-release-sources/macos-any-4938785078ba.md'
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-container: 4938785078ba562a4fdda8410105adccd8f5f7b8
     by: machine:windows-desktop/windows-desktop.20261228T223002Z
-    until: 2026-12-29T00:30:23Z
+    when: 2026-12-28T22:30:31Z
+    note: merged as buildwarden/buildwarden-driver-container 1540473e97b6f7b679575f74f5d11823d88394a9
