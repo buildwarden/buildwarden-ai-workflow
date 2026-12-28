@@ -10,3 +10,7 @@ work:
     branch: feat/vz-release-on-mac-runner
 hosts:
   - macos-vz
+leases:
+  - step: build
+    by: cloud/20261228T193337Z
+    until: 2026-12-28T21:40:04Z
