@@ -69,6 +69,14 @@ findings:
     closed_at:
       buildwarden/buildwarden-driver-firecracker: ac281f97594eb270e448e9480c1df3c6bade0300
     closed_by: cloud/20261228T191838Z
+  - id: f5
+    class: fix
+    rule: 'brief: a VM that still runs is never lost'
+    where: buildwarden/buildwarden-driver-firecracker:internal/firecracker/vm_linux.go (startVMM, processRecord)
+    text: 'A VMM''s record can name the driver''s own binary instead of firecracker, so a kept VMM that still runs is later taken for gone: the likely cause of the unexplained fault. startVMM calls processRecord right after c.Start, when /proc/<pid>/exe can still be the parent''s. TRIGGER (Linux tester, Linux 6.8, Go 1.27.5): a probe read it at once after 3000 starts and saw its own binary 341 times; the traced round''s pids.log has two VMMs so recorded (pid 2893654, start 116088513) while readlink gave /usr/local/bin/firecracker. present() then finds another executable, acquireSlot drops the record and takes the slot, with no killing line, as in the 06:30Z failure. The test helper child() has the same race: TestReapRunProcess fails now and then in make test, on the trunk too. FIX: record what the started process will run, not what /proc shows at that moment, or wait until it shows it; fix the helper; correct the note, which says the exec has finished by then.'
+    by: cloud/20261228T193337Z
+    found_at:
+      buildwarden/buildwarden-driver-firecracker: ac281f97594eb270e448e9480c1df3c6bade0300
 marks:
   - step: build
     result: pass
