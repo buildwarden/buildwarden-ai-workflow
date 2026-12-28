@@ -14,6 +14,7 @@ docs/design/driver-registry.md, "Micro-drivers" and "Breaks".
   retires the name, with the error the design's "Breaks" gives.
 - 2026-12-28 (card, q1, f8): yes, the driver conformance suite's own `clean` also names every held build
   lock, whatever its driver, as `warden clean` does.
+- q2 (card, 2026-12-28): no Docker round on the Linux machine; finch and podman are enough.
 
 ## For the designer
 
@@ -23,7 +24,6 @@ docs/design/driver-registry.md, "Micro-drivers" and "Breaks".
 - The kit derives a multi-call driver's name from its file name (`.exe` on Windows).
 - The container driver's CI runs Docker only: add Podman. buildwarden's integration.yml runs on the
   frozen copy, with `--runtime`, and stays as it is.
-- q2 (card, 2026-12-28): no Docker round on the Linux machine; finch and podman are enough.
 
 ## Decided without Jeff
 
