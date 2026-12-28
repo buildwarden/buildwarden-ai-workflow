@@ -18,6 +18,15 @@ triggers:
     why: the branch changes docs/releasing.md
     by: wf
     raised_at: 2026-12-28T22:10:38Z
+findings:
+  - id: f1
+    class: note
+    rule: 'Consolidation: completeness'
+    where: buildwarden/buildwarden-driver-firecracker:docs/releasing.md:81
+    text: In 'A dry run', chmod +x release/warden-driver-firecracker-* now also matches warden-driver-firecracker-sources.tar and makes the archive executable. Harmless; naming warden-driver-firecracker-linux-amd64 would say what is meant.
+    by: cloud/20261228T193337Z
+    found_at:
+      buildwarden/buildwarden-driver-firecracker: 002b1ff232fe4e8d682c751667a64cc86aeecda8
 marks:
   - step: build
     result: pass
