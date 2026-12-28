@@ -182,3 +182,7 @@ marks:
     by: cloud/20261228T042843Z
     when: 2026-12-28T05:32:04Z
     note: 'f1 to f4 fixed at 66397fb5 / 0e8d5f88; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: build
+    by: cloud/20261228T042843Z
+    until: 2026-12-28T07:34:29Z
