@@ -84,7 +84,10 @@ marks:
     by: cloud/20261228T015608Z
     when: 2026-12-28T02:06:44Z
     note: 'delta pass from 0e509ef at b2ac75c: f1 and f2 are really fixed, the guide and release notes give sudo warden''s path, no check changed, no new findings'
-leases:
   - step: validate/linux-kvm
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-firecracker: b2ac75ce82daa653a52dcd8f26801c4ddd6bc332
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
-    until: 2026-12-28T22:07:53Z
+    when: 2026-12-28T03:12:30Z
+    note: cases 1-12 pass at b2ac75c; build-link 21 pass; case 12 from dry run 52206136581 (check, static 21 ok, doctor and both builds with GitHub's kernel b669d78f); case 2's first image verify flagged 12 missing entries of worktrees removed earlier, all others ok, and the next verify exits 0; slots restored to 16
