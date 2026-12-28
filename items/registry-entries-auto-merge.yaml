@@ -1,0 +1,3 @@
+item: registry-entries-auto-merge
+title: 'A pull request that adds a release''s entries from an official driver repository merges by itself once structural tests pass (Jeff, 2026-12-28: he might set it up, after the program has landed on main)'
+priority: 139
