@@ -7,4 +7,5 @@ brief:
 work:
   - repository: buildwarden/buildwarden-ai-workflow
     trunk: main
-    branch: feat/program-doc-one-removal
+    branch: claude/project-thread-4oevbu
+    pr: 37
