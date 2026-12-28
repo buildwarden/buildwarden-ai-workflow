@@ -9,10 +9,10 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| container-release | 4 | needs-jeff | design-review (jeff); build (host:macos-finch, waits for design-review) |
+| container-release | 4 | needs-host | validate/macos-finch (host:macos-finch, leased to host:macos-finch/macbook.attended-20261228T191359Z); validate/container-any (host:container-any, leased to host:container-any/windows-desktop.attended-20261228T191846Z); validate/macos-any (host:macos-any, leased to host:macos-any/macbook.attended-20261228T191359Z) |
 | driver-auto-install | 4 | queued | design (cloud, waits for container-release) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
-| firecracker-slot-record-dropped-silently | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
+| firecracker-slot-record-dropped-silently | 4 | working | validate/linux-kvm (host:linux-kvm) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
 | proxy-bypasses-relay | 6 | queued | design (cloud, waits for program-land) |
@@ -111,13 +111,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | driver-upgrade-windows-rename-denied | 135 | idea |  |
 | netns-image-no-source-offer | 136 | idea |  |
 | container-base-image-asked-every-build | 137 | idea |  |
+| clean-driver-failure-skips-rest | 138 | idea |  |
 
 102 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- container-release: design-review: the final design review, for security (the branch changes .github/workflows/release.yml, Makefile, cmd/warden-driver-container/release_test.go, cmd/warden-driver-container/static_test.go, go.mod, internal/container/command.go, internal/container/container.go, internal/container/images.go, tools/netns-image/check-packages.sh, tools/netns-image/fetch-sources.sh, tools/netns-image/source-offer.txt, tools/netns-image/sources, tools/netns-image/sources_test.go, tools/statement/main.go, tools/statement/main_test.go), surface (the branch changes cmd/warden-driver-container/release_test.go, cmd/warden-driver-container/static_test.go, docs/guide.md, docs/how-it-works.md, docs/releasing.md)
-- firecracker-slot-record-dropped-silently: design-review: the final design review, for security (the branch changes internal/firecracker/clean.go, internal/firecracker/doctor.go, internal/firecracker/driver_linux.go, internal/firecracker/driver_other.go, internal/firecracker/pids.go, internal/firecracker/pids_test.go, internal/firecracker/preflight_test.go, internal/firecracker/procs_linux.go, internal/firecracker/procs_other.go, internal/firecracker/reap.go, internal/firecracker/reap_linux_test.go, internal/firecracker/reap_test.go, internal/firecracker/slotrecord_linux_test.go, internal/firecracker/slots_linux.go, internal/firecracker/slots_linux_test.go, internal/firecracker/vm_linux.go, internal/firecracker/vm_linux_test.go), surface (the branch changes docs/driver.md)
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -220,6 +216,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - driver-upgrade-windows-rename-denied: an idea to scope: On Windows, warden driver upgrade can fail with 'Access is denied' when it renames the new driver file over the one it has just run (seen once in CI, TestDriverRegistryWithAnAt)
 - netns-image-no-source-offer: an idea to scope: buildwarden's own releases publish ghcr.io/buildwarden/netns, an Alpine image with GPL programs (iptables, BusyBox), with neither a link to their source nor an offer of it; decide whether the releases already out and those still to come before the old container driver goes need one
 - container-base-image-asked-every-build: an idea to scope: The separate container drivers ask Docker Hub for a build's base image on every build, even when the machine has it: a validation round made 132 pulls in 38 minutes and hit the limit of 100 an hour (Windows with podman, 2026-12-28; the Mac's finch round hit it too), and while podman retries the user sees only 'Trying to pull…' for over a minute (evidence/container-release/container-any-57d68c2bbcb2.md). See relay-base-image-check-cadence, Jeff's once-an-hour cadence for the old relay image, and container-pull-failure-called-driver-bug, which the helper images' pull shares
+- clean-driver-failure-skips-rest: an idea to scope: When a separate driver's clean fails, warden clean returns at once: it skips --cache, does not print how much was removed, and drops the error of a failed reap of a dead build (cmd/warden/clean.go, cleanBinary); the Firecracker driver's clean fails more often since firecracker-slot-record-dropped-silently
 
 ## Notes
 
