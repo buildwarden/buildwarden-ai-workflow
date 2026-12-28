@@ -19,10 +19,12 @@ triggers:
     why: the branch changes .github/scripts/driver-archive.sh, .github/workflows/ci.yml, .github/workflows/release.yml, Makefile, go.mod, go.sum, internal/hyperv/command.go, internal/hyperv/store_cases_test.go, internal/hyperv/testdata/describe.json, tools/build-link/host_windows.go, tools/build-link/plan.go, tools/build-link/plan_test.go
     by: wf
     raised_at: 2026-12-28T05:22:55Z
+    reviewed_at: 2026-12-28T05:48:58Z
   - kind: surface
     why: the branch changes docs/driver.md, docs/releasing.md, docs/service.md, internal/hyperv/command.go
     by: wf
     raised_at: 2026-12-28T05:22:55Z
+    reviewed_at: 2026-12-28T05:48:58Z
 questions:
   - id: q1
     text: 'The Hyper-V driver''s release needs a buildwarden kit that has driver-release (program trunk head 63ff63c1, merged today), and no tag has it: the newest, v0.7.0-dev.9, is from before it. You kept this repository''s rule that the kit pin is a tag, twice (k3-hyperv-binary q2; driver-statement-hyperv q1: ''the check stays as it is''), so the pin cannot be the trunk''s commit, as the qemu driver''s is. The workflow, code and documents do not depend on the answer; the pin, the dry run and the Windows round wait. At 63ff63c1 the driver compiles and its tests pass, tried in a scratch copy. Will you push the tag v0.7.0-dev.10 on buildwarden at 63ff63c1b2d8ab56d96fb733a23ac4a9551981f3?'
@@ -85,3 +87,8 @@ marks:
     by: cloud/20261228T042843Z
     when: 2026-12-28T05:31:32Z
     note: 'full pass at cf2a29a: f1: the round runs build-link on the service''s NAT only, though AGENTS.md and Jeff''s earlier answer say both; f2: the only way given to get the network service needs make, which Windows does not have; note f3. The release workflow itself is sound'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-28T05:48:58Z
+    note: 'card, 2026-12-28: Approve, test on one network'
