@@ -174,7 +174,11 @@ marks:
     by: cloud/20261228T042843Z
     when: 2026-12-28T05:22:40Z
     note: 'full review at 146b056b / 97ff6df7: the conformance suite''s clean still names only its own driver''s locks (f1), a doctor timeout test was removed (f2), two guide errors (f3, f4); notes f5 to f7'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 66397fb5daac0421b2b40d9a3ffb9330f85cebdf
+      buildwarden/buildwarden-driver-container: 0e8d5f889495550706187e5fed1665b4a8d78eab
     by: cloud/20261228T042843Z
-    until: 2026-12-28T07:31:58Z
+    when: 2026-12-28T05:32:04Z
+    note: 'f1 to f4 fixed at 66397fb5 / 0e8d5f88; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
