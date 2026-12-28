@@ -101,7 +101,10 @@ marks:
     by: cloud/20261228T193337Z
     when: 2026-12-28T20:13:33Z
     note: 'PR 8 at 879ea2c: tests for a refused tag, missing guest files and a failed static tier are back; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-vz: 879ea2c053e6cdfadfee9749c6fc8fe049431dfa
     by: cloud/20261228T193337Z
-    until: 2026-12-28T22:13:46Z
+    when: 2026-12-28T20:15:08Z
+    note: 'delta 773cbfe..879ea2c: f1 really fixed, f2 and f3 closed; notes f4, f5; dry run 52376497376 still queued for a Mac at review'
