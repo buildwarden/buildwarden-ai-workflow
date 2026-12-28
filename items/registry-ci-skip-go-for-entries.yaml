@@ -9,6 +9,15 @@ work:
     trunk: program/componentization
     branch: feat/registry-ci-skip-go-for-entries
     pr: 5
+findings:
+  - id: f1
+    class: note
+    rule: 'Review: every decision built and tested'
+    where: buildwarden/buildwarden-registry:.github/workflows/ci.yml:44
+    text: The step that decides is tested; the conditions that act on its answer are not. No test holds the go job to `!cancelled() && needs.changes.outputs.entries_only != 'true'`, nor ci-ok to needing changes. The condition is right as written. If a later edit dropped `!cancelled()`, go would be skipped on every push and whenever changes fails; on a push ci-ok would stay green, as it accepts a skipped job. A test of the text, as TestNoRunIsCancelled is for publish.yml, would hold it. No defect in this diff, so no trigger.
+    by: cloud/20261228T193337Z
+    found_at:
+      buildwarden/buildwarden-registry: 3473bf9dead475156cdc7f66a65f3c7dbfa5911b
 marks:
   - step: build
     result: pass
