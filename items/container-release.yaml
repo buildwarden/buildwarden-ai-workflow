@@ -85,3 +85,7 @@ marks:
     by: jeff
     when: 2026-12-28T19:13:20Z
     note: 'card, 2026-12-28: Approve'
+leases:
+  - step: build
+    by: host:macos-finch/macbook.attended-20261228T191359Z
+    until: 2026-12-29T15:14:04Z
