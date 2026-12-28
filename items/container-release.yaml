@@ -96,3 +96,6 @@ leases:
   - step: validate/macos-finch
     by: host:macos-finch/macbook.attended-20261228T191359Z
     until: 2026-12-29T15:18:37Z
+  - step: validate/macos-any
+    by: host:macos-any/macbook.attended-20261228T191359Z
+    until: 2026-12-29T15:18:42Z
