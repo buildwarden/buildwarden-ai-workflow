@@ -14,7 +14,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | driver-auto-install | 4 | queued | design (cloud, waits for container-release) |
 | explicit-build-input-firecracker | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
-| firecracker-release | 4 | working | validate/linux-kvm (host:linux-kvm) |
+| firecracker-release | 4 | needs-host | validate/linux-kvm (host:linux-kvm, leased to host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z) |
 | hyperv-release | 4 | needs-jeff | build (cloud, waits for q1) |
 | vm-image-by-prepared-name | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | vz-release | 4 | needs-host | validate/macos-vz (host:macos-vz) |
