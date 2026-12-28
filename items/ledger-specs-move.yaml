@@ -1,3 +1,20 @@
 item: ledger-specs-move
 title: The ledger format's specification and metadata schemas, with RELAY-05, move from buildwarden to buildwarden-specs, right after old-drivers-removal (Jeff, 2026-12-28)
-priority: 142
+kind: scoped
+priority: 4
+after:
+  - old-drivers-removal
+brief:
+  problem: The ledger format, its schemas and their rule (RELAY-05) are still specified in buildwarden/buildwarden, while every other component's specification but the driver contract is in buildwarden-specs, so someone writing a relay or a ledger reader has to look in two places.
+work:
+  - repository: buildwarden/buildwarden-specs
+    trunk: program/componentization
+    branch: feat/ledger-specs-move
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/ledger-specs-move
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/ledger-specs-move
+hosts:
+  - macos-any
