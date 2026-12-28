@@ -6,6 +6,21 @@ after:
   - driver-auto-install
 brief:
   problem: buildwarden/buildwarden still holds all five old, pre-componentization drivers and the old Go relay they run, about 50,000 of its 146,000 lines, which nothing needs once warden installs the separate drivers; they force warden to keep two ways of running a driver, and its code is one large package.
+  use_cases:
+    - Someone installs warden and gets one program; its drivers come from the registry.
+    - Someone still running `--driver container`, or an old container setting, is told what to use instead.
+    - A Java build downloads its dependencies through the relay, with the trust store the relay serves.
+    - A contributor finds the kit in driver/, warden's own code in internal/, and only commands and flags in cmd/warden.
+  out_of_scope:
+    - Any change to the separate drivers' repositories. Each gets the new agent when it next moves its kit pin.
+    - Moving the ledger format's specification, and RELAY-05 with it, to buildwarden-specs.
+    - Splitting the repository into several Go modules, and the configuration fixes held until the program ends.
+  approach: 'One item, whose code is one pull request in commits read one at a time: the integration tests move to the released separate Docker driver at a pinned version; the ledger and collector tests that run the Go relay move to the released Rust relay at a pinned version; warden-io fetches http://artifacts/ca.jks from the relay in place of writing certs.jks itself, and stops with a clear error when the relay does not serve it; the old drivers, the Go relay and everything only they used are deleted; files move to the new layout with no other change; warden is split into internal/config, internal/drivers, internal/build and internal/inspect and simplified; the guides, the structure page and the profile are updated. driver/ stays the kit, at the same import paths. INIT-27 changes in buildwarden-specs, and the RELAY rules but RELAY-05 move to buildwarden-relay, reworded for the Rust relay.'
+  alternatives:
+    - 'One removal per driver, the earlier plan: the code that runs a driver inside warden could go only with the last one, so the simplification would wait anyway.'
+    - 'Remove the Go relay in a later item: each part is easier to review, but the releases, tests and guides would be reworked twice. Jeff wants it in this item.'
+    - 'Remove now, reorganize later: a smaller pull request, but the same files and tests are rewritten twice.'
+    - 'Rename driver/ to kit/: clearer, but all five separate drivers would have to change at the same time.'
 work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
