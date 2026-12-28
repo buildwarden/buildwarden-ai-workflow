@@ -92,3 +92,7 @@ marks:
     by: jeff
     when: 2026-12-28T05:48:58Z
     note: 'card, 2026-12-28: Approve, test on one network'
+leases:
+  - step: build
+    by: cloud/20261228T054758Z
+    until: 2026-12-28T07:49:12Z
