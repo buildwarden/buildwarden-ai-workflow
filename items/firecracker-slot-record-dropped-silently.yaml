@@ -47,6 +47,14 @@ findings:
     by: cloud/20261228T163704Z
     found_at:
       buildwarden/buildwarden-driver-firecracker: 81d25518112e890578ef226d8a155c4d60a293a2
+  - id: f4
+    class: note
+    rule: UX-04
+    where: buildwarden/buildwarden-driver-firecracker:internal/firecracker/slots_linux.go:65
+    text: When every slot is skipped because its record cannot be looked at, the build ends with 'all N firecracker slots are in use' and a fix that names warden clean, which frees none of them. The lines printed just before it, one per slot, give the right fix, and adding slots, which the fix also names, works.
+    by: cloud/20261228T163704Z
+    found_at:
+      buildwarden/buildwarden-driver-firecracker: 81d25518112e890578ef226d8a155c4d60a293a2
 marks:
   - step: build
     result: pass
