@@ -31,8 +31,12 @@ Brief: https://claude.ai/artifact/596G8AzWTJfKttwEDsS7SV.
 - The signature is ad hoc unless `CODESIGN_IDENTITY` names a certificate, as `make build` has it.
 - The guide has the installation, in place of a new page, and tells this driver from the old copy that
   a `warden` built from source has beside it under the same name.
+- Every command that builds, signs or checks the driver runs under `env -i` with `PATH`, `HOME`,
+  `TMPDIR`, `CODESIGN_IDENTITY` and the proxies alone, not with known names unset: no setting of the
+  shell's or of `make -i` changes the file or skips a check. So a `GOPATH` or `GOPROXY` of the shell's
+  is not used either; `gh` keeps the shell's environment, for its login.
 - The kit pin is buildwarden's trunk at 63ff63c1. Its `warden` has `--guest` in place of
-  `--guest-os`, and the guide says so.
+  `--guest-os`; the guide says that this needs one later than v0.7.0-dev.9, with which the driver works.
 
 ## Native round, macos-vz
 
@@ -40,7 +44,9 @@ The whole suite, as the profile has no list for the host. No case needs Jeff but
 image prepare with `sudo`, as always. New is case 14, a release's file, without `sudo`: `make
 release-dry-run`, the file's checks, and a build with that file alone. What only the Mac shows: the cgo
 build with `-trimpath` and a version, that its signature holds once renamed and copied, that the file
-holds no path of the builder's, and `release.sh` under macOS's own shell and tools. Give `make release`
+holds no path of the builder's, and `release.sh` under macOS's own shell and tools. Of these, that the
+build under `env -i` finds Go, clang and the SDK, and signs: ad hoc, and with a certificate of the login
+keychain where the Mac has one; and that `CC`, `GOFLAGS` and `make -i` do not reach it (case 14). Give `make release`
 no tag that exists: it would publish. The upload and the publishing are first proved by the first
 release; `make test` runs them against stand-ins.
 
