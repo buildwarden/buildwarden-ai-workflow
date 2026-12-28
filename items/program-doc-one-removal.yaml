@@ -40,6 +40,14 @@ findings:
     by: cloud/20261228T203600Z
     found_at:
       buildwarden/buildwarden-ai-workflow: c51095fd7b336d30eca90f8c02781af1fe984b9d
+  - id: f4
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-ai-workflow:docs/program/componentization.md:1183
+    text: '''Nothing but the copies runs the Go relay'' (and ''only the frozen copies still run it'', line 476) is true of builds only. The ledger, collector and integration tests in buildwarden/buildwarden run it, as does buildwarden-relay''s parity run from a pinned commit; old-drivers-removal''s brief and note plan for them. Suggested: ''no build but the copies'' runs it''.'
+    by: cloud/20261228T203600Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: c51095fd7b336d30eca90f8c02781af1fe984b9d
 marks:
   - step: build
     result: pass
