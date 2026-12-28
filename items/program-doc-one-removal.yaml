@@ -15,6 +15,15 @@ triggers:
     by: wf
     raised_at: 2026-12-28T20:36:30Z
     reviewed_at: 2026-12-28T20:38:27Z
+findings:
+  - id: f1
+    class: note
+    rule: Decision 18
+    where: buildwarden/buildwarden-ai-workflow:docs/program/componentization.md:539
+    text: 'The BOOT-05 rows still name M5 as the item that changes the rule (here and in the Bootstrap comparison''s Per invariant table, line 676), but the executor starts fetching the truststore in K3b''s item, and BOOT-05 on the program trunk still says the baseline is derived from the CA by initialize. By Decision 18 the wording changes in old-drivers-removal, whose brief does not list it. The trunk has this too (it was M6''s last step there); this diff moves the RELAY rows to K3b and not these. Suggested: name K3b for BOOT-05 in both places.'
+    by: cloud/20261228T203600Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: c51095fd7b336d30eca90f8c02781af1fe984b9d
 marks:
   - step: build
     result: pass
