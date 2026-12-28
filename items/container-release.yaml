@@ -102,3 +102,6 @@ leases:
   - step: review
     by: cloud/20261228T191838Z
     until: 2026-12-28T21:18:47Z
+  - step: validate/container-any
+    by: host:container-any/windows-desktop.attended-20261228T191846Z
+    until: 2026-12-29T15:18:58Z
