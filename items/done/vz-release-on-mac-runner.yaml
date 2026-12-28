@@ -115,7 +115,10 @@ marks:
     by: host:macos-vz/macbook.attended-20261228T201553Z
     when: 2026-12-28T21:00:29Z
     note: 'Whole suite passes, case 3 with Jeff''s sudo and case 14 with dry run 52376497376''s file from GitHub''s Mac, which boots a real build. minos 13.0 in the local build and in that file. Evidence: evidence/vz-release-on-mac-runner/macos-vz-879ea2c053e6.md'
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-vz: 879ea2c053e6cdfadfee9749c6fc8fe049431dfa
     by: machine:windows-desktop/windows-desktop.20261228T211003Z
-    until: 2026-12-28T23:10:50Z
+    when: 2026-12-28T21:10:59Z
+    note: merged as buildwarden/buildwarden-driver-vz 77c96eb97d0ef604f15369a911c1dbd38c297cad
