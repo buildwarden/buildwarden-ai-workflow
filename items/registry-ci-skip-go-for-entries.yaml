@@ -26,7 +26,10 @@ marks:
     by: cloud/20261228T193337Z
     when: 2026-12-28T19:38:01Z
     note: PR 5 at 3473bf9, CI green with go run there; the skip itself shows on the next entries-only pull request; config.yaml names no profile for buildwarden/buildwarden-registry, so no gate runs there and no changed path raises a design review
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-registry: 3473bf9dead475156cdc7f66a65f3c7dbfa5911b
     by: cloud/20261228T193337Z
-    until: 2026-12-28T21:38:09Z
+    when: 2026-12-28T19:39:49Z
+    note: 'full pass at 3473bf9: go is skipped only when nothing outside drivers/ changed and runs in every other case; the registry job is unchanged and always runs; no fix finding, one note (f1)'
