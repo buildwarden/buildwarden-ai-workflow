@@ -108,3 +108,7 @@ marks:
     by: cloud/20261228T193337Z
     when: 2026-12-28T20:15:08Z
     note: 'delta 773cbfe..879ea2c: f1 really fixed, f2 and f3 closed; notes f4, f5; dry run 52376497376 still queued for a Mac at review'
+leases:
+  - step: validate/macos-vz
+    by: host:macos-vz/macbook.attended-20261228T201553Z
+    until: 2026-12-29T16:15:58Z
