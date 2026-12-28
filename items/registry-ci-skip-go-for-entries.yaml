@@ -1,0 +1,10 @@
+item: registry-ci-skip-go-for-entries
+title: The registry's go CI job is skipped when a pull request changes only entries
+kind: fix
+priority: 4
+brief:
+  problem: 'CI''s go job tests the registry tool, not the entries, yet runs on a pull request that only adds entries. It is skipped when every changed file is under drivers/, and runs in every other case, also when the changed files cannot be worked out. Jeff''s condition: the job skipped checks no entry''s validity and makes no aggregate; the registry job does both and always runs. ci-ok still fails when any needed job fails. Unchanged: what each job checks.'
+work:
+  - repository: buildwarden/buildwarden-registry
+    trunk: program/componentization
+    branch: feat/registry-ci-skip-go-for-entries
