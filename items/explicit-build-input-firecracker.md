@@ -13,6 +13,8 @@ Brief: https://claude.ai/artifact/QtDcBH1wEEfffUqu6hT7th.
 
 - 2026-12-26 (card): the brief.
 
+- q1 (card, 2026-12-28): this merges with one fault unexplained, which its diff does not touch: a kept relay VM's record was lost once on Linux. The fix, `firecracker-slot-record-dropped-silently`, goes in before the first Firecracker release tag.
+
 ## Decided without Jeff
 
 - The file that `warden image prepare` prints is booted as it is. Until now a build given that file
