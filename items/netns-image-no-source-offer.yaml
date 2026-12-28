@@ -1,0 +1,3 @@
+item: netns-image-no-source-offer
+title: buildwarden's own releases publish ghcr.io/buildwarden/netns, an Alpine image with GPL programs (iptables, BusyBox), with neither a link to their source nor an offer of it; decide whether the releases already out and those still to come before the old container driver goes need one
+priority: 136
