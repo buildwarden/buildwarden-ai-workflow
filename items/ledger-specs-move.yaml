@@ -6,6 +6,18 @@ after:
   - old-drivers-removal
 brief:
   problem: The ledger format, its schemas and their rule (RELAY-05) are still specified in buildwarden/buildwarden, while every other component's specification but the driver contract is in buildwarden-specs, so someone writing a relay or a ledger reader has to look in two places.
+  use_cases:
+    - Someone writing a relay or a ledger reader finds the format and every schema in buildwarden-specs, beside the other specifications.
+    - warden and the relay each pin a version of the ledger format, as they do the other specifications.
+    - A ledger written before the move is still read and verified; the schema names inside it do not change.
+  out_of_scope:
+    - Any change to the ledger format or to a schema.
+    - The driver contract and its suite, which stay in buildwarden/buildwarden (Jeff; saved as driver-contract-specs-move).
+    - The guides for people writing a component (saved as implementer-guides).
+  approach: 'Move build-ledger/, metadata-<name>/ and environment-<type>/ from buildwarden''s specs/ to the names buildwarden-specs reserves for them, with RELAY-05 and its schema-document check; warden, its book and the relay point to and pin the moved specification. Schema $ids stay as they are.'
+  alternatives:
+    - 'Move them in old-drivers-removal: that change is already large, and the format can move on its own.'
+    - 'Move the driver contract right after too: Jeff chose the ledger format only.'
 work:
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
