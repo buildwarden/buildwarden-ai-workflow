@@ -9,7 +9,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| driver-auto-install | 4 | working | build (cloud, waits for registry-firecracker-entry) |
+| driver-auto-install | 4 | pr-ready | merge (machine:windows-desktop) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | ledger-specs-move | 4 | queued | design (cloud, waits for old-drivers-removal) |
 | old-drivers-removal | 4 | queued | design (cloud, waits for driver-auto-install) |
@@ -122,13 +122,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | driver-docs-old-copy-fallback | 147 | idea |  |
 | own-minimal-distribution | 148 | idea |  |
 | netns-image-own-program | 149 | idea |  |
-| registry-firecracker-entry | 150 | idea |  |
 
 110 items have merged (`items/done/`).
-
-## Needs Jeff, 3: to scope now, to unblock work
-
-- registry-firecracker-entry: an idea that blocks driver-auto-install, to scope: BuildWarden's registry serves no entry for the Firecracker driver, released as v1.0.0-dev.1 on 2026-12-28 22:45: until one is merged and served, firecracker.yml's 'Install the Firecracker driver' step fails on buildwarden#223 (no registry has a driver "firecracker")
 
 ## As Jeff chooses, 4: saved for scoping
 
