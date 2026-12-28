@@ -112,7 +112,10 @@ marks:
     by: cloud/20261228T054758Z
     when: 2026-12-28T05:56:34Z
     note: 'f1 to f3 fixed, q2 applied at f6b927b; release dry run 52234931209 green; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: f6b927b2ecbd90c4187615af1b2990ffb9a03f0b
     by: cloud/20261228T054758Z
-    until: 2026-12-28T07:56:50Z
+    when: 2026-12-28T06:09:28Z
+    note: 'delta cf2a29a..f6b927b: f1, f2 and f3 are really fixed, q2 is carried; no new finding, no fix open'
