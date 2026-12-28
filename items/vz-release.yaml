@@ -74,6 +74,14 @@ findings:
     closed_at:
       buildwarden/buildwarden-driver-vz: 9d4287044384e04b9453e2786a72c8dc40cbbf32
     closed_by: cloud/20261228T015608Z
+  - id: f5
+    class: note
+    rule: completeness
+    where: buildwarden/buildwarden-driver-vz:tools/release/release_test.go:80
+    text: 'What `clean` must give the build, beside CODESIGN_IDENTITY and GOTOOLCHAIN, is held by no test: with GOENV=off, GOWORK=off, HOME, TMPDIR or the four proxy lines removed from release.sh, every test of tools/release still passes (run by the review, one at a time). GOENV=off matters most: HOME is passed, so without it what `go env -w` saved (CC, GOFLAGS, GOPROXY) would reach the released file, and case 14 sets such values in the shell only. The script is right today. checkEnvironment could compare the whole environment with the one wanted.'
+    by: cloud/20261228T015608Z
+    found_at:
+      buildwarden/buildwarden-driver-vz: 9d4287044384e04b9453e2786a72c8dc40cbbf32
 marks:
   - step: build
     result: pass
