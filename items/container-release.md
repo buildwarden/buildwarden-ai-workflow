@@ -66,12 +66,7 @@ builder's machine: a first run, a second, one resumed after one image, and a tag
 
 ## Needs Jeff
 
-- Before the first tag, once: give this repository write access to the two packages. On the settings page of
-  https://github.com/orgs/buildwarden/packages/container/holder/settings and of
-  https://github.com/orgs/buildwarden/packages/container/netns/settings, "Manage Actions access", "Add
-  repository", `buildwarden-driver-container`, role Write. The builder could see that both packages are public and
-  that neither has a `v1.0.0-dev.1`, but not who has access. Without it the release stops at the first push with
-  nothing published, and "Re-run failed jobs" finishes it once the access is there.
+- Done, 2026-12-28 (Jeff's word): `buildwarden-driver-container` has write access to the `holder` and `netns` packages.
 - After the merge: push the tag `v1.0.0-dev.1` on `program/componentization`, alone.
 - For each release: run `tools/netns-image/fetch-sources.sh` and keep the copy for three years.
 - Optional: GitHub's "immutable releases" setting on the repository.
