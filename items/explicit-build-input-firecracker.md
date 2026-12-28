@@ -17,8 +17,12 @@ Brief: https://claude.ai/artifact/QtDcBH1wEEfffUqu6hT7th.
 
 - The file that `warden image prepare` prints is booted as it is. Until now a build given that file
   converted it once more, into a second raw copy of the same size. A file changed since it was prepared
-  is judged and converted like any other. The old copy still converts it again.
-- The kit pin is buildwarden's trunk at 0bfc1cfd, the merge of explicit-build-input. Its `warden` has no
+  is judged and converted like any other, and so is one that another driver prepared. The old copy still
+  converts it again.
+- An image file that does not exist, as `--image ubuntu:24.04` names, is refused with a fix that names
+  `warden image prepare`, and so is an image with no single root partition.
+- The kit pin is buildwarden's trunk at b7545054, the merge of driver-install, which has
+  explicit-build-input and the `driver-release` that firecracker-release uses. Its `warden` has no
   `--guest-os`, so the driver's one refusal that named that flag now says `--guest`.
 - The driver needs a `warden` later than v0.7.0-dev.9: that one and older ones refuse a driver whose
   `describe` lacks the capability. The guide says so.
@@ -28,15 +32,7 @@ Brief: https://claude.ai/artifact/QtDcBH1wEEfffUqu6hT7th.
   ubuntu:24.04`, a `COPY` or `--base-image`. Case 2 also gains the two refusals, `--dockerfile` and a
   build that names nothing, and checks that the build converts nothing.
 
-## Merge order
-
-Independent of firecracker-release (PR 7 of the same repository). A trial merge of the two conflicts in
-`go.mod` and `go.sum` alone, and builds and passes its tests once resolved. Whichever merges second:
-
-- keeps this item's kit pin (0bfc1cfd or later) and firecracker-release's `driver-release` tool line;
-- says `warden` later than v0.7.0-dev.9, not "v0.7.0-dev.9 or later", in `docs/installation.md` ("From a
-  release") and in the notes `release.yml` writes;
-- in AGENTS.md's case 12, has the Ubuntu 24.04 build name a script with `--script`, and with `--image`
-  the file `warden image prepare --driver firecracker` prints.
-
-So the driver's first release needs a `warden` tag newer than v0.7.0-dev.9, as qemu's does.
+- firecracker-release (PR 7) merged first, so this branch adapts it: the installation page and the
+  release's notes ask for a `warden` later than v0.7.0-dev.9, and AGENTS.md's native case 12 names its
+  script and its prepared image. The driver's first release therefore needs a `warden` tag newer than
+  v0.7.0-dev.9, as qemu's does.
