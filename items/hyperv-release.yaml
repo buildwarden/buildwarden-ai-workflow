@@ -35,6 +35,14 @@ questions:
     answer: 'Yes: the tag v0.7.0-dev.10 is pushed from the Windows machine, at buildwarden b75450546d52 (which has driver-release, explicit-build-input and driver-install). The driver pins it and the check stays as it is. (Card, 2026-12-28: Yes, push it from Windows)'
     answered_at: 2026-12-28T04:28:44Z
     applied: cf2a29a9798cc29fb40ec3c26f744a3904b399ce
+  - id: q2
+    text: 'f1: AGENTS.md says a round that runs the build link''s cases runs them in both network configurations (your answer to build-link-hyperv q2), and swapping between the service''s own NAT and the durable network warden-dev needs you, elevated. This item changes neither the network code nor the service. May its round run on the network the machine has, unattended?'
+    options:
+      - 'Yes, for this item: the network the machine has'
+      - 'No: both, with me there for the swap'
+    blocks: build
+    by: cloud/20261228T042843Z
+    asked_at: 2026-12-28T05:31:43Z
 findings:
   - id: f1
     class: fix
