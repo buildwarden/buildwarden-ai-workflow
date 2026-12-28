@@ -210,7 +210,10 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261228T232602Z
     when: 2026-12-28T23:32:58Z
     note: 'the whole round again at 7a06e58970a0: cases 1 to 6, 13 and 14 pass, with case 1''s three new help and version lines. evidence/driver-auto-install/windows-hyperv-7a06e58970a0.md'
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: 7a06e58970a005b369f99d32838c94c05181d11b
     by: machine:windows-desktop/windows-desktop.20261228T233502Z
-    until: 2026-12-29T01:35:15Z
+    when: 2026-12-28T23:35:24Z
+    note: merged as buildwarden/buildwarden 1216a6c3f2999fc114d72528ca0c0d89752b42f4
