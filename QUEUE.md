@@ -9,13 +9,12 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| container-micro-drivers | 4 | needs-host | validate/container-any (host:container-any, leased to host:container-any/windows-desktop.attended-20261228T064637Z) |
+| container-micro-drivers | 4 | needs-jeff |  |
 | container-release | 4 | queued | build (cloud, waits for container-micro-drivers) |
 | driver-auto-install | 4 | queued | design (cloud, waits for container-release) |
-| explicit-build-input-firecracker | 4 | working | build (cloud, leased to cloud/20261228T064558Z) |
+| explicit-build-input-firecracker | 4 | needs-jeff |  |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
-| hyperv-release | 4 | pr-ready | merge (machine:windows-desktop) |
-| vm-image-by-prepared-name | 4 | needs-host | validate/macos-qemu (host:macos-qemu, leased to host:macos-qemu/macbook.attended-20261228T061317Z); validate/linux-kvm (host:linux-kvm, leased to host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z); validate/macos-any (host:macos-any, leased to host:macos-any/macbook.attended-20261228T061317Z) |
+| vm-image-by-prepared-name | 4 | needs-host | validate/macos-qemu (host:macos-qemu, leased to host:macos-qemu/macbook.attended-20261228T061317Z); validate/macos-any (host:macos-any, leased to host:macos-any/macbook.attended-20261228T061317Z) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
 | proxy-bypasses-relay | 6 | queued | design (cloud, waits for program-land) |
@@ -114,7 +113,12 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | driver-upgrade-windows-rename-denied | 135 | idea |  |
 | firecracker-slot-record-dropped-silently | 136 | idea |  |
 
-98 items have merged (`items/done/`).
+99 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- container-micro-drivers: q2 (blocks publish): Does this item also need the linux-any host? The separate docker driver has run no build on any machine: the Mac has finch only, the Windows PC podman only; the Linux machine has docker and podman, rootful and rootless. (Card in the cloud loop thread, 2026-12-28.)
+- explicit-build-input-firecracker: q1 (blocks publish): linux-kvm passes now, but the first round's lost relay VM record is unexplained (1 of 5 build-link runs; 0 of 28 sequences by hand). This item's diff touches none of that code. What about the fault? The lead is the idea firecracker-slot-record-dropped-silently: the driver deletes a slot's record without a word when it does not find the recorded VM running. (Card in the cloud loop thread, 2026-12-28.)
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -237,8 +241,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/linux-kvm: the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
-- the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- validate/windows-hyperv: the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
 - vm-image-by-prepared-name: validate/macos-any: buildwarden/buildwarden-driver-qemu lists no native.unaffected.macos-any, so every change of its branch re-runs the host
 - validate/macos-qemu: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-qemu, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
