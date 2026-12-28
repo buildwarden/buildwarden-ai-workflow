@@ -57,6 +57,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 3cb34a605d89dd4c11b96f81f13b88246a7de4ac
       buildwarden/buildwarden-driver-qemu: 46d62899179aeab16a4b79854630dbe4772a3836
+  - id: f2
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden:cmd/warden/buildseq.go:327
+    text: 'An exited of the build environment that comes during the lost-relay grace is dropped. onWaited sets st.grace, so onExited''s ''case st.grace == nil'' does not match and graceDetail stays empty; graceError then returns ''lost the connection to the relay''. The new DRV-54 row says the driver''s failed or exited ''then says why the build failed''. Trigger, reproduced with the sequence''s own fake driver: the relay''s connection ends, then the driver sends exited, which: build, detail ''kernel panic'', within 10 s; the outcome is ''build failed: lost the connection to the relay'' and the detail is nowhere. container, firecracker and hyperv send that message. TestBuildSequenceRelayLost covers only which: relay. Suggested fix: when relayLost is set and graceDetail is empty, record the detail (keeping the running timer), and add the case to the test.'
+    by: cloud/20261228T042843Z
+    found_at:
+      buildwarden/buildwarden: 3cb34a605d89dd4c11b96f81f13b88246a7de4ac
+      buildwarden/buildwarden-driver-qemu: 46d62899179aeab16a4b79854630dbe4772a3836
 marks:
   - step: design
     result: pass
