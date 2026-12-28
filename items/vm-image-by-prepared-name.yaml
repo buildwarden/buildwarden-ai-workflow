@@ -47,6 +47,16 @@ triggers:
     by: cloud/20261227T210205Z
     raised_at: 2026-12-27T21:23:28Z
     reviewed_at: 2026-12-28T04:29:44Z
+questions:
+  - id: q1
+    text: 'f1: to show "the image was replaced, run the build again", warden now waits up to 10 s for the driver''s own reason whenever the relay''s connection ends, for every driver, and DRV-54 says so. The approved design did not have it. Without it such a build says only "lost the connection to the relay", with a bug link. Keep it for every driver?'
+    options:
+      - 'Yes, keep it for every driver: the real reason is shown, and a build that has already failed may end up to 10 s later'
+      - 'No: only the qemu driver changes, giving its reason before it stops its relay; the contract and other drivers stay as they were'
+      - Take it out, and save it as an idea of its own
+    blocks: build
+    by: cloud/20261228T042843Z
+    asked_at: 2026-12-28T05:31:38Z
 findings:
   - id: f1
     class: fix
