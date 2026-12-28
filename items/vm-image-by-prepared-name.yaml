@@ -102,6 +102,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 3cb34a605d89dd4c11b96f81f13b88246a7de4ac
       buildwarden/buildwarden-driver-qemu: 46d62899179aeab16a4b79854630dbe4772a3836
+  - id: f7
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-driver-qemu:docs/driver.md:425
+    text: The pseudocode says boots is 'the identity of each file of the image's chain'. That holds for a prepared Windows layer. For an image file of the user's that has a backing file, only the named file is identified (driver.go, resolveBuildVMConfig), so a backing file replaced while the build starts, such as the prepared ubuntu_24_04.qcow2 under a user's overlay, is not noticed. The environment record names only the top file too, which the trunk also does. Say so in the text, or identify the judged chain.
+    by: cloud/20261228T042843Z
+    found_at:
+      buildwarden/buildwarden: 3cb34a605d89dd4c11b96f81f13b88246a7de4ac
+      buildwarden/buildwarden-driver-qemu: 46d62899179aeab16a4b79854630dbe4772a3836
 marks:
   - step: design
     result: pass
