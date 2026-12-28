@@ -8,3 +8,7 @@ work:
   - repository: buildwarden/buildwarden-registry
     trunk: program/componentization
     branch: feat/registry-ci-skip-go-for-entries
+leases:
+  - step: build
+    by: cloud/20261228T193337Z
+    until: 2026-12-28T21:33:47Z
