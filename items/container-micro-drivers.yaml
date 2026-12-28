@@ -72,6 +72,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 146b056b9e30b0d9f9ad20eacc16413a114b7820
       buildwarden/buildwarden-driver-container: 97ff6df70d700e3594b5a0258aa8f9767b1791f8
+  - id: f3
+    class: fix
+    rule: UX-01
+    where: buildwarden/buildwarden-driver-container:docs/guide.md:339
+    text: 'The guide says ''[driver] name'' names the driver in the config file. The key is [runtime] driver; [driver] holds the drivers'' common keys, and an unknown one is passed over in silence. Trigger, run at these heads: a warden.toml with [driver] name = "docker", podman and docker both installed: warden driver which --guest container:linux picks podman and says nothing of the key. Fix: write [runtime] driver.'
+    by: cloud/20261228T042843Z
+    found_at:
+      buildwarden/buildwarden: 146b056b9e30b0d9f9ad20eacc16413a114b7820
+      buildwarden/buildwarden-driver-container: 97ff6df70d700e3594b5a0258aa8f9767b1791f8
 marks:
   - step: design
     result: pass
