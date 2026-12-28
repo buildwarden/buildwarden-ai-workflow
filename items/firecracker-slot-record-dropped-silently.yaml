@@ -89,6 +89,14 @@ findings:
     by: cloud/20261228T193337Z
     found_at:
       buildwarden/buildwarden-driver-firecracker: 020affd88f3065723d20a34bb78fbedcacb6b075
+  - id: f7
+    class: note
+    rule: brief
+    where: buildwarden/buildwarden-driver-firecracker:internal/firecracker/vm_linux.go:109
+    text: 'On the trunk too: with --keep-vms, a driver killed (SIGKILL, OOM) between a VMM''s start and writePidFile leaves that VMM running with no record, as nothing ends a kept VMM with its driver. The new wait lengthens that gap, by about a millisecond where /proc lags and by 10 s at most; where it lags the trunk wrote a record that matched nothing, so no case is worse than before. Without --keep-vms the kernel kills the VMM with the driver. A cancelled build does not reach it: startVMM does not watch the context, so the VMM is recorded first, and the 10 s fit in warden''s 60 s teardown wait unless the user sets that lower. The note''s ''Decided without Jeff'' does not name this gap.'
+    by: cloud/20261228T193337Z
+    found_at:
+      buildwarden/buildwarden-driver-firecracker: 020affd88f3065723d20a34bb78fbedcacb6b075
 marks:
   - step: build
     result: pass
