@@ -94,7 +94,10 @@ marks:
     by: jeff
     when: 2026-12-28T01:56:34Z
     note: 'card, 2026-12-28: Approve both'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-vz: 9d4287044384e04b9453e2786a72c8dc40cbbf32
     by: cloud/20261228T015608Z
-    until: 2026-12-28T03:56:42Z
+    when: 2026-12-28T02:00:53Z
+    note: 'f1 to f4 fixed at 9d42870; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
