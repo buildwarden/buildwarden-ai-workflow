@@ -93,6 +93,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 3cb34a605d89dd4c11b96f81f13b88246a7de4ac
       buildwarden/buildwarden-driver-qemu: 46d62899179aeab16a4b79854630dbe4772a3836
+  - id: f6
+    class: note
+    rule: typo
+    where: buildwarden/buildwarden-driver-qemu:AGENTS.md:51
+    text: 'The sentence on make test is broken by the inserted line: ''size, console and end, the / an image to come in the probe and one replaced as a build starts, the / build link''. The first ''the'' is left over.'
+    by: cloud/20261228T042843Z
+    found_at:
+      buildwarden/buildwarden: 3cb34a605d89dd4c11b96f81f13b88246a7de4ac
+      buildwarden/buildwarden-driver-qemu: 46d62899179aeab16a4b79854630dbe4772a3836
 marks:
   - step: design
     result: pass
