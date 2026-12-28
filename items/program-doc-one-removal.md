@@ -11,3 +11,8 @@ driver and a later step for the relay. PR 37 amends docs/program/componentizatio
   from the relay (his words are in old-drivers-removal's note).
 - 2026-12-28 12:35 PT, on a card for PR 37: "Approve it, as a fix". The card said the ledger format's
   move becomes its own item; it is now `ledger-specs-move`.
+
+## Decided without Jeff
+
+- Waves 7 and 8 become one wave.
+- The relay's rules but RELAY-05 move to buildwarden-relay in old-drivers-removal.

@@ -38,3 +38,6 @@ the trust store; the ledger format and RELAY-05 stay out.
   go-relay-image-workflow-v1-tags, host-mode-specs-removal, hyperv-linked-copy-frozen,
   relay-base-image-check-cadence, vz-unused-linux-vm. Check each against the code first.
 - Native: one build per released driver on its machine, and a Java build that downloads over HTTPS.
+- BOOT-05 says `initialize` derives the baseline from the CA; the fetched trust store probably needs a
+  declared change to it (program-doc-one-removal's f1). The program document still names M5 for it.
+- RELAY-05 and the ledger's specification move after this item, in ledger-specs-move.
