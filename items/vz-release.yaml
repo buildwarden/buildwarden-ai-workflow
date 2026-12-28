@@ -128,3 +128,7 @@ leases:
   - step: validate/macos-vz
     by: host:macos-vz/macbook.attended-20261228T020819Z
     until: 2026-12-28T22:08:23Z
+    released: 2026-12-28T02:23:18Z
+    at:
+      buildwarden/buildwarden-driver-vz: 9d4287044384e04b9453e2786a72c8dc40cbbf32
+    why: every case but AGENTS.md's 3 was run and is as it asks at 9d4287044384; case 3, image prepare with sudo, waits for Jeff at the Mac, with the command in evidence/vz-release/macos-vz-9d4287044384.md
