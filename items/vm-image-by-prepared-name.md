@@ -53,6 +53,27 @@ repository.
   checked before the download.
 - qemu states no default image: with none named, a Linux build stays a direct boot.
 
+In the build, where it departs from the design's text or adds to it:
+
+- An error a driver sends after the relay is claimed was hidden behind `lost the connection to the relay`,
+  with a bug link, as a driver stops its relay before it speaks: "replaced under a build" could not be
+  shown. `warden` now waits up to 10 s for the driver's own words when that connection ends, for every
+  driver, the old copies included; the contract's DRV-54 has the row.
+- The old qemu copy's fix offers `warden driver install qemu` as well as the repository, now that the trunk
+  has it. It is not offered for a Windows guest, for which the separate driver has no names either.
+- Preparing turned off by the key has its own words: `[vm] auto_prepare is false in <file>`, `pass
+  --no-auto-prepare=false`. `--auto-update` over that key lets the build prepare.
+- With automatic update, a line `looking for a newer one (<what turned it on>)` comes before the driver's,
+  and the last line says `prepared`. The fix when it cannot look names the key too.
+- "Newer" is the server's `Last-Modified` against the file's time; a server that gives none cannot be
+  looked at, which stops the build.
+- A value with characters a shell reads is never put into a suggested command.
+- `warden image prepare` of the four names takes the same new path in the qemu driver: one download at a
+  time, through a partial file.
+- A replaced image is looked for just before the build VM starts and about 1 s after its first output (10 s
+  with none). One replaced within that second stops the build too, needlessly but safely. Files under a
+  prepared Windows layer are covered as well.
+
 ## Merge order
 
 buildwarden first, then buildwarden-driver-qemu.
