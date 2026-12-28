@@ -29,6 +29,14 @@ findings:
     by: cloud/20261228T193337Z
     found_at:
       buildwarden/buildwarden-driver-qemu: 453717a53bfe40f0804e6dd21397c02f45088271
+  - id: f2
+    class: note
+    rule: 'Review: consolidation, tests'
+    where: buildwarden/buildwarden-driver-qemu:tools/build-vm/scripts_test.go:255
+    text: The test holds the offer's archive name to the tar step alone, not to the publish job's exact list, a second place in release.yml that names it. A rename in one and not the other passes make test and the dry run, which skips publish, and stops only a pushed tag's run, before anything is published. The two agree at this head. Requiring the name in the list's printf line too would catch it earlier.
+    by: cloud/20261228T193337Z
+    found_at:
+      buildwarden/buildwarden-driver-qemu: 453717a53bfe40f0804e6dd21397c02f45088271
 marks:
   - step: build
     result: pass
