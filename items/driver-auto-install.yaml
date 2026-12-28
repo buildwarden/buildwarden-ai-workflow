@@ -80,6 +80,14 @@ findings:
     by: cloud/20261228T193337Z
     found_at:
       buildwarden/buildwarden: c4e6d25aab5b6980dc1d701bf40aa3426b0a4616
+  - id: f4
+    class: note
+    rule: UX-01
+    where: buildwarden/buildwarden:docs/book/src/getting-started/installation.md:227
+    text: Installation still says "lists all seven" renamed keys and that the old names are read until 1.0; configuration.md now lists five, and says the other two, [runtime] cli and relay_image, are refused.
+    by: cloud/20261228T193337Z
+    found_at:
+      buildwarden/buildwarden: c4e6d25aab5b6980dc1d701bf40aa3426b0a4616
 marks:
   - step: design
     result: pass
