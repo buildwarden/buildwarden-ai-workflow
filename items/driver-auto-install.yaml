@@ -168,14 +168,10 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261228T231041Z
     when: 2026-12-28T23:20:30Z
     note: cases 1 to 6, 13 and 14 pass at c4e6d25aab5b against the published registry; each build with --network warden-dev, this host's durable network. evidence/driver-auto-install/windows-hyperv-c4e6d25aab5b.md
-leases:
   - step: build
-    by: cloud/20261228T225614Z
-    until: 2026-12-29T00:56:22Z
-    released: 2026-12-28T22:57:39Z
+    result: pass
     at:
-      buildwarden/buildwarden: c4e6d25aab5b6980dc1d701bf40aa3426b0a4616
-    why: 'CI red only on tier2 firecracker: registry has no firecracker entry yet; filed registry-firecracker-entry'
-  - step: build
+      buildwarden/buildwarden: 7a06e58970a005b369f99d32838c94c05181d11b
     by: cloud/20261228T193337Z
-    until: 2026-12-29T01:15:16Z
+    when: 2026-12-28T23:23:27Z
+    note: 'PR 223 at 7a06e58: f1 to f5 fixed; gates run with mtools off PATH'
