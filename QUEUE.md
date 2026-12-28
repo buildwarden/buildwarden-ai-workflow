@@ -9,10 +9,11 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| container-release | 4 | needs-host | validate/macos-finch (host:macos-finch, leased to host:macos-finch/macbook.attended-20261228T191359Z); validate/container-any (host:container-any, leased to host:container-any/windows-desktop.attended-20261228T191846Z); validate/macos-any (host:macos-any, leased to host:macos-any/macbook.attended-20261228T191359Z) |
+| container-release | 4 | pr-ready | merge (machine:windows-desktop) |
 | driver-auto-install | 4 | queued | design (cloud, waits for container-release) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
-| firecracker-slot-record-dropped-silently | 4 | working | validate/linux-kvm (host:linux-kvm) |
+| firecracker-slot-record-dropped-silently | 4 | needs-host | validate/linux-kvm (host:linux-kvm, leased to host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z) |
+| vz-release-on-mac-runner | 4 | working | validate/macos-vz (host:macos-vz) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
 | proxy-bypasses-relay | 6 | queued | design (cloud, waits for program-land) |
@@ -112,8 +113,11 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | netns-image-no-source-offer | 136 | idea |  |
 | container-base-image-asked-every-build | 137 | idea |  |
 | clean-driver-failure-skips-rest | 138 | idea |  |
+| registry-entries-auto-merge | 139 | idea |  |
+| kit-firecracker-record-before-exec | 140 | idea |  |
+| firecracker-wrapper-script-record | 141 | idea |  |
 
-102 items have merged (`items/done/`).
+103 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -217,6 +221,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - netns-image-no-source-offer: an idea to scope: buildwarden's own releases publish ghcr.io/buildwarden/netns, an Alpine image with GPL programs (iptables, BusyBox), with neither a link to their source nor an offer of it; decide whether the releases already out and those still to come before the old container driver goes need one
 - container-base-image-asked-every-build: an idea to scope: The separate container drivers ask Docker Hub for a build's base image on every build, even when the machine has it: a validation round made 132 pulls in 38 minutes and hit the limit of 100 an hour (Windows with podman, 2026-12-28; the Mac's finch round hit it too), and while podman retries the user sees only 'Trying to pull…' for over a minute (evidence/container-release/container-any-57d68c2bbcb2.md). See relay-base-image-check-cadence, Jeff's once-an-hour cadence for the old relay image, and container-pull-failure-called-driver-bug, which the helper images' pull shares
 - clean-driver-failure-skips-rest: an idea to scope: When a separate driver's clean fails, warden clean returns at once: it skips --cache, does not print how much was removed, and drops the error of a failed reap of a dead build (cmd/warden/clean.go, cleanBinary); the Firecracker driver's clean fails more often since firecracker-slot-record-dropped-silently
+- registry-entries-auto-merge: an idea to scope: A pull request that adds a release's entries from an official driver repository merges by itself once structural tests pass (Jeff, 2026-12-28: he might set it up, after the program has landed on main)
+- kit-firecracker-record-before-exec: an idea to scope: The frozen firecracker driver linked into warden records a VMM's /proc/<pid>/exe right after its start, when it can still name warden itself, so a kept VMM is later taken for gone (buildwarden driver/firecracker/vm_linux.go, startVMM and processRecord; fixed in the separate driver by its PR 9); the vz drivers' macOS test helper sleeper reads the process table as early (procs_darwin_test.go, there and in buildwarden driver/vz), not shown to fail
+- firecracker-wrapper-script-record: an idea to scope: A firecracker on PATH that is a script which execs the real one is recorded in its slot's pid file as the shell, so its VMM, kept or left behind, is later taken for gone and never killed (buildwarden-driver-firecracker internal/firecracker/vm_linux.go, startedRecord)
 
 ## Notes
 
@@ -235,3 +242,5 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/linux-kvm: the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
+- the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
+- validate/macos-vz: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
