@@ -100,6 +100,13 @@ marks:
     by: host:macos-finch/macbook.attended-20261228T191359Z
     when: 2026-12-28T19:17:36Z
     note: 'f: finch looks a helper image up by its bare digest when name@digest is not found, and needs that very name in RepoDigests; docker and podman unchanged. Proved on finch with the registry stopped: the old head fails, this one builds; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+  - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-container: 5f7b1c5cbbcb42102c17e677e17e03965d26789a
+    by: cloud/20261228T191838Z
+    when: 2026-12-28T19:20:43Z
+    note: 'delta pass 57d68c2..5f7b1c5: no fix finding, new note f3 (f1, f2 stand); finch''s second lookup by bare digest counts only when RepoDigests hold the exact name, docker and podman unchanged; finch itself is macos-finch''s to show'
 leases:
   - step: validate/macos-finch
     by: host:macos-finch/macbook.attended-20261228T191359Z
@@ -107,9 +114,6 @@ leases:
   - step: validate/macos-any
     by: host:macos-any/macbook.attended-20261228T191359Z
     until: 2026-12-29T15:18:42Z
-  - step: review
-    by: cloud/20261228T191838Z
-    until: 2026-12-28T21:18:47Z
   - step: validate/container-any
     by: host:container-any/windows-desktop.attended-20261228T191846Z
     until: 2026-12-29T15:18:58Z
