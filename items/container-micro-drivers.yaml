@@ -232,7 +232,11 @@ marks:
     by: cloud/20261228T054758Z
     when: 2026-12-28T05:57:04Z
     note: 'q1 is yes: it keeps the suite''s clean that 66397fb5, from before the answer, already has, so no code changed; the design and note carry the answer; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: 66397fb5daac0421b2b40d9a3ffb9330f85cebdf
+      buildwarden/buildwarden-driver-container: d171420c1d6d60c4a56da15f30a45e6e16cdfff7
     by: cloud/20261228T054758Z
-    until: 2026-12-28T07:59:10Z
+    when: 2026-12-28T06:09:24Z
+    note: 'delta review at 66397fb5 / d171420c: no code changed; q1 is answered yes and f8 accepted; the design and note say what the suite''s clean does; no fix finding is open'
