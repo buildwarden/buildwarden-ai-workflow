@@ -15,7 +15,7 @@ brief:
   use_cases:
     - Someone with only warden runs a build. It names the driver it picked and where it comes from, downloads it, and builds.
     - The next build uses the installed driver and contacts no registry.
-    - 'A company sets `install = "never"` and installs a fixed set ahead of time.'
+    - A company sets `install = "never"` and installs a fixed set ahead of time.
   out_of_scope:
     - Removing the frozen copies, which comes right after this.
     - Installing what a driver needs, such as qemu.
@@ -32,3 +32,7 @@ hosts:
   - macos-vz
   - linux-kvm
   - windows-hyperv
+leases:
+  - step: design
+    by: cloud/20261228T193337Z
+    until: 2026-12-28T22:27:52Z
