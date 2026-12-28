@@ -22,12 +22,15 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/vm-image-by-prepared-name
+    pr: 222
   - repository: buildwarden/buildwarden-driver-qemu
     trunk: program/componentization
     branch: feat/vm-image-by-prepared-name
+    pr: 9
 hosts:
   - macos-qemu
   - linux-kvm
+  - macos-any
 triggers:
   - kind: seam
     why: the driver contract gains capabilities.images, for_build and update on image-prepare, and image_pending on run's probe
@@ -55,7 +58,11 @@ marks:
     by: jeff
     when: 2026-12-28T04:29:44Z
     note: 'card, 2026-12-28: Approve'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 3cb34a605d89dd4c11b96f81f13b88246a7de4ac
+      buildwarden/buildwarden-driver-qemu: 46d62899179aeab16a4b79854630dbe4772a3836
     by: cloud/20261228T042843Z
-    until: 2026-12-28T06:29:53Z
+    when: 2026-12-28T05:10:32Z
+    note: 'PRs 222 and driver-qemu 9; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
