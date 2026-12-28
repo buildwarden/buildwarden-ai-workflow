@@ -134,6 +134,13 @@ marks:
     by: cloud/20261228T193337Z
     when: 2026-12-28T23:15:10Z
     note: 'full review at c4e6d25: f1 some help and version spellings still download a driver; f2 the only test that image verify exits 1 on drift is gone; f3 driver uninstall container says builds use a file nothing runs; notes f4, f5'
+  - step: validate/linux-kvm
+    result: pass
+    at:
+      buildwarden/buildwarden: c4e6d25aab5b6980dc1d701bf40aa3426b0a4616
+    by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
+    when: 2026-12-28T23:15:25Z
+    note: 'Cases 1-6 and 9-12 pass at c4e6d25aab5b against the live registry: firecracker, qemu and podman downloaded with registry/downloading/installed lines, SHA-256 matches the entry; wrong digest refused with both digests and nothing installed; sudo downloads nothing and leaves nothing root-owned. Not run: 7, 8 (macos-vz), 13, 14 (windows-hyperv). Evidence: evidence/driver-auto-install/linux-kvm-c4e6d25aab5b.md'
 leases:
   - step: build
     by: cloud/20261228T225614Z
@@ -142,9 +149,6 @@ leases:
     at:
       buildwarden/buildwarden: c4e6d25aab5b6980dc1d701bf40aa3426b0a4616
     why: 'CI red only on tier2 firecracker: registry has no firecracker entry yet; filed registry-firecracker-entry'
-  - step: validate/linux-kvm
-    by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
-    until: 2026-12-29T19:10:54Z
   - step: validate/windows-hyperv
     by: host:windows-hyperv/windows-desktop.attended-20261228T231041Z
     until: 2026-12-29T19:11:26Z
