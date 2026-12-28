@@ -78,9 +78,11 @@ directory, since this container's proxy refuses buildwarden.github.io:
 - With `--guest container:linux` it chose and downloaded the separate docker driver. The build then stopped at
   the driver's helper image on ghcr.io, whose storage the proxy refuses. So no container build passed here.
 - `test-integration.sh` with the old container copy: every case before the first real build passes. That
-  build stops here at the relay image's `apk add`; the `integration` workflow has the rest.
+  build stops here at the relay image's `apk add`. The `integration` workflow passed on 8492d3bf, which the head
+  changes by one test only.
 
-Not run: the live test that reads the default registry at its address.
+The default registry at its address was read only by the `firecracker` workflow's `warden driver install`, which it
+answered: it has no firecracker. The live test that reads it was not run.
 
 ## Native cases
 
