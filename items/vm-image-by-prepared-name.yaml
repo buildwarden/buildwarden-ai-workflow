@@ -148,7 +148,11 @@ marks:
     by: cloud/20261228T042843Z
     when: 2026-12-28T05:10:32Z
     note: 'PRs 222 and driver-qemu 9; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden: 3cb34a605d89dd4c11b96f81f13b88246a7de4ac
+      buildwarden/buildwarden-driver-qemu: 46d62899179aeab16a4b79854630dbe4772a3836
     by: cloud/20261228T042843Z
-    until: 2026-12-28T07:23:25Z
+    when: 2026-12-28T05:31:28Z
+    note: 'full pass: f1 (relay-loss wait and its contract row were not asked), f2 (exited dropped in that wait), f3 (driver path unquoted in a suggested command), f4 (overview.md not updated), f5 (downloads may follow a redirect off https); notes f6 to f9'
