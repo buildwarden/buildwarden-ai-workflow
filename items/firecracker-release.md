@@ -28,8 +28,10 @@ Brief: https://claude.ai/artifact/596G8AzWTJfKttwEDsS7SV.
 - `fetch-sources.sh` puts our script and configuration into the copy Jeff keeps, so that it is whole.
 - The released kernel is compiled by the compiler of GitHub's Ubuntu 24.04, so it is not byte for byte
   one built elsewhere. AGENTS.md's new case 12 boots it.
-- The guide says to put the driver beside `warden`, not anywhere on `PATH`: `sudo warden setup` has
-  another `PATH`, and could run `warden`'s old compiled-in copy.
+- The guide says to put the driver beside `warden`, not anywhere on `PATH`: under `sudo` the `PATH` is
+  another, and `warden` could run its old compiled-in copy. For the same reason the guide and the
+  release notes give `sudo` the path, `sudo "$(command -v warden)" setup`: `install.sh` puts `warden`
+  in `~/.local/bin`, where `sudo` does not look.
 - The kit pin moves past driver-selection, whose `warden` refuses `--guest-os`: the driver's one refusal
   that named that flag now says `--guest`.
 - `docs/installation.md` has one first-time setup, for a released driver and one built from source.
