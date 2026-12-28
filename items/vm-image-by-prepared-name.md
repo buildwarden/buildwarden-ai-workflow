@@ -78,6 +78,8 @@ In the build, where it departs from the design's text or adds to it:
 - A replaced image is looked for just before the build VM starts and about 1 s after its first output (10 s
   with none). One replaced within that second stops the build too, needlessly but safely. Files under a
   prepared Windows layer are covered as well.
+- The guide says that preparing ahead has builds download no image, not nothing: every build reads its
+  relay's release manifest, which is on GitHub by default.
 
 ## Merge order
 
