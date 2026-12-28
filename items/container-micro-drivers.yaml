@@ -75,6 +75,7 @@ questions:
     asked_at: 2026-12-28T07:24:38Z
     answer: 'No, finch and podman are enough: publish as it is (card, 2026-12-28)'
     answered_at: 2026-12-28T16:31:52Z
+    applied: 66397fb5daac0421b2b40d9a3ffb9330f85cebdf
 findings:
   - id: f1
     class: fix
