@@ -49,7 +49,10 @@ marks:
     result: pass
     by: jeff
     when: 2026-12-28T22:21:31Z
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden-driver-qemu: 453717a53bfe40f0804e6dd21397c02f45088271
     by: cloud/20261228T193337Z
-    until: 2026-12-29T00:21:40Z
+    when: 2026-12-28T22:23:42Z
+    note: 'full pass at 453717a: the archive is complete and in the exact list; f1: the published v1.0.0-dev.1 has no archive yet (the Linux machine is to upload it)'
