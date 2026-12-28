@@ -72,3 +72,7 @@ marks:
     by: cloud/20261228T193337Z
     when: 2026-12-28T22:04:03Z
     note: 'PR 223 at c4e6d25: ci green; the firecracker workflow is red until the Firecracker driver''s registry entry is published; gates run with mtools off PATH'
+leases:
+  - step: build
+    by: cloud/20261228T225614Z
+    until: 2026-12-29T00:56:22Z
