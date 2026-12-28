@@ -41,3 +41,10 @@ the trust store; the ledger format and RELAY-05 stay out.
 - BOOT-05 says `initialize` derives the baseline from the CA; the fetched trust store probably needs a
   declared change to it (program-doc-one-removal's f1). The program document still names M5 for it.
 - RELAY-05 and the ledger's specification move after this item, in ledger-specs-move.
+- 2026-12-28: driver-auto-install's design, with Jeff for approval when this was written, takes over part
+  of this item. If it merges as designed: it already refuses `--driver container` (this item keeps the
+  refusal); `make build` puts the old vz and container copies in dist/old/, where `make sign` signs vz's;
+  releases and install.sh no longer ship the old container driver or push its two images. Left here: the
+  code, the Makefile's dist/old/ lines, the default DRIVER, and tests that name the file by its path.
+  Check what merged before designing. The idea driver-repos-old-container-named covers the driver
+  repositories' own messages that name `--driver container`.
