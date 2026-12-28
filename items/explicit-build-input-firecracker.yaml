@@ -37,6 +37,7 @@ questions:
     asked_at: 2026-12-28T08:12:25Z
     answer: 'Merge, fix the fault before release: the change is published for merge now, and a small fix to how the driver keeps its VM records goes in before the first Firecracker release tag (card, 2026-12-28)'
     answered_at: 2026-12-28T16:30:35Z
+    applied: 9bcaa6f5a16c8deb447eddfdc4ada0931954e58c
 findings:
   - id: f1
     class: fix
