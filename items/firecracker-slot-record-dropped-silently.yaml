@@ -103,3 +103,7 @@ marks:
     by: cloud/20261228T191838Z
     when: 2026-12-28T19:26:25Z
     note: 'delta 81d2551..ac281f9: f1, f2, f4 really fixed; Jeff''s answer (clean errors on a record it cannot look at) carried, tested and documented; no new findings; f3 note stays open'
+leases:
+  - step: validate/linux-kvm
+    by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
+    until: 2026-12-29T15:27:41Z
