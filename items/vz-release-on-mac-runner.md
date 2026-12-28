@@ -14,6 +14,7 @@ its build on GitHub's Apple silicon Mac, as the other drivers' releases do on th
   signing unless a certificate is configured; GitHub is given no certificate.
 - From driver-release, binding here too (2026-12-27): anyone with write access may push a pre-release tag, and
   `vX.Y.Z` is reserved by the repository's rule.
+- Final design review approved (card, 2026-12-28): a pre-release tag alone releases the driver from a GitHub Mac runner, `make release` goes, and the three lost release tests come back.
 
 ## Decided without Jeff
 
