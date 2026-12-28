@@ -33,3 +33,7 @@ marks:
     by: cloud/20261228T193337Z
     when: 2026-12-28T19:39:49Z
     note: 'full pass at 3473bf9: go is skipped only when nothing outside drivers/ changed and runs in every other case; the registry job is unchanged and always runs; no fix finding, one note (f1)'
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261228T194002Z
+    until: 2026-12-28T21:40:29Z
