@@ -1,0 +1,3 @@
+item: firecracker-wrapper-script-record
+title: A firecracker on PATH that is a script which execs the real one is recorded in its slot's pid file as the shell, so its VMM, kept or left behind, is later taken for gone and never killed (buildwarden-driver-firecracker internal/firecracker/vm_linux.go, startedRecord)
+priority: 141
