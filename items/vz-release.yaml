@@ -131,3 +131,7 @@ marks:
     by: host:macos-vz/macbook.attended-20261228T054729Z
     when: 2026-12-28T05:48:12Z
     note: every case of AGENTS.md at 9d42870, 14 included; case 3 with Jeff's image prepare, the build after it prints the embedded warden-io's digest; build-link 255 pass, 0 fail; case 11 ends with the Local Network error, which it allows; evidence/vz-release/macos-vz-9d4287044384.md
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261228T060002Z
+    until: 2026-12-28T08:00:38Z
