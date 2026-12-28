@@ -64,6 +64,14 @@ findings:
     by: cloud/20261228T193337Z
     found_at:
       buildwarden/buildwarden: c4e6d25aab5b6980dc1d701bf40aa3426b0a4616
+  - id: f2
+    class: fix
+    rule: 'Review: guards the checks'
+    where: buildwarden/buildwarden:cmd/warden/testdata/characterize/image-commands.golden:11
+    text: 'The only test that `warden image verify` exits 1 when a cached layer changed or is missing is gone, with no comment. TestCharacterizeImageCommands still changes one layer and removes another, but its golden now says "Nothing to verify: no installed driver keeps base images" where it had the two lines and "error: 2 cached layer(s) changed or missing". Trigger: make finishVerify return nil for any drift, and all of cmd/warden still passes (tried on a copy). The rule itself stands, in the command help. Fix: keep the check with a driver that is installed, for example the vz old copy that TestE2EImageVerifyInstalled runs, with one layer changed and one missing, and exit 1; and drop from the characterization the cases that no longer check anything, or say why they stay. To drop the check instead is a question for Jeff.'
+    by: cloud/20261228T193337Z
+    found_at:
+      buildwarden/buildwarden: c4e6d25aab5b6980dc1d701bf40aa3426b0a4616
 marks:
   - step: design
     result: pass
