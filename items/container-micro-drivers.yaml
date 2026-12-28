@@ -256,7 +256,11 @@ marks:
     by: host:macos-finch/macbook.attended-20261228T061317Z
     when: 2026-12-28T06:32:04Z
     note: every case of AGENTS.md; suite 35 ok; build-link 16 pass, 0 fail, 4-engine not run as finch has none; evidence/container-micro-drivers/macos-finch-d171420c1d6d.md
-leases:
   - step: validate/container-any
+    result: pass
+    at:
+      buildwarden/buildwarden: 66397fb5daac0421b2b40d9a3ffb9330f85cebdf
+      buildwarden/buildwarden-driver-container: d171420c1d6d60c4a56da15f30a45e6e16cdfff7
     by: host:container-any/windows-desktop.attended-20261228T064637Z
-    until: 2026-12-29T02:46:59Z
+    when: 2026-12-28T07:24:10Z
+    note: 'windows-desktop, podman only (no docker here), unattended: every container-any case passes, driver-conformance and build-link with RUNTIME=podman exit 0, the old copy''s cases too; evidence/container-micro-drivers/container-any-d171420c1d6d.md'
