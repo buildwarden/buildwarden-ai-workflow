@@ -47,6 +47,7 @@ questions:
     asked_at: 2026-12-28T05:31:43Z
     answer: 'Yes, for this item: the network the machine has (card, 2026-12-28: Approve, test on one network)'
     answered_at: 2026-12-28T05:48:54Z
+    applied: f6b927b2ecbd90c4187615af1b2990ffb9a03f0b
 findings:
   - id: f1
     class: fix
