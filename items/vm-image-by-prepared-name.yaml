@@ -47,6 +47,16 @@ triggers:
     by: cloud/20261227T210205Z
     raised_at: 2026-12-27T21:23:28Z
     reviewed_at: 2026-12-28T04:29:44Z
+findings:
+  - id: f1
+    class: fix
+    rule: What goes to Jeff
+    where: buildwarden/buildwarden:specs/driver-contract/v1.md:767
+    text: 'Departure not asked: DRV-54 gains a row the design does not have, and cmd/warden/buildseq.go (onWaited) carries it out for every driver, the old copies included. When the relay''s connection ends, warden no longer fails the build at once; it waits up to 10 s, printing nothing, for the driver''s own words. A specification change is Jeff''s (item 1 of the list), and the design he approved on 2026-12-28 changes DRV-87 to DRV-91 only; the note lists this under Decided without Jeff. Trigger: any driver whose relay dies mid-build and which says nothing about it, as qemu after the claim (its relay watch stops there): the same error comes 10 s later than on the trunk, and a --timeout or Ctrl-C inside those 10 s becomes the build''s result instead. Fix: ask Jeff, with options such as: keep it as built; keep it out of this item, as an item of its own; or have the qemu driver send its error before it stops its relay.'
+    by: cloud/20261228T042843Z
+    found_at:
+      buildwarden/buildwarden: 3cb34a605d89dd4c11b96f81f13b88246a7de4ac
+      buildwarden/buildwarden-driver-qemu: 46d62899179aeab16a4b79854630dbe4772a3836
 marks:
   - step: design
     result: pass
