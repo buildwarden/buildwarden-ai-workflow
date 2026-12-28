@@ -222,3 +222,7 @@ marks:
     by: cloud/20261228T054758Z
     when: 2026-12-28T06:09:35Z
     note: 'q1 applied, f2 to f9 fixed at 46c88cc5 / 542a4992; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: build
+    by: cloud/20261228T054758Z
+    until: 2026-12-28T08:12:36Z
