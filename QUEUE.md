@@ -9,11 +9,12 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| container-micro-drivers | 4 | needs-jeff |  |
+| container-micro-drivers | 4 | pr-ready | merge (machine:windows-desktop) |
 | container-release | 4 | queued | build (cloud, waits for container-micro-drivers) |
 | driver-auto-install | 4 | queued | design (cloud, waits for container-release) |
-| explicit-build-input-firecracker | 4 | needs-jeff |  |
+| explicit-build-input-firecracker | 4 | pr-ready | merge (machine:windows-desktop) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
+| firecracker-slot-record-dropped-silently | 4 | queued | build (cloud, waits for explicit-build-input-firecracker) |
 | vm-image-by-prepared-name | 4 | needs-host | validate/macos-qemu (host:macos-qemu, leased to host:macos-qemu/macbook.attended-20261228T061317Z); validate/macos-any (host:macos-any, leased to host:macos-any/macbook.attended-20261228T061317Z) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
@@ -111,14 +112,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | windows-script-extension-lost | 133 | idea |  |
 | image-prepare-force-linux-ignored | 134 | idea |  |
 | driver-upgrade-windows-rename-denied | 135 | idea |  |
-| firecracker-slot-record-dropped-silently | 136 | idea |  |
 
 99 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- container-micro-drivers: q2 (blocks publish): Does this item also need the linux-any host? The separate docker driver has run no build on any machine: the Mac has finch only, the Windows PC podman only; the Linux machine has docker and podman, rootful and rootless. (Card in the cloud loop thread, 2026-12-28.)
-- explicit-build-input-firecracker: q1 (blocks publish): linux-kvm passes now, but the first round's lost relay VM record is unexplained (1 of 5 build-link runs; 0 of 28 sequences by hand). This item's diff touches none of that code. What about the fault? The lead is the idea firecracker-slot-record-dropped-silently: the driver deletes a slot's record without a word when it does not find the recorded VM running. (Card in the cloud loop thread, 2026-12-28.)
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -219,7 +214,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - windows-script-extension-lost: an idea to scope: A script for a Windows guest is always staged as build.ps1 and run by PowerShell, so --script build.bat fails there, while the conda-forge example says .cmd and .bat run via cmd
 - image-prepare-force-linux-ignored: an idea to scope: warden image prepare --force does nothing for a Linux cloud image: the qemu driver declares the flag as re-acquiring a valid cached copy, and returns the cached one in silence
 - driver-upgrade-windows-rename-denied: an idea to scope: On Windows, warden driver upgrade can fail with 'Access is denied' when it renames the new driver file over the one it has just run (seen once in CI, TestDriverRegistryWithAnAt)
-- firecracker-slot-record-dropped-silently: an idea to scope: The firecracker driver deletes a slot's VMM record without a word when it cannot look at the recorded process or finds it does not match (acquireSlot, reapVMMs), so a kept VMM still running is lost to the next build and to warden clean; the same symptom as case 6's unexplained failure (evidence/explicit-build-input-firecracker/linux-kvm-9bcaa6f5a16c.md)
 
 ## Notes
 
