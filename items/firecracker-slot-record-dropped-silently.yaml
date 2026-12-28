@@ -81,6 +81,14 @@ findings:
     closed_at:
       buildwarden/buildwarden-driver-firecracker: 020affd88f3065723d20a34bb78fbedcacb6b075
     closed_by: cloud/20261228T193337Z
+  - id: f6
+    class: note
+    rule: brief
+    where: buildwarden/buildwarden-driver-firecracker:internal/firecracker/driver_linux.go:247
+    text: 'On the trunk too, not caused by this diff: with --keep-vms, when writePidFile fails (a full disk, say), startRelay or startBuild returns the error and teardown leaves the VMs running all the same, with no record or a torn one (os.WriteFile empties the file first, so the relay''s good record goes too when the build VM''s write fails). The next build then takes the slot and warden clean does not find them. It is not silent: the build fails with ''recording VMM pids'' and prints the pids it left. Stopping a VM that cannot be recorded, as startVMM already does when it cannot read the process, and writing the file by a rename would close it.'
+    by: cloud/20261228T193337Z
+    found_at:
+      buildwarden/buildwarden-driver-firecracker: 020affd88f3065723d20a34bb78fbedcacb6b075
 marks:
   - step: build
     result: pass
