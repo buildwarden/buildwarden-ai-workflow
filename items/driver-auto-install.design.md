@@ -55,9 +55,9 @@ its `docs/design/driver-registry.md`. Two kinds of driver share a name, and this
     guide page offers it.
 11. **A release no longer carries the old copy**: `.goreleaser.yaml`, `install.sh`, `make release-build`,
     and `release.yml`'s job that pushes the copy's two support images, which nothing else uses, with the
-    variables that name them there and in `main.yml`. The other files of the archive stay for old-drivers-removal. `install.sh` does not delete a
-    `warden-driver-container` that an earlier install left: the file does nothing, and the upgrade note
-    says it can be deleted.
+    variables that name them there and in `main.yml`. The other files of the archive stay for
+    old-drivers-removal. `install.sh` does not delete a `warden-driver-container` that an earlier install
+    left: the file does nothing, and the upgrade note says it can be deleted.
 12. **`--driver <name>@<version>`**, which driver-install left to this item: that version or an error.
     `WARDEN_DRIVER` and `[runtime] driver` take it too; preference lists take names alone.
 13. **Installing is `warden driver install`'s own code**: its lock, digest check, `describe` check, rename
