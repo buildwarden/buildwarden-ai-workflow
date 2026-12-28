@@ -1,0 +1,3 @@
+item: driver-docs-old-copy-fallback
+title: The separate drivers' guides (hyperv's docs/driver.md, for one) still say that warden falls back to an old copy compiled into it when it finds no driver file, and have the user download the driver by hand; after driver-auto-install warden runs no old copy and downloads the driver itself
+priority: 147
