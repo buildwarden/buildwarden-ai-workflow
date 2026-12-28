@@ -1,0 +1,3 @@
+item: kit-firecracker-record-before-exec
+title: The frozen firecracker driver linked into warden records a VMM's /proc/<pid>/exe right after its start, when it can still name warden itself, so a kept VMM is later taken for gone (buildwarden driver/firecracker/vm_linux.go, startVMM and processRecord; fixed in the separate driver by its PR 9); the vz drivers' macOS test helper sleeper reads the process table as early (procs_darwin_test.go, there and in buildwarden driver/vz), not shown to fail
+priority: 140
