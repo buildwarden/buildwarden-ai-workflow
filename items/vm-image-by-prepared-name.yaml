@@ -263,7 +263,11 @@ marks:
     by: host:macos-any/macbook.attended-20261228T061317Z
     when: 2026-12-28T16:37:58Z
     note: 'make build and make test exit 0 in buildwarden 0ddebbaccae3 and driver-qemu bd972ce3652b; conformance target and live tests pass. Evidence: evidence/vm-image-by-prepared-name/macos-any-0ddebbaccae3.md'
-leases:
   - step: validate/macos-qemu
+    result: pass
+    at:
+      buildwarden/buildwarden: 0ddebbaccae3c264d62fac6207787e02f4723dff
+      buildwarden/buildwarden-driver-qemu: bd972ce3652b271f6866c4e1af5b75e8ca5a7b43
     by: host:macos-qemu/macbook.attended-20261228T061317Z
-    until: 2026-12-29T02:31:21Z
+    when: 2026-12-28T16:38:04Z
+    note: 'Cases 1-9 and 11 pass; build link 793 pass, 0 fail. Debian redirects https to https (laotzu.ftp.acc.umu.se). The dead-proxy build passes only with GitHub in NO_PROXY, as on linux-kvm. Not run: 10 (no release label), Windows guests. Evidence: evidence/vm-image-by-prepared-name/macos-qemu-bd972ce3652b.md'
