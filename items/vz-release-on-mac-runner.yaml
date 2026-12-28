@@ -37,6 +37,14 @@ findings:
     by: cloud/20261228T193337Z
     found_at:
       buildwarden/buildwarden-driver-vz: 773cbfe29a18b5bc1ac49cc408598e228605bc4c
+  - id: f3
+    class: note
+    rule: 'Review: it guards the checks'
+    where: buildwarden/buildwarden-driver-vz:AGENTS.md:170
+    text: macos-vz case 14 ran in every round and now runs only when the pull request has the label "release", as in the qemu and hyperv drivers; the note of the item does not say so. Without the label, cases 1 and 13 still hold the signature, the entitlement and the one file alone in a build; the oldest macOS stated and the absence of the builder's paths are looked at by no case, and the first is held again by the release itself.
+    by: cloud/20261228T193337Z
+    found_at:
+      buildwarden/buildwarden-driver-vz: 773cbfe29a18b5bc1ac49cc408598e228605bc4c
 marks:
   - step: build
     result: pass
