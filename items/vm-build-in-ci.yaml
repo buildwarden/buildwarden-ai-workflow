@@ -1,0 +1,3 @@
+item: vm-build-in-ci
+title: 'No CI boots a virtual machine for a build once buildwarden''s Firecracker workflow goes with old-drivers-removal: run warden with the separate Firecracker driver on GitHub''s KVM runners, in warden''s repository or the driver''s'
+priority: 154
