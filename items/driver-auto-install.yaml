@@ -80,3 +80,6 @@ leases:
     at:
       buildwarden/buildwarden: c4e6d25aab5b6980dc1d701bf40aa3426b0a4616
     why: 'CI red only on tier2 firecracker: registry has no firecracker entry yet; filed registry-firecracker-entry'
+  - step: review
+    by: cloud/20261228T193337Z
+    until: 2026-12-29T01:09:55Z
