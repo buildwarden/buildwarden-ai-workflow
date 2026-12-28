@@ -37,3 +37,7 @@ hosts:
   - macos-any
   - windows-hyperv
   - linux-kvm
+leases:
+  - step: design
+    by: cloud/20261228T193337Z
+    until: 2026-12-29T01:35:47Z
