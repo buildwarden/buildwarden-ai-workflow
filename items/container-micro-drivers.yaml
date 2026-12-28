@@ -72,3 +72,7 @@ marks:
     by: cloud/20261228T042843Z
     when: 2026-12-28T05:08:52Z
     note: 'PRs 221 and driver-container 12; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261228T042843Z
+    until: 2026-12-28T07:12:44Z
