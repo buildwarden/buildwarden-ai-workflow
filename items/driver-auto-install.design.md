@@ -10,15 +10,18 @@ its `docs/design/driver-registry.md`. Two kinds of driver share a name, and this
 
 ## Decisions
 
-1. **The brief's approach, unchanged.** `install = "auto"` is the default: `warden` picks a driver as
-   before and, when it is not installed, says so and downloads it. `never` turns that off. BuildWarden's
-   registry is the default. Old copies no longer count as installed, but for `--driver container`.
+1. **The brief's approach, with Jeff's word of 2026-12-28 on `container`.** `install = "auto"` is the
+   default: `warden` picks a driver as before and, when it is not installed, says so and downloads it.
+   `never` turns that off. BuildWarden's registry is the default. No old copy counts as installed, that of
+   `container` included: the separate `finch`, `podman` and `docker` drivers take its place.
 2. **Installed drivers first, then the registry.** `warden` picks among the installed drivers as today;
    only when none fits does it ask the registry, in the same preference order. So a build that an
-   installed driver can run contacts no registry, on any machine and after any `clean --cache`. The price:
-   with qemu installed and the `firecracker` program there, a build stays on qemu, though Firecracker is
-   earlier in the list. This differs from the registry design's "Selection", which goes through the list
-   once and counts a driver that is only listed like an installed one; that text changes.
+   installed driver can run contacts no registry, on any machine and after any `clean --cache`; and when a
+   new driver becomes the default, someone who already builds with an installed one keeps it (Jeff,
+   2026-12-28). The price: with qemu installed and the `firecracker` program there, a build stays on
+   qemu, though Firecracker is earlier in the list. This differs from the registry design's "Selection",
+   which goes through the list once and counts a driver that is only listed like an installed one; that
+   text changes.
 3. **A build that needs the registry reads it, not `warden`'s copy** of what it said. By Decision 2 this
    happens only when a download comes next, or nothing fits. A copy would hide a newer driver, or one
    published since, for ever. The copies stay for `outdated` and `upgrade`. This too changes the registry
@@ -39,14 +42,25 @@ its `docs/design/driver-registry.md`. Two kinds of driver share a name, and this
    installed, as today. When there is none it stops and gives the command to run without `sudo`:
    downloading would leave root's files in the user's folder, for which `warden driver install` already
    refuses. Root logged in as itself, and `sudo` with `WARDEN_DRIVER_DIR` given to it, download as anyone.
-9. **The old copies compiled into `warden` are not looked up at all**, so none runs, is listed or is
-   fallen back to. Their code stays, reached by its own unit tests only, until old-drivers-removal.
-   `make build` on a Mac writes the old vz copy to `dist/old/`, and no longer beside `warden`, and removes
-   one an earlier build left there. `container` stays beside `warden` and runs only when it is named, as
-   now. Any other file beside `warden` or on `PATH` counts as installed, as now.
-10. **`--driver <name>@<version>`**, which driver-install left to this item: that version or an error.
+9. **No old copy is looked up, so none runs, is listed or is fallen back to.** Those compiled into
+   `warden` stay as code, reached by their own unit tests only, until old-drivers-removal. `make build`
+   writes the old `container` copy, and on a Mac the old vz one, to `dist/old/`, no longer beside `warden`,
+   and removes the ones an earlier build left there. Any other file beside `warden` or on `PATH` counts as
+   installed, as now.
+10. **The name `container` is retired.** Wherever a driver is named by name, `warden` refuses it, before
+    any lookup and whatever file has that name, with an error that names finch, podman and docker. It picks
+    none of the three for the user: they may differ, and which runtime to use is theirs to say. A
+    preference list that holds the name is refused too, not passed over. A *path* is used as given, as for
+    any driver (DRV-4); that is how this repository's own tests reach the old copy, and no message or
+    guide page offers it.
+11. **A release no longer carries the old copy**: `.goreleaser.yaml`, `install.sh`, `make release-build`,
+    and `release.yml`'s job that pushes the copy's two support images, which nothing else uses, with the
+    variables that name them there and in `main.yml`. The other files of the archive stay for old-drivers-removal. `install.sh` does not delete a
+    `warden-driver-container` that an earlier install left: the file does nothing, and the upgrade note
+    says it can be deleted.
+12. **`--driver <name>@<version>`**, which driver-install left to this item: that version or an error.
     `WARDEN_DRIVER` and `[runtime] driver` take it too; preference lists take names alone.
-11. **Installing is `warden driver install`'s own code**: its lock, digest check, `describe` check, rename
+13. **Installing is `warden driver install`'s own code**: its lock, digest check, `describe` check, rename
     and messages. A build adds when to call it, and no second way to install.
 
 ## How it works
@@ -54,6 +68,7 @@ its `docs/design/driver-registry.md`. Two kinds of driver share a name, and this
 ```
 choose(command, configuration):
     refuse what needs no driver to refuse: [drivers] registries or dir, a bad install value,
+        the name container, as the driver or in the preference list in effect,
         the old container settings for a driver named finch, podman or docker
     if a driver is named:
         look it up: PATH, the drivers' folder, beside warden; a path is used as given
@@ -91,7 +106,11 @@ choose(command, configuration):
   otherwise fail first builds.
 - **`clean`** with no driver installed that fits, and none named, has no driver to call: it says so, still
   does `--cache`, and exits 0. A named one that is not installed is an error. What a build of an old copy
-  left is cleaned by the separate driver of that name, once installed, as today when both are there.
+  left is cleaned by the separate driver of that name, once installed, as today when both are there. For
+  the old `container` copy that is the driver of the runtime it used: its `clean` already removes such a
+  build's containers, networks and work directory. `warden` itself, when it cleans with any of the three,
+  also removes the stage directory, record and lock of each dead `container` build, and calls no `reap`
+  for it, as the file its record names may be the old copy.
 - **`driver.json`**, on the build that downloaded, records where from. No record is kept in the folder,
   so later builds have the version and digest alone, as today.
 
@@ -99,9 +118,14 @@ Texts that change with it: `specs/driver-contract/v1.md` (Selection, the first c
 5, 6, 11 and 38; no message and no schema, so the commit carries the `Tier1-Allow` trailer for RELAY-05, as
 driver-selection's did), the registry design ("Selection", "The cache", "Install", its tables), the guide
 (installation, `cli.md`, `configuration.md`, `drivers.md`, `output.md`, corporate networks), `overview.md`,
-README, the commands' help, and the profile's `macos-vz` check, whose file moved. The guide says once,
-where drivers are introduced, what an old copy is and that only `container` still has one that runs. It
-does not assume that a project's author wrote `warden.toml`: that is often who runs the build machines.
+README, CONTRIBUTING (its quick check names the old copy by path), `testing.md`, the commands' help, and
+the profile's `macos-vz` check, whose file moved. In the contract, Selection says that `warden` refuses the
+name `container`, and the paragraph on that driver's old names says it is no longer run by name. In the
+registry design, "Micro-drivers" and the "Breaks" rows on `container` lose their "until the old copy is
+removed". The guide no longer describes old copies as something that runs: "Settings of the old container
+driver" keeps what to write in place of each setting, and the rest about `--driver container` goes, but for
+the upgrade note. It does not assume that a project's author wrote `warden.toml`: that is often who runs
+the build machines.
 
 ## What a user sees
 
@@ -135,9 +159,28 @@ none. `found` is `installed`. `linked` is no longer written.
 <registry>)` and exits 0. In `--json` its candidate has `found` `"registry"`, an empty `path`, and the new
 members `version` and `registry`, which are empty for every other candidate.
 
-**`warden driver list`** never reads a registry. The rows of `qemu`, `hyperv` and `firecracker` say `not
-found` where none is installed; the words "compiled into warden" and `linked` go, there and from
-`install` and `uninstall`.
+**`warden driver list`** never reads a registry. The row of `container` goes, and a file of that name is
+shown only when it is named by path; with the name selected, the line under the table says it cannot be
+used, with the error below. The rows of `qemu`, `hyperv` and `firecracker` say `not found` where none is
+installed; the words "compiled into warden" and `linked` go, there and from `install` and `uninstall`.
+
+**`container`**, exit 1 on every command that selects a driver, with nothing looked up, downloaded or made:
+
+    [warden] ERROR: --driver is "container", which warden no longer runs: it is now three drivers, finch, podman and docker, each named for its container runtime
+      To fix: name the runtime you have, as --driver docker; or name no driver and ask for a Linux container with --guest container:linux
+
+The other places change only the start of the error and the example: `WARDEN_DRIVER is "container"`, as
+`WARDEN_DRIVER=docker`; `[runtime] driver in <file> is "container"`, as `driver = "docker"`. A command
+without `--guest` says `WARDEN_GUEST=container:linux`. A list, `[drivers] prefer`,
+`[drivers.guest.<os>] prefer` or `WARDEN_DRIVER_PREFER`, says `<place> names "container", which ...`, and
+its fix is `write the ones you have of finch, podman and docker in its place`. `container@<version>`, and
+`warden driver install container`, get the same error. It comes before the one for `--runtime`, which none
+of the three has.
+
+**The old container settings** (`WARDEN_CTR_CLI`, `[driver.container]`, `[runtime] cli` and `relay_image`,
+`[build.driver.container]`) are refused as today when finch, podman or docker runs, each with what to write;
+other drivers pass them over, as today. The fix loses its second half, `or run the old copy with --driver
+container`, and so does the error when nothing fits a container guest.
 
 **Errors**, exit 1, nothing downloaded unless said:
 
@@ -164,6 +207,8 @@ installed`.
 **What changes for someone who configured nothing**, which the guide's upgrade note says:
 
 - `qemu`, `hyperv` and `firecracker` mean the separate drivers. The first build downloads one.
+- `container`, for those who named it, stops with the error above. A `warden-driver-container` that an
+  earlier install left beside `warden` is not used, and can be deleted.
 - On Windows the separate Hyper-V driver needs its service, `BuildWardenHyperVService`, which someone
   installs once, elevated. The old copy built without it. Until then a build stops with its instructions.
 - On Windows for Arm nothing fits: only the old qemu copy ran there.
@@ -179,8 +224,8 @@ installed`.
 | Pre-releases qualify only for a `warden` that is one, or is built from source | `<name>@<version>` |
 
 Asking the registry after no installed driver fits is part of the selection, made before anything runs; it
-answers "not installed", never a failure. No fallback: no old copy, other registry or other driver stands
-in for one that failed.
+answers "not installed", never a failure. No fallback, and no alias for `container`: no old copy, other
+registry or other driver stands in for one that failed.
 
 **`warden`'s own version.** Every published driver is a `1.0.0-dev.1` today. The program's `warden` is a
 `-dev` build and takes them. A released `warden` does not, and would find nothing: each driver needs a
@@ -208,13 +253,23 @@ boundaries between the host, the relay and the build do not change.
 - **The selection**, as tables over given hosts, installed drivers and registries: an installed one that
   fits with a registry that must not be asked; an installed one later in the list than a listed one; a
   listed one that does not fit passed over; a registry that fails at each name; a named one, with and
-  without a version; each reason. `container` is never asked for by itself.
+  without a version; each reason.
+- **`container` is refused** at each place that can name it and by each command, with a file of that name on
+  `PATH`, installed and beside `warden`: the exact error, nothing run, no registry read. `clean` with
+  `podman` removes the files of a dead `container` build and keeps those of a live one.
 - **The commands**, with stand-in drivers in a directory registry and over `https`: every line and error
   above; the four commands download and each other one leaves the folder as it was; `--help` reads nothing;
   a second build reads nothing; a digest that differs leaves nothing; two builds at once make one download;
   Ctrl-C; `never` and `sudo` at each place; the environment against the file; `driver.json`.
 - **No old copy runs**: with nothing installed, `--driver qemu` under `never` stops, on every system; so
-  does `--driver vz` beside what `make build` leaves on a Mac. `--driver container` runs its copy.
+  does `--driver vz` beside what `make build` leaves on a Mac.
+- **The old container copy in this repository's tests** is named by its file,
+  `dist/old/warden-driver-container`, and its cases keep what they check: `test-integration.sh` (one
+  variable at the top; its F9 case copies the file and names the copy), `integration.yml`, the default
+  `DRIVER` of `make driver-conformance`, and `cmd/warden`'s tests that run it. A test that only needs some
+  driver by name, in a config file or a list, uses a stand-in. So the Go relay and the contract's suite
+  keep a real container run while their code is here, and old-drivers-removal, whose brief moves these
+  tests to the released Docker driver, changes the same few places.
 - **Nothing here downloads by accident.** `cmd/warden`'s tests, `test-integration.sh` and the workflows
   that run `warden` set `WARDEN_DRIVER_INSTALL=never`; a test of `auto` names its own registry. The
   conformance suites run a driver's file or a client with its own registries, and need no change; a
@@ -248,6 +303,6 @@ directory of the round. Each build names its script. On every host, with nothing
   default folder (moved by `XDG_DATA_HOME`, `HOME` kept): refused when empty, nothing left by root; after
   `warden driver install firecracker` it runs that file. `--driver qemu` downloads the separate driver and
   a build passes; `--guest container:linux` downloads podman's and passes; from `make build`'s `dist/`,
-  `--driver container` runs the old copy.
+  `--driver container` stops with its error and leaves the folder empty.
 - `windows-hyperv`: Hyper-V is picked, with its service registered. `warden driver which --guest linux`
   exits 1 with every reason.
