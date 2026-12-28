@@ -66,6 +66,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 3cb34a605d89dd4c11b96f81f13b88246a7de4ac
       buildwarden/buildwarden-driver-qemu: 46d62899179aeab16a4b79854630dbe4772a3836
+  - id: f3
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden:cmd/warden/buildimage.go:230
+    text: 'prepareCommand puts the driver''s path into the suggested command unquoted: EscapeOutside escapes control characters only, not spaces or what a shell reads. The value of --image is guarded by shellWord, the driver''s path is not, and the note says that a value with characters a shell reads is never put into a suggested command. Trigger: --driver or WARDEN_DRIVER = ''/home/ana/my drivers/warden-driver-qemu'' (a config file cannot give a path), with --image alpine:3.21 --no-auto-prepare and no prepared copy: the fix reads ''run warden image prepare --driver /home/ana/my drivers/warden-driver-qemu alpine:3.21'', which fails as printed; a path with ; or $( runs something else. The same command is in the windows-guest and the no-list refusals. Suggested fix: quote the path for the shell when it is no plain word, or give the fix without a command, as for the image; and test it.'
+    by: cloud/20261228T042843Z
+    found_at:
+      buildwarden/buildwarden: 3cb34a605d89dd4c11b96f81f13b88246a7de4ac
+      buildwarden/buildwarden-driver-qemu: 46d62899179aeab16a4b79854630dbe4772a3836
 marks:
   - step: design
     result: pass
