@@ -16,10 +16,12 @@ triggers:
     why: the branch changes .github/workflows/ci.yml, .github/workflows/release.yml, Makefile, tools/release/release.sh, tools/release/release_test.go
     by: wf
     raised_at: 2026-12-28T19:53:26Z
+    reviewed_at: 2026-12-28T20:07:40Z
   - kind: surface
     why: the branch changes docs/guide.md, docs/releasing.md
     by: wf
     raised_at: 2026-12-28T19:53:26Z
+    reviewed_at: 2026-12-28T20:07:40Z
 findings:
   - id: f1
     class: fix
@@ -60,3 +62,7 @@ marks:
     by: cloud/20261228T193337Z
     when: 2026-12-28T20:04:17Z
     note: 'full review at 773cbfe: f1, three release refusals (wrong tag, embedded files, static tier) lost their tests; notes f2, f3'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-28T20:07:40Z
