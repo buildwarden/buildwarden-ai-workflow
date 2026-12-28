@@ -1,0 +1,38 @@
+package main
+
+import (
+	"fmt"
+	"os"
+	"os/exec"
+	"strconv"
+	"strings"
+)
+
+func main() {
+	n, _ := strconv.Atoi(os.Args[1])
+	self, _ := os.Readlink("/proc/self/exe")
+	counts := map[string]int{}
+	for i := 0; i < n; i++ {
+		c := exec.Command("sleep", "600")
+		if err := c.Start(); err != nil {
+			panic(err)
+		}
+		exe, err := os.Readlink("/proc/" + strconv.Itoa(c.Process.Pid) + "/exe")
+		stat1, _ := os.ReadFile("/proc/" + strconv.Itoa(c.Process.Pid) + "/stat")
+		k := exe
+		if err != nil {
+			k = "err: " + err.Error()
+		}
+		if exe == self {
+			k = "SELF"
+		}
+		comm := strings.Fields(string(stat1))
+		if len(comm) > 1 {
+			k += " comm=" + comm[1]
+		}
+		counts[k]++
+		c.Process.Kill()
+		c.Wait()
+	}
+	fmt.Println(counts)
+}
