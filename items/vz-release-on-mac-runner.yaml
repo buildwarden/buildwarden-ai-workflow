@@ -67,6 +67,14 @@ findings:
     by: cloud/20261228T193337Z
     found_at:
       buildwarden/buildwarden-driver-vz: 879ea2c053e6cdfadfee9749c6fc8fe049431dfa
+  - id: f5
+    class: note
+    rule: AGENTS.md, Tests
+    where: buildwarden/buildwarden-driver-vz:tools/release/release_test.go:6
+    text: 'make has a stand-in too now, and three texts still list only GitHub, Go and Apple''s tools: the package comment here, the head of release.yml (line 29) and AGENTS.md (line 62). The comment of step(), line 201, was also extended without being wrapped again.'
+    by: cloud/20261228T193337Z
+    found_at:
+      buildwarden/buildwarden-driver-vz: 879ea2c053e6cdfadfee9749c6fc8fe049431dfa
 marks:
   - step: build
     result: pass
