@@ -55,6 +55,15 @@ triggers:
     by: cloud/20261228T193337Z
     raised_at: 2026-12-28T20:33:53Z
     reviewed_at: 2026-12-28T21:08:14Z
+findings:
+  - id: f1
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden:cmd/warden/driverflags.go:221
+    text: 'Help and the version still download and run a driver. Design decision 4: any --help never downloads. reachOf looks for the exact words --help and -h only. Trigger, tried with the built warden and an empty drivers folder: `warden build -vh`, `warden build --help=true`, `warden --version build` and `warden --version=true setup` each download the driver, run its describe and install it, then print only the help or the version. Fix: treat every spelling the parse takes as help (-h in a group of short flags, --help=<true>) and --version before the command as reachInstalled, and add these lines to TestWhichCommandsInstall.'
+    by: cloud/20261228T193337Z
+    found_at:
+      buildwarden/buildwarden: c4e6d25aab5b6980dc1d701bf40aa3426b0a4616
 marks:
   - step: design
     result: pass
