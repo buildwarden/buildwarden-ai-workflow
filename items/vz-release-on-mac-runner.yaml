@@ -29,6 +29,14 @@ findings:
     by: cloud/20261228T193337Z
     found_at:
       buildwarden/buildwarden-driver-vz: 773cbfe29a18b5bc1ac49cc408598e228605bc4c
+  - id: f2
+    class: note
+    rule: What goes to Jeff
+    where: buildwarden/buildwarden-driver-vz:tools/release/release_test.go:380
+    text: 'TestOnlyTheReleaseUsesAMac matches the runner label in lower case only, and GitHub takes labels in any case: a job with "runs-on: macOS-latest", a common spelling, passes the test (tried). No workflow has one today. (?i) in the expression closes it.'
+    by: cloud/20261228T193337Z
+    found_at:
+      buildwarden/buildwarden-driver-vz: 773cbfe29a18b5bc1ac49cc408598e228605bc4c
 marks:
   - step: build
     result: pass
