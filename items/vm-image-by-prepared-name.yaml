@@ -271,7 +271,11 @@ marks:
     by: host:macos-qemu/macbook.attended-20261228T061317Z
     when: 2026-12-28T16:38:04Z
     note: 'Cases 1-9 and 11 pass; build link 793 pass, 0 fail. Debian redirects https to https (laotzu.ftp.acc.umu.se). The dead-proxy build passes only with GitHub in NO_PROXY, as on linux-kvm. Not run: 10 (no release label), Windows guests. Evidence: evidence/vm-image-by-prepared-name/macos-qemu-bd972ce3652b.md'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: a580b03911377a1248be26456d2f0ab547195f0e
+      buildwarden/buildwarden-driver-qemu: 7c794f1a25a350089c5dfcea0f4f75a3fcb8202d
     by: cloud/20261228T163704Z
-    until: 2026-12-28T18:58:54Z
+    when: 2026-12-28T17:07:15Z
+    note: 'trunk merged in at a580b039 / 7c794f1a, case 11''s proxy step says to leave GitHub reachable; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
