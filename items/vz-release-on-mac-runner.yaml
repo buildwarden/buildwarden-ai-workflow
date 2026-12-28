@@ -59,6 +59,14 @@ findings:
     closed_at:
       buildwarden/buildwarden-driver-vz: 879ea2c053e6cdfadfee9749c6fc8fe049431dfa
     closed_by: cloud/20261228T193337Z
+  - id: f4
+    class: note
+    rule: 'Review: it guards the checks'
+    where: buildwarden/buildwarden-driver-vz:tools/release/release_test.go:213
+    text: 'step() refuses an "if" or a "continue-on-error" between a step''s name and its run, so that no tested check can be skipped or fail unseen, but not one written after the run block. Tried in a copy of the head: "continue-on-error: true" after the script of "Check the guest file inside", or "if: false" after that of "Run the contract''s static tier", and go test ./tools/release passes. No step has either today. Refusing a line indented by eight that follows the script closes it.'
+    by: cloud/20261228T193337Z
+    found_at:
+      buildwarden/buildwarden-driver-vz: 879ea2c053e6cdfadfee9749c6fc8fe049431dfa
 marks:
   - step: build
     result: pass
