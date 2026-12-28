@@ -1,0 +1,3 @@
+item: firecracker-jailer-snapshots
+title: Firecracker's jailer around each VMM, and builds started from a snapshot of a prepared VM (two design questions left open in buildwarden's docs/design/vm-driver-release-plan.md, which old-drivers-removal deletes)
+priority: 153
