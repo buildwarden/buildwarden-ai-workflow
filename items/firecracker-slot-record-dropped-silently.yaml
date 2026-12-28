@@ -1,3 +1,14 @@
 item: firecracker-slot-record-dropped-silently
 title: The firecracker driver deletes a slot's VMM record without a word when it cannot look at the recorded process or finds it does not match (acquireSlot, reapVMMs), so a kept VMM still running is lost to the next build and to warden clean; the same symptom as case 6's unexplained failure (evidence/explicit-build-input-firecracker/linux-kvm-9bcaa6f5a16c.md)
-priority: 136
+kind: fix
+priority: 4
+after:
+  - explicit-build-input-firecracker
+brief:
+  problem: 'The Firecracker driver can lose the record of a VM that still runs, so the next build is refused on its slot and warden clean exits 0 and leaves the VM running (seen once in 5 build-link runs, cause not proven: evidence/explicit-build-input-firecracker/linux-kvm-9bcaa6f5a16c.md and -rerun.md). acquireSlot and reapVMMs delete a slot''s record without a word when they do not find the recorded process running, and liveVMMs drops the error when it cannot look at the process. The fix: a record whose process cannot be looked at is kept and reported, never taken as gone; dropping an entry says which pid, and what was recorded and found; a test holds each. Unchanged: how slots are chosen, what clean kills. Jeff: it goes in before the first Firecracker release tag.'
+work:
+  - repository: buildwarden/buildwarden-driver-firecracker
+    trunk: program/componentization
+    branch: feat/firecracker-slot-record-dropped-silently
+hosts:
+  - linux-kvm
