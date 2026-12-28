@@ -240,3 +240,7 @@ marks:
     by: cloud/20261228T054758Z
     when: 2026-12-28T06:09:24Z
     note: 'delta review at 66397fb5 / d171420c: no code changed; q1 is answered yes and f8 accepted; the design and note say what the suite''s clean does; no fix finding is open'
+leases:
+  - step: validate/macos-any
+    by: host:macos-any/macbook.attended-20261228T061317Z
+    until: 2026-12-29T02:13:26Z
