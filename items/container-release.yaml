@@ -21,10 +21,12 @@ triggers:
     why: the branch changes .github/workflows/release.yml, Makefile, cmd/warden-driver-container/release_test.go, cmd/warden-driver-container/static_test.go, go.mod, internal/container/command.go, internal/container/container.go, internal/container/images.go, tools/netns-image/check-packages.sh, tools/netns-image/fetch-sources.sh, tools/netns-image/source-offer.txt, tools/netns-image/sources, tools/netns-image/sources_test.go, tools/statement/main.go, tools/statement/main_test.go
     by: wf
     raised_at: 2026-12-28T16:59:05Z
+    reviewed_at: 2026-12-28T19:13:20Z
   - kind: surface
     why: the branch changes cmd/warden-driver-container/release_test.go, cmd/warden-driver-container/static_test.go, docs/guide.md, docs/how-it-works.md, docs/releasing.md
     by: wf
     raised_at: 2026-12-28T16:59:05Z
+    reviewed_at: 2026-12-28T19:13:20Z
 findings:
   - id: f1
     class: note
@@ -78,3 +80,8 @@ marks:
     by: host:container-any/windows-desktop.attended-20261228T170931Z
     when: 2026-12-28T17:51:00Z
     note: 'podman only (no docker here): every AGENTS.md case and a release''s file 1 to 4 pass at 57d68c2bbcb2. An extra driver-suite run on the old copy, not asked for, failed on Docker Hub''s anonymous pull limit. podman does not ask ghcr.io again on the second build. evidence/container-release/container-any-57d68c2bbcb2.md'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-28T19:13:20Z
+    note: 'card, 2026-12-28: Approve'
