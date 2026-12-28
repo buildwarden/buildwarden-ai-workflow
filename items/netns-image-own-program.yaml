@@ -1,0 +1,3 @@
+item: netns-image-own-program
+title: 'The separate container drivers'' network image as one small program of ours on an empty base, as the holder is, in place of Alpine''s iptables, nftables and BusyBox, so that it holds no GPL programs (Claude''s suggestion, 2026-12-28; for after the program). To settle: it applies or reads rules in iptables-legacy and nftables both; is legacy still needed?'
+priority: 149
