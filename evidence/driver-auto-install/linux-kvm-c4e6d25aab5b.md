@@ -1,6 +1,6 @@
 # driver-auto-install: validate/linux-kvm at buildwarden c4e6d25aab5b (PR 223)
 
-Session `linux-amd64-tester1.attended-20261226T223641Z`, 2026-12-28 23:12 to 23:40Z, on
+Session `linux-amd64-tester1.attended-20261226T223641Z`, 2026-12-28 23:11 to 23:15Z, on
 `buildwarden-linux-kvm-tester1`: Ubuntu 24.04, Linux 6.8.0-155, 2 vCPU, 8 GB, KVM, QEMU 8.2.2,
 Firecracker v1.18.0 in /usr/local/bin, podman 4.9.3, go1.27.5. The head is
 `c4e6d25aab5b6980dc1d701bf40aa3426b0a4616`, in a detached, clean worktree. `make build` exit 0 gave
