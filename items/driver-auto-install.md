@@ -112,7 +112,7 @@ On `macos-vz`, `linux-kvm` and `windows-hyperv`, with nothing else configured:
 8. After `make build`, `dist/old/warden-driver-vz` is there and `dist/warden-driver-vz` is not, and
    `WARDEN_DRIVER_INSTALL=never dist/warden driver which --driver vz` exits 1: vz is not installed.
 
-`linux-kvm` also (it waits for Firecracker's entry, below):
+`linux-kvm` also:
 
 9. The driver picked is Firecracker. The slots are made first: `warden driver install firecracker`, then `sudo
    warden setup --driver firecracker`.
@@ -129,16 +129,11 @@ On `macos-vz`, `linux-kvm` and `windows-hyperv`, with nothing else configured:
 13. The driver picked is Hyper-V, from a file whose rename into place followed its `describe`.
 14. `$A\warden.exe driver which --guest linux` exits 1 with a reason for each of the seven drivers.
 
-## What waits for the Firecracker entry
+## Firecracker's entry
 
-BuildWarden's registry has qemu, hyperv, vz, finch, podman and docker, and no firecracker.
-
-- `firecracker.yml` pins `FIRECRACKER_DRIVER_VERSION: 1.0.0-dev.1`, the first version that the driver's
-  releasing page names. Until the entry is merged and served, its step "Install the Firecracker driver" fails, so
-  the workflow is red on this item's PR. It is not in `ci-ok`. No digest is written in the workflow: `warden` takes
-  the entry's. If the first release has another number, that one line changes.
-- `linux-kvm`'s cases 1 to 6, 9 and 10. Until then a build there picks qemu, and says of firecracker `no
-  registry has it`.
+Merged and served since 2026-12-28 22:58Z (registry PR 8, `v1.0.0-dev.1`): the `firecracker` workflow is green at
+`c4e6d25` with the driver it downloads, and `linux-kvm` can run every case. `firecracker.yml` pins that version
+and no digest: `warden` takes the entry's.
 
 A `warden` released without a pre-release in its version takes no `-dev` driver: each driver needs such a
 release first. program-land has to check it.
