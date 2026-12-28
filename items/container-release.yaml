@@ -44,6 +44,14 @@ findings:
     by: cloud/20261228T163704Z
     found_at:
       buildwarden/buildwarden-driver-container: 57d68c2bbcb27ab5067ff44caca850b5706efea5
+  - id: f3
+    class: note
+    rule: Consistency of a comment with the code
+    where: buildwarden/buildwarden-driver-container:internal/container/images.go:80
+    text: 'The comment says that finch''s run finds an image by <name>@<digest>. That is seen for an image pulled by its digest. RepoDigests also holds the name for one pulled by a tag of the same repository, and whether finch''s run finds that one was not shown. If it does not, imageExists says yes, the driver skips its own pull, and run pulls the image itself: the same content, as the digest is exact, so nothing unsafe. Only the message would differ when the registry is out of reach: for a relay_image named by digest, finch''s run error in place of ''the relay image: error pulling image'' and its fix. Not tried here, there being no finch on this machine; the Mac could try it once.'
+    by: cloud/20261228T191838Z
+    found_at:
+      buildwarden/buildwarden-driver-container: 5f7b1c5cbbcb42102c17e677e17e03965d26789a
 marks:
   - step: build
     result: pass
