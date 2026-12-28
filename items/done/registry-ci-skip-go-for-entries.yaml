@@ -33,7 +33,10 @@ marks:
     by: cloud/20261228T193337Z
     when: 2026-12-28T19:39:49Z
     note: 'full pass at 3473bf9: go is skipped only when nothing outside drivers/ changed and runs in every other case; the registry job is unchanged and always runs; no fix finding, one note (f1)'
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-registry: 3473bf9dead475156cdc7f66a65f3c7dbfa5911b
     by: machine:windows-desktop/windows-desktop.20261228T194002Z
-    until: 2026-12-28T21:40:29Z
+    when: 2026-12-28T19:40:37Z
+    note: merged as buildwarden/buildwarden-registry fad346b5e22e80ac7935a3cb7f393caf7bff76a7
