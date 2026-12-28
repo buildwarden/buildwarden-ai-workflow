@@ -33,17 +33,25 @@ triggers:
     why: the driver contract gains capabilities.images, for_build and update on image-prepare, and image_pending on run's probe
     by: cloud/20261227T210205Z
     raised_at: 2026-12-27T21:23:28Z
+    reviewed_at: 2026-12-28T04:29:44Z
   - kind: surface
     why: 'new flags --no-auto-prepare and --auto-update, keys [vm] auto_prepare and auto_update, image names in --image, WARDEN_IMAGE and image, a new image: line and new errors'
     by: cloud/20261227T210205Z
     raised_at: 2026-12-27T21:23:28Z
+    reviewed_at: 2026-12-28T04:29:44Z
   - kind: security
     why: a cloned repository's warden.toml can now make warden download an image on the host, only from the driver's own fixed https addresses; raised on doubt
     by: cloud/20261227T210205Z
     raised_at: 2026-12-27T21:23:28Z
+    reviewed_at: 2026-12-28T04:29:44Z
 marks:
   - step: design
     result: pass
     by: cloud/20261227T210205Z
     when: 2026-12-27T21:23:28Z
     note: designed; no open question
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-28T04:29:44Z
+    note: 'card, 2026-12-28: Approve'
