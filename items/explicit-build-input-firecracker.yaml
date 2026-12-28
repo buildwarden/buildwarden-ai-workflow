@@ -89,3 +89,7 @@ marks:
     by: cloud/20261228T042843Z
     when: 2026-12-28T05:08:45Z
     note: 'trunk merged in; f1 to f3 fixed at 9bcaa6f; the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261228T042843Z
+    until: 2026-12-28T07:13:00Z
