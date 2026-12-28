@@ -71,7 +71,10 @@ marks:
     by: cloud/20261228T193337Z
     when: 2026-12-28T22:42:47Z
     note: 'PR 10 at 6fbeb5c: f1 fixed by the archive now on the published release, f2 by a test; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-qemu: 6fbeb5cafaa93e00211675d289ccee3f4fbc3689
     by: cloud/20261228T193337Z
-    until: 2026-12-29T00:42:59Z
+    when: 2026-12-28T22:44:38Z
+    note: 'delta 453717a..6fbeb5c: f1 gone (v1.0.0-dev.1 has its source archive, checked against the pins), f2 fixed by the test; nothing new'
