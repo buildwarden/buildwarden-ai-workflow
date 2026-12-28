@@ -9,3 +9,7 @@ work:
     trunk: main
     branch: claude/project-thread-4oevbu
     pr: 37
+leases:
+  - step: build
+    by: cloud/20261228T203600Z
+    until: 2026-12-28T22:36:10Z
