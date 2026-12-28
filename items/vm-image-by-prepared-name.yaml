@@ -75,6 +75,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 3cb34a605d89dd4c11b96f81f13b88246a7de4ac
       buildwarden/buildwarden-driver-qemu: 46d62899179aeab16a4b79854630dbe4772a3836
+  - id: f4
+    class: fix
+    rule: AGENTS.md, Working here (overview.md)
+    where: buildwarden/buildwarden:docs/book/src/concepts/overview.md:139
+    text: 'A change to a component''s flow updates its pseudocode in overview.md in the same change. The build sequence''s end changed (the end of the relay''s connection now gives the driver 10 s to say why), and the pseudocode at session.Wait() still lists only a completion, a failure, a signal and the driver''s exited. Trigger: this diff''s buildseq.go change. Suggested fix: add the lost connection and its 10 s there, once the question on that change is answered.'
+    by: cloud/20261228T042843Z
+    found_at:
+      buildwarden/buildwarden: 3cb34a605d89dd4c11b96f81f13b88246a7de4ac
+      buildwarden/buildwarden-driver-qemu: 46d62899179aeab16a4b79854630dbe4772a3836
 marks:
   - step: design
     result: pass
