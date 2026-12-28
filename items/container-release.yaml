@@ -25,6 +25,15 @@ triggers:
     why: the branch changes cmd/warden-driver-container/release_test.go, cmd/warden-driver-container/static_test.go, docs/guide.md, docs/how-it-works.md, docs/releasing.md
     by: wf
     raised_at: 2026-12-28T16:59:05Z
+findings:
+  - id: f1
+    class: note
+    rule: Security
+    where: buildwarden/buildwarden-driver-container:docs/releasing.md:59
+    text: 'The grant asked of Jeff is wider than the texts say. release.yml''s header says the publish job alone holds packages: write, which is so of this workflow; but the Write role on the two packages is the repository''s, so any workflow that a person with write access pushes on any branch can ask for packages: write and move any tag of both packages, buildwarden''s v0 ones included. The brief gives this access and every driver names its images by digest, so no released driver would run another image. ''Before the first tag'' could say it, beside who may push a pre-release tag.'
+    by: cloud/20261228T163704Z
+    found_at:
+      buildwarden/buildwarden-driver-container: 57d68c2bbcb27ab5067ff44caca850b5706efea5
 marks:
   - step: build
     result: pass
