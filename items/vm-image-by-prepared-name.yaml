@@ -255,10 +255,15 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
     when: 2026-12-28T07:22:51Z
     note: 'Cases 1-4, 6-9 and 11 pass at bd972ce3652b with buildwarden 0ddebbaccae3; build link 995 pass. Debian redirects https to https (chuangtzu.ftp.acc.umu.se). Not run: 5 and 11''s last part (macos-qemu), 10 (no release label), Windows guests. Evidence: evidence/vm-image-by-prepared-name/linux-kvm-0ddebbaccae3-bd972ce3652b.md'
-leases:
   - step: validate/macos-any
+    result: pass
+    at:
+      buildwarden/buildwarden: 0ddebbaccae3c264d62fac6207787e02f4723dff
+      buildwarden/buildwarden-driver-qemu: bd972ce3652b271f6866c4e1af5b75e8ca5a7b43
     by: host:macos-any/macbook.attended-20261228T061317Z
-    until: 2026-12-29T02:31:12Z
+    when: 2026-12-28T16:37:58Z
+    note: 'make build and make test exit 0 in buildwarden 0ddebbaccae3 and driver-qemu bd972ce3652b; conformance target and live tests pass. Evidence: evidence/vm-image-by-prepared-name/macos-any-0ddebbaccae3.md'
+leases:
   - step: validate/macos-qemu
     by: host:macos-qemu/macbook.attended-20261228T061317Z
     until: 2026-12-29T02:31:21Z
