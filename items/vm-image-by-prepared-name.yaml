@@ -57,6 +57,8 @@ questions:
     blocks: build
     by: cloud/20261228T042843Z
     asked_at: 2026-12-28T05:31:38Z
+    answer: Yes, for every driver (Jeff's choice on the card 'Let warden wait up to 10 seconds for the driver's own error?', 2026-12-28 05:48 UTC)
+    answered_at: 2026-12-28T05:56:12Z
 findings:
   - id: f1
     class: fix
