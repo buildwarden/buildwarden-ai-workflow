@@ -35,7 +35,10 @@ marks:
     by: cloud/20261228T193337Z
     when: 2026-12-28T22:10:38Z
     note: 'PR 10 at 002b1ff: the release attaches warden-driver-firecracker-sources.tar; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-firecracker: 002b1ff232fe4e8d682c751667a64cc86aeecda8
     by: cloud/20261228T193337Z
-    until: 2026-12-29T00:10:48Z
+    when: 2026-12-28T22:20:34Z
+    note: 'full pass at 002b1ff: 0 fix, note f1; dry run 52396208824 green, its archive lists everything the offer names'
