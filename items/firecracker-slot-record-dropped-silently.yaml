@@ -39,6 +39,14 @@ findings:
     by: cloud/20261228T163704Z
     found_at:
       buildwarden/buildwarden-driver-firecracker: 81d25518112e890578ef226d8a155c4d60a293a2
+  - id: f3
+    class: note
+    rule: What goes to Jeff
+    where: buildwarden/buildwarden-driver-firecracker:internal/firecracker/slots_linux.go:43
+    text: 'A build now skips a slot whose record it cannot look at and takes the next, where the brief says how slots are chosen is unchanged. Judged to follow from the brief''s ''never taken as gone'': taking the slot would overwrite the record it says to keep, and a slot that may be held is already skipped. The other choice would be to stop the build. It is in the note under ''Decided without Jeff'', and is Jeff''s to confirm in the design review he owes.'
+    by: cloud/20261228T163704Z
+    found_at:
+      buildwarden/buildwarden-driver-firecracker: 81d25518112e890578ef226d8a155c4d60a293a2
 marks:
   - step: build
     result: pass
