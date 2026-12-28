@@ -126,7 +126,10 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261228T061216Z
     when: 2026-12-28T06:46:20Z
     note: 'on warden-dev only (q2), unattended, no elevation: all nine cases pass, both smokes and build-link on a second run, first stopped by the session''s relative config path and by a UDP port Windows had reserved; evidence/hyperv-release/windows-hyperv-f6b927b2ecbd.md'
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: f6b927b2ecbd90c4187615af1b2990ffb9a03f0b
     by: machine:windows-desktop/windows-desktop.20261228T070002Z
-    until: 2026-12-28T09:00:35Z
+    when: 2026-12-28T07:00:45Z
+    note: merged as buildwarden/buildwarden-driver-hyperv 2818df5129510ba7814a62cf5d0c32ade4cd1051
