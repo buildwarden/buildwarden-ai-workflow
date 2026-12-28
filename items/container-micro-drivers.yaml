@@ -275,3 +275,7 @@ marks:
     by: host:container-any/windows-desktop.attended-20261228T064637Z
     when: 2026-12-28T07:24:10Z
     note: 'windows-desktop, podman only (no docker here), unattended: every container-any case passes, driver-conformance and build-link with RUNTIME=podman exit 0, the old copy''s cases too; evidence/container-micro-drivers/container-any-d171420c1d6d.md'
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261228T163503Z
+    until: 2026-12-28T18:35:33Z
