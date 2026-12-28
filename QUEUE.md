@@ -13,7 +13,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | driver-auto-install | 4 | queued | design (cloud, waits for container-release) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | firecracker-slot-record-dropped-silently | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
-| vm-image-by-prepared-name | 4 | pr-ready | merge (machine:windows-desktop) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
 | proxy-bypasses-relay | 6 | queued | design (cloud, waits for program-land) |
@@ -111,8 +110,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | image-prepare-force-linux-ignored | 134 | idea |  |
 | driver-upgrade-windows-rename-denied | 135 | idea |  |
 | netns-image-no-source-offer | 136 | idea |  |
+| container-base-image-asked-every-build | 137 | idea |  |
 
-101 items have merged (`items/done/`).
+102 items have merged (`items/done/`).
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
@@ -219,6 +219,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - image-prepare-force-linux-ignored: an idea to scope: warden image prepare --force does nothing for a Linux cloud image: the qemu driver declares the flag as re-acquiring a valid cached copy, and returns the cached one in silence
 - driver-upgrade-windows-rename-denied: an idea to scope: On Windows, warden driver upgrade can fail with 'Access is denied' when it renames the new driver file over the one it has just run (seen once in CI, TestDriverRegistryWithAnAt)
 - netns-image-no-source-offer: an idea to scope: buildwarden's own releases publish ghcr.io/buildwarden/netns, an Alpine image with GPL programs (iptables, BusyBox), with neither a link to their source nor an offer of it; decide whether the releases already out and those still to come before the old container driver goes need one
+- container-base-image-asked-every-build: an idea to scope: The separate container drivers ask Docker Hub for a build's base image on every build, even when the machine has it: a validation round made 132 pulls in 38 minutes and hit the limit of 100 an hour (Windows with podman, 2026-12-28; the Mac's finch round hit it too), and while podman retries the user sees only 'Trying to pull…' for over a minute (evidence/container-release/container-any-57d68c2bbcb2.md). See relay-base-image-check-cadence, Jeff's once-an-hour cadence for the old relay image, and container-pull-failure-called-driver-bug, which the helper images' pull shares
 
 ## Notes
 
@@ -237,10 +238,3 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/linux-kvm: the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
-- vm-image-by-prepared-name: validate/macos-any: buildwarden/buildwarden-driver-qemu lists no native.unaffected.macos-any, so every change of its branch re-runs the host
-- validate/macos-qemu: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-qemu, so a round after any change of the branch re-runs the whole suite
-- validate/macos-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
-- the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- validate/macos-qemu: the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no native.checks.macos-qemu, so a round after any change of the branch re-runs the whole suite
-- validate/linux-kvm: the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
-- validate/macos-any: the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
