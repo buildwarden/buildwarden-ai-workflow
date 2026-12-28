@@ -52,6 +52,14 @@ findings:
     by: cloud/20261228T042843Z
     found_at:
       buildwarden/buildwarden-driver-hyperv: cf2a29a9798cc29fb40ec3c26f744a3904b399ce
+  - id: f3
+    class: note
+    rule: documentation
+    where: buildwarden/buildwarden-driver-hyperv:docs/driver.md:16
+    text: The new link 'The build input' goes to configuration.md on buildwarden's main, which has no such section until the program lands (v0.7.0-dev.10 has it). A released driver's guide is read before then. The page's two older links to sections of that file have the same fault on the trunk. The tag v0.7.0-dev.10 in the address would work today.
+    by: cloud/20261228T042843Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: cf2a29a9798cc29fb40ec3c26f744a3904b399ce
 marks:
   - step: build
     result: pass
