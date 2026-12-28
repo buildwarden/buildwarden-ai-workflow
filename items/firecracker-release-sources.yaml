@@ -8,3 +8,7 @@ work:
   - repository: buildwarden/buildwarden-driver-firecracker
     trunk: program/componentization
     branch: feat/firecracker-release-sources
+leases:
+  - step: build
+    by: cloud/20261228T193337Z
+    until: 2026-12-29T00:07:57Z
