@@ -112,3 +112,7 @@ marks:
     by: cloud/20261228T054758Z
     when: 2026-12-28T05:56:34Z
     note: 'f1 to f3 fixed, q2 applied at f6b927b; release dry run 52234931209 green; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261228T054758Z
+    until: 2026-12-28T07:56:50Z
