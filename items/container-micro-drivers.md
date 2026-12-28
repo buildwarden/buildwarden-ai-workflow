@@ -45,6 +45,19 @@ the name `container`.
 - `WARDEN_RELAY_IMAGE` stays, for whichever of the three runs.
 - `integration.yml` stays on the old copy, but its two builds that name no driver must now name it.
 
+Taken while building:
+
+- `warden driver which` shows the choice even where an old setting is set: the design has only `build`,
+  `shell`, `doctor` and `clean` refuse them.
+- An old key counts as set when it is written, even as `""`; an empty `WARDEN_CTR_CLI` does not.
+- `start_finch_vm` is answered with `[driver.finch] start_vm` for all three drivers, as only finch has it.
+- `driver list` puts any other driver it finds between the three and `container`, which stays last.
+- The fixes for finch's VM also end with the other two drivers and `doctor`, as a stopped podman's or docker's
+  do. In `doctor` itself they leave out "warden doctor checks it".
+- A driver with no guest files says `this container driver was built without its guest files`: the old text named a
+  file that is no longer built.
+- The driver's CI runs both suites with podman as rootless, as the runner has it.
+
 ## Merge order
 
 buildwarden first, then buildwarden-driver-container, which moves its kit pin to it.
