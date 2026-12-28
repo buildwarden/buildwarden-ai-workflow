@@ -14,10 +14,12 @@ triggers:
     why: the branch changes .github/workflows/release.yml, tools/firecracker-vm/fetch-sources.sh, tools/firecracker-vm/source-offer.txt, tools/firecracker-vm/sources_test.go
     by: wf
     raised_at: 2026-12-28T22:10:38Z
+    reviewed_at: 2026-12-28T22:20:39Z
   - kind: surface
     why: the branch changes docs/releasing.md
     by: wf
     raised_at: 2026-12-28T22:10:38Z
+    reviewed_at: 2026-12-28T22:20:39Z
 findings:
   - id: f1
     class: note
@@ -42,3 +44,7 @@ marks:
     by: cloud/20261228T193337Z
     when: 2026-12-28T22:20:34Z
     note: 'full pass at 002b1ff: 0 fix, note f1; dry run 52396208824 green, its archive lists everything the offer names'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-28T22:20:39Z
