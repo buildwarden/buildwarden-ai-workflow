@@ -56,6 +56,14 @@ findings:
     by: cloud/20261228T203600Z
     found_at:
       buildwarden/buildwarden-ai-workflow: c51095fd7b336d30eca90f8c02781af1fe984b9d
+  - id: f6
+    class: note
+    rule: The note
+    where: .dev/queue/items/program-doc-one-removal.md
+    text: The note has no 'Decided without Jeff'. The PR description lists there the merging of waves 7 and 8 and the other RELAY rules going to buildwarden-relay, and publish sets the description from the note, which would drop both lines.
+    by: cloud/20261228T203600Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: c51095fd7b336d30eca90f8c02781af1fe984b9d
 marks:
   - step: build
     result: pass
