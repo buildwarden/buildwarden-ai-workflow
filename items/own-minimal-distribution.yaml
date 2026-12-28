@@ -1,0 +1,3 @@
+item: own-minimal-distribution
+title: Our own minimal distribution, beginning with a kernel we build for the relay's VM images, so that security fixes don't wait for Alpine's releases and unneeded parts go (Jeff, 2026-12-28; for after the program). The images take only the kernel, its modules and Hyper-V's boot stub from Alpine. See relay-vm-kernel-updates and relay-vm-image-repository
+priority: 148
