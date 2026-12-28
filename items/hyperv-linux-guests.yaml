@@ -1,0 +1,3 @@
+item: hyperv-linux-guests
+title: 'Linux guests on Hyper-V: the Hyper-V driver lists Windows guests only, so a Linux build on a Windows host needs a container driver (the open part of buildwarden''s docs/design/hyperv-driver-plan.md, which old-drivers-removal deletes)'
+priority: 150
