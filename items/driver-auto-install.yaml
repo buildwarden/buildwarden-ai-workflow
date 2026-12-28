@@ -79,6 +79,13 @@ marks:
     by: host:macos-any/macbook.attended-20261228T231044Z
     when: 2026-12-28T23:14:06Z
     note: 'The five commands of testing.md, macOS, exit 0; the live test reads the default registry. Evidence: evidence/driver-auto-install/macos-any-c4e6d25aab5b.md'
+  - step: validate/macos-vz
+    result: pass
+    at:
+      buildwarden/buildwarden: c4e6d25aab5b6980dc1d701bf40aa3426b0a4616
+    by: host:macos-vz/macbook.attended-20261228T231044Z
+    when: 2026-12-28T23:14:11Z
+    note: 'Cases 1 to 8 pass against the live registry, with vz 1.0.0-dev.1 downloaded from its release. Evidence: evidence/driver-auto-install/macos-vz-c4e6d25aab5b.md'
 leases:
   - step: build
     by: cloud/20261228T225614Z
@@ -90,9 +97,6 @@ leases:
   - step: review
     by: cloud/20261228T193337Z
     until: 2026-12-29T01:09:55Z
-  - step: validate/macos-vz
-    by: host:macos-vz/macbook.attended-20261228T231044Z
-    until: 2026-12-29T19:10:51Z
   - step: validate/linux-kvm
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
     until: 2026-12-29T19:10:54Z
