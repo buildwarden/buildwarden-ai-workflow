@@ -21,3 +21,6 @@ the tag had to keep a copy. The release workflow already downloads and checks th
   holds that name to the workflow's.
 - The releasing page says not to delete a release for those three years: the archive goes with it. Its dry run's
   `chmod` now names the drivers alone, as the archive's name starts as theirs do.
+- The published `v1.0.0-dev.1` got its archive by hand, as Jeff approved for each QEMU release: the Linux machine
+  made it with that tag's `fetch-sources.sh` and attached it on 2026-12-28 (161,167,360 bytes, SHA-256
+  `583c0ee1a3d84ad46379107bb6296c50f3cd9785b736d7c7873319436a16cf49`). So nobody keeps a copy for it either.
