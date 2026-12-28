@@ -119,7 +119,10 @@ marks:
     by: cloud/20261228T054758Z
     when: 2026-12-28T06:09:28Z
     note: 'delta cf2a29a..f6b927b: f1, f2 and f3 are really fixed, q2 is carried; no new finding, no fix open'
-leases:
   - step: validate/windows-hyperv
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: f6b927b2ecbd90c4187615af1b2990ffb9a03f0b
     by: host:windows-hyperv/windows-desktop.attended-20261228T061216Z
-    until: 2026-12-29T02:12:32Z
+    when: 2026-12-28T06:46:20Z
+    note: 'on warden-dev only (q2), unattended, no elevation: all nine cases pass, both smokes and build-link on a second run, first stopped by the session''s relative config path and by a UDP port Windows had reserved; evidence/hyperv-release/windows-hyperv-f6b927b2ecbd.md'
