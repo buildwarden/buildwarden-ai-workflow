@@ -111,6 +111,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 3cb34a605d89dd4c11b96f81f13b88246a7de4ac
       buildwarden/buildwarden-driver-qemu: 46d62899179aeab16a4b79854630dbe4772a3836
+  - id: f8
+    class: note
+    rule: UX
+    where: buildwarden/buildwarden:cmd/warden/buildimage.go:192
+    text: 'With the old copies, and a separate driver with no list, a mistyped file name gets advice for a catalog name: --image disk.qcow2 with the linked qemu says to install the separate driver or run ''warden image prepare --driver qemu disk.qcow2'', which cannot work. The wording is the design''s table''s; ''or correct the path'' would serve this case.'
+    by: cloud/20261228T042843Z
+    found_at:
+      buildwarden/buildwarden: 3cb34a605d89dd4c11b96f81f13b88246a7de4ac
+      buildwarden/buildwarden-driver-qemu: 46d62899179aeab16a4b79854630dbe4772a3836
 marks:
   - step: design
     result: pass
