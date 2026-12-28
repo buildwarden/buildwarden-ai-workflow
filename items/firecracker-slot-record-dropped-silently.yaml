@@ -1,0 +1,3 @@
+item: firecracker-slot-record-dropped-silently
+title: The firecracker driver deletes a slot's VMM record without a word when it cannot look at the recorded process or finds it does not match (acquireSlot, reapVMMs), so a kept VMM still running is lost to the next build and to warden clean; the same symptom as case 6's unexplained failure (evidence/explicit-build-input-firecracker/linux-kvm-9bcaa6f5a16c.md)
+priority: 136
