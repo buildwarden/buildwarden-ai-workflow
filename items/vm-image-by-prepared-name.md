@@ -24,6 +24,10 @@ the file it printed. That path differs per machine, so a shared `warden.toml` ca
   infrastructure provider may use its own cloud-based drivers per guest system, and controls the
   provisioning, the limits and the choice of drivers. The design and the guide must not assume that the
   file is the project author's.
+- 2026-12-28 (q1): keep the wait of up to 10 s for the driver's own error, for every driver. A driver stops
+  its relay before it speaks, so an error it sent after the claim, as "replaced under a build", was hidden
+  behind `lost the connection to the relay`, with a bug link. The price: a build that has already failed may
+  end up to 10 s later. The contract's DRV-54 has the row; design, decision 12.
 
 ## For the designer
 
@@ -55,10 +59,6 @@ repository.
 
 In the build, where it departs from the design's text or adds to it:
 
-- An error a driver sends after the relay is claimed was hidden behind `lost the connection to the relay`,
-  with a bug link, as a driver stops its relay before it speaks: "replaced under a build" could not be
-  shown. `warden` now waits up to 10 s for the driver's own words when that connection ends, for every
-  driver, the old copies included; the contract's DRV-54 has the row.
 - The old qemu copy's fix offers `warden driver install qemu` as well as the repository, now that the trunk
   has it. It is not offered for a Windows guest, for which the separate driver has no names either.
 - Preparing turned off by the key has its own words: `[vm] auto_prepare is false in <file>`, `pass
@@ -67,7 +67,12 @@ In the build, where it departs from the design's text or adds to it:
   and the last line says `prepared`. The fix when it cannot look names the key too.
 - "Newer" is the server's `Last-Modified` against the file's time; a server that gives none cannot be
   looked at, which stops the build.
-- A value with characters a shell reads is never put into a suggested command.
+- A value with characters a shell reads is never put into a suggested command. The path of a driver given by
+  `--driver` is quoted there, or left as `<the driver's file>` where no quoting serves each shell.
+- The download and the look for a newer image follow a redirect to `https` alone, a distribution's mirrors
+  included. A name only `image prepare` takes, as `ubuntu`, keeps the old copies' download, which does not.
+- A download that cannot be written says to check the disk's space and permissions, not the network.
+- The refusals of a driver that takes files only also say `or correct the path`.
 - `warden image prepare` of the four names takes the same new path in the qemu driver: one download at a
   time, through a partial file.
 - A replaced image is looked for just before the build VM starts and about 1 s after its first output (10 s

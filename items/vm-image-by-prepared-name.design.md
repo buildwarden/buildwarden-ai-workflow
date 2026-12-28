@@ -37,6 +37,11 @@ Two kinds of driver are meant below, and always told apart:
 11. **A build boots the image it recorded.** An update puts a new file in place of the old one by a
     rename, never writing into it. When that happens between a build's record of its image and its VM's
     opening it, the build stops and says to run it again.
+12. **When the connection to the relay ends, `warden` waits up to 10 seconds for the driver's own error**
+    (Jeff, q1, 2026-12-28), for every driver, the old copies included. A driver that cannot go on stops its
+    relay before it speaks, so decision 11's error would otherwise be hidden behind `lost the connection to
+    the relay`. The driver's `failed` or `exited` then says why the build failed; with neither, the lost
+    connection does, up to 10 s later than before. The contract's DRV-54 says so.
 
 ## How it works
 
@@ -222,6 +227,8 @@ the build, and a name that is refused is never taken for another.
 - **`linuxguest`**, over a local server: each name's address; a ready copy with no request made; a damaged
   one; an update with older, same and newer media, and with the server gone; two at once, one download;
   an interrupted one leaving nothing in use. The old copies' own tests pass unchanged.
+- **The build sequence**: after the connection to the relay ends, a `failed`, an `exited` of the relay and one
+  of the environment are each the build's error; with none, the lost connection is, after 10 s.
 - **qemu**: the probe with an image to come makes every other check; an image replaced between its record
   and its boot stops the build.
 
