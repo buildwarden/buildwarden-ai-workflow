@@ -19,10 +19,12 @@ triggers:
     why: the branch changes .github/workflows/release.yml, Makefile, cmd/warden-driver-vz/describe_test.go, go.mod, go.sum, tools/release/release.sh, tools/release/release_test.go
     by: wf
     raised_at: 2026-12-27T20:32:28Z
+    reviewed_at: 2026-12-28T01:56:34Z
   - kind: surface
     why: the branch changes cmd/warden-driver-vz/describe_test.go, docs/guide.md, docs/releasing.md
     by: wf
     raised_at: 2026-12-27T20:32:28Z
+    reviewed_at: 2026-12-28T01:56:34Z
 findings:
   - id: f1
     class: fix
@@ -71,3 +73,8 @@ marks:
     by: cloud/20261227T195559Z
     when: 2026-12-27T20:37:51Z
     note: 'full pass at c8d43718: f1 (the guide''s --guest is refused by warden v0.7.0-dev.9, the version it asks for) and f2 (the caller''s environment can change the released file or skip a check); notes f3, f4'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-28T01:56:34Z
+    note: 'card, 2026-12-28: Approve both'
