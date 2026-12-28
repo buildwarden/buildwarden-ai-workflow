@@ -9,11 +9,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| container-release | 4 | pr-ready | merge (machine:windows-desktop) |
-| driver-auto-install | 4 | queued | design (cloud, waits for container-release) |
+| container-release-sources | 4 | needs-host | validate/macos-any (host:macos-any) |
+| driver-auto-install | 4 | working | build (cloud) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
-| firecracker-slot-record-dropped-silently | 4 | needs-host | validate/linux-kvm (host:linux-kvm, leased to host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z) |
-| vz-release-on-mac-runner | 4 | working | validate/macos-vz (host:macos-vz) |
+| firecracker-release-sources | 4 | pr-ready | merge (machine:windows-desktop) |
+| ledger-specs-move | 4 | queued | design (cloud, waits for old-drivers-removal) |
+| old-drivers-removal | 4 | queued | design (cloud, waits for driver-auto-install) |
+| qemu-release-sources | 4 | working | build (cloud) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
 | proxy-bypasses-relay | 6 | queued | design (cloud, waits for program-land) |
@@ -116,8 +118,15 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | registry-entries-auto-merge | 139 | idea |  |
 | kit-firecracker-record-before-exec | 140 | idea |  |
 | firecracker-wrapper-script-record | 141 | idea |  |
+| driver-contract-specs-move | 143 | idea |  |
+| implementer-guides | 144 | idea |  |
+| user-guides-rework | 145 | idea |  |
+| driver-repos-old-container-named | 146 | idea |  |
+| driver-docs-old-copy-fallback | 147 | idea |  |
+| own-minimal-distribution | 148 | idea |  |
+| netns-image-own-program | 149 | idea |  |
 
-103 items have merged (`items/done/`).
+107 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -224,6 +233,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - registry-entries-auto-merge: an idea to scope: A pull request that adds a release's entries from an official driver repository merges by itself once structural tests pass (Jeff, 2026-12-28: he might set it up, after the program has landed on main)
 - kit-firecracker-record-before-exec: an idea to scope: The frozen firecracker driver linked into warden records a VMM's /proc/<pid>/exe right after its start, when it can still name warden itself, so a kept VMM is later taken for gone (buildwarden driver/firecracker/vm_linux.go, startVMM and processRecord; fixed in the separate driver by its PR 9); the vz drivers' macOS test helper sleeper reads the process table as early (procs_darwin_test.go, there and in buildwarden driver/vz), not shown to fail
 - firecracker-wrapper-script-record: an idea to scope: A firecracker on PATH that is a script which execs the real one is recorded in its slot's pid file as the shell, so its VMM, kept or left behind, is later taken for gone and never killed (buildwarden-driver-firecracker internal/firecracker/vm_linux.go, startedRecord)
+- driver-contract-specs-move: an idea to scope: The driver contract's specification and its conformance suite move from buildwarden to buildwarden-specs, as the program plans, before the guide for people writing a driver
+- implementer-guides: an idea to scope: buildwarden-specs gets human-readable guides for people writing their own driver or other component, beside the specifications (Jeff, 2026-12-28)
+- user-guides-rework: an idea to scope: The documentation and quick-start guides are reworked across the repositories, once the old drivers are gone and the specifications have moved (Jeff, 2026-12-28)
+- driver-repos-old-container-named: an idea to scope: The vz driver's errors and guide still say to use --driver container, and the container drivers' guide and native cases still run the old copy, which warden refuses by name after driver-auto-install
+- driver-docs-old-copy-fallback: an idea to scope: The separate drivers' guides (hyperv's docs/driver.md, for one) still say that warden falls back to an old copy compiled into it when it finds no driver file, and have the user download the driver by hand; after driver-auto-install warden runs no old copy and downloads the driver itself
+- own-minimal-distribution: an idea to scope: Our own minimal distribution, beginning with a kernel we build for the relay's VM images, so that security fixes don't wait for Alpine's releases and unneeded parts go (Jeff, 2026-12-28; for after the program). The images take only the kernel, its modules and Hyper-V's boot stub from Alpine. See relay-vm-kernel-updates and relay-vm-image-repository
+- netns-image-own-program: an idea to scope: The separate container drivers' network image as one small program of ours on an empty base, as the holder is, in place of Alpine's iptables, nftables and BusyBox, so that it holds no GPL programs (Claude's suggestion, 2026-12-28; for after the program). To settle: it applies or reads rules in iptables-legacy and nftables both; is legacy still needed?
 
 ## Notes
 
@@ -234,13 +250,28 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at main lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
 - validate/qemu-any: the profile of buildwarden/buildwarden at main lists no native.checks.qemu-any, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- validate/macos-finch: the profile of buildwarden/buildwarden-driver-container at program/componentization lists no native.checks.macos-finch, so a round after any change of the branch re-runs the whole suite
-- validate/container-any: the profile of buildwarden/buildwarden-driver-container at program/componentization lists no native.checks.container-any, so a round after any change of the branch re-runs the whole suite
 - validate/macos-any: the profile of buildwarden/buildwarden-driver-container at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - validate/macos-vz: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/linux-kvm: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
+- validate/macos-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- validate/linux-kvm: the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
-- the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- validate/macos-vz: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
+- ledger-specs-move: validate/macos-any: buildwarden/buildwarden-specs lists no native.unaffected.macos-any, so every change of its branch re-runs the host
+- ledger-specs-move: validate/macos-any: buildwarden/buildwarden-relay lists no native.unaffected.macos-any, so every change of its branch re-runs the host
+- validate/macos-any: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
+- old-drivers-removal: validate/macos-vz: buildwarden/buildwarden-specs lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
+- old-drivers-removal: validate/macos-finch: buildwarden/buildwarden-specs lists no native.unaffected.macos-finch, so every change of its branch re-runs the host
+- old-drivers-removal: validate/macos-any: buildwarden/buildwarden-specs lists no native.unaffected.macos-any, so every change of its branch re-runs the host
+- old-drivers-removal: validate/windows-hyperv: buildwarden/buildwarden-specs lists no native.unaffected.windows-hyperv, so every change of its branch re-runs the host
+- old-drivers-removal: validate/linux-kvm: buildwarden/buildwarden-specs lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
+- old-drivers-removal: validate/macos-vz: buildwarden/buildwarden-relay lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
+- old-drivers-removal: validate/macos-finch: buildwarden/buildwarden-relay lists no native.unaffected.macos-finch, so every change of its branch re-runs the host
+- old-drivers-removal: validate/macos-any: buildwarden/buildwarden-relay lists no native.unaffected.macos-any, so every change of its branch re-runs the host
+- old-drivers-removal: validate/windows-hyperv: buildwarden/buildwarden-relay lists no native.unaffected.windows-hyperv, so every change of its branch re-runs the host
+- old-drivers-removal: validate/linux-kvm: buildwarden/buildwarden-relay lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
+- validate/macos-finch: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-finch, so a round after any change of the branch re-runs the whole suite
+- validate/macos-vz: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
+- validate/macos-finch: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-finch, so a round after any change of the branch re-runs the whole suite
+- validate/windows-hyperv: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
+- validate/linux-kvm: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
+- the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
