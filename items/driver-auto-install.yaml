@@ -88,6 +88,14 @@ findings:
     by: cloud/20261228T193337Z
     found_at:
       buildwarden/buildwarden: c4e6d25aab5b6980dc1d701bf40aa3426b0a4616
+  - id: f5
+    class: note
+    rule: design
+    where: buildwarden/buildwarden:cmd/warden/driverauto.go:441
+    text: 'On Windows for Arm with install never, a container guest gets the fix `warden driver install finch` (or podman, docker), which the registry has for no windows/arm64: installHint checks no host for the three. The command then fails with its own message. Smaller: TestWardensOwnKeysInAnyCase now sets docker and its failure text still says "want container".'
+    by: cloud/20261228T193337Z
+    found_at:
+      buildwarden/buildwarden: c4e6d25aab5b6980dc1d701bf40aa3426b0a4616
 marks:
   - step: design
     result: pass
