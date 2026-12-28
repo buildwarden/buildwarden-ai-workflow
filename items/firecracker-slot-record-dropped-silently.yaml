@@ -63,7 +63,10 @@ marks:
     by: cloud/20261228T163704Z
     when: 2026-12-28T16:58:57Z
     note: 'PR 9 at 81d2551; not shown to fix the one real failure, whose cause is unproven; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden-driver-firecracker: 81d25518112e890578ef226d8a155c4d60a293a2
     by: cloud/20261228T163704Z
-    until: 2026-12-28T18:59:36Z
+    when: 2026-12-28T17:06:59Z
+    note: 'full pass at 81d2551: f1 open (doctor''s fix line is wrong for a record it cannot look at); f2-f4 notes'
