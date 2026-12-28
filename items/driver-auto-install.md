@@ -65,6 +65,10 @@ own repository, which `warden` downloads.
   - architecture.md and network-isolation.md still describe the old copies' source, and now say that
     `warden` does not run it. They go with old-drivers-removal.
 
+  - Whether a line asks for help or the version is read with cobra's and pflag's own parse before a download, so
+    every spelling counts (`-vh`, `--help=true`, `--version build`). `--help` as another flag's value does not
+    (`--output --help` names a directory). Behind a flag that may be the driver's it counts, and nothing is installed.
+
 ## Checked in the cloud
 
 The built `warden`, alone in a directory, with the published registry's own entries compiled into a local
@@ -128,6 +132,12 @@ On `macos-vz`, `linux-kvm` and `windows-hyperv`, with nothing else configured:
 
 13. The driver picked is Hyper-V, from a file whose rename into place followed its `describe`.
 14. `$A\warden.exe driver which --guest linux` exits 1 with a reason for each of the seven drivers.
+
+**What the change after `c4e6d25` can reach** (review findings f1 to f5, head `7a06e589`): the scan that decides
+whether a command downloads. That is every case that starts with `$D` empty: 1 and 3 to 6 on each host, 7 on
+`macos-vz`, 9 to 11 on `linux-kvm`, 13 on `windows-hyperv`. Cases 2, 8, 12 and 14 download nothing and cannot change.
+In case 1, also with `$D` empty: `$A/warden build -vh`, `$A/warden build --help=true` and `$A/warden --version build`
+print the help or the version, and `$D` stays empty. `macos-any` runs whole, as `cmd/warden`'s tests changed.
 
 ## Firecracker's entry
 
