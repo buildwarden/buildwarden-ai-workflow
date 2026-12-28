@@ -20,6 +20,15 @@ triggers:
     why: the branch changes docs/guide.md, docs/releasing.md
     by: wf
     raised_at: 2026-12-28T19:53:26Z
+findings:
+  - id: f1
+    class: fix
+    rule: 'Review: it guards the checks'
+    where: buildwarden/buildwarden-driver-vz:tools/release/release_test.go:1
+    text: 'Three refusals that release.sh''s tests held are still behaviour of a release, but no test holds them any more: a tag that may not be released (TestRefuses, "a tag that releases nothing": check-tag fails), embedded guest files that fail test-assets ("embedded files that fail their test"), and a driver that fails the static tier (TestRunsAgainAfterAFailure, "the static checks fail"). The brief keeps the checks before publishing unchanged, and removing a test of approved behaviour is Jeff''s ("What goes to Jeff", 6); the note lists it under "Decided without Jeff" and he was not asked. Trigger, tried in a copy of the head: in release.yml delete the step "make test-assets", or delete the step "make driver-conformance ... --tier static", or replace the check-tag call by version=${TAG#v}; go test ./tools/release passes each time. check-tag matters most: it alone refuses a tag of another branch, anyone with write access can push a pre-release tag, and the dry run skips it. Suggested fix: name these three steps and run them as the others, with a stand-in for make and check-tag in the go stand-in, a failure stopping the job and a failed check-tag giving no version. Or ask Jeff whether the tests may go.'
+    by: cloud/20261228T193337Z
+    found_at:
+      buildwarden/buildwarden-driver-vz: 773cbfe29a18b5bc1ac49cc408598e228605bc4c
 marks:
   - step: build
     result: pass
