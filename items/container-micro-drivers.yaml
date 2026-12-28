@@ -53,6 +53,16 @@ triggers:
     by: cloud/20261227T210205Z
     raised_at: 2026-12-27T21:23:24Z
     reviewed_at: 2026-12-28T04:28:56Z
+findings:
+  - id: f1
+    class: fix
+    rule: DRV-58; design, Decision 5
+    where: buildwarden/buildwarden:conformance/driver/lifecycle.go:1193
+    text: 'The contract now says keep_ids MUST be every held build lock, whatever its driver, but the conformance suite, which is an orchestrator here and says it follows DRV-55 to DRV-58 (lock.go), still sends only the locks of the driver under test: heldIDs calls heldLocks(l.s.name). Trigger: a user''s build of podman or docker is running and the same user runs make driver-conformance against the old copy (the Makefile''s default DRIVER) on that runtime: the suite''s clean request omits the live build, the old copy''s process check looks for its own name only, and the build is removed. On Windows, with no ps, it happens in every direction between the drivers of one runtime, and container-any runs this suite there. Fix: list the held locks of every driver, as heldBuildIDs now does, with a test holding a lock of another driver. The design names warden and the kit but not conformance/: if its Decision 5 is not enough for a change there, ask Jeff.'
+    by: cloud/20261228T042843Z
+    found_at:
+      buildwarden/buildwarden: 146b056b9e30b0d9f9ad20eacc16413a114b7820
+      buildwarden/buildwarden-driver-container: 97ff6df70d700e3594b5a0258aa8f9767b1791f8
 marks:
   - step: design
     result: pass
