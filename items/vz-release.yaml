@@ -124,3 +124,7 @@ marks:
     by: cloud/20261228T015608Z
     when: 2026-12-28T02:06:48Z
     note: 'delta pass c8d43718..9d428704: f1 to f4 are really fixed; env -i holds under bash 3.2.57 and keeps the caller''s settings out; notes f5, f6; the cgo build and signing on a Mac are still macos-vz''s to show (case 14)'
+leases:
+  - step: validate/macos-vz
+    by: host:macos-vz/macbook.attended-20261228T020819Z
+    until: 2026-12-28T22:08:23Z
