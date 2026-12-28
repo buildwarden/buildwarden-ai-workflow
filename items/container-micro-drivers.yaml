@@ -108,6 +108,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 146b056b9e30b0d9f9ad20eacc16413a114b7820
       buildwarden/buildwarden-driver-container: 97ff6df70d700e3594b5a0258aa8f9767b1791f8
+  - id: f7
+    class: note
+    rule: design, The settings
+    where: buildwarden/buildwarden:cmd/warden/oldcontainer.go:98
+    text: Old keys are matched by exact spelling only. A file with [Driver.Container] cli, which the old copy refuses with the key to write (DRV-C12), is passed over in silence by finch, podman and docker. No file that worked before is affected.
+    by: cloud/20261228T042843Z
+    found_at:
+      buildwarden/buildwarden: 146b056b9e30b0d9f9ad20eacc16413a114b7820
+      buildwarden/buildwarden-driver-container: 97ff6df70d700e3594b5a0258aa8f9767b1791f8
 marks:
   - step: design
     result: pass
