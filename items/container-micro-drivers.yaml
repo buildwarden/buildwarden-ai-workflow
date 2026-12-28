@@ -63,6 +63,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 146b056b9e30b0d9f9ad20eacc16413a114b7820
       buildwarden/buildwarden-driver-container: 97ff6df70d700e3594b5a0258aa8f9767b1791f8
+  - id: f2
+    class: fix
+    rule: 'LOOP.md, Review: it guards the checks'
+    where: buildwarden/buildwarden-driver-container:internal/container/runtime_answers_test.go:193
+    text: 'TestDoctorWaitsItsOwnTimeoutForANamedRuntime was removed. It is not a test of detection, of the setting''s levels or of old values, which are the ones the design drops: it protects that doctor waits its full time for a slow named runtime and is blocked with the start hint when one hangs. TestEngineCheckWaitsItsTimeout covers the build''s first call alone, and no doctor test uses a slow or a hanging runtime. Trigger: doctorRuntime called with a shorter wait than engineTimeout: doctor then refuses a runtime a build accepts, and every test passes. Fix: restore its slow and hanging cases for doctor, by driver name; or, to leave them out, ask Jeff.'
+    by: cloud/20261228T042843Z
+    found_at:
+      buildwarden/buildwarden: 146b056b9e30b0d9f9ad20eacc16413a114b7820
+      buildwarden/buildwarden-driver-container: 97ff6df70d700e3594b5a0258aa8f9767b1791f8
 marks:
   - step: design
     result: pass
