@@ -53,7 +53,10 @@ marks:
     by: cloud/20261228T193337Z
     when: 2026-12-28T19:53:26Z
     note: 'PR 8 at 773cbfe, release dry run 52371583828 green on macos-26; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden-driver-vz: 773cbfe29a18b5bc1ac49cc408598e228605bc4c
     by: cloud/20261228T193337Z
-    until: 2026-12-28T21:53:41Z
+    when: 2026-12-28T20:04:17Z
+    note: 'full review at 773cbfe: f1, three release refusals (wrong tag, embedded files, static tier) lost their tests; notes f2, f3'
