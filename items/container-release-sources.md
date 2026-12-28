@@ -14,3 +14,11 @@ the tag had to keep a copy. The release workflow already downloads and checks th
 ## Decided without Jeff
 
 - One file, `warden-driver-container-sources.tar`, uncompressed, as what it holds is compressed already.
+- The workflow fetches into a directory named `warden-driver-container-sources`, so that name is the archive's
+  top folder with no rewriting. The job that fetches also makes the archive, and hands it on in the artifact
+  that already carries `third-party-licenses.txt`: from there it is a file like the others, in the dry run's
+  artifact, the exact list (22 files, was 21) and the upload.
+- The offer keeps its terms, its three years and its contact, and gains one line that names the archive. A test
+  holds that name to the workflow's.
+- The releasing page says not to delete a release for those three years: the archive goes with it.
+- `v1.0.0-dev.1`, already published, gets its archive by hand from another machine, not from this change.
