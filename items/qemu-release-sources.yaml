@@ -14,10 +14,12 @@ triggers:
     why: the branch changes .github/workflows/release.yml, tools/build-vm/fetch-sources.sh, tools/build-vm/scripts_test.go, tools/build-vm/source-offer.txt
     by: wf
     raised_at: 2026-12-28T22:21:22Z
+    reviewed_at: 2026-12-28T22:21:31Z
   - kind: surface
     why: the branch changes docs/releasing.md
     by: wf
     raised_at: 2026-12-28T22:21:22Z
+    reviewed_at: 2026-12-28T22:21:31Z
 marks:
   - step: build
     result: pass
@@ -26,3 +28,7 @@ marks:
     by: cloud/20261228T193337Z
     when: 2026-12-28T22:21:22Z
     note: 'PR 10 at 453717a: the release attaches warden-driver-qemu-sources.tar; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-28T22:21:31Z
