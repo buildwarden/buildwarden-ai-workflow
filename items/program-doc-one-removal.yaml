@@ -32,6 +32,14 @@ findings:
     by: cloud/20261228T203600Z
     found_at:
       buildwarden/buildwarden-ai-workflow: c51095fd7b336d30eca90f8c02781af1fe984b9d
+  - id: f3
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-ai-workflow:docs/program/componentization.md:435
+    text: 'The M6 row says the executor ''fetches certs.jks from the relay''. The relay serves the file at /ca.jks (GUEST-59); certs.jks is the name the executor stores it under (INIT-27). Suggested: ''fetches ca.jks from the relay''.'
+    by: cloud/20261228T203600Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: c51095fd7b336d30eca90f8c02781af1fe984b9d
 marks:
   - step: build
     result: pass
