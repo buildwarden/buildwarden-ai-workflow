@@ -10,9 +10,23 @@ work:
   - repository: buildwarden/buildwarden-driver-firecracker
     trunk: program/componentization
     branch: feat/firecracker-slot-record-dropped-silently
+    pr: 9
 hosts:
   - linux-kvm
-leases:
+triggers:
+  - kind: security
+    why: the branch changes internal/firecracker/clean.go, internal/firecracker/doctor.go, internal/firecracker/driver_linux.go, internal/firecracker/driver_other.go, internal/firecracker/pids.go, internal/firecracker/pids_test.go, internal/firecracker/preflight_test.go, internal/firecracker/procs_linux.go, internal/firecracker/procs_other.go, internal/firecracker/reap.go, internal/firecracker/reap_linux_test.go, internal/firecracker/reap_test.go, internal/firecracker/slotrecord_linux_test.go, internal/firecracker/slots_linux.go, internal/firecracker/slots_linux_test.go, internal/firecracker/vm_linux.go, internal/firecracker/vm_linux_test.go
+    by: wf
+    raised_at: 2026-12-28T16:58:57Z
+  - kind: surface
+    why: the branch changes docs/driver.md
+    by: wf
+    raised_at: 2026-12-28T16:58:57Z
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-firecracker: 81d25518112e890578ef226d8a155c4d60a293a2
     by: cloud/20261228T163704Z
-    until: 2026-12-28T18:37:31Z
+    when: 2026-12-28T16:58:57Z
+    note: 'PR 9 at 81d2551; not shown to fix the one real failure, whose cause is unproven; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
