@@ -72,6 +72,14 @@ findings:
     by: cloud/20261228T193337Z
     found_at:
       buildwarden/buildwarden: c4e6d25aab5b6980dc1d701bf40aa3426b0a4616
+  - id: f3
+    class: fix
+    rule: design (decision 10; messages)
+    where: buildwarden/buildwarden:cmd/warden/driverinstall.go:862
+    text: 'warden says builds use the old container copy, which no build does. Trigger, tried: warden-driver-container beside warden, as an earlier install.sh left it, and `warden driver uninstall container`: "container is not installed in <folder>; builds use <dir>/warden-driver-container, which is beside warden". sayLeft says the same ("builds now use ...") after removing one from the folder. The upgrade note says the file is not used and can be deleted. Fix: for the name container, say that warden does not use that file and that it can be deleted, in notInFolder and sayLeft, and test it.'
+    by: cloud/20261228T193337Z
+    found_at:
+      buildwarden/buildwarden: c4e6d25aab5b6980dc1d701bf40aa3426b0a4616
 marks:
   - step: design
     result: pass
