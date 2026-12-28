@@ -147,6 +147,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 146b056b9e30b0d9f9ad20eacc16413a114b7820
       buildwarden/buildwarden-driver-container: 97ff6df70d700e3594b5a0258aa8f9767b1791f8
+  - id: f8
+    class: fix
+    rule: What goes to Jeff
+    where: buildwarden/buildwarden:conformance/driver/lifecycle.go:1193
+    text: 'The code of f1''s fix is right, but it was Jeff''s to decide and nobody asked him. It changes the conformance suite (lifecycle.go, lock.go), a conformance path (the profile''s triggers.seam; What goes to Jeff, 1), where the design is silent: Decision 5 is about ''warden clean'', and ''The contract and the kit'' ends ''The kit and warden hold the same'', with no word of the suite. The note says so itself (''The design names only warden and the kit'') and lists it under ''Decided without Jeff'', which that rule leaves only for what is not on its list. In the builder''s favour: DRV-58, whose change Jeff approved, binds every orchestrator, and the contract says ''the conformance suite included'' above DRV-55; the change asks nothing new of a driver and loosens no case. That is the reason to recommend yes, not an answer of his. Trigger: any run of the suite''s clean case while the user has a live build of another driver now sends that build''s ID in keep_ids, which the approved design does not say. Fix: the question, not the code: ask Jeff whether the suite''s clean also names every driver''s held locks (recommended: yes, keep 66397fb5; else take the suite''s change back and leave the suite off DRV-58, which reopens f1), then move the note''s line to ''Decided by Jeff'' and write the answer into the design''s Decision 5.'
+    by: cloud/20261228T042843Z
+    found_at:
+      buildwarden/buildwarden: 66397fb5daac0421b2b40d9a3ffb9330f85cebdf
+      buildwarden/buildwarden-driver-container: d171420c1d6d60c4a56da15f30a45e6e16cdfff7
 marks:
   - step: design
     result: pass
