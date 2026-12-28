@@ -24,6 +24,14 @@ findings:
     by: cloud/20261228T203600Z
     found_at:
       buildwarden/buildwarden-ai-workflow: c51095fd7b336d30eca90f8c02781af1fe984b9d
+  - id: f2
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-ai-workflow:docs/program/componentization.md:385
+    text: 'Seam 4''s row says ''an item of its own'' and the RELAY row ''later'', but no phase, wave or item name says when, so Order ends at wave 7 with this move missing. Jeff decided on 2026-12-28 that it is a fast follow, right after old-drivers-removal (ledger-specs-move). Suggested: name ledger-specs-move and ''right after K3b'' in the row and in Order. No fix: nothing written contradicts his decision, and the queue holds the order.'
+    by: cloud/20261228T203600Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: c51095fd7b336d30eca90f8c02781af1fe984b9d
 marks:
   - step: build
     result: pass
