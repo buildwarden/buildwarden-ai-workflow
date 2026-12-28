@@ -271,3 +271,7 @@ marks:
     by: host:macos-qemu/macbook.attended-20261228T061317Z
     when: 2026-12-28T16:38:04Z
     note: 'Cases 1-9 and 11 pass; build link 793 pass, 0 fail. Debian redirects https to https (laotzu.ftp.acc.umu.se). The dead-proxy build passes only with GitHub in NO_PROXY, as on linux-kvm. Not run: 10 (no release label), Windows guests. Evidence: evidence/vm-image-by-prepared-name/macos-qemu-bd972ce3652b.md'
+leases:
+  - step: build
+    by: cloud/20261228T163704Z
+    until: 2026-12-28T18:58:54Z
