@@ -17,6 +17,9 @@ dropped, and the next build's output then says what was found.
 
 - The brief: keep and report what cannot be looked at, say what is dropped, a test for each. How slots are
   chosen and what clean kills stay as they are. It goes in before the first Firecracker release tag.
+- 2026-12-28, the design review: `warden clean` exits with an error when it keeps a record it cannot look
+  at ("That makes sense to error"). No setting for it now; he asked whether one is wanted, since other
+  Firecracker VMs may run on the machine, and leaves it for when users ask.
 
 ## Decided without Jeff
 
