@@ -20,6 +20,15 @@ triggers:
     by: wf
     raised_at: 2026-12-28T22:21:22Z
     reviewed_at: 2026-12-28T22:21:31Z
+findings:
+  - id: f1
+    class: fix
+    rule: brief
+    where: buildwarden/buildwarden-driver-qemu:docs/releasing.md:57
+    text: 'The page now says of every release that it ''has the source itself, as warden-driver-qemu-sources.tar, and nobody keeps another copy'', and to answer a request ''with that file of the release''. That is untrue of v1.0.0-dev.1, published 2026-12-28 with seven files and no archive, whose own offer runs three years. The diff also deletes the instruction (''Keep a copy of the source'') that covered it. Trigger: this merges, someone asks for v1.0.0-dev.1''s source after a link has died; the page sends the maintainer to a file that is not there and nobody was told to keep one. The container driver''s v1.0.0-dev.1 has its archive already, attached by hand, and its note says so; this item''s note does not mention its own. Suggested fix: have the archive attached to v1.0.0-dev.1 by whoever may write to that release (tools/build-vm/sources is unchanged since that tag, so the dry run''s archive holds the same source) and say so in the note under ''Decided without Jeff''; or, if it is not to be attached, say on the page where that release''s source is kept.'
+    by: cloud/20261228T193337Z
+    found_at:
+      buildwarden/buildwarden-driver-qemu: 453717a53bfe40f0804e6dd21397c02f45088271
 marks:
   - step: build
     result: pass
