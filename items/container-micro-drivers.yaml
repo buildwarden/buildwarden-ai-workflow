@@ -64,6 +64,7 @@ questions:
     asked_at: 2026-12-28T05:41:57Z
     answer: 'Yes, keep it: the test suite spares other drivers'' live builds, as warden does (card, 2026-12-28)'
     answered_at: 2026-12-28T05:48:02Z
+    applied: 66397fb5daac0421b2b40d9a3ffb9330f85cebdf
 findings:
   - id: f1
     class: fix
