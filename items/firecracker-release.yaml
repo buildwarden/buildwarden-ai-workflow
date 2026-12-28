@@ -84,3 +84,7 @@ marks:
     by: cloud/20261228T015608Z
     when: 2026-12-28T02:06:44Z
     note: 'delta pass from 0e509ef at b2ac75c: f1 and f2 are really fixed, the guide and release notes give sudo warden''s path, no check changed, no new findings'
+leases:
+  - step: validate/linux-kvm
+    by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
+    until: 2026-12-28T22:07:53Z
