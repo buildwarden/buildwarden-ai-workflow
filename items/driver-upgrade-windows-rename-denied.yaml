@@ -1,0 +1,3 @@
+item: driver-upgrade-windows-rename-denied
+title: On Windows, warden driver upgrade can fail with 'Access is denied' when it renames the new driver file over the one it has just run (seen once in CI, TestDriverRegistryWithAnAt)
+priority: 135
