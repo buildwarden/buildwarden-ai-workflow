@@ -32,7 +32,26 @@ hosts:
   - macos-vz
   - linux-kvm
   - windows-hyperv
-leases:
-  - step: design
+triggers:
+  - kind: departure
+    why: 'installed drivers are tried before the registry, and a build reads the registry live: both differ from the registry design approved 2026-12-14'
     by: cloud/20261228T193337Z
-    until: 2026-12-28T22:27:52Z
+    raised_at: 2026-12-28T20:33:53Z
+  - kind: seam
+    why: the driver contract's Selection text and DRV-4, 5, 6, 11, 38 change; no message or schema does
+    by: cloud/20261228T193337Z
+    raised_at: 2026-12-28T20:33:53Z
+  - kind: security
+    why: warden downloads and runs a program nobody named on the command line; workflow files change
+    by: cloud/20261228T193337Z
+    raised_at: 2026-12-28T20:33:53Z
+  - kind: surface
+    why: the install setting, WARDEN_DRIVER_INSTALL, the default registry, --driver name@version, messages and the guide
+    by: cloud/20261228T193337Z
+    raised_at: 2026-12-28T20:33:53Z
+marks:
+  - step: design
+    result: pass
+    by: cloud/20261228T193337Z
+    when: 2026-12-28T20:33:53Z
+    note: warden downloads the separate driver a build needs; old copies count only for --driver container
