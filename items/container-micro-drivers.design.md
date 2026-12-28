@@ -23,6 +23,7 @@
 5. **`warden clean` tells the driver of every build this user has running, whatever its driver**
    (`keep_ids`, DRV-58). Two names can now share one runtime: the old copy and `podman`, for example.
    Today `clean` lists only the builds of the driver it runs, and would remove the other's live build.
+   The driver conformance suite's own `clean` does the same (Jeff, 2026-12-28, q1).
 6. **Another user's live builds are still seen by their processes.** The three look for a waiter under
    `warden-driver-finch`, `-podman`, `-docker` or `-container`. The old copy looks for its own name only
    and cannot change, so its `clean` can remove another user's running build of the three on a shared
