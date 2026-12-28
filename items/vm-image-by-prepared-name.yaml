@@ -168,3 +168,7 @@ marks:
     by: cloud/20261228T042843Z
     when: 2026-12-28T05:31:28Z
     note: 'full pass: f1 (relay-loss wait and its contract row were not asked), f2 (exited dropped in that wait), f3 (driver path unquoted in a suggested command), f4 (overview.md not updated), f5 (downloads may follow a redirect off https); notes f6 to f9'
+leases:
+  - step: build
+    by: cloud/20261228T054758Z
+    until: 2026-12-28T07:56:26Z
