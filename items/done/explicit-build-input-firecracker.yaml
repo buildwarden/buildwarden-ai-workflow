@@ -130,7 +130,10 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
     when: 2026-12-28T08:11:50Z
     note: 'Case 6 again at 9bcaa6f5a16c, traced (kprobes on unlink/rename in the lock dir, slot pid files saved every 0.1 s): sudo build-link 3 times, 21 pass each; 25 kept/next/clean sequences with no pause, 25 ok. The earlier slot-0 failure did not recur and is not explained; every slot pid-file delete traced was by warden-driver-firecracker. Evidence: evidence/explicit-build-input-firecracker/linux-kvm-9bcaa6f5a16c-rerun.md; carries 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12 from its round at buildwarden/buildwarden-driver-firecracker 9bcaa6f5a16c8deb447eddfdc4ada0931954e58c'
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-firecracker: 9bcaa6f5a16c8deb447eddfdc4ada0931954e58c
     by: machine:windows-desktop/windows-desktop.20261228T163503Z
-    until: 2026-12-28T18:36:00Z
+    when: 2026-12-28T16:36:08Z
+    note: merged as buildwarden/buildwarden-driver-firecracker eb560a9d7b289a0b3be736764bae64c47b7a904c
