@@ -84,6 +84,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 3cb34a605d89dd4c11b96f81f13b88246a7de4ac
       buildwarden/buildwarden-driver-qemu: 46d62899179aeab16a4b79854630dbe4772a3836
+  - id: f5
+    class: fix
+    rule: design, Security
+    where: buildwarden/buildwarden:driver/linuxguest/named.go:177
+    text: 'The new download (curlTo) and look (newerThan) follow redirects with curl -L and no protocol limit, and curl by default follows an https address to http or ftp. The design''s security note says a build reaches only the fixed https addresses and that the publisher and TLS are what is trusted, with no digest pinned; configuration.md says ''from the addresses the driver holds and no other''. Trigger: a cloned repository''s warden.toml names an image, and the distribution''s server answers with a redirect to an http mirror: the image is then taken with no TLS and booted. Not observed: Alpine and Ubuntu answered with no redirect on 2026-12-28, and cloud.debian.org was not reachable from here. The trunk''s DownloadImage does the same, but only when a person runs image prepare. Suggested fix: --proto-redir =https (the first address is the driver''s own) on both calls, with a test, and a word in the guide that a distribution may redirect to its own mirrors.'
+    by: cloud/20261228T042843Z
+    found_at:
+      buildwarden/buildwarden: 3cb34a605d89dd4c11b96f81f13b88246a7de4ac
+      buildwarden/buildwarden-driver-qemu: 46d62899179aeab16a4b79854630dbe4772a3836
 marks:
   - step: design
     result: pass
