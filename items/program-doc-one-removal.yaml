@@ -1,0 +1,10 @@
+item: program-doc-one-removal
+title: The program document removes the old drivers and the Go relay in one item (PR 37)
+kind: fix
+priority: 146
+brief:
+  problem: 'The componentization program document removes each old, pre-componentization driver in a step of its own and retires the Go relay after them. Jeff decided on 2026-12-28 that one item (old-drivers-removal) removes all of them and the Go relay, with the executor fetching the Java truststore from the relay, and reorganizes the code that is left. The fix amends the document to say so. Brief: https://claude.ai/artifact/HbdetbXF6UQSqZcQMLNXRD'
+work:
+  - repository: buildwarden/buildwarden-ai-workflow
+    trunk: main
+    branch: feat/program-doc-one-removal
