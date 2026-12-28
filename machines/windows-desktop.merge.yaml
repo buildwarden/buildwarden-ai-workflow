@@ -1,6 +1,6 @@
 # Written by native/native-tick.sh (merge). One line of reason, no logs.
 machine: windows-desktop
-last_run: 2026-12-28T17:55:02Z
-outcome: idle
-reason: "idle: no merge owed"
-since: 2026-12-28T17:55:02Z
+last_run: 2026-12-28T19:40:03Z
+outcome: merged
+reason: "merged: registry-ci-skip-go-for-entries"
+since: 2026-12-28T19:40:03Z
