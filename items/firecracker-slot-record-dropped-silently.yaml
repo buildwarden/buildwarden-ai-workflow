@@ -138,10 +138,14 @@ marks:
     by: cloud/20261228T193337Z
     when: 2026-12-28T20:04:22Z
     note: 'PR 9 at 020affd: the record waits for the VM''s own executable; f5 fixed; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+  - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-firecracker: 020affd88f3065723d20a34bb78fbedcacb6b075
+    by: cloud/20261228T193337Z
+    when: 2026-12-28T20:07:36Z
+    note: 'delta ac281f9..020affd: f5 fixed, a VM is recorded only once /proc shows its own executable; notes f6, f7 on --keep-vms gaps the trunk has too'
 leases:
   - step: validate/linux-kvm
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
     until: 2026-12-29T15:27:41Z
-  - step: review
-    by: cloud/20261228T193337Z
-    until: 2026-12-28T22:04:34Z
