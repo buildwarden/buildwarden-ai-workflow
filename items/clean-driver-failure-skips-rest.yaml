@@ -1,0 +1,3 @@
+item: clean-driver-failure-skips-rest
+title: 'When a separate driver''s clean fails, warden clean returns at once: it skips --cache, does not print how much was removed, and drops the error of a failed reap of a dead build (cmd/warden/clean.go, cleanBinary); the Firecracker driver''s clean fails more often since firecracker-slot-record-dropped-silently'
+priority: 138
