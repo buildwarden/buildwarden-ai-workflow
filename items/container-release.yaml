@@ -34,6 +34,14 @@ findings:
     by: cloud/20261228T163704Z
     found_at:
       buildwarden/buildwarden-driver-container: 57d68c2bbcb27ab5067ff44caca850b5706efea5
+  - id: f2
+    class: note
+    rule: Documentation
+    where: buildwarden/buildwarden-driver-container:docs/releasing.md:71
+    text: '''Before tagging'' says to run the last pull request''s dry run again and to ''tag that commit''. A later pull request without the label release has no dry run, so the last one there is can be of an older head, and tagging that commit would release without what was merged since. For v1.0.0-dev.1 it is right: PR 13 has the label. The step could say to label the last merged pull request first when it has no run, and that the commit is that pull request''s head, or its merge, on the trunk.'
+    by: cloud/20261228T163704Z
+    found_at:
+      buildwarden/buildwarden-driver-container: 57d68c2bbcb27ab5067ff44caca850b5706efea5
 marks:
   - step: build
     result: pass
