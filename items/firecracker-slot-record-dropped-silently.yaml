@@ -145,7 +145,10 @@ marks:
     by: cloud/20261228T193337Z
     when: 2026-12-28T20:07:36Z
     note: 'delta ac281f9..020affd: f5 fixed, a VM is recorded only once /proc shows its own executable; notes f6, f7 on --keep-vms gaps the trunk has too'
-leases:
   - step: validate/linux-kvm
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-firecracker: 020affd88f3065723d20a34bb78fbedcacb6b075
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
-    until: 2026-12-29T15:27:41Z
+    when: 2026-12-28T21:05:49Z
+    note: 'Whole suite at 020affd88f30 (cases 1-11; 12 has no release label): pass. make test 3/3, targeted -count=100 ok. 12 no-pause kept/next/clean sequences, 12 ok; no pid-file line names this head''s driver (21942 lines watched every 0.1 s); no ''still runs the driver''s own executable''; no dropping line for a live VMM. Clean exits 1 on an unreadable slot-1 record after killing slot 0''s relay and removing its work dir; doctor gives the same fix; after rmdir clean exits 0. Evidence: evidence/firecracker-slot-record-dropped-silently/linux-kvm-020affd88f30.md'
