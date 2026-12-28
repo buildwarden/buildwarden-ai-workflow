@@ -312,7 +312,11 @@ marks:
     by: host:macos-qemu/macbook.attended-20261228T170936Z
     when: 2026-12-28T17:25:42Z
     note: 'Whole round: cases 1-9 and 11 pass; suite 38 ok; build link 793 pass, 0 fail. Not run: 10 (no release label), Windows guests. Evidence: evidence/vm-image-by-prepared-name/macos-qemu-7c794f1a25a3.md'
-leases:
   - step: validate/linux-kvm
+    result: pass
+    at:
+      buildwarden/buildwarden: a580b03911377a1248be26456d2f0ab547195f0e
+      buildwarden/buildwarden-driver-qemu: 7c794f1a25a350089c5dfcea0f4f75a3fcb8202d
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
-    until: 2026-12-29T13:10:08Z
+    when: 2026-12-28T17:44:27Z
+    note: 'Whole round again at buildwarden a580b0391137, driver-qemu 7c794f1a25a3: cases 1-4, 6-9 and 11 pass (name refusals run first); build link 995 pass; proxy step with GitHub in NO_PROXY passes. Not run: 5 and 11''s last part (macos-qemu), 10 (no release label), Windows guests. Evidence: evidence/vm-image-by-prepared-name/linux-kvm-a580b0391137-7c794f1a25a3.md'
