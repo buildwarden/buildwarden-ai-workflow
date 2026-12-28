@@ -7,11 +7,18 @@ on its slot, and `warden clean` exited 0 and left the VM running. Now a record w
 file, cannot be looked at is kept and reported with the way to free the slot, and each entry dropped is
 told with its pid, what was recorded and what was found.
 
-**This is not shown to fix the one failure seen** (once in 5 build-link runs,
-`evidence/explicit-build-input-firecracker/linux-kvm-9bcaa6f5a16c.md` and `-rerun.md`). Its cause is not
-proven. The code was read again for one and none was found that the evidence supports. If the cause was a
-look that failed, the record now survives; if it was a mismatch or a torn file, the record is still
-dropped, and the next build's output then says what was found.
+**The likely cause of the one failure seen** (once in 5 build-link runs,
+`evidence/explicit-build-input-firecracker/linux-kvm-9bcaa6f5a16c.md` and `-rerun.md`): the record named the
+driver instead of firecracker. The driver read `/proc/<pid>/exe` right after starting a VMM, and on the
+linux-kvm tester (Linux 6.8, Go 1.27.5) that still showed the driver's own binary in 341 of 3000 starts of
+a probe, and in the records of two VMMs of the traced round. Such a record matches nothing later, so the next
+build drops it and takes the slot, as seen. The driver now waits until the VMM shows its own executable
+before it records it.
+
+How the tester's `/proc` can show that is not explained. By their sources, Go's start returns only once the
+exec has closed a pipe, which mainline Linux 6.8 and 6.18 do after switching the executable; and in 27,000
+starts here (Linux 6.18, Go 1.26 and 1.27.5, with and without load) it never did. The fix does not rest on
+that order. Only linux-kvm's rounds can bear the cause out.
 
 ## Decided by Jeff
 
@@ -41,6 +48,13 @@ dropped, and the next build's output then says what was found.
   start time cannot be read either, the record is kept and clean fails.
 - `doctor`, and a build that finds no slot free, give a record they cannot look at its own fix, since
   `warden clean` frees no such slot.
+- The driver waits for the exec, up to 10 seconds, rather than record the path it started: `/proc` is what a
+  record is compared with, and names the target of a link and the interpreter of a script. A VMM that ends
+  meanwhile fails the build at once, as before; one that never runs its own binary is stopped, with an error.
+- An executable deleted before the record is written (an upgrade) is recorded without the kernel's
+  ` (deleted)`, which the later look already ignored; the VMM was lost before.
+- Not covered: a `firecracker` on `PATH` that is a script which then execs the real one is recorded as its
+  shell, as on the trunk. Captured as its own idea.
 - A pid file's line that records no VMM, and an empty file, are dropped and told: they name no process, so
   keeping them would hold the slot for nothing.
 - A VMM killed that can then not be looked at is waited for, then an error. It counted as gone.
@@ -54,7 +68,10 @@ The whole suite: the profile lists no `native.checks.linux-kvm`, so AGENTS.md's 
 firecracker at the start: a `--keep-vms --image` build, the next build at once with no pause, then `warden
 clean`. Each time the kept build is on slot 0, the next on slot 1, and clean kills the kept relay and
 leaves 0 firecracker. Keep every build's stderr. A `dropping the record of pid` line for a VMM that still
-runs is the evidence of the open fault: keep it and `/proc/<pid>/stat` and `/proc/<pid>/exe` of that pid.
+runs means the cause is not, or not only, the one above: keep it and `/proc/<pid>/stat` and
+`/proc/<pid>/exe` of that pid. No line of a `firecracker-slot-*.pids` may name `warden-driver-firecracker`,
+and no build may fail with `still runs the driver's own executable`. Also `go test ./internal/firecracker
+-run 'TestReap|Record|TestStartVMM' -count=100`, which failed now and then there before.
 
 Clean's new failure, once: after a `--keep-vms` direct-boot build on slot 0, `mkdir
 ~/.cache/buildwarden/locks/firecracker-slot-1.pids` (a record that cannot be read), then `warden clean
