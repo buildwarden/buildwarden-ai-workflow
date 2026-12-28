@@ -16,10 +16,12 @@ triggers:
     why: the branch changes .github/workflows/release.yml, tools/netns-image/fetch-sources.sh, tools/netns-image/source-offer.txt, tools/netns-image/sources_test.go
     by: wf
     raised_at: 2026-12-28T22:20:42Z
+    reviewed_at: 2026-12-28T22:21:10Z
   - kind: surface
     why: the branch changes docs/releasing.md
     by: wf
     raised_at: 2026-12-28T22:20:42Z
+    reviewed_at: 2026-12-28T22:21:10Z
 marks:
   - step: build
     result: pass
@@ -28,3 +30,7 @@ marks:
     by: cloud/20261228T193337Z
     when: 2026-12-28T22:20:42Z
     note: 'PR 15 at 4938785: the release attaches warden-driver-container-sources.tar; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-28T22:21:10Z
