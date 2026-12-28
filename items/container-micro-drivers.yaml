@@ -182,7 +182,11 @@ marks:
     by: cloud/20261228T042843Z
     when: 2026-12-28T05:32:04Z
     note: 'f1 to f4 fixed at 66397fb5 / 0e8d5f88; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 66397fb5daac0421b2b40d9a3ffb9330f85cebdf
+      buildwarden/buildwarden-driver-container: d171420c1d6d60c4a56da15f30a45e6e16cdfff7
     by: cloud/20261228T042843Z
-    until: 2026-12-28T07:34:29Z
+    when: 2026-12-28T05:38:08Z
+    note: 'the Windows test fixed at driver-container d171420c; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
