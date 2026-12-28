@@ -223,3 +223,7 @@ marks:
     by: cloud/20261228T042843Z
     when: 2026-12-28T05:41:51Z
     note: 'delta review at 66397fb5 / d171420c: f1 to f4 are really fixed and the code is sound; f8 is open, since the conformance suite''s clean request (a conformance path, on which the design is silent) was Jeff''s to decide and was not asked'
+leases:
+  - step: build
+    by: cloud/20261228T054758Z
+    until: 2026-12-28T07:48:43Z
