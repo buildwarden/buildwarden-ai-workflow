@@ -18,10 +18,12 @@ triggers:
     why: the branch changes internal/firecracker/clean.go, internal/firecracker/doctor.go, internal/firecracker/driver_linux.go, internal/firecracker/driver_other.go, internal/firecracker/pids.go, internal/firecracker/pids_test.go, internal/firecracker/preflight_test.go, internal/firecracker/procs_linux.go, internal/firecracker/procs_other.go, internal/firecracker/reap.go, internal/firecracker/reap_linux_test.go, internal/firecracker/reap_test.go, internal/firecracker/slotrecord_linux_test.go, internal/firecracker/slots_linux.go, internal/firecracker/slots_linux_test.go, internal/firecracker/vm_linux.go, internal/firecracker/vm_linux_test.go
     by: wf
     raised_at: 2026-12-28T16:58:57Z
+    reviewed_at: 2026-12-28T19:20:51Z
   - kind: surface
     why: the branch changes docs/driver.md
     by: wf
     raised_at: 2026-12-28T16:58:57Z
+    reviewed_at: 2026-12-28T19:20:51Z
 findings:
   - id: f1
     class: fix
@@ -70,3 +72,8 @@ marks:
     by: cloud/20261228T163704Z
     when: 2026-12-28T17:06:59Z
     note: 'full pass at 81d2551: f1 open (doctor''s fix line is wrong for a record it cannot look at); f2-f4 notes'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-28T19:20:51Z
+    note: '2026-12-28, in words: ''That makes sense to error'': clean exits with an error on a record it cannot look at; no setting for now'
