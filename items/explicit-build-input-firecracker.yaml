@@ -19,10 +19,12 @@ triggers:
     why: the branch changes Makefile, go.mod, go.sum, internal/firecracker/command.go, internal/firecracker/command_test.go, internal/firecracker/driver_linux.go, internal/firecracker/guestfiles_linux_test.go, internal/firecracker/images.go, internal/firecracker/images_test.go, tools/build-link/builds.go, tools/build-link/main.go, tools/build-link/main_test.go
     by: wf
     raised_at: 2026-12-27T21:23:31Z
+    reviewed_at: 2026-12-28T04:29:57Z
   - kind: surface
     why: the branch changes docs/driver.md, docs/installation.md
     by: wf
     raised_at: 2026-12-27T21:23:31Z
+    reviewed_at: 2026-12-28T04:29:57Z
 findings:
   - id: f1
     class: fix
@@ -63,3 +65,8 @@ marks:
     by: cloud/20261227T213530Z
     when: 2026-12-27T21:38:21Z
     note: full review at 41fd4fe3; f1 (a prepared record from qemu's cache skips the image gate) and f2 (an error's fix still says to name ubuntu:24.04) are open, f3 is a note
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-28T04:29:57Z
+    note: 'card, 2026-12-28: Approve'
