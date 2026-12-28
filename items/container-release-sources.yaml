@@ -50,3 +50,7 @@ marks:
     by: cloud/20261228T193337Z
     when: 2026-12-28T22:23:31Z
     note: 'full pass at 4938785: the dry run''s archive holds everything sources pins and is among exactly the 22 files the publish job expects; note f1'
+leases:
+  - step: validate/macos-any
+    by: host:macos-any/macbook.attended-20261228T222426Z
+    until: 2026-12-29T18:24:31Z
