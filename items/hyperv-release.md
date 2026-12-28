@@ -12,6 +12,9 @@ Brief: https://claude.ai/artifact/596G8AzWTJfKttwEDsS7SV.
 
 - q1, 2026-12-28 (card): the kit tag v0.7.0-dev.10 is pushed at buildwarden b75450546d52; the driver pins
   it and the check for a tag stays as it is.
+- q2, 2026-12-28 (card: "Approve, test on one network"): this item's round runs on the network the machine
+  has, unattended. AGENTS.md's rule, that a round of the build link's cases runs in both configurations,
+  stays for every other item.
 
 ## Decided without Jeff
 
@@ -34,6 +37,10 @@ Brief: https://claude.ai/artifact/596G8AzWTJfKttwEDsS7SV.
 - `warden`'s releases have no file for Windows, so the guide and the notes give the `go install` line.
 - The guide says how to run `warden` and the service's program where neither is on `PATH`: another
   account's elevated shell, and PowerShell. The service's installed copy cannot uninstall itself.
+- Until the service has a release, docs/service.md builds it from the source archive of the driver's tag,
+  with Go alone: Windows has neither make nor git. The guide and the release notes point there.
+- The guide's links into buildwarden's configuration page go to the tag v0.7.0-dev.10: `main` has not
+  their sections until the program lands.
 - Here the rule that reserves `vX.Y.Z` lets by an admin of the organization alone; qemu's texts also
   name a GitHub app.
 
@@ -41,27 +48,41 @@ Brief: https://claude.ai/artifact/596G8AzWTJfKttwEDsS7SV.
 
 `windows-hyperv`, unattended, after AGENTS.md's checks "Before the round". No file of the service
 changes, so it needs no reinstall, and no case needs elevation. The pin moved: build `warden.exe` and
-the suite again. With `make test`, `make build`, `make warden` and `make conformance` at the head:
+the suite again.
+
+The round runs on the one network the machine has (q2); nobody removes a NAT for it. `Get-NetNat`,
+or `doctor`'s row `Build network`, says which. With no NAT, or `buildwarden-hyperv-service-nat` alone, it is the service's own, and the commands
+below run as written. With a durable network's NAT `<name>-nat` (the last rounds found `warden-dev`),
+every command that builds or reads the network names it, or it ends `Not ready` or is refused:
+
+- `doctor` and `build` take `--network <name>`;
+- `make conformance-smoke` takes `CONFORMANCE_CONFIG=<file>`, a file under `dist` that holds
+  `[driver.hyperv]` and `network = "<name>"`;
+- `make build-link` takes `BUILD_LINK_NETWORK=<name>`.
+
+The evidence names the network. With `make test`, `make build`, `make warden` and `make conformance` at
+the head:
 
 1. `dist\warden-driver-hyperv.exe describe`: `external.instructions` is docs/service.md on `main`, and
    `capabilities` has no `containerfile`.
 2. `dist\warden.exe driver list` shows hyperv as the file in `dist`; `dist\warden.exe doctor --driver
-   hyperv` ends ready.
+   hyperv` ends `ok`.
 3. `make conformance-static`, and `make conformance-smoke`, since the pin moves the kit and the guest
    executor.
 4. In a directory that holds a `Dockerfile` and a `build.ps1`: `dist\warden.exe build --driver hyperv`
    is refused (`nothing names what to build`), and so is the same with `--dockerfile Dockerfile`; neither
    makes a VM or an output directory. With `--script build.ps1` the build passes, and its `input:` line
    names the script.
-5. `make build-link` on the service's NAT: its command lines changed, its lines and their verdicts did
-   not. The durable network's configuration, which needs Jeff elevated, differs by `--network` alone,
-   which a unit test holds: it is not run.
+5. `make build-link`, once, on that network: its command lines changed, its lines and their verdicts did
+   not. The two configurations' commands differ by `--network` alone, which a unit test holds.
 6. AGENTS.md's "A release's file", with the dry run at the head. Its `describe` has the version
    `0.0.0-dryrun` and the page at `v0.0.0-dryrun`, which does not exist.
 7. docs/driver.md's digest lines (`Get-FileHash`, `Select-String`) on that file and entry print the
    `location` line.
 8. docs/service.md's `& "$env:ProgramFiles\BuildWarden\warden-hyperv-service.exe" request ping`, not
-   elevated, answers `"ok":true`.
+   elevated, answers `"ok":true`. And, in PowerShell in a new directory under `dist`, the lines of its "Get
+   it", with `archive/<head>.zip` for the tag's archive, which does not exist yet, write
+   `dist\warden-hyperv-service.exe` there; its `version` says `dev (protocol 3)`. It is not installed.
 9. The host is as the round found it: no VM, switch or build directory of the round's stays.
 
 ## Needs Jeff
