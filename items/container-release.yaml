@@ -57,3 +57,7 @@ marks:
     by: cloud/20261228T163704Z
     when: 2026-12-28T17:06:55Z
     note: 'full pass at 57d68c2: no fix finding, notes f1, f2; dry run 52340839162 read, its publish job skipped as designed; the push to ghcr.io is unproved until the first tag'
+leases:
+  - step: validate/container-any
+    by: host:container-any/windows-desktop.attended-20261228T170931Z
+    until: 2026-12-29T13:09:47Z
