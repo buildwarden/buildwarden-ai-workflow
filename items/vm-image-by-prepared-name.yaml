@@ -196,6 +196,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 0ddebbaccae3c264d62fac6207787e02f4723dff
       buildwarden/buildwarden-driver-qemu: bd972ce3652b271f6866c4e1af5b75e8ca5a7b43
+  - id: f11
+    class: note
+    rule: AGENTS.md, Working here (overview.md)
+    where: buildwarden/buildwarden:docs/book/src/concepts/overview.md:57
+    text: 'The trunk has this and the diff does not cause it (container-micro-drivers merged it): the pseudocode of the driver pick still gives the built-in preference list as "vz, hyperv, firecracker, qemu, container", where builtinPrefer is now "vz, hyperv, firecracker, qemu, finch, podman, docker", and it contradicts its own next lines ("the old copy of the container driver is in no list but one the user wrote"). docs/book/src/guide/cli.md:171 and :180 have the same: the "no driver fits" examples end in a "container:" line, which the built-in list no longer gives.'
+    by: cloud/20261228T163704Z
+    found_at:
+      buildwarden/buildwarden: a580b03911377a1248be26456d2f0ab547195f0e
+      buildwarden/buildwarden-driver-qemu: 7c794f1a25a350089c5dfcea0f4f75a3fcb8202d
 marks:
   - step: design
     result: pass
