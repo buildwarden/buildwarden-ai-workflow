@@ -1,0 +1,12 @@
+item: vz-release-on-mac-runner
+title: A tag releases the vz driver by itself, on a GitHub Mac runner
+kind: fix
+priority: 4
+brief:
+  problem: 'Today a tag makes a draft release, and Jeff runs make release on his Mac to build, sign, upload and publish the vz driver. The tag''s release run does it all instead, with one job on a GitHub Mac runner (Apple silicon), as the other drivers'' releases do. Jeff, 2026-12-28: a Mac runner explicitly just for the release is fine for now. It is used by the release workflow only (its dry run included, on a pull request labelled release): CI and tests stay off GitHub''s Mac runners. It applies from the release after v1.0.0-dev.1. Unchanged: the files a release holds, the checks before publishing, ad hoc signing unless a certificate is configured, and no certificate is given to GitHub here.'
+work:
+  - repository: buildwarden/buildwarden-driver-vz
+    trunk: program/componentization
+    branch: feat/vz-release-on-mac-runner
+hosts:
+  - macos-vz
