@@ -9,13 +9,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| container-micro-drivers | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
+| container-micro-drivers | 4 | needs-jeff | build (cloud, waits for q1) |
 | container-release | 4 | queued | build (cloud, waits for container-micro-drivers) |
 | driver-auto-install | 4 | queued | design (cloud, waits for container-release) |
-| explicit-build-input-firecracker | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
+| explicit-build-input-firecracker | 4 | needs-host | validate/linux-kvm (host:linux-kvm, leased to host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
-| hyperv-release | 4 | needs-jeff | build (cloud, waits for q1) |
-| vm-image-by-prepared-name | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
+| hyperv-release | 4 | needs-jeff | design-review (jeff); build (cloud, waits for q2) |
+| vm-image-by-prepared-name | 4 | needs-jeff | build (cloud, waits for q1) |
 | vz-release | 4 | needs-host | validate/macos-vz (host:macos-vz) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
@@ -112,15 +112,16 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | warden-test-driver-folders-left | 132 | idea |  |
 | windows-script-extension-lost | 133 | idea |  |
 | image-prepare-force-linux-ignored | 134 | idea |  |
+| driver-upgrade-windows-rename-denied | 135 | idea |  |
 
 97 items have merged (`items/done/`).
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
-- container-micro-drivers: design-review: the final design review, for seam (the driver contract changes in place: the built-in preference list, clean's keep_ids (DRV-58), and which driver WARDEN_RELAY_IMAGE and the old names belong to (DRV-C9)), surface (which driver a container build picks, the settings and their errors, driver list and the guide pages), security (no boundary moves; the driver repository's profile lists its code as security paths, and the old copy's clean can remove another user's live build of a new driver on a shared runtime)
-- explicit-build-input-firecracker: design-review: the final design review, for security (the branch changes Makefile, go.mod, go.sum, internal/firecracker/command.go, internal/firecracker/command_test.go, internal/firecracker/driver_linux.go, internal/firecracker/guestfiles_linux_test.go, internal/firecracker/images.go, internal/firecracker/images_test.go, tools/build-link/builds.go, tools/build-link/main.go, tools/build-link/main_test.go), surface (the branch changes docs/driver.md, docs/installation.md)
-- hyperv-release: q1 (blocks build): The Hyper-V driver's release needs a buildwarden kit that has driver-release (program trunk head 63ff63c1, merged today), and no tag has it: the newest, v0.7.0-dev.9, is from before it. You kept this repository's rule that the kit pin is a tag, twice (k3-hyperv-binary q2; driver-statement-hyperv q1: 'the check stays as it is'), so the pin cannot be the trunk's commit, as the qemu driver's is. The workflow, code and documents do not depend on the answer; the pin, the dry run and the Windows round wait. At 63ff63c1 the driver compiles and its tests pass, tried in a scratch copy. Will you push the tag v0.7.0-dev.10 on buildwarden at 63ff63c1b2d8ab56d96fb733a23ac4a9551981f3?
-- vm-image-by-prepared-name: design-review: the final design review, for seam (the driver contract gains capabilities.images, for_build and update on image-prepare, and image_pending on run's probe), surface (new flags --no-auto-prepare and --auto-update, keys [vm] auto_prepare and auto_update, image names in --image, WARDEN_IMAGE and image, a new image: line and new errors), security (a cloned repository's warden.toml can now make warden download an image on the host, only from the driver's own fixed https addresses; raised on doubt)
+- container-micro-drivers: q1 (blocks build): f8: warden clean now names every live build of this user to a driver, whatever its driver, so that no driver removes another's build (your approved Decision 5). The driver test suite's own clean now does the same. The design did not say so for the suite, and the suite is a path you decide on. Keep it?
+- hyperv-release: q2 (blocks build): f1: AGENTS.md says a round that runs the build link's cases runs them in both network configurations (your answer to build-link-hyperv q2), and swapping between the service's own NAT and the durable network warden-dev needs you, elevated. This item changes neither the network code nor the service. May its round run on the network the machine has, unattended?
+- hyperv-release: design-review: the final design review, for security (the branch changes .github/scripts/driver-archive.sh, .github/workflows/ci.yml, .github/workflows/release.yml, Makefile, go.mod, go.sum, internal/hyperv/command.go, internal/hyperv/store_cases_test.go, internal/hyperv/testdata/describe.json, tools/build-link/host_windows.go, tools/build-link/plan.go, tools/build-link/plan_test.go), surface (the branch changes docs/driver.md, docs/releasing.md, docs/service.md, internal/hyperv/command.go)
+- vm-image-by-prepared-name: q1 (blocks build): f1: to show "the image was replaced, run the build again", warden now waits up to 10 s for the driver's own reason whenever the relay's connection ends, for every driver, and DRV-54 says so. The approved design did not have it. Without it such a build says only "lost the connection to the relay", with a bug link. Keep it for every driver?
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -220,6 +221,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - warden-test-driver-folders-left: an idea to scope: cmd/warden's tests leave their warden-test-driver-* folders in the temporary directory: over 100 on the Mac, 2026-12-27 (testdriver_test.go makes it with os.MkdirTemp)
 - windows-script-extension-lost: an idea to scope: A script for a Windows guest is always staged as build.ps1 and run by PowerShell, so --script build.bat fails there, while the conda-forge example says .cmd and .bat run via cmd
 - image-prepare-force-linux-ignored: an idea to scope: warden image prepare --force does nothing for a Linux cloud image: the qemu driver declares the flag as re-acquiring a valid cached copy, and returns the cached one in silence
+- driver-upgrade-windows-rename-denied: an idea to scope: On Windows, warden driver upgrade can fail with 'Access is denied' when it renames the new driver file over the one it has just run (seen once in CI, TestDriverRegistryWithAnAt)
 
 ## Notes
 
@@ -231,9 +233,11 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/qemu-any: the profile of buildwarden/buildwarden at main lists no native.checks.qemu-any, so a round after any change of the branch re-runs the whole suite
 - validate/macos-finch: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-finch, so a round after any change of the branch re-runs the whole suite
 - validate/container-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.container-any, so a round after any change of the branch re-runs the whole suite
+- validate/macos-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-finch: the profile of buildwarden/buildwarden-driver-container at program/componentization lists no native.checks.macos-finch, so a round after any change of the branch re-runs the whole suite
 - validate/container-any: the profile of buildwarden/buildwarden-driver-container at program/componentization lists no native.checks.container-any, so a round after any change of the branch re-runs the whole suite
+- validate/macos-any: the profile of buildwarden/buildwarden-driver-container at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - validate/macos-vz: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/linux-kvm: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
@@ -241,9 +245,11 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/linux-kvm: the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/windows-hyperv: the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
+- vm-image-by-prepared-name: validate/macos-any: buildwarden/buildwarden-driver-qemu lists no native.unaffected.macos-any, so every change of its branch re-runs the host
 - validate/macos-qemu: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-qemu, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-qemu: the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no native.checks.macos-qemu, so a round after any change of the branch re-runs the whole suite
 - validate/linux-kvm: the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
+- validate/macos-any: the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-vz: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
