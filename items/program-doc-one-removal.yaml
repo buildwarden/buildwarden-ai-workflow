@@ -9,7 +9,16 @@ work:
     trunk: main
     branch: claude/project-thread-4oevbu
     pr: 37
-leases:
+triggers:
+  - kind: security
+    why: the branch changes docs/program/componentization.md
+    by: wf
+    raised_at: 2026-12-28T20:36:30Z
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: c51095fd7b336d30eca90f8c02781af1fe984b9d
     by: cloud/20261228T203600Z
-    until: 2026-12-28T22:36:10Z
+    when: 2026-12-28T20:36:30Z
+    note: 'built attended in Jeff''s thread at c51095f; make test, make lint and CI pass; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
