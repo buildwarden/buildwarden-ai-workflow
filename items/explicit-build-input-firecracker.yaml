@@ -25,6 +25,16 @@ triggers:
     by: wf
     raised_at: 2026-12-27T21:23:31Z
     reviewed_at: 2026-12-28T04:29:57Z
+questions:
+  - id: q1
+    text: 'linux-kvm passes now, but the first round''s lost relay VM record is unexplained (1 of 5 build-link runs; 0 of 28 sequences by hand). This item''s diff touches none of that code. What about the fault? The lead is the idea firecracker-slot-record-dropped-silently: the driver deletes a slot''s record without a word when it does not find the recorded VM running. (Card in the cloud loop thread, 2026-12-28.)'
+    options:
+      - Merge this change, and fix the record's silent deletion as a fix item before the first Firecracker release tag (recommended)
+      - Hold this change until the record is fixed
+      - Merge this change, and keep the fault as a saved idea
+    blocks: publish
+    by: cloud/20261228T081223Z
+    asked_at: 2026-12-28T08:12:25Z
 findings:
   - id: f1
     class: fix
