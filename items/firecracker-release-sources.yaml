@@ -1,0 +1,10 @@
+item: firecracker-release-sources
+title: The separate firecracker driver's release attaches the source it offers
+kind: fix
+priority: 4
+brief:
+  problem: 'Whoever pushes a release tag has to run a script and keep the GPL source of what the release carries for three years. The release workflow downloads and checks that source already: it now attaches it to the GitHub release as one archive, warden-driver-firecracker-sources.tar, made with the release''s other files, checked and published as they are. The releasing page and the source offer say so, and ask nobody to keep a copy. What is fetched, and the refusal when a source can''t be, stay as they are.'
+work:
+  - repository: buildwarden/buildwarden-driver-firecracker
+    trunk: program/componentization
+    branch: feat/firecracker-release-sources
