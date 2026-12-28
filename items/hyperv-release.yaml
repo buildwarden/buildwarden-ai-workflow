@@ -35,6 +35,15 @@ questions:
     answer: 'Yes: the tag v0.7.0-dev.10 is pushed from the Windows machine, at buildwarden b75450546d52 (which has driver-release, explicit-build-input and driver-install). The driver pins it and the check stays as it is. (Card, 2026-12-28: Yes, push it from Windows)'
     answered_at: 2026-12-28T04:28:44Z
     applied: cf2a29a9798cc29fb40ec3c26f744a3904b399ce
+findings:
+  - id: f1
+    class: fix
+    rule: What goes to Jeff
+    where: buildwarden/buildwarden-driver-hyperv:AGENTS.md:146
+    text: 'The item''s round runs `make build-link` on the service''s NAT only (note, ''Native round'' 5: the durable network ''is not run''). AGENTS.md says a round that runs the build link''s cases ''runs it in both'', which is Jeff''s answer to build-link-hyperv q2 (''run both, swapping NATs''); this diff changes tools/build-link and leaves that rule. He was not asked, and ''Decided without Jeff'' does not say it. The reason given is also not this machine''s state: the last recorded round (evidence/driver-statement-hyperv, 2026-12-26) found the durable network warden-dev, beside which the service cannot make its own NAT. TRIGGER: the unattended windows-hyperv round at cf2a29a. With warden-dev there, the service''s NAT run needs Jeff elevated to remove warden-dev-nat, while BUILD_LINK_NETWORK=warden-dev needs no elevation; and note cases 2, 3 and 4 and the diff''s own ''A release''s file'' (doctor ''ends ready'', conformance-smoke) end Not ready unless they name that network (--network, CONFORMANCE_CONFIG). FIX: ask Jeff: (a) both configurations, attended for the NAT swap, as AGENTS.md says; or (b) one configuration for this item, by his word, on the network the host has. Then write the answer in the note, and say in the cases how they name a durable network when the host has one.'
+    by: cloud/20261228T042843Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: cf2a29a9798cc29fb40ec3c26f744a3904b399ce
 marks:
   - step: build
     result: pass
