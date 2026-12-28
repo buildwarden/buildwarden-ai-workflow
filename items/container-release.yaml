@@ -64,10 +64,14 @@ marks:
     by: host:macos-any/macbook.attended-20261228T170936Z
     when: 2026-12-28T17:40:56Z
     note: 'make build and make test exit 0 at 57d68c2bbcb2. Evidence: evidence/container-release/macos-any-57d68c2bbcb2.md'
+  - step: validate/macos-finch
+    result: fail
+    at:
+      buildwarden/buildwarden-driver-container: 57d68c2bbcb27ab5067ff44caca850b5706efea5
+    by: host:macos-finch/macbook.attended-20261228T170936Z
+    when: 2026-12-28T17:41:01Z
+    note: 'A release''s file, case 4: the second build pulls the holder image again. imageExists inspects name@sha256:digest, which finch (nerdctl 2.2.2) does not find, though it finds the bare digest. Build link not shown: 12 of 16 stopped on Docker Hub''s 429. All else passes. Evidence: evidence/container-release/macos-finch-57d68c2bbcb2.md'
 leases:
   - step: validate/container-any
     by: host:container-any/windows-desktop.attended-20261228T170931Z
     until: 2026-12-29T13:09:47Z
-  - step: validate/macos-finch
-    by: host:macos-finch/macbook.attended-20261228T170936Z
-    until: 2026-12-29T13:11:16Z
