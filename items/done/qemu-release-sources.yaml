@@ -78,7 +78,10 @@ marks:
     by: cloud/20261228T193337Z
     when: 2026-12-28T22:44:38Z
     note: 'delta 453717a..6fbeb5c: f1 gone (v1.0.0-dev.1 has its source archive, checked against the pins), f2 fixed by the test; nothing new'
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-qemu: 6fbeb5cafaa93e00211675d289ccee3f4fbc3689
     by: machine:windows-desktop/windows-desktop.20261228T225002Z
-    until: 2026-12-29T00:50:20Z
+    when: 2026-12-28T22:50:28Z
+    note: merged as buildwarden/buildwarden-driver-qemu ca2b33740935bc0069989c8e2f45930eb35a4617
