@@ -14,6 +14,7 @@ triggers:
     why: the branch changes docs/program/componentization.md
     by: wf
     raised_at: 2026-12-28T20:36:30Z
+    reviewed_at: 2026-12-28T20:38:27Z
 marks:
   - step: build
     result: pass
@@ -22,3 +23,8 @@ marks:
     by: cloud/20261228T203600Z
     when: 2026-12-28T20:36:30Z
     note: 'built attended in Jeff''s thread at c51095f; make test, make lint and CI pass; the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-28T20:38:27Z
+    note: 'Jeff on a card, 2026-12-28: Approve it, as a fix'
