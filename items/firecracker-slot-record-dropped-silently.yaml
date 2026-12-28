@@ -77,3 +77,7 @@ marks:
     by: jeff
     when: 2026-12-28T19:20:51Z
     note: '2026-12-28, in words: ''That makes sense to error'': clean exits with an error on a record it cannot look at; no setting for now'
+leases:
+  - step: build
+    by: cloud/20261228T191838Z
+    until: 2026-12-28T21:20:59Z
