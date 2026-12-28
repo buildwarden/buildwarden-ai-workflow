@@ -128,7 +128,10 @@ marks:
     by: host:macos-finch/macbook.attended-20261228T191359Z
     when: 2026-12-28T20:11:17Z
     note: 'Whole round passes, a release''s file case 4 included: the second build pulls no helper image. With the holder''s registry stopped, 57d68c2bbcb2 fails and this head builds. Suite 35 ok; build link 16 pass, 0 fail, 4-engine not for finch. Evidence: evidence/container-release/macos-finch-5f7b1c5cbbcb.md'
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-container: 5f7b1c5cbbcb42102c17e677e17e03965d26789a
     by: machine:windows-desktop/windows-desktop.20261228T201502Z
-    until: 2026-12-28T22:15:29Z
+    when: 2026-12-28T20:15:37Z
+    note: merged as buildwarden/buildwarden-driver-container 3745dfbd18c06db2e2b2495aac31fe9a96207725
