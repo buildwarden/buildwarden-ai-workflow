@@ -22,6 +22,15 @@ triggers:
     why: the branch changes docs/driver.md
     by: wf
     raised_at: 2026-12-28T16:58:57Z
+findings:
+  - id: f1
+    class: fix
+    rule: UX-04
+    where: buildwarden/buildwarden-driver-firecracker:internal/firecracker/doctor.go:297
+    text: 'doctor''s ''to fix'' line is wrong for a record it cannot look at. Trigger: a slot no build holds whose pid file, or whose recorded process, cannot be looked at (TestDoctorUnderSudo''s new case: /proc/4242/stat unreadable). doctor then prints ''to fix: warden clean --driver firecracker (the next build on the slot also kills them, unless --keep-vms left them)'', but this change makes clean keep that record and the next build skip that slot, so neither frees it; the real fix sits in parentheses inside the message, which also calls it one of the ''VMMs with no warden''. The test only looks for the parenthesis and passes over the wrong line. Suggested fix: when only unseen records are found, return them with unseenFix as the error''s fix and words of their own; when both kinds are found, give each its own fix. Have the test check the ''to fix'' line.'
+    by: cloud/20261228T163704Z
+    found_at:
+      buildwarden/buildwarden-driver-firecracker: 81d25518112e890578ef226d8a155c4d60a293a2
 marks:
   - step: build
     result: pass
