@@ -91,7 +91,10 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
     when: 2026-12-28T03:12:30Z
     note: cases 1-12 pass at b2ac75c; build-link 21 pass; case 12 from dry run 52206136581 (check, static 21 ok, doctor and both builds with GitHub's kernel b669d78f); case 2's first image verify flagged 12 missing entries of worktrees removed earlier, all others ok, and the next verify exits 0; slots restored to 16
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-firecracker: b2ac75ce82daa653a52dcd8f26801c4ddd6bc332
     by: machine:windows-desktop/windows-desktop.20261228T031502Z
-    until: 2026-12-28T05:15:26Z
+    when: 2026-12-28T03:15:34Z
+    note: merged as buildwarden/buildwarden-driver-firecracker 9d0014ce3b7f01abec61805fab6f8f8921bcc2c7
