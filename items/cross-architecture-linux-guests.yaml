@@ -1,0 +1,3 @@
+item: cross-architecture-linux-guests
+title: 'A Linux guest of another architecture than the host''s, first linux/amd64 on Apple Silicon: Rosetta in a vz Linux guest, or qemu''s emulation (open in buildwarden''s docs/design/vm-driver-release-plan.md, which old-drivers-removal deletes)'
+priority: 152
