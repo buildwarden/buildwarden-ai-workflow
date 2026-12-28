@@ -175,3 +175,7 @@ marks:
     by: cloud/20261228T193337Z
     when: 2026-12-28T23:23:27Z
     note: 'PR 223 at 7a06e58: f1 to f5 fixed; gates run with mtools off PATH'
+leases:
+  - step: review
+    by: cloud/20261228T193337Z
+    until: 2026-12-29T01:25:40Z
