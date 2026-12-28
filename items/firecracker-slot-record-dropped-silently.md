@@ -16,7 +16,7 @@ build drops it and takes the slot, as seen. The driver now waits until the VMM s
 before it records it.
 
 How the tester's `/proc` can show that is not explained. By their sources, Go's start returns only once the
-exec has closed a pipe, which mainline Linux 6.8 and 6.18 do after switching the executable; and in 27,000
+exec has closed a pipe, which mainline Linux 6.8 and 6.18 do after switching the executable; and in 32,000
 starts here (Linux 6.18, Go 1.26 and 1.27.5, with and without load) it never did. The fix does not rest on
 that order. Only linux-kvm's rounds can bear the cause out.
 
