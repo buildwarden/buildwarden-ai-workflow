@@ -120,6 +120,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 3cb34a605d89dd4c11b96f81f13b88246a7de4ac
       buildwarden/buildwarden-driver-qemu: 46d62899179aeab16a4b79854630dbe4772a3836
+  - id: f9
+    class: note
+    rule: UX
+    where: buildwarden/buildwarden:driver/linuxguest/named.go:141
+    text: Any failure of the download gets the fix 'check this machine's network'. A full disk is reported in curl's words (a write failure) with that fix, as runCurl returns curl's line and the copy's own error (no space left on device) is lost.
+    by: cloud/20261228T042843Z
+    found_at:
+      buildwarden/buildwarden: 3cb34a605d89dd4c11b96f81f13b88246a7de4ac
+      buildwarden/buildwarden-driver-qemu: 46d62899179aeab16a4b79854630dbe4772a3836
 marks:
   - step: design
     result: pass
