@@ -33,6 +33,10 @@ findings:
     by: cloud/20261228T163704Z
     found_at:
       buildwarden/buildwarden-driver-firecracker: 81d25518112e890578ef226d8a155c4d60a293a2
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden-driver-firecracker: ac281f97594eb270e448e9480c1df3c6bade0300
+    closed_by: cloud/20261228T191838Z
   - id: f2
     class: note
     rule: brief
