@@ -230,3 +230,7 @@ marks:
     by: cloud/20261228T054758Z
     when: 2026-12-28T06:15:46Z
     note: 'the test''s skip no longer fails its parent where /dev/full is missing, at 0ddebbac / bd972ce3; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261228T054758Z
+    until: 2026-12-28T08:16:59Z
