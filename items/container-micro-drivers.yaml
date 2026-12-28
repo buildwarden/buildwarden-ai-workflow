@@ -232,3 +232,7 @@ marks:
     by: cloud/20261228T054758Z
     when: 2026-12-28T05:57:04Z
     note: 'q1 is yes: it keeps the suite''s clean that 66397fb5, from before the answer, already has, so no code changed; the design and note carry the answer; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261228T054758Z
+    until: 2026-12-28T07:59:10Z
