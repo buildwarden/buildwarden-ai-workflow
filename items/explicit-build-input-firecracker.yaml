@@ -103,14 +103,10 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
     when: 2026-12-28T06:44:55Z
     note: 'case 6 first run: the kept disk build (--keep-vms, --image) had no record the next build or warden clean saw: the next build took slot 0 and was refused (wfc0r held by a process no build of this user records), clean exited 0 without killing the kept relay VMM, and 16 build-link lines failed from that. Not seen again in a full build-link rerun (21 pass) or 3 targeted repeats; cause not found. Every other case 1-12 passed'
-leases:
   - step: build
-    by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
-    until: 2026-12-29T02:45:09Z
-    released: 2026-12-28T06:45:13Z
+    result: pass
     at:
       buildwarden/buildwarden-driver-firecracker: 9bcaa6f5a16c8deb447eddfdc4ada0931954e58c
-    why: an intermittent loss of a kept build's record on linux-kvm (1 in 5); finding its cause needs reading the driver's keep and record code, which the cloud can do; this host reruns case 6 when asked
-  - step: build
     by: cloud/20261228T064558Z
-    until: 2026-12-28T08:46:24Z
+    when: 2026-12-28T06:56:17Z
+    note: 'no code changed: the lost record of case 6 was looked for and its cause NOT found (this diff touches no record, lock, reap or clean code; 6600 tries with a stand-in VMM did not show it); linux-kvm runs again with a trace on the slot records; idea firecracker-slot-record-dropped-silently; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
