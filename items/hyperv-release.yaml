@@ -22,6 +22,8 @@ questions:
     blocks: build
     by: cloud/20261227T195559Z
     asked_at: 2026-12-27T20:00:05Z
+    answer: 'Yes: the tag v0.7.0-dev.10 is pushed from the Windows machine, at buildwarden b75450546d52 (which has driver-release, explicit-build-input and driver-install). The driver pins it and the check stays as it is. (Card, 2026-12-28: Yes, push it from Windows)'
+    answered_at: 2026-12-28T04:28:44Z
 leases:
   - step: build
     by: cloud/20261227T195559Z
