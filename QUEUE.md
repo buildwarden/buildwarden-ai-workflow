@@ -9,13 +9,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| container-micro-drivers | 4 | needs-host | validate/macos-finch (host:macos-finch, leased to host:macos-finch/macbook.attended-20261228T061317Z); validate/container-any (host:container-any); validate/macos-any (host:macos-any, leased to host:macos-any/macbook.attended-20261228T061317Z) |
+| container-micro-drivers | 4 | needs-host | validate/container-any (host:container-any, leased to host:container-any/windows-desktop.attended-20261228T064637Z) |
 | container-release | 4 | queued | build (cloud, waits for container-micro-drivers) |
 | driver-auto-install | 4 | queued | design (cloud, waits for container-release) |
-| explicit-build-input-firecracker | 4 | needs-host | validate/linux-kvm (host:linux-kvm, leased to host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z) |
+| explicit-build-input-firecracker | 4 | working | build (cloud, leased to cloud/20261228T064558Z) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
-| hyperv-release | 4 | needs-host | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261228T061216Z) |
-| vm-image-by-prepared-name | 4 | working | validate/macos-qemu (host:macos-qemu); validate/linux-kvm (host:linux-kvm); validate/macos-any (host:macos-any) |
+| hyperv-release | 4 | pr-ready | merge (machine:windows-desktop) |
+| vm-image-by-prepared-name | 4 | needs-host | validate/macos-qemu (host:macos-qemu, leased to host:macos-qemu/macbook.attended-20261228T061317Z); validate/linux-kvm (host:linux-kvm, leased to host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z); validate/macos-any (host:macos-any, leased to host:macos-any/macbook.attended-20261228T061317Z) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
 | proxy-bypasses-relay | 6 | queued | design (cloud, waits for program-land) |
@@ -112,6 +112,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | windows-script-extension-lost | 133 | idea |  |
 | image-prepare-force-linux-ignored | 134 | idea |  |
 | driver-upgrade-windows-rename-denied | 135 | idea |  |
+| firecracker-slot-record-dropped-silently | 136 | idea |  |
 
 98 items have merged (`items/done/`).
 
@@ -214,6 +215,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - windows-script-extension-lost: an idea to scope: A script for a Windows guest is always staged as build.ps1 and run by PowerShell, so --script build.bat fails there, while the conda-forge example says .cmd and .bat run via cmd
 - image-prepare-force-linux-ignored: an idea to scope: warden image prepare --force does nothing for a Linux cloud image: the qemu driver declares the flag as re-acquiring a valid cached copy, and returns the cached one in silence
 - driver-upgrade-windows-rename-denied: an idea to scope: On Windows, warden driver upgrade can fail with 'Access is denied' when it renames the new driver file over the one it has just run (seen once in CI, TestDriverRegistryWithAnAt)
+- firecracker-slot-record-dropped-silently: an idea to scope: The firecracker driver deletes a slot's VMM record without a word when it cannot look at the recorded process or finds it does not match (acquireSlot, reapVMMs), so a kept VMM still running is lost to the next build and to warden clean; the same symptom as case 6's unexplained failure (evidence/explicit-build-input-firecracker/linux-kvm-9bcaa6f5a16c.md)
 
 ## Notes
 
