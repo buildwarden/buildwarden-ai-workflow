@@ -82,6 +82,14 @@ findings:
     by: cloud/20261228T015608Z
     found_at:
       buildwarden/buildwarden-driver-vz: 9d4287044384e04b9453e2786a72c8dc40cbbf32
+  - id: f6
+    class: note
+    rule: Explicit configuration
+    where: buildwarden/buildwarden-driver-vz:tools/release/release.sh:74
+    text: A CODESIGN_IDENTITY that is set but empty, as from a certificate lookup that found nothing, now counts as unset, so the driver is signed ad hoc and published with no word of it; before the delta the empty value reached make, whose ?= keeps it. It agrees with docs/releasing.md ("ad hoc unless CODESIGN_IDENTITY names a certificate"), so it is no departure. ${CODESIGN_IDENTITY+...}, without the colon, would pass the empty value on as make build has it.
+    by: cloud/20261228T015608Z
+    found_at:
+      buildwarden/buildwarden-driver-vz: 9d4287044384e04b9453e2786a72c8dc40cbbf32
 marks:
   - step: build
     result: pass
