@@ -214,7 +214,11 @@ marks:
     by: cloud/20261228T042843Z
     when: 2026-12-28T05:31:28Z
     note: 'full pass: f1 (relay-loss wait and its contract row were not asked), f2 (exited dropped in that wait), f3 (driver path unquoted in a suggested command), f4 (overview.md not updated), f5 (downloads may follow a redirect off https); notes f6 to f9'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 46c88cc523de51b85c9571b3bfd550937cdee1c0
+      buildwarden/buildwarden-driver-qemu: 542a49923dc71f42c34f405b6ded883eac199d1c
     by: cloud/20261228T054758Z
-    until: 2026-12-28T07:56:26Z
+    when: 2026-12-28T06:09:35Z
+    note: 'q1 applied, f2 to f9 fixed at 46c88cc5 / 542a4992; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
