@@ -128,7 +128,8 @@ On `macos-vz`, `linux-kvm` and `windows-hyperv`, with nothing else configured:
 12. `dist/warden build --driver container ...` from `make build`'s `dist/` exits 1 and names finch, podman and
     docker; the drivers' folder is unchanged.
 
-`windows-hyperv` also, with `BuildWardenHyperVService` installed:
+`windows-hyperv` also, with `BuildWardenHyperVService` installed (where `warden setup` made a durable network, every
+build of the round names it, as `--network warden-dev`):
 
 13. The driver picked is Hyper-V, from a file whose rename into place followed its `describe`.
 14. `$A\warden.exe driver which --guest linux` exits 1 with a reason for each of the seven drivers.
