@@ -199,7 +199,11 @@ marks:
     by: cloud/20261228T042843Z
     when: 2026-12-28T05:38:08Z
     note: 'the Windows test fixed at driver-container d171420c; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden: 66397fb5daac0421b2b40d9a3ffb9330f85cebdf
+      buildwarden/buildwarden-driver-container: d171420c1d6d60c4a56da15f30a45e6e16cdfff7
     by: cloud/20261228T042843Z
-    until: 2026-12-28T07:39:16Z
+    when: 2026-12-28T05:41:51Z
+    note: 'delta review at 66397fb5 / d171420c: f1 to f4 are really fixed and the code is sound; f8 is open, since the conformance suite''s clean request (a conformance path, on which the design is silent) was Jeff''s to decide and was not asked'
