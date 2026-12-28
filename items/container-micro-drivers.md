@@ -57,6 +57,13 @@ Taken while building:
 - A driver with no guest files says `this container driver was built without its guest files`: the old text named a
   file that is no longer built.
 - The driver's CI runs both suites with podman as rootless, as the runner has it.
+- The driver conformance suite's own `clean` also names every held build lock now. The design names only `warden`
+  and the kit, but the contract has the suite follow its build-lock rules, DRV-58 among them. It asks nothing new
+  of a driver.
+- The error for a user config file that is no longer read (`~/.config/warden/config.toml`) no longer offers
+  `WARDEN_CTR_CLI`, which only the old copy still reads.
+- An old key in another letter case, such as `[Driver.Container] cli`, is not refused for the three: the old copy
+  refuses that spelling itself, so no file that worked has one.
 
 ## Merge order
 
