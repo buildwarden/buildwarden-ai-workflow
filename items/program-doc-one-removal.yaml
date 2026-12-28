@@ -84,3 +84,7 @@ marks:
     by: cloud/20261228T203600Z
     when: 2026-12-28T20:40:30Z
     note: full pass at c51095f; six notes, no fix finding
+leases:
+  - step: merge
+    by: cloud/20261228T203600Z
+    until: 2026-12-28T22:41:39Z
