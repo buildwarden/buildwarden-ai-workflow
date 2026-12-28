@@ -31,6 +31,14 @@ findings:
     by: cloud/20261228T163704Z
     found_at:
       buildwarden/buildwarden-driver-firecracker: 81d25518112e890578ef226d8a155c4d60a293a2
+  - id: f2
+    class: note
+    rule: brief
+    where: buildwarden/buildwarden-driver-firecracker:internal/firecracker/clean.go:92
+    text: 'warden clean''s sweep reports a record it cannot look at and still exits 0, so in that case a VM may run on after a clean that exits 0, which is half of the brief''s problem; what changes is that it is said. The builder left the exit code as it was, since changing one is Jeff''s, and the note says so. docs/driver.md does not: its paragraph just above says that something clean cannot look at ''fails the clean'', which holds for the reap of a dead build alone, and the new paragraph says only that clean ''says so''.'
+    by: cloud/20261228T163704Z
+    found_at:
+      buildwarden/buildwarden-driver-firecracker: 81d25518112e890578ef226d8a155c4d60a293a2
 marks:
   - step: build
     result: pass
