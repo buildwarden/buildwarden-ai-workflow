@@ -19,10 +19,12 @@ triggers:
     why: the branch changes .github/workflows/release.yml, Makefile, cmd/warden-driver-firecracker/describe_test.go, go.mod, go.sum, internal/firecracker/command.go, internal/firecracker/driver_linux.go, tools/firecracker-vm/build-initramfs.sh, tools/firecracker-vm/build-kernel.sh, tools/firecracker-vm/fetch-sources.sh, tools/firecracker-vm/kernel_config_test.go, tools/firecracker-vm/source-offer.txt, tools/firecracker-vm/sources, tools/firecracker-vm/sources_test.go
     by: wf
     raised_at: 2026-12-27T20:17:52Z
+    reviewed_at: 2026-12-28T01:56:11Z
   - kind: surface
     why: the branch changes cmd/warden-driver-firecracker/describe_test.go, docs/driver.md, docs/installation.md, docs/releasing.md
     by: wf
     raised_at: 2026-12-27T20:17:52Z
+    reviewed_at: 2026-12-28T01:56:11Z
 findings:
   - id: f1
     class: fix
@@ -55,3 +57,8 @@ marks:
     by: cloud/20261227T195559Z
     when: 2026-12-27T20:32:25Z
     note: 'full pass at 0e509ef: source offer, publishing rights and pins hold, dry run 52163829797 is green; f1 is open: the guide''s first-time setup, sudo warden setup, is not found on a default install'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-28T01:56:11Z
+    note: 'card, 2026-12-28: Approve both'
