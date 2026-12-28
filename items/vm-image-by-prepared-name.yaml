@@ -247,3 +247,7 @@ marks:
     by: cloud/20261228T054758Z
     when: 2026-12-28T06:19:38Z
     note: 'delta pass at 0ddebbac / bd972ce3: q1 carried (DRV-54, design decision 12), f1 to f9 confirmed closed, no new fix; note f10'
+leases:
+  - step: validate/macos-any
+    by: host:macos-any/macbook.attended-20261228T061317Z
+    until: 2026-12-29T02:31:12Z
