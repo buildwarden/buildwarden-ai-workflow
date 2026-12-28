@@ -187,6 +187,15 @@ findings:
       buildwarden/buildwarden: 46c88cc523de51b85c9571b3bfd550937cdee1c0
       buildwarden/buildwarden-driver-qemu: 542a49923dc71f42c34f405b6ded883eac199d1c
     closed_by: cloud/20261228T054758Z
+  - id: f10
+    class: note
+    rule: UX
+    where: buildwarden/buildwarden:driver/linuxguest/named.go:123
+    text: 'onDisk takes any fs.PathError for a file that could not be written. A curl that is found on PATH but cannot be started (a binary of another architecture: exec format error) is one too (fork/exec), so that download''s fix says to check the space and permissions of the image directory. Rare, and the error itself still names curl; testing only the errors of curlTo''s file and keepImage would avoid it.'
+    by: cloud/20261228T054758Z
+    found_at:
+      buildwarden/buildwarden: 0ddebbaccae3c264d62fac6207787e02f4723dff
+      buildwarden/buildwarden-driver-qemu: bd972ce3652b271f6866c4e1af5b75e8ca5a7b43
 marks:
   - step: design
     result: pass
