@@ -1,0 +1,3 @@
+item: container-base-image-asked-every-build
+title: 'The separate container drivers ask Docker Hub for a build''s base image on every build, even when the machine has it: a validation round made 132 pulls in 38 minutes and hit the limit of 100 an hour (Windows with podman, 2026-12-28; the Mac''s finch round hit it too), and while podman retries the user sees only ''Trying to pull…'' for over a minute (evidence/container-release/container-any-57d68c2bbcb2.md). See relay-base-image-check-cadence, Jeff''s once-an-hour cadence for the old relay image, and container-pull-failure-called-driver-bug, which the helper images'' pull shares'
+priority: 137
