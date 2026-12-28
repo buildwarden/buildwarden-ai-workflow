@@ -1,4 +1,0 @@
-item: registry-firecracker-entry
-title: 'BuildWarden''s registry serves no entry for the Firecracker driver, released as v1.0.0-dev.1 on 2026-12-28 22:45: until one is merged and served, firecracker.yml''s ''Install the Firecracker driver'' step fails on buildwarden#223 (no registry has a driver "firecracker")'
-priority: 150
-blocks: driver-auto-install
