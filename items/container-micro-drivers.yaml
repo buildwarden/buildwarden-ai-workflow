@@ -256,3 +256,7 @@ marks:
     by: host:macos-finch/macbook.attended-20261228T061317Z
     when: 2026-12-28T06:32:04Z
     note: every case of AGENTS.md; suite 35 ok; build-link 16 pass, 0 fail, 4-engine not run as finch has none; evidence/container-micro-drivers/macos-finch-d171420c1d6d.md
+leases:
+  - step: validate/container-any
+    by: host:container-any/windows-desktop.attended-20261228T064637Z
+    until: 2026-12-29T02:46:59Z
