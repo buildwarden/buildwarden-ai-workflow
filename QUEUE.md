@@ -14,10 +14,10 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | driver-auto-install | 4 | queued | design (cloud, waits for container-release) |
 | explicit-build-input-firecracker | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
-| firecracker-release | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
+| firecracker-release | 4 | working | validate/linux-kvm (host:linux-kvm) |
 | hyperv-release | 4 | needs-jeff | build (cloud, waits for q1) |
 | vm-image-by-prepared-name | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
-| vz-release | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
+| vz-release | 4 | needs-host | validate/macos-vz (host:macos-vz) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
 | proxy-bypasses-relay | 6 | queued | design (cloud, waits for program-land) |
@@ -120,10 +120,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 - container-micro-drivers: design-review: the final design review, for seam (the driver contract changes in place: the built-in preference list, clean's keep_ids (DRV-58), and which driver WARDEN_RELAY_IMAGE and the old names belong to (DRV-C9)), surface (which driver a container build picks, the settings and their errors, driver list and the guide pages), security (no boundary moves; the driver repository's profile lists its code as security paths, and the old copy's clean can remove another user's live build of a new driver on a shared runtime)
 - explicit-build-input-firecracker: design-review: the final design review, for security (the branch changes Makefile, go.mod, go.sum, internal/firecracker/command.go, internal/firecracker/command_test.go, internal/firecracker/driver_linux.go, internal/firecracker/guestfiles_linux_test.go, internal/firecracker/images.go, internal/firecracker/images_test.go, tools/build-link/builds.go, tools/build-link/main.go, tools/build-link/main_test.go), surface (the branch changes docs/driver.md, docs/installation.md)
-- firecracker-release: design-review: the final design review, for security (the branch changes .github/workflows/release.yml, Makefile, cmd/warden-driver-firecracker/describe_test.go, go.mod, go.sum, internal/firecracker/command.go, internal/firecracker/driver_linux.go, tools/firecracker-vm/build-initramfs.sh, tools/firecracker-vm/build-kernel.sh, tools/firecracker-vm/fetch-sources.sh, tools/firecracker-vm/kernel_config_test.go, tools/firecracker-vm/source-offer.txt, tools/firecracker-vm/sources, tools/firecracker-vm/sources_test.go), surface (the branch changes cmd/warden-driver-firecracker/describe_test.go, docs/driver.md, docs/installation.md, docs/releasing.md)
 - hyperv-release: q1 (blocks build): The Hyper-V driver's release needs a buildwarden kit that has driver-release (program trunk head 63ff63c1, merged today), and no tag has it: the newest, v0.7.0-dev.9, is from before it. You kept this repository's rule that the kit pin is a tag, twice (k3-hyperv-binary q2; driver-statement-hyperv q1: 'the check stays as it is'), so the pin cannot be the trunk's commit, as the qemu driver's is. The workflow, code and documents do not depend on the answer; the pin, the dry run and the Windows round wait. At 63ff63c1 the driver compiles and its tests pass, tried in a scratch copy. Will you push the tag v0.7.0-dev.10 on buildwarden at 63ff63c1b2d8ab56d96fb733a23ac4a9551981f3?
 - vm-image-by-prepared-name: design-review: the final design review, for seam (the driver contract gains capabilities.images, for_build and update on image-prepare, and image_pending on run's probe), surface (new flags --no-auto-prepare and --auto-update, keys [vm] auto_prepare and auto_update, image names in --image, WARDEN_IMAGE and image, a new image: line and new errors), security (a cloned repository's warden.toml can now make warden download an image on the host, only from the driver's own fixed https addresses; raised on doubt)
-- vz-release: design-review: the final design review, for security (the branch changes .github/workflows/release.yml, Makefile, cmd/warden-driver-vz/describe_test.go, go.mod, go.sum, tools/release/release.sh, tools/release/release_test.go), surface (the branch changes cmd/warden-driver-vz/describe_test.go, docs/guide.md, docs/releasing.md)
 
 ## As Jeff chooses, 4: saved for scoping
 
