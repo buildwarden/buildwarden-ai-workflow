@@ -48,6 +48,14 @@ findings:
     by: cloud/20261228T203600Z
     found_at:
       buildwarden/buildwarden-ai-workflow: c51095fd7b336d30eca90f8c02781af1fe984b9d
+  - id: f5
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-ai-workflow:docs/program/componentization.md:419
+    text: 'The trunk has this and the diff does not cause it: the K2 row, the text under The seams (line 378) and Order (line 453) say the driver contract''s specification and suite move to the specs repository in K2. They are still in buildwarden/buildwarden, and Jeff chose on 2026-12-28 to schedule the ledger format''s move only; the driver contract''s is the saved idea driver-contract-specs-move.'
+    by: cloud/20261228T203600Z
+    found_at:
+      buildwarden/buildwarden-ai-workflow: c51095fd7b336d30eca90f8c02781af1fe984b9d
 marks:
   - step: build
     result: pass
