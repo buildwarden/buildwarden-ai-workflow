@@ -39,17 +39,25 @@ triggers:
     why: 'the driver contract changes in place: the built-in preference list, clean''s keep_ids (DRV-58), and which driver WARDEN_RELAY_IMAGE and the old names belong to (DRV-C9)'
     by: cloud/20261227T210205Z
     raised_at: 2026-12-27T21:23:24Z
+    reviewed_at: 2026-12-28T04:28:56Z
   - kind: surface
     why: which driver a container build picks, the settings and their errors, driver list and the guide pages
     by: cloud/20261227T210205Z
     raised_at: 2026-12-27T21:23:24Z
+    reviewed_at: 2026-12-28T04:28:56Z
   - kind: security
     why: no boundary moves; the driver repository's profile lists its code as security paths, and the old copy's clean can remove another user's live build of a new driver on a shared runtime
     by: cloud/20261227T210205Z
     raised_at: 2026-12-27T21:23:24Z
+    reviewed_at: 2026-12-28T04:28:56Z
 marks:
   - step: design
     result: pass
     by: cloud/20261227T210205Z
     when: 2026-12-27T21:23:24Z
     note: designed; no open question
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-28T04:28:56Z
+    note: 'card, 2026-12-28: Approve'
