@@ -90,6 +90,15 @@ findings:
     found_at:
       buildwarden/buildwarden: 146b056b9e30b0d9f9ad20eacc16413a114b7820
       buildwarden/buildwarden-driver-container: 97ff6df70d700e3594b5a0258aa8f9767b1791f8
+  - id: f5
+    class: note
+    rule: structure.md
+    where: buildwarden/buildwarden:docs/book/src/contributing/structure.md:26
+    text: The layout lists cmd/warden's files, driverfit.go and driversel.go among them, and not the new oldcontainer.go.
+    by: cloud/20261228T042843Z
+    found_at:
+      buildwarden/buildwarden: 146b056b9e30b0d9f9ad20eacc16413a114b7820
+      buildwarden/buildwarden-driver-container: 97ff6df70d700e3594b5a0258aa8f9767b1791f8
 marks:
   - step: design
     result: pass
