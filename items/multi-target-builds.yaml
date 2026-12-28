@@ -1,0 +1,3 @@
+item: multi-target-builds
+title: Several targets in one warden.toml, each with its guest, driver and inputs, and one command that builds them all (Phase 6 of buildwarden's docs/design/vm-driver-release-plan.md, which old-drivers-removal deletes)
+priority: 151
