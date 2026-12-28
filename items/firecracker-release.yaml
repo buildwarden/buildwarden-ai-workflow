@@ -70,7 +70,10 @@ marks:
     by: jeff
     when: 2026-12-28T01:56:11Z
     note: 'card, 2026-12-28: Approve both'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-firecracker: b2ac75ce82daa653a52dcd8f26801c4ddd6bc332
     by: cloud/20261228T015608Z
-    until: 2026-12-28T03:56:30Z
+    when: 2026-12-28T02:00:47Z
+    note: 'f1 and f2 fixed at b2ac75c; the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
