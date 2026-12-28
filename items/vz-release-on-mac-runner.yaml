@@ -43,6 +43,10 @@ findings:
     by: cloud/20261228T193337Z
     found_at:
       buildwarden/buildwarden-driver-vz: 773cbfe29a18b5bc1ac49cc408598e228605bc4c
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden-driver-vz: 879ea2c053e6cdfadfee9749c6fc8fe049431dfa
+    closed_by: cloud/20261228T193337Z
   - id: f3
     class: note
     rule: 'Review: it guards the checks'
