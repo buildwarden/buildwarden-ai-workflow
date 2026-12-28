@@ -121,5 +121,5 @@ marks:
     note: 'delta cf2a29a..f6b927b: f1, f2 and f3 are really fixed, q2 is carried; no new finding, no fix open'
 leases:
   - step: validate/windows-hyperv
-    by: host:windows-hyperv/windows-desktop.20261228T061002Z
-    until: 2026-12-29T02:12:30Z
+    by: host:windows-hyperv/windows-desktop.attended-20261228T061216Z
+    until: 2026-12-29T02:12:32Z
