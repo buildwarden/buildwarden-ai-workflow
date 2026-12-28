@@ -84,7 +84,10 @@ marks:
     by: cloud/20261228T203600Z
     when: 2026-12-28T20:40:30Z
     note: full pass at c51095f; six notes, no fix finding
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-ai-workflow: c51095fd7b336d30eca90f8c02781af1fe984b9d
     by: cloud/20261228T203600Z
-    until: 2026-12-28T22:41:39Z
+    when: 2026-12-28T20:41:42Z
+    note: merged as buildwarden/buildwarden-ai-workflow 81ca0247be01eddbc66e05bda334f5ce7e9679c4
