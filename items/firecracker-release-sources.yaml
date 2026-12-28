@@ -8,7 +8,21 @@ work:
   - repository: buildwarden/buildwarden-driver-firecracker
     trunk: program/componentization
     branch: feat/firecracker-release-sources
-leases:
+    pr: 10
+triggers:
+  - kind: security
+    why: the branch changes .github/workflows/release.yml, tools/firecracker-vm/fetch-sources.sh, tools/firecracker-vm/source-offer.txt, tools/firecracker-vm/sources_test.go
+    by: wf
+    raised_at: 2026-12-28T22:10:38Z
+  - kind: surface
+    why: the branch changes docs/releasing.md
+    by: wf
+    raised_at: 2026-12-28T22:10:38Z
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-firecracker: 002b1ff232fe4e8d682c751667a64cc86aeecda8
     by: cloud/20261228T193337Z
-    until: 2026-12-29T00:07:57Z
+    when: 2026-12-28T22:10:38Z
+    note: 'PR 10 at 002b1ff: the release attaches warden-driver-firecracker-sources.tar; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
