@@ -33,3 +33,7 @@ marks:
     by: cloud/20261228T163704Z
     when: 2026-12-28T16:59:05Z
     note: 'PR 13 at 57d68c2, release dry run 52340839162 green; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261228T163704Z
+    until: 2026-12-28T18:59:47Z
