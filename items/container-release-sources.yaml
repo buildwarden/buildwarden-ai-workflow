@@ -22,6 +22,15 @@ triggers:
     by: wf
     raised_at: 2026-12-28T22:20:42Z
     reviewed_at: 2026-12-28T22:21:10Z
+findings:
+  - id: f1
+    class: note
+    rule: completeness
+    where: buildwarden/buildwarden-driver-container:docs/releasing.md:117
+    text: 'The glob release/warden-driver-container-* in the dry run''s chmod +x now also matches warden-driver-container-sources.tar, here and in release.yml''s assemble job (line 310), so the archive is marked executable along with the drivers. Harmless: an artifact keeps no mode and a release''s asset has none. The sibling qemu item narrowed its page''s glob for this reason; naming the drivers alone (as warden-driver-container-*-*) would keep the two alike.'
+    by: cloud/20261228T193337Z
+    found_at:
+      buildwarden/buildwarden-driver-container: 4938785078ba562a4fdda8410105adccd8f5f7b8
 marks:
   - step: build
     result: pass
