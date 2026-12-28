@@ -36,9 +36,9 @@ its build on GitHub's Apple silicon Mac, as the other drivers' releases do on th
   `make release TAG=v0.0.0`.
 - `tools/release/release_test.go` keeps its cases, but now runs the workflow's own steps, taken from the file,
   with stand-ins. The cases that went have nothing left to test: another Mac or commit's script, the shell's
-  settings, a missing or second draft (the run makes its own), a tag GitHub has not. `check-tag` and the static
-  and embedded-file checks are now the workflow's own steps, which stop the job. A new test holds that no
-  other job uses a Mac.
+  settings, a missing or second draft (the run makes its own), a tag GitHub has not. A refused
+  tag, a failed `make test-assets` and a failed static tier are tested as before: each stops the release. A
+  new test holds that no other job uses a Mac.
 - The build job can only read, runs this repository's code and has no secret. The publish job alone can write;
   it runs on Linux, on a tag only, and runs nothing of the repository.
 - A failed run is run again with "Re-run failed jobs": it replaces a draft and refuses a published release.
@@ -51,7 +51,10 @@ needs Jeff, for `sudo`, as always; all else can run unattended. What this change
 - Case 1: `make build` with the oldest macOS stated, its signature, and no new warning of clang's or the linker's.
 - Cases 2 to 13: real builds with a driver built so. The oldest macOS a file states can change how clang and
   the linker make it.
-- Case 14, rewritten: the dry run's file at the pushed head, from the artifact `release`. GitHub's Mac cannot
+- Case 14, rewritten, runs only when the pull request has the label `release`, as in the qemu and hyperv
+  drivers; it ran in every round before. Without the label, cases 1 and 13 still hold the signature, the
+  entitlement and the one file alone in a build. No case then looks at the oldest macOS stated, which each
+  release checks itself, or for the builder's paths in the file. It takes the dry run's file at the pushed head, from the artifact `release`. GitHub's Mac cannot
   start a VM, so this is the only proof that a driver built there, with the older SDK, boots a real build. It
   needs `gh` signed in, and no `sudo`.
 
