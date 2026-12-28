@@ -1,0 +1,3 @@
+item: driver-repos-old-container-named
+title: The vz driver's errors and guide still say to use --driver container, and the container drivers' guide and native cases still run the old copy, which warden refuses by name after driver-auto-install
+priority: 146
