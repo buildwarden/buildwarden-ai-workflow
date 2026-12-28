@@ -14,37 +14,50 @@ Brief, with the new layout and the commits: https://claude.ai/artifact/HbdetbXF6
 - 2026-12-28 12:17 PT, on the brief: "I do think we should remove the relay as well and replacing the
   logic for creating the trust-store with fetching it from the relay. Otherwise it looks correct".
 
-## Not decided by Jeff yet, for the design to state
+## Decided without Jeff
 
-Claude's readings of that answer, in the brief and told to him: no fallback when a relay does not serve
-the trust store; the ledger format and RELAY-05 stay out.
+The design's Decisions 2 to 11, and:
 
-## For the designer
+- Claude's two readings of his answer, told to him in the brief: no fallback when a relay does not serve
+  the trust store; the ledger format and RELAY-05 stay out.
+- Merge order specs, relay, buildwarden, with no tag between them.
+- `warden` keeps drivers' names in three small tables beside the preference list (Decision 5). This departs
+  from the brief's "only the default preference list and the messages about old container settings do".
+- `image list` and `image verify` go on past a driver that fails, and exit 1.
+- The Firecracker workflow goes as the brief says, though it now tests the separate driver; saved as
+  `vm-build-in-ci`.
+- The old Hyper-V service is removed with `sc.exe` by whoever upgraded before uninstalling it. No hint is
+  built into `warden`; the upgrade note has the lines.
+- The Mac's live test stays on relay 0.1.0-dev.2, the last with a Mac program.
+- Windows and macOS guests run the new agent only when their drivers move their kit pins.
+- The relay's rules go to `docs/rules.md` there, with their numbers.
 
-- A crude trial at buildwarden 2e0a1ea: with the old drivers and the Go relay deleted, `go build ./...`
-  passes, and with the old drivers deleted the five separate drivers pass `go vet ./...` unchanged
-  against it. No tests or builds were run. The drivers import only `relaycfg` of the relay's packages.
-- `relaycfg/`, `collector/`, `ledger/` and `conformance/driver/stubrelay` stay. `relay/`'s tests are
-  today part of the ledger's and collector's coverage. Find what the kit no longer needs with a deadcode
-  run over a go.work of this repository and the five drivers.
-- Relay v1.0.0-dev.1 serves `/ca.jks` (GUEST-59: alias, creation time and password as INIT-27's).
-- `make sign` signs only the old warden-driver-vz, for the virtualization entitlement; warden itself is
-  not signed by it. The separate vz driver signs in its own repository.
-- buildwarden-relay's parity run builds the Go relay from a pinned buildwarden commit, so it keeps
-  working; say whether it stays. Its AGENTS.md and docs/invariants.md point to the rules that move.
-- `--driver container` is refused naming finch, podman and docker; the refusals of old container
-  settings stay until 1.0. The four old plans in docs/design go, open points saved as ideas first.
-- Saved ideas to fold in or close here: executor-initialize-conformance, claim-strict-read,
-  go-relay-image-workflow-v1-tags, host-mode-specs-removal, hyperv-linked-copy-frozen,
-  relay-base-image-check-cadence, vz-unused-linux-vm. Check each against the code first.
-- Native: one build per released driver on its machine, and a Java build that downloads over HTTPS.
-- BOOT-05 says `initialize` derives the baseline from the CA; the fetched trust store probably needs a
-  declared change to it (program-doc-one-removal's f1). The program document still names M5 for it.
-- RELAY-05 and the ledger's specification move after this item, in ledger-specs-move.
-- 2026-12-28: driver-auto-install's design, with Jeff for approval when this was written, takes over part
-  of this item. If it merges as designed: it already refuses `--driver container` (this item keeps the
-  refusal); `make build` puts the old vz and container copies in dist/old/, where `make sign` signs vz's;
-  releases and install.sh no longer ship the old container driver or push its two images. Left here: the
-  code, the Makefile's dist/old/ lines, the default DRIVER, and tests that name the file by its path.
-  Check what merged before designing. The idea driver-repos-old-container-named covers the driver
-  repositories' own messages that name `--driver container`.
+## Saved ideas checked against the code
+
+| Idea | What this item does to it |
+|---|---|
+| go-relay-image-workflow-v1-tags | Closed: the workflow goes |
+| hyperv-linked-copy-frozen | Closed: the copy goes |
+| relay-base-image-check-cadence | Closed: only the old container driver built a relay from source; the separate one does not. Its own images are `container-base-image-asked-every-build` |
+| vz-unused-linux-vm | Stays: the code is still in the separate vz driver |
+| host-mode-specs-removal | Stays, and can start once this merges: nothing runs host mode then |
+| claim-strict-read | Stays, and can start once this merges: the lenient reader was the Go relay's. It narrows a requirement, which is not in the brief |
+| executor-initialize-conformance | Stays its own item: a suite and six fixes to the agent. Jeff put it in the program at M6's end, so it needs scoping before program-land |
+
+The three that close are for Jeff to drop when this merges. New ideas from the four deleted plans:
+hyperv-linux-guests, multi-target-builds, cross-architecture-linux-guests, firecracker-jailer-snapshots.
+
+## Merge order
+
+1. buildwarden/buildwarden-specs. 2. buildwarden/buildwarden-relay. 3. buildwarden/buildwarden.
+All three out of draft first. No tag between them, and none after them for this item.
+
+## Known
+
+- A trial at buildwarden 1216a6c3 (2026-12-28) deleted 296 files, 49,485 lines. `go build ./...` passed after
+  the calls were cut. With a `go.work`, all five separate drivers passed `go vet ./...` for each system they run
+  on, tests included, and `go test ./...` on Linux but for qemu's `TestGenerateWindowsSeedFAT`, which is
+  `qemu-windows-seed-mtools-no-partition`. The separate container driver's `make build` passed too.
+  `cmd/warden`'s own tests were not converted, and no build was run.
+- The program document still has K3b as one step per driver and says M5 where M6 retires the Go relay. It
+  lives in buildwarden-ai-workflow, which this item does not change.
