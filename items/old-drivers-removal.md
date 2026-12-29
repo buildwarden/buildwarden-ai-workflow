@@ -57,6 +57,10 @@ While building:
 - The book's step-by-step pages of the old copies are replaced by links to each separate driver's documents.
 - buildwarden-specs' README and the reasons in `not-machine-checked.txt` changed too: they named the Go relay as
   current, and this item as to come.
+- `TestLiveDefaultRegistry` moved to `internal/drivers`, so the live tests' command in `main.yml` and in
+  `testing.md`, "macOS" (which `macos-any` runs), names that package in place of `cmd/warden`, which has none left.
+- ORCH-01 and TEST-05 said the driver suite's automated part runs against each driver binary built here. None is, so
+  they now name what it does run against: the reference fake and, for ORCH-01, a released driver.
 
 ## Saved ideas checked against the code
 
