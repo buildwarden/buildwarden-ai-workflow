@@ -15,7 +15,7 @@ brief:
     - Exclusive trust on macOS and Windows guests.
     - A failed collector turning exclusive into append (N24), which is collector-failure-fails-open.
     - New releases of the separate drivers; each gets the new agent when it next moves its pin of warden.
-  approach: 'Next versions of executor-initialize and bootstrap-config say what the agent must do for N1, N3, N4, N28, N29, N30 and D12 to D14, with a conformance suite for executor-initialize; warden-io meets them; the separate vz driver stops passing --ip. One item, before the program lands.'
+  approach: Next versions of executor-initialize and bootstrap-config say what the agent must do for N1, N3, N4, N28, N29, N30 and D12 to D14, with a conformance suite for executor-initialize; warden-io meets them; the separate vz driver stops passing --ip. One item, before the program lands.
   alternatives:
     - 'The fixes before the program lands and the suite after it: Jeff chose both together.'
     - 'All of it after the program lands: Jeff placed it inside the program on 2026-12-09 and kept it there.'
@@ -33,3 +33,7 @@ hosts:
   - macos-any
   - macos-vz
   - windows-hyperv
+leases:
+  - step: design
+    by: cloud/20261229T224546Z
+    until: 2026-12-30T00:46:14Z
