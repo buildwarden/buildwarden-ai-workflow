@@ -82,6 +82,16 @@ findings:
       buildwarden/buildwarden: 165018c3a4f3ad0d6aaa031be810132d88926ed7
       buildwarden/buildwarden-relay: c0cf9759e403e551842764f20138fe099e90a549
       buildwarden/buildwarden-specs: 1839dcf10eaf774ae9a2bcad4debdc6ef2c01f5c
+  - id: f3
+    class: note
+    rule: Consolidation (dead code)
+    where: buildwarden/buildwarden:tools/tier1/surface/surface.go:46
+    text: 'tier 1 still scans `driver/` for the `drivercmd.Setting` literals of "the bundled drivers" (package comment, `driverRoot`, `loadAll`), and no Setting literal is left there outside tests, so after this change the scan can find nothing. It is of use only while the diff against the trunk still has the old copies. Suggested, here or later: remove the scan with TestCheckDrivers, or correct the comments. Likewise `driver.SetModuleRootForTests`: the design keeps it as used by the drivers'' tests, and none of the five trunks calls it; only its own test does.'
+    by: cloud/20261228T193337Z
+    found_at:
+      buildwarden/buildwarden: 165018c3a4f3ad0d6aaa031be810132d88926ed7
+      buildwarden/buildwarden-relay: c0cf9759e403e551842764f20138fe099e90a549
+      buildwarden/buildwarden-specs: 1839dcf10eaf774ae9a2bcad4debdc6ef2c01f5c
 marks:
   - step: design
     result: pass
