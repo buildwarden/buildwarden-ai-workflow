@@ -9,9 +9,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| executor-initialize-conformance | 4 | queued | design (cloud, waits for ledger-specs-move) |
+| executor-initialize-conformance | 4 | working | design (cloud, leased to cloud/20261229T224546Z) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
-| ledger-specs-move | 4 | pr-ready | merge (machine:windows-desktop) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
 | proxy-bypasses-relay | 6 | queued | design (cloud, waits for program-land) |
@@ -128,7 +127,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | ledger-format-suite | 158 | idea |  |
 | specs-relay-unaffected-paths | 159 | idea |  |
 
-113 items have merged (`items/done/`).
+114 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -269,6 +268,3 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/macos-any: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - validate/macos-vz: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/windows-hyperv: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
-- ledger-specs-move: validate/macos-any: buildwarden/buildwarden-specs lists no native.unaffected.macos-any, so every change of its branch re-runs the host
-- ledger-specs-move: validate/macos-any: buildwarden/buildwarden-relay lists no native.unaffected.macos-any, so every change of its branch re-runs the host
-- validate/macos-any: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
