@@ -67,6 +67,17 @@ questions:
     answer: 'Ten directories, each versioned (card, 2026-12-29 10:23 PT): the format and each schema get their own version, so the first release takes ten tags, and nothing names a version of the whole format.'
     answered_at: 2026-12-29T18:23:33Z
     applied: design
+findings:
+  - id: f1
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden-specs:README.md:476
+    text: 'The recovery the README gives for the ten-tag command does not work when a push is what failed. Trigger: ''git tag'' makes the local tag, then ''git push'' of it fails (network, a refused push); the loop stops. Run again as told, ''without the directories already pushed'', it starts at the directory whose push failed, ''git tag -a'' says the tag already exists, and the loop stops again with nothing pushed. Tried on a scratch remote that refused the seventh push: 6 tags pushed, and still 6 after the rerun with the remote accepting. Suggested fix: one sentence, that a tag whose push failed is first removed locally (git tag -d <directory>/<version>), or pushed by itself, before the command is run again; the same sentence in the design''s ''The tags''.'
+    by: cloud/20261229T214256Z
+    found_at:
+      buildwarden/buildwarden: dbe5c90d5ed285fa37e977b6b36b69379c5b3a81
+      buildwarden/buildwarden-relay: 60065f62d84655e58f80a9fc88f4add2b508108c
+      buildwarden/buildwarden-specs: 25ff1761548ec1b548cf4b9500a9c46ae5f15bf8
 marks:
   - step: design
     result: pass
