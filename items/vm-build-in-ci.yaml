@@ -8,7 +8,17 @@ work:
   - repository: buildwarden/buildwarden-driver-firecracker
     trunk: program/componentization
     branch: feat/vm-build-in-ci
-leases:
+    pr: 11
+triggers:
+  - kind: security
+    why: the branch changes .github/workflows/ci.yml
+    by: wf
+    raised_at: 2026-12-29T02:11:21Z
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-firecracker: 59cc37f2dadc628592820d8eac30bc0ab38b081d
     by: cloud/20261228T193337Z
-    until: 2026-12-29T02:13:42Z
+    when: 2026-12-29T02:11:21Z
+    note: 'PR 11 at 59cc37f: vm-build green in 69 s, part of ci-ok; gates run with mtools off PATH; the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
