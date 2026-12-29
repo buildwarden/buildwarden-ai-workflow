@@ -9,7 +9,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| executor-initialize-conformance | 4 | working | design (cloud, leased to cloud/20261229T224546Z) |
+| executor-initialize-conformance | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
@@ -128,6 +128,10 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | specs-relay-unaffected-paths | 159 | idea |  |
 
 114 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- executor-initialize-conformance: design-review: the final design review, for seam (the texts of executor-initialize and bootstrap-config change, the conformance harness gains an executor role, and how warden pins those two specifications), security (how exclusive trust is installed on Linux, and failed trust and network steps stop the build; bootstrap/ and a CI workflow change), surface (new error lines, builds that now stop, and flags that are now refused)
 
 ## As Jeff chooses, 4: saved for scoping
 
