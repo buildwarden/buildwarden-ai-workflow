@@ -1,3 +1,22 @@
 item: executor-initialize-conformance
 title: At M6's last step, the executor's initialize and bootstrap.Parse meet executor-initialize and bootstrap-config, vz stops passing --ip, and the executor gets its conformance suite
-priority: 16
+kind: scoped
+priority: 4
+after:
+  - ledger-specs-move
+brief:
+  problem: 'warden-io initialize, the program that prepares a container or VM before the build script, does not do all that its specifications (executor-initialize, bootstrap-config) and BuildWarden''s own rules say: it reads its config loosely, goes on after trust and network steps that failed, applies exclusive trust as append on macOS and Windows, and no conformance suite checks it'
+work:
+  - repository: buildwarden/buildwarden-specs
+    trunk: program/componentization
+    branch: feat/executor-initialize-conformance
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/executor-initialize-conformance
+  - repository: buildwarden/buildwarden-driver-vz
+    trunk: program/componentization
+    branch: feat/executor-initialize-conformance
+hosts:
+  - macos-any
+  - macos-vz
+  - windows-hyperv
