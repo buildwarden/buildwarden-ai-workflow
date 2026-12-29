@@ -1,0 +1,3 @@
+item: firecracker-error-quotes-digest-list
+title: When the relay's VM is killed, the Firecracker driver's error quotes the relay's console with its one line of over a hundred certificate digests, some 9 KB, in the message and again in the bug-report link (seen in vm-build-in-ci's CI, 2026-12-29)
+priority: 154
