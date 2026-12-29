@@ -1,3 +1,10 @@
 item: vm-build-in-ci
 title: 'No CI boots a virtual machine for a build once buildwarden''s Firecracker workflow goes with old-drivers-removal: run warden with the separate Firecracker driver on GitHub''s KVM runners, in warden''s repository or the driver''s'
-priority: 154
+kind: fix
+priority: 4
+brief:
+  problem: 'No CI boots a VM for a build once old-drivers-removal deletes buildwarden''s firecracker.yml. The Firecracker driver''s own CI gets that job instead: on GitHub''s Linux runner with KVM it builds this repository''s driver, installs a pinned, released warden and Firecracker, runs setup and doctor, and does what that workflow did: a direct-boot build, an Ubuntu build with a context file and an HTTPS fetch, builds interrupted, terminated and killed, and nothing left behind.'
+work:
+  - repository: buildwarden/buildwarden-driver-firecracker
+    trunk: program/componentization
+    branch: feat/vm-build-in-ci
