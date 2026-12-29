@@ -19,7 +19,7 @@ The job moves to the driver's own repository, where a change to the driver runs 
 - warden v0.7.0-dev.10 and Firecracker v1.17.0 are pinned by version and by digest in the workflow. The old job
   checked Firecracker against a checksum downloaded beside it.
 - It is in `ci-ok`, the one check the rulesets require, so a driver that cannot build in a VM cannot merge. It ran
-  steadily in buildwarden (94 of its last 100 runs passed) and adds about two minutes. The cost: an outage of
+  steadily in buildwarden (94 of its last 100 runs passed) and adds a bit over a minute after `build`. The cost: an outage of
   GitHub's releases, Ubuntu's image server or example.com holds a merge until the job is run again.
 - It has no path filter: like every job of `ci.yml`, it runs on every pull request and every push to a trunk.
 - The old job's check that nothing is left could not fail inside its loop (`! pgrep` does not stop a shell under
