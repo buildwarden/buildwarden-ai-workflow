@@ -50,7 +50,7 @@ In the build, where the design left it open or the result differs from its text:
   excuse `build-ledger/v1.md`, which leaves with no schema, and the driver contract's one changed link.
 - Two directories moved one at a time to two commits are written by `make pin-specs` and refused by
   `check-pins.sh`; `ledger@<commit>` is the way to move all ten.
-- The seven forms of `pin-specs.sh` are tested against a module proxy on disk, so `make test` needs no network.
+- The new forms of `pin-specs.sh` are tested against a module proxy on disk, so `make test` needs no network.
 
 Checks that moved from buildwarden to buildwarden-specs: the working-draft check with its test, and tier 1's two
 cases of a prose-only directory. No check is dropped.
