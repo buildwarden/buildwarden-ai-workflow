@@ -236,7 +236,12 @@ marks:
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
     when: 2026-12-29T02:59:55Z
     note: 'evidence/old-drivers-removal/linux-kvm-988f301a77c6-c0cf9759e403-1839dcf10eaf.md: (1) Firecracker and (2) QEMU downloaded from the registry by warden alone with an empty driver dir, direct boot and ubuntu:24.04 (prepared file; released drivers refuse by-name) fetching a context file and https://example.com, all build; (3) INT 130, TERM 1, killed VMs 1, nothing left; (4) Maven in ubuntu:24.04 with the trunk-built driver via go.work: BUILD SUCCESS, HTTPS downloads in the ledger, certs.jks equals /ca.jks. Slots restored to 16.'
-leases:
   - step: validate/windows-hyperv
+    result: pass
+    at:
+      buildwarden/buildwarden: 988f301a77c6bf8e68d8e471872b7afc4c528703
+      buildwarden/buildwarden-relay: c0cf9759e403e551842764f20138fe099e90a549
+      buildwarden/buildwarden-specs: 1839dcf10eaf774ae9a2bcad4debdc6ef2c01f5c
     by: host:windows-hyperv/windows-desktop.attended-20261229T023732Z
-    until: 2026-12-29T22:37:47Z
+    when: 2026-12-29T14:27:24Z
+    note: cases 1 to 4 pass at 988f301a77c6; Jeff removed the old service WardenHyperV. evidence/old-drivers-removal/windows-hyperv-988f301a77c6.md
