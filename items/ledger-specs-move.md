@@ -38,6 +38,23 @@ The design's Decisions 2 to 9, 11 and 12. Those he may want to know of:
 - The ten tags of a round are pushed by one command, one push for each tag, because GitHub starts no release run
   for a push of more than three.
 
+In the build, where the design left it open or the result differs from its text:
+
+- An `$id` of a later schema that does not mirror its path in buildwarden-specs fails `make check-ledger`, not
+  only the rule's text. The check also compiles each schema, and holds a link's `#anchor` as well as its file.
+- "Measured from the branch it goes to" is `INTO` of `make check-ledger`: the pull request's base in CI,
+  `WF_TRUNK` locally, else the trunk.
+- `ledgercheck/` has its own copy of the version and tag rules, since the harness's are in an internal package
+  and nothing under `conformance/` changes.
+- Tier 1's `prose_only` key is removed with the one directory it named. Two trailers in buildwarden's commit
+  excuse `build-ledger/v1.md`, which leaves with no schema, and the driver contract's one changed link.
+- Two directories moved one at a time to two commits are written by `make pin-specs` and refused by
+  `check-pins.sh`; `ledger@<commit>` is the way to move all ten.
+- The seven forms of `pin-specs.sh` are tested against a module proxy on disk, so `make test` needs no network.
+
+Checks that moved from buildwarden to buildwarden-specs: the working-draft check with its test, and tier 1's two
+cases of a prose-only directory. No check is dropped.
+
 ## Merge order
 
 1. buildwarden/buildwarden-specs, with a merge commit. 2. buildwarden/buildwarden-relay. 3. buildwarden/buildwarden.
