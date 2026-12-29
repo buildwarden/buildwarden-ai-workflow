@@ -1,0 +1,3 @@
+item: specs-keep-alive-case-reset-flake
+title: 'buildwarden-specs'' own test of the relay-guest-api suite failed once in CI at 1839dcf, a commit with no Go change: the keep-alive case (GUEST-47) got 502 because the harness''s origin reset a reused upstream connection (run 1 of the pull request 35 check)'
+priority: 156
