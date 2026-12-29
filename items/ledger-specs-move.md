@@ -17,6 +17,7 @@ moved files and are not touched. Plan, "What follows": https://claude.ai/artifac
   removed?"): "Only the ledger format". The driver contract stays where it is.
 - 2026-12-29 10:23 PT (card, "Move the ledger format to buildwarden-specs as one directory or ten?"): "Ten
   directories, each versioned", over the recommended single directory. The first release takes ten tags.
+- 2026-12-29 13:42 PT (card, the finished design): "Approve".
 
 ## Decided without Jeff
 
