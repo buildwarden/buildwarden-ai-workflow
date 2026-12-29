@@ -137,7 +137,12 @@ marks:
     by: cloud/20261229T214256Z
     when: 2026-12-29T22:26:11Z
     note: 'full pass: format, schemas, ids and RELAY-05 unchanged in meaning, pin checks and release workflow hold when tried; f1 open: the README''s recovery for the ten-tag command fails when a push fails'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: dbe5c90d5ed285fa37e977b6b36b69379c5b3a81
+      buildwarden/buildwarden-relay: 7a1b288fd37e7416064a743ecdbfa38aa14aed60
+      buildwarden/buildwarden-specs: aa851e9a3e5d07a27e8c0a796a48d226067a3206
     by: cloud/20261229T214256Z
-    until: 2026-12-30T00:26:19Z
+    when: 2026-12-29T22:37:36Z
+    note: 'f1, f2 fixed: specs at aa851e9 (README only), relay at 7a1b288 (a comment and a flag''s help), buildwarden unchanged at dbe5c90; CI green; gates run with mtools off PATH; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
