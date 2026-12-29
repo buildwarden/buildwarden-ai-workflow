@@ -209,13 +209,19 @@ marks:
     by: host:macos-any/macbook.attended-20261229T023737Z
     when: 2026-12-29T02:47:09Z
     note: 'The five commands of testing.md, macOS, exit 0. Evidence: evidence/old-drivers-removal/macos-any-988f301a77c6.md'
+  - step: validate/macos-vz
+    result: pass
+    at:
+      buildwarden/buildwarden: 988f301a77c6bf8e68d8e471872b7afc4c528703
+      buildwarden/buildwarden-relay: c0cf9759e403e551842764f20138fe099e90a549
+      buildwarden/buildwarden-specs: 1839dcf10eaf774ae9a2bcad4debdc6ef2c01f5c
+    by: host:macos-vz/macbook.attended-20261229T023737Z
+    when: 2026-12-29T02:47:17Z
+    note: 'warden alone downloads vz 1.0.0-dev.1 and builds in the prepared image; image list and verify show both images ok. Evidence: evidence/old-drivers-removal/macos-vz-988f301a77c6.md'
 leases:
   - step: validate/windows-hyperv
     by: host:windows-hyperv/windows-desktop.attended-20261229T023732Z
     until: 2026-12-29T22:37:47Z
-  - step: validate/macos-vz
-    by: host:macos-vz/macbook.attended-20261229T023737Z
-    until: 2026-12-29T22:37:50Z
   - step: validate/macos-finch
     by: host:macos-finch/macbook.attended-20261229T023737Z
     until: 2026-12-29T22:37:57Z
