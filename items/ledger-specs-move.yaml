@@ -86,3 +86,7 @@ marks:
     by: cloud/20261229T214256Z
     when: 2026-12-29T22:17:11Z
     note: 'specs PR 36 at 25ff176, relay PR 36 at 60065f6, buildwarden PR 225 at dbe5c90, CI green on all; schemas byte for byte; gates run with mtools off PATH; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261229T214256Z
+    until: 2026-12-30T00:18:36Z
