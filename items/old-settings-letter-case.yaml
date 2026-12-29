@@ -1,0 +1,3 @@
+item: old-settings-letter-case
+title: 'warden refuses an old container setting only when its key is written in lower case: [Runtime] CLI in warden.toml is ignored without a word, though the docs say it is refused'
+priority: 155
