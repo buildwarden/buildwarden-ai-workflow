@@ -42,21 +42,29 @@ triggers:
     why: the brief leaves driver names only in the preference list and the old-container messages; the design keeps three small tables beside that list
     by: cloud/20261228T193337Z
     raised_at: 2026-12-28T23:47:53Z
+    reviewed_at: 2026-12-29T00:13:24Z
   - kind: seam
     why: 'INIT-27 and INIT-39 change: the agent fetches the trust store; the Go relay''s four conformance targets go'
     by: cloud/20261228T193337Z
     raised_at: 2026-12-28T23:47:53Z
+    reviewed_at: 2026-12-29T00:13:24Z
   - kind: security
     why: where the guest's Java trust store comes from changes; the relay's rules move; workflows and a LocalSystem service are deleted
     by: cloud/20261228T193337Z
     raised_at: 2026-12-28T23:47:53Z
+    reviewed_at: 2026-12-29T00:13:24Z
   - kind: surface
     why: warden hyperv is gone, several errors change, image list and verify ask every driver, a release holds only warden
     by: cloud/20261228T193337Z
     raised_at: 2026-12-28T23:47:53Z
+    reviewed_at: 2026-12-29T00:13:24Z
 marks:
   - step: design
     result: pass
     by: cloud/20261228T193337Z
     when: 2026-12-28T23:47:53Z
     note: deletes the five old copies and the Go relay, fetches the trust store from the relay, reorganizes warden; nothing in the separate drivers changes
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-29T00:13:24Z
