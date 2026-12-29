@@ -15,6 +15,8 @@ moved files and are not touched. Plan, "What follows": https://claude.ai/artifac
   ensure we have a fast-follow item for that work if we're not including it here".
 - 2026-12-28 12:35 PT (card, "Schedule both specification moves right after the old drivers are
   removed?"): "Only the ledger format". The driver contract stays where it is.
+- 2026-12-29 10:23 PT (card, "Move the ledger format to buildwarden-specs as one directory or ten?"): "Ten
+  directories, each versioned", over the recommended single directory. The first release takes ten tags.
 
 ## Decided without Jeff
 
