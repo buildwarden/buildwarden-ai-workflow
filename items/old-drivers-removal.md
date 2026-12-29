@@ -35,6 +35,29 @@ The design's Decisions 2 to 11, and:
 - Windows and macOS guests run the new agent only when their drivers move their kit pins.
 - The relay's rules go to `docs/rules.md` there, with their numbers.
 
+While building:
+
+- **More commits than the design's table.** Before the move: package variables became values, and tests were
+  parted by package. After it: tier 1 reads `internal/`. Three simplification commits. All are what the move needed.
+- **Small packages the brief does not list**: `internal/console` (terminal output), `internal/wholefile` (it was
+  `driver/internal/wholefile`, which `internal/` cannot import), and for tests `internal/wardentest` and
+  `internal/ledgertest`. `driver/registry` is `internal/drivers/registry`.
+- **The one file that names drivers is `internal/config/drivers.go`**: the configuration needs the link ranges,
+  and `internal/config` may not import `internal/drivers`.
+- Relay 1.0.0-dev.1 has no host mode, so the Linux live tests run it in container mode on loopback.
+- The claim no longer sends `upstream_system_ca`, which only the Go relay read. An older relay that a user names
+  goes on trusting the CA certificates of its own image too.
+- `make build` also builds the macOS agent, on every host. `warden`'s self-build no longer posts a relay binary.
+- `make integration-test`'s npm case names the driver in `warden.toml`, and its case F9 now expects success.
+- Commit 4 deletes the tests of the code that commit 5 deletes, so that its import proof holds.
+- `Describe.Commands` and `Capabilities.Containerfile` stay in the kit though nothing here needs them.
+- tier 1 has no entry for the relay guest API: the code that defines it is the relay's. The pin stays.
+- The profile's `unaffected` lists went by the old copies' imports. They now go by the separate drivers', so a
+  change to `driver/relaysource/`, or for vz to `driver/linuxguest/` and `driver/relayvm/`, sends the host again.
+- The book's step-by-step pages of the old copies are replaced by links to each separate driver's documents.
+- buildwarden-specs' README and the reasons in `not-machine-checked.txt` changed too: they named the Go relay as
+  current, and this item as to come.
+
 ## Saved ideas checked against the code
 
 | Idea | What this item does to it |
