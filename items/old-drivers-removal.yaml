@@ -172,7 +172,12 @@ marks:
     by: cloud/20261228T193337Z
     when: 2026-12-29T02:24:07Z
     note: 'full pass: f1, the ORCH standards still give their scope as cmd/warden/ although the orchestrator now lives in internal/; no defect found in the code; notes f2 to f7'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 988f301a77c6bf8e68d8e471872b7afc4c528703
+      buildwarden/buildwarden-relay: c0cf9759e403e551842764f20138fe099e90a549
+      buildwarden/buildwarden-specs: 1839dcf10eaf774ae9a2bcad4debdc6ef2c01f5c
     by: cloud/20261228T193337Z
-    until: 2026-12-29T04:24:16Z
+    when: 2026-12-29T02:35:04Z
+    note: 'PR 224 at 988f301a: f1 and f2 fixed, live-test command names ./internal/drivers; specs and relay unchanged; CI green; gates run with mtools off PATH; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
