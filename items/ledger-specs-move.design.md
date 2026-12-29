@@ -127,12 +127,15 @@ buildwarden-specs, which that repository's README gives under "Releases":
 ```sh
 for d in build-ledger metadata-artifact metadata-environment metadata-environment-container metadata-http-body \
   metadata-http-headers metadata-http-open metadata-redacted environment-oci-image environment-vm-disk-chain; do
-  git tag -a -m "$d/<version>" "$d/<version>" <commit> && git push origin "refs/tags/$d/<version>" || break
+  git ls-remote --exit-code origin "refs/tags/$d/<version>" && continue
+  git tag -f -a -m "$d/<version>" "$d/<version>" <commit> && git push origin "refs/tags/$d/<version>" || break
 done
 ```
 
 It pushes them one at a time, as that repository's rules ask: GitHub starts no release run for a push of more than
-three tags. It stops at the first that fails; run it again without the directories already pushed.
+three tags. It stops at the first that fails; run it again as it is, with the same version and commit, until it ends
+without an error. It passes over a tag the remote already has and never moves one there: `-f` replaces a local tag
+only, such as one whose push failed.
 
 ## What a user sees
 
