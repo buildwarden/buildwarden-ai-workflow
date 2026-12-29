@@ -155,7 +155,12 @@ marks:
     by: cloud/20261229T214256Z
     when: 2026-12-29T22:39:36Z
     note: 'delta pass: f1 and f2 really fixed; the ten-tag command recovers from a refused push on a scratch remote and never moves a remote tag; both consumers'' pins to 25ff1761548e stay right; no new findings'
-leases:
   - step: validate/macos-any
+    result: pass
+    at:
+      buildwarden/buildwarden: dbe5c90d5ed285fa37e977b6b36b69379c5b3a81
+      buildwarden/buildwarden-relay: 7a1b288fd37e7416064a743ecdbfa38aa14aed60
+      buildwarden/buildwarden-specs: aa851e9a3e5d07a27e8c0a796a48d226067a3206
     by: host:macos-any/macbook.attended-20261229T223912Z
-    until: 2026-12-30T18:39:18Z
+    when: 2026-12-29T22:40:59Z
+    note: 'At specs aa851e9a (README.md alone since the last round) the whole suite again: the five commands of testing.md, macOS, and make check-ledger exit 0. Evidence: evidence/ledger-specs-move/macos-any-specs-aa851e9a3e5d.md'
