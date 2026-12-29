@@ -51,7 +51,10 @@ marks:
     result: pass
     by: jeff
     when: 2026-12-29T03:43:15Z
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-firecracker: 59cc37f2dadc628592820d8eac30bc0ab38b081d
     by: machine:windows-desktop/windows-desktop.20261229T034502Z
-    until: 2026-12-29T05:45:25Z
+    when: 2026-12-29T03:45:33Z
+    note: merged as buildwarden/buildwarden-driver-firecracker e94b2e53e831555e6cfe51568ef501cfdd5a96d8
