@@ -160,3 +160,7 @@ marks:
     by: cloud/20261228T193337Z
     when: 2026-12-29T02:24:07Z
     note: 'full pass: f1, the ORCH standards still give their scope as cmd/warden/ although the orchestrator now lives in internal/; no defect found in the code; notes f2 to f7'
+leases:
+  - step: build
+    by: cloud/20261228T193337Z
+    until: 2026-12-29T04:24:16Z
