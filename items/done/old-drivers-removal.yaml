@@ -245,7 +245,12 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261229T023732Z
     when: 2026-12-29T14:27:24Z
     note: cases 1 to 4 pass at 988f301a77c6; Jeff removed the old service WardenHyperV. evidence/old-drivers-removal/windows-hyperv-988f301a77c6.md
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: 988f301a77c6bf8e68d8e471872b7afc4c528703
+      buildwarden/buildwarden-relay: c0cf9759e403e551842764f20138fe099e90a549
+      buildwarden/buildwarden-specs: 1839dcf10eaf774ae9a2bcad4debdc6ef2c01f5c
     by: machine:windows-desktop/windows-desktop.20261229T143002Z
-    until: 2026-12-29T16:30:21Z
+    when: 2026-12-29T14:30:43Z
+    note: merged as buildwarden/buildwarden 00d6deb7e4dc28d7520790b7bd912cdca7ced54e, buildwarden/buildwarden-relay 7e00933c5cacfc56e432f8109ba657944b11fb44, buildwarden/buildwarden-specs 83b3fb242a7d04eb8dcb0b22d66cb39e98bce474
