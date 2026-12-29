@@ -102,6 +102,16 @@ findings:
       buildwarden/buildwarden: 165018c3a4f3ad0d6aaa031be810132d88926ed7
       buildwarden/buildwarden-relay: c0cf9759e403e551842764f20138fe099e90a549
       buildwarden/buildwarden-specs: 1839dcf10eaf774ae9a2bcad4debdc6ef2c01f5c
+  - id: f5
+    class: note
+    rule: The checks (LOOP.md, Build)
+    where: buildwarden/buildwarden:cmd/warden/vz_binary_test.go:21
+    text: 'Tests removed that no commit message names, each judged as rightly gone: TestCommandsRunOnMainsGoroutine (buildwarden-driver-vz has the same test), TestImageUpdateIsVZs, TestWardenLinksNoVZ, TestBadVMValueNamesTheFileRead and TestVMDriversClaimWithRequestLink (their files are named, the tests are not), and TestDoctorIgnoresAnUnusedRuntime, whose case is in TestUnusedRuntimeIsNotValidated.'
+    by: cloud/20261228T193337Z
+    found_at:
+      buildwarden/buildwarden: 165018c3a4f3ad0d6aaa031be810132d88926ed7
+      buildwarden/buildwarden-relay: c0cf9759e403e551842764f20138fe099e90a549
+      buildwarden/buildwarden-specs: 1839dcf10eaf774ae9a2bcad4debdc6ef2c01f5c
 marks:
   - step: design
     result: pass
