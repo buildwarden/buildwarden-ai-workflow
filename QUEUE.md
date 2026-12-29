@@ -9,8 +9,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
+| executor-initialize-conformance | 4 | queued | design (cloud, waits for ledger-specs-move) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
-| ledger-specs-move | 4 | needs-jeff | design (cloud, waits for q1) |
+| ledger-specs-move | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
 | proxy-bypasses-relay | 6 | queued | design (cloud, waits for program-land) |
@@ -22,7 +23,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | qemu-build-vm-exit-watch | 11 | idea |  |
 | qemu-windows-guests | 12 | idea |  |
 | relay-no-collector-redirects | 15 | idea |  |
-| executor-initialize-conformance | 16 | idea |  |
 | disk-collector-refusal-ends-session | 18 | idea |  |
 | claim-strict-read | 19 | idea |  |
 | relay-gate-hardening | 21 | idea |  |
@@ -131,7 +131,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
-- ledger-specs-move: q1 (blocks design): How should the ledger's ten directories be laid out in buildwarden-specs? Your brief moves build-ledger/, the seven metadata-<name>/ and the two environment-<type>/ to the names reserved there, which are ten top-level directories, and it has warden and the relay each pin a version of the ledger format. The two pull apart: in that repository each top-level directory is versioned, tagged and pinned on its own, and a pin of one brings only the files inside it. The paths, the number of tags and pins, and every link depend on this; the format and the schemas' names inside ledgers change with neither.
+- ledger-specs-move: design-review: the final design review, for seam (the ledger format's specification (seam 4) and RELAY-05 move to buildwarden-specs as ten versioned directories, and the pins, the seams page and GLOBAL-08's paragraph on pins change), security (no boundary changes, but the branches touch paths listed under security, and check-pins.sh will accept a commit on a pull request to a program trunk), surface (the book's ten ledger pages forward to buildwarden-specs, a later relay release's manifest lists ten more specifications, and make pin-specs gains new forms), departure (the brief has warden and the relay pin a version; at the merges each pins a commit, and tags come later)
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -147,7 +147,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - qemu-build-vm-exit-watch: an idea to scope: The qemu driver does not watch the build VM, so a guest that powers off without completing waits for --timeout instead of failing at once
 - qemu-windows-guests: an idea to scope: The qemu driver supports Windows guests
 - relay-no-collector-redirects: an idea to scope: The relay follows no redirect from the collector on inputs, signals or outputs
-- executor-initialize-conformance: an idea to scope: At M6's last step, the executor's initialize and bootstrap.Parse meet executor-initialize and bootstrap-config, vz stops passing --ip, and the executor gets its conformance suite
 - disk-collector-refusal-ends-session: an idea to scope: The disk collector refuses a capture before reading its body, so its trailer ends the relay's tunnel and the whole session
 - claim-strict-read: an idea to scope: relay-claim's CLAIM-18 and CLAIM-28 let a relay read a claim body leniently: narrow them to a MUST refuse, with suite cases, once the Go relay is retired
 - relay-gate-hardening: an idea to scope: Relay gate hardening: the open notes of M1's reviews (f8, f18, f22, f30 if not done, f31, and what later reviews file as notes)
@@ -260,7 +259,18 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/macos-vz: the profile of buildwarden/buildwarden at main lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at main lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
 - validate/qemu-any: the profile of buildwarden/buildwarden at main lists no native.checks.qemu-any, so a round after any change of the branch re-runs the whole suite
+- executor-initialize-conformance: validate/macos-any: buildwarden/buildwarden-specs lists no native.unaffected.macos-any, so every change of its branch re-runs the host
+- executor-initialize-conformance: validate/macos-vz: buildwarden/buildwarden-specs lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
+- executor-initialize-conformance: validate/windows-hyperv: buildwarden/buildwarden-specs lists no native.unaffected.windows-hyperv, so every change of its branch re-runs the host
+- executor-initialize-conformance: validate/macos-any: buildwarden/buildwarden-driver-vz lists no native.unaffected.macos-any, so every change of its branch re-runs the host
+- executor-initialize-conformance: validate/windows-hyperv: buildwarden/buildwarden-driver-vz lists no native.unaffected.windows-hyperv, so every change of its branch re-runs the host
+- validate/macos-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
+- validate/macos-vz: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
+- validate/windows-hyperv: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
+- the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
+- validate/macos-any: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
+- validate/macos-vz: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
+- validate/windows-hyperv: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
 - ledger-specs-move: validate/macos-any: buildwarden/buildwarden-specs lists no native.unaffected.macos-any, so every change of its branch re-runs the host
 - ledger-specs-move: validate/macos-any: buildwarden/buildwarden-relay lists no native.unaffected.macos-any, so every change of its branch re-runs the host
-- validate/macos-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - validate/macos-any: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
