@@ -144,6 +144,16 @@ findings:
       buildwarden/buildwarden: 165018c3a4f3ad0d6aaa031be810132d88926ed7
       buildwarden/buildwarden-relay: c0cf9759e403e551842764f20138fe099e90a549
       buildwarden/buildwarden-specs: 1839dcf10eaf774ae9a2bcad4debdc6ef2c01f5c
+  - id: f8
+    class: note
+    rule: 'design (The rules here: the driver contract drops its mentions of the old copies)'
+    where: buildwarden/buildwarden:specs/driver-contract/v1.md:81
+    text: 'Three places still speak of drivers that come with warden: line 81 ("Until each exists, the reference for it is the bundled drivers'' source"), line 1145 ("Seven keys of the bundled drivers had other names") and, after DRV-10, "a driver the orchestrator ships". None is a requirement, and no wrong result follows: every seam in the table above line 81 now has its document, so its condition no longer holds, and the table of old names gives each driver by name. DRV-10''s "bundled copy" is right as it is: it is a term for a file in the directory of warden itself, which lookup still reads. Suggested, with the next change to this document: delete the sentence at line 81, and write "Seven keys of BuildWarden''s drivers" and "a driver installed beside the orchestrator". This diff did not write these words (the trunk has them); it removed what they pointed to.'
+    by: cloud/20261228T193337Z
+    found_at:
+      buildwarden/buildwarden: 988f301a77c6bf8e68d8e471872b7afc4c528703
+      buildwarden/buildwarden-relay: c0cf9759e403e551842764f20138fe099e90a549
+      buildwarden/buildwarden-specs: 1839dcf10eaf774ae9a2bcad4debdc6ef2c01f5c
 marks:
   - step: design
     result: pass
