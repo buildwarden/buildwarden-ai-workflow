@@ -125,3 +125,7 @@ marks:
     by: cloud/20261229T214256Z
     when: 2026-12-29T22:26:11Z
     note: 'full pass: format, schemas, ids and RELAY-05 unchanged in meaning, pin checks and release workflow hold when tried; f1 open: the README''s recovery for the ten-tag command fails when a push fails'
+leases:
+  - step: build
+    by: cloud/20261229T214256Z
+    until: 2026-12-30T00:26:19Z
