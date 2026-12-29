@@ -72,6 +72,16 @@ findings:
       buildwarden/buildwarden: 165018c3a4f3ad0d6aaa031be810132d88926ed7
       buildwarden/buildwarden-relay: c0cf9759e403e551842764f20138fe099e90a549
       buildwarden/buildwarden-specs: 1839dcf10eaf774ae9a2bcad4debdc6ef2c01f5c
+  - id: f2
+    class: note
+    rule: brief (documents that describe the old copies as present)
+    where: buildwarden/buildwarden:docs/design/driver-registry.md:350
+    text: 'An active design still says "The old copies of the drivers that this repository still builds are not looked up"; nothing is built here any more. Also docs/book/src/guide/drivers.md:299 gives the Hyper-V driver "an Alpine relay VM", which was the old copy''s: the separate driver boots a relay release''s disk (the trunk has this line too).'
+    by: cloud/20261228T193337Z
+    found_at:
+      buildwarden/buildwarden: 165018c3a4f3ad0d6aaa031be810132d88926ed7
+      buildwarden/buildwarden-relay: c0cf9759e403e551842764f20138fe099e90a549
+      buildwarden/buildwarden-specs: 1839dcf10eaf774ae9a2bcad4debdc6ef2c01f5c
 marks:
   - step: design
     result: pass
