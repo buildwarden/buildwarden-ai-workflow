@@ -122,6 +122,16 @@ findings:
       buildwarden/buildwarden: 165018c3a4f3ad0d6aaa031be810132d88926ed7
       buildwarden/buildwarden-relay: c0cf9759e403e551842764f20138fe099e90a549
       buildwarden/buildwarden-specs: 1839dcf10eaf774ae9a2bcad4debdc6ef2c01f5c
+  - id: f7
+    class: note
+    rule: The brief (documents)
+    where: buildwarden/buildwarden:docs/development/relay.md:9
+    text: 'The links to the relay''s docs/rules.md (relay.md, structure.md) name the branch program/componentization, where every other link to a component''s documents names main. They are dead until the relay''s pull request merges, and break when the program branch goes: change them to main when that repository''s main has the file.'
+    by: cloud/20261228T193337Z
+    found_at:
+      buildwarden/buildwarden: 165018c3a4f3ad0d6aaa031be810132d88926ed7
+      buildwarden/buildwarden-relay: c0cf9759e403e551842764f20138fe099e90a549
+      buildwarden/buildwarden-specs: 1839dcf10eaf774ae9a2bcad4debdc6ef2c01f5c
 marks:
   - step: design
     result: pass
