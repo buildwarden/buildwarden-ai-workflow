@@ -13,6 +13,9 @@ Brief, with the new layout and the commits: https://claude.ai/artifact/HbdetbXF6
   be simplified and reorganized as part of that ask".
 - 2026-12-28 12:17 PT, on the brief: "I do think we should remove the relay as well and replacing the
   logic for creating the trust-store with fetching it from the relay. Otherwise it looks correct".
+- 2026-12-28 16:13 PT, on the finished design: "Approve as designed. We should file a follow-up item to add the
+  CI job to the firecracker driver's testing which can use a pinned version of warden". So `firecracker.yml` goes
+  here, and `vm-build-in-ci` adds it to the Firecracker driver's repository.
 
 ## Decided without Jeff
 
