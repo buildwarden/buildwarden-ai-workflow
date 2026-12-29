@@ -40,6 +40,8 @@ questions:
     blocks: design
     by: cloud/20261228T193337Z
     asked_at: 2026-12-29T14:37:11Z
+    answer: 'Ten directories, each versioned (card, 2026-12-29 10:23 PT): the format and each schema get their own version, so the first release takes ten tags, and nothing names a version of the whole format.'
+    answered_at: 2026-12-29T18:23:33Z
 leases:
   - step: design
     by: cloud/20261228T193337Z
