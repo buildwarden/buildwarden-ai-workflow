@@ -181,3 +181,7 @@ marks:
     by: cloud/20261228T193337Z
     when: 2026-12-29T02:35:04Z
     note: 'PR 224 at 988f301a: f1 and f2 fixed, live-test command names ./internal/drivers; specs and relay unchanged; CI green; gates run with mtools off PATH; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261228T193337Z
+    until: 2026-12-29T04:37:01Z
