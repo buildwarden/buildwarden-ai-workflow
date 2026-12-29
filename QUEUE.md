@@ -11,7 +11,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | executor-initialize-conformance | 4 | queued | design (cloud, waits for ledger-specs-move) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
-| ledger-specs-move | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
+| ledger-specs-move | 4 | pr-ready | merge (machine:windows-desktop) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
 | proxy-bypasses-relay | 6 | queued | design (cloud, waits for program-land) |
@@ -126,12 +126,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | specs-keep-alive-case-reset-flake | 156 | idea |  |
 | inspect-cut-off-shown-as-failure | 157 | idea |  |
 | ledger-format-suite | 158 | idea |  |
+| specs-relay-unaffected-paths | 159 | idea |  |
 
 113 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- ledger-specs-move: design-review: the final design review, for seam (the ledger format's specification (seam 4) and RELAY-05 move to buildwarden-specs as ten versioned directories, and the pins, the seams page and GLOBAL-08's paragraph on pins change), security (no boundary changes, but the branches touch paths listed under security, and check-pins.sh will accept a commit on a pull request to a program trunk), surface (the book's ten ledger pages forward to buildwarden-specs, a later relay release's manifest lists ten more specifications, and make pin-specs gains new forms), departure (the brief has warden and the relay pin a version; at the merges each pins a commit, and tags come later)
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -250,6 +247,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - specs-keep-alive-case-reset-flake: an idea to scope: buildwarden-specs' own test of the relay-guest-api suite failed once in CI at 1839dcf, a commit with no Go change: the keep-alive case (GUEST-47) got 502 because the harness's origin reset a reused upstream connection (run 1 of the pull request 35 check)
 - inspect-cut-off-shown-as-failure: an idea to scope: warden inspect prints a red cross and '1 unclosed channels' when a request was still open at the build's end, though the relay rule GUEST-61 cuts it off by design: say what it means, and that it can be the guest system's own traffic (seen on Hyper-V: Windows asking displaycatalog.mp.microsoft.com)
 - ledger-format-suite: an idea to scope: The ledger format gets numbered requirements and a conformance suite in buildwarden-specs, as every other seam there has: ledger-specs-move moves its documents as they are
+- specs-relay-unaffected-paths: an idea to scope: buildwarden-specs has no loop profile and buildwarden-relay's lists no native.unaffected.macos-any, so a README or comment change there sends the whole Mac round again (ledger-specs-move, 2026-12-29): state which paths a host's cases do not touch
 
 ## Notes
 
