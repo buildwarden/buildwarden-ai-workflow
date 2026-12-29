@@ -57,7 +57,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | check-purpose-lines | 65 | idea |  |
 | allow-tag-through-direct-approval | 66 | idea |  |
 | relay-claim-warden-adoption | 67 | idea |  |
-| relay-base-image-check-cadence | 70 | idea |  |
 | native-tick-removes-leased-worktree | 71 | idea |  |
 | relay-vm-bootcfg-second-fetch-unrecorded | 72 | idea |  |
 | specs-netstack-reused-port-flake | 73 | idea |  |
@@ -80,7 +79,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | vz-relay-vm-nat-leases | 104 | idea |  |
 | relay-parity-ca-comment | 105 | idea |  |
 | container-guide-relay-package-image | 106 | idea |  |
-| go-relay-image-workflow-v1-tags | 107 | idea |  |
 | hyperv-prepare-tests-share-host-lock | 108 | idea |  |
 | qemu-tcg-cloud-image-heartbeat-lost | 109 | idea |  |
 | qemu-agents-doc-slips | 110 | idea |  |
@@ -91,7 +89,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | firecracker-keep-vms-names-ended-vm | 116 | idea |  |
 | qemu-windows-seed-mtools-no-partition | 117 | idea |  |
 | registry-spec-describe-divergence | 118 | idea |  |
-| hyperv-linked-copy-frozen | 119 | idea |  |
 | start-guest-spec | 120 | idea |  |
 | driver-repos-guest-flag-wording | 121 | idea |  |
 | registry-spec-published-divergence | 122 | idea |  |
@@ -185,7 +182,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - check-purpose-lines: an idea to scope: Every scenario a validation tool checks (the build-link tools' cases and lines, and their guide entries) carries at least a one-sentence reason: what it is necessary for or what it prevents. After the componentization program completes.
 - allow-tag-through-direct-approval: an idea to scope: An agent may create a tag under Jeff's explicit approval, given as an attended action during the release
 - relay-claim-warden-adoption: an idea to scope: warden adopts relay-claim-attempt-timeout's /healthz and startup times: relaycfg's bounded dials (1 s, retried to ~120 s), the health check gating a single claim (refuse a relay without a 200 answer, never through the proxy env), --verbose startup times, the Go relay's /healthz, then the drivers' relays; after relay-claim-attempt-timeout (Jeff, q1)
-- relay-base-image-check-cadence: an idea to scope: The container driver's relay-from-source build (container.go, FROM alpine:latest) checks the base image against Docker Hub on every build, so a build-link run makes about twenty checks and hits the anonymous pull limit (429s on linux-amd64-tester1, 2026-12-18: docker rootful cases 3 and 4, docker rootless case 4): check it at a cadence, at most once an hour (Jeff)
 - native-tick-removes-leased-worktree: an idea to scope: native-tick.sh's clean_worktrees removes every clean detached worktree under .scratch, whatever its item, so a scheduled tick deletes the worktree an attended native session is validating in (it checks out origin/<branch> detached, as the native skill says) while that session's lease is live: at 2026-12-20T00:10Z the windows-desktop tick removed .scratch/buildwarden/buildwarden-driver-hyperv/build-link-hyperv mid-round, leased to host:windows-hyperv/windows-desktop.attended-20261220T000501Z until 20:05Z; keep a detached worktree whose item is open, or whose item's step a live lease holds
 - relay-vm-bootcfg-second-fetch-unrecorded: an idea to scope: relay-vm intermittently records only one of two /bootstrap fetches as a 200 body (BOOTCFG-1/2 conformance, 1 of 6 runs at relay 6eae5136d69a on linux-amd64-tester1, 2026-12-20; evidence/m3-relay-host-mode/linux-kvm-6eae5136d69a.md)
 - specs-netstack-reused-port-flake: an idea to scope: buildwarden-specs conformance/netstack TestCaptureTakesAReusedSourcePort failed once in CI (connection 2 from port 40000 refused) at 83525ec, a commit that does not touch netstack, and passes 20 of 20 locally: find why a reconnection from a reused source port is sometimes refused
@@ -208,7 +204,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - vz-relay-vm-nat-leases: an idea to scope: Each vz build's relay VM takes a new DHCP lease from VZ's shared NAT with a random MAC address, which macOS's bootpd keeps for its lease time (a day by default), so a Mac that runs more builds than the NAT's pool holds in that time may find no lease and stop at the relay's boot
 - relay-parity-ca-comment: an idea to scope: The parity run's comment (buildwarden-relay parity/driver/compare.go) says the two relays' CA and leaves have algorithms that differ on purpose; since relay-ecdsa-ca-windows-curl they are the same, RSA 2048 and ECDSA P-256, and are not compared only because they are random
 - container-guide-relay-package-image: an idea to scope: The container driver's guide says no image of ghcr.io/buildwarden/relay is supported, which is untrue of the Rust relay's, from v1.0.0-dev.1 on
-- go-relay-image-workflow-v1-tags: an idea to scope: buildwarden's relay-image workflow pushes ghcr.io/buildwarden/relay at any v* tag, so a buildwarden v1 tag before the Go relay is retired could overwrite a Rust relay release's image tag
 - hyperv-prepare-tests-share-host-lock: an idea to scope: Two buildwarden make test runs at once under one user fail in driver/hyperv's prepare tests, which share the image-prepare lock in the user's cache folder (driver/hostlock.go)
 - qemu-tcg-cloud-image-heartbeat-lost: an idea to scope: Under slow emulation (qemu without KVM), a warden build from alpine:3.21 with the qemu driver stopped twice with 'build guest unresponsive (no heartbeat for 30s)' (cloud container, qemu 8.2.2, driver-qemu 3d549ec, 2026-12-25); with HVF on the Mac nine such builds passed, and the cause is not known
 - qemu-agents-doc-slips: an idea to scope: driver-qemu's docs name two wrong things: AGENTS.md case 5's 'make assets' at the pin (it is 'make relay-vm', then 'ARCH=aarch64 tools/build-vm/build-initramfs.sh'), and the cache as ~/.cache/warden where macOS has ~/Library/Caches/warden (AGENTS.md case 7, docs/driver.md)
@@ -219,7 +214,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - firecracker-keep-vms-names-ended-vm: an idea to scope: --keep-vms says that the build VM is still running when it has already ended
 - qemu-windows-seed-mtools-no-partition: an idea to scope: On Linux with mtools installed, the qemu driver's Windows seed disk has no partition table, which its own comments say Windows needs, and TestGenerateWindowsSeedFAT fails (driver-qemu's code and the kit's frozen copy); CI has no mtools, so it skips the test
 - registry-spec-describe-divergence: an idea to scope: The driver-registry specification's Known divergence R2 says a driver's describe does not give the statement, which is no longer so once driver-statement merges
-- hyperv-linked-copy-frozen: an idea to scope: buildwarden's AGENTS.md declares every driver's copy frozen but the hyperv driver's
 - start-guest-spec: an idea to scope: The driver contract's start message names only the guest's system, so a driver that states two guests of one system (vm: and container:, or two architectures) cannot tell which was asked for; no driver states two today
 - driver-repos-guest-flag-wording: an idea to scope: The vz and Firecracker drivers' guide, messages and the qemu driver's win-image-prep README still say --guest-os, which driver-selection replaces with --guest
 - registry-spec-published-divergence: an idea to scope: The driver-registry specification's Known divergence R4 says BuildWarden's registry publishes nothing, which is no longer so once registry-publish merges
