@@ -11,7 +11,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | ledger-specs-move | 4 | queued | design (cloud, waits for old-drivers-removal) |
-| old-drivers-removal | 4 | needs-host | validate/macos-vz (host:macos-vz, leased to host:macos-vz/macbook.attended-20261229T023737Z); validate/macos-finch (host:macos-finch, leased to host:macos-finch/macbook.attended-20261229T023737Z); validate/macos-any (host:macos-any, leased to host:macos-any/macbook.attended-20261229T023737Z); validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261229T023732Z); validate/linux-kvm (host:linux-kvm, leased to host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z) |
+| old-drivers-removal | 4 | needs-host | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261229T023732Z); validate/linux-kvm (host:linux-kvm, leased to host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z) |
 | vm-build-in-ci | 4 | needs-jeff | design-review (jeff) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
