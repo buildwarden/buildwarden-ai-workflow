@@ -33,7 +33,22 @@ hosts:
   - macos-any
   - macos-vz
   - windows-hyperv
-leases:
-  - step: design
+triggers:
+  - kind: seam
+    why: the texts of executor-initialize and bootstrap-config change, the conformance harness gains an executor role, and how warden pins those two specifications
     by: cloud/20261229T224546Z
-    until: 2026-12-30T00:56:37Z
+    raised_at: 2026-12-29T22:58:32Z
+  - kind: security
+    why: how exclusive trust is installed on Linux, and failed trust and network steps stop the build; bootstrap/ and a CI workflow change
+    by: cloud/20261229T224546Z
+    raised_at: 2026-12-29T22:58:32Z
+  - kind: surface
+    why: new error lines, builds that now stop, and flags that are now refused
+    by: cloud/20261229T224546Z
+    raised_at: 2026-12-29T22:58:32Z
+marks:
+  - step: design
+    result: pass
+    by: cloud/20261229T224546Z
+    when: 2026-12-29T22:58:32Z
+    note: a failed trust or network step stops the build with its error; exclusive trust holds on Red Hat style systems; strict config and flags; Linux conformance suite; no new major version, no tag between the merges
