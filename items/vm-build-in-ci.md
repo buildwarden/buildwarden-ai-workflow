@@ -9,6 +9,7 @@ The job moves to the driver's own repository, where a change to the driver runs 
 
 - 2026-12-28 16:13 PT: "We should file a follow-up item to add the CI job to the firecracker driver's testing which
   can use a pinned version of warden".
+- 2026-12-28 19:43 PT (card): "Approve", the job is required for every merge there.
 
 ## Decided without Jeff
 
