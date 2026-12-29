@@ -12,7 +12,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | ledger-specs-move | 4 | queued | design (cloud, waits for old-drivers-removal) |
 | old-drivers-removal | 4 | needs-host | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261229T023732Z) |
-| vm-build-in-ci | 4 | pr-ready | merge (machine:windows-desktop) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
 | proxy-bypasses-relay | 6 | queued | design (cloud, waits for program-land) |
@@ -130,7 +129,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | old-settings-letter-case | 155 | idea |  |
 | specs-keep-alive-case-reset-flake | 156 | idea |  |
 
-111 items have merged (`items/done/`).
+112 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -282,4 +281,3 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/macos-finch: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-finch, so a round after any change of the branch re-runs the whole suite
 - validate/windows-hyperv: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
 - validate/linux-kvm: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
-- the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
