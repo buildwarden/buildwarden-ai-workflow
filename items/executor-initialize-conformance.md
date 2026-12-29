@@ -46,3 +46,28 @@ Not here: N2, the executor's proxy transport, is `proxy-bypasses-relay`.
   relay. The file and line numbers above are older than that.
 - The old vz copy that was compiled into warden's repository is gone too. The one that passes `--ip` today is the
   separate vz driver, `internal/vz/image.go:850` in buildwarden-driver-vz.
+- 2026-12-29: every gap above is still there on `program/componentization`, checked against the code. Two more
+  were found by running today's agent in Red Hat style containers, both part of N3. On Enterprise Linux 10,
+  OpenSSL still accepts a public root right after an exclusive setup. On 9 and 10, a build that upgrades or
+  reinstalls `ca-certificates` fails, because the agent replaced the package's `/etc/ssl/certs` link by a
+  directory (shown with a stand-in package that carries the same link; the distributions' own package servers
+  were not reachable from the design session).
+
+## Decided without Jeff
+
+- Both specifications stay at major 1 under their open v0.2.0; no tag is needed between the merges.
+- D12, D13 and D14 are fixed, not only recorded: no gateway stops at once, a failure before the script is
+  reported with its error line, and an unknown argument is an error.
+- Exclusive on Red Hat style systems is held by a p11-kit configuration file, not by a second hook: it was tried
+  on Enterprise Linux 9 and 10 and Fedora 45 and holds through `update-ca-trust`; on 9 and 10 also through an
+  upgrade of the stand-in package.
+- Linux append without `update-ca-certificates` keeps today's fallback; one that is there and fails stops.
+- Windows and macOS network and trust steps are judged by their result, not by each command's status.
+- The suite runs Linux guests only, in docker. Windows and macOS are held by warden-io's own tests and the
+  native rounds.
+- vz's native case 13 also replaces the boot script when it puts a new agent into a clone.
+
+## Merge order
+
+buildwarden-specs first, with a merge commit, since buildwarden pins a commit of it; then buildwarden.
+buildwarden-driver-vz at any time.
