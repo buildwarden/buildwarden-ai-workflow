@@ -1,0 +1,3 @@
+item: ledger-format-suite
+title: 'The ledger format gets numbered requirements and a conformance suite in buildwarden-specs, as every other seam there has: ledger-specs-move moves its documents as they are'
+priority: 158
