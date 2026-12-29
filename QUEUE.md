@@ -10,8 +10,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
-| ledger-specs-move | 4 | queued | design (cloud, waits for old-drivers-removal) |
-| old-drivers-removal | 4 | pr-ready | merge (machine:windows-desktop) |
+| ledger-specs-move | 4 | needs-jeff | design (cloud, waits for q1) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
 | proxy-bypasses-relay | 6 | queued | design (cloud, waits for program-land) |
@@ -129,8 +128,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | old-settings-letter-case | 155 | idea |  |
 | specs-keep-alive-case-reset-flake | 156 | idea |  |
 | inspect-cut-off-shown-as-failure | 157 | idea |  |
+| ledger-format-suite | 158 | idea |  |
 
-112 items have merged (`items/done/`).
+113 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- ledger-specs-move: q1 (blocks design): How should the ledger's ten directories be laid out in buildwarden-specs? Your brief moves build-ledger/, the seven metadata-<name>/ and the two environment-<type>/ to the names reserved there, which are ten top-level directories, and it has warden and the relay each pin a version of the ledger format. The two pull apart: in that repository each top-level directory is versioned, tagged and pinned on its own, and a pin of one brings only the files inside it. The paths, the number of tags and pins, and every link depend on this; the format and the schemas' names inside ledgers change with neither.
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -252,6 +256,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - old-settings-letter-case: an idea to scope: warden refuses an old container setting only when its key is written in lower case: [Runtime] CLI in warden.toml is ignored without a word, though the docs say it is refused
 - specs-keep-alive-case-reset-flake: an idea to scope: buildwarden-specs' own test of the relay-guest-api suite failed once in CI at 1839dcf, a commit with no Go change: the keep-alive case (GUEST-47) got 502 because the harness's origin reset a reused upstream connection (run 1 of the pull request 35 check)
 - inspect-cut-off-shown-as-failure: an idea to scope: warden inspect prints a red cross and '1 unclosed channels' when a request was still open at the build's end, though the relay rule GUEST-61 cuts it off by design: say what it means, and that it can be the guest system's own traffic (seen on Hyper-V: Windows asking displaycatalog.mp.microsoft.com)
+- ledger-format-suite: an idea to scope: The ledger format gets numbered requirements and a conformance suite in buildwarden-specs, as every other seam there has: ledger-specs-move moves its documents as they are
 
 ## Notes
 
@@ -265,21 +270,3 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - ledger-specs-move: validate/macos-any: buildwarden/buildwarden-relay lists no native.unaffected.macos-any, so every change of its branch re-runs the host
 - validate/macos-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - validate/macos-any: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
-- old-drivers-removal: validate/macos-vz: buildwarden/buildwarden-specs lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
-- old-drivers-removal: validate/macos-finch: buildwarden/buildwarden-specs lists no native.unaffected.macos-finch, so every change of its branch re-runs the host
-- old-drivers-removal: validate/macos-any: buildwarden/buildwarden-specs lists no native.unaffected.macos-any, so every change of its branch re-runs the host
-- old-drivers-removal: validate/windows-hyperv: buildwarden/buildwarden-specs lists no native.unaffected.windows-hyperv, so every change of its branch re-runs the host
-- old-drivers-removal: validate/linux-kvm: buildwarden/buildwarden-specs lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
-- old-drivers-removal: validate/macos-vz: buildwarden/buildwarden-relay lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
-- old-drivers-removal: validate/macos-finch: buildwarden/buildwarden-relay lists no native.unaffected.macos-finch, so every change of its branch re-runs the host
-- old-drivers-removal: validate/macos-any: buildwarden/buildwarden-relay lists no native.unaffected.macos-any, so every change of its branch re-runs the host
-- old-drivers-removal: validate/windows-hyperv: buildwarden/buildwarden-relay lists no native.unaffected.windows-hyperv, so every change of its branch re-runs the host
-- old-drivers-removal: validate/linux-kvm: buildwarden/buildwarden-relay lists no native.unaffected.linux-kvm, so every change of its branch re-runs the host
-- validate/macos-vz: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
-- validate/macos-finch: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-finch, so a round after any change of the branch re-runs the whole suite
-- validate/windows-hyperv: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
-- validate/linux-kvm: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
-- validate/macos-vz: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
-- validate/macos-finch: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.macos-finch, so a round after any change of the branch re-runs the whole suite
-- validate/windows-hyperv: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
-- validate/linux-kvm: the profile of buildwarden/buildwarden-relay at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
