@@ -39,6 +39,8 @@ Not here: N2, the executor's proxy transport, is `proxy-bypasses-relay`.
   network step stops the build; `exclusive` on macOS and Windows guests is an error; on Linux it survives a
   reinstall of the certificates, on Red Hat style systems too; the config is read strictly; `--ip` is refused
   on Linux and macOS.
+- 2026-12-29 15:54 PT (card, the finished design): "Approve", after a message that listed the builds that pass
+  today and would stop, and the gap on Red Hat style images.
 
 ## Since the note was written
 
