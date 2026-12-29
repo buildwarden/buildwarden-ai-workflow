@@ -23,6 +23,14 @@ findings:
     by: cloud/20261228T193337Z
     found_at:
       buildwarden/buildwarden-driver-firecracker: 59cc37f2dadc628592820d8eac30bc0ab38b081d
+  - id: f2
+    class: note
+    rule: Build
+    where: buildwarden/buildwarden-driver-firecracker:.github/workflows/ci.yml:62
+    text: 'The build job''s comment still says ''one job has everything that needs the driver''; vm-build now needs it too, from the artifact. Suggested: say that vm-build takes the driver from here.'
+    by: cloud/20261228T193337Z
+    found_at:
+      buildwarden/buildwarden-driver-firecracker: 59cc37f2dadc628592820d8eac30bc0ab38b081d
 marks:
   - step: build
     result: pass
