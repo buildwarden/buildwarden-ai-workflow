@@ -92,6 +92,16 @@ findings:
       buildwarden/buildwarden: 165018c3a4f3ad0d6aaa031be810132d88926ed7
       buildwarden/buildwarden-relay: c0cf9759e403e551842764f20138fe099e90a549
       buildwarden/buildwarden-specs: 1839dcf10eaf774ae9a2bcad4debdc6ef2c01f5c
+  - id: f4
+    class: note
+    rule: The checks (LOOP.md, Build)
+    where: buildwarden/buildwarden:test-integration.sh:1
+    text: 'The integration case `[Runtime] CLI = "./rt"` (another letter case, refused by `warden clean`) is gone, and neither the commit message nor the design names it. TestResolveRefusesAnotherCase holds the rule for keys a driver has, but finch, podman and docker have no `cli`: run with the docker driver built from its trunk, both the trunk''s warden and this one go on in silence with that file, where `[runtime] cli` is refused. So installation.md ("`[Runtime] CLI` is refused with the spelling to write") is not true for them. The behaviour is the trunk''s and this diff does not cause it; Jeff decides if it becomes an item.'
+    by: cloud/20261228T193337Z
+    found_at:
+      buildwarden/buildwarden: 165018c3a4f3ad0d6aaa031be810132d88926ed7
+      buildwarden/buildwarden-relay: c0cf9759e403e551842764f20138fe099e90a549
+      buildwarden/buildwarden-specs: 1839dcf10eaf774ae9a2bcad4debdc6ef2c01f5c
 marks:
   - step: design
     result: pass
