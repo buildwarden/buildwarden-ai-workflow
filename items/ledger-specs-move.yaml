@@ -146,3 +146,7 @@ marks:
     by: cloud/20261229T214256Z
     when: 2026-12-29T22:37:36Z
     note: 'f1, f2 fixed: specs at aa851e9 (README only), relay at 7a1b288 (a comment and a flag''s help), buildwarden unchanged at dbe5c90; CI green; gates run with mtools off PATH; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: review
+    by: cloud/20261229T214256Z
+    until: 2026-12-30T00:38:23Z
