@@ -86,10 +86,16 @@ marks:
     by: cloud/20261229T214256Z
     when: 2026-12-29T22:17:11Z
     note: 'specs PR 36 at 25ff176, relay PR 36 at 60065f6, buildwarden PR 225 at dbe5c90, CI green on all; schemas byte for byte; gates run with mtools off PATH; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
+  - step: validate/macos-any
+    result: pass
+    at:
+      buildwarden/buildwarden: dbe5c90d5ed285fa37e977b6b36b69379c5b3a81
+      buildwarden/buildwarden-relay: 60065f62d84655e58f80a9fc88f4add2b508108c
+      buildwarden/buildwarden-specs: 25ff1761548ec1b548cf4b9500a9c46ae5f15bf8
+    by: host:macos-any/macbook.attended-20261229T221917Z
+    when: 2026-12-29T22:21:36Z
+    note: 'The five commands of testing.md, macOS, and make check-ledger exit 0; check-pins.sh passes for the trunk with macOS''s own sh, sed and awk. Evidence: evidence/ledger-specs-move/macos-any-dbe5c90d5ed2.md'
 leases:
   - step: review
     by: cloud/20261229T214256Z
     until: 2026-12-30T00:20:50Z
-  - step: validate/macos-any
-    by: host:macos-any/macbook.attended-20261229T221917Z
-    until: 2026-12-30T18:19:23Z
