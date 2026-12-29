@@ -61,6 +61,17 @@ triggers:
     by: cloud/20261228T193337Z
     raised_at: 2026-12-28T23:47:53Z
     reviewed_at: 2026-12-29T00:13:24Z
+findings:
+  - id: f1
+    class: fix
+    rule: ORCH- scope and ORCH-03 (docs/development/orchestrator.md)
+    where: buildwarden/buildwarden:docs/development/orchestrator.md:3
+    text: 'The orchestrator standards still say they cover `cmd/warden/` alone, and this change moves most of the orchestrator (settings, driver selection and install, the build sequence, inspect) to `internal/`. The same words are in docs/development/README.md:49 and :91 and in global.md:161 (GLOBAL-08, the orchestrator internals that are not a seam). ORCH-03 at orchestrator.md:91 says its automated part runs "over `cmd/warden` and the drivers this repository builds": tier 1 now reads `internal/` too (rules.yaml, `dirs`), and no driver is built here. Trigger: a later change confined to `internal/drivers/` or `internal/build/`, reviewed by the standards for the paths it changes, falls outside the written scope of every ORCH rule. Suggested: write `cmd/warden/` and `internal/` in the four places, as architecture.md and overview.md already do, and give ORCH-03 what tier 1 reads. No rule needs to change in meaning.'
+    by: cloud/20261228T193337Z
+    found_at:
+      buildwarden/buildwarden: 165018c3a4f3ad0d6aaa031be810132d88926ed7
+      buildwarden/buildwarden-relay: c0cf9759e403e551842764f20138fe099e90a549
+      buildwarden/buildwarden-specs: 1839dcf10eaf774ae9a2bcad4debdc6ef2c01f5c
 marks:
   - step: design
     result: pass
