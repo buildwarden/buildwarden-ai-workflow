@@ -164,3 +164,7 @@ marks:
     by: host:macos-any/macbook.attended-20261229T223912Z
     when: 2026-12-29T22:40:59Z
     note: 'At specs aa851e9a (README.md alone since the last round) the whole suite again: the five commands of testing.md, macOS, and make check-ledger exit 0. Evidence: evidence/ledger-specs-move/macos-any-specs-aa851e9a3e5d.md'
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261229T224502Z
+    until: 2026-12-30T00:45:24Z
