@@ -1,0 +1,3 @@
+item: inspect-cut-off-shown-as-failure
+title: 'warden inspect prints a red cross and ''1 unclosed channels'' when a request was still open at the build''s end, though the relay rule GUEST-61 cuts it off by design: say what it means, and that it can be the guest system''s own traffic (seen on Hyper-V: Windows asking displaycatalog.mp.microsoft.com)'
+priority: 157
