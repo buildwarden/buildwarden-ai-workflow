@@ -112,6 +112,16 @@ findings:
       buildwarden/buildwarden: 165018c3a4f3ad0d6aaa031be810132d88926ed7
       buildwarden/buildwarden-relay: c0cf9759e403e551842764f20138fe099e90a549
       buildwarden/buildwarden-specs: 1839dcf10eaf774ae9a2bcad4debdc6ef2c01f5c
+  - id: f6
+    class: note
+    rule: The loop profile, native.unaffected
+    where: buildwarden/buildwarden:docs/development/loop-profile.yaml:88
+    text: '`macos-finch` and `container-any` list `driver/resolvers/` as a package their driver does not import. The container driver does not import it directly, but driver/doctor.go does, so it is compiled into every driver (`go list -deps`). A fix confined to it would not send these hosts again. The container driver calls nothing of it, so no wrong result is known, and the trunk''s list has it too. The other lists are right against the five trunks.'
+    by: cloud/20261228T193337Z
+    found_at:
+      buildwarden/buildwarden: 165018c3a4f3ad0d6aaa031be810132d88926ed7
+      buildwarden/buildwarden-relay: c0cf9759e403e551842764f20138fe099e90a549
+      buildwarden/buildwarden-specs: 1839dcf10eaf774ae9a2bcad4debdc6ef2c01f5c
 marks:
   - step: design
     result: pass
