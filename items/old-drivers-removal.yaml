@@ -245,3 +245,7 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261229T023732Z
     when: 2026-12-29T14:27:24Z
     note: cases 1 to 4 pass at 988f301a77c6; Jeff removed the old service WardenHyperV. evidence/old-drivers-removal/windows-hyperv-988f301a77c6.md
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261229T143002Z
+    until: 2026-12-29T16:30:21Z
