@@ -72,6 +72,12 @@ findings:
       buildwarden/buildwarden: 165018c3a4f3ad0d6aaa031be810132d88926ed7
       buildwarden/buildwarden-relay: c0cf9759e403e551842764f20138fe099e90a549
       buildwarden/buildwarden-specs: 1839dcf10eaf774ae9a2bcad4debdc6ef2c01f5c
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden: 988f301a77c6bf8e68d8e471872b7afc4c528703
+      buildwarden/buildwarden-relay: c0cf9759e403e551842764f20138fe099e90a549
+      buildwarden/buildwarden-specs: 1839dcf10eaf774ae9a2bcad4debdc6ef2c01f5c
+    closed_by: cloud/20261228T193337Z
   - id: f2
     class: note
     rule: brief (documents that describe the old copies as present)
