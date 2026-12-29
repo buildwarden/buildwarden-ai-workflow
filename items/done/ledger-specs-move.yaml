@@ -164,7 +164,12 @@ marks:
     by: host:macos-any/macbook.attended-20261229T223912Z
     when: 2026-12-29T22:40:59Z
     note: 'At specs aa851e9a (README.md alone since the last round) the whole suite again: the five commands of testing.md, macOS, and make check-ledger exit 0. Evidence: evidence/ledger-specs-move/macos-any-specs-aa851e9a3e5d.md'
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: dbe5c90d5ed285fa37e977b6b36b69379c5b3a81
+      buildwarden/buildwarden-relay: 7a1b288fd37e7416064a743ecdbfa38aa14aed60
+      buildwarden/buildwarden-specs: aa851e9a3e5d07a27e8c0a796a48d226067a3206
     by: machine:windows-desktop/windows-desktop.20261229T224502Z
-    until: 2026-12-30T00:45:24Z
+    when: 2026-12-29T22:45:47Z
+    note: merged as buildwarden/buildwarden 831763a8c7a7831a29a4033062b72c483e0725c7, buildwarden/buildwarden-relay b3f58a211798cd5692df83dfbb219f5fdff0bd20, buildwarden/buildwarden-specs 4d7ea75cb9b98f913b736f9a3b019aec1526dd14
