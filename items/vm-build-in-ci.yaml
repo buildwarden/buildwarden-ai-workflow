@@ -14,6 +14,15 @@ triggers:
     why: the branch changes .github/workflows/ci.yml
     by: wf
     raised_at: 2026-12-29T02:11:21Z
+findings:
+  - id: f1
+    class: note
+    rule: Build
+    where: buildwarden/buildwarden-driver-firecracker:.github/workflows/ci.yml:87
+    text: 'The driver artifact is kept 1 day, so re-running vm-build alone (GitHub''s ''re-run failed jobs'') more than a day after build finds no artifact and fails at the download. The way out is to re-run all jobs, which compiles the kernel again. The item''s note says an outage holds a merge ''until the job is run again'', which holds only within that day. It fails loudly and never passes wrongly. Suggested: a longer retention (release.yml''s or 7 days), or say ''re-run all jobs'' in the comment.'
+    by: cloud/20261228T193337Z
+    found_at:
+      buildwarden/buildwarden-driver-firecracker: 59cc37f2dadc628592820d8eac30bc0ab38b081d
 marks:
   - step: build
     result: pass
