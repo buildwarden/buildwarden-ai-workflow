@@ -78,6 +78,16 @@ findings:
       buildwarden/buildwarden: dbe5c90d5ed285fa37e977b6b36b69379c5b3a81
       buildwarden/buildwarden-relay: 60065f62d84655e58f80a9fc88f4add2b508108c
       buildwarden/buildwarden-specs: 25ff1761548ec1b548cf4b9500a9c46ae5f15bf8
+  - id: f2
+    class: note
+    rule: completeness
+    where: buildwarden/buildwarden-relay:parity/driver/main.go:12
+    text: 'The package comment and the -schemas flag''s help (line 42) still say the schemas are ''buildwarden''s specs/, pinned by commit''. They now come from the modules conformance/ledger/go.mod pins, as parity/README.md and xtask say. Words only: the run reads the right files.'
+    by: cloud/20261229T214256Z
+    found_at:
+      buildwarden/buildwarden: dbe5c90d5ed285fa37e977b6b36b69379c5b3a81
+      buildwarden/buildwarden-relay: 60065f62d84655e58f80a9fc88f4add2b508108c
+      buildwarden/buildwarden-specs: 25ff1761548ec1b548cf4b9500a9c46ae5f15bf8
 marks:
   - step: design
     result: pass
