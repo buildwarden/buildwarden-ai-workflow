@@ -34,3 +34,15 @@ Not here: N2, the executor's proxy transport, is `proxy-bypasses-relay`.
 
 - 2026-12-09: inside the program, at the end of M6, where the executor changes anyway
   (`cmd/warden-io/jks.go` goes and initialize fetches the truststore from the relay).
+- 2026-12-29 10:23 PT (card, "Scope the last program item: make warden's in-build agent match its
+  specification?"): "Yes, fixes and test suite", after a message that listed the fixes: a failed trust or
+  network step stops the build; `exclusive` on macOS and Windows guests is an error; on Linux it survives a
+  reinstall of the certificates, on Red Hat style systems too; the config is read strictly; `--ip` is refused
+  on Linux and macOS.
+
+## Since the note was written
+
+- `cmd/warden-io/jks.go` is gone: old-drivers-removal (2026-12-29) has the agent fetch the trust store from the
+  relay. The file and line numbers above are older than that.
+- The old vz copy that was compiled into warden's repository is gone too. The one that passes `--ip` today is the
+  separate vz driver, `internal/vz/image.go:850` in buildwarden-driver-vz.

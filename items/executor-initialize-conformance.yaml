@@ -6,6 +6,19 @@ after:
   - ledger-specs-move
 brief:
   problem: 'warden-io initialize, the program that prepares a container or VM before the build script, does not do all that its specifications (executor-initialize, bootstrap-config) and BuildWarden''s own rules say: it reads its config loosely, goes on after trust and network steps that failed, applies exclusive trust as append on macOS and Windows, and no conformance suite checks it'
+  use_cases:
+    - Someone whose build container or VM cannot install the relay's certificate, or cannot be pointed at the relay, sees the build stop with an error that names the step, instead of a build that runs without it.
+    - Someone who asks for exclusive trust on a macOS or Windows guest is told it is not supported; on Linux it still holds after the build reinstalls its certificates, on Red Hat style systems too.
+    - Someone who writes their own agent runs the conformance suite against it and sees which requirement it misses.
+  out_of_scope:
+    - The agent following proxy variables (N2), which is proxy-bypasses-relay.
+    - Exclusive trust on macOS and Windows guests.
+    - A failed collector turning exclusive into append (N24), which is collector-failure-fails-open.
+    - New releases of the separate drivers; each gets the new agent when it next moves its pin of warden.
+  approach: 'Next versions of executor-initialize and bootstrap-config say what the agent must do for N1, N3, N4, N28, N29, N30 and D12 to D14, with a conformance suite for executor-initialize; warden-io meets them; the separate vz driver stops passing --ip. One item, before the program lands.'
+  alternatives:
+    - 'The fixes before the program lands and the suite after it: Jeff chose both together.'
+    - 'All of it after the program lands: Jeff placed it inside the program on 2026-12-09 and kept it there.'
 work:
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
