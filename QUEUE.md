@@ -11,8 +11,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | ledger-specs-move | 4 | queued | design (cloud, waits for old-drivers-removal) |
-| old-drivers-removal | 4 | needs-host | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261229T023732Z); validate/linux-kvm (host:linux-kvm, leased to host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z) |
-| vm-build-in-ci | 4 | needs-jeff | design-review (jeff) |
+| old-drivers-removal | 4 | needs-host | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261229T023732Z) |
+| vm-build-in-ci | 4 | pr-ready | merge (machine:windows-desktop) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
 | proxy-bypasses-relay | 6 | queued | design (cloud, waits for program-land) |
@@ -131,10 +131,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | specs-keep-alive-case-reset-flake | 156 | idea |  |
 
 111 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- vm-build-in-ci: design-review: the final design review, for security (the branch changes .github/workflows/ci.yml)
 
 ## As Jeff chooses, 4: saved for scoping
 
