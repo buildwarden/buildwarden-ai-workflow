@@ -185,3 +185,6 @@ leases:
   - step: review
     by: cloud/20261228T193337Z
     until: 2026-12-29T04:37:01Z
+  - step: validate/macos-any
+    by: host:macos-any/macbook.attended-20261229T023737Z
+    until: 2026-12-29T22:37:42Z
