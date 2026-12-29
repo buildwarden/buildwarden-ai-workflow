@@ -20,15 +20,22 @@ moved files and are not touched. Plan, "What follows": https://claude.ai/artifac
 
 ## Decided without Jeff
 
-The design's Decisions 2 to 9. Those he may want to know of:
+The design's Decisions 2 to 9, 11 and 12. Those he may want to know of:
 
 - No tag between the merges: `warden` and the relay pin a commit of the specs repository until he tags the
-  ledger specification. `warden`'s pin check refuses a commit on any pull request today; it will accept
+  ten directories. `warden`'s pin check refuses a commit on any pull request today; it will accept
   one to a program trunk, never to `main`.
 - RELAY-05 keeps its number in its new home, because other documents cite it.
 - The moved documents get no numbered requirements and no conformance suite here. Saved as `ledger-format-suite`.
 - The book's ledger pages are not kept as copies; their addresses forward to buildwarden-specs.
-- A relay release will list the ledger specification among those it implements.
+- A relay release will list each of the ten among the specifications it implements.
+- `warden` and the relay each keep their ten pins in one file, written by one command. A check refuses a file
+  that lacks one, or that names two different commits.
+- The ledger's documents name one another by directory and major version only, so a change to one directory
+  makes a new version of that directory alone.
+- The checks of the ledger's documents are a small module of their own in buildwarden-specs, never tagged.
+- The ten tags of a round are pushed by one command, one push for each tag, because GitHub starts no release run
+  for a push of more than three.
 
 ## Merge order
 
@@ -38,5 +45,6 @@ The design's Decisions 2 to 9. Those he may want to know of:
 
 - No working draft of the ledger format exists (checked at 00d6deb7): nothing is left to finalize for
   program-land's "no ledger working draft still marked unreleased".
-- program-land and the relay's next release each need the ledger specification tagged, and both pins moved to
-  the tag, first.
+- There may be two rounds of ten tags. The relay's next release needs `v0.1.0-dev.1` of each, if it comes before
+  the program lands; the landing needs `v0.1.0` of each, after buildwarden-specs is on `main` and before
+  buildwarden is. Both pins move to the tags each time. The command is in the design, "The tags".
