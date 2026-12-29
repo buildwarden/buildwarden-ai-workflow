@@ -11,7 +11,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | prebuilt-artifacts | 3 | held |  |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | ledger-specs-move | 4 | queued | design (cloud, waits for old-drivers-removal) |
-| old-drivers-removal | 4 | needs-host | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20261229T023732Z) |
+| old-drivers-removal | 4 | pr-ready | merge (machine:windows-desktop) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
 | proxy-bypasses-relay | 6 | queued | design (cloud, waits for program-land) |
@@ -128,6 +128,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | firecracker-error-quotes-digest-list | 154 | idea |  |
 | old-settings-letter-case | 155 | idea |  |
 | specs-keep-alive-case-reset-flake | 156 | idea |  |
+| inspect-cut-off-shown-as-failure | 157 | idea |  |
 
 112 items have merged (`items/done/`).
 
@@ -250,6 +251,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - firecracker-error-quotes-digest-list: an idea to scope: When the relay's VM is killed, the Firecracker driver's error quotes the relay's console with its one line of over a hundred certificate digests, some 9 KB, in the message and again in the bug-report link (seen in vm-build-in-ci's CI, 2026-12-29)
 - old-settings-letter-case: an idea to scope: warden refuses an old container setting only when its key is written in lower case: [Runtime] CLI in warden.toml is ignored without a word, though the docs say it is refused
 - specs-keep-alive-case-reset-flake: an idea to scope: buildwarden-specs' own test of the relay-guest-api suite failed once in CI at 1839dcf, a commit with no Go change: the keep-alive case (GUEST-47) got 502 because the harness's origin reset a reused upstream connection (run 1 of the pull request 35 check)
+- inspect-cut-off-shown-as-failure: an idea to scope: warden inspect prints a red cross and '1 unclosed channels' when a request was still open at the build's end, though the relay rule GUEST-61 cuts it off by design: say what it means, and that it can be the guest system's own traffic (seen on Hyper-V: Windows asking displaycatalog.mp.microsoft.com)
 
 ## Notes
 
