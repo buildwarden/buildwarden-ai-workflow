@@ -188,3 +188,6 @@ leases:
   - step: validate/macos-any
     by: host:macos-any/macbook.attended-20261229T023737Z
     until: 2026-12-29T22:37:42Z
+  - step: validate/windows-hyperv
+    by: host:windows-hyperv/windows-desktop.attended-20261229T023732Z
+    until: 2026-12-29T22:37:47Z
