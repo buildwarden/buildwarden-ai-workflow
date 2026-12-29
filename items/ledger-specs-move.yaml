@@ -30,6 +30,16 @@ work:
     branch: feat/ledger-specs-move
 hosts:
   - macos-any
+questions:
+  - id: q1
+    text: 'How should the ledger''s ten directories be laid out in buildwarden-specs? Your brief moves build-ledger/, the seven metadata-<name>/ and the two environment-<type>/ to the names reserved there, which are ten top-level directories, and it has warden and the relay each pin a version of the ledger format. The two pull apart: in that repository each top-level directory is versioned, tagged and pinned on its own, and a pin of one brings only the files inside it. The paths, the number of tags and pins, and every link depend on this; the format and the schemas'' names inside ledgers change with neither.'
+    options:
+      - 'One directory: build-ledger/ holds the format, and the metadata-<name>/ and environment-<type>/ directories go inside it. One version, one tag from you, one pin each for warden and the relay. Cost: the schemas are not at the top level, which departs from the reserved names in the brief.'
+      - 'Ten top-level directories, exactly the reserved names, each with its own version. Cost: ten tags from you for the first release, then one for each directory that changes, and ten versions in each pin; there is no single version of the ledger format.'
+      - 'Ten top-level directories under one version, with a second copy of the nine schemas inside build-ledger/ for the pin to bring. Cost: every schema exists twice there, held equal by a check.'
+    blocks: design
+    by: cloud/20261228T193337Z
+    asked_at: 2026-12-29T14:37:11Z
 leases:
   - step: design
     by: cloud/20261228T193337Z
