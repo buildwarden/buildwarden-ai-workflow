@@ -14,7 +14,7 @@ brief:
     - Any change to the ledger format or to a schema.
     - The driver contract and its suite, which stay in buildwarden/buildwarden (Jeff; saved as driver-contract-specs-move).
     - The guides for people writing a component (saved as implementer-guides).
-  approach: 'Move build-ledger/, metadata-<name>/ and environment-<type>/ from buildwarden''s specs/ to the names buildwarden-specs reserves for them, with RELAY-05 and its schema-document check; warden, its book and the relay point to and pin the moved specification. Schema $ids stay as they are.'
+  approach: Move build-ledger/, metadata-<name>/ and environment-<type>/ from buildwarden's specs/ to the names buildwarden-specs reserves for them, with RELAY-05 and its schema-document check; warden, its book and the relay point to and pin the moved specification. Schema $ids stay as they are.
   alternatives:
     - 'Move them in old-drivers-removal: that change is already large, and the format can move on its own.'
     - 'Move the driver contract right after too: Jeff chose the ledger format only.'
@@ -30,3 +30,7 @@ work:
     branch: feat/ledger-specs-move
 hosts:
   - macos-any
+leases:
+  - step: design
+    by: cloud/20261228T193337Z
+    until: 2026-12-29T16:31:16Z
