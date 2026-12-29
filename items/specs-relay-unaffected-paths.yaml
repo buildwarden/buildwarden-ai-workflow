@@ -1,0 +1,3 @@
+item: specs-relay-unaffected-paths
+title: 'buildwarden-specs has no loop profile and buildwarden-relay''s lists no native.unaffected.macos-any, so a README or comment change there sends the whole Mac round again (ledger-specs-move, 2026-12-29): state which paths a host''s cases do not touch'
+priority: 159
