@@ -8,7 +8,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 |---|---|---|---|
 | program-land | 2 | needs-jeff | design (cloud, waits for q2) |
 | relay-claim-attempt-timeout | 2 | held |  |
-| driver-docs-old-copy-fallback | 3 | working | design-review (jeff); review (cloud, leased to cloud/20261230T192905Z) |
+| driver-docs-old-copy-fallback | 3 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | driver-repos-old-container-named | 3 | queued | build (cloud, waits for driver-docs-old-copy-fallback) |
 | prebuilt-artifacts | 3 | held |  |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
