@@ -1,0 +1,3 @@
+item: macos-supported-root-trust
+title: 'An officially supported way to trust a new root certificate in a macOS guest from the command line, in place of the trust file the separate vz driver writes before boot (executor-initialize-conformance; Jeff, 2026-12-29): research MDM enrolment, profiles, a logged-in administrator session and Apple''s documentation'
+priority: 165
