@@ -17,3 +17,13 @@ The old loop's design is `docs/design/program-land.md` on `feat/program-land` of
 
 - 2026-11-22T23:39:47Z human/jeff: queued at position 5 (asked 99)
 - 2026-11-22T23:39:47Z human/jeff: on hold (q1, resumes: every program trunk has the program's last phase merged): Held until the program's end (program-north-star Decision 12): program-land lands the componentization program, so it starts only once every program trunk has the program's last phase merged. Resume then, or earlier on Jeff's word for an early landing.
+
+The old loop's problem text, replaced by the brief on 2026-12-30: Filed by program-north-star's state step (x4-state, item 5) on Jeff's word, 2026-11-22: docs/design/program-north-star.md, Decision 12. The program ends with one human squash merge per repository; this process item closes it. Done-when: the loop's evidence in each landing PR (every component, built from its repository at its program trunk, passes its CI and conformance suites at the other components' -rc tags, and TEST-08 and the blocking native validations pass at those heads; no ledger working draft still marked unreleased; every program-sync item merged). Before the landing PRs open the loop tags each program trunk's head program/componentization-final, recorded. Its design names one PR per repository from program/componentization to its trunk, body from wf program-body; Jeff squash-merges each, specifications first, then this repository, the relay and the drivers. Its own PR retires FLOW-20 and every program-trunk clause (its design review is Jeff's, a5 (b)); its state step drops program_trunk from config.yaml; its Close resumes every item held until the program's end, each returning to Design, recorded. Estimate: the process size row, 4 steps + 1 state step.
+
+## Decided by Jeff
+
+- 2026-12-30 10:13 PT (card, "Take the program's landing on main off hold and plan it now?"): "Yes, bring me a landing plan".
+- 2026-12-30 10:14 PT: "What I think I want to do is not just do the merge with domain as a part of it, but then also cut one
+  final round of tags and linkages underneath the idea that it's a release candidate for the 1.0 release." (domain: main)
+- 2026-12-30 11:28 PT (card, "Approve the landing plan, with its three recommendations?"): "Save the rc name for later": "The
+  landing uses one more -dev round. rc.1 is cut once post-quantum certificates and the security items are in."

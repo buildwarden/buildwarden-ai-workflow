@@ -3,7 +3,20 @@ title: 'Land the componentization program: one squash merge per repository from 
 kind: scoped
 priority: 2
 brief:
-  problem: 'Filed by program-north-star''s state step (x4-state, item 5) on Jeff''s word, 2026-11-22: docs/design/program-north-star.md, Decision 12. The program ends with one human squash merge per repository; this process item closes it. Done-when: the loop''s evidence in each landing PR (every component, built from its repository at its program trunk, passes its CI and conformance suites at the other components'' -rc tags, and TEST-08 and the blocking native validations pass at those heads; no ledger working draft still marked unreleased; every program-sync item merged). Before the landing PRs open the loop tags each program trunk''s head program/componentization-final, recorded. Its design names one PR per repository from program/componentization to its trunk, body from wf program-body; Jeff squash-merges each, specifications first, then this repository, the relay and the drivers. Its own PR retires FLOW-20 and every program-trunk clause (its design review is Jeff''s, a5 (b)); its state step drops program_trunk from config.yaml; its Close resumes every item held until the program''s end, each returning to Design, recorded. Estimate: the process size row, 4 steps + 1 state step.'
+  problem: The componentization program is finished on program/componentization in nine repositories and on none of their main branches. The parts are pinned to each other at mixed pre-releases and commits, the release rules and the registry's publishing name the program branch, and main accepts pins to full releases only.
+  use_cases:
+  - Someone installs the round's released warden on a Mac, Windows or Linux machine, and it fetches each driver from the registry and builds, with nothing built from source.
+  - A contributor clones any repository and finds on main what the program made, its rules and guides naming main.
+  - Jeff merges one pull request per repository into main, each already tested as one linked set.
+  out_of_scope:
+  - 'Any 1.0.0-rc.1 tag and the move of every version to 1.0.0: they follow relay-post-quantum-certificates and the security items (Jeff, 2026-12-30).'
+  - Post-quantum certificates, the security items held until now, and the wider rework of the guides.
+  - Deleting the program branches, which is Jeff's.
+  approach: 'A. Ready the program branch: the red style check, the drivers'' guides, and the release rules, so that main accepts pre-release tags and pins until 1.0.0. B. One linked -dev round there, in dependency order: specifications (harness, eleven specifications, the ledger''s ten documents), relay, warden, the five separate driver repositories, registry entries; then builds with released files only on all three machines. C. One merge commit per repository into main, specifications first; the registry publishes from main; the loop''s rules drop the program branch and the held items resume. The plan Jeff approved: https://claude.ai/artifact/MMQKiw2bVU12cB8HdHYKXJ'
+  alternatives:
+  - 'Cut the round as v1.0.0-rc.1 and take post-quantum in rc.2: Jeff saves the rc name until that work is in.'
+  - 'Merge into main first and cut the round there: every pin change would wait for Jeff''s merge.'
+  - 'A squash merge per repository, as Decision 12 said: main''s rules allow a merge commit alone in most repositories, and a squash drops the tags'' history and tier 1''s trailers.'
 work:
   - repository: buildwarden/buildwarden
     trunk: main
