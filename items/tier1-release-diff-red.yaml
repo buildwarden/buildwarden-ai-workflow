@@ -8,7 +8,19 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/tier1-release-diff-red
-leases:
+    pr: 227
+hosts:
+  - macos-any
+triggers:
+  - kind: surface
+    why: the branch changes internal/config/config.go
+    by: wf
+    raised_at: 2026-12-30T18:30:48Z
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 14421aeaba4b9561e31f9331bdb0f8a81b6cf015
     by: cloud/20261230T181624Z
-    until: 2026-12-30T20:16:38Z
+    when: 2026-12-30T18:30:48Z
+    note: 'tier 1 is clean against v0.6.0 and the trunk: three UX-03 trailers and two doc comments. The gates ran without mtools on PATH'
