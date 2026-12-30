@@ -52,6 +52,17 @@ triggers:
     by: cloud/20261229T224546Z
     raised_at: 2026-12-29T22:58:32Z
     reviewed_at: 2026-12-29T23:55:04Z
+findings:
+  - id: f1
+    class: fix
+    rule: What goes to Jeff
+    where: buildwarden/buildwarden:cmd/warden-io/trust_linux.go:59
+    text: 'Builds on Red Hat style images that pass today will stop, and neither the design nor the list Jeff approved ("Builds that pass today and will stop") names them. The p11-kit module makes one read-only file the only trust source, so a build can no longer add a root of its own. Trigger, run with the old and the new agent under exclusive: (a) on Enterprise Linux 9 a script with `trust anchor --store corp.crt` exits 0 with the old agent, and with the new one ends with "p11-kit: no configured writable location to store anchors", status 1; (b) on Enterprise Linux 10 a script that copies its own CA to /etc/pki/ca-trust/source/anchors, runs update-ca-trust and connects with Python to a local TLS server certified by it verifies with the old agent, and fails with CERTIFICATE_VERIFY_FAILED with the new one, although update-ca-trust reported success. Fix: ask Jeff whether that loss is wanted. If yes, INIT-19 and baseline.md say that a build cannot add a root to the system store there, and how it does instead; if no, the module keeps a source for the roots the build itself adds.'
+    by: cloud/20261229T235502Z
+    found_at:
+      buildwarden/buildwarden: 75a13f36e242936eb556d63e86182ed046836bf6
+      buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
+      buildwarden/buildwarden-specs: 5c258e76d5cc5e2d4dbaff53ab2f5a79bc51ef64
 marks:
   - step: design
     result: pass
