@@ -74,6 +74,7 @@ questions:
     asked_at: 2026-12-30T02:46:03Z
     answer: 'Option 1, the vz driver writes the trust file before boot (2026-12-29 20:31 PT, in words): "Let''s go with option 1 for now but we should revisit this in more detail as a follow up to see if there''s an officially supported way to add a new trusted root certificate over command line, but for now the workaround is fine"'
     answered_at: 2026-12-30T04:31:59Z
+    applied: 8fa5220b2c505d7dec3abecaeb2b291246e2be41
   - id: q3
     text: 'How should the separate vz driver get the relay''s certificate that it writes into macOS''s trust file (q2)? The design has the driver write it and does not say from where. The driver contract gives a driver nothing: warden claims the relay, and its message ''claimed'' is empty. warden does write the certificate to <output>/ca.cert.pem before it sends ''claimed'', but the contract does not promise it, and the contract''s own test suite does not write it, so a driver that needs the file would fail that suite on a Mac (case 5 of vz''s list). Both ways change the driver contract and its suite in buildwarden, which is yours to decide. Only the driver''s use of the certificate waits: the agent, the specification and the code that writes the trust file do not depend on it.'
     options:
