@@ -297,6 +297,16 @@ findings:
       buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
       buildwarden/buildwarden-specs: 44a0e8efc1ac87a41a2120f9fbb6c32111945230
     closed_by: cloud/20261229T235502Z
+  - id: f16
+    class: note
+    rule: accuracy
+    where: buildwarden/buildwarden-driver-vz:internal/vz/trust.go:116
+    text: 'What an image older than macOS 27.2.1 does with the trust file is not known and not said. Only 27.2.1 was tried, while the guide supports macOS 13 or later and lists older images as usable. Where an older macOS has no private/var/protected/trustd/private on its Data volume, every build from it now stops, with any agent; where it has the directory and ignores the file, a build with the new agent stops. The fix line and the guide speak of a newer macOS only, and tell such a user to build from the image before it, an older one still. The design does name a disk the driver cannot write the file into among the builds that stop. No trigger could be shown here, without a Mac: the macos-vz round could try the oldest image it keeps, and the line could say "another macOS" and name image prepare --update.'
+    by: cloud/20261230T161717Z
+    found_at:
+      buildwarden/buildwarden: 084d2fbc738a2b3c090a9b65ff284b3884179388
+      buildwarden/buildwarden-driver-vz: 8fa5220b2c505d7dec3abecaeb2b291246e2be41
+      buildwarden/buildwarden-specs: 144c4ab696eec161fa356505f531a01e1988b41c
 marks:
   - step: design
     result: pass
