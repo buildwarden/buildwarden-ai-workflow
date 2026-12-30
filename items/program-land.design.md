@@ -30,8 +30,11 @@ chain". Nothing here tags or merges to `main` without Jeff.
    left (the relay's `parity/gorelay`), holds after the program branches are gone.
 8. **warden is released for Windows on x86-64.** Today it has no Windows file, so use case 1 cannot be
    met there.
-9. **(asked) The Hyper-V network service has its first release in the round, `service/v0.1.0`.** No build
-   runs on Windows without the service, and today only Go can make it.
+9. **The Hyper-V network service has its first release in the round, `service/v0.1.0`** (Jeff, q2). No build
+   runs on Windows without the service, and today only Go can make it. It is a full version, because its
+   workflow publishes no other, and it is on the program branch: that workflow checks the tag's form and no
+   branch. It is tagged before the driver, at the same commit, because the driver's release notes and guide
+   send the reader to it.
 10. **The chain is a chain of items; program-land keeps C.** Each repository waits for a tag of the one
     before, and one item has one head per repository. The loop's own change is a separate item, because
     its profile requires `macos-any` and the Mac has no clone of firecracker, hyperv or registry.
@@ -43,7 +46,7 @@ chain". Nothing here tags or merges to `main` without Jeff.
 | specs | Wording that says a pre-release belongs to a program branch, in `conformance/`, `build-ledger/README.md`, `speccheck`, `ledgercheck`; README "Releases" (also its `wf tag-next`, which is gone): until 1.0.0 `main` is held to the pre-release rules | `ci.yml` and the Makefile use those rules on `main`; `release.yml` `PROGRAM: main`; README links | |
 | buildwarden | `cmd/driver-release/tag.go` (decision 4); `check-pins.sh`, `pin-specs.sh`, `specs/pins_test.go` and the weekly `pin` job, which has no base branch (decision 3); GLOBAL-08, `CONTRIBUTING.md`; `.goreleaser.yaml` and `RELEASE_TARGETS` (decision 8) | `tag.go` accepts `main` alone; the program branch's clauses leave `AGENTS.md`, `CONTRIBUTING.md`, `docs/`, UX-03, `specs/driver-contract/v1.md` and the workflows' comments | |
 | relay | nothing | `PROGRAM` in `xtask/src/release.rs` is `main`; `release.yml`, guides, profile | the kernel update's setup |
-| each driver | nothing beyond its round pull request | `docs/releasing.md`, README, `AGENTS.md`, comments, profile | |
+| each driver | nothing beyond its round pull request ("The pins that move", "The Hyper-V service") | `docs/releasing.md`, README, `AGENTS.md`, comments, profile | |
 | registry | nothing | `publish.yml`, `publishingBranch` in `cmd/registry/add.go`, README | the program branch stops deploying |
 | the loop | nothing | nothing | item `program-end` |
 
@@ -58,7 +61,10 @@ before its merge, and the program branch is stopped right after it, before any e
 
 ## The chain
 
-Every tag is annotated, on the program branch, at the merge commit of the pull request its row names.
+Every tag is annotated, on the program branch, at the merge commit of the pull request its row names, once
+that commit's own runs on the branch are green. For warden this is what keeps a number from being spent: its
+release first compares the code with v0.6.0 (tier 1), as every push to the branch does. That comparison is
+green since pull request 227.
 
 | # | Tag | Needs first | What its own CI proves |
 |---|---|---|---|
@@ -66,9 +72,10 @@ Every tag is annotated, on the program branch, at the merge commit of the pull r
 | 2 | the eleven specifications, below | 1 green | the same, the harness tag exists, `go install` at the tag, six binaries |
 | 3 | the ledger's ten, all `v0.1.0-dev.1` | 1 green | `ledgercheck` |
 | 4 | relay `v1.0.0-dev.2` | 2 and 3; `round-relay` merged | no commit pin; every suite and the parity run; images and files published |
-| 5 | warden `v0.7.0-dev.11` | 4; `round-warden` merged | the archives, the Windows one included |
-| 6 | the five drivers, `v1.0.0-dev.2`; (asked) `service/v0.1.0` | 5; each `round-<driver>` merged | the driver contract's static checks on the released file; its registry entries |
-| 7 | none: the registry's entries | 6; `round-registry` merged | the entries, each file's digest, the published address |
+| 5 | warden `v0.7.0-dev.11` | 4; `round-warden` merged | tier 1; the archives, the Windows one included |
+| 6 | `service/v0.1.0` | `round-hyperv` merged | the tag's form; that the program links only its two modules; the archive and its checksum. No test runs: the commit's `ci` ran them |
+| 7 | the five drivers, `v1.0.0-dev.2` | 5; each `round-<driver>` merged; for hyperv, 6 green | the driver contract's static checks on the released file; its registry entries |
+| 8 | none: the registry's entries | 7; `round-registry` merged | the entries, each file's digest, the published address |
 
 Row 2: relay-claim `v0.2.0-dev.7`, relay-guest-api `v0.2.0-dev.6`, collector-outputs `v0.2.0-dev.7`,
 collector-inputs `v0.2.0-dev.6`, bootstrap-config `v0.2.0-dev.6`, executor-initialize `v0.2.0-dev.1`,
@@ -81,14 +88,57 @@ relay-release-forms `v0.1.0-dev.7`, relay-shape-linux-vm `v0.1.0-dev.4`, relay-s
   is emptied. `parity/gorelay` keeps its warden pseudo-version.
 - `round-warden`: every suite and the ledger go to rows 1 to 3; the `replace` of the harness goes; the
   published relay its live tests download is row 4.
-- `round-<driver>`: the kit pin is row 5, the default relay row 4, and the guides' versions follow. For
-  hyperv also `docs/driver.md` and `docs/service.md`: warden, and (asked) the service, are downloaded.
-- `round-registry`: its driver-registry suite and harness.
+- `round-<driver>`: the kit pin is row 5, the default relay row 4, and the guides' and
+  release notes' versions follow. `warden` is downloaded wherever hyperv's texts build it with Go.
+- `round-registry`: its driver-registry suite and harness. The entries are not in it: the Windows machine
+  merges this item, and an entry's merge is Jeff's until he sets it up otherwise
+  (`registry-entries-auto-merge`).
 
 **The Go modules.** Go names a commit by its tag once it has one, so a pseudo-version of a commit that is
 itself tagged is refused as stale; a tag on a later commit changes nothing. After the round no pin is a
 commit but `parity/gorelay`. Go's proxy can remember for a while that a version does not exist, so no one
 looks up a version of the round before its release run is green. `go.sum` changes only with a pin.
+
+## The Hyper-V service
+
+**Versions.** The driver checks one thing of an installed service: that it answers at protocol 3. It shows the
+service's version and compares it with nothing, and `warden` checks only that the service is registered. So
+the released driver works with the service built from source, the released service with the older driver, and
+nothing has to be swapped at one moment.
+
+**`round-hyperv` also changes**, and no source of the service, so its round stays unattended:
+
+- `docs/service.md`, "Get it", `docs/driver.md` and the notes in `release.yml`: the service is downloaded at
+  `service/v0.1.0`, its archive checked against the `.sha256` before it is opened. Building it with Go stays,
+  second. This is right in the tagged commit, since the archive holds the page.
+- `docs/service.md`, "Install", step 3: it has the reader compare the SHA-256 that `install` prints with the
+  release's `.sha256`. That is the archive's digest and never matches. It is compared with
+  `Get-FileHash` of the unpacked file.
+- `docs/releasing.md`: a tag `service/vX.Y.Z` goes on a commit of the branch whose `ci` passed; the workflow
+  checks its form alone.
+- `AGENTS.md`, "The record": for a released service the commit is its tag's, and the version is not `dev`.
+
+**The swap on the Windows machine** is in `round-proof`'s round, which is therefore attended.
+
+1. The session, not elevated, with no build running: downloads the archive, checks and unpacks it into a
+   directory `S`; copies `%ProgramFiles%\BuildWarden\warden-hyperv-service.exe` and the line of
+   `.dev\hyperv-service-installed` to `S\before`. `uninstall` deletes the installed file, so this copy is the
+   way back.
+2. Jeff, elevated: `S\warden-hyperv-service.exe uninstall`, then `S\warden-hyperv-service.exe install`.
+3. The session writes the record: the commit of `service/v0.1.0` and the SHA-256 `install` printed. Without it
+   every later `windows-hyperv` round is given back. The released service stays installed.
+
+**What it does to a build.** The service makes a build's switch at the start and removes it at the end, and
+carries none of its traffic. The build's switch, the durable network `warden-dev` and its NAT are Windows' own
+and stay through both commands. So a build that runs is not cut off, but one that starts or ends between the
+two commands fails; one that ends then leaves its switch, which `warden clean --driver hyperv` removes once the
+service answers. Hence no build during the swap.
+
+**To undo it:** the same two commands with `S\before\warden-hyperv-service.exe`, and the old line back in the
+record. If `install` says the service is marked for deletion, close the Services console and run it again.
+
+**If its release fails:** before anything is published, the run is run again whole. A fault in the code is
+`service/v0.1.1`, and `round-hyperv`'s texts name that instead, before the driver is tagged.
 
 ## Items
 
@@ -102,7 +152,7 @@ For Jeff to file or strike at the review. All are `fix`: this design is theirs. 
 | `round-container` | container @P | macos-finch, container-any, linux-any, macos-any | `round-warden` | the driver pins an old kit and runs an old relay |
 | `round-qemu` | qemu @P | macos-qemu, linux-kvm | `round-warden` | the same |
 | `round-vz` | vz @P | macos-vz | `round-warden` | the same |
-| `round-hyperv` | hyperv @P | windows-hyperv | `round-warden` | the same, and its guide has the user build warden and the service |
+| `round-hyperv` | hyperv @P | windows-hyperv | `round-warden` | the same, its guide has the user build warden and the service, and the service has no release |
 | `round-firecracker` | firecracker @P | linux-kvm | `round-warden` | the same |
 | `round-registry` | registry @P | none | the five above | the registry's suite is an old pre-release |
 | `round-proof` | buildwarden @P | macos-vz, macos-qemu, macos-finch, linux-kvm, windows-hyperv | `round-registry` | nothing has run the round's released files; the installation page and `INTEGRATION_DRIVER` name older ones |
@@ -110,8 +160,13 @@ For Jeff to file or strike at the review. All are `fix`: this design is theirs. 
 | `program-end` | buildwarden-ai-workflow @main | macos-any | `program-land` | the loop's rules still have a program branch |
 
 `wf` sees merges, not tags. So the first step of each item that needs a tag is to look for the tag's green
-release; when it is missing, the item asks Jeff for it, with the command, as a question that blocks
-`build`. That question is also his notice that the tag is due.
+release; when it is missing, the item asks Jeff for it, with the commit and the commands, as a question that
+blocks `build`. That question is also his notice that the tag is due. `round-relay` asks for rows 1 to 3,
+`round-warden` for 4, the drivers for 5, `round-registry` for 6 and 7, and `round-proof` for the entries. The five
+drivers' questions are one card: his one answer is recorded on each.
+
+These items raise triggers when they are built, since they change guides, workflows and `go.mod`: Jeff then owes
+each a design review before it merges. The five drivers' reviews are put to him on one card.
 
 **program-land's entries**, merged in this order, each `after` the one before: specs, buildwarden, relay,
 container, qemu, vz, hyperv, firecracker, registry. The relay and the drivers have no profile on `main`, so
@@ -144,44 +199,66 @@ proxy-bypasses-relay are free when program-land merges.
 
 ## What only Jeff can do, in order
 
-1. **Now:** answer the question, review this design, file the items.
-2. **Tag the specifications**, when `land-ready` has merged. In a clone of buildwarden-specs, with C the merge commit:
+Where a step is his word, he gives it on a card, and a session does the rest: files the items, writes
+`config.yaml`, records answers. **Tags are the exception:** `LOOP.md`, "Never", lets no agent make one, with him
+there or not, so steps 2 to 5 are his to run. The idea `allow-tag-through-direct-approval` would let a session
+run them on his approval; if he wants that for this round, it is scoped and merged first. Each step is one paste, in
+Git Bash or any shell, in a clone of the repository; run again, it passes over what is already pushed. First, once per shell,
+with `C` the merge commit the card names:
+
+```sh
+git fetch origin
+tag() { git ls-remote --exit-code origin "refs/tags/$1" ||
+  { git tag -f -a -m "$1" "$1" "$C" && git push origin "refs/tags/$1"; }; }
+green() { sleep 30; gh run watch --exit-status \
+  "$(gh run list -w "$2" -b "$1" -L 1 --json databaseId -q '.[0].databaseId')"; }
+```
+
+1. **Now, on one card:** review this design; say that the items are filed, with program-land's entries. `land-ready` also waits for
+   `driver-docs-old-copy-fallback`, whose design review he owes, and `driver-repos-old-container-named`.
+2. **Tag the specifications**, when `land-ready` has merged, in buildwarden-specs:
 
    ```sh
-   git fetch origin && C=<merge commit>
-   tag() { git tag -a -m "$1" "$1" "$C" && git push origin "refs/tags/$1"; }
-   tag conformance/v0.3.0-dev.11      # wait until its release run is green
+   tag conformance/v0.3.0-dev.11 && green conformance/v0.3.0-dev.11 release.yml &&
    for t in relay-claim/v0.2.0-dev.7 relay-guest-api/v0.2.0-dev.6 collector-outputs/v0.2.0-dev.7 \
      collector-inputs/v0.2.0-dev.6 bootstrap-config/v0.2.0-dev.6 executor-initialize/v0.2.0-dev.1 \
      relay-release-forms/v0.1.0-dev.7 relay-shape-linux-vm/v0.1.0-dev.4 relay-shape-hyperv-vm/v0.1.0-dev.2 \
-     relay-shape-oci-image/v0.1.0-dev.2 driver-registry/v0.1.0-dev.2; do tag "$t" || break; done
+     relay-shape-oci-image/v0.1.0-dev.2 driver-registry/v0.1.0-dev.2 \
+     build-ledger/v0.1.0-dev.1 metadata-artifact/v0.1.0-dev.1 metadata-environment/v0.1.0-dev.1 \
+     metadata-environment-container/v0.1.0-dev.1 metadata-http-body/v0.1.0-dev.1 \
+     metadata-http-headers/v0.1.0-dev.1 metadata-http-open/v0.1.0-dev.1 metadata-redacted/v0.1.0-dev.1 \
+     environment-oci-image/v0.1.0-dev.1 environment-vm-disk-chain/v0.1.0-dev.1; do tag "$t" || break; done
    ```
 
-   Then the ledger's ten, by the loop in the README's "Releases", with `v0.1.0-dev.1` and the same commit.
    One tag to a push: a push of more than three starts no run.
-3. **Tag the relay**, then keep the kernel's source for three years (its `CONTRIBUTING.md`, "Keep the
-   source"): `git tag -a -m v1.0.0-dev.2 v1.0.0-dev.2 <merge commit> && git push origin v1.0.0-dev.2`.
-4. **Tag warden**, the same with `v0.7.0-dev.11`.
-5. **Tag the five drivers** in one sitting, each with `v1.0.0-dev.2` in its own clone; (asked) in hyperv's also
-   `git tag -a -m service/v0.1.0 service/v0.1.0 <merge commit> && git push origin service/v0.1.0`.
-6. **Add the entries**, when `round-registry` has merged. In a clone of the registry, for each of
-   container, qemu, vz, hyperv, firecracker:
-   `go run ./cmd/registry add buildwarden/buildwarden-driver-<name> v1.0.0-dev.2`, then merge the pull request it
-   opens. After each merge the next needs `gh pr update-branch`.
-7. **One landing sitting**, when `round-proof` has merged:
-   - before program-land's build, in `config.yaml`: delete the six `profile: loop-profile.yaml` lines of the
-     relay and the drivers;
-   - registry, Settings, Environments, `github-pages`: add `main` to the deployment branches;
-   - merge the nine pull requests in order;
+3. **Tag the relay**, `tag v1.0.0-dev.2`, then keep the kernel's source for three years (its
+   `CONTRIBUTING.md`, "Keep the source").
+4. **Tag warden**, `tag v0.7.0-dev.11`.
+5. **Tag the service and the five drivers** in one sitting. In hyperv's clone, signed in as an administrator of the
+   organization, since GitHub lets no one else push a full version:
+   `tag service/v0.1.0 && green service/v0.1.0 release-service.yml && tag v1.0.0-dev.2`. In each of the other
+   four, `tag v1.0.0-dev.2`. `C` differs in each.
+6. **Merge one pull request of entries** in the registry, after `round-registry`. On his answer a session copies
+   the entry files of the five releases, byte for byte, to their places on one branch, `add/round`, and opens it; its CI
+   makes every check that `registry add` makes. (`registry add` opens one per driver, and each of the five would
+   have to be brought up to date after the one before.)
+7. **At the Windows machine**, for `round-proof`: `/native attended windows-desktop`, and the two elevated commands
+   of "The swap on the Windows machine".
+8. **One landing sitting**, when `round-proof` has merged:
+   - before program-land's build, his word to delete the six `profile: loop-profile.yaml` lines of the relay
+     and the drivers in `config.yaml`;
+   - registry, Settings, Environments, `github-pages`: add `main` to the deployment branches (any time
+     before; it changes nothing until `main` publishes);
+   - review and merge the nine pull requests, in order;
    - the same page: remove `program/componentization`;
-   - in `config.yaml`: every repository has the one trunk `main`, and the six profiles are back. Say who merges:
-     it is `jeff` everywhere on `main` today, and the Windows machine would have nothing left to merge.
-8. **The relay's kernel update**, any time after its merge: a GitHub App with contents and pull requests
+   - his word for `config.yaml`: every repository has the one trunk `main`, and the six profiles are back; and who
+     merges. It is `jeff` everywhere on `main` today, and the Windows machine would have nothing left to merge.
+9. **The relay's kernel update**, any time after its merge: a GitHub App with contents and pull requests
    write, installed on buildwarden-relay alone; there, Settings, Environments, `appliance-update`, for the default
    branch only, with the secrets `APPLIANCE_UPDATE_APP_ID` and `APPLIANCE_UPDATE_APP_KEY`; the labels
    `appliance-update`, `needs-review` and `qualify`.
-9. **Merge `program-end`** and release the held items.
-10. **Keep the program branches until `rc.1`:** the texts under the round's tags link to them.
+10. **Review and merge `program-end`**, and give his word to release the held items.
+11. **Keep the program branches until `rc.1`:** the texts under the round's tags link to them.
 
 A failed release is run again by "Re-run failed jobs", never all jobs, for the relay and container. A tag is never
 moved: a fault in a released file is a fix and the next `-dev` number, and what pins it moves again.
@@ -194,8 +271,10 @@ moved: a fault in a released file is a fix and the next `-dev` number, and what 
 - The installation page gives the pre-release line until 1.0.0, because the plain line installs the latest
   full release, v0.5.0, which the page no longer describes:
   `curl -sSfL https://raw.githubusercontent.com/buildwarden/buildwarden/main/install.sh | sh -s -- v0.7.0-dev.11`
-- (asked) A release `service/v0.1.0` of buildwarden-driver-hyperv, with
-  `warden-hyperv-service_0.1.0_windows_amd64.zip` and its `.sha256`.
+- A release `service/v0.1.0` of buildwarden-driver-hyperv, with
+  `warden-hyperv-service_0.1.0_windows_amd64.zip` (the program, `LICENSE` and its page) and its `.sha256`.
+  As the only full version there, GitHub marks it the repository's latest release; no text or program of
+  ours reads that mark. `doctor`'s row and `request ping` then say version 0.1.0 where a source build says `dev`.
 - `driver-release`, `check-pins.sh` and `cargo xtask` name `main` where their errors named the program branch.
 - No flag, configuration key or exit code changes.
 
@@ -215,8 +294,10 @@ moved: a fault in a released file is a fix and the next `-dev` number, and what 
 - **`main` accepts more pins than before**, pre-release tags, until 1.0.0. It still accepts nothing a branch
   can change under it.
 - **One branch publishes the registry** at a time, as "Half landed is safe" says.
-- (asked) The service runs as LocalSystem. Its release is not signed, as the driver's is not; the
-  checksum tells that the file is the one released, not who made it.
+- **The service runs as LocalSystem**, and its release is not signed, as the driver's is not: the checksum
+  tells that the file is the one released, not who made it. Its code, its pipe's access and `install`'s
+  checks do not change. Only an administrator of the organization can push its tag, and a `-dev` or `-rc` tag of it
+  publishes nothing.
 - The relay's update key is only in an environment that the default branch alone can use.
 
 ## Tests
@@ -224,7 +305,12 @@ moved: a fault in a released file is a fix and the next `-dev` number, and what 
 - `land-ready`: `check-pins.sh` and `tag.go` each accept a `-dev` on either branch and with no base branch, and
   refuse a commit pin, a `replace` line and a tag on neither branch. The specs' own checks pass on P by the rules
   `main` will have. The release build makes the Windows file.
-- Each round item: its repository's CI, its suites at the new tags, and its hosts, at released pins.
+- Each round item: its repository's CI, its suites at the new tags, and its hosts, at released pins. The
+  drivers' pull requests have the label `release`, for the dry run.
+- `round-hyperv`, on `windows-hyperv`, unattended, with `warden-dev`: AGENTS.md's checks before the round, the static
+  and smoke suites, `doctor --network warden-dev`, and "A release's file". Not the build link's cases: the change does not touch
+  the link's code or its program, and they need both networks and Jeff. In CI, `release-build` makes the
+  service's archive as the tag will. The tag's own run and its publishing are unproved until the tag.
 - program-land: each pull request's own CI against `main`; no text names the program branch but history;
   after each merge, `main`'s run is green and, for the registry, the published address passes the suite. After
   buildwarden's, the installation page's own line installs `v0.7.0-dev.11`: until then `main`'s `install.sh` is
@@ -232,7 +318,9 @@ moved: a fault in a released file is a fix and the next `-dev` number, and what 
 - `round-proof`, **released files only**: `warden` from its release archive, alone in a new directory;
   `WARDEN_DRIVER_DIR` an empty directory; `WARDEN_REGISTRIES`, `WARDEN_CONFIG` and `WARDEN_DRIVER_INSTALL` unset;
   no `warden-driver-*` on `PATH` and no clone in use. The script fetches one https address and writes a file to
-  the output.
+  the output. The commands below are one script on the item's branch, `tools/native/released-files.sh`, which
+  takes warden's version: an unattended session may set a `WARDEN_*` variable only through a branch's own
+  script. What needs root or elevation is outside it, typed as written here.
 
   Each build passes when it exits 0, prints `downloading <driver> 1.0.0-dev.2` and relay 1.0.0-dev.2,
   `driver.json` has `installed_from` and version 1.0.0-dev.2, and `warden inspect out` lists the fetch.
@@ -247,24 +335,28 @@ moved: a fault in a released file is a fix and the next `-dev` number, and what 
   bin/warden build --driver finch --image alpine:3.20 --script build.sh -o out-finch .
   ```
 
-  **Linux** (`linux-kvm`), after the same first two lines
+  **Linux** (`linux-kvm`), after the same first two lines. The driver is given to `setup` by its path, since
+  `sudo` drops the variable and that machine's rules refuse `sudo env`. At the end
+  `sudo systemctl restart warden-firecracker.service` puts the machine's own slots back.
 
   ```sh
   bin/warden driver install firecracker
-  sudo env WARDEN_DRIVER_DIR="$WARDEN_DRIVER_DIR" "$PWD/bin/warden" setup --driver firecracker
+  sudo "$PWD/bin/warden" setup --driver "$WARDEN_DRIVER_DIR/warden-driver-firecracker"
   bin/warden build --driver firecracker --script build.sh -o out-fc .
   bin/warden build --driver qemu --script build.sh -o out-qemu .
   bin/warden build --guest container:linux --image alpine:3.20 --script build.sh -o out-c .
   ```
 
-  **Windows** (`windows-hyperv`), with `warden.exe` from the zip
+  **Windows** (`windows-hyperv`), attended, with `warden.exe` from the zip, after "The swap on the Windows
+  machine"
 
   ```powershell
+  & "$env:ProgramFiles\BuildWarden\warden-hyperv-service.exe" request ping   # "ok":true, "service_version":"0.1.0"
   .\warden.exe driver which
   .\warden.exe build --network warden-dev --script build.ps1 -o out-hv .
+  .\warden.exe doctor --driver hyperv --network warden-dev                    # Network service: version 0.1.0; ends ok
   .\warden.exe build --driver docker --image alpine:3.20 --script build.sh -o out-c .
   ```
 
-  (asked) There Jeff first runs, from an elevated shell, the released `warden-hyperv-service.exe uninstall`
-  and then its `install`, in place of the one built from source; `warden doctor --driver hyperv` then shows
-  version 0.1.0.
+  Nothing of the build stays: no VM and no switch `warden-<id>`. The older service `WardenHyperV`, which
+  `doctor` names there, is another one and is left alone.

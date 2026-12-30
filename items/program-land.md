@@ -41,3 +41,12 @@ In the design (`program-land.design.md`), 2026-12-30:
 - The chain is twelve items, proposed in the design and not filed; this one keeps the nine merges into `main`. The
   loop's own change is its own item, `program-end`, because no machine has the clones both would need.
 - The title's "squash merge" is the old plan: the brief says a merge commit.
+- The service is tagged on the program branch, before the driver and at its commit: its workflow checks no branch,
+  and the driver's texts send the reader to its release.
+- Its page has the reader compare the installed file's digest with the archive's, which never matches: `round-hyperv`
+  corrects it.
+- `round-hyperv` leaves out the build link's cases, which need Jeff there: the change does not touch the link.
+- The registry's five entries are one pull request, not five, and Jeff's merge as before.
+- `round-proof`'s cases are a script on its branch, and firecracker's `setup` gets the driver by its path: the native
+  rules refuse the commands as they were written.
+- The tags stay for Jeff to push: `LOOP.md` lets no agent make one, though past rounds were pushed by a session on his card.
