@@ -418,7 +418,12 @@ marks:
     by: cloud/20261230T161717Z
     when: 2026-12-30T16:34:08Z
     note: 'q2 and q3 applied: the vz driver writes the trust file from the certificate warden puts in the output directory. The gates ran without mtools on PATH, so its tests skipped; the builder ran them with it; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: 084d2fbc738a2b3c090a9b65ff284b3884179388
+      buildwarden/buildwarden-driver-vz: 8fa5220b2c505d7dec3abecaeb2b291246e2be41
+      buildwarden/buildwarden-specs: 144c4ab696eec161fa356505f531a01e1988b41c
     by: cloud/20261230T161717Z
-    until: 2026-12-30T18:36:18Z
+    when: 2026-12-30T16:43:47Z
+    note: 'delta pass: no fix finding open; three notes filed (f16, f17, f18). The trust file, hdiutil and the keychain can only be proved on the Mac'
