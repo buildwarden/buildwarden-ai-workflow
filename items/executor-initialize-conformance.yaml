@@ -63,6 +63,14 @@ questions:
     asked_at: 2026-12-30T02:03:09Z
     answer: 'Yes, a build may add its own (2026-12-29 18:38 PT, in words): "It''s okay for there to be other certificate authorities installed as there''s nothing inherently insecure since the relay is still the only available endpoint"'
     answered_at: 2026-12-30T02:45:52Z
+  - id: q2
+    text: macOS 27.2.1 refuses to let root mark the relay's certificate as trusted. Should the separate vz driver write the trust file (/private/var/protected/trustd/private/Admin.plist) on each build's disk clone before it boots, the agent then checking the trust and stopping without it, or should macOS builds go on without the trust and say so?
+    options:
+      - The vz driver writes it before boot (recommended; the only way that fully worked, 2.5 to 3 s a build, an undocumented Apple file)
+      - Go on without it, with a line in the build's output; go get and Swift downloads keep failing in macOS guests
+    blocks: validate/macos-vz
+    by: cloud/20261229T235502Z
+    asked_at: 2026-12-30T02:46:03Z
 findings:
   - id: f1
     class: fix
