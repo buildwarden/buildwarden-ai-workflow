@@ -83,6 +83,16 @@ findings:
       buildwarden/buildwarden: 75a13f36e242936eb556d63e86182ed046836bf6
       buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
       buildwarden/buildwarden-specs: 5c258e76d5cc5e2d4dbaff53ab2f5a79bc51ef64
+  - id: f4
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden-specs:relay-guest-api/v1.md:898
+    text: 'The divergence entry D12 is still here, though the design says the entries D12, D13 and D14 go, and this change makes it false: it says that the reference executor started with no gateway polls http://artifacts/health and gives up after 60 s, and that the executor side is in executor-initialize, which no longer has it. Trigger: anyone reading relay-guest-api v1.md at this head. GUEST-32 (line 469) and the comment of the case notFound (cases/artifacts.go) point at it. Fix: drop the entry and its two references, as was done for D13 in GUEST-54, keep the sentence that there is no such path, and add it to the relay-guest-api changelog.'
+    by: cloud/20261229T235502Z
+    found_at:
+      buildwarden/buildwarden: 75a13f36e242936eb556d63e86182ed046836bf6
+      buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
+      buildwarden/buildwarden-specs: 5c258e76d5cc5e2d4dbaff53ab2f5a79bc51ef64
 marks:
   - step: design
     result: pass
