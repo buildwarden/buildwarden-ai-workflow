@@ -233,6 +233,16 @@ findings:
       buildwarden/buildwarden: 51f8f520aebdc03201e5603266f1026b56d14d81
       buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
       buildwarden/buildwarden-specs: 209aaec58c17bb50eca187950966d1c4f3a9008a
+  - id: f14
+    class: note
+    rule: pins
+    where: buildwarden/buildwarden:tools/conformance/pin-specs.sh:259
+    text: 'What is left of f7: the pin outlasts a tag of the harness anywhere but on the pinned commit itself. There Go gives the tag for the commit (checked with a public module), hpin equals hv, no replace line is written, and the pin job fails on each pull request that starts it until the pins are written again. The comment in the script knows the case; CONTRIBUTING.md ("Tagging the harness or the specification leaves such a pin good"), the header of check-pins.sh and the item note do not say it. It cannot happen while the tags go on a later commit of the specs trunk than the one pinned. TestPinSpecsSuiteOutlastsTheHarnessTag puts its tag on another commit.'
+    by: cloud/20261229T235502Z
+    found_at:
+      buildwarden/buildwarden: 51f8f520aebdc03201e5603266f1026b56d14d81
+      buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
+      buildwarden/buildwarden-specs: 209aaec58c17bb50eca187950966d1c4f3a9008a
 marks:
   - step: design
     result: pass
