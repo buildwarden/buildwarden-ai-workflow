@@ -9,7 +9,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| executor-initialize-conformance | 4 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
+| executor-initialize-conformance | 4 | working | build (cloud, leased to cloud/20261229T235502Z) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
@@ -126,12 +126,15 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | inspect-cut-off-shown-as-failure | 157 | idea |  |
 | ledger-format-suite | 158 | idea |  |
 | specs-relay-unaffected-paths | 159 | idea |  |
+| e2e-build-output-flake | 160 | idea |  |
+| missing-build-output-log-named | 161 | idea |  |
+| vz-unused-account-code | 162 | idea |  |
 
 114 items have merged (`items/done/`).
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
-- executor-initialize-conformance: design-review: the final design review, for seam (the texts of executor-initialize and bootstrap-config change, the conformance harness gains an executor role, and how warden pins those two specifications), security (how exclusive trust is installed on Linux, and failed trust and network steps stop the build; bootstrap/ and a CI workflow change), surface (new error lines, builds that now stop, and flags that are now refused)
+- executor-initialize-conformance: q2 (blocks validate/macos-vz): macOS 27.2.1 refuses to let root mark the relay's certificate as trusted. Should the separate vz driver write the trust file (/private/var/protected/trustd/private/Admin.plist) on each build's disk clone before it boots, the agent then checking the trust and stopping without it, or should macOS builds go on without the trust and say so?
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -251,6 +254,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - inspect-cut-off-shown-as-failure: an idea to scope: warden inspect prints a red cross and '1 unclosed channels' when a request was still open at the build's end, though the relay rule GUEST-61 cuts it off by design: say what it means, and that it can be the guest system's own traffic (seen on Hyper-V: Windows asking displaycatalog.mp.microsoft.com)
 - ledger-format-suite: an idea to scope: The ledger format gets numbered requirements and a conformance suite in buildwarden-specs, as every other seam there has: ledger-specs-move moves its documents as they are
 - specs-relay-unaffected-paths: an idea to scope: buildwarden-specs has no loop profile and buildwarden-relay's lists no native.unaffected.macos-any, so a README or comment change there sends the whole Mac round again (ledger-specs-move, 2026-12-29): state which paths a host's cases do not touch
+- e2e-build-output-flake: an idea to scope: TestE2EBuild in buildwarden's cmd/warden can miss the fake driver's first line under load: it failed once in a full make test beside other work, and passed 3 of 3 alone
+- missing-build-output-log-named: an idea to scope: When the build environment exits before anything was printed, warden's error sends the user to a build-output.log that does not exist
+- vz-unused-account-code: an idea to scope: The vz driver's code that would create a `warden` account in the macOS guest and log it in (createWardenUser, enableAutoLogin, suppressSetupAssistant in internal/vz/image.go) is called by nothing, so `image prepare` makes no account and no user is logged in: remove it, or call it?
 
 ## Notes
 
