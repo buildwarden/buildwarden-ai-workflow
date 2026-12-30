@@ -40,3 +40,7 @@ settings are not read when another driver is selected, as in v0.6.0 (behaviour 1
 One refusal more than the table says (f1): the Hyper-V driver refuses a `--network` or `[vm] network` name that is not 1 to
 32 lowercase letters, digits and inner hyphens. v0.6.0 checked no name. Decision 35 of the Hyper-V driver's design names this
 break, and the error says how to move to a new name.
+
+## Decided by Jeff
+
+- 2026-12-30 11:28 PT (card, "Approve the small style-check fix (buildwarden pull request 227)?"): "Approve".
