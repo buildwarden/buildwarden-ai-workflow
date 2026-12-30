@@ -5,18 +5,18 @@ priority: 2
 brief:
   problem: The componentization program is finished on program/componentization in nine repositories and on none of their main branches. The parts are pinned to each other at mixed pre-releases and commits, the release rules and the registry's publishing name the program branch, and main accepts pins to full releases only.
   use_cases:
-  - Someone installs the round's released warden on a Mac, Windows or Linux machine, and it fetches each driver from the registry and builds, with nothing built from source.
-  - A contributor clones any repository and finds on main what the program made, its rules and guides naming main.
-  - Jeff merges one pull request per repository into main, each already tested as one linked set.
+    - Someone installs the round's released warden on a Mac, Windows or Linux machine, and it fetches each driver from the registry and builds, with nothing built from source.
+    - A contributor clones any repository and finds on main what the program made, its rules and guides naming main.
+    - Jeff merges one pull request per repository into main, each already tested as one linked set.
   out_of_scope:
-  - 'Any 1.0.0-rc.1 tag and the move of every version to 1.0.0: they follow relay-post-quantum-certificates and the security items (Jeff, 2026-12-30).'
-  - Post-quantum certificates, the security items held until now, and the wider rework of the guides.
-  - Deleting the program branches, which is Jeff's.
+    - 'Any 1.0.0-rc.1 tag and the move of every version to 1.0.0: they follow relay-post-quantum-certificates and the security items (Jeff, 2026-12-30).'
+    - Post-quantum certificates, the security items held until now, and the wider rework of the guides.
+    - Deleting the program branches, which is Jeff's.
   approach: 'A. Ready the program branch: the red style check, the drivers'' guides, and the release rules, so that main accepts pre-release tags and pins until 1.0.0. B. One linked -dev round there, in dependency order: specifications (harness, eleven specifications, the ledger''s ten documents), relay, warden, the five separate driver repositories, registry entries; then builds with released files only on all three machines. C. One merge commit per repository into main, specifications first; the registry publishes from main; the loop''s rules drop the program branch and the held items resume. The plan Jeff approved: https://claude.ai/artifact/MMQKiw2bVU12cB8HdHYKXJ'
   alternatives:
-  - 'Cut the round as v1.0.0-rc.1 and take post-quantum in rc.2: Jeff saves the rc name until that work is in.'
-  - 'Merge into main first and cut the round there: every pin change would wait for Jeff''s merge.'
-  - 'A squash merge per repository, as Decision 12 said: main''s rules allow a merge commit alone in most repositories, and a squash drops the tags'' history and tier 1''s trailers.'
+    - 'Cut the round as v1.0.0-rc.1 and take post-quantum in rc.2: Jeff saves the rc name until that work is in.'
+    - 'Merge into main first and cut the round there: every pin change would wait for Jeff''s merge.'
+    - 'A squash merge per repository, as Decision 12 said: main''s rules allow a merge commit alone in most repositories, and a squash drops the tags'' history and tier 1''s trailers.'
 work:
   - repository: buildwarden/buildwarden
     trunk: main
@@ -32,3 +32,7 @@ questions:
     asked_at: 2026-11-22T23:39:47Z
     answer: 'resume it (card, 2026-12-30 10:13 PT: ''Yes, bring me a landing plan'')'
     answered_at: 2026-12-30T18:14:00Z
+leases:
+  - step: design
+    by: cloud/20261230T192905Z
+    until: 2026-12-30T21:30:28Z
