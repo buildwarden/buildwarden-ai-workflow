@@ -8,3 +8,7 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/tier1-release-diff-red
+leases:
+  - step: build
+    by: cloud/20261230T181624Z
+    until: 2026-12-30T20:16:38Z
