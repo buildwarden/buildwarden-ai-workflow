@@ -1,3 +1,12 @@
 item: driver-repos-old-container-named
 title: The vz driver's errors and guide still say to use --driver container, and the container drivers' guide and native cases still run the old copy, which warden refuses by name after driver-auto-install
-priority: 146
+kind: fix
+priority: 3
+after:
+  - driver-docs-old-copy-fallback
+brief:
+  problem: 'The separate vz driver''s errors, and the lines of its guide that quote them, tell the user to use --driver container, which warden refuses: name the drivers that exist (finch, podman, docker, qemu).'
+work:
+  - repository: buildwarden/buildwarden-driver-vz
+    trunk: program/componentization
+    branch: feat/driver-repos-old-container-named
