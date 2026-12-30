@@ -78,6 +78,18 @@ Not here: N2, the executor's proxy transport, is `proxy-bypasses-relay`.
   native case 3 on macos-vz decides whether that works in the guest.
 - `implementations.yml` builds warden-io from the release's tag, since no release has it as a file of its own, and
   runs the two suites with cases for an executor.
+- After the first review and the first native rounds:
+  - A failed network step is reported too, as the brief asks (f9). The design's INIT-43 kept it to the console. The
+    executor writes the line, waits for the relay as a build would, 60 s at most, and then reports: a report sent
+    at once could meet a relay that is still starting, or a Windows guest without its lease. A refused argument, or
+    a relay that never answers, still leaves the line on the guest's console alone.
+  - Exclusive replaces a link whose target cannot be written, or that leads to itself, as the old agent did
+    (f2, by decision 3). Any other link is written through and kept.
+  - A pin at a commit always takes the harness from that commit, tagged or not, so tagging the harness does not turn
+    the `pin` job red (f7).
+- A path that goes (f5): on Enterprise Linux 9 and 10 there is no `/etc/ssl/certs/ca-certificates.crt` any more, since
+  only the old agent made it. A script that has the path in it, and not `SSL_CERT_FILE` or its like, passed and
+  will not. The book's baseline page says so.
 - `go test`'s limit in buildwarden-specs is 30 minutes, for the images that the first run on a host prepares.
 
 ## Merge order
@@ -85,5 +97,5 @@ Not here: N2, the executor's proxy transport, is `proxy-bypasses-relay`.
 buildwarden-specs first, with a merge commit, since buildwarden pins a commit of it; then buildwarden.
 buildwarden-driver-vz at any time.
 
-Once `conformance/v0.3.0-dev.11` is tagged, `check-pins` wants the two pins written again without their `replace`
-line, so that round moves buildwarden's pins right after the tags; until then its `pin` job is red on any pull request.
+The tags of the next specs round leave buildwarden's two pins at a commit good on the program trunk; they move to the
+tags before the program lands, since `main` takes no commit.

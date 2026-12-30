@@ -54,9 +54,10 @@ modes: only the relay's certificate, or the relay's beside the system's own.
 | INIT-20 | Linux, append: `update-ca-certificates` absent: the certificate is appended to the system bundle, as today. Present and failing: stops. A failed write, or a bundle that does not hold the certificate afterwards, stops (N30) |
 | INIT-21, 22 | macOS and Windows, append: the system's trust store MUST take the certificate, or `initialize` stops (N30) |
 | INIT-23 | macOS and Windows, exclusive: MUST stop before it changes any trust, as BOOTCFG-8 (N28) |
-| INIT-43 | With a gateway whose relay has answered, and without `--hold`, a step that fails before the script MUST be reported: its error line to `POST http://<gateway>:8300/v1/output`, then `POST http://<gateway>:8300/v1/complete?code=1`, 10 s each at most. A report that fails is ignored. The exit status stays 1 (D13) |
+| INIT-43 | With a gateway whose relay has answered, and without `--hold`, a step that fails before the script MUST be reported: its error line to `POST http://<gateway>:8300/v1/output`, then `POST http://<gateway>:8300/v1/complete?code=1`, 10 s each at most. A report that fails is ignored. The exit status stays 1 (D13). A failed network step is reported too: its line is on the console at once, the executor then waits for the relay as INIT-16 and INIT-17 have it, 60 s at most, and reports when the relay answers. Where it does not, the line stays on the console alone. A refused argument (INIT-5, INIT-6, INIT-15) is not reported |
 
-INIT-43 uses the gateway's address, not `artifacts/exit`, because the step that failed may be the one that makes
+The network step comes before the wait, when the relay may still be starting or a Windows guest may have no
+lease yet, so a report sent at once could be lost. INIT-43 uses the gateway's address, not `artifacts/exit`, because the step that failed may be the one that makes
 names resolve. The relay already serves that path (GUEST-39).
 
 **INIT-19, exclusive on Linux.** The executor MUST:
@@ -66,7 +67,9 @@ names resolve. The relay already serves that path (GUEST-39).
   `/etc/pki/ca-trust/extracted`, `pem/*-ca-bundle.pem`, `openssl/ca-bundle.trust.crt` and
   `pem/directory-hash`. In `/etc/pki/tls/certs` it removes the certificate-hash links and keeps other files;
 - write through symbolic links and keep them. Today it replaces the `/etc/ssl/certs` link of Red Hat style
-  systems by a directory, and every later upgrade or reinstall of `ca-certificates` in the build fails on it;
+  systems by a directory, and every later upgrade or reinstall of `ca-certificates` in the build fails on it.
+  Only where a link's target cannot be written, or the link leads to itself, does a file (for `/etc/ssl/certs`, a
+  directory) with the relay's certificate take the link's place, as today: such an image keeps working (decision 3);
 - where `/etc/pki/ca-trust` exists, write `/etc/pkcs11/modules/p11-kit-trust.module` so that p11-kit's only
   trust source is the relay's certificate. `update-ca-trust` then writes only that certificate to every file it
   makes, Java's included. No package owns the file, so a reinstall leaves it;
@@ -154,7 +157,8 @@ buildwarden's pins move to them before the program lands, as `check-pins` refuse
 
 A failed setup shows its line in the build's output, then `build exited with code 1`. Today only the guest's
 console has the line, and the build says that the environment exited before the build completed. If the relay
-itself was never reached, it stays as it is today. The exit status of the agent stays 1.
+itself was never reached, or the agent refused its arguments, it stays as it is today. The exit status of the agent
+stays 1.
 
 Lines that are new, after `warden-io: `:
 
@@ -189,6 +193,10 @@ which is what warden sends to Linux guests.
 **Builds that fail today and will pass:** on Red Hat style systems, one that upgrades or reinstalls
 `ca-certificates`.
 
+**A path that goes:** on Enterprise Linux 9 and 10 the build's CA variables name `/etc/pki/tls/certs/ca-bundle.crt`,
+and `/etc/ssl/certs/ca-certificates.crt`, which only the old agent made there, is gone. A script that has that path
+in it, and not the variable, passes today and will not.
+
 `warden-io trust` installs through the same code, so it too fails where it used to continue.
 
 ## Defaults and fallbacks
@@ -219,8 +227,8 @@ relay and the driver's network, and neither changes. The change tightens:
 
 | Use case | What proves it |
 |---|---|
-| 1, a failed step stops and is named | Suite: the certificate, config, trust store or script refused or broken; the resolver or a bundle not writable; no gateway; unknown argument; `--ip`. Each: the line, the completion with code 1, status 1, and no script run. Go tests of the macOS and Windows steps, with their commands replaced |
-| 2, exclusive | Suite, on all five guests: only the relay's certificate is accepted after `initialize`, after a reinstall of the certificates package and after the system's update tool. Go tests for the error on macOS and Windows |
+| 1, a failed step stops and is named | Suite: the certificate, config, trust store or script refused or broken; the resolver or a bundle not writable; no gateway; unknown argument; `--ip`. Each: the line, status 1, and no script run; and, but for a refused argument, the completion with code 1. Go tests of the macOS and Windows steps, with their commands replaced |
+| 2, exclusive | Suite, on all five guests: only the relay's certificate is accepted after `initialize`, after a reinstall of the certificates package and after the system's update tool. On Debian also: the hook restores every file, not `/etc/ssl/certs` alone, and a link into a read-only store is replaced. Go tests for the error on macOS and Windows |
 | 3, someone else's agent | Suite against the model agent: each planted fault fails the cases of its requirement, and no other fault passes |
 
 Also: images with neither certificates nor `update-ca-certificates` still build; `check-pins` accepts a commit
