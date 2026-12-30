@@ -40,7 +40,10 @@ marks:
     by: host:macos-any/macbook.attended-20261230T183239Z
     when: 2026-12-30T18:34:07Z
     note: make build and make test, and the rest of testing.md's macOS commands, each exit 0, uncached; evidence/tier1-release-diff-red/macos-any-14421aeaba4b.md
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: 14421aeaba4b9561e31f9331bdb0f8a81b6cf015
     by: cloud/20261230T181624Z
-    until: 2026-12-30T20:31:55Z
+    when: 2026-12-30T18:37:01Z
+    note: 'full pass: the release''s comparison is clean, the ten excuses hold; one note, f1'
