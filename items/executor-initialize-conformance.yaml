@@ -133,6 +133,16 @@ findings:
       buildwarden/buildwarden: 75a13f36e242936eb556d63e86182ed046836bf6
       buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
       buildwarden/buildwarden-specs: 5c258e76d5cc5e2d4dbaff53ab2f5a79bc51ef64
+  - id: f9
+    class: fix
+    rule: brief
+    where: buildwarden/buildwarden-specs:executor-initialize/v1.md:479
+    text: 'The first use case of the brief is not met for the network step on any system: a build that "cannot be pointed at the relay" stops, but its output does not name the step. INIT-43 reports a failure only once the relay has answered the wait, and the network step comes before the wait. The suite holds agents to that silence (case "a resolver file that cannot be written stops" asserts nothing is reported). Trigger: an unwritable /etc/resolv.conf on Linux, or an unwritable hosts file on Windows, as the windows-hyperv round saw in its case 2, where a report sent at that moment to the gateway address arrived. The design contradicts itself: "Builds ... its output names the step" in native case 2, against INIT-43. Fix: ask Jeff, since it changes a seam: report a failed network step too, by the gateway address and within the limits INIT-43 already sets; then the text, the suite case, the model agent and warden-io follow. Otherwise the native case and "What a user sees" say that such a step is named on the guest console alone.'
+    by: cloud/20261229T235502Z
+    found_at:
+      buildwarden/buildwarden: 75a13f36e242936eb556d63e86182ed046836bf6
+      buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
+      buildwarden/buildwarden-specs: 5c258e76d5cc5e2d4dbaff53ab2f5a79bc51ef64
 marks:
   - step: design
     result: pass
