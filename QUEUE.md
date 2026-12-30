@@ -6,7 +6,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 | Item | Priority | State | Owed |
 |---|---|---|---|
-| program-land | 2 | needs-jeff | design (cloud, waits for q2) |
+| program-land | 2 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | relay-claim-attempt-timeout | 2 | held |  |
 | driver-docs-old-copy-fallback | 3 | needs-jeff | design-review (jeff); build (cloud, waits for design-review) |
 | driver-repos-old-container-named | 3 | queued | build (cloud, waits for driver-docs-old-copy-fallback) |
@@ -140,7 +140,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
-- program-land: q2 (blocks design): Should the round include the first release of the Hyper-V network service, as service/v0.1.0? No build runs on Windows without that service, it has never been released, and today a user must build it with Go, against use case 1 (nothing built from source). The brief's list of tags does not name it. Its release rule, yours, takes full version numbers only, and only you can push the tag. Only the parts of the design marked (asked) depend on this: one tag, the hyperv guide and the Windows test.
+- program-land: design-review: the final design review, for seam (where a pre-release belongs changes in the ledger's README, the harness and the driver contract, and every specification is tagged again), security (driver-release accepts pre-releases from two branches for a while, main accepts pre-release pins, the registry's publishing branch moves, a LocalSystem service has its first, unsigned release, and the loop's own rules change), surface (a Windows archive of warden, the service's first release, new install commands and default relays), departure (the brief puts everything in one item; the design spreads it over twelve and keeps the nine merges here)
 - driver-docs-old-copy-fallback: design-review: the final design review, for surface (the branch changes docs/guide.md, docs/how-it-works.md, docs/releasing.md)
 
 ## As Jeff chooses, 4: saved for scoping
