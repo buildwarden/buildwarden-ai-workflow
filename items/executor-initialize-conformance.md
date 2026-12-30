@@ -100,6 +100,15 @@ Not here: N2, the executor's proxy transport, is `proxy-bypasses-relay`.
 - A path that goes (f5): on Enterprise Linux 9 and 10 there is no `/etc/ssl/certs/ca-certificates.crt` any more, since
   only the old agent made it. A script that has the path in it, and not `SSL_CERT_FILE` or its like, passed and
   will not. The book's baseline page says so.
+- After the second review:
+  - The hook follows links itself, and not by `readlink -f`, whose Busybox form answers otherwise than GNU's for a
+    target that is missing (f10). The suite runs both of the hook's cases on Alpine too.
+  - In a directory of certificates the links with a bundle's name are written last, by `initialize` and the hook, since
+    one may lead to a file there that is removed. The hook also makes a target's missing directory, as `initialize` did.
+  - A build address on Windows that is no IPv4 address is refused with the other arguments: at once and unreported (f11).
+  - The suite judges a file by the certificates in it, not by its bytes (f12). The model agent writes
+    `ca-bundle.trust.crt` in OpenSSL's trusted form, so that the suite is held to taking it.
+  - f13, which the old agent does too, is the idea `java-store-epoch-old-red-hat`.
 - `go test`'s limit in buildwarden-specs is 30 minutes, for the images that the first run on a host prepares.
 
 ## Merge order
@@ -107,5 +116,7 @@ Not here: N2, the executor's proxy transport, is `proxy-bypasses-relay`.
 buildwarden-specs first, with a merge commit, since buildwarden pins a commit of it; then buildwarden.
 buildwarden-driver-vz at any time.
 
-The tags of the next specs round leave buildwarden's two pins at a commit good on the program trunk; they move to the
+The tags of the next specs round leave buildwarden's two pins at a commit good on the program trunk, unless
+`conformance/v0.3.0-dev.11` goes on the pinned commit itself: the `pin` job then fails until `make pin-specs` has
+written them again (f14). They move to the
 tags before the program lands, since `main` takes no commit.

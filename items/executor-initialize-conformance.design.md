@@ -179,6 +179,7 @@ Lines that are new, after `warden-io: `:
 | No gateway | `network config: no gateway: pass --gateway=<address> or set WARDEN_GATEWAY` |
 | Bad gateway | `network config: --gateway "<value>" is not an IPv4 address` |
 | `--ip` on Linux or macOS | `network config: --ip is for Windows guests only: remove it` |
+| Bad build address on Windows | `network config: --ip "<value>" is not an IPv4 address, alone or with its prefix length` (or `WARDEN_IP`) |
 | `WARDEN_IP` on Linux or macOS | `network config: WARDEN_IP is for Windows guests only: unset it` |
 | Unknown argument | `initialize: unknown argument "<argument>"` |
 | Flag with no value | `initialize: --<flag> needs a value` |
@@ -240,7 +241,7 @@ relay and the driver's network, and neither changes. The change tightens:
 | Use case | What proves it |
 |---|---|
 | 1, a failed step stops and is named | Suite: the certificate, config, trust store or script refused or broken; the resolver or a bundle not writable; no gateway; unknown argument; `--ip`. Each: the line, status 1, and no script run; and, but for a refused argument, the completion with code 1. Go tests of the macOS and Windows steps, with their commands replaced |
-| 2, exclusive | Suite, on all five guests: only the relay's certificate is accepted after `initialize`, after a reinstall of the certificates package and after the system's update tool. On Enterprise Linux 9 and 10 and Fedora also: an authority the build adds, either way, is trusted beside it, as is one of the image's from the next update, and none of the distribution's is; it fails for an agent that forbids the first and for one that lets the last back. On Debian also: the hook restores every file, not `/etc/ssl/certs` alone, and a link into a read-only store is replaced. Go tests for the error on macOS and Windows |
+| 2, exclusive | Suite, on all five guests: only the relay's certificate is accepted after `initialize`, after a reinstall of the certificates package and after the system's update tool. On Enterprise Linux 9 and 10 and Fedora also: an authority the build adds, either way, is trusted beside it, as is one of the image's from the next update, and none of the distribution's is; it fails for an agent that forbids the first and for one that lets the last back. On Debian and Alpine also: the hook restores every file, not `/etc/ssl/certs` alone, and writes through relative links whatever directory it runs in. On Debian also: a link into a read-only store is replaced. Go tests for the error on macOS and Windows |
 | 3, someone else's agent | Suite against the model agent: each planted fault fails the cases of its requirement, and no other fault passes |
 
 Also: images with neither certificates nor `update-ca-certificates` still build; `check-pins` accepts a commit
