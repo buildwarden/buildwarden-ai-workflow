@@ -18,9 +18,10 @@ modes: the relay's certificate in place of the system's own roots, or beside the
 4. **D12, D13 and D14 are all fixed.** Each is a few lines, each leaves a user with silence or a 60 s wait
    today, and the suite would otherwise hold other agents to behaviour we call wrong. N2 and N24 stay recorded.
 5. **Exclusive on Linux works through each system's own certificate tools**, so that the distribution's roots do
-   not come back when a build runs them. On Red Hat style systems a build may add an authority of its own beside
-   the relay's (Jeff, q1: the relay is still the only endpoint); on Debian and Alpine the tool drops it. On Red Hat style systems that is one p11-kit configuration file;
-   on Debian and Alpine it is the existing hook, widened. Replacing files alone does not last.
+   not come back when a build runs them. On Red Hat style systems that is one p11-kit configuration
+   file, under which a build may add an authority of its own beside the relay's (Jeff, q1: the relay is still the
+   only endpoint). On Debian and Alpine it is the existing hook, widened, which drops such an authority. Replacing
+   files alone does not last.
 6. **The agent does not run `update-ca-trust`.** Minimal images that build today lack what it needs.
 7. **The suite is for Linux guests.** It needs a system it can throw away for each case, which a container gives
    and Windows and macOS do not. Their requirements stay in `not-machine-checked.txt`, with that reason.
@@ -89,8 +90,7 @@ update tool. What exclusive means for another authority, by family:
 - Debian and Alpine: the relay's certificate alone. The hook drops any other, from the image or the build, each
   time `update-ca-certificates` runs. Making them match is a saved idea, `exclusive-own-authority-debian-alpine`.
 
-The document
-says what it does not hold: a program that carries its own roots (Node, Python's `certifi`, a JDK's own
+The document says what it does not hold: a program that carries its own roots (Node, Python's `certifi`, a JDK's own
 `cacerts` where the baseline does not reach it); a build that, as root, undoes this configuration; and on Red Hat
 style systems the extracted Java and EDK2 stores until `update-ca-trust` first runs.
 
