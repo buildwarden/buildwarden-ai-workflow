@@ -46,6 +46,12 @@ Not here: N2, the executor's proxy transport, is `proxy-bypasses-relay`.
   inherently insecure since the relay is still the only available endpoint". So a build may add its own. Applied:
   under exclusive, p11-kit reads the relay's certificate and `/etc/pki/ca-trust/source`, not the distribution's
   folder.
+- 2026-12-29 20:31 PT (q2, after the two ways were laid out: the vz driver writes macOS's trust file on each build's
+  disk copy before it boots, or builds go on without the trust and say so): "Let's go with option 1 for now but we
+  should revisit this in more detail as a follow up to see if there's an officially supported way to add a new
+  trusted root certificate over command line, but for now the workaround is fine". He was told: the file is
+  undocumented, the agent checks the trust and stops without it, 3 s a build, Apple's own requests in the ledger with
+  some left open.
 
 ## Since the note was written
 
