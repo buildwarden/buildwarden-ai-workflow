@@ -30,6 +30,19 @@ triggers:
     why: the branch changes docs/guide.md, docs/how-it-works.md, docs/releasing.md
     by: wf
     raised_at: 2026-12-30T19:51:56Z
+findings:
+  - id: f1
+    class: fix
+    rule: Build
+    where: buildwarden/buildwarden-driver-vz:Makefile:118
+    text: 'The renumbering of macos-vz''s cases left two references behind, though the note says the references move too. Makefile:118 says ''macos-vz''s case 12 (AGENTS.md)'' for relay-vm-size and Makefile:121 ''its case 8'' for relay-vm-reset; those cases are now 10 and 7. Trigger: a native session or a reader who follows the Makefile''s pointer at this head lands on case 12, a release''s file, and case 8, upstream_allow. Fix: ''case 10'' and ''case 7'' in that comment, or name each case by its title, so that no later renumbering breaks it.'
+    by: cloud/20261230T192905Z
+    found_at:
+      buildwarden/buildwarden-driver-container: 5d76220e79e0af5010d16864f63742d4536c84b3
+      buildwarden/buildwarden-driver-firecracker: b393fe5f866d4874ea025d9338f6a46947c90eef
+      buildwarden/buildwarden-driver-hyperv: fc9665eeb33eca9cbf2af263cff792442f18d5ba
+      buildwarden/buildwarden-driver-qemu: 27622e5e2b26c8c0f06d77917f2b771f9d619b00
+      buildwarden/buildwarden-driver-vz: 8c0a635d4e03685d8394bbc563221afaf5472bd9
 marks:
   - step: build
     result: pass
