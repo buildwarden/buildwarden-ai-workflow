@@ -307,6 +307,16 @@ findings:
       buildwarden/buildwarden: 084d2fbc738a2b3c090a9b65ff284b3884179388
       buildwarden/buildwarden-driver-vz: 8fa5220b2c505d7dec3abecaeb2b291246e2be41
       buildwarden/buildwarden-specs: 144c4ab696eec161fa356505f531a01e1988b41c
+  - id: f17
+    class: note
+    rule: accuracy
+    where: buildwarden/buildwarden-driver-vz:internal/vz/driver.go:206
+    text: 'removeWorkDir takes a mnt directory that is there for a disk that is still attached. trustRelay also leaves mnt when the disk was detached and only os.Remove(mnt) failed, as when hdiutil or Spotlight leaves something in it: the build then ends with "directory not empty", and the driver leaves the work directory and says that its disk is still attached, which it is not. Nothing is lost but the disk space. That hdiutil removes its mount points under -mountroot on detach is what the stand-in of the tests assumes and only the macos-vz round shows; were it not so, every build would stop there.'
+    by: cloud/20261230T161717Z
+    found_at:
+      buildwarden/buildwarden: 084d2fbc738a2b3c090a9b65ff284b3884179388
+      buildwarden/buildwarden-driver-vz: 8fa5220b2c505d7dec3abecaeb2b291246e2be41
+      buildwarden/buildwarden-specs: 144c4ab696eec161fa356505f531a01e1988b41c
 marks:
   - step: design
     result: pass
