@@ -43,7 +43,9 @@ Not here: N2, the executor's proxy transport, is `proxy-bypasses-relay`.
   today and would stop, and the gap on Red Hat style images.
 - 2026-12-29 18:38 PT (q1, asked whether Red Hat style builds should stop trusting certificate authorities they
   install themselves): "It's okay for there to be other certificate authorities installed as there's nothing
-  inherently insecure since the relay is still the only available endpoint". So a build may add its own.
+  inherently insecure since the relay is still the only available endpoint". So a build may add its own. Applied:
+  under exclusive, p11-kit reads the relay's certificate and `/etc/pki/ca-trust/source`, not the distribution's
+  folder.
 
 ## Since the note was written
 
@@ -90,6 +92,11 @@ Not here: N2, the executor's proxy transport, is `proxy-bypasses-relay`.
     (f2, by decision 3). Any other link is written through and kept.
   - A pin at a commit always takes the harness from that commit, tagged or not, so tagging the harness does not turn
     the `pin` job red (f7).
+- After q1's answer: the rule is the folder's, whoever put an authority there. One that the base image already has
+  in `/etc/pki/ca-trust/source` is out of the bundles when the script starts, and back in them from the next
+  `trust anchor --store` or `update-ca-trust`. Telling the image's from the build's would take a list of our own.
+  Debian and Alpine still drop every other authority; matching them is the idea
+  `exclusive-own-authority-debian-alpine`.
 - A path that goes (f5): on Enterprise Linux 9 and 10 there is no `/etc/ssl/certs/ca-certificates.crt` any more, since
   only the old agent made it. A script that has the path in it, and not `SSL_CERT_FILE` or its like, passed and
   will not. The book's baseline page says so.
