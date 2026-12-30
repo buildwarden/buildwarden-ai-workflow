@@ -203,6 +203,16 @@ findings:
       buildwarden/buildwarden: 51f8f520aebdc03201e5603266f1026b56d14d81
       buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
       buildwarden/buildwarden-specs: 209aaec58c17bb50eca187950966d1c4f3a9008a
+  - id: f11
+    class: fix
+    rule: 'design (INIT-43: a refused build address is not reported)'
+    where: buildwarden/buildwarden:cmd/warden-io/initialize.go:55
+    text: 'On Windows a build address that is no IPv4 address is now waited for and reported as a failed network step. INIT-43, as this delta writes it, says that initialize MUST report nothing and end without a wait for a build address that it refuses, and the design says that a refused argument is not reported. splitCIDR refuses the value inside configureNetwork, whose every error now goes to networkFailed. Trigger, by reading: on a Windows guest, initialize --gateway=192.0.2.1 --ip=relay (or WARDEN_IP=relay). Before c3db7922 it stopped at once; now it waits up to 60 s, the whole of it where the guest has no other address, and then reports. Fix: have addresses() check the value where takesBuildAddress is true, as it checks the gateway, with a test that nothing is asked of the relay.'
+    by: cloud/20261229T235502Z
+    found_at:
+      buildwarden/buildwarden: 51f8f520aebdc03201e5603266f1026b56d14d81
+      buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
+      buildwarden/buildwarden-specs: 209aaec58c17bb50eca187950966d1c4f3a9008a
 marks:
   - step: design
     result: pass
