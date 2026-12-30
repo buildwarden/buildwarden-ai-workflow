@@ -431,3 +431,6 @@ leases:
   - step: validate/windows-hyperv
     by: host:windows-hyperv/windows-desktop.attended-20261230T164433Z
     until: 2026-12-31T12:44:40Z
+  - step: validate/macos-any
+    by: host:macos-any/macbook.attended-20261230T164446Z
+    until: 2026-12-31T12:44:53Z
