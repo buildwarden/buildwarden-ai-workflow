@@ -213,6 +213,16 @@ findings:
       buildwarden/buildwarden: 51f8f520aebdc03201e5603266f1026b56d14d81
       buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
       buildwarden/buildwarden-specs: 209aaec58c17bb50eca187950966d1c4f3a9008a
+  - id: f12
+    class: fix
+    rule: brief (the suite judges another agent by its specification)
+    where: buildwarden/buildwarden-specs:executor-initialize/cases/trust.go:238
+    text: 'The new check onlyCA compares each file with the CA file byte for byte (cmp -s), which INIT-19 does not ask: it asks that the CA be the only certificate in the file. The cases that use it, "the hook of update-ca-certificates restores every file ..." and "exclusive replaces a link ...", therefore fail an agent that meets the document. Trigger: an agent that writes /etc/pki/ca-trust/extracted/openssl/ca-bundle.trust.crt in OpenSSL''s trusted form (BEGIN TRUSTED CERTIFICATE, as Red Hat''s own update-ca-trust does), or that puts a comment line above the certificate. rootFiles and relayAndOwn accept both, so it passes on el9, el10 and fedora and fails these two on Debian. Fix: judge by the certificates in each file, as relayAndOwn does; or, if the same bytes are meant, that is a new requirement in INIT-19 and a question to Jeff.'
+    by: cloud/20261229T235502Z
+    found_at:
+      buildwarden/buildwarden: 51f8f520aebdc03201e5603266f1026b56d14d81
+      buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
+      buildwarden/buildwarden-specs: 209aaec58c17bb50eca187950966d1c4f3a9008a
 marks:
   - step: design
     result: pass
