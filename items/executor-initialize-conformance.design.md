@@ -138,6 +138,12 @@ heading. README's index and conventions gain the role, and `implementations.yml`
   pin alone. `executor-initialize` and `bootstrap-config` are pinned so.
 - `tools/conformance/targets/warden-io.toml`, and a job on Ubuntu in `conformance.yml` that also starts on a
   change to `cmd/warden-io/**` or `bootstrap/**`. A person runs `make conformance TARGETS=warden-io`.
+- The driver contract gains DRV-92 (Jeff, q3): before it sends `claimed`, the orchestrator writes the relay's
+  certificate as `ca.cert.pem` in the build's output directory, in place of any file of that name, and leaves it until
+  the driver has torn down; without the file the claim has failed. A driver never takes a file it finds before
+  `claimed` for this build's, and does not change it. warden has always done its half, so nothing in it changes and
+  the contract stays version 1: no message, field or schema type changes. The contract's suite writes the file and
+  checks that the driver leaves it.
 - Docs: the book's `baseline`, `overview`, `seams` and `network-isolation` pages; `in-vm-executor.md`
   (EXEC-02 to 04), `bootstrap.md` (deviation D4, below), and TEST-05 in `testing.md`.
 
@@ -145,11 +151,13 @@ heading. README's index and conventions gain the role, and `implementations.yml`
 
 The boot script runs `initialize --gateway="$GW"`. Its test then refuses `--ip`. Case 13 of `AGENTS.md`, which
 puts a locally built agent into a clone of the image, also replaces the boot script in the clone, since the new
-agent refuses the old script's `--ip`. The pin of warden does not move.
+agent refuses the old script's `--ip`. The pin of warden does not move. The contract's suite at that pin does not
+write the certificate, so until the pin moves, case 5 of `AGENTS.md` runs the suite of buildwarden's own checkout.
 
 **The trust file.** Once warden has claimed the relay, and before the guest boots, the driver:
 
-1. makes the file's text from the relay's certificate: its SHA-1 fingerprint, its DER issuer and serial number, and
+1. reads the certificate from `ca.cert.pem` in the output directory, where DRV-92 has warden put it, and makes the
+   file's text from it: its SHA-1 fingerprint, its DER issuer and serial number, and
    no restriction, which is how macOS writes a trusted root;
 2. attaches the build's clone (`hdiutil attach -nobrowse -mountroot <work directory>/mnt`), without `sudo`;
 3. writes `private/var/protected/trustd/private/Admin.plist` on the Data volume, making no directory and following no
@@ -158,9 +166,12 @@ agent refuses the old script's `--ip`. The pin of warden does not move.
 
 A failure stops the build before any guest starts, with an error that says what failed, and the clone is detached by
 force. A driver that is killed over it leaves that to `reap`, which waits for a `hdiutil` still at work, detaches the
-clone and then removes the work directory. The prepared image is never written.
+clone and then removes the work directory. The prepared image is never written. A stop that comes meanwhile is
+answered once the clone is detached, and no guest boots.
 
-**Where the certificate comes from is open (q3):** the driver contract gives a driver none.
+**A certificate of an earlier build is never taken.** An output directory can be used again. The driver reads the file
+before it reports its relay and again after `claimed`. Each relay makes a certificate of its own, so a file that is
+the same both times is an earlier build's. It is an error, as is a file that is missing or cannot be read.
 
 The driver's record of the environment, `vm-disk-chain/v1`, does not cover the file, and cannot: the relay signs it at
 the claim, whose answer is the first to hold the certificate. The guide says so.
@@ -218,7 +229,8 @@ Lines that are new, after `warden-io: `:
 The "(continuing)", "(expected)" and "applying append" lines go.
 
 From the vz driver, before any guest starts: `ERROR: making the relay's certificate trusted in the macOS guest: <what
-failed>`, with a `To fix:` line.
+failed>`, with a `To fix:` line. A certificate that is missing, unreadable or an earlier build's has the same line,
+naming the file, and the fix is another output directory.
 
 After an update of macOS that moves or changes the trust file, a user sees one of three things: that error of the
 driver's; the agent's line above; or, with an image whose agent is older than the check, a build that goes on and whose
@@ -302,7 +314,11 @@ in the build's output.
 | 3, someone else's agent | Suite against the model agent: each planted fault fails the cases of its requirement, and no other fault passes |
 
 Also: images with neither certificates nor `update-ca-certificates` still build; `check-pins` accepts a commit
-for a program trunk and refuses it for `main`; vz's boot script has no `--ip`.
+for a program trunk and refuses it for `main`; vz's boot script has no `--ip`. For DRV-92: warden's own session and
+sequence, with a relay that takes the claim, against a driver that reads the file at `claimed` and at the end, in a new
+output directory, one used before and one that cannot be written; two builds of warden into one directory, end to end;
+the suite against a fake that changes the file. In vz, a whole build with stand-ins for the VMs and the Mac's tools:
+the order of claim, attach, detach and boot, each kind of missing certificate, a stop at each point, and `--keep-vms`.
 
 Linux needs no VM: the driver decides how the agent arrives, not what it does. Native cases, one unattended
 round per host:
@@ -320,7 +336,9 @@ round per host:
   4. A build interrupted while its clone is attached (warden interrupted; the driver killed; its process group killed)
      leaves, after `warden clean`, no attached disk, no work directory and no process.
   5. Two builds started together pass: their clones may be attached at once, with the same volume IDs.
-  6. The prepared image's digest is what it was before the round.
+  6. Two builds, one after the other, into the same output directory with `--no-compress` pass.
+  7. The contract's suite, from buildwarden's branch, passes.
+  8. The prepared image's digest is what it was before the round.
 - **windows-hyperv**, with the driver built in a scratch folder on this item's buildwarden branch, not
   committed:
   1. A build passes; the certificate is in the machine's Root store, and the hosts file has no added empty line.

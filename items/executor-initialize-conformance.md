@@ -55,7 +55,7 @@ Not here: N2, the executor's proxy transport, is `proxy-bypasses-relay`.
 - 2026-12-30 08:16 PT (card, "Accept one exception to the bootstrap rules, on macOS VMs only?"): "Accept the
   exception". This is the acceptance BOOT-07 asks for, of deviation D4 and its comparison in the design.
 - 2026-12-30 08:16 PT (q3, card, "How should the vz driver get the relay's certificate for the trust file?"): "The
-  file warden already writes".
+  file warden already writes". Applied: the driver contract's DRV-92, its suite, and vz's build step.
 
 ## Since the note was written
 
@@ -125,6 +125,15 @@ Not here: N2, the executor's proxy transport, is `proxy-bypasses-relay`.
     every HTTPS connection, so no other root serves one.
   - `reap` detaches a clone that a killed driver left attached. The state file's format is as it was.
   - buildwarden's bootstrap model gains the deviation D4; the design has the comparison that its rule BOOT-07 asks for.
+- After q3's answer:
+  - The contract keeps version 1 and no pin of warden moves: DRV-92 writes down what warden always did. The four other
+    drivers never read or write the file, and work with either suite.
+  - The vz driver tells an earlier build's certificate from this one's by its content: the file must differ from what it
+    was before the relay was reported.
+  - A stop between the claim and the guest's boot ends the build with no guest and no error. A clone that the Mac will
+    not let go of keeps its work directory, whose files would else be deleted through the mounted volumes.
+  - The suite at vz's pin does not write the file, so vz's native case 5 runs the suite of buildwarden's checkout until
+    the pin moves.
 - `go test`'s limit in buildwarden-specs is 30 minutes, for the images that the first run on a host prepares.
 
 ## Merge order
