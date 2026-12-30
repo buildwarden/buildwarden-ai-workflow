@@ -75,3 +75,6 @@ leases:
   - step: review
     by: cloud/20261229T235502Z
     until: 2026-12-30T03:41:55Z
+  - step: validate/windows-hyperv
+    by: host:windows-hyperv/windows-desktop.attended-20261230T014229Z
+    until: 2026-12-30T21:42:36Z
