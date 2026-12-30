@@ -193,6 +193,16 @@ findings:
       buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
       buildwarden/buildwarden-specs: c3a761955cb631f4672926cc6224c4ff679a3c9e
     closed_by: cloud/20261229T235502Z
+  - id: f10
+    class: fix
+    rule: 'design (INIT-19: the hook restores every file)'
+    where: buildwarden/buildwarden:cmd/warden-io/trust_linux.go:81
+    text: 'On Alpine the update-ca-certificates hook can write the CA into the build''s working directory, leave a system bundle a dangling link, and exit 0. put() finds a link''s target by "readlink -f". Busybox''s gives a relative link whose target is missing as a path from the current directory, not from the link''s own, and fill() has just removed the files such links lead to. "new" then succeeds there and put returns. Trigger, run in the suite''s own Alpine image: before initialize, /etc/ssl/certs/ca-bundle.crt is a relative link to ca-bundle-2024.crt beside it (or /etc/ssl/cert.pem to certs/ca-bundle.crt, with a certs folder in the working directory). initialize is right; the hook, run from /src, leaves /src/ca-bundle-2024.crt and a dangling ca-bundle.crt. Debian''s readlink is right, so TestTrustHookRestoresEveryFile and the Debian-only suite case "the hook ... restores every file" pass. Fix: resolve from the link''s own directory (cd there before readlink, or follow the link in the script), and hold it on Alpine.'
+    by: cloud/20261229T235502Z
+    found_at:
+      buildwarden/buildwarden: 51f8f520aebdc03201e5603266f1026b56d14d81
+      buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
+      buildwarden/buildwarden-specs: 209aaec58c17bb50eca187950966d1c4f3a9008a
 marks:
   - step: design
     result: pass
