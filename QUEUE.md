@@ -9,7 +9,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| executor-initialize-conformance | 4 | needs-jeff | build (cloud, waits for q3) |
+| executor-initialize-conformance | 4 | needs-host | validate/macos-any (host:macos-any); validate/macos-vz (host:macos-vz); validate/windows-hyperv (host:windows-hyperv) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
@@ -134,10 +134,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | macos-supported-root-trust | 165 | idea |  |
 
 114 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- executor-initialize-conformance: q3 (blocks build): How should the separate vz driver get the relay's certificate that it writes into macOS's trust file (q2)? The design has the driver write it and does not say from where. The driver contract gives a driver nothing: warden claims the relay, and its message 'claimed' is empty. warden does write the certificate to <output>/ca.cert.pem before it sends 'claimed', but the contract does not promise it, and the contract's own test suite does not write it, so a driver that needs the file would fail that suite on a Mac (case 5 of vz's list). Both ways change the driver contract and its suite in buildwarden, which is yours to decide. Only the driver's use of the certificate waits: the agent, the specification and the code that writes the trust file do not depend on it.
 
 ## As Jeff chooses, 4: saved for scoping
 
