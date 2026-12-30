@@ -1,0 +1,3 @@
+item: vz-unused-account-code
+title: 'The vz driver''s code that would create a `warden` account in the macOS guest and log it in (createWardenUser, enableAutoLogin, suppressSetupAssistant in internal/vz/image.go) is called by nothing, so `image prepare` makes no account and no user is logged in: remove it, or call it?'
+priority: 162
