@@ -317,6 +317,16 @@ findings:
       buildwarden/buildwarden: 084d2fbc738a2b3c090a9b65ff284b3884179388
       buildwarden/buildwarden-driver-vz: 8fa5220b2c505d7dec3abecaeb2b291246e2be41
       buildwarden/buildwarden-specs: 144c4ab696eec161fa356505f531a01e1988b41c
+  - id: f18
+    class: note
+    rule: accuracy
+    where: buildwarden/buildwarden-specs:executor-initialize/v1.md:497
+    text: INIT-43 says that a build address the executor refuses is not reported, and cites INIT-5, INIT-6 and INIT-15. INIT-15 is about POSIX guests alone, and no requirement (INIT-3, INIT-4, INIT-14) says that a Windows executor refuses an --ip or WARDEN_IP that is no IPv4 address, which warden-io now does at once (f11). One clause in INIT-14 or INIT-3 would say it.
+    by: cloud/20261230T161717Z
+    found_at:
+      buildwarden/buildwarden: 084d2fbc738a2b3c090a9b65ff284b3884179388
+      buildwarden/buildwarden-driver-vz: 8fa5220b2c505d7dec3abecaeb2b291246e2be41
+      buildwarden/buildwarden-specs: 144c4ab696eec161fa356505f531a01e1988b41c
 marks:
   - step: design
     result: pass
