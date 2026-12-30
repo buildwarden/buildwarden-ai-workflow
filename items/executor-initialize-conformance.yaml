@@ -73,6 +73,16 @@ findings:
       buildwarden/buildwarden: 75a13f36e242936eb556d63e86182ed046836bf6
       buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
       buildwarden/buildwarden-specs: 5c258e76d5cc5e2d4dbaff53ab2f5a79bc51ef64
+  - id: f3
+    class: fix
+    rule: 'design (completeness: a decision with no test that fails without it)'
+    where: buildwarden/buildwarden:cmd/warden-io/trust_linux.go:78
+    text: 'Nothing tests that the update-ca-certificates hook restores every file and not /etc/ssl/certs alone, which is the gap N3 was filed for. Trigger: with the parts of trustHook for /etc/pki/tls/certs, directory-hash and the other bundles deleted, go test ./cmd/warden-io passes, and so do the suite cases "exclusive holds on debian" and "exclusive holds on alpine", while in Debian an /etc/ssl/cert.pem with other roots keeps them after update-ca-certificates. No public guest image has such a file beside that tool, and the model agent has no such fault (no-hook removes the whole hook). Fix: in the suite, a Debian guest given /etc/ssl/cert.pem and /etc/pki/tls/certs (a bundle and a hash link) before initialize, other roots put back in them, the tool run, each held to the relay certificate alone; and a model fault whose hook restores /etc/ssl/certs only.'
+    by: cloud/20261229T235502Z
+    found_at:
+      buildwarden/buildwarden: 75a13f36e242936eb556d63e86182ed046836bf6
+      buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
+      buildwarden/buildwarden-specs: 5c258e76d5cc5e2d4dbaff53ab2f5a79bc51ef64
 marks:
   - step: design
     result: pass
