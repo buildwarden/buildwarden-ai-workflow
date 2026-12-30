@@ -32,6 +32,14 @@ questions:
     asked_at: 2026-11-22T23:39:47Z
     answer: 'resume it (card, 2026-12-30 10:13 PT: ''Yes, bring me a landing plan'')'
     answered_at: 2026-12-30T18:14:00Z
+  - id: q2
+    text: 'Should the round include the first release of the Hyper-V network service, as service/v0.1.0? No build runs on Windows without that service, it has never been released, and today a user must build it with Go, against use case 1 (nothing built from source). The brief''s list of tags does not name it. Its release rule, yours, takes full version numbers only, and only you can push the tag. Only the parts of the design marked (asked) depend on this: one tag, the hyperv guide and the Windows test.'
+    options:
+      - Yes, service/v0.1.0 with the five drivers (recommended). Costs one more tag from you, one elevated reinstall on the Windows machine, and a first full version number, unsigned, before 1.0
+      - 'No, not in this round. Costs use case 1 on Windows: the guide keeps telling the user to build the service with Go, and the test uses the one already installed'
+    blocks: design
+    by: cloud/20261230T192905Z
+    asked_at: 2026-12-30T19:45:35Z
 leases:
   - step: design
     by: cloud/20261230T192905Z
