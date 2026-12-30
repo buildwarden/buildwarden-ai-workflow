@@ -367,3 +367,7 @@ marks:
     by: cloud/20261229T235502Z
     when: 2026-12-30T04:16:31Z
     note: 'f10, f11, f12, f14, f15 fixed: specs PR 37 at 44a0e8e, buildwarden PR 226 at 2e558b7, vz unchanged; suite 45 of 45 and 6 of 6; the macOS keychain step waits for q2; gates run with mtools off PATH; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+leases:
+  - step: build
+    by: cloud/20261230T043150Z
+    until: 2026-12-30T06:32:18Z
