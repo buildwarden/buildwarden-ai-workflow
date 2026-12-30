@@ -36,3 +36,7 @@ settings are not read when another driver is selected, as in v0.6.0 (behaviour 1
 - The hyperv driver was run on Linux, where it stops at the Windows privilege or service check. That the build and
   `image prepare` get the three settings was read from the driver's own resolution of them there, not seen on Windows.
 - The trailers must reach `main`: a merge commit keeps them, a squash would lose them.
+
+One refusal more than the table says (f1): the Hyper-V driver refuses a `--network` or `[vm] network` name that is not 1 to
+32 lowercase letters, digits and inner hyphens. v0.6.0 checked no name. Decision 35 of the Hyper-V driver's design names this
+break, and the error says how to move to a new name.
