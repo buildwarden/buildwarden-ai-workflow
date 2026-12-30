@@ -8,8 +8,8 @@ declares, because their drivers do, and two exported types in `internal/config` 
 their comments. The ten are excused by three `Tier1-Allow` trailers on the commit, one per old file.
 
 Each of the ten was tried as someone with an old command line or `warden.toml` would, with this `warden` and the
-qemu and hyperv drivers built from their 1.0.0-dev.1 tags, beside v0.6.0's `warden`. None is ignored in silence
-by the driver it is for.
+qemu and hyperv drivers built from their 1.0.0-dev.1 tags, beside v0.6.0's `warden`. Each is
+still read by the driver that did so in v0.6.0, for what it did there.
 
 | Old form | Now | Named by |
 |---|---|---|
@@ -31,6 +31,8 @@ settings are not read when another driver is selected, as in v0.6.0 (behaviour 1
 
 ## Known
 
+- `image prepare --force` does nothing for a Linux image of the qemu driver, and says nothing. That was so in
+  v0.6.0 too, so it is no break; it is the idea `image-prepare-force-linux-ignored`.
 - The hyperv driver was run on Linux, where it stops at the Windows privilege or service check. That the build and
   `image prepare` get the three settings was read from the driver's own resolution of them there, not seen on Windows.
 - The trailers must reach `main`: a merge commit keeps them, a squash would lose them.
