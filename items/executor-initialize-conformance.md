@@ -54,6 +54,8 @@ Not here: N2, the executor's proxy transport, is `proxy-bypasses-relay`.
   some left open.
 - 2026-12-30 08:16 PT (card, "Accept one exception to the bootstrap rules, on macOS VMs only?"): "Accept the
   exception". This is the acceptance BOOT-07 asks for, of deviation D4 and its comparison in the design.
+- 2026-12-30 08:16 PT (q3, card, "How should the vz driver get the relay's certificate for the trust file?"): "The
+  file warden already writes".
 
 ## Since the note was written
 
