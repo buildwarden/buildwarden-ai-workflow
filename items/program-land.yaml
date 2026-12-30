@@ -40,6 +40,8 @@ questions:
     blocks: design
     by: cloud/20261230T192905Z
     asked_at: 2026-12-30T19:45:35Z
+    answer: Yes, release service v0.1.0 with the five drivers (card, 2026-12-30 15:38 PT)
+    answered_at: 2026-12-30T23:39:12Z
 leases:
   - step: design
     by: cloud/20261230T192905Z
