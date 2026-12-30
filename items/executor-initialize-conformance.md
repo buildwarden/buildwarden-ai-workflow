@@ -68,8 +68,22 @@ Not here: N2, the executor's proxy transport, is `proxy-bypasses-relay`.
 - The suite runs Linux guests only, in docker. Windows and macOS are held by warden-io's own tests and the
   native rounds.
 - vz's native case 13 also replaces the boot script when it puts a new agent into a clone.
+- Built, beyond the design's text: a target file may have a `name`, as its example has. The prepared guest images
+  stay on the host (`bw-conformance-guest:*`). A suite's command is built with `CGO_ENABLED=0` in buildwarden, as
+  it is released, since a copy of it is the stand-in relay in its container.
+- On Red Hat style systems the build's CA variables now name `/etc/pki/tls/certs/ca-bundle.crt` under exclusive,
+  the first bundle of INIT-26 that exists, where the old agent's own directory made it
+  `/etc/ssl/certs/ca-certificates.crt`. Both hold the relay's certificate alone.
+- macOS append is judged by the status of `security add-trusted-cert`, run after `authorizationdb` allowed it;
+  native case 3 on macos-vz decides whether that works in the guest.
+- `implementations.yml` builds warden-io from the release's tag, since no release has it as a file of its own, and
+  runs the two suites with cases for an executor.
+- `go test`'s limit in buildwarden-specs is 30 minutes, for the images that the first run on a host prepares.
 
 ## Merge order
 
 buildwarden-specs first, with a merge commit, since buildwarden pins a commit of it; then buildwarden.
 buildwarden-driver-vz at any time.
+
+Once `conformance/v0.3.0-dev.11` is tagged, `check-pins` wants the two pins written again without their `replace`
+line, so that round moves buildwarden's pins right after the tags; until then its `pin` job is red on any pull request.
