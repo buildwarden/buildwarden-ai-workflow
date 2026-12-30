@@ -113,6 +113,16 @@ findings:
       buildwarden/buildwarden: 75a13f36e242936eb556d63e86182ed046836bf6
       buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
       buildwarden/buildwarden-specs: 5c258e76d5cc5e2d4dbaff53ab2f5a79bc51ef64
+  - id: f7
+    class: note
+    rule: pins
+    where: buildwarden/buildwarden:tools/conformance/check-pins.sh:14
+    text: 'Read from the scripts, not run: once conformance/v0.3.0-dev.11 is tagged, make pin-specs writes the two modules without their replace line, so the pin job fails on every pull request that starts the conformance workflow until the pins move. This is new: the pins at a commit until now, the ten of the ledger, name no harness. Only the item note says so; CONTRIBUTING.md, "make pin-specs", and the header of this script do not. The failure prints the command that mends it.'
+    by: cloud/20261229T235502Z
+    found_at:
+      buildwarden/buildwarden: 75a13f36e242936eb556d63e86182ed046836bf6
+      buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
+      buildwarden/buildwarden-specs: 5c258e76d5cc5e2d4dbaff53ab2f5a79bc51ef64
 marks:
   - step: design
     result: pass
