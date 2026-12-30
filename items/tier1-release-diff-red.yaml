@@ -16,6 +16,15 @@ triggers:
     why: the branch changes internal/config/config.go
     by: wf
     raised_at: 2026-12-30T18:30:48Z
+findings:
+  - id: f1
+    class: note
+    rule: UX-03
+    where: buildwarden/buildwarden:commit 14421aea, Tier1-Allow cmd/warden/host.go:1
+    text: 'The reason recorded for --network leaves out one refusal. The trailer says the hyperv driver ''still takes them, or says what to add'', and the commit lists what it asks more of as a missing name and --nat-prefix without --host-ip. It also refuses a network name that is not 1 to 32 lowercase letters, digits and inner hyphens; v0.6.0 checked no name. Seen with the 1.0.0-dev.1 driver: warden setup --driver hyperv --network ''my net!'' and the same on doctor are refused, and [vm] network is held to the same check. UX-03 allows it, so the excuse stands: k3-hyperv-binary decision 35 (Jeff''s) names the break, and the error says how to move to a new name. Suggested: add decision 35 and this refusal to the note''s table, which becomes the PR description.'
+    by: cloud/20261230T181624Z
+    found_at:
+      buildwarden/buildwarden: 14421aeaba4b9561e31f9331bdb0f8a81b6cf015
 marks:
   - step: build
     result: pass
