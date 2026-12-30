@@ -83,6 +83,12 @@ findings:
       buildwarden/buildwarden: 75a13f36e242936eb556d63e86182ed046836bf6
       buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
       buildwarden/buildwarden-specs: 5c258e76d5cc5e2d4dbaff53ab2f5a79bc51ef64
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden: 51f8f520aebdc03201e5603266f1026b56d14d81
+      buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
+      buildwarden/buildwarden-specs: 209aaec58c17bb50eca187950966d1c4f3a9008a
+    closed_by: cloud/20261229T235502Z
   - id: f2
     class: fix
     rule: design
