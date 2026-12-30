@@ -1,0 +1,3 @@
+item: exclusive-own-authority-debian-alpine
+title: Under exclusive trust a build on Debian or Alpine can add a certificate authority of its own, as on Red Hat style systems, where today the update-ca-certificates hook drops it
+priority: 163
