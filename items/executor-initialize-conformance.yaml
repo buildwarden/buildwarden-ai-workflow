@@ -454,3 +454,7 @@ marks:
     by: host:macos-vz/macbook.attended-20261230T164446Z
     when: 2026-12-30T17:53:16Z
     note: all eight cases of the design; f17's assumption and the plain build with today's agent both hold; AGENTS.md cases 3 (sudo) and 14 (no release label) not run; evidence/executor-initialize-conformance/macos-vz-084d2fbc738a.md
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261230T175503Z
+    until: 2026-12-30T19:55:22Z
