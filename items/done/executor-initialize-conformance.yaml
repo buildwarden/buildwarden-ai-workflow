@@ -454,7 +454,12 @@ marks:
     by: host:macos-vz/macbook.attended-20261230T164446Z
     when: 2026-12-30T17:53:16Z
     note: all eight cases of the design; f17's assumption and the plain build with today's agent both hold; AGENTS.md cases 3 (sudo) and 14 (no release label) not run; evidence/executor-initialize-conformance/macos-vz-084d2fbc738a.md
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: 084d2fbc738a2b3c090a9b65ff284b3884179388
+      buildwarden/buildwarden-driver-vz: 8fa5220b2c505d7dec3abecaeb2b291246e2be41
+      buildwarden/buildwarden-specs: 144c4ab696eec161fa356505f531a01e1988b41c
     by: machine:windows-desktop/windows-desktop.20261230T175503Z
-    until: 2026-12-30T19:55:22Z
+    when: 2026-12-30T17:55:44Z
+    note: merged as buildwarden/buildwarden 80b9f02f949c3fd7dd579331051d00540a14b607, buildwarden/buildwarden-driver-vz 590f39f12f820c6466c1d57897f75037358f47fe, buildwarden/buildwarden-specs bb83905c56d297f62dcabbf62b2daac8210a41e9
