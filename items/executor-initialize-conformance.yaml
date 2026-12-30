@@ -356,7 +356,12 @@ marks:
     by: cloud/20261229T235502Z
     when: 2026-12-30T03:25:23Z
     note: 'delta pass: f1, f2, f3, f4 and f9 are really fixed and q1''s answer is carried; new: f10 the Alpine hook can write the CA into the build''s folder and leave a bundle link dangling; f11 a malformed --ip on Windows waits up to 60 s and is reported; f12 two suite cases compare bytes that INIT-19 does not ask for'
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 2e558b7d40e0417ab54b874c62c6df52fa9f0556
+      buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
+      buildwarden/buildwarden-specs: 44a0e8efc1ac87a41a2120f9fbb6c32111945230
     by: cloud/20261229T235502Z
-    until: 2026-12-30T06:15:54Z
+    when: 2026-12-30T04:16:31Z
+    note: 'f10, f11, f12, f14, f15 fixed: specs PR 37 at 44a0e8e, buildwarden PR 226 at 2e558b7, vz unchanged; suite 45 of 45 and 6 of 6; the macOS keychain step waits for q2; gates run with mtools off PATH; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
