@@ -203,6 +203,12 @@ findings:
       buildwarden/buildwarden: 51f8f520aebdc03201e5603266f1026b56d14d81
       buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
       buildwarden/buildwarden-specs: 209aaec58c17bb50eca187950966d1c4f3a9008a
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden: 2e558b7d40e0417ab54b874c62c6df52fa9f0556
+      buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
+      buildwarden/buildwarden-specs: 44a0e8efc1ac87a41a2120f9fbb6c32111945230
+    closed_by: cloud/20261229T235502Z
   - id: f11
     class: fix
     rule: 'design (INIT-43: a refused build address is not reported)'
