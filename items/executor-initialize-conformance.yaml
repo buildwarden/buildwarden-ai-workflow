@@ -52,6 +52,15 @@ triggers:
     by: cloud/20261229T224546Z
     raised_at: 2026-12-29T22:58:32Z
     reviewed_at: 2026-12-29T23:55:04Z
+questions:
+  - id: q1
+    text: On Red Hat style images, may a build still add a certificate authority of its own to the system's store under exclusive trust (f1)? It can today, because exclusive trust does not fully hold there; on Debian and Alpine the hook already drops such an authority.
+    options:
+      - No, only the relay's certificate, as on Debian and Alpine (recommended)
+      - Yes, a build may add its own; exclusive then means the relay's certificate plus what the build adds
+    blocks: review
+    by: cloud/20261229T235502Z
+    asked_at: 2026-12-30T02:03:09Z
 findings:
   - id: f1
     class: fix
