@@ -243,6 +243,16 @@ findings:
       buildwarden/buildwarden: 51f8f520aebdc03201e5603266f1026b56d14d81
       buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
       buildwarden/buildwarden-specs: 209aaec58c17bb50eca187950966d1c4f3a9008a
+  - id: f15
+    class: note
+    rule: accuracy
+    where: buildwarden/buildwarden:bootstrap/bootstrap.go:25
+    text: 'Two comments still say what exclusive meant before q1''s answer: TrustExclusive "makes the warden CA the only system root" here, and "exclusive makes the relay CA the only system root" in cmd/warden-io/trust_linux.go:218. On Red Hat style systems a build may add its own beside it. BOOTCFG-7 and baseline.md have the new words.'
+    by: cloud/20261229T235502Z
+    found_at:
+      buildwarden/buildwarden: 51f8f520aebdc03201e5603266f1026b56d14d81
+      buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
+      buildwarden/buildwarden-specs: 209aaec58c17bb50eca187950966d1c4f3a9008a
 marks:
   - step: design
     result: pass
