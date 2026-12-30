@@ -52,7 +52,10 @@ marks:
     result: pass
     by: jeff
     when: 2026-12-30T19:29:09Z
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: 14421aeaba4b9561e31f9331bdb0f8a81b6cf015
     by: machine:windows-desktop/windows-desktop.20261230T193002Z
-    until: 2026-12-30T21:30:33Z
+    when: 2026-12-30T19:30:42Z
+    note: merged as buildwarden/buildwarden 7b631c5d27dadb4e0865d99d9f4844d2812a9822
