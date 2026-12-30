@@ -20,3 +20,7 @@ work:
   - repository: buildwarden/buildwarden-driver-hyperv
     trunk: program/componentization
     branch: feat/driver-docs-old-copy-fallback
+leases:
+  - step: build
+    by: cloud/20261230T192905Z
+    until: 2026-12-30T21:30:16Z
