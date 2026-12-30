@@ -9,7 +9,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| executor-initialize-conformance | 4 | working | build (cloud, leased to cloud/20261229T235502Z) |
+| executor-initialize-conformance | 4 | working | validate/macos-any (host:macos-any); validate/macos-vz (host:macos-vz, waits for q2); validate/windows-hyperv (host:windows-hyperv); review (cloud) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
@@ -129,6 +129,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | e2e-build-output-flake | 160 | idea |  |
 | missing-build-output-log-named | 161 | idea |  |
 | vz-unused-account-code | 162 | idea |  |
+| exclusive-own-authority-debian-alpine | 163 | idea |  |
+| java-store-epoch-old-red-hat | 164 | idea |  |
 
 114 items have merged (`items/done/`).
 
@@ -257,6 +259,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - e2e-build-output-flake: an idea to scope: TestE2EBuild in buildwarden's cmd/warden can miss the fake driver's first line under load: it failed once in a full make test beside other work, and passed 3 of 3 alone
 - missing-build-output-log-named: an idea to scope: When the build environment exits before anything was printed, warden's error sends the user to a build-output.log that does not exist
 - vz-unused-account-code: an idea to scope: The vz driver's code that would create a `warden` account in the macOS guest and log it in (createWardenUser, enableAutoLogin, suppressSetupAssistant in internal/vz/image.go) is called by nothing, so `image prepare` makes no account and no user is logged in: remove it, or call it?
+- exclusive-own-authority-debian-alpine: an idea to scope: Under exclusive trust a build on Debian or Alpine can add a certificate authority of its own, as on Red Hat style systems, where today the update-ca-certificates hook drops it
+- java-store-epoch-old-red-hat: an idea to scope: On Enterprise Linux 8 and Amazon Linux 2 and 2023, update-ca-trust inside a build leaves the system's Java store with the image's public roots, because the baseline's SOURCE_DATE_EPOCH=0 makes their p11-kit fail on it; on Amazon Linux 2 the command also exits 1
 
 ## Notes
 
