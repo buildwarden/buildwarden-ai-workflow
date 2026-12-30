@@ -24,3 +24,7 @@ marks:
     by: cloud/20261230T181624Z
     when: 2026-12-30T18:30:48Z
     note: 'tier 1 is clean against v0.6.0 and the trunk: three UX-03 trailers and two doc comments. The gates ran without mtools on PATH'
+leases:
+  - step: review
+    by: cloud/20261230T181624Z
+    until: 2026-12-30T20:31:55Z
