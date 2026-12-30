@@ -89,10 +89,16 @@ marks:
     by: host:macos-any/macbook.attended-20261230T014242Z
     when: 2026-12-30T01:51:06Z
     note: 'The five commands of testing.md, macOS, exit 0. Evidence: evidence/executor-initialize-conformance/macos-any-75a13f36e242.md'
+  - step: validate/macos-vz
+    result: fail
+    at:
+      buildwarden/buildwarden: 75a13f36e242936eb556d63e86182ed046836bf6
+      buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
+      buildwarden/buildwarden-specs: 5c258e76d5cc5e2d4dbaff53ab2f5a79bc51ef64
+    by: host:macos-vz/macbook.attended-20261230T014242Z
+    when: 2026-12-30T01:51:14Z
+    note: 'Case 3: the agent stops at the keychain step, twice the same. macOS 27.2.1 refuses root the change of com.apple.trust-settings.admin (security authorizationdb write: NO (-60005); authd: AuthorizationRightSet not allowed to update right), so add-trusted-cert is denied for want of a dialog. By the design this is a question for Jeff, not a fix for the host to build. Cases 1 and 2 pass; case 4 has no proof of its own, as it stops with case 3''s error. Evidence: evidence/executor-initialize-conformance/macos-vz-75a13f36e242.md'
 leases:
   - step: review
     by: cloud/20261229T235502Z
     until: 2026-12-30T03:44:22Z
-  - step: validate/macos-vz
-    by: host:macos-vz/macbook.attended-20261230T014242Z
-    until: 2026-12-30T21:42:56Z
