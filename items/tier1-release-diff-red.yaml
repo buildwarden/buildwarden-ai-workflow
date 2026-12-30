@@ -1,0 +1,10 @@
+item: tier1-release-diff-red
+title: 'buildwarden''s tier 1 fails on program/componentization, and so would a release: the check against v0.6.0 names ten settings and options that moved to the drivers, as UX-03 allows on the program trunk, and two exported types in internal/config with no comment (red since pull request 224)'
+priority: 1
+red_main:
+  code: 4
+  tests: 0
+work:
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/tier1-release-diff-red
