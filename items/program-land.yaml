@@ -21,6 +21,23 @@ work:
   - repository: buildwarden/buildwarden
     trunk: main
     branch: feat/program-land
+triggers:
+  - kind: seam
+    why: where a pre-release belongs changes in the ledger's README, the harness and the driver contract, and every specification is tagged again
+    by: cloud/20261230T233856Z
+    raised_at: 2026-12-30T23:46:16Z
+  - kind: security
+    why: driver-release accepts pre-releases from two branches for a while, main accepts pre-release pins, the registry's publishing branch moves, a LocalSystem service has its first, unsigned release, and the loop's own rules change
+    by: cloud/20261230T233856Z
+    raised_at: 2026-12-30T23:46:16Z
+  - kind: surface
+    why: a Windows archive of warden, the service's first release, new install commands and default relays
+    by: cloud/20261230T233856Z
+    raised_at: 2026-12-30T23:46:16Z
+  - kind: departure
+    why: the brief puts everything in one item; the design spreads it over twelve and keeps the nine merges here
+    by: cloud/20261230T233856Z
+    raised_at: 2026-12-30T23:46:16Z
 questions:
   - id: q1
     text: 'Held until the program''s end (program-north-star Decision 12): program-land lands the componentization program, so it starts only once every program trunk has the program''s last phase merged. Resume then, or earlier on Jeff''s word for an early landing. Recommended: resume it'
@@ -43,12 +60,9 @@ questions:
     answer: Yes, release service v0.1.0 with the five drivers (card, 2026-12-30 15:38 PT)
     answered_at: 2026-12-30T23:39:12Z
     applied: design
-leases:
+marks:
   - step: design
-    by: cloud/20261230T192905Z
-    until: 2026-12-30T21:42:59Z
-    released: 2026-12-30T19:51:51Z
-    why: waiting on q2
-  - step: design
+    result: pass
     by: cloud/20261230T233856Z
-    until: 2026-12-31T01:39:44Z
+    when: 2026-12-30T23:46:16Z
+    note: finished, q2 applied; twelve items proposed, none filed
