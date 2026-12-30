@@ -248,16 +248,12 @@ marks:
     by: cloud/20261229T235502Z
     when: 2026-12-30T02:02:31Z
     note: 'full pass: f1 Red Hat style builds that add their own root stop; f2 a bundle link to a read-only file stops; f3 the widened Debian/Alpine hook is untested; f4 stale D12 entry; f9 a failed network step is not named in the build''s output'
-leases:
   - step: build
-    by: host:macos-vz/macbook.attended-20261230T015135Z
-    until: 2026-12-30T21:51:41Z
-    released: 2026-12-30T01:51:48Z
+    result: pass
     at:
-      buildwarden/buildwarden: 75a13f36e242936eb556d63e86182ed046836bf6
+      buildwarden/buildwarden: 51f8f520aebdc03201e5603266f1026b56d14d81
       buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
-      buildwarden/buildwarden-specs: 5c258e76d5cc5e2d4dbaff53ab2f5a79bc51ef64
-    why: 'the macOS fail needs Jeff''s choice, which the design reserves to him: macOS 27.2.1 refuses root the change of com.apple.trust-settings.admin, so the agent cannot make the relay''s certificate trusted that way (evidence/executor-initialize-conformance/macos-vz-75a13f36e242.md). windows-hyperv failed too, which this Mac cannot fix or test'
-  - step: build
+      buildwarden/buildwarden-specs: 209aaec58c17bb50eca187950966d1c4f3a9008a
     by: cloud/20261229T235502Z
-    until: 2026-12-30T04:25:58Z
+    when: 2026-12-30T03:15:37Z
+    note: 'f1, f2, f3, f4, f9 fixed and q1 applied: specs PR 37 at 209aaec, buildwarden PR 226 at 51f8f52, vz unchanged; suite 44 of 44 and 6 of 6; the macOS keychain step waits for q2; gates run with mtools off PATH; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
