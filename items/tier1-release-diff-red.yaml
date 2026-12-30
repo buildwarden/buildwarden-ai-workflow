@@ -16,6 +16,7 @@ triggers:
     why: the branch changes internal/config/config.go
     by: wf
     raised_at: 2026-12-30T18:30:48Z
+    reviewed_at: 2026-12-30T19:29:09Z
 findings:
   - id: f1
     class: note
@@ -47,3 +48,7 @@ marks:
     by: cloud/20261230T181624Z
     when: 2026-12-30T18:37:01Z
     note: 'full pass: the release''s comparison is clean, the ten excuses hold; one note, f1'
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-30T19:29:09Z
