@@ -72,6 +72,8 @@ questions:
     blocks: validate/macos-vz
     by: cloud/20261229T235502Z
     asked_at: 2026-12-30T02:46:03Z
+    answer: 'Option 1, the vz driver writes the trust file before boot (2026-12-29 20:31 PT, in words): "Let''s go with option 1 for now but we should revisit this in more detail as a follow up to see if there''s an officially supported way to add a new trusted root certificate over command line, but for now the workaround is fine"'
+    answered_at: 2026-12-30T04:31:59Z
 findings:
   - id: f1
     class: fix
