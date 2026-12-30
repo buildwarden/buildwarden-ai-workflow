@@ -71,13 +71,19 @@ marks:
     by: cloud/20261229T235502Z
     when: 2026-12-30T01:40:44Z
     note: 'specs PR 37 at 5c258e7, buildwarden PR 226 at 75a13f3, vz PR 9 at 47b7377, CI green on all; suite 38 of 38 and 6 of 6 on five real distributions; gates run with mtools off PATH; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
+  - step: validate/windows-hyperv
+    result: fail
+    at:
+      buildwarden/buildwarden: 75a13f36e242936eb556d63e86182ed046836bf6
+      buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
+      buildwarden/buildwarden-specs: 5c258e76d5cc5e2d4dbaff53ab2f5a79bc51ef64
+    by: host:windows-hyperv/windows-desktop.attended-20261230T014229Z
+    when: 2026-12-30T01:50:13Z
+    note: 'case 1 passes; case 2 stops the build but its output does not name the step: a network step fails before waitForRelay, so it is never reported, and the error points to a build-output.log that is not there. evidence/executor-initialize-conformance/windows-hyperv-75a13f36e242.md'
 leases:
   - step: review
     by: cloud/20261229T235502Z
     until: 2026-12-30T03:44:22Z
-  - step: validate/windows-hyperv
-    by: host:windows-hyperv/windows-desktop.attended-20261230T014229Z
-    until: 2026-12-30T21:42:36Z
   - step: validate/macos-any
     by: host:macos-any/macbook.attended-20261230T014242Z
     until: 2026-12-30T21:42:49Z
