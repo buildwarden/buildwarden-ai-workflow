@@ -103,6 +103,16 @@ findings:
       buildwarden/buildwarden: 75a13f36e242936eb556d63e86182ed046836bf6
       buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
       buildwarden/buildwarden-specs: 5c258e76d5cc5e2d4dbaff53ab2f5a79bc51ef64
+  - id: f6
+    class: note
+    rule: triggers.security
+    where: buildwarden/buildwarden:cmd/warden-io/platform_darwin.go:160
+    text: 'The right com.apple.trust-settings.admin is put back by a defer, so on each return and on a panic, and a failure to do so stops the build. A signal that ends warden-io between the two commands (SIGTERM, SIGKILL) leaves it open: any process of that guest could then change admin trust settings with no dialog. The guest is a clone that is thrown away, so nothing outlives the build. Neither the code nor INIT-21 says it.'
+    by: cloud/20261229T235502Z
+    found_at:
+      buildwarden/buildwarden: 75a13f36e242936eb556d63e86182ed046836bf6
+      buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
+      buildwarden/buildwarden-specs: 5c258e76d5cc5e2d4dbaff53ab2f5a79bc51ef64
 marks:
   - step: design
     result: pass
