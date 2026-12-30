@@ -6,9 +6,10 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 | Item | Priority | State | Owed |
 |---|---|---|---|
-| tier1-release-diff-red | 1 | needs-jeff | design-review (jeff) |
-| program-land | 2 | queued | design (jeff) |
+| program-land | 2 | needs-jeff | design (cloud, waits for q2) |
 | relay-claim-attempt-timeout | 2 | held |  |
+| driver-docs-old-copy-fallback | 3 | working | design-review (jeff); review (cloud, leased to cloud/20261230T192905Z) |
+| driver-repos-old-container-named | 3 | queued | build (cloud, waits for driver-docs-old-copy-fallback) |
 | prebuilt-artifacts | 3 | held |  |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | workdir-in-context | 4 | held |  |
@@ -112,8 +113,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | driver-contract-specs-move | 143 | idea |  |
 | implementer-guides | 144 | idea |  |
 | user-guides-rework | 145 | idea |  |
-| driver-repos-old-container-named | 146 | idea |  |
-| driver-docs-old-copy-fallback | 147 | idea |  |
 | own-minimal-distribution | 148 | idea |  |
 | netns-image-own-program | 149 | idea |  |
 | hyperv-linux-guests | 150 | idea |  |
@@ -135,13 +134,14 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | hyperv-parallel-build-adapter-read | 166 | idea |  |
 | vz-trust-line-on-empty-list | 167 | idea |  |
 | vz-hdiutil-deprecated | 168 | idea |  |
+| driver-release-notes-warden-installs | 169 | idea |  |
 
-115 items have merged (`items/done/`).
+116 items have merged (`items/done/`).
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
-- tier1-release-diff-red: design-review: the final design review, for surface (the branch changes internal/config/config.go)
-- program-land: design: a scoped item starts with its design; the brief has no use_cases, and only a sitting with Jeff writes the brief
+- program-land: q2 (blocks design): Should the round include the first release of the Hyper-V network service, as service/v0.1.0? No build runs on Windows without that service, it has never been released, and today a user must build it with Go, against use case 1 (nothing built from source). The brief's list of tags does not name it. Its release rule, yours, takes full version numbers only, and only you can push the tag. Only the parts of the design marked (asked) depend on this: one tag, the hyperv guide and the Windows test.
+- driver-docs-old-copy-fallback: design-review: the final design review, for surface (the branch changes docs/guide.md, docs/how-it-works.md, docs/releasing.md)
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -246,8 +246,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - driver-contract-specs-move: an idea to scope: The driver contract's specification and its conformance suite move from buildwarden to buildwarden-specs, as the program plans, before the guide for people writing a driver
 - implementer-guides: an idea to scope: buildwarden-specs gets human-readable guides for people writing their own driver or other component, beside the specifications (Jeff, 2026-12-28)
 - user-guides-rework: an idea to scope: The documentation and quick-start guides are reworked across the repositories, once the old drivers are gone and the specifications have moved (Jeff, 2026-12-28)
-- driver-repos-old-container-named: an idea to scope: The vz driver's errors and guide still say to use --driver container, and the container drivers' guide and native cases still run the old copy, which warden refuses by name after driver-auto-install
-- driver-docs-old-copy-fallback: an idea to scope: The separate drivers' guides (hyperv's docs/driver.md, for one) still say that warden falls back to an old copy compiled into it when it finds no driver file, and have the user download the driver by hand; after driver-auto-install warden runs no old copy and downloads the driver itself
 - own-minimal-distribution: an idea to scope: Our own minimal distribution, beginning with a kernel we build for the relay's VM images, so that security fixes don't wait for Alpine's releases and unneeded parts go (Jeff, 2026-12-28; for after the program). The images take only the kernel, its modules and Hyper-V's boot stub from Alpine. See relay-vm-kernel-updates and relay-vm-image-repository
 - netns-image-own-program: an idea to scope: The separate container drivers' network image as one small program of ours on an empty base, as the holder is, in place of Alpine's iptables, nftables and BusyBox, so that it holds no GPL programs (Claude's suggestion, 2026-12-28; for after the program). To settle: it applies or reads rules in iptables-legacy and nftables both; is legacy still needed?
 - hyperv-linux-guests: an idea to scope: Linux guests on Hyper-V: the Hyper-V driver lists Windows guests only, so a Linux build on a Windows host needs a container driver (the open part of buildwarden's docs/design/hyperv-driver-plan.md, which old-drivers-removal deletes)
@@ -269,12 +267,17 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - hyperv-parallel-build-adapter-read: an idea to scope: A Hyper-V build can fail to start while another build's VM is being deleted on the same PC: segmentScript lists every VM's network adapters (Get-VMNetworkAdapter -All) and stops on any error; seen once on 2026-12-30, cause suspected, not reproduced (evidence: executor-initialize-conformance/windows-hyperv-084d2fbc738a.md)
 - vz-trust-line-on-empty-list: an idea to scope: The separate vz driver says at every build that the image has trust settings of its own, though the list macOS itself makes is empty: say it only for a list with entries
 - vz-hdiutil-deprecated: an idea to scope: macOS 27.2.1 warns that hdiutil attach and detach, which the separate vz driver uses on each build's disk copy, are deprecated in favour of diskutil: move before a later macOS drops them
+- driver-release-notes-warden-installs: an idea to scope: The five drivers' release notes (each release.yml) still tell the user to download and check the file by hand, and vz's to put it in place of an old copy; a newer warden installs a driver itself, and v0.7.0-dev.10 does with warden driver install
 
 ## Notes
 
-- validate/macos-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
 - the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
+- the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
+- the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
+- the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
+- the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
+- the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-finch: the profile of buildwarden/buildwarden at main lists no native.checks.macos-finch, so a round after any change of the branch re-runs the whole suite
 - validate/macos-vz: the profile of buildwarden/buildwarden at main lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at main lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
