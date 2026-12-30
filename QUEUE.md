@@ -9,7 +9,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| executor-initialize-conformance | 4 | needs-host | validate/macos-any (host:macos-any); validate/macos-vz (host:macos-vz); validate/windows-hyperv (host:windows-hyperv) |
+| executor-initialize-conformance | 4 | needs-host | validate/macos-any (host:macos-any, leased to host:macos-any/macbook.attended-20261230T164446Z); validate/macos-vz (host:macos-vz, leased to host:macos-vz/macbook.attended-20261230T164446Z) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
@@ -132,6 +132,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | exclusive-own-authority-debian-alpine | 163 | idea |  |
 | java-store-epoch-old-red-hat | 164 | idea |  |
 | macos-supported-root-trust | 165 | idea |  |
+| hyperv-parallel-build-adapter-read | 166 | idea |  |
 
 114 items have merged (`items/done/`).
 
@@ -259,6 +260,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - exclusive-own-authority-debian-alpine: an idea to scope: Under exclusive trust a build on Debian or Alpine can add a certificate authority of its own, as on Red Hat style systems, where today the update-ca-certificates hook drops it
 - java-store-epoch-old-red-hat: an idea to scope: On Enterprise Linux 8 and Amazon Linux 2 and 2023, update-ca-trust inside a build leaves the system's Java store with the image's public roots, because the baseline's SOURCE_DATE_EPOCH=0 makes their p11-kit fail on it; on Amazon Linux 2 the command also exits 1
 - macos-supported-root-trust: an idea to scope: An officially supported way to trust a new root certificate in a macOS guest from the command line, in place of the trust file the separate vz driver writes before boot (executor-initialize-conformance; Jeff, 2026-12-29): research MDM enrolment, profiles, a logged-in administrator session and Apple's documentation
+- hyperv-parallel-build-adapter-read: an idea to scope: A Hyper-V build can fail to start while another build's VM is being deleted on the same PC: segmentScript lists every VM's network adapters (Get-VMNetworkAdapter -All) and stops on any error; seen once on 2026-12-30, cause suspected, not reproduced (evidence: executor-initialize-conformance/windows-hyperv-084d2fbc738a.md)
 
 ## Notes
 
