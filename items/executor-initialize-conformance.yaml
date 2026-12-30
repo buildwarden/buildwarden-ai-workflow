@@ -123,6 +123,16 @@ findings:
       buildwarden/buildwarden: 75a13f36e242936eb556d63e86182ed046836bf6
       buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
       buildwarden/buildwarden-specs: 5c258e76d5cc5e2d4dbaff53ab2f5a79bc51ef64
+  - id: f8
+    class: note
+    rule: accuracy
+    where: buildwarden/buildwarden-specs:.github/workflows/implementations.yml:18
+    text: '"No release has it as a file of its own" is true of the assets and of releases made from now on: .goreleaser.yaml no longer builds warden-io. But the archives already published have it, statically linked (listed: v0.5.0 and v0.7.0-dev.10, linux_amd64). The result is right all the same: v0.5.0, the newest release the job would take, has no warden-io.toml, so nothing is run against it. The comment could say "since the drivers moved out, no release has it".'
+    by: cloud/20261229T235502Z
+    found_at:
+      buildwarden/buildwarden: 75a13f36e242936eb556d63e86182ed046836bf6
+      buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
+      buildwarden/buildwarden-specs: 5c258e76d5cc5e2d4dbaff53ab2f5a79bc51ef64
 marks:
   - step: design
     result: pass
