@@ -427,10 +427,16 @@ marks:
     by: cloud/20261230T161717Z
     when: 2026-12-30T16:43:47Z
     note: 'delta pass: no fix finding open; three notes filed (f16, f17, f18). The trust file, hdiutil and the keychain can only be proved on the Mac'
-leases:
   - step: validate/windows-hyperv
+    result: pass
+    at:
+      buildwarden/buildwarden: 084d2fbc738a2b3c090a9b65ff284b3884179388
+      buildwarden/buildwarden-driver-vz: 8fa5220b2c505d7dec3abecaeb2b291246e2be41
+      buildwarden/buildwarden-specs: 144c4ab696eec161fa356505f531a01e1988b41c
     by: host:windows-hyperv/windows-desktop.attended-20261230T164433Z
-    until: 2026-12-31T12:44:40Z
+    when: 2026-12-30T16:51:01Z
+    note: cases 1 and 2 pass at 084d2fbc738a; a failed network step is now named in the output. Case 1's first run, beside case 2, stopped in the driver before the guest started (Get-VMNetworkAdapter -All, likely a race with another build's cleanup) and passed alone. evidence/executor-initialize-conformance/windows-hyperv-084d2fbc738a.md
+leases:
   - step: validate/macos-any
     by: host:macos-any/macbook.attended-20261230T164446Z
     until: 2026-12-31T12:44:53Z
