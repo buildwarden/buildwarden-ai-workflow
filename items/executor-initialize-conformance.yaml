@@ -223,6 +223,16 @@ findings:
       buildwarden/buildwarden: 51f8f520aebdc03201e5603266f1026b56d14d81
       buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
       buildwarden/buildwarden-specs: 209aaec58c17bb50eca187950966d1c4f3a9008a
+  - id: f13
+    class: note
+    rule: accuracy (behaviour of the trunk)
+    where: buildwarden/buildwarden-specs:executor-initialize/v1.md:236
+    text: 'INIT-19 and baseline.md say that no file update-ca-trust makes, Java''s included, then holds a root of the distribution''s, and that the Java store is the image''s own only until a build runs the tool. Inside a build that is not so on older systems: the baseline''s SOURCE_DATE_EPOCH=0 (INIT-25) makes their p11-kit fail on the Java store ("now > 0 not true at prepare_jks_buffer"), which stays as the image had it, public roots and all. Seen in almalinux:8, amazonlinux:2 and amazonlinux:2023; Enterprise Linux 9 and 10 are right. On Amazon Linux 2 "trust anchor --store" and update-ca-trust also exit 1, so a script with set -e that adds its own root stops there, though the PEM bundles take the root. The old agent does all of this too. The suite does not see it, as it runs the tools outside the build''s environment.'
+    by: cloud/20261229T235502Z
+    found_at:
+      buildwarden/buildwarden: 51f8f520aebdc03201e5603266f1026b56d14d81
+      buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
+      buildwarden/buildwarden-specs: 209aaec58c17bb50eca187950966d1c4f3a9008a
 marks:
   - step: design
     result: pass
