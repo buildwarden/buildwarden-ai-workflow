@@ -61,6 +61,8 @@ questions:
     blocks: review
     by: cloud/20261229T235502Z
     asked_at: 2026-12-30T02:03:09Z
+    answer: 'Yes, a build may add its own (2026-12-29 18:38 PT, in words): "It''s okay for there to be other certificate authorities installed as there''s nothing inherently insecure since the relay is still the only available endpoint"'
+    answered_at: 2026-12-30T02:45:52Z
 findings:
   - id: f1
     class: fix
