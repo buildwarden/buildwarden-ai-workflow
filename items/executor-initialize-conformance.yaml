@@ -63,6 +63,16 @@ findings:
       buildwarden/buildwarden: 75a13f36e242936eb556d63e86182ed046836bf6
       buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
       buildwarden/buildwarden-specs: 5c258e76d5cc5e2d4dbaff53ab2f5a79bc51ef64
+  - id: f2
+    class: fix
+    rule: design
+    where: buildwarden/buildwarden:cmd/warden-io/trust_linux.go:172
+    text: 'An image that works today stops, against Decision 3 ("an image that works today keeps working") and absent from the list of builds that will stop. guestFS.write follows a bundle link to a target that cannot be written, and fails. Trigger: a Linux image whose /etc/ssl/certs/ca-certificates.crt is a link to a file on a read-only mount, as where /nix/store is mounted read-only. Reproduced in Debian with the target mounted read-only: the old agent replaces the link and the build passes; the new one stops with "setup: CA install: /etc/ssl/certs/ca-certificates.crt: read-only file system". A looping /etc/ssl/cert.pem link does the same. INIT-19 as written asks for this stop, so the fix is the question to Jeff: name it among the builds that stop, or have the executor replace a link whose target it cannot write, and INIT-19 say so. Either way a case or a Go test holds the choice.'
+    by: cloud/20261229T235502Z
+    found_at:
+      buildwarden/buildwarden: 75a13f36e242936eb556d63e86182ed046836bf6
+      buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
+      buildwarden/buildwarden-specs: 5c258e76d5cc5e2d4dbaff53ab2f5a79bc51ef64
 marks:
   - step: design
     result: pass
