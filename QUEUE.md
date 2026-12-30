@@ -9,7 +9,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| executor-initialize-conformance | 4 | pr-ready | merge (machine:windows-desktop) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
@@ -136,7 +135,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | vz-trust-line-on-empty-list | 167 | idea |  |
 | vz-hdiutil-deprecated | 168 | idea |  |
 
-114 items have merged (`items/done/`).
+115 items have merged (`items/done/`).
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -274,15 +273,3 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/macos-vz: the profile of buildwarden/buildwarden at main lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at main lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
 - validate/qemu-any: the profile of buildwarden/buildwarden at main lists no native.checks.qemu-any, so a round after any change of the branch re-runs the whole suite
-- executor-initialize-conformance: validate/macos-any: buildwarden/buildwarden-specs lists no native.unaffected.macos-any, so every change of its branch re-runs the host
-- executor-initialize-conformance: validate/macos-vz: buildwarden/buildwarden-specs lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
-- executor-initialize-conformance: validate/windows-hyperv: buildwarden/buildwarden-specs lists no native.unaffected.windows-hyperv, so every change of its branch re-runs the host
-- executor-initialize-conformance: validate/macos-any: buildwarden/buildwarden-driver-vz lists no native.unaffected.macos-any, so every change of its branch re-runs the host
-- executor-initialize-conformance: validate/windows-hyperv: buildwarden/buildwarden-driver-vz lists no native.unaffected.windows-hyperv, so every change of its branch re-runs the host
-- validate/macos-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
-- validate/macos-vz: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
-- validate/windows-hyperv: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
-- the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- validate/macos-any: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
-- validate/macos-vz: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
-- validate/windows-hyperv: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
