@@ -93,6 +93,16 @@ findings:
       buildwarden/buildwarden: 75a13f36e242936eb556d63e86182ed046836bf6
       buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
       buildwarden/buildwarden-specs: 5c258e76d5cc5e2d4dbaff53ab2f5a79bc51ef64
+  - id: f5
+    class: note
+    rule: design
+    where: buildwarden/buildwarden:cmd/warden-io/platform_linux.go:26
+    text: 'On Enterprise Linux 9 and 10 the CA variables change from /etc/ssl/certs/ca-certificates.crt to /etc/pki/tls/certs/ca-bundle.crt. INIT-26, unchanged, asks for exactly that, and the content is the same. The old path no longer exists there, since only the old agent made it: a script that hard-codes it, and not the variable, passed and will not. The design did not tell Jeff; the note says the variables change, not that the file goes.'
+    by: cloud/20261229T235502Z
+    found_at:
+      buildwarden/buildwarden: 75a13f36e242936eb556d63e86182ed046836bf6
+      buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
+      buildwarden/buildwarden-specs: 5c258e76d5cc5e2d4dbaff53ab2f5a79bc51ef64
 marks:
   - step: design
     result: pass
