@@ -1,3 +1,22 @@
 item: driver-docs-old-copy-fallback
 title: The separate drivers' guides (hyperv's docs/driver.md, for one) still say that warden falls back to an old copy compiled into it when it finds no driver file, and have the user download the driver by hand; after driver-auto-install warden runs no old copy and downloads the driver itself
-priority: 147
+kind: fix
+priority: 3
+brief:
+  problem: 'The five separate driver repositories'' guides, install pages and AGENTS.md still describe the old driver copies that were compiled into warden or shipped beside it, --driver container, its settings and its cases, and a driver downloaded and installed by hand. warden has no old copy since pull request 224, refuses --driver container by name, and installs drivers from the registry. Correct the documents alone, no code; and with them two known slips in the same files: container''s guide says no image of ghcr.io/buildwarden/relay is supported, and driver-qemu''s AGENTS.md names a wrong make target and cache path.'
+work:
+  - repository: buildwarden/buildwarden-driver-container
+    trunk: program/componentization
+    branch: feat/driver-docs-old-copy-fallback
+  - repository: buildwarden/buildwarden-driver-qemu
+    trunk: program/componentization
+    branch: feat/driver-docs-old-copy-fallback
+  - repository: buildwarden/buildwarden-driver-vz
+    trunk: program/componentization
+    branch: feat/driver-docs-old-copy-fallback
+  - repository: buildwarden/buildwarden-driver-firecracker
+    trunk: program/componentization
+    branch: feat/driver-docs-old-copy-fallback
+  - repository: buildwarden/buildwarden-driver-hyperv
+    trunk: program/componentization
+    branch: feat/driver-docs-old-copy-fallback
