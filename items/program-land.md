@@ -27,6 +27,8 @@ The old loop's problem text, replaced by the brief on 2026-12-30: Filed by progr
   final round of tags and linkages underneath the idea that it's a release candidate for the 1.0 release." (domain: main)
 - 2026-12-30 11:28 PT (card, "Approve the landing plan, with its three recommendations?"): "Save the rc name for later": "The
   landing uses one more -dev round. rc.1 is cut once post-quantum certificates and the security items are in."
+- 2026-12-30 15:38 PT (q2, card, "Release the Hyper-V network service for the first time in this round?"): "Yes, release service
+  v0.1.0".
 
 ## Decided without Jeff
 
