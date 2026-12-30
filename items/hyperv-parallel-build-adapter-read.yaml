@@ -1,0 +1,3 @@
+item: hyperv-parallel-build-adapter-read
+title: 'A Hyper-V build can fail to start while another build''s VM is being deleted on the same PC: segmentScript lists every VM''s network adapters (Get-VMNetworkAdapter -All) and stops on any error; seen once on 2026-12-30, cause suspected, not reproduced (evidence: executor-initialize-conformance/windows-hyperv-084d2fbc738a.md)'
+priority: 166
