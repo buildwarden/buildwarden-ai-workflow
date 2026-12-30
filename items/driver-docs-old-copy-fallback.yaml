@@ -67,6 +67,18 @@ findings:
       buildwarden/buildwarden-driver-hyperv: fc9665eeb33eca9cbf2af263cff792442f18d5ba
       buildwarden/buildwarden-driver-qemu: 27622e5e2b26c8c0f06d77917f2b771f9d619b00
       buildwarden/buildwarden-driver-vz: 8c0a635d4e03685d8394bbc563221afaf5472bd9
+  - id: f4
+    class: note
+    rule: brief
+    where: buildwarden/buildwarden-driver-qemu:docs/installation.md:35
+    text: 'The links to ''Driver registries'' (also in the hyperv, firecracker, container and vz guides) go to buildwarden''s main and to the site built from main, where configuration.md has no such section yet: main has none before the program''s landing. Until then a user of v0.7.0-dev.10 arrives at the page''s top and finds nothing on registries. The section is on program/componentization and the anchors match it, so the landing cures it.'
+    by: cloud/20261230T192905Z
+    found_at:
+      buildwarden/buildwarden-driver-container: 5d76220e79e0af5010d16864f63742d4536c84b3
+      buildwarden/buildwarden-driver-firecracker: b393fe5f866d4874ea025d9338f6a46947c90eef
+      buildwarden/buildwarden-driver-hyperv: fc9665eeb33eca9cbf2af263cff792442f18d5ba
+      buildwarden/buildwarden-driver-qemu: 27622e5e2b26c8c0f06d77917f2b771f9d619b00
+      buildwarden/buildwarden-driver-vz: 8c0a635d4e03685d8394bbc563221afaf5472bd9
 marks:
   - step: build
     result: pass
