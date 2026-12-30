@@ -1,0 +1,3 @@
+item: driver-release-notes-warden-installs
+title: The five drivers' release notes (each release.yml) still tell the user to download and check the file by hand, and vz's to put it in place of an old copy; a newer warden installs a driver itself, and v0.7.0-dev.10 does with warden driver install
+priority: 169
