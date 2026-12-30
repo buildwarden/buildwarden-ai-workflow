@@ -102,3 +102,6 @@ leases:
   - step: review
     by: cloud/20261229T235502Z
     until: 2026-12-30T03:44:22Z
+  - step: build
+    by: host:macos-vz/macbook.attended-20261230T015135Z
+    until: 2026-12-30T21:51:41Z
