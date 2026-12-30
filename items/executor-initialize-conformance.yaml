@@ -105,3 +105,9 @@ leases:
   - step: build
     by: host:macos-vz/macbook.attended-20261230T015135Z
     until: 2026-12-30T21:51:41Z
+    released: 2026-12-30T01:51:48Z
+    at:
+      buildwarden/buildwarden: 75a13f36e242936eb556d63e86182ed046836bf6
+      buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
+      buildwarden/buildwarden-specs: 5c258e76d5cc5e2d4dbaff53ab2f5a79bc51ef64
+    why: 'the macOS fail needs Jeff''s choice, which the design reserves to him: macOS 27.2.1 refuses root the change of com.apple.trust-settings.admin, so the agent cannot make the relay''s certificate trusted that way (evidence/executor-initialize-conformance/macos-vz-75a13f36e242.md). windows-hyperv failed too, which this Mac cannot fix or test'
