@@ -41,6 +41,9 @@ Not here: N2, the executor's proxy transport, is `proxy-bypasses-relay`.
   on Linux and macOS.
 - 2026-12-29 15:54 PT (card, the finished design): "Approve", after a message that listed the builds that pass
   today and would stop, and the gap on Red Hat style images.
+- 2026-12-29 18:38 PT (q1, asked whether Red Hat style builds should stop trusting certificate authorities they
+  install themselves): "It's okay for there to be other certificate authorities installed as there's nothing
+  inherently insecure since the relay is still the only available endpoint". So a build may add its own.
 
 ## Since the note was written
 
