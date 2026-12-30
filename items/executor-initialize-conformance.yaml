@@ -80,13 +80,19 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20261230T014229Z
     when: 2026-12-30T01:50:13Z
     note: 'case 1 passes; case 2 stops the build but its output does not name the step: a network step fails before waitForRelay, so it is never reported, and the error points to a build-output.log that is not there. evidence/executor-initialize-conformance/windows-hyperv-75a13f36e242.md'
+  - step: validate/macos-any
+    result: pass
+    at:
+      buildwarden/buildwarden: 75a13f36e242936eb556d63e86182ed046836bf6
+      buildwarden/buildwarden-driver-vz: 47b73772a4a4ddba223882fac0770834674a7b9e
+      buildwarden/buildwarden-specs: 5c258e76d5cc5e2d4dbaff53ab2f5a79bc51ef64
+    by: host:macos-any/macbook.attended-20261230T014242Z
+    when: 2026-12-30T01:51:06Z
+    note: 'The five commands of testing.md, macOS, exit 0. Evidence: evidence/executor-initialize-conformance/macos-any-75a13f36e242.md'
 leases:
   - step: review
     by: cloud/20261229T235502Z
     until: 2026-12-30T03:44:22Z
-  - step: validate/macos-any
-    by: host:macos-any/macbook.attended-20261230T014242Z
-    until: 2026-12-30T21:42:49Z
   - step: validate/macos-vz
     by: host:macos-vz/macbook.attended-20261230T014242Z
     until: 2026-12-30T21:42:56Z
