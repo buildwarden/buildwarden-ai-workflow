@@ -445,7 +445,12 @@ marks:
     by: host:macos-any/macbook.attended-20261230T164446Z
     when: 2026-12-30T17:53:08Z
     note: the five commands of testing.md each exit 0, uncached; evidence/executor-initialize-conformance/macos-any-084d2fbc738a.md
-leases:
   - step: validate/macos-vz
+    result: pass
+    at:
+      buildwarden/buildwarden: 084d2fbc738a2b3c090a9b65ff284b3884179388
+      buildwarden/buildwarden-driver-vz: 8fa5220b2c505d7dec3abecaeb2b291246e2be41
+      buildwarden/buildwarden-specs: 144c4ab696eec161fa356505f531a01e1988b41c
     by: host:macos-vz/macbook.attended-20261230T164446Z
-    until: 2026-12-31T12:45:01Z
+    when: 2026-12-30T17:53:16Z
+    note: all eight cases of the design; f17's assumption and the plain build with today's agent both hold; AGENTS.md cases 3 (sudo) and 14 (no release label) not run; evidence/executor-initialize-conformance/macos-vz-084d2fbc738a.md
