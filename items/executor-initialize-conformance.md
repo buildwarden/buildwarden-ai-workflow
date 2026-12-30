@@ -85,8 +85,6 @@ Not here: N2, the executor's proxy transport, is `proxy-bypasses-relay`.
 - On Red Hat style systems the build's CA variables now name `/etc/pki/tls/certs/ca-bundle.crt` under exclusive,
   the first bundle of INIT-26 that exists, where the old agent's own directory made it
   `/etc/ssl/certs/ca-certificates.crt`. Both hold the relay's certificate alone.
-- macOS append is judged by the status of `security add-trusted-cert`, run after `authorizationdb` allowed it;
-  native case 3 on macos-vz decides whether that works in the guest.
 - `implementations.yml` builds warden-io from the release's tag, since no release has it as a file of its own, and
   runs the two suites with cases for an executor.
 - After the first review and the first native rounds:
@@ -115,6 +113,14 @@ Not here: N2, the executor's proxy transport, is `proxy-bypasses-relay`.
   - The suite judges a file by the certificates in it, not by its bytes (f12). The model agent writes
     `ca-bundle.trust.crt` in OpenSSL's trusted form, so that the suite is held to taking it.
   - f13, which the old agent does too, is the idea `java-store-epoch-old-red-hat`.
+- After q2's answer:
+  - The agent checks the trust with `security verify-cert` and still puts the certificate in the System keychain, with
+    no trust setting (`security add-certificates`): macOS's calls that list trusted roots look it up there, and the
+    research builds had it there from the old agent's attempt. The keychain's list decides whether it took it.
+  - An image's own `Admin.plist` is replaced in the clone, with a line that says so, and is no error: the relay ends
+    every HTTPS connection, so no other root serves one.
+  - `reap` detaches a clone that a killed driver left attached. The state file's format is as it was.
+  - buildwarden's bootstrap model gains the deviation D4; the design has the comparison that its rule BOOT-07 asks for.
 - `go test`'s limit in buildwarden-specs is 30 minutes, for the images that the first run on a host prepares.
 
 ## Merge order

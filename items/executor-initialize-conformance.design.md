@@ -29,6 +29,10 @@ modes: the relay's certificate in place of the system's own roots, or beside the
    of the specs pull request, which `pin-specs` can already write; the checks accept it on a pull request to a
    program trunk and never on one to `main`.
 9. **The vz change stands alone.** The agent vz carries now reads `--ip` on macOS and does nothing with it.
+10. **On macOS the driver gives the relay's certificate its trust, and the agent checks it** (Jeff, q2). macOS 27.2.1
+   refuses root a change of the trust settings. The vz driver writes macOS's trust file into each build's clone of the
+   disk, before the guest boots; the agent stops when the system does not trust the certificate. The file is Apple's
+   and undocumented: a workaround, until the idea `macos-supported-root-trust` finds a supported way.
 
 ## How it works
 
@@ -54,7 +58,8 @@ modes: the relay's certificate in place of the system's own roots, or beside the
 | INIT-15 | `--ip`, or a `WARDEN_IP` that is not empty, MUST stop `initialize` on Linux and macOS (N29) |
 | INIT-19 | Linux, exclusive: below (N3) |
 | INIT-20 | Linux, append: `update-ca-certificates` absent: the certificate is appended to the system bundle, as today. Present and failing: stops. A failed write, or a bundle that does not hold the certificate afterwards, stops (N30) |
-| INIT-21, 22 | macOS and Windows, append: the system's trust store MUST take the certificate, or `initialize` stops (N30) |
+| INIT-21 | macOS, append: the launcher MUST have made the certificate a trusted root before the guest starts. The agent MUST check that the system trusts it (`security verify-cert`), before it changes any trust, and stop when it does not; it MUST NOT change the trust settings or the authorization database. Then the System keychain, with no trust setting, and `/etc/ssl/cert.pem` MUST take the certificate, or it stops (N30, q2) |
+| INIT-22 | Windows, append: the system's trust store MUST take the certificate, or `initialize` stops (N30) |
 | INIT-23 | macOS and Windows, exclusive: MUST stop before it changes any trust, as BOOTCFG-8 (N28) |
 | INIT-43 | With a gateway whose relay has answered, and without `--hold`, a step that fails before the script MUST be reported: its error line to `POST http://<gateway>:8300/v1/output`, then `POST http://<gateway>:8300/v1/complete?code=1`, 10 s each at most. A report that fails is ignored. The exit status stays 1 (D13). A failed network step is reported too: its line is on the console at once, the executor then waits for the relay as INIT-16 and INIT-17 have it, 60 s at most, and reports when the relay answers. Where it does not, the line stays on the console alone. A refused argument (INIT-5, INIT-6, INIT-15) is not reported |
 
@@ -127,15 +132,14 @@ heading. README's index and conventions gain the role, and `implementations.yml`
 
 ### buildwarden
 
-- `cmd/warden-io` and `bootstrap/` meet the texts above. On macOS the agent first allows root to change trust
-  settings (`security authorizationdb`), adds the certificate, then puts that setting back.
+- `cmd/warden-io` and `bootstrap/` meet the texts above.
 - `tools/conformance`: `check-pins` and `pin-specs` accept a suite's specification at a commit, with the harness
   replaced at the same commit, on a pull request to a program trunk. Moving another specification leaves such a
   pin alone. `executor-initialize` and `bootstrap-config` are pinned so.
 - `tools/conformance/targets/warden-io.toml`, and a job on Ubuntu in `conformance.yml` that also starts on a
   change to `cmd/warden-io/**` or `bootstrap/**`. A person runs `make conformance TARGETS=warden-io`.
 - Docs: the book's `baseline`, `overview`, `seams` and `network-isolation` pages; `in-vm-executor.md`
-  (EXEC-02 to 04), `bootstrap.md`, and TEST-05 in `testing.md`.
+  (EXEC-02 to 04), `bootstrap.md` (deviation D4, below), and TEST-05 in `testing.md`.
 
 ### buildwarden-driver-vz
 
@@ -143,14 +147,36 @@ The boot script runs `initialize --gateway="$GW"`. Its test then refuses `--ip`.
 puts a locally built agent into a clone of the image, also replaces the boot script in the clone, since the new
 agent refuses the old script's `--ip`. The pin of warden does not move.
 
+**The trust file.** Once warden has claimed the relay, and before the guest boots, the driver:
+
+1. makes the file's text from the relay's certificate: its SHA-1 fingerprint, its DER issuer and serial number, and
+   no restriction, which is how macOS writes a trusted root;
+2. attaches the build's clone (`hdiutil attach -nobrowse -mountroot <work directory>/mnt`), without `sudo`;
+3. writes `private/var/protected/trustd/private/Admin.plist` on the Data volume, making no directory and following no
+   link out of the volume. A file that the image has there is replaced, and the driver says so;
+4. detaches the clone, asking again for 5 s while the Mac still reads it.
+
+A failure stops the build before any guest starts, with an error that says what failed, and the clone is detached by
+force. A driver that is killed over it leaves that to `reap`, which waits for a `hdiutil` still at work, detaches the
+clone and then removes the work directory. The prepared image is never written.
+
+**Where the certificate comes from is open (q3):** the driver contract gives a driver none.
+
+The driver's record of the environment, `vm-disk-chain/v1`, does not cover the file, and cannot: the relay signs it at
+the claim, whose answer is the first to hold the certificate. The guide says so.
+
+With the trust in place, macOS's own services reach Apple through the relay, so their requests are in the ledger, some
+of them still open when the build ends.
+
 ### Which agent meets which launcher
 
 | Launcher | Agent | Result |
 |---|---|---|
 | vz's image today | the one inside it, old | As today: `--ip` passed and unused |
-| vz's new boot script | the old one, which vz still carries | Works: on macOS the old agent never uses `--ip` |
+| vz's new boot script | the old one, which vz still carries | Works: on macOS the old agent never uses `--ip`. The driver writes the trust, so programs that ask macOS work; the agent logs its own failed attempt as "expected" and goes on, as today. Were macOS to ignore the file, it would go on too, and those programs would refuse every server |
 | vz after a later move of its pin | new | Works. `image prepare` installs script and agent together, so an image never mixes them |
 | vz's old boot script | new | Stops, naming `--ip`. Only by putting an agent into an image by hand: case 13 |
+| A vz driver older than this item | new | Stops: macOS does not trust the relay's certificate. Only by hand too, or with an image that a newer driver prepared: the fix is the newer driver |
 | Every other driver, any release | old or new | Works: they pass `--gateway`, `--workdir` and `--hold` only |
 
 warden sends exclusive to Linux guests and append to the others, so none of its builds meets INIT-23's error.
@@ -186,14 +212,23 @@ Lines that are new, after `warden-io: `:
 | macOS or Windows network step | `network config: <file or setting>: <what failed>` |
 | Exclusive on macOS or Windows | `setup: CA install: exclusive trust is not supported on <macOS or Windows> guests: use append` |
 | Certificate not installed | `setup: CA install: <tool or file>: <what failed>` |
+| macOS does not trust it | `setup: CA install: macOS does not trust the relay's certificate, which this guest's driver makes trusted before the guest starts: security verify-cert: <what it says>` |
 | Config not read strictly | `setup: bootstrap config: <what is wrong, with the member's name>` |
 
 The "(continuing)", "(expected)" and "applying append" lines go.
 
+From the vz driver, before any guest starts: `ERROR: making the relay's certificate trusted in the macOS guest: <what
+failed>`, with a `To fix:` line.
+
+After an update of macOS that moves or changes the trust file, a user sees one of three things: that error of the
+driver's; the agent's line above; or, with an image whose agent is older than the check, a build that goes on and whose
+Go and Swift programs refuse every HTTPS server.
+
 **Builds that pass today and will stop**, once their driver carries the new agent:
 
 - Linux: an image whose `ENV` sets `WARDEN_IP`. Nothing in BuildWarden sets it.
-- macOS: a guest where the keychain, the resolver files or the DNS setting could not be changed.
+- macOS: a guest that does not trust the relay's certificate, or where the keychain, the resolver files or the DNS
+  setting could not be changed; and, with any agent, one whose disk the vz driver cannot write the trust file into.
 - Windows: a guest where the hosts file, a live interface's DNS or the root store could not be changed.
 - Another producer than warden that sends `append` to a Linux guest whose `update-ca-certificates` is there and
   fails, or that relies on the loose reading of the config.
@@ -204,7 +239,7 @@ A Linux image without `update-ca-certificates`, or without any certificates, bui
 which is what warden sends to Linux guests.
 
 **Builds that fail today and will pass:** on Red Hat style systems, one that upgrades or reinstalls
-`ca-certificates`.
+`ca-certificates`. On macOS, one whose programs ask the system about a certificate, as `go get` and Swift do.
 
 **A path that goes:** on Enterprise Linux 9 and 10 the build's CA variables name `/etc/pki/tls/certs/ca-bundle.crt`,
 and `/etc/ssl/certs/ca-certificates.crt`, which only the old agent made there, is gone. A script that has that path
@@ -234,7 +269,29 @@ relay and the driver's network, and neither changes. The change tightens:
 - No build runs with trust or network half set up.
 - The two reports of INIT-43 use paths that every build script can already call, and carry only the agent's own
   error line. The relay gains nothing.
-- The macOS authorization is opened for one command, in a throwaway guest, by root, and put back.
+- On macOS nothing in the guest opens an authorization or adds a trust. The driver, as the user who builds, has the
+  build's own clone attached to the Mac for some 3 seconds, before any build has run on it. It can write no file of the
+  Mac's through a link in the image. The trust is for the one certificate of the one build, in a disk that is thrown
+  away. macOS's own services then trust the relay as well, so what they send Apple passes it, and is recorded.
+
+## Bootstrap comparison
+
+`docs/development/bootstrap.md` in buildwarden asks for this (BOOT-07), since the trust file adds a deviation, D4, to
+its register. The model's diagram stays: the host isolates, delivers the agent, starts it. On vz one step comes between
+the claim and the start: the certificate's trust, written into the build's clone.
+
+| Rule | Now | With the trust file |
+|---|---|---|
+| BOOT-01, isolation first | Holds | The same: nothing runs before the only path is the relay |
+| BOOT-02, the agent is the only thing delivered outside the relay | On vz the image carries it (D2) | On vz the driver also delivers one trust setting: the certificate's fingerprint, issuer and serial number (D4). The certificate itself still comes from the relay |
+| BOOT-03, one start, then hands off; trust is `initialize`'s | Holds | On vz the trust is there before the start; `initialize` checks it. No step of the host's inside a started guest (D4) |
+| BOOT-04, build inputs come from the relay | Holds | The same |
+| BOOT-05, setup is the agent's | Holds | On vz not this one setting (D4) |
+| BOOT-06, images carry nothing per build | Holds, but for D2 | The same: the prepared image is not written, only the clone |
+
+Every other driver is as it was. It gains macOS builds whose programs trust the relay. It costs a step of the host's on
+the guest's disk, through an undocumented file that the environment record does not cover. The certificate it names is
+in the build's output.
 
 ## Tests
 
@@ -253,15 +310,23 @@ round per host:
 - **macos-any**: the five commands of `testing.md`, "macOS", in buildwarden.
 - **macos-vz**, on clones of the active image, without `sudo`:
   1. `make build`, `make test`, `make lint` in buildwarden-driver-vz.
-  2. A build with the new boot script and the agent the driver carries now passes.
-  3. A build with the new boot script and the agent of this item's buildwarden branch passes, and its script
-     reaches an HTTPS server through the system's trust with the certificate variables unset.
-  4. The same with the trust step made to fail: the build stops and its output names the step.
+  2. A build with the new boot script and the agent the driver carries now passes, and one with the agent of this
+     item's buildwarden branch does. In both the script, with every certificate variable unset, reaches an HTTPS
+     server through macOS's own trust, by `nscurl` and by a real `go get`; in the second `security verify-cert`
+     passes and the System keychain has the certificate.
+  3. Trust made to fail stops the build and names it, and no script runs: with the trust file's directory renamed in
+     the clone, the driver's error and no guest; with this item's agent and the driver as it was before this item, the
+     agent's line in the build's output.
+  4. A build interrupted while its clone is attached (warden interrupted; the driver killed; its process group killed)
+     leaves, after `warden clean`, no attached disk, no work directory and no process.
+  5. Two builds started together pass: their clones may be attached at once, with the same volume IDs.
+  6. The prepared image's digest is what it was before the round.
 - **windows-hyperv**, with the driver built in a scratch folder on this item's buildwarden branch, not
   committed:
   1. A build passes; the certificate is in the machine's Root store, and the hosts file has no added empty line.
   2. The same with the hosts file made unwritable: the build stops and its output names the step.
 
-Case 3 on macos-vz decides something no record settles: today's agent logs the failure of its keychain step as
-"expected". If the step cannot be made to work on the current macOS guest, the builder asks Jeff; it does not
-bring back going on without it.
+What only the Mac proves: that macOS takes the file, that the four commands do on it what their stand-ins do in the
+driver's tests (`hdiutil attach`, `detach` and `info`, and `ps`), and that root can add a certificate to the System
+keychain without a dialog. On Linux the tests hold the file's bytes to one that worked, the serial number's edge cases,
+the order of the commands, each failure's clean end, and `reap`.
