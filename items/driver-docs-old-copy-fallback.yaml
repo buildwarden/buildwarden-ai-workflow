@@ -43,6 +43,18 @@ findings:
       buildwarden/buildwarden-driver-hyperv: fc9665eeb33eca9cbf2af263cff792442f18d5ba
       buildwarden/buildwarden-driver-qemu: 27622e5e2b26c8c0f06d77917f2b771f9d619b00
       buildwarden/buildwarden-driver-vz: 8c0a635d4e03685d8394bbc563221afaf5472bd9
+  - id: f2
+    class: fix
+    rule: LOOP.md, What goes to Jeff, 6
+    where: buildwarden/buildwarden-driver-vz:AGENTS.md:123
+    text: 'Native case 9 of macos-vz (throughput: 8 HTTPS connections, at most 1.5 times the old copy''s median) is removed and the note itself says nothing covers it now. It is the one check of the vz relay VM''s speed, from vz-relay-vm''s design, Tests 5. The brief has ''its cases'' of --driver container and the old copies'' description corrected; it does not name the loss of this limit. The case can still run: the kit pin (63ff63c1) and the tag v0.7.0-dev.10 both hold the old copy (cmd/warden-driver-vz), and a reference other than the copy is possible. Trigger: after this merge, a driver or relay change that halves a VM build''s download speed passes macos-vz''s whole round. Fix: the question to Jeff: (a) drop the throughput case, leaving speed to relay-throughput-tuning; (b) keep it against a fixed reference, such as the last released driver; (c) keep it as it was until the kit pin has no old copy.'
+    by: cloud/20261230T192905Z
+    found_at:
+      buildwarden/buildwarden-driver-container: 5d76220e79e0af5010d16864f63742d4536c84b3
+      buildwarden/buildwarden-driver-firecracker: b393fe5f866d4874ea025d9338f6a46947c90eef
+      buildwarden/buildwarden-driver-hyperv: fc9665eeb33eca9cbf2af263cff792442f18d5ba
+      buildwarden/buildwarden-driver-qemu: 27622e5e2b26c8c0f06d77917f2b771f9d619b00
+      buildwarden/buildwarden-driver-vz: 8c0a635d4e03685d8394bbc563221afaf5472bd9
 marks:
   - step: build
     result: pass
