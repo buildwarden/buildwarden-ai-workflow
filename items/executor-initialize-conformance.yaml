@@ -326,3 +326,7 @@ marks:
     by: cloud/20261229T235502Z
     when: 2026-12-30T03:25:23Z
     note: 'delta pass: f1, f2, f3, f4 and f9 are really fixed and q1''s answer is carried; new: f10 the Alpine hook can write the CA into the build''s folder and leave a bundle link dangling; f11 a malformed --ip on Windows waits up to 60 s and is reported; f12 two suite cases compare bytes that INIT-19 does not ask for'
+leases:
+  - step: build
+    by: cloud/20261229T235502Z
+    until: 2026-12-30T05:25:32Z
