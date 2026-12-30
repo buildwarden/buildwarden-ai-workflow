@@ -27,3 +27,15 @@ The old loop's problem text, replaced by the brief on 2026-12-30: Filed by progr
   final round of tags and linkages underneath the idea that it's a release candidate for the 1.0 release." (domain: main)
 - 2026-12-30 11:28 PT (card, "Approve the landing plan, with its three recommendations?"): "Save the rc name for later": "The
   landing uses one more -dev round. rc.1 is cut once post-quantum certificates and the security items are in."
+
+## Decided without Jeff
+
+In the design (`program-land.design.md`), 2026-12-30:
+
+- `driver-release` accepts a pre-release on the program branch or `main` from the round's warden on: the drivers run
+  it from their kit pin, and could not release from `main` otherwise.
+- warden's release gains a Windows x86-64 file: use case 1 names Windows, and there is none today.
+- Every specification is tagged again, and the ledger's ten documents for the first time: all changed, or have no tag.
+- The chain is twelve items, proposed in the design and not filed; this one keeps the nine merges into `main`. The
+  loop's own change is its own item, `program-end`, because no machine has the clones both would need.
+- The title's "squash merge" is the old plan: the brief says a merge commit.
