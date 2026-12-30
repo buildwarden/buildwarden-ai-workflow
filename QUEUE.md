@@ -9,7 +9,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | program-land | 2 | held |  |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
-| executor-initialize-conformance | 4 | working | validate/macos-any (host:macos-any); validate/macos-vz (host:macos-vz, waits for q2); validate/windows-hyperv (host:windows-hyperv); review (cloud) |
+| executor-initialize-conformance | 4 | needs-jeff | build (cloud, waits for q3) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
@@ -131,12 +131,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | vz-unused-account-code | 162 | idea |  |
 | exclusive-own-authority-debian-alpine | 163 | idea |  |
 | java-store-epoch-old-red-hat | 164 | idea |  |
+| macos-supported-root-trust | 165 | idea |  |
 
 114 items have merged (`items/done/`).
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
-- executor-initialize-conformance: q2 (blocks validate/macos-vz): macOS 27.2.1 refuses to let root mark the relay's certificate as trusted. Should the separate vz driver write the trust file (/private/var/protected/trustd/private/Admin.plist) on each build's disk clone before it boots, the agent then checking the trust and stopping without it, or should macOS builds go on without the trust and say so?
+- executor-initialize-conformance: q3 (blocks build): How should the separate vz driver get the relay's certificate that it writes into macOS's trust file (q2)? The design has the driver write it and does not say from where. The driver contract gives a driver nothing: warden claims the relay, and its message 'claimed' is empty. warden does write the certificate to <output>/ca.cert.pem before it sends 'claimed', but the contract does not promise it, and the contract's own test suite does not write it, so a driver that needs the file would fail that suite on a Mac (case 5 of vz's list). Both ways change the driver contract and its suite in buildwarden, which is yours to decide. Only the driver's use of the certificate waits: the agent, the specification and the code that writes the trust file do not depend on it.
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -261,6 +262,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - vz-unused-account-code: an idea to scope: The vz driver's code that would create a `warden` account in the macOS guest and log it in (createWardenUser, enableAutoLogin, suppressSetupAssistant in internal/vz/image.go) is called by nothing, so `image prepare` makes no account and no user is logged in: remove it, or call it?
 - exclusive-own-authority-debian-alpine: an idea to scope: Under exclusive trust a build on Debian or Alpine can add a certificate authority of its own, as on Red Hat style systems, where today the update-ca-certificates hook drops it
 - java-store-epoch-old-red-hat: an idea to scope: On Enterprise Linux 8 and Amazon Linux 2 and 2023, update-ca-trust inside a build leaves the system's Java store with the image's public roots, because the baseline's SOURCE_DATE_EPOCH=0 makes their p11-kit fail on it; on Amazon Linux 2 the command also exits 1
+- macos-supported-root-trust: an idea to scope: An officially supported way to trust a new root certificate in a macOS guest from the command line, in place of the trust file the separate vz driver writes before boot (executor-initialize-conformance; Jeff, 2026-12-29): research MDM enrolment, profiles, a logged-in administrator session and Apple's documentation
 
 ## Notes
 
