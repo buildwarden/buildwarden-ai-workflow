@@ -219,4 +219,4 @@ leases:
     why: 'the macOS fail needs Jeff''s choice, which the design reserves to him: macOS 27.2.1 refuses root the change of com.apple.trust-settings.admin, so the agent cannot make the relay''s certificate trusted that way (evidence/executor-initialize-conformance/macos-vz-75a13f36e242.md). windows-hyperv failed too, which this Mac cannot fix or test'
   - step: build
     by: cloud/20261229T235502Z
-    until: 2026-12-30T04:02:39Z
+    until: 2026-12-30T04:25:58Z
