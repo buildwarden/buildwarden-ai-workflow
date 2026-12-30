@@ -52,6 +52,8 @@ Not here: N2, the executor's proxy transport, is `proxy-bypasses-relay`.
   trusted root certificate over command line, but for now the workaround is fine". He was told: the file is
   undocumented, the agent checks the trust and stops without it, 3 s a build, Apple's own requests in the ledger with
   some left open.
+- 2026-12-30 08:16 PT (card, "Accept one exception to the bootstrap rules, on macOS VMs only?"): "Accept the
+  exception". This is the acceptance BOOT-07 asks for, of deviation D4 and its comparison in the design.
 
 ## Since the note was written
 
