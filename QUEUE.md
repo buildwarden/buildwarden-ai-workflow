@@ -8,7 +8,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 |---|---|---|---|
 | program-land | 2 | working | build (cloud, waits for round-proof) |
 | relay-claim-attempt-timeout | 2 | held |  |
-| land-ready | 3 | needs-jeff | design-review (jeff) |
+| land-ready | 3 | pr-ready | merge (machine:windows-desktop) |
 | prebuilt-artifacts | 3 | held |  |
 | program-end | 3 | queued | build (cloud, waits for program-land) |
 | round-container | 3 | queued | build (cloud, waits for round-warden) |
@@ -149,10 +149,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | specs-tests-assume-linux | 171 | idea |  |
 
 118 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- land-ready: design-review: the final design review, for seam (the branch changes docs/book/src/concepts/seams.md, specs/pins_test.go, tools/conformance/check-pins.sh, tools/conformance/pin-specs.sh), security (the branch changes .github/workflows/conformance.yml)
 
 ## As Jeff chooses, 4: saved for scoping
 
