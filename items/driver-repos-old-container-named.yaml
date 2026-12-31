@@ -10,7 +10,21 @@ work:
   - repository: buildwarden/buildwarden-driver-vz
     trunk: program/componentization
     branch: feat/driver-repos-old-container-named
-leases:
+    pr: 11
+triggers:
+  - kind: security
+    why: the branch changes internal/vz/driver.go, internal/vz/platform_test.go
+    by: wf
+    raised_at: 2026-12-31T00:28:40Z
+  - kind: surface
+    why: the branch changes docs/guide.md
+    by: wf
+    raised_at: 2026-12-31T00:28:40Z
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-vz: f5facc3c7ea87e81f128c2d30e8a59d3d636332e
     by: cloud/20261231T002228Z
-    until: 2026-12-31T02:26:28Z
+    when: 2026-12-31T00:28:40Z
+    note: 'the errors name finch, podman, docker and, where it runs, qemu; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
