@@ -50,3 +50,11 @@ compiled from its repository's trunk into a directory, as this machine may not r
 
 Not tried: the public registry's address, anything on macOS or Windows, `sudo` with another user's drivers, and a
 whole container build (this machine cannot download the helper images).
+
+## Decided by Jeff
+
+- 2026-12-30 15:42 PT, on vz's speed case: "If it should land, it likely lands as part of vz driver development, not in the
+  general warden space. Where is the speed test implemented today and should re-implementing that speed test be an item to be
+  taken on in the queue?"
+- 2026-12-30 16:02 PT (card, "Approve the five drivers' guides, and queue a real vz speed test?"): "Yes, speed test after the
+  landing". So the written case goes (f2 accepted), and `vz-throughput-test` replaces it.
