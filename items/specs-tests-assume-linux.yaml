@@ -1,0 +1,3 @@
+item: specs-tests-assume-linux
+title: 'Two tests of buildwarden-specs fail on a Mac, so `make check` there exits 2: TestClientFetch (conformance/launch) calls /bin/grep, which macOS has at /usr/bin/grep, and TestRunWithoutARuntime (executor-initialize) has a target file for os linux alone: make both run on macOS, or skip the second there?'
+priority: 171
