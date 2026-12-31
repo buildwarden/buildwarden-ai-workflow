@@ -54,3 +54,7 @@ marks:
     by: cloud/20261231T004315Z
     when: 2026-12-31T01:40:20Z
     note: full pass; one note, f1
+leases:
+  - step: validate/macos-any
+    by: host:macos-any/macbook.attended-20261231T014115Z
+    until: 2026-12-31T21:41:20Z
