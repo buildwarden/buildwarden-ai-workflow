@@ -1,0 +1,12 @@
+item: round-relay
+title: 'The -dev round: the relay moves to the round''s specifications'
+kind: fix
+priority: 3
+after:
+  - land-ready
+brief:
+  problem: The relay pins specifications at commits and at old pre-releases. Asks Jeff first for the specifications' tags (the chain's rows 1 to 3). Follow program-land's design (items/program-land.design.md, approved by Jeff on a card, 2026-12-30).
+work:
+  - repository: buildwarden/buildwarden-relay
+    trunk: program/componentization
+    branch: feat/round-relay
