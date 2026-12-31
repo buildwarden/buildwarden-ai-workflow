@@ -40,7 +40,10 @@ marks:
     by: cloud/20261231T183713Z
     when: 2026-12-31T19:15:01Z
     note: 'relay PR 37; every pin at the round''s tags, no commit pin left; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: b0b94c9b7bb63c613cdf00c619136e393b99d9f4
     by: cloud/20261231T183713Z
-    until: 2026-12-31T21:15:26Z
+    when: 2026-12-31T19:20:31Z
+    note: full pass, no findings
