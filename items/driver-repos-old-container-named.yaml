@@ -10,3 +10,7 @@ work:
   - repository: buildwarden/buildwarden-driver-vz
     trunk: program/componentization
     branch: feat/driver-repos-old-container-named
+leases:
+  - step: build
+    by: cloud/20261231T002228Z
+    until: 2026-12-31T02:26:28Z
