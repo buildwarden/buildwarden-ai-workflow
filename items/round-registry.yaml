@@ -1,0 +1,16 @@
+item: round-registry
+title: 'The -dev round: the registry''s suite moves to the round'
+kind: fix
+priority: 3
+after:
+  - round-container
+  - round-qemu
+  - round-vz
+  - round-hyperv
+  - round-firecracker
+brief:
+  problem: The registry's suite is an old pre-release. Asks Jeff first for the service's and the drivers' tags (rows 6 and 7). Follow program-land's design (items/program-land.design.md, approved by Jeff on a card, 2026-12-30).
+work:
+  - repository: buildwarden/buildwarden-registry
+    trunk: program/componentization
+    branch: feat/round-registry
