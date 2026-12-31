@@ -8,8 +8,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 |---|---|---|---|
 | program-land | 2 | working | build (cloud, waits for round-proof) |
 | relay-claim-attempt-timeout | 2 | held |  |
-| driver-repos-old-container-named | 3 | pr-ready | merge (machine:windows-desktop) |
-| land-ready | 3 | queued | build (cloud, waits for driver-repos-old-container-named) |
+| land-ready | 3 | needs-host | design-review (jeff); validate/macos-any (host:macos-any) |
 | prebuilt-artifacts | 3 | held |  |
 | program-end | 3 | queued | build (cloud, waits for program-land) |
 | round-container | 3 | queued | build (cloud, waits for round-warden) |
@@ -146,8 +145,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | vz-trust-line-on-empty-list | 167 | idea |  |
 | vz-hdiutil-deprecated | 168 | idea |  |
 | driver-release-notes-warden-installs | 169 | idea |  |
+| specs-executor-answer-time-flake | 170 | idea |  |
 
-117 items have merged (`items/done/`).
+118 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- land-ready: design-review: the final design review, for seam (the branch changes docs/book/src/concepts/seams.md, specs/pins_test.go, tools/conformance/check-pins.sh, tools/conformance/pin-specs.sh), security (the branch changes .github/workflows/conformance.yml)
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -274,13 +278,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - vz-trust-line-on-empty-list: an idea to scope: The separate vz driver says at every build that the image has trust settings of its own, though the list macOS itself makes is empty: say it only for a list with entries
 - vz-hdiutil-deprecated: an idea to scope: macOS 27.2.1 warns that hdiutil attach and detach, which the separate vz driver uses on each build's disk copy, are deprecated in favour of diskutil: move before a later macOS drops them
 - driver-release-notes-warden-installs: an idea to scope: The five drivers' release notes (each release.yml) still tell the user to download and check the file by hand, and vz's to put it in place of an old copy; a newer warden installs a driver itself, and v0.7.0-dev.10 does with warden driver install
+- specs-executor-answer-time-flake: an idea to scope: buildwarden-specs' executor suite failed once in CI (INIT-42, 'the exit was reported before the last output had been answered', pull request 38 at b7eb633, a commit that does not touch it): the stand-in relay notes when it answered after the answer is on the wire, so a quick executor's next request can come before that time
 
 ## Notes
 
 - config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
 - config.yaml names no profile for buildwarden/buildwarden-registry, so no gate runs there and no changed path raises a design review
 - the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
-- the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - land-ready: validate/macos-any: buildwarden/buildwarden-specs lists no native.unaffected.macos-any, so every change of its branch re-runs the host
 - validate/macos-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - validate/macos-finch: the profile of buildwarden/buildwarden at main lists no native.checks.macos-finch, so a round after any change of the branch re-runs the whole suite
@@ -306,5 +310,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-qemu: the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no native.checks.macos-qemu, so a round after any change of the branch re-runs the whole suite
 - validate/linux-kvm: the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
+- the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-vz: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - item vz-throughput-test: config.yaml names the profile buildwarden/buildwarden-driver-vz:loop-profile.yaml at origin/main: .dev/checkouts/buildwarden/buildwarden-driver-vz has no loop-profile.yaml at refs/remotes/origin/main
