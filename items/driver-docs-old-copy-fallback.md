@@ -66,3 +66,4 @@ whole container build (this machine cannot download the helper images).
   taken on in the queue?"
 - 2026-12-30 16:02 PT (card, "Approve the five drivers' guides, and queue a real vz speed test?"): "Yes, speed test after the
   landing". So the written case goes (f2 accepted), and `vz-throughput-test` replaces it.
+- 2026-12-30 16:22 PT (card, "Approve a one-comment fix in the vz driver's Makefile?"): "Approve".
