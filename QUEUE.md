@@ -8,7 +8,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 |---|---|---|---|
 | program-land | 2 | working | build (cloud, waits for round-proof) |
 | relay-claim-attempt-timeout | 2 | held |  |
-| land-ready | 3 | needs-host | design-review (jeff); validate/macos-any (host:macos-any) |
+| land-ready | 3 | needs-jeff | design-review (jeff) |
 | prebuilt-artifacts | 3 | held |  |
 | program-end | 3 | queued | build (cloud, waits for program-land) |
 | round-container | 3 | queued | build (cloud, waits for round-warden) |
@@ -146,6 +146,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | vz-hdiutil-deprecated | 168 | idea |  |
 | driver-release-notes-warden-installs | 169 | idea |  |
 | specs-executor-answer-time-flake | 170 | idea |  |
+| specs-tests-assume-linux | 171 | idea |  |
 
 118 items have merged (`items/done/`).
 
@@ -279,6 +280,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - vz-hdiutil-deprecated: an idea to scope: macOS 27.2.1 warns that hdiutil attach and detach, which the separate vz driver uses on each build's disk copy, are deprecated in favour of diskutil: move before a later macOS drops them
 - driver-release-notes-warden-installs: an idea to scope: The five drivers' release notes (each release.yml) still tell the user to download and check the file by hand, and vz's to put it in place of an old copy; a newer warden installs a driver itself, and v0.7.0-dev.10 does with warden driver install
 - specs-executor-answer-time-flake: an idea to scope: buildwarden-specs' executor suite failed once in CI (INIT-42, 'the exit was reported before the last output had been answered', pull request 38 at b7eb633, a commit that does not touch it): the stand-in relay notes when it answered after the answer is on the wire, so a quick executor's next request can come before that time
+- specs-tests-assume-linux: an idea to scope: Two tests of buildwarden-specs fail on a Mac, so `make check` there exits 2: TestClientFetch (conformance/launch) calls /bin/grep, which macOS has at /usr/bin/grep, and TestRunWithoutARuntime (executor-initialize) has a target file for os linux alone: make both run on macOS, or skip the second there?
 
 ## Notes
 
