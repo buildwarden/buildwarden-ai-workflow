@@ -54,7 +54,11 @@ marks:
     by: cloud/20261231T004315Z
     when: 2026-12-31T01:40:20Z
     note: full pass; one note, f1
-leases:
   - step: validate/macos-any
+    result: pass
+    at:
+      buildwarden/buildwarden: a979a3a9b08892d3ec27cd2f537145f9589144ca
+      buildwarden/buildwarden-specs: b7eb633a7e4239cf8bf51d6a8dd4d57e3d37396f
     by: host:macos-any/macbook.attended-20261231T014115Z
-    until: 2026-12-31T21:41:20Z
+    when: 2026-12-31T01:49:47Z
+    note: testing.md's macOS commands each exit 0, ./specs and ./cmd/driver-release with nothing skipped; two Linux-only tests of buildwarden-specs fail on the Mac here and at the program branch alike; evidence/land-ready/macos-any-a979a3a9b088.md
