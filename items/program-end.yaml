@@ -1,0 +1,14 @@
+item: program-end
+title: The loop's rules drop the program branch
+kind: fix
+priority: 3
+after:
+  - program-land
+brief:
+  problem: The loop's rules, design and program document still have a program branch. Follow program-land's design (items/program-land.design.md, approved by Jeff on a card, 2026-12-30).
+work:
+  - repository: buildwarden/buildwarden-ai-workflow
+    trunk: main
+    branch: feat/program-end
+hosts:
+  - macos-any
