@@ -68,7 +68,11 @@ marks:
     result: pass
     by: jeff
     when: 2026-12-31T06:26:45Z
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: a979a3a9b08892d3ec27cd2f537145f9589144ca
+      buildwarden/buildwarden-specs: b7eb633a7e4239cf8bf51d6a8dd4d57e3d37396f
     by: machine:windows-desktop/windows-desktop.20261231T063002Z
-    until: 2026-12-31T08:30:27Z
+    when: 2026-12-31T06:30:41Z
+    note: merged as buildwarden/buildwarden a285fc3df80548f874292d320694436f3c4fde4c, buildwarden/buildwarden-specs a19f3ca25d7d5d3fa65365b2c30ceefc7fe57bfd
