@@ -1,0 +1,14 @@
+item: round-warden
+title: 'The -dev round: warden moves to the round''s specifications and relay'
+kind: fix
+priority: 3
+after:
+  - round-relay
+brief:
+  problem: warden pins specifications at commits and at old pre-releases. Asks Jeff first for the relay's tag (row 4). Follow program-land's design (items/program-land.design.md, approved by Jeff on a card, 2026-12-30).
+work:
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/round-warden
+hosts:
+  - macos-any
