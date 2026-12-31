@@ -21,6 +21,7 @@ questions:
     asked_at: 2026-12-31T06:32:02Z
     answer: 'Yes, push it from Windows (card, 2026-12-31 10:29 PT). Done: all 22 tags are at a19f3ca2 and their release runs are green.'
     answered_at: 2026-12-31T18:37:14Z
+    applied: b0b94c9b7bb63c613cdf00c619136e393b99d9f4
 leases:
   - step: build
     by: cloud/20261231T062612Z
