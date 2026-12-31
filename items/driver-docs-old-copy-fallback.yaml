@@ -44,6 +44,14 @@ findings:
       buildwarden/buildwarden-driver-hyperv: fc9665eeb33eca9cbf2af263cff792442f18d5ba
       buildwarden/buildwarden-driver-qemu: 27622e5e2b26c8c0f06d77917f2b771f9d619b00
       buildwarden/buildwarden-driver-vz: 8c0a635d4e03685d8394bbc563221afaf5472bd9
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden-driver-container: 31dda9373c69ad184961550353a549bd25cc16ac
+      buildwarden/buildwarden-driver-firecracker: 82e29dd108168b3158f26fbaa7890b79be753521
+      buildwarden/buildwarden-driver-hyperv: fc9665eeb33eca9cbf2af263cff792442f18d5ba
+      buildwarden/buildwarden-driver-qemu: 6a4ee4a132b55ba4672926481ba022debffadde9
+      buildwarden/buildwarden-driver-vz: f3a7f07bb95b19abf524f11994f3dc1edc4d9ef7
+    closed_by: cloud/20261231T000218Z
   - id: f2
     class: fix
     rule: LOOP.md, What goes to Jeff, 6
