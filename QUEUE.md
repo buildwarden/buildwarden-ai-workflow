@@ -8,7 +8,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 |---|---|---|---|
 | program-land | 2 | working | build (cloud, waits for round-proof) |
 | relay-claim-attempt-timeout | 2 | held |  |
-| land-ready | 3 | pr-ready | merge (machine:windows-desktop) |
 | prebuilt-artifacts | 3 | held |  |
 | program-end | 3 | queued | build (cloud, waits for program-land) |
 | round-container | 3 | queued | build (cloud, waits for round-warden) |
@@ -17,7 +16,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | round-proof | 3 | queued | build (cloud, waits for round-registry) |
 | round-qemu | 3 | queued | build (cloud, waits for round-warden) |
 | round-registry | 3 | queued | build (cloud, waits for round-container) |
-| round-relay | 3 | queued | build (cloud, waits for land-ready) |
+| round-relay | 3 | needs-jeff | build (cloud, waits for q1) |
 | round-vz | 3 | queued | build (cloud, waits for round-warden) |
 | round-warden | 3 | queued | build (cloud, waits for round-relay) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
@@ -148,7 +147,11 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | specs-executor-answer-time-flake | 170 | idea |  |
 | specs-tests-assume-linux | 171 | idea |  |
 
-118 items have merged (`items/done/`).
+119 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- round-relay: q1 (blocks build): Push the round's 22 specification tags (rows 1 to 3 of the chain) at buildwarden-specs a19f3ca25d7d5d3fa65365b2c30ceefc7fe57bfd, conformance/v0.3.0-dev.11 first? The commands are step 2 of 'What only Jeff can do, in order' in program-land.design.md. All 22 pass their release check in a throwaway clone.
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -283,8 +286,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
 - config.yaml names no profile for buildwarden/buildwarden-registry, so no gate runs there and no changed path raises a design review
 - the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
-- land-ready: validate/macos-any: buildwarden/buildwarden-specs lists no native.unaffected.macos-any, so every change of its branch re-runs the host
-- validate/macos-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - validate/macos-finch: the profile of buildwarden/buildwarden at main lists no native.checks.macos-finch, so a round after any change of the branch re-runs the whole suite
 - validate/macos-vz: the profile of buildwarden/buildwarden at main lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at main lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
@@ -310,4 +311,5 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/linux-kvm: the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-vz: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
+- validate/macos-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - item vz-throughput-test: config.yaml names the profile buildwarden/buildwarden-driver-vz:loop-profile.yaml at origin/main: .dev/checkouts/buildwarden/buildwarden-driver-vz has no loop-profile.yaml at refs/remotes/origin/main
