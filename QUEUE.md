@@ -16,7 +16,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | round-proof | 3 | queued | build (cloud, waits for round-registry) |
 | round-qemu | 3 | queued | build (cloud, waits for round-warden) |
 | round-registry | 3 | queued | build (cloud, waits for round-container) |
-| round-relay | 3 | needs-jeff | build (cloud, waits for q1) |
+| round-relay | 3 | working | build (cloud, leased to cloud/20261231T183713Z) |
 | round-vz | 3 | queued | build (cloud, waits for round-warden) |
 | round-warden | 3 | queued | build (cloud, waits for round-relay) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
@@ -148,10 +148,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | specs-tests-assume-linux | 171 | idea |  |
 
 119 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- round-relay: q1 (blocks build): Push the round's 22 specification tags (rows 1 to 3 of the chain) at buildwarden-specs a19f3ca25d7d5d3fa65365b2c30ceefc7fe57bfd, conformance/v0.3.0-dev.11 first? The commands are step 2 of 'What only Jeff can do, in order' in program-land.design.md. All 22 pass their release check in a throwaway clone.
 
 ## As Jeff chooses, 4: saved for scoping
 
