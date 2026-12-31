@@ -8,9 +8,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 |---|---|---|---|
 | program-land | 2 | working | build (cloud, waits for round-proof) |
 | relay-claim-attempt-timeout | 2 | held |  |
-| driver-docs-old-copy-fallback | 3 | pr-ready | merge (machine:windows-desktop) |
-| driver-repos-old-container-named | 3 | queued | build (cloud, waits for driver-docs-old-copy-fallback) |
-| land-ready | 3 | queued | build (cloud, waits for driver-docs-old-copy-fallback) |
+| driver-repos-old-container-named | 3 | needs-jeff | design-review (jeff) |
+| land-ready | 3 | queued | build (cloud, waits for driver-repos-old-container-named) |
 | prebuilt-artifacts | 3 | held |  |
 | program-end | 3 | queued | build (cloud, waits for program-land) |
 | round-container | 3 | queued | build (cloud, waits for round-warden) |
@@ -148,7 +147,11 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | vz-hdiutil-deprecated | 168 | idea |  |
 | driver-release-notes-warden-installs | 169 | idea |  |
 
-116 items have merged (`items/done/`).
+117 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- driver-repos-old-container-named: design-review: the final design review, for security (the branch changes internal/vz/driver.go, internal/vz/platform_test.go), surface (the branch changes docs/guide.md)
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -281,11 +284,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
 - config.yaml names no profile for buildwarden/buildwarden-registry, so no gate runs there and no changed path raises a design review
 - the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
-- the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
-- the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - land-ready: validate/macos-any: buildwarden/buildwarden-specs lists no native.unaffected.macos-any, so every change of its branch re-runs the host
 - validate/macos-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - validate/macos-finch: the profile of buildwarden/buildwarden at main lists no native.checks.macos-finch, so a round after any change of the branch re-runs the whole suite
@@ -294,17 +293,21 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/qemu-any: the profile of buildwarden/buildwarden at main lists no native.checks.qemu-any, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-any: the profile of buildwarden/buildwarden-ai-workflow at main lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
+- the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-finch: the profile of buildwarden/buildwarden-driver-container at program/componentization lists no native.checks.macos-finch, so a round after any change of the branch re-runs the whole suite
 - validate/container-any: the profile of buildwarden/buildwarden-driver-container at program/componentization lists no native.checks.container-any, so a round after any change of the branch re-runs the whole suite
 - validate/linux-any: the profile of buildwarden/buildwarden-driver-container at program/componentization lists no native.checks.linux-any, so a round after any change of the branch re-runs the whole suite
 - validate/macos-any: the profile of buildwarden/buildwarden-driver-container at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
+- the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/linux-kvm: the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
+- the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/windows-hyperv: the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
 - validate/macos-vz: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/macos-qemu: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-qemu, so a round after any change of the branch re-runs the whole suite
 - validate/macos-finch: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-finch, so a round after any change of the branch re-runs the whole suite
 - validate/linux-kvm: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
+- the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-qemu: the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no native.checks.macos-qemu, so a round after any change of the branch re-runs the whole suite
 - validate/linux-kvm: the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
 - validate/macos-vz: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
