@@ -10,6 +10,15 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/round-relay
+questions:
+  - id: q1
+    text: Push the round's 22 specification tags (rows 1 to 3 of the chain) at buildwarden-specs a19f3ca25d7d5d3fa65365b2c30ceefc7fe57bfd, conformance/v0.3.0-dev.11 first? The commands are step 2 of 'What only Jeff can do, in order' in program-land.design.md. All 22 pass their release check in a throwaway clone.
+    options:
+      - Yes, push them from Windows
+      - Wait
+    blocks: build
+    by: cloud/20261231T062612Z
+    asked_at: 2026-12-31T06:32:02Z
 leases:
   - step: build
     by: cloud/20261231T062612Z
