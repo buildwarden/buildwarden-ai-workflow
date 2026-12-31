@@ -11,12 +11,28 @@ work:
   - repository: buildwarden/buildwarden-specs
     trunk: program/componentization
     branch: feat/land-ready
+    pr: 38
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/land-ready
+    pr: 229
 hosts:
   - macos-any
-leases:
+triggers:
+  - kind: seam
+    why: the branch changes docs/book/src/concepts/seams.md, specs/pins_test.go, tools/conformance/check-pins.sh, tools/conformance/pin-specs.sh
+    by: wf
+    raised_at: 2026-12-31T01:29:40Z
+  - kind: security
+    why: the branch changes .github/workflows/conformance.yml
+    by: wf
+    raised_at: 2026-12-31T01:29:40Z
+marks:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: a979a3a9b08892d3ec27cd2f537145f9589144ca
+      buildwarden/buildwarden-specs: b7eb633a7e4239cf8bf51d6a8dd4d57e3d37396f
     by: cloud/20261231T004315Z
-    until: 2026-12-31T02:45:45Z
+    when: 2026-12-31T01:29:40Z
+    note: specs PR 38, buildwarden PR 229; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
