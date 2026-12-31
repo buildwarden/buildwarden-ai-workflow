@@ -10,6 +10,16 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/round-relay
+    pr: 37
+triggers:
+  - kind: seam
+    why: the branch changes conformance/README.md, conformance/bootstrap-config/go.mod, conformance/bootstrap-config/go.sum, conformance/collector-inputs/go.mod, conformance/collector-inputs/go.sum, conformance/collector-outputs/go.mod, conformance/collector-outputs/go.sum, conformance/ledger/go.mod, conformance/ledger/go.sum, conformance/relay-claim/go.mod, conformance/relay-claim/go.sum, conformance/relay-guest-api/go.mod, conformance/relay-guest-api/go.sum, conformance/relay-release-forms/go.mod, conformance/relay-release-forms/go.sum, conformance/relay-shape-hyperv-vm/go.mod, conformance/relay-shape-hyperv-vm/go.sum, conformance/relay-shape-linux-vm/go.mod, conformance/relay-shape-linux-vm/go.sum, conformance/relay-shape-oci-image/go.mod, conformance/relay-shape-oci-image/go.sum, parity/driver/go.mod, parity/driver/go.sum
+    by: wf
+    raised_at: 2026-12-31T19:15:01Z
+  - kind: security
+    why: the branch changes xtask/src/conformance.rs
+    by: wf
+    raised_at: 2026-12-31T19:15:01Z
 questions:
   - id: q1
     text: Push the round's 22 specification tags (rows 1 to 3 of the chain) at buildwarden-specs a19f3ca25d7d5d3fa65365b2c30ceefc7fe57bfd, conformance/v0.3.0-dev.11 first? The commands are step 2 of 'What only Jeff can do, in order' in program-land.design.md. All 22 pass their release check in a throwaway clone.
@@ -22,12 +32,11 @@ questions:
     answer: 'Yes, push it from Windows (card, 2026-12-31 10:29 PT). Done: all 22 tags are at a19f3ca2 and their release runs are green.'
     answered_at: 2026-12-31T18:37:14Z
     applied: b0b94c9b7bb63c613cdf00c619136e393b99d9f4
-leases:
+marks:
   - step: build
-    by: cloud/20261231T062612Z
-    until: 2026-12-31T08:31:58Z
-    released: 2026-12-31T06:32:04Z
-    why: waiting on q1
-  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-relay: b0b94c9b7bb63c613cdf00c619136e393b99d9f4
     by: cloud/20261231T183713Z
-    until: 2026-12-31T20:37:50Z
+    when: 2026-12-31T19:15:01Z
+    note: 'relay PR 37; every pin at the round''s tags, no commit pin left; the profile of buildwarden/buildwarden-relay at program/componentization lists no triggers.surface: for these no changed path raises Jeff''s design review, only an agent''s word'
