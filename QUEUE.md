@@ -8,7 +8,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 |---|---|---|---|
 | program-land | 2 | working | build (cloud, waits for round-proof) |
 | relay-claim-attempt-timeout | 2 | held |  |
-| driver-repos-old-container-named | 3 | needs-jeff | design-review (jeff) |
+| driver-repos-old-container-named | 3 | pr-ready | merge (machine:windows-desktop) |
 | land-ready | 3 | queued | build (cloud, waits for driver-repos-old-container-named) |
 | prebuilt-artifacts | 3 | held |  |
 | program-end | 3 | queued | build (cloud, waits for program-land) |
@@ -148,10 +148,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | driver-release-notes-warden-installs | 169 | idea |  |
 
 117 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- driver-repos-old-container-named: design-review: the final design review, for security (the branch changes internal/vz/driver.go, internal/vz/platform_test.go), surface (the branch changes docs/guide.md)
 
 ## As Jeff chooses, 4: saved for scoping
 
