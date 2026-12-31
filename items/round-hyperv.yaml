@@ -1,0 +1,14 @@
+item: round-hyperv
+title: 'The -dev round: the separate Hyper-V driver moves to the round''s warden and relay, and its service is ready for a first release'
+kind: fix
+priority: 3
+after:
+  - round-warden
+brief:
+  problem: The driver pins an old kit and runs an old relay, its guide has the user build warden and the service, and the service has no release. Asks Jeff first for warden's tag (row 5). Follow program-land's design (items/program-land.design.md, approved by Jeff on a card, 2026-12-30).
+work:
+  - repository: buildwarden/buildwarden-driver-hyperv
+    trunk: program/componentization
+    branch: feat/round-hyperv
+hosts:
+  - windows-hyperv
