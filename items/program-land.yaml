@@ -1,7 +1,9 @@
 item: program-land
-title: 'Land the componentization program: one squash merge per repository from program/componentization to its trunk, the final tags, and FLOW-20 retired (program-north-star Decision 12)'
+title: 'Land the componentization program: one merge commit per repository from program/componentization to its trunk, the final tags, and FLOW-20 retired (program-north-star Decision 12)'
 kind: scoped
 priority: 2
+after:
+  - round-proof
 brief:
   problem: The componentization program is finished on program/componentization in nine repositories and on none of their main branches. The parts are pinned to each other at mixed pre-releases and commits, the release rules and the registry's publishing name the program branch, and main accepts pins to full releases only.
   use_cases:
@@ -18,9 +20,49 @@ brief:
     - 'Merge into main first and cut the round there: every pin change would wait for Jeff''s merge.'
     - 'A squash merge per repository, as Decision 12 said: main''s rules allow a merge commit alone in most repositories, and a squash drops the tags'' history and tier 1''s trailers.'
 work:
+  - repository: buildwarden/buildwarden-specs
+    trunk: main
+    branch: feat/program-land
   - repository: buildwarden/buildwarden
     trunk: main
     branch: feat/program-land
+    after:
+      - buildwarden/buildwarden-specs
+  - repository: buildwarden/buildwarden-relay
+    trunk: main
+    branch: feat/program-land
+    after:
+      - buildwarden/buildwarden
+  - repository: buildwarden/buildwarden-driver-container
+    trunk: main
+    branch: feat/program-land
+    after:
+      - buildwarden/buildwarden-relay
+  - repository: buildwarden/buildwarden-driver-qemu
+    trunk: main
+    branch: feat/program-land
+    after:
+      - buildwarden/buildwarden-driver-container
+  - repository: buildwarden/buildwarden-driver-vz
+    trunk: main
+    branch: feat/program-land
+    after:
+      - buildwarden/buildwarden-driver-qemu
+  - repository: buildwarden/buildwarden-driver-hyperv
+    trunk: main
+    branch: feat/program-land
+    after:
+      - buildwarden/buildwarden-driver-vz
+  - repository: buildwarden/buildwarden-driver-firecracker
+    trunk: main
+    branch: feat/program-land
+    after:
+      - buildwarden/buildwarden-driver-hyperv
+  - repository: buildwarden/buildwarden-registry
+    trunk: main
+    branch: feat/program-land
+    after:
+      - buildwarden/buildwarden-driver-firecracker
 triggers:
   - kind: seam
     why: where a pre-release belongs changes in the ledger's README, the harness and the driver contract, and every specification is tagged again

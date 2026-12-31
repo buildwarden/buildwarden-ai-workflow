@@ -30,6 +30,9 @@ The old loop's problem text, replaced by the brief on 2026-12-30: Filed by progr
 - 2026-12-30 15:38 PT (q2, card, "Release the Hyper-V network service for the first time in this round?"): "Yes, release service
   v0.1.0".
 
+- 2026-12-30 16:02 PT (card, "Approve the detailed landing design, and file its twelve queue items?"): "Approve and file
+  them". Filed the same day, with this item's nine entries.
+
 ## Decided without Jeff
 
 In the design (`program-land.design.md`), 2026-12-30:
