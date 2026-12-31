@@ -21,3 +21,7 @@ Two errors of the vz driver, and the guide's line that quotes one, told the user
   can run, and its rows for the hosts now also hold qemu to those that have it.
 - The part of the title about the container drivers' guide and native cases was done by driver-docs-old-copy-fallback;
   checked, nothing is left there.
+
+## Decided by Jeff
+
+- 2026-12-30 16:43 PT (card, "Approve the separate vz driver's corrected error text?"): "Approve".
