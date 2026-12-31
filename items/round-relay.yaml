@@ -10,3 +10,7 @@ work:
   - repository: buildwarden/buildwarden-relay
     trunk: program/componentization
     branch: feat/round-relay
+leases:
+  - step: build
+    by: cloud/20261231T062612Z
+    until: 2026-12-31T08:31:58Z
