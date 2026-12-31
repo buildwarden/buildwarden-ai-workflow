@@ -23,10 +23,12 @@ triggers:
     why: the branch changes docs/book/src/concepts/seams.md, specs/pins_test.go, tools/conformance/check-pins.sh, tools/conformance/pin-specs.sh
     by: wf
     raised_at: 2026-12-31T01:29:40Z
+    reviewed_at: 2026-12-31T06:26:45Z
   - kind: security
     why: the branch changes .github/workflows/conformance.yml
     by: wf
     raised_at: 2026-12-31T01:29:40Z
+    reviewed_at: 2026-12-31T06:26:45Z
 findings:
   - id: f1
     class: note
@@ -62,3 +64,7 @@ marks:
     by: host:macos-any/macbook.attended-20261231T014115Z
     when: 2026-12-31T01:49:47Z
     note: testing.md's macOS commands each exit 0, ./specs and ./cmd/driver-release with nothing skipped; two Linux-only tests of buildwarden-specs fail on the Mac here and at the program branch alike; evidence/land-ready/macos-any-a979a3a9b088.md
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-31T06:26:45Z
