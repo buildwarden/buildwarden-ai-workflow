@@ -1,0 +1,17 @@
+item: round-container
+title: 'The -dev round: the separate container drivers move to the round''s warden and relay'
+kind: fix
+priority: 3
+after:
+  - round-warden
+brief:
+  problem: The driver pins an old kit and runs an old relay. Asks Jeff first for warden's tag (row 5). Follow program-land's design (items/program-land.design.md, approved by Jeff on a card, 2026-12-30).
+work:
+  - repository: buildwarden/buildwarden-driver-container
+    trunk: program/componentization
+    branch: feat/round-container
+hosts:
+  - macos-finch
+  - container-any
+  - linux-any
+  - macos-any
