@@ -41,7 +41,10 @@ marks:
     result: pass
     by: jeff
     when: 2026-12-31T00:43:18Z
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-vz: f5facc3c7ea87e81f128c2d30e8a59d3d636332e
     by: machine:windows-desktop/windows-desktop.20261231T004502Z
-    until: 2026-12-31T02:45:22Z
+    when: 2026-12-31T00:45:31Z
+    note: merged as buildwarden/buildwarden-driver-vz 1e28ee93213efdc43725aefb7fb7540d904fde99
