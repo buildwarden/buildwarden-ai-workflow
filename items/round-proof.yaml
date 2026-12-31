@@ -1,0 +1,18 @@
+item: round-proof
+title: The -dev round's released files build on all three machines
+kind: fix
+priority: 3
+after:
+  - round-registry
+brief:
+  problem: Nothing has run the round's released files, and the installation page and INTEGRATION_DRIVER name older ones. Asks Jeff first for the registry's entries. Follow program-land's design (items/program-land.design.md, approved by Jeff on a card, 2026-12-30).
+work:
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/round-proof
+hosts:
+  - macos-vz
+  - macos-qemu
+  - macos-finch
+  - linux-kvm
+  - windows-hyperv
