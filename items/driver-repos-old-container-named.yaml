@@ -16,10 +16,12 @@ triggers:
     why: the branch changes internal/vz/driver.go, internal/vz/platform_test.go
     by: wf
     raised_at: 2026-12-31T00:28:40Z
+    reviewed_at: 2026-12-31T00:43:18Z
   - kind: surface
     why: the branch changes docs/guide.md
     by: wf
     raised_at: 2026-12-31T00:28:40Z
+    reviewed_at: 2026-12-31T00:43:18Z
 marks:
   - step: build
     result: pass
@@ -35,3 +37,7 @@ marks:
     by: cloud/20261231T002228Z
     when: 2026-12-31T00:30:18Z
     note: full pass, no findings
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2026-12-31T00:43:18Z
