@@ -35,6 +35,10 @@ specifications, and every clause of buildwarden that names the program branch.
   `SPECS=newest` runs there. What they protected, that `main` pins nothing that can move, is held by the tests that
   refuse a commit, a `replace` line and any other suffix.
 
+## Decided by Jeff
+
+- 2026-12-30 22:25 PT (card, "Approve the release rules that let main take pre-releases until 1.0.0?"): "Approve".
+
 ## Merge order
 
 Either first: neither pull request needs the other. The specifications' first, since its tags come first.
