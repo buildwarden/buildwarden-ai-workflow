@@ -1,0 +1,18 @@
+item: land-ready
+title: main accepts pre-release tags and pins until 1.0.0, and warden is released for Windows
+kind: fix
+priority: 3
+after:
+  - driver-docs-old-copy-fallback
+  - driver-repos-old-container-named
+brief:
+  problem: main's rules refuse the pre-releases that the landing brings, and warden has no Windows file. Follow program-land's design (items/program-land.design.md, approved by Jeff on a card, 2026-12-30).
+work:
+  - repository: buildwarden/buildwarden-specs
+    trunk: program/componentization
+    branch: feat/land-ready
+  - repository: buildwarden/buildwarden
+    trunk: program/componentization
+    branch: feat/land-ready
+hosts:
+  - macos-any
