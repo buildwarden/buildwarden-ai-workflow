@@ -1,0 +1,15 @@
+item: round-qemu
+title: 'The -dev round: the separate QEMU driver moves to the round''s warden and relay'
+kind: fix
+priority: 3
+after:
+  - round-warden
+brief:
+  problem: The driver pins an old kit and runs an old relay. Asks Jeff first for warden's tag (row 5). Follow program-land's design (items/program-land.design.md, approved by Jeff on a card, 2026-12-30).
+work:
+  - repository: buildwarden/buildwarden-driver-qemu
+    trunk: program/componentization
+    branch: feat/round-qemu
+hosts:
+  - macos-qemu
+  - linux-kvm
