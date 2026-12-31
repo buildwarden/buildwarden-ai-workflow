@@ -1,0 +1,14 @@
+item: vz-throughput-test
+title: A scripted download speed test in the separate vz driver's repository
+kind: fix
+priority: 10
+after:
+  - program-land
+brief:
+  problem: 'The vz driver''s download speed was checked by a written step alone (AGENTS.md, the old case 9), against the old driver copy that shipped with warden and is gone. Write it as a script in the driver''s repository: a fixed payload over 8 HTTPS connections at once, five runs each of this driver and of the last released vz driver, medians compared, failing above 1.5 times. It measures what the VM and its network add; the relay has its own benchmark. A run that hangs is reported, not dropped: two of the old copy''s seven did on 2026-12-30.'
+work:
+  - repository: buildwarden/buildwarden-driver-vz
+    trunk: main
+    branch: feat/vz-throughput-test
+hosts:
+  - macos-vz
