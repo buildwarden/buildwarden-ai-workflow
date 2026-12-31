@@ -56,6 +56,14 @@ findings:
       buildwarden/buildwarden-driver-hyperv: fc9665eeb33eca9cbf2af263cff792442f18d5ba
       buildwarden/buildwarden-driver-qemu: 27622e5e2b26c8c0f06d77917f2b771f9d619b00
       buildwarden/buildwarden-driver-vz: 8c0a635d4e03685d8394bbc563221afaf5472bd9
+    closed: accepted
+    closed_at:
+      buildwarden/buildwarden-driver-container: 5d76220e79e0af5010d16864f63742d4536c84b3
+      buildwarden/buildwarden-driver-firecracker: b393fe5f866d4874ea025d9338f6a46947c90eef
+      buildwarden/buildwarden-driver-hyperv: fc9665eeb33eca9cbf2af263cff792442f18d5ba
+      buildwarden/buildwarden-driver-qemu: 27622e5e2b26c8c0f06d77917f2b771f9d619b00
+      buildwarden/buildwarden-driver-vz: 8c0a635d4e03685d8394bbc563221afaf5472bd9
+    closed_by: jeff
   - id: f3
     class: note
     rule: brief
