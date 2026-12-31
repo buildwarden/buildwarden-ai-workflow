@@ -29,8 +29,9 @@ workflow.
   | vz 9: at most 1.5 times the old copy's time for one download | No case until `vz-throughput-test`, a script queued for after the program's landing, replaces it (Jeff, below). The old case compared the relay in a VM with the one that ran as a process on the Mac, and has no meaning without that one |
 
   The cases after a removed one move up a number, and so do the references to them. vz's `Makefile` named two of
-  them in a comment; it now names them by title, so no later renumbering breaks it. The `Makefile` is not among the
-  paths that vz's profile lets `macos-vz` skip, so this comment makes the item owe `macos-vz` a run.
+  them in a comment; it now names them by title, so no later renumbering breaks it. The `Makefile` is a
+  path that can reach `macos-vz`, but this item names no host and vz's profile requires none, so no native run is
+  owed. It is also a `security` path of that profile, so the build mark raises that trigger, for the comment alone.
 - **From the review's notes:** the READMEs of container, qemu, vz and firecracker say that v0.7.0-dev.10 must be told
   the registry (f5), and qemu's install page that an image by name needs a driver later than v1.0.0-dev.1 too (f3).
   Left: the links to "Driver registries", which work once the program lands on `main` (f4), and code comments that
