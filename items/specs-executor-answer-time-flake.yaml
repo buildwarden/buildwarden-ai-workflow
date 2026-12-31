@@ -1,0 +1,3 @@
+item: specs-executor-answer-time-flake
+title: 'buildwarden-specs'' executor suite failed once in CI (INIT-42, ''the exit was reported before the last output had been answered'', pull request 38 at b7eb633, a commit that does not touch it): the stand-in relay notes when it answered after the answer is on the wire, so a quick executor''s next request can come before that time'
+priority: 170
