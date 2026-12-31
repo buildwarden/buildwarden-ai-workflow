@@ -190,3 +190,7 @@ marks:
     result: pass
     by: jeff
     when: 2026-12-31T00:22:37Z
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20261231T002502Z
+    until: 2026-12-31T02:25:35Z
