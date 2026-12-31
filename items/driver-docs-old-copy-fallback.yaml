@@ -31,6 +31,10 @@ triggers:
     by: wf
     raised_at: 2026-12-30T19:51:56Z
     reviewed_at: 2026-12-31T00:02:27Z
+  - kind: security
+    why: the branch changes Makefile
+    by: wf
+    raised_at: 2026-12-31T00:16:03Z
 findings:
   - id: f1
     class: fix
@@ -147,7 +151,14 @@ marks:
     result: pass
     by: jeff
     when: 2026-12-31T00:02:27Z
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-container: 31dda9373c69ad184961550353a549bd25cc16ac
+      buildwarden/buildwarden-driver-firecracker: 82e29dd108168b3158f26fbaa7890b79be753521
+      buildwarden/buildwarden-driver-hyperv: fc9665eeb33eca9cbf2af263cff792442f18d5ba
+      buildwarden/buildwarden-driver-qemu: 6a4ee4a132b55ba4672926481ba022debffadde9
+      buildwarden/buildwarden-driver-vz: f3a7f07bb95b19abf524f11994f3dc1edc4d9ef7
     by: cloud/20261231T000218Z
-    until: 2026-12-31T02:02:55Z
+    when: 2026-12-31T00:16:03Z
+    note: 'f1 fixed, f5 and f3 settled in the text. The gates ran without mtools on PATH, as driver-qemu''s need here; the profile of buildwarden/buildwarden-driver-container at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
