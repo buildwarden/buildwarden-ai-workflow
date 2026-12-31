@@ -36,3 +36,7 @@ marks:
     by: cloud/20261231T004315Z
     when: 2026-12-31T01:29:40Z
     note: specs PR 38, buildwarden PR 229; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
+leases:
+  - step: review
+    by: cloud/20261231T004315Z
+    until: 2026-12-31T03:30:19Z
