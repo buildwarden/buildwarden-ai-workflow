@@ -4,7 +4,8 @@
 
 Since old-drivers-removal, `warden` has no driver of its own and refuses `--driver container`. The five
 driver repositories' guides, install pages and AGENTS.md still described the old copies, and an install by
-hand. They now describe what is true. Documents only: no code, no test, no workflow.
+hand. They now describe what is true. Documents only, and one comment in vz's `Makefile`: no code, no test, no
+workflow.
 
 ## Decided without Jeff
 
@@ -25,9 +26,15 @@ hand. They now describe what is true. Documents only: no code, no test, no workf
   | qemu 11, last step: the refusal names the old copy | Nothing: `warden` says that no more |
   | firecracker 5: the same output as the copy | Cases 1 and 2, likewise |
   | vz 6: the same output as the copy | Cases 1, 2 and 11. `image list` and `image verify` were in no other case, so case 2 gained them |
-  | vz 9: at most 1.5 times the old copy's time for one download | **Nothing.** It compared the relay in a VM with the one that ran as a process on the Mac, and has no meaning without that one. No other case measures vz's throughput |
+  | vz 9: at most 1.5 times the old copy's time for one download | No case until `vz-throughput-test`, a script queued for after the program's landing, replaces it (Jeff, below). The old case compared the relay in a VM with the one that ran as a process on the Mac, and has no meaning without that one |
 
-  The cases after a removed one move up a number, and so do the references to them.
+  The cases after a removed one move up a number, and so do the references to them. vz's `Makefile` named two of
+  them in a comment; it now names them by title, so no later renumbering breaks it. The `Makefile` is not among the
+  paths that vz's profile lets `macos-vz` skip, so this comment makes the item owe `macos-vz` a run.
+- **From the review's notes:** the READMEs of container, qemu, vz and firecracker say that v0.7.0-dev.10 must be told
+  the registry (f5), and qemu's install page that an image by name needs a driver later than v1.0.0-dev.1 too (f3).
+  Left: the links to "Driver registries", which work once the program lands on `main` (f4), and code comments that
+  speak of the old copies (f6), as this item changes no code.
 - Firecracker's timing case loses two sentences for a trunk older than the one-file driver, which rested on case 5.
 - container's names' case 2 gives the wrongly named file by its path, not by `--driver container`, which a
   newer `warden` refuses before it runs the file. Its intent holds: the driver's own refusal is what is seen.
