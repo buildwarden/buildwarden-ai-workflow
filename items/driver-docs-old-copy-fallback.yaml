@@ -124,6 +124,18 @@ findings:
       buildwarden/buildwarden-driver-hyperv: fc9665eeb33eca9cbf2af263cff792442f18d5ba
       buildwarden/buildwarden-driver-qemu: 27622e5e2b26c8c0f06d77917f2b771f9d619b00
       buildwarden/buildwarden-driver-vz: 8c0a635d4e03685d8394bbc563221afaf5472bd9
+  - id: f7
+    class: note
+    rule: brief
+    where: buildwarden/buildwarden-driver-qemu:docs/driver.md:192
+    text: 'The fix of f3 reached docs/installation.md only. The guide''s Requirements (docs/driver.md:33) and Cloud Images (192) still name only a newer warden as the need of an image by name, so the two pages now differ: installation.md also asks for a driver later than v1.0.0-dev.1. The trunk has these lines; a reader with the released driver v1.0.0-dev.1 is the one they mislead, and the driver''s own error tells him to name a file. Suggested: ''and a driver later than v1.0.0-dev.1'' in both, when the file is next edited.'
+    by: cloud/20261231T000218Z
+    found_at:
+      buildwarden/buildwarden-driver-container: 31dda9373c69ad184961550353a549bd25cc16ac
+      buildwarden/buildwarden-driver-firecracker: 82e29dd108168b3158f26fbaa7890b79be753521
+      buildwarden/buildwarden-driver-hyperv: fc9665eeb33eca9cbf2af263cff792442f18d5ba
+      buildwarden/buildwarden-driver-qemu: 6a4ee4a132b55ba4672926481ba022debffadde9
+      buildwarden/buildwarden-driver-vz: f3a7f07bb95b19abf524f11994f3dc1edc4d9ef7
 marks:
   - step: build
     result: pass
