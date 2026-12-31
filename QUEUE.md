@@ -8,7 +8,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 |---|---|---|---|
 | program-land | 2 | working | build (cloud, waits for round-proof) |
 | relay-claim-attempt-timeout | 2 | held |  |
-| driver-docs-old-copy-fallback | 3 | needs-jeff | design-review (jeff) |
+| driver-docs-old-copy-fallback | 3 | pr-ready | merge (machine:windows-desktop) |
 | driver-repos-old-container-named | 3 | queued | build (cloud, waits for driver-docs-old-copy-fallback) |
 | land-ready | 3 | queued | build (cloud, waits for driver-docs-old-copy-fallback) |
 | prebuilt-artifacts | 3 | held |  |
@@ -149,10 +149,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | driver-release-notes-warden-installs | 169 | idea |  |
 
 116 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- driver-docs-old-copy-fallback: design-review: the final design review, for security (the branch changes Makefile)
 
 ## As Jeff chooses, 4: saved for scoping
 
