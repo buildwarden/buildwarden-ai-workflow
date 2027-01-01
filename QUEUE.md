@@ -17,7 +17,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | round-qemu | 3 | queued | build (cloud, waits for round-warden) |
 | round-registry | 3 | queued | build (cloud, waits for round-container) |
 | round-vz | 3 | queued | build (cloud, waits for round-warden) |
-| round-warden | 3 | needs-jeff | build (cloud, waits for q1) |
+| round-warden | 3 | needs-host | design-review (jeff); validate/macos-any (host:macos-any) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
@@ -150,7 +150,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
-- round-warden: q1 (blocks build): Row 4 of the chain: is relay v1.0.0-dev.2 tagged at buildwarden-relay 9119a6597ead132b93f4c8dab864f0e12cfa15bc and released? Jeff approved the tag on a card (2026-12-31 16:35 PT, 'Approve both'); Windows pushes it once that commit's checks are green. The cloud loop thread answers this when the release is published.
+- round-warden: design-review: the final design review, for seam (the branch changes docs/book/src/concepts/seams.md, tools/conformance/bootstrap-config/go.mod, tools/conformance/bootstrap-config/go.sum, tools/conformance/collector-inputs/go.mod, tools/conformance/collector-inputs/go.sum, tools/conformance/collector-outputs/go.mod, tools/conformance/collector-outputs/go.sum, tools/conformance/conformance.sh, tools/conformance/driver-registry/go.mod, tools/conformance/driver-registry/go.sum, tools/conformance/executor-initialize/go.mod, tools/conformance/executor-initialize/go.sum, tools/conformance/ledger/go.mod, tools/conformance/ledger/go.sum, tools/conformance/relay-claim/go.mod, tools/conformance/relay-claim/go.sum, tools/conformance/relay-guest-api/go.mod, tools/conformance/relay-guest-api/go.sum, tools/conformance/relay-release-forms/go.mod, tools/conformance/relay-release-forms/go.sum), surface (the branch changes docs/book/src/guide/configuration.md)
 
 ## As Jeff chooses, 4: saved for scoping
 
