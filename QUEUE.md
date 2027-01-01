@@ -17,7 +17,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | round-qemu | 3 | queued | build (cloud, waits for round-warden) |
 | round-registry | 3 | queued | build (cloud, waits for round-container) |
 | round-vz | 3 | queued | build (cloud, waits for round-warden) |
-| round-warden | 3 | needs-jeff | design-review (jeff) |
+| round-warden | 3 | pr-ready | merge (machine:windows-desktop) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
@@ -147,10 +147,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | specs-tests-assume-linux | 171 | idea |  |
 
 120 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- round-warden: design-review: the final design review, for seam (the branch changes docs/book/src/concepts/seams.md, tools/conformance/bootstrap-config/go.mod, tools/conformance/bootstrap-config/go.sum, tools/conformance/collector-inputs/go.mod, tools/conformance/collector-inputs/go.sum, tools/conformance/collector-outputs/go.mod, tools/conformance/collector-outputs/go.sum, tools/conformance/conformance.sh, tools/conformance/driver-registry/go.mod, tools/conformance/driver-registry/go.sum, tools/conformance/executor-initialize/go.mod, tools/conformance/executor-initialize/go.sum, tools/conformance/ledger/go.mod, tools/conformance/ledger/go.sum, tools/conformance/relay-claim/go.mod, tools/conformance/relay-claim/go.sum, tools/conformance/relay-guest-api/go.mod, tools/conformance/relay-guest-api/go.sum, tools/conformance/relay-release-forms/go.mod, tools/conformance/relay-release-forms/go.sum), surface (the branch changes docs/book/src/guide/configuration.md)
 
 ## As Jeff chooses, 4: saved for scoping
 
