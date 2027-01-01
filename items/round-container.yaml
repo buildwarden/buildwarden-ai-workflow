@@ -15,3 +15,7 @@ hosts:
   - container-any
   - linux-any
   - macos-any
+leases:
+  - step: build
+    by: cloud/20270101T124521Z
+    until: 2027-01-01T16:13:53Z
