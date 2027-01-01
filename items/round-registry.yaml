@@ -30,3 +30,7 @@ marks:
     by: cloud/20270101T183909Z
     when: 2027-01-01T18:57:18Z
     note: full pass, no findings; suite 9 of 9, a corrupted digest fails it
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20270101T190001Z
+    until: 2027-01-01T21:00:21Z
