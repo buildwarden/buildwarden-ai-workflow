@@ -10,13 +10,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
 | program-end | 3 | queued | build (cloud, waits for program-land) |
-| round-container | 3 | needs-host | design-review (jeff); validate/macos-finch (host:macos-finch); validate/container-any (host:container-any); validate/linux-any (host:linux-any); validate/macos-any (host:macos-any) |
-| round-firecracker | 3 | needs-host | design-review (jeff); validate/linux-kvm (host:linux-kvm) |
-| round-hyperv | 3 | needs-host | design-review (jeff); validate/windows-hyperv (host:windows-hyperv) |
+| round-container | 3 | needs-host | design-review (jeff); validate/macos-finch (host:macos-finch, leased to host:macos-finch/macbook.attended-20270101T145302Z); validate/container-any (host:container-any, leased to host:container-any/macbook.attended-20270101T145302Z); validate/linux-any (host:linux-any, leased to host:linux-any/linux-amd64-tester1.attended-20261226T223641Z); validate/macos-any (host:macos-any, leased to host:macos-any/macbook.attended-20270101T145302Z) |
+| round-firecracker | 3 | needs-host | design-review (jeff); validate/linux-kvm (host:linux-kvm, leased to host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z) |
+| round-hyperv | 3 | needs-host | design-review (jeff); validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20270101T145321Z) |
 | round-proof | 3 | queued | build (cloud, waits for round-registry) |
-| round-qemu | 3 | needs-host | design-review (jeff); validate/macos-qemu (host:macos-qemu); validate/linux-kvm (host:linux-kvm) |
+| round-qemu | 3 | needs-host | design-review (jeff); validate/macos-qemu (host:macos-qemu, leased to host:macos-qemu/macbook.attended-20270101T145302Z); validate/linux-kvm (host:linux-kvm, leased to host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z) |
 | round-registry | 3 | queued | build (cloud, waits for round-container) |
-| round-vz | 3 | needs-host | design-review (jeff); validate/macos-vz (host:macos-vz) |
+| round-vz | 3 | needs-host | design-review (jeff); validate/macos-vz (host:macos-vz, leased to host:macos-vz/macbook.attended-20270101T145302Z) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
