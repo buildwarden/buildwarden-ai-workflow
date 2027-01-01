@@ -34,6 +34,15 @@ questions:
     answer: 'Released: warden v0.7.0-dev.11 at 0eb38684, 2027-01-01 06:26 PT. Jeff approved the tag on a card (2027-01-01 04:45 PT, ''Approve both'').'
     answered_at: 2027-01-01T14:28:15Z
     applied: 88de73ba62aa73ed7ef45f2e1149fc1fa1854417
+findings:
+  - id: f1
+    class: note
+    rule: 'Security: what a release trusts'
+    where: buildwarden/buildwarden-driver-hyperv:.github/workflows/release-service.yml:42
+    text: 'setup-go restores its cache here, where release.yml sets ''cache: false'' so that nothing an earlier run wrote is in a release. The trunk has the same; the diff does not cause it. It cannot reach service/v0.1.0: a tag''s run restores only its own ref''s caches and those of the default branch, main, by a key made from go.mod, and main has no go.mod and no run with that key. Once the program lands on main, main''s ci writes a cache under the same key, and a later service/v* tag would build a LocalSystem program from it. Suggested: ''cache: false'' on this step, with release.yml''s reason in the header, here or in any change before the next service tag.'
+    by: cloud/20270101T142732Z
+    found_at:
+      buildwarden/buildwarden-driver-hyperv: 88de73ba62aa73ed7ef45f2e1149fc1fa1854417
 marks:
   - step: build
     result: pass
