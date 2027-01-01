@@ -14,3 +14,7 @@ work:
   - repository: buildwarden/buildwarden-registry
     trunk: program/componentization
     branch: feat/round-registry
+leases:
+  - step: build
+    by: cloud/20270101T183909Z
+    until: 2027-01-01T20:51:35Z
