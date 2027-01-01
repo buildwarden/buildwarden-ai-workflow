@@ -23,3 +23,7 @@ marks:
     by: cloud/20270101T183909Z
     when: 2027-01-01T18:54:35Z
     note: suite driver-registry v0.1.0-dev.2 and harness v0.3.0-dev.11; 9 of 9 pass; CI green; config.yaml names no profile for buildwarden/buildwarden-registry, so no gate runs there and no changed path raises a design review
+leases:
+  - step: review
+    by: cloud/20270101T183909Z
+    until: 2027-01-01T20:54:49Z
