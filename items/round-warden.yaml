@@ -18,10 +18,12 @@ triggers:
     why: the branch changes docs/book/src/concepts/seams.md, tools/conformance/bootstrap-config/go.mod, tools/conformance/bootstrap-config/go.sum, tools/conformance/collector-inputs/go.mod, tools/conformance/collector-inputs/go.sum, tools/conformance/collector-outputs/go.mod, tools/conformance/collector-outputs/go.sum, tools/conformance/conformance.sh, tools/conformance/driver-registry/go.mod, tools/conformance/driver-registry/go.sum, tools/conformance/executor-initialize/go.mod, tools/conformance/executor-initialize/go.sum, tools/conformance/ledger/go.mod, tools/conformance/ledger/go.sum, tools/conformance/relay-claim/go.mod, tools/conformance/relay-claim/go.sum, tools/conformance/relay-guest-api/go.mod, tools/conformance/relay-guest-api/go.sum, tools/conformance/relay-release-forms/go.mod, tools/conformance/relay-release-forms/go.sum
     by: wf
     raised_at: 2027-01-01T02:18:48Z
+    reviewed_at: 2027-01-01T12:45:29Z
   - kind: surface
     why: the branch changes docs/book/src/guide/configuration.md
     by: wf
     raised_at: 2027-01-01T02:18:48Z
+    reviewed_at: 2027-01-01T12:45:29Z
 questions:
   - id: q1
     text: 'Row 4 of the chain: is relay v1.0.0-dev.2 tagged at buildwarden-relay 9119a6597ead132b93f4c8dab864f0e12cfa15bc and released? Jeff approved the tag on a card (2026-12-31 16:35 PT, ''Approve both''); Windows pushes it once that commit''s checks are green. The cloud loop thread answers this when the release is published.'
@@ -73,3 +75,7 @@ marks:
     by: host:macos-any/macbook.attended-20270101T022511Z
     when: 2027-01-01T02:26:49Z
     note: testing.md's five macOS commands each exit 0; no live test skipped, and the four that run the old macOS relay downloaded it by itself and passed; evidence/round-warden/macos-any-fe9d3eeb7447.md
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2027-01-01T12:45:29Z
