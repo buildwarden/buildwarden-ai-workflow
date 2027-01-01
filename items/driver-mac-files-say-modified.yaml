@@ -1,0 +1,3 @@
+item: driver-mac-files-say-modified
+title: 'The separate QEMU and container drivers'' released Mac files record a modified source tree (vcs.modified=true), because release.yml builds them after writing its untracked release/ directory in the clone: build them so that the record is true'
+priority: 175
