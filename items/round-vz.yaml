@@ -10,8 +10,18 @@ work:
   - repository: buildwarden/buildwarden-driver-vz
     trunk: program/componentization
     branch: feat/round-vz
+    pr: 12
 hosts:
   - macos-vz
+triggers:
+  - kind: security
+    why: the branch changes .github/workflows/release.yml, cmd/warden-driver-vz/kit_test.go, go.mod, go.sum, internal/vz/command.go, internal/vz/driver.go, internal/vz/relay.go
+    by: wf
+    raised_at: 2027-01-01T14:45:46Z
+  - kind: surface
+    why: the branch changes cmd/warden-driver-vz/kit_test.go, docs/guide.md
+    by: wf
+    raised_at: 2027-01-01T14:45:46Z
 questions:
   - id: q1
     text: 'Row 5 of the chain: is warden v0.7.0-dev.11 tagged at buildwarden 0eb38684c79a2889260d8792d2af1798e3d34b3b and released? Jeff approved the tag on a card (2027-01-01 04:45 PT, ''Approve both''); Windows pushes it once that commit''s checks are green. The cloud loop thread answers this when the release is published.'
@@ -24,12 +34,11 @@ questions:
     answer: 'Released: warden v0.7.0-dev.11 at 0eb38684, 2027-01-01 06:26 PT. Jeff approved the tag on a card (2027-01-01 04:45 PT, ''Approve both'').'
     answered_at: 2027-01-01T14:28:04Z
     applied: 63e22181018393c1a064840965a0915374a741b9
-leases:
+marks:
   - step: build
-    by: cloud/20270101T124521Z
-    until: 2027-01-01T16:14:19Z
-    released: 2027-01-01T14:14:24Z
-    why: waiting on q1
-  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-vz: 63e22181018393c1a064840965a0915374a741b9
     by: cloud/20270101T142732Z
-    until: 2027-01-01T16:28:10Z
+    when: 2027-01-01T14:45:46Z
+    note: 'PR 12; CI and the release dry run are green; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
