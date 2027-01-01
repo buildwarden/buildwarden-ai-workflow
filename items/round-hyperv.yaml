@@ -18,10 +18,12 @@ triggers:
     why: the branch changes .github/workflows/ci.yml, .github/workflows/release-service.yml, .github/workflows/release.yml, go.mod, go.sum, internal/hyperv/relay.go, internal/hyperv/testdata/describe.json, internal/hyperv/testdata/doctor/cache-not-created.txt, internal/hyperv/testdata/doctor/earlier-service-registered.txt, internal/hyperv/testdata/doctor/executor-stub.txt, internal/hyperv/testdata/doctor/manifest-unreadable.txt, internal/hyperv/testdata/doctor/ready.txt, internal/hyperv/testdata/doctor/relay-size-set.txt, internal/hyperv/testdata/doctor/service-another-protocol.txt, internal/hyperv/testdata/doctor/service-no-answer.txt, internal/hyperv/testdata/doctor/service-not-registered.txt, internal/hyperv/testdata/doctor/service-not-running.txt, internal/hyperv/testdata/doctor/service-not-the-service.txt, internal/hyperv/testdata/doctor/service-state-unreadable.txt
     by: wf
     raised_at: 2027-01-01T14:45:32Z
+    reviewed_at: 2027-01-01T18:39:25Z
   - kind: surface
     why: the branch changes docs/driver.md, docs/releasing.md, docs/service.md
     by: wf
     raised_at: 2027-01-01T14:45:32Z
+    reviewed_at: 2027-01-01T18:39:25Z
 questions:
   - id: q1
     text: 'Row 5 of the chain: is warden v0.7.0-dev.11 tagged at buildwarden 0eb38684c79a2889260d8792d2af1798e3d34b3b and released? Jeff approved the tag on a card (2027-01-01 04:45 PT, ''Approve both''); Windows pushes it once that commit''s checks are green. The cloud loop thread answers this when the release is published.'
@@ -65,3 +67,7 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20270101T145321Z
     when: 2027-01-01T15:21:03Z
     note: every case passes at 88de73ba, unattended; relay 1.0.0-dev.2 downloaded; the guide's Get warden works as written
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2027-01-01T18:39:25Z
