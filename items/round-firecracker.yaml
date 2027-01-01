@@ -51,7 +51,10 @@ marks:
     by: cloud/20270101T142732Z
     when: 2027-01-01T14:45:57Z
     note: 'PR 13; CI and the release dry run are green; the profile of buildwarden/buildwarden-driver-firecracker at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-firecracker: 76068ed222e90777660edd74e774fa1f335d7a95
     by: cloud/20270101T142732Z
-    until: 2027-01-01T16:47:52Z
+    when: 2027-01-01T14:52:07Z
+    note: full pass; one note, f1
