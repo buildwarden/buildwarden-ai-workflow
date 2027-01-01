@@ -43,6 +43,14 @@ findings:
     by: cloud/20270101T015704Z
     found_at:
       buildwarden/buildwarden: fe9d3eeb744794b5c4b0b5d97e25d1c6f0d7a760
+  - id: f2
+    class: note
+    rule: design, the pins that move
+    where: buildwarden/buildwarden:driver/relaysource/v1.manifest.schema.json:87
+    text: 'For the driver items that follow, not this diff: none of the five drivers'' program branches defaults to or tests with a relay release this kit refuses (all default to v1.0.0-dev.1, whose manifest it takes). But the guides of container (docs/guide.md:188), hyperv (docs/driver.md:212) and qemu (docs/driver.md:146) say that with an older release in `relay_source` a build that sets trailing_download_timeout_seconds stops at the claim. Once they pin this kit, such a release is refused at its manifest, in every build; only its one binary gets to the claim. Each round-<driver> that moves the kit pin should correct its sentence.'
+    by: cloud/20270101T015704Z
+    found_at:
+      buildwarden/buildwarden: fe9d3eeb744794b5c4b0b5d97e25d1c6f0d7a760
 marks:
   - step: build
     result: pass
