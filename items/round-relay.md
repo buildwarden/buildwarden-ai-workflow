@@ -16,6 +16,7 @@ says. The relay's code does not change.
   runs are green, and the pins here name 20 of them: the harness, nine suites and
   the ledger's ten. The other two, `executor-initialize` and `driver-registry`,
   are not a relay's.
+- 2026-12-31 16:35 PT (card, "Approve the relay's move to the new versions, and its tag v1.0.0-dev.2?"): "Approve both".
 
 ## Decided without Jeff
 
