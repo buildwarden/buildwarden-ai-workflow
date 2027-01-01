@@ -16,7 +16,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | round-proof | 3 | queued | build (cloud, waits for round-registry) |
 | round-qemu | 3 | queued | build (cloud, waits for round-warden) |
 | round-registry | 3 | queued | build (cloud, waits for round-container) |
-| round-relay | 3 | needs-jeff | design-review (jeff) |
+| round-relay | 3 | pr-ready | merge (machine:windows-desktop) |
 | round-vz | 3 | queued | build (cloud, waits for round-warden) |
 | round-warden | 3 | queued | build (cloud, waits for round-relay) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
@@ -148,10 +148,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | specs-tests-assume-linux | 171 | idea |  |
 
 119 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- round-relay: design-review: the final design review, for seam (the branch changes conformance/README.md, conformance/bootstrap-config/go.mod, conformance/bootstrap-config/go.sum, conformance/collector-inputs/go.mod, conformance/collector-inputs/go.sum, conformance/collector-outputs/go.mod, conformance/collector-outputs/go.sum, conformance/ledger/go.mod, conformance/ledger/go.sum, conformance/relay-claim/go.mod, conformance/relay-claim/go.sum, conformance/relay-guest-api/go.mod, conformance/relay-guest-api/go.sum, conformance/relay-release-forms/go.mod, conformance/relay-release-forms/go.sum, conformance/relay-shape-hyperv-vm/go.mod, conformance/relay-shape-hyperv-vm/go.sum, conformance/relay-shape-linux-vm/go.mod, conformance/relay-shape-linux-vm/go.sum, conformance/relay-shape-oci-image/go.mod, conformance/relay-shape-oci-image/go.sum, parity/driver/go.mod, parity/driver/go.sum), security (the branch changes xtask/src/conformance.rs)
 
 ## As Jeff chooses, 4: saved for scoping
 
