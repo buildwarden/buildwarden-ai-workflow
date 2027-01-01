@@ -17,7 +17,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | round-qemu | 3 | queued | build (cloud, waits for round-warden) |
 | round-registry | 3 | queued | build (cloud, waits for round-container) |
 | round-vz | 3 | queued | build (cloud, waits for round-warden) |
-| round-warden | 3 | needs-host | design-review (jeff); validate/macos-any (host:macos-any) |
+| round-warden | 3 | needs-jeff | design-review (jeff) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
