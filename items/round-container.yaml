@@ -59,10 +59,14 @@ marks:
     by: host:macos-any/macbook.attended-20270101T145302Z
     when: 2027-01-01T15:39:52Z
     note: make build and make test exit 0 at 5ec9edff16f1
-leases:
   - step: validate/macos-finch
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-container: 5ec9edff16f1b2021a14709d4e8a40b5efa1ae14
     by: host:macos-finch/macbook.attended-20270101T145302Z
-    until: 2027-01-02T10:53:40Z
+    when: 2027-01-01T15:52:52Z
+    note: every case at 5ec9edff16f1, relay 1.0.0-dev.2, plus HTTPS on Debian 12 and Rocky 9
+leases:
   - step: validate/container-any
     by: host:container-any/macbook.attended-20270101T145302Z
     until: 2027-01-02T10:53:48Z
