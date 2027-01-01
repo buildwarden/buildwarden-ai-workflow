@@ -42,7 +42,10 @@ marks:
     by: cloud/20270101T142732Z
     when: 2027-01-01T14:45:46Z
     note: 'PR 12; CI and the release dry run are green; the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-vz: 63e22181018393c1a064840965a0915374a741b9
     by: cloud/20270101T142732Z
-    until: 2027-01-01T16:47:30Z
+    when: 2027-01-01T14:51:55Z
+    note: full pass, no findings
