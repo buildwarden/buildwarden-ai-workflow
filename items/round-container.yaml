@@ -66,6 +66,10 @@ leases:
   - step: validate/container-any
     by: host:container-any/macbook.attended-20270101T145302Z
     until: 2027-01-02T10:53:48Z
+    released: 2027-01-01T15:40:15Z
+    at:
+      buildwarden/buildwarden-driver-container: 5ec9edff16f1b2021a14709d4e8a40b5efa1ae14
+    why: this Mac has finch alone, no docker or podman; another machine's container-any takes it
   - step: validate/linux-any
     by: host:linux-any/linux-amd64-tester1.attended-20261226T223641Z
     until: 2027-01-02T10:54:31Z
