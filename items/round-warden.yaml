@@ -66,7 +66,10 @@ marks:
     by: cloud/20270101T015704Z
     when: 2027-01-01T02:24:29Z
     note: full pass; two notes, f1 and f2 (f2 is for the round-<driver> items)
-leases:
   - step: validate/macos-any
+    result: pass
+    at:
+      buildwarden/buildwarden: fe9d3eeb744794b5c4b0b5d97e25d1c6f0d7a760
     by: host:macos-any/macbook.attended-20270101T022511Z
-    until: 2027-01-01T22:25:15Z
+    when: 2027-01-01T02:26:49Z
+    note: testing.md's five macOS commands each exit 0; no live test skipped, and the four that run the old macOS relay downloaded it by itself and passed; evidence/round-warden/macos-any-fe9d3eeb7447.md
