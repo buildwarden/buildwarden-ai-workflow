@@ -10,13 +10,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
 | program-end | 3 | queued | build (cloud, waits for program-land) |
-| round-container | 3 | needs-jeff | build (cloud, waits for q1) |
-| round-firecracker | 3 | needs-jeff | build (cloud, waits for q1) |
-| round-hyperv | 3 | needs-jeff | build (cloud, waits for q1) |
+| round-container | 3 | needs-host | design-review (jeff); validate/macos-finch (host:macos-finch); validate/container-any (host:container-any); validate/linux-any (host:linux-any); validate/macos-any (host:macos-any) |
+| round-firecracker | 3 | needs-host | design-review (jeff); validate/linux-kvm (host:linux-kvm) |
+| round-hyperv | 3 | needs-host | design-review (jeff); validate/windows-hyperv (host:windows-hyperv) |
 | round-proof | 3 | queued | build (cloud, waits for round-registry) |
-| round-qemu | 3 | needs-jeff | build (cloud, waits for q1) |
+| round-qemu | 3 | needs-host | design-review (jeff); validate/macos-qemu (host:macos-qemu); validate/linux-kvm (host:linux-kvm) |
 | round-registry | 3 | queued | build (cloud, waits for round-container) |
-| round-vz | 3 | needs-jeff | build (cloud, waits for q1) |
+| round-vz | 3 | needs-host | design-review (jeff); validate/macos-vz (host:macos-vz) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
@@ -145,16 +145,17 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | specs-executor-answer-time-flake | 170 | idea |  |
 | specs-tests-assume-linux | 171 | idea |  |
 | windows-merge-task-stopped-at-midnight | 172 | idea |  |
+| hyperv-service-release-cache-off | 173 | idea |  |
 
 121 items have merged (`items/done/`).
 
 ## Needs Jeff, 2: past scoping, and needing a round with him
 
-- round-container: q1 (blocks build): Row 5 of the chain: is warden v0.7.0-dev.11 tagged at buildwarden 0eb38684c79a2889260d8792d2af1798e3d34b3b and released? Jeff approved the tag on a card (2027-01-01 04:45 PT, 'Approve both'); Windows pushes it once that commit's checks are green. The cloud loop thread answers this when the release is published.
-- round-firecracker: q1 (blocks build): Row 5 of the chain: is warden v0.7.0-dev.11 tagged at buildwarden 0eb38684c79a2889260d8792d2af1798e3d34b3b and released? Jeff approved the tag on a card (2027-01-01 04:45 PT, 'Approve both'); Windows pushes it once that commit's checks are green. The cloud loop thread answers this when the release is published.
-- round-hyperv: q1 (blocks build): Row 5 of the chain: is warden v0.7.0-dev.11 tagged at buildwarden 0eb38684c79a2889260d8792d2af1798e3d34b3b and released? Jeff approved the tag on a card (2027-01-01 04:45 PT, 'Approve both'); Windows pushes it once that commit's checks are green. The cloud loop thread answers this when the release is published.
-- round-qemu: q1 (blocks build): Row 5 of the chain: is warden v0.7.0-dev.11 tagged at buildwarden 0eb38684c79a2889260d8792d2af1798e3d34b3b and released? Jeff approved the tag on a card (2027-01-01 04:45 PT, 'Approve both'); Windows pushes it once that commit's checks are green. The cloud loop thread answers this when the release is published.
-- round-vz: q1 (blocks build): Row 5 of the chain: is warden v0.7.0-dev.11 tagged at buildwarden 0eb38684c79a2889260d8792d2af1798e3d34b3b and released? Jeff approved the tag on a card (2027-01-01 04:45 PT, 'Approve both'); Windows pushes it once that commit's checks are green. The cloud loop thread answers this when the release is published.
+- round-container: design-review: the final design review, for security (the branch changes .github/workflows/release.yml, go.mod, go.sum, internal/container/relay.go), surface (the branch changes docs/guide.md, docs/releasing.md)
+- round-firecracker: design-review: the final design review, for security (the branch changes .github/workflows/ci.yml, .github/workflows/release.yml, cmd/warden-driver-firecracker/main_test.go, go.mod, go.sum, internal/firecracker/driver.go, internal/firecracker/relay.go), surface (the branch changes cmd/warden-driver-firecracker/main_test.go, docs/driver.md, docs/installation.md, docs/releasing.md)
+- round-hyperv: design-review: the final design review, for security (the branch changes .github/workflows/ci.yml, .github/workflows/release-service.yml, .github/workflows/release.yml, go.mod, go.sum, internal/hyperv/relay.go, internal/hyperv/testdata/describe.json, internal/hyperv/testdata/doctor/cache-not-created.txt, internal/hyperv/testdata/doctor/earlier-service-registered.txt, internal/hyperv/testdata/doctor/executor-stub.txt, internal/hyperv/testdata/doctor/manifest-unreadable.txt, internal/hyperv/testdata/doctor/ready.txt, internal/hyperv/testdata/doctor/relay-size-set.txt, internal/hyperv/testdata/doctor/service-another-protocol.txt, internal/hyperv/testdata/doctor/service-no-answer.txt, internal/hyperv/testdata/doctor/service-not-registered.txt, internal/hyperv/testdata/doctor/service-not-running.txt, internal/hyperv/testdata/doctor/service-not-the-service.txt, internal/hyperv/testdata/doctor/service-state-unreadable.txt), surface (the branch changes docs/driver.md, docs/releasing.md, docs/service.md)
+- round-qemu: design-review: the final design review, for security (the branch changes .github/workflows/release.yml, cmd/warden-driver-qemu/main_test.go, go.mod, go.sum, internal/qemu/driver.go, internal/qemu/relay.go), surface (the branch changes cmd/warden-driver-qemu/main_test.go, docs/driver.md, docs/installation.md, docs/releasing.md)
+- round-vz: design-review: the final design review, for security (the branch changes .github/workflows/release.yml, cmd/warden-driver-vz/kit_test.go, go.mod, go.sum, internal/vz/command.go, internal/vz/driver.go, internal/vz/relay.go), surface (the branch changes cmd/warden-driver-vz/kit_test.go, docs/guide.md)
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -284,6 +285,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - specs-executor-answer-time-flake: an idea to scope: buildwarden-specs' executor suite failed once in CI (INIT-42, 'the exit was reported before the last output had been answered', pull request 38 at b7eb633, a commit that does not touch it): the stand-in relay notes when it answered after the answer is on the wire, so a quick executor's next request can come before that time
 - specs-tests-assume-linux: an idea to scope: Two tests of buildwarden-specs fail on a Mac, so `make check` there exits 2: TestClientFetch (conformance/launch) calls /bin/grep, which macOS has at /usr/bin/grep, and TestRunWithoutARuntime (executor-initialize) has a target file for os linux alone: make both run on macOS, or skip the second there?
 - windows-merge-task-stopped-at-midnight: an idea to scope: The Windows merge task stopped starting after its midnight run on 2027-01-01 (76 missed runs, no error) and nothing said so: native/install-windows.ps1 repeats it for one day from a daily midnight trigger, where one trigger repeating without an end may avoid it (the cause is inferred, not proven), and the 6-hourly run could report a merge task that has not run for 30 minutes
+- hyperv-service-release-cache-off: an idea to scope: buildwarden-driver-hyperv's release-service.yml leaves setup-go's cache on where release.yml turns it off: once the program is on main, main's ci writes a cache under the same key, and a later service/v* tag would build the LocalSystem program from it; set cache: false before the service's next release after v0.1.0
 
 ## Notes
 
