@@ -10,8 +10,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
 | program-end | 3 | queued | build (cloud, waits for program-land) |
-| round-proof | 3 | queued | build (cloud, waits for round-registry) |
-| round-registry | 3 | unknown | see Notes |
+| round-proof | 3 | needs-jeff | build (cloud, waits for q1) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
@@ -142,8 +141,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | windows-merge-task-stopped-at-midnight | 172 | idea |  |
 | hyperv-service-release-cache-off | 173 | idea |  |
 | vz-fewer-macos-prompts | 174 | idea |  |
+| driver-mac-files-say-modified | 175 | idea |  |
 
-126 items have merged (`items/done/`).
+127 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- round-proof: q1 (blocks build): Are the five drivers' v1.0.0-dev.2 released, and is the pull request of their registry entries merged? Nothing can be built or tested before it.
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -275,6 +279,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - windows-merge-task-stopped-at-midnight: an idea to scope: The Windows merge task stopped starting after its midnight run on 2027-01-01 (76 missed runs, no error) and nothing said so: native/install-windows.ps1 repeats it for one day from a daily midnight trigger, where one trigger repeating without an end may avoid it (the cause is inferred, not proven), and the 6-hourly run could report a merge task that has not run for 30 minutes
 - hyperv-service-release-cache-off: an idea to scope: buildwarden-driver-hyperv's release-service.yml leaves setup-go's cache on where release.yml turns it off: once the program is on main, main's ci writes a cache under the same key, and a later service/v* tag would build the LocalSystem program from it; set cache: false before the service's next release after v0.1.0
 - vz-fewer-macos-prompts: an idea to scope: The separate vz driver asks for less on a Mac: find what causes the 'disk not ejected properly' messages, the repeated Local Network prompts and the sudo for every image refresh, and make each one a first-setup step or unnecessary (Jeff, 2027-01-01)
+- driver-mac-files-say-modified: an idea to scope: The separate QEMU and container drivers' released Mac files record a modified source tree (vcs.modified=true), because release.yml builds them after writing its untracked release/ directory in the clone: build them so that the record is true
 
 ## Notes
 
@@ -292,5 +297,4 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/macos-finch: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-finch, so a round after any change of the branch re-runs the whole suite
 - validate/linux-kvm: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
-- item round-registry: gh api repos/buildwarden/buildwarden-registry/pulls/9 --jq {number: .number, base: .base.ref, head: .head.sha, branch: .head.ref, mergeable: (.mergeable_state // "unknown"), merge_commit: (if .merged then (.merge_commit_sha // "") else "" end), draft: (.draft // false), merged: (.merged // false)}: exit status 1: gh: GitHub access to this repository is not enabled for this session. If this is the new name of a repository that this session has, use the old name. For any other repository: If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to the repository you need, then retry. If add_repo answers that read access is already available and you need GitHub API or write access, call add_repo again with access:"push" to attach the repository with credentials. If this session has no add_repo tool, it cannot add a repository itself: use another way your instructions give to reach the repository if there is one, and otherwise say so in your answer and go on with whatever does not need it. (HTTP 403)
 - item vz-throughput-test: config.yaml names the profile buildwarden/buildwarden-driver-vz:loop-profile.yaml at origin/main: .dev/checkouts/buildwarden/buildwarden-driver-vz has no loop-profile.yaml at refs/remotes/origin/main
