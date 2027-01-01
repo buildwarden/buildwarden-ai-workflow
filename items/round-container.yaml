@@ -52,3 +52,7 @@ marks:
     by: cloud/20270101T142732Z
     when: 2027-01-01T14:51:50Z
     note: full pass, no findings
+leases:
+  - step: validate/macos-finch
+    by: host:macos-finch/macbook.attended-20270101T145302Z
+    until: 2027-01-02T10:53:40Z
