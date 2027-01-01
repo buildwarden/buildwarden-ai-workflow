@@ -10,14 +10,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
 | program-end | 3 | queued | build (cloud, waits for program-land) |
-| round-container | 3 | queued | build (cloud, waits for round-warden) |
-| round-firecracker | 3 | queued | build (cloud, waits for round-warden) |
-| round-hyperv | 3 | queued | build (cloud, waits for round-warden) |
+| round-container | 3 | needs-jeff | build (cloud, waits for q1) |
+| round-firecracker | 3 | needs-jeff | build (cloud, waits for q1) |
+| round-hyperv | 3 | needs-jeff | build (cloud, waits for q1) |
 | round-proof | 3 | queued | build (cloud, waits for round-registry) |
-| round-qemu | 3 | queued | build (cloud, waits for round-warden) |
+| round-qemu | 3 | needs-jeff | build (cloud, waits for q1) |
 | round-registry | 3 | queued | build (cloud, waits for round-container) |
-| round-vz | 3 | queued | build (cloud, waits for round-warden) |
-| round-warden | 3 | pr-ready | merge (machine:windows-desktop) |
+| round-vz | 3 | needs-jeff | build (cloud, waits for q1) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
@@ -146,7 +145,15 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | specs-executor-answer-time-flake | 170 | idea |  |
 | specs-tests-assume-linux | 171 | idea |  |
 
-120 items have merged (`items/done/`).
+121 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- round-container: q1 (blocks build): Row 5 of the chain: is warden v0.7.0-dev.11 tagged at buildwarden 0eb38684c79a2889260d8792d2af1798e3d34b3b and released? Jeff approved the tag on a card (2027-01-01 04:45 PT, 'Approve both'); Windows pushes it once that commit's checks are green. The cloud loop thread answers this when the release is published.
+- round-firecracker: q1 (blocks build): Row 5 of the chain: is warden v0.7.0-dev.11 tagged at buildwarden 0eb38684c79a2889260d8792d2af1798e3d34b3b and released? Jeff approved the tag on a card (2027-01-01 04:45 PT, 'Approve both'); Windows pushes it once that commit's checks are green. The cloud loop thread answers this when the release is published.
+- round-hyperv: q1 (blocks build): Row 5 of the chain: is warden v0.7.0-dev.11 tagged at buildwarden 0eb38684c79a2889260d8792d2af1798e3d34b3b and released? Jeff approved the tag on a card (2027-01-01 04:45 PT, 'Approve both'); Windows pushes it once that commit's checks are green. The cloud loop thread answers this when the release is published.
+- round-qemu: q1 (blocks build): Row 5 of the chain: is warden v0.7.0-dev.11 tagged at buildwarden 0eb38684c79a2889260d8792d2af1798e3d34b3b and released? Jeff approved the tag on a card (2027-01-01 04:45 PT, 'Approve both'); Windows pushes it once that commit's checks are green. The cloud loop thread answers this when the release is published.
+- round-vz: q1 (blocks build): Row 5 of the chain: is warden v0.7.0-dev.11 tagged at buildwarden 0eb38684c79a2889260d8792d2af1798e3d34b3b and released? Jeff approved the tag on a card (2027-01-01 04:45 PT, 'Approve both'); Windows pushes it once that commit's checks are green. The cloud loop thread answers this when the release is published.
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -306,5 +313,4 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/linux-kvm: the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no triggers.seam: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-vz: the profile of buildwarden/buildwarden-driver-vz at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
-- validate/macos-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - item vz-throughput-test: config.yaml names the profile buildwarden/buildwarden-driver-vz:loop-profile.yaml at origin/main: .dev/checkouts/buildwarden/buildwarden-driver-vz has no loop-profile.yaml at refs/remotes/origin/main
