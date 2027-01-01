@@ -62,7 +62,10 @@ marks:
     by: host:macos-vz/macbook.attended-20270101T184602Z
     when: 2027-01-01T18:47:32Z
     note: every case at 63e221810183; Jeff ran case 3's sudo command, and the build after it passes
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-vz: 63e22181018393c1a064840965a0915374a741b9
     by: machine:windows-desktop/windows-desktop.20270101T185001Z
-    until: 2027-01-01T20:50:20Z
+    when: 2027-01-01T18:50:29Z
+    note: merged as buildwarden/buildwarden-driver-vz 9169ef1ad9f28cf4df3bfda463644a5392ada88c
