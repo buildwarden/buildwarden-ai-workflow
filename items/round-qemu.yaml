@@ -10,9 +10,19 @@ work:
   - repository: buildwarden/buildwarden-driver-qemu
     trunk: program/componentization
     branch: feat/round-qemu
+    pr: 12
 hosts:
   - macos-qemu
   - linux-kvm
+triggers:
+  - kind: security
+    why: the branch changes .github/workflows/release.yml, cmd/warden-driver-qemu/main_test.go, go.mod, go.sum, internal/qemu/driver.go, internal/qemu/relay.go
+    by: wf
+    raised_at: 2027-01-01T14:46:33Z
+  - kind: surface
+    why: the branch changes cmd/warden-driver-qemu/main_test.go, docs/driver.md, docs/installation.md, docs/releasing.md
+    by: wf
+    raised_at: 2027-01-01T14:46:33Z
 questions:
   - id: q1
     text: 'Row 5 of the chain: is warden v0.7.0-dev.11 tagged at buildwarden 0eb38684c79a2889260d8792d2af1798e3d34b3b and released? Jeff approved the tag on a card (2027-01-01 04:45 PT, ''Approve both''); Windows pushes it once that commit''s checks are green. The cloud loop thread answers this when the release is published.'
@@ -25,12 +35,11 @@ questions:
     answer: 'Released: warden v0.7.0-dev.11 at 0eb38684, 2027-01-01 06:26 PT. Jeff approved the tag on a card (2027-01-01 04:45 PT, ''Approve both'').'
     answered_at: 2027-01-01T14:27:51Z
     applied: ee809407b136e1e5b11f062abfe3cc4931efd85d
-leases:
+marks:
   - step: build
-    by: cloud/20270101T124521Z
-    until: 2027-01-01T16:14:06Z
-    released: 2027-01-01T14:14:12Z
-    why: waiting on q1
-  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-qemu: ee809407b136e1e5b11f062abfe3cc4931efd85d
     by: cloud/20270101T142732Z
-    until: 2027-01-01T16:27:57Z
+    when: 2027-01-01T14:46:33Z
+    note: 'PR 12; gates ran without mtools on PATH; CI and the release dry run are green; the profile of buildwarden/buildwarden-driver-qemu at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
