@@ -58,7 +58,10 @@ marks:
     by: cloud/20270101T142732Z
     when: 2027-01-01T14:52:07Z
     note: full pass; one note, f1
-leases:
   - step: validate/linux-kvm
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-firecracker: 76068ed222e90777660edd74e774fa1f335d7a95
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
-    until: 2027-01-02T10:54:07Z
+    when: 2027-01-01T16:12:39Z
+    note: cases 1-11 pass at 76068ed2; every head build ran relay 1.0.0-dev.2; release file from dry run 53152536456, also with released warden 0.7.0-dev.11; build link 21 pass; slots restored to 16; evidence/round-firecracker/linux-kvm-76068ed222e9.md
