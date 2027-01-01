@@ -73,3 +73,6 @@ leases:
   - step: validate/linux-any
     by: host:linux-any/linux-amd64-tester1.attended-20261226T223641Z
     until: 2027-01-02T10:54:31Z
+  - step: validate/container-any
+    by: host:container-any/windows-desktop.attended-20270101T154140Z
+    until: 2027-01-02T11:41:52Z
