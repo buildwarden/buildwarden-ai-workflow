@@ -51,7 +51,10 @@ marks:
     by: cloud/20270101T142732Z
     when: 2027-01-01T14:45:32Z
     note: 'PR 13; CI and the release dry run are green; the profile of buildwarden/buildwarden-driver-hyperv at program/componentization lists no triggers.seam: for these no changed path raises Jeff''s design review, only an agent''s word'
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: 88de73ba62aa73ed7ef45f2e1149fc1fa1854417
     by: cloud/20270101T142732Z
-    until: 2027-01-01T16:47:41Z
+    when: 2027-01-01T14:52:03Z
+    note: full pass; one note, f1
