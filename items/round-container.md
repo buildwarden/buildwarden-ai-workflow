@@ -15,6 +15,8 @@ Since the last pin:
   certificate, is reported through the relay, so the build says what went wrong;
 - the Java truststore is the one the relay serves. Every relay that this driver
   supports serves it.
+- with the trust mode `exclusive`, the relay's certificate takes the place of the system's
+  roots in more of the files that distributions keep them in, Red Hat's among them.
 
 ## Decided by Jeff
 
