@@ -12,6 +12,8 @@ tagged at this item's merge commit. No flag, key or exit code changes.
 - q1 (2027-01-01 06:26 PT): "Released". `warden` `v0.7.0-dev.11` is at buildwarden
   `0eb38684c79a2889260d8792d2af1798e3d34b3b`; he approved its tag on a card (2027-01-01
   04:45 PT, "Approve both"). `go.mod` names that release, and Go resolves it to that commit.
+- 2027-01-01 10:38 PT (card, "Approve the five separate drivers' move to the new versions, and their tags?"):
+  "Approve all, with the tags".
 
 ## Decided without Jeff
 

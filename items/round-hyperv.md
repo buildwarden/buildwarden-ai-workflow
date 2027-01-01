@@ -15,6 +15,8 @@ checked before it is opened. No source of the service changes, so the round on
   `0eb38684c79a2889260d8792d2af1798e3d34b3b`. Jeff approved the tag on a card
   (2027-01-01 04:45 PT, "Approve both"). It is the first with a file for Windows,
   `buildwarden_0.7.0-dev.11_windows_amd64.zip`, which the guide names.
+- 2027-01-01 10:38 PT (card, "Approve the five separate drivers' move to the new versions, and their tags?"):
+  "Approve all, with the tags".
 
 ## Decided without Jeff
 

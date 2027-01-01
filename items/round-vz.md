@@ -13,6 +13,8 @@ relay's address and two comments.
   `0eb38684c79a2889260d8792d2af1798e3d34b3b`; he approved its tag on a card (2027-01-01
   04:45 PT, "Approve both"). `go.mod` pins that tag, and the default relay is
   `v1.0.0-dev.2`, at buildwarden-relay `9119a6597ead132b93f4c8dab864f0e12cfa15bc`.
+- 2027-01-01 10:38 PT (card, "Approve the five separate drivers' move to the new versions, and their tags?"):
+  "Approve all, with the tags".
 
 ## What the new versions bring to a user of this driver
 
