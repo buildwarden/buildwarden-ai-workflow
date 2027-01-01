@@ -13,6 +13,15 @@ work:
 hosts:
   - macos-qemu
   - linux-kvm
+questions:
+  - id: q1
+    text: 'Row 5 of the chain: is warden v0.7.0-dev.11 tagged at buildwarden 0eb38684c79a2889260d8792d2af1798e3d34b3b and released? Jeff approved the tag on a card (2027-01-01 04:45 PT, ''Approve both''); Windows pushes it once that commit''s checks are green. The cloud loop thread answers this when the release is published.'
+    options:
+      - Released
+      - Wait
+    blocks: build
+    by: cloud/20270101T124521Z
+    asked_at: 2027-01-01T14:14:09Z
 leases:
   - step: build
     by: cloud/20270101T124521Z
