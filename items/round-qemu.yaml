@@ -13,3 +13,7 @@ work:
 hosts:
   - macos-qemu
   - linux-kvm
+leases:
+  - step: build
+    by: cloud/20270101T124521Z
+    until: 2027-01-01T16:14:06Z
