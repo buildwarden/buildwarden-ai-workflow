@@ -71,7 +71,10 @@ marks:
     result: pass
     by: jeff
     when: 2027-01-01T18:39:25Z
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: 88de73ba62aa73ed7ef45f2e1149fc1fa1854417
     by: machine:windows-desktop/windows-desktop.20270101T184001Z
-    until: 2027-01-01T20:41:22Z
+    when: 2027-01-01T18:41:30Z
+    note: merged as buildwarden/buildwarden-driver-hyperv 2db13c0e773ecc3d94819411e64b52b3d03fc311
