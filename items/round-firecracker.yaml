@@ -21,6 +21,8 @@ questions:
     blocks: build
     by: cloud/20270101T124521Z
     asked_at: 2027-01-01T14:14:46Z
+    answer: 'Released: warden v0.7.0-dev.11 at 0eb38684, 2027-01-01 06:26 PT. Jeff approved the tag on a card (2027-01-01 04:45 PT, ''Approve both'').'
+    answered_at: 2027-01-01T14:28:25Z
 leases:
   - step: build
     by: cloud/20270101T124521Z
