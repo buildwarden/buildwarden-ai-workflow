@@ -16,9 +16,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | round-proof | 3 | queued | build (cloud, waits for round-registry) |
 | round-qemu | 3 | queued | build (cloud, waits for round-warden) |
 | round-registry | 3 | queued | build (cloud, waits for round-container) |
-| round-relay | 3 | pr-ready | merge (machine:windows-desktop) |
 | round-vz | 3 | queued | build (cloud, waits for round-warden) |
-| round-warden | 3 | queued | build (cloud, waits for round-relay) |
+| round-warden | 3 | needs-jeff | build (cloud, waits for q1) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
@@ -147,7 +146,11 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | specs-executor-answer-time-flake | 170 | idea |  |
 | specs-tests-assume-linux | 171 | idea |  |
 
-119 items have merged (`items/done/`).
+120 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- round-warden: q1 (blocks build): Row 4 of the chain: is relay v1.0.0-dev.2 tagged at buildwarden-relay 9119a6597ead132b93f4c8dab864f0e12cfa15bc and released? Jeff approved the tag on a card (2026-12-31 16:35 PT, 'Approve both'); Windows pushes it once that commit's checks are green. The cloud loop thread answers this when the release is published.
 
 ## As Jeff chooses, 4: saved for scoping
 
