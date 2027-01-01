@@ -59,7 +59,10 @@ marks:
     by: cloud/20270101T015704Z
     when: 2027-01-01T02:18:48Z
     note: buildwarden PR 230; no commit pin left; kit refuses relay releases before 1.0.0-dev.1
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: fe9d3eeb744794b5c4b0b5d97e25d1c6f0d7a760
     by: cloud/20270101T015704Z
-    until: 2027-01-01T04:19:49Z
+    when: 2027-01-01T02:24:29Z
+    note: full pass; two notes, f1 and f2 (f2 is for the round-<driver> items)
