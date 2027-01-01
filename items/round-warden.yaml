@@ -12,6 +12,15 @@ work:
     branch: feat/round-warden
 hosts:
   - macos-any
+questions:
+  - id: q1
+    text: 'Row 4 of the chain: is relay v1.0.0-dev.2 tagged at buildwarden-relay 9119a6597ead132b93f4c8dab864f0e12cfa15bc and released? Jeff approved the tag on a card (2026-12-31 16:35 PT, ''Approve both''); Windows pushes it once that commit''s checks are green. The cloud loop thread answers this when the release is published.'
+    options:
+      - Released
+      - Wait
+    blocks: build
+    by: cloud/20270101T003603Z
+    asked_at: 2027-01-01T00:41:27Z
 leases:
   - step: build
     by: cloud/20270101T003603Z
