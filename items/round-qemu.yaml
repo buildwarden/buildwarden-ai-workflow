@@ -59,10 +59,14 @@ marks:
     by: cloud/20270101T142732Z
     when: 2027-01-01T14:51:59Z
     note: full pass; one note, f1
-leases:
   - step: validate/macos-qemu
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-qemu: ee809407b136e1e5b11f062abfe3cc4931efd85d
     by: host:macos-qemu/macbook.attended-20270101T145302Z
-    until: 2027-01-02T10:53:31Z
+    when: 2027-01-01T15:39:48Z
+    note: all ten cases at ee809407b136, relay 1.0.0-dev.2, the dry run's file of 53152913540 included
+leases:
   - step: validate/linux-kvm
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
     until: 2027-01-02T10:54:19Z
