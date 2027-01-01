@@ -79,7 +79,10 @@ marks:
     result: pass
     by: jeff
     when: 2027-01-01T18:39:15Z
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-qemu: ee809407b136e1e5b11f062abfe3cc4931efd85d
     by: machine:windows-desktop/windows-desktop.20270101T184001Z
-    until: 2027-01-01T20:41:44Z
+    when: 2027-01-01T18:41:52Z
+    note: merged as buildwarden/buildwarden-driver-qemu 9e7ab6d5be655b510279d72e3df1266ab2cd3a2f
