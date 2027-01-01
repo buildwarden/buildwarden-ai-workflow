@@ -52,6 +52,13 @@ marks:
     by: cloud/20270101T142732Z
     when: 2027-01-01T14:51:50Z
     note: full pass, no findings
+  - step: validate/macos-any
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-container: 5ec9edff16f1b2021a14709d4e8a40b5efa1ae14
+    by: host:macos-any/macbook.attended-20270101T145302Z
+    when: 2027-01-01T15:39:52Z
+    note: make build and make test exit 0 at 5ec9edff16f1
 leases:
   - step: validate/macos-finch
     by: host:macos-finch/macbook.attended-20270101T145302Z
@@ -59,9 +66,6 @@ leases:
   - step: validate/container-any
     by: host:container-any/macbook.attended-20270101T145302Z
     until: 2027-01-02T10:53:48Z
-  - step: validate/macos-any
-    by: host:macos-any/macbook.attended-20270101T145302Z
-    until: 2027-01-02T10:53:59Z
   - step: validate/linux-any
     by: host:linux-any/linux-amd64-tester1.attended-20261226T223641Z
     until: 2027-01-02T10:54:31Z
