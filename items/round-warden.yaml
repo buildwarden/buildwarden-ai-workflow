@@ -21,6 +21,8 @@ questions:
     blocks: build
     by: cloud/20270101T003603Z
     asked_at: 2027-01-01T00:41:27Z
+    answer: 'Released: relay v1.0.0-dev.2 at 9119a659, 2026-12-31 17:55 PT. Jeff approved the tag on a card (2026-12-31 16:35 PT, ''Approve both'').'
+    answered_at: 2027-01-01T01:57:16Z
 leases:
   - step: build
     by: cloud/20270101T003603Z
