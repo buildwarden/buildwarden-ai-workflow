@@ -55,14 +55,10 @@ marks:
     result: pass
     by: jeff
     when: 2027-01-01T18:39:20Z
-leases:
   - step: validate/macos-vz
-    by: host:macos-vz/macbook.attended-20270101T145302Z
-    until: 2027-01-02T10:53:22Z
-    released: 2027-01-01T15:40:12Z
+    result: pass
     at:
       buildwarden/buildwarden-driver-vz: 63e22181018393c1a064840965a0915374a741b9
-    why: every case but 3 passes at 63e221810183 (evidence/round-vz/macos-vz-63e221810183.md); case 3 needs Jeff's sudo, the command is in the evidence
-  - step: validate/macos-vz
     by: host:macos-vz/macbook.attended-20270101T184602Z
-    until: 2027-01-02T14:46:06Z
+    when: 2027-01-01T18:47:32Z
+    note: every case at 63e221810183; Jeff ran case 3's sudo command, and the build after it passes
