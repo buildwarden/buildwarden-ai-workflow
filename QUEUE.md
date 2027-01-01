@@ -144,6 +144,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | driver-release-notes-warden-installs | 169 | idea |  |
 | specs-executor-answer-time-flake | 170 | idea |  |
 | specs-tests-assume-linux | 171 | idea |  |
+| windows-merge-task-stopped-at-midnight | 172 | idea |  |
 
 121 items have merged (`items/done/`).
 
@@ -282,6 +283,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - driver-release-notes-warden-installs: an idea to scope: The five drivers' release notes (each release.yml) still tell the user to download and check the file by hand, and vz's to put it in place of an old copy; a newer warden installs a driver itself, and v0.7.0-dev.10 does with warden driver install
 - specs-executor-answer-time-flake: an idea to scope: buildwarden-specs' executor suite failed once in CI (INIT-42, 'the exit was reported before the last output had been answered', pull request 38 at b7eb633, a commit that does not touch it): the stand-in relay notes when it answered after the answer is on the wire, so a quick executor's next request can come before that time
 - specs-tests-assume-linux: an idea to scope: Two tests of buildwarden-specs fail on a Mac, so `make check` there exits 2: TestClientFetch (conformance/launch) calls /bin/grep, which macOS has at /usr/bin/grep, and TestRunWithoutARuntime (executor-initialize) has a target file for os linux alone: make both run on macOS, or skip the second there?
+- windows-merge-task-stopped-at-midnight: an idea to scope: The Windows merge task stopped starting after its midnight run on 2027-01-01 (76 missed runs, no error) and nothing said so: native/install-windows.ps1 repeats it for one day from a daily midnight trigger, where one trigger repeating without an end may avoid it (the cause is inferred, not proven), and the 6-hourly run could report a merge task that has not run for 30 minutes
 
 ## Notes
 
