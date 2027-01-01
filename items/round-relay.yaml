@@ -16,10 +16,12 @@ triggers:
     why: the branch changes conformance/README.md, conformance/bootstrap-config/go.mod, conformance/bootstrap-config/go.sum, conformance/collector-inputs/go.mod, conformance/collector-inputs/go.sum, conformance/collector-outputs/go.mod, conformance/collector-outputs/go.sum, conformance/ledger/go.mod, conformance/ledger/go.sum, conformance/relay-claim/go.mod, conformance/relay-claim/go.sum, conformance/relay-guest-api/go.mod, conformance/relay-guest-api/go.sum, conformance/relay-release-forms/go.mod, conformance/relay-release-forms/go.sum, conformance/relay-shape-hyperv-vm/go.mod, conformance/relay-shape-hyperv-vm/go.sum, conformance/relay-shape-linux-vm/go.mod, conformance/relay-shape-linux-vm/go.sum, conformance/relay-shape-oci-image/go.mod, conformance/relay-shape-oci-image/go.sum, parity/driver/go.mod, parity/driver/go.sum
     by: wf
     raised_at: 2026-12-31T19:15:01Z
+    reviewed_at: 2027-01-01T00:36:17Z
   - kind: security
     why: the branch changes xtask/src/conformance.rs
     by: wf
     raised_at: 2026-12-31T19:15:01Z
+    reviewed_at: 2027-01-01T00:36:17Z
 questions:
   - id: q1
     text: Push the round's 22 specification tags (rows 1 to 3 of the chain) at buildwarden-specs a19f3ca25d7d5d3fa65365b2c30ceefc7fe57bfd, conformance/v0.3.0-dev.11 first? The commands are step 2 of 'What only Jeff can do, in order' in program-land.design.md. All 22 pass their release check in a throwaway clone.
@@ -47,3 +49,7 @@ marks:
     by: cloud/20261231T183713Z
     when: 2026-12-31T19:20:31Z
     note: full pass, no findings
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2027-01-01T00:36:17Z
