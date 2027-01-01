@@ -73,7 +73,10 @@ marks:
     by: host:container-any/windows-desktop.attended-20270101T154140Z
     when: 2027-01-01T16:01:19Z
     note: 'podman: every case passes at 5ec9edff, release file of run 53152654910 included; HTTPS also on Debian and Rocky Linux; no docker here'
-leases:
   - step: validate/linux-any
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-container: 5ec9edff16f1b2021a14709d4e8a40b5efa1ae14
     by: host:linux-any/linux-amd64-tester1.attended-20261226T223641Z
-    until: 2027-01-02T10:54:31Z
+    when: 2027-01-01T17:46:08Z
+    note: container-any cases in all four configurations (podman/docker, rootless/rootful) pass at 5ec9edff; every build ran relay 1.0.0-dev.2; release file from dry run 53152654910; Fedora 41 HTTPS fetch passes; released warden 0.7.0-dev.11 builds; evidence/round-container/linux-any-5ec9edff16f1.md
