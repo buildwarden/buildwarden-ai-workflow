@@ -35,6 +35,15 @@ questions:
     answer: 'Released: warden v0.7.0-dev.11 at 0eb38684, 2027-01-01 06:26 PT. Jeff approved the tag on a card (2027-01-01 04:45 PT, ''Approve both'').'
     answered_at: 2027-01-01T14:27:51Z
     applied: ee809407b136e1e5b11f062abfe3cc4931efd85d
+findings:
+  - id: f1
+    class: note
+    rule: design
+    where: buildwarden/buildwarden-driver-qemu:docs/releasing.md:50
+    text: The step this diff moves to v1.0.0-dev.2 is 'git tag v1.0.0-dev.2 <commit>', which makes a lightweight tag; program-land's design, 'The chain', says every tag of the round is annotated, and its own commands use 'git tag -a -m'. Nothing checks it (v1.0.0-dev.1 here is lightweight and released), so nothing fails. The trunk has the same form and so do the other four drivers' guides. Whoever tags this item's merge commit uses the design's command, not this page's; the page can say 'git tag -a -m' when program-land next edits it.
+    by: cloud/20270101T142732Z
+    found_at:
+      buildwarden/buildwarden-driver-qemu: ee809407b136e1e5b11f062abfe3cc4931efd85d
 marks:
   - step: build
     result: pass
