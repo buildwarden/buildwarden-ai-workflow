@@ -58,7 +58,10 @@ marks:
     by: cloud/20270101T142732Z
     when: 2027-01-01T14:52:03Z
     note: full pass; one note, f1
-leases:
   - step: validate/windows-hyperv
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-hyperv: 88de73ba62aa73ed7ef45f2e1149fc1fa1854417
     by: host:windows-hyperv/windows-desktop.attended-20270101T145321Z
-    until: 2027-01-02T10:53:54Z
+    when: 2027-01-01T15:21:03Z
+    note: every case passes at 88de73ba, unattended; relay 1.0.0-dev.2 downloaded; the guide's Get warden works as written
