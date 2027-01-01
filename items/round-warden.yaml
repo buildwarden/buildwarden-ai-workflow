@@ -34,6 +34,15 @@ questions:
     answer: 'Released: relay v1.0.0-dev.2 at 9119a659, 2026-12-31 17:55 PT. Jeff approved the tag on a card (2026-12-31 16:35 PT, ''Approve both'').'
     answered_at: 2027-01-01T01:57:16Z
     applied: fe9d3eeb744794b5c4b0b5d97e25d1c6f0d7a760
+findings:
+  - id: f1
+    class: note
+    rule: UX-01
+    where: buildwarden/buildwarden:docs/book/src/guide/configuration.md:702
+    text: '"A relay older than 1.0.0-dev.1, named with `relay_source` or `relay_image`, trusts the CA certificates of its own image too" no longer fits what line 458 now says: a driver of 1.0.0-dev.2 or later refuses such a release in `relay_source`, and takes only its one binary. The same change corrected the like sentence at line 1064. Nothing wrong reaches a build. Suggested: name `relay_image`, and `relay_source` only for one binary or an older driver.'
+    by: cloud/20270101T015704Z
+    found_at:
+      buildwarden/buildwarden: fe9d3eeb744794b5c4b0b5d97e25d1c6f0d7a760
 marks:
   - step: build
     result: pass
