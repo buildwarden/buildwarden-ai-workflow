@@ -86,7 +86,10 @@ marks:
     result: pass
     by: jeff
     when: 2027-01-01T18:39:11Z
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden-driver-container: 5ec9edff16f1b2021a14709d4e8a40b5efa1ae14
     by: machine:windows-desktop/windows-desktop.20270101T184001Z
-    until: 2027-01-01T20:40:33Z
+    when: 2027-01-01T18:40:41Z
+    note: merged as buildwarden/buildwarden-driver-container 99c4ab23fa393b42da8a251b1652d4c66987213f
