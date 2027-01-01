@@ -1,0 +1,3 @@
+item: windows-merge-task-stopped-at-midnight
+title: 'The Windows merge task stopped starting after its midnight run on 2027-01-01 (76 missed runs, no error) and nothing said so: native/install-windows.ps1 repeats it for one day from a daily midnight trigger, where one trigger repeating without an end may avoid it (the cause is inferred, not proven), and the 6-hourly run could report a merge task that has not run for 30 minutes'
+priority: 172
