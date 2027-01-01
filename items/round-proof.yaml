@@ -16,6 +16,15 @@ hosts:
   - macos-finch
   - linux-kvm
   - windows-hyperv
+questions:
+  - id: q1
+    text: Are the five drivers' v1.0.0-dev.2 released, and is the pull request of their registry entries merged? Nothing can be built or tested before it.
+    options:
+      - 'Yes: the entries are merged; build'
+      - 'No: drop or change this round'
+    blocks: build
+    by: cloud/20270101T183909Z
+    asked_at: 2027-01-01T19:00:56Z
 leases:
   - step: build
     by: cloud/20270101T183909Z
