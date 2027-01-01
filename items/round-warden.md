@@ -17,6 +17,8 @@ refuses one thing more, below.
   specification tags are at buildwarden-specs
   `a19f3ca25d7d5d3fa65365b2c30ceefc7fe57bfd`; the pins name 19 of them: the harness, eight
   suites and the ledger's ten. The other three, the relay's shapes, are not pinned here.
+- 2027-01-01 04:45 PT (card, "Approve warden's move to the new versions, and its tag v0.7.0-dev.11?", which named the
+  refusal of relay releases before 1.0.0-dev.1): "Approve both".
 
 ## Decided without Jeff
 
