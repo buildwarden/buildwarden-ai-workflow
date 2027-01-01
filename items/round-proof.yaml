@@ -16,3 +16,7 @@ hosts:
   - macos-finch
   - linux-kvm
   - windows-hyperv
+leases:
+  - step: build
+    by: cloud/20270101T183909Z
+    until: 2027-01-01T21:00:53Z
