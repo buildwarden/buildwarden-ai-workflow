@@ -66,17 +66,14 @@ marks:
     by: host:macos-finch/macbook.attended-20270101T145302Z
     when: 2027-01-01T15:52:52Z
     note: every case at 5ec9edff16f1, relay 1.0.0-dev.2, plus HTTPS on Debian 12 and Rocky 9
-leases:
   - step: validate/container-any
-    by: host:container-any/macbook.attended-20270101T145302Z
-    until: 2027-01-02T10:53:48Z
-    released: 2027-01-01T15:40:15Z
+    result: pass
     at:
       buildwarden/buildwarden-driver-container: 5ec9edff16f1b2021a14709d4e8a40b5efa1ae14
-    why: this Mac has finch alone, no docker or podman; another machine's container-any takes it
+    by: host:container-any/windows-desktop.attended-20270101T154140Z
+    when: 2027-01-01T16:01:19Z
+    note: 'podman: every case passes at 5ec9edff, release file of run 53152654910 included; HTTPS also on Debian and Rocky Linux; no docker here'
+leases:
   - step: validate/linux-any
     by: host:linux-any/linux-amd64-tester1.attended-20261226T223641Z
     until: 2027-01-02T10:54:31Z
-  - step: validate/container-any
-    by: host:container-any/windows-desktop.attended-20270101T154140Z
-    until: 2027-01-02T11:41:52Z
