@@ -10,13 +10,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
 | program-end | 3 | queued | build (cloud, waits for program-land) |
-| round-container | 3 | needs-host | design-review (jeff); validate/macos-finch (host:macos-finch, leased to host:macos-finch/macbook.attended-20270101T145302Z); validate/container-any (host:container-any, leased to host:container-any/macbook.attended-20270101T145302Z); validate/linux-any (host:linux-any, leased to host:linux-any/linux-amd64-tester1.attended-20261226T223641Z); validate/macos-any (host:macos-any, leased to host:macos-any/macbook.attended-20270101T145302Z) |
-| round-firecracker | 3 | needs-host | design-review (jeff); validate/linux-kvm (host:linux-kvm, leased to host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z) |
-| round-hyperv | 3 | needs-host | design-review (jeff); validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20270101T145321Z) |
+| round-container | 3 | pr-ready | merge (machine:windows-desktop) |
+| round-firecracker | 3 | pr-ready | merge (machine:windows-desktop) |
+| round-hyperv | 3 | pr-ready | merge (machine:windows-desktop) |
 | round-proof | 3 | queued | build (cloud, waits for round-registry) |
-| round-qemu | 3 | needs-host | design-review (jeff); validate/macos-qemu (host:macos-qemu, leased to host:macos-qemu/macbook.attended-20270101T145302Z); validate/linux-kvm (host:linux-kvm, leased to host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z) |
+| round-qemu | 3 | pr-ready | merge (machine:windows-desktop) |
 | round-registry | 3 | queued | build (cloud, waits for round-container) |
-| round-vz | 3 | needs-host | design-review (jeff); validate/macos-vz (host:macos-vz, leased to host:macos-vz/macbook.attended-20270101T145302Z) |
+| round-vz | 3 | needs-host | validate/macos-vz (host:macos-vz) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
@@ -148,14 +148,6 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | hyperv-service-release-cache-off | 173 | idea |  |
 
 121 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- round-container: design-review: the final design review, for security (the branch changes .github/workflows/release.yml, go.mod, go.sum, internal/container/relay.go), surface (the branch changes docs/guide.md, docs/releasing.md)
-- round-firecracker: design-review: the final design review, for security (the branch changes .github/workflows/ci.yml, .github/workflows/release.yml, cmd/warden-driver-firecracker/main_test.go, go.mod, go.sum, internal/firecracker/driver.go, internal/firecracker/relay.go), surface (the branch changes cmd/warden-driver-firecracker/main_test.go, docs/driver.md, docs/installation.md, docs/releasing.md)
-- round-hyperv: design-review: the final design review, for security (the branch changes .github/workflows/ci.yml, .github/workflows/release-service.yml, .github/workflows/release.yml, go.mod, go.sum, internal/hyperv/relay.go, internal/hyperv/testdata/describe.json, internal/hyperv/testdata/doctor/cache-not-created.txt, internal/hyperv/testdata/doctor/earlier-service-registered.txt, internal/hyperv/testdata/doctor/executor-stub.txt, internal/hyperv/testdata/doctor/manifest-unreadable.txt, internal/hyperv/testdata/doctor/ready.txt, internal/hyperv/testdata/doctor/relay-size-set.txt, internal/hyperv/testdata/doctor/service-another-protocol.txt, internal/hyperv/testdata/doctor/service-no-answer.txt, internal/hyperv/testdata/doctor/service-not-registered.txt, internal/hyperv/testdata/doctor/service-not-running.txt, internal/hyperv/testdata/doctor/service-not-the-service.txt, internal/hyperv/testdata/doctor/service-state-unreadable.txt), surface (the branch changes docs/driver.md, docs/releasing.md, docs/service.md)
-- round-qemu: design-review: the final design review, for security (the branch changes .github/workflows/release.yml, cmd/warden-driver-qemu/main_test.go, go.mod, go.sum, internal/qemu/driver.go, internal/qemu/relay.go), surface (the branch changes cmd/warden-driver-qemu/main_test.go, docs/driver.md, docs/installation.md, docs/releasing.md)
-- round-vz: design-review: the final design review, for security (the branch changes .github/workflows/release.yml, cmd/warden-driver-vz/kit_test.go, go.mod, go.sum, internal/vz/command.go, internal/vz/driver.go, internal/vz/relay.go), surface (the branch changes cmd/warden-driver-vz/kit_test.go, docs/guide.md)
 
 ## As Jeff chooses, 4: saved for scoping
 
