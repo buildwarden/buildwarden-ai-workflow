@@ -1,0 +1,3 @@
+item: hyperv-service-release-cache-off
+title: 'buildwarden-driver-hyperv''s release-service.yml leaves setup-go''s cache on where release.yml turns it off: once the program is on main, main''s ci writes a cache under the same key, and a later service/v* tag would build the LocalSystem program from it; set cache: false before the service''s next release after v0.1.0'
+priority: 173
