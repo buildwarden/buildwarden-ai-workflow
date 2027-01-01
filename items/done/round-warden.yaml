@@ -79,7 +79,10 @@ marks:
     result: pass
     by: jeff
     when: 2027-01-01T12:45:29Z
-leases:
   - step: merge
+    result: pass
+    at:
+      buildwarden/buildwarden: fe9d3eeb744794b5c4b0b5d97e25d1c6f0d7a760
     by: cloud/20270101T124521Z
-    until: 2027-01-01T16:13:39Z
+    when: 2027-01-01T14:13:43Z
+    note: merged as buildwarden/buildwarden 0eb38684c79a2889260d8792d2af1798e3d34b3b
