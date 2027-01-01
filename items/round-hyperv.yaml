@@ -12,3 +12,7 @@ work:
     branch: feat/round-hyperv
 hosts:
   - windows-hyperv
+leases:
+  - step: build
+    by: cloud/20270101T124521Z
+    until: 2027-01-01T16:14:31Z
