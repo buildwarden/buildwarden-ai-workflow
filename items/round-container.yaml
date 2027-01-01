@@ -21,10 +21,12 @@ triggers:
     why: the branch changes .github/workflows/release.yml, go.mod, go.sum, internal/container/relay.go
     by: wf
     raised_at: 2027-01-01T14:46:06Z
+    reviewed_at: 2027-01-01T18:39:11Z
   - kind: surface
     why: the branch changes docs/guide.md, docs/releasing.md
     by: wf
     raised_at: 2027-01-01T14:46:06Z
+    reviewed_at: 2027-01-01T18:39:11Z
 questions:
   - id: q1
     text: 'Row 5 of the chain: is warden v0.7.0-dev.11 tagged at buildwarden 0eb38684c79a2889260d8792d2af1798e3d34b3b and released? Jeff approved the tag on a card (2027-01-01 04:45 PT, ''Approve both''); Windows pushes it once that commit''s checks are green. The cloud loop thread answers this when the release is published.'
@@ -80,3 +82,7 @@ marks:
     by: host:linux-any/linux-amd64-tester1.attended-20261226T223641Z
     when: 2027-01-01T17:46:08Z
     note: container-any cases in all four configurations (podman/docker, rootless/rootful) pass at 5ec9edff; every build ran relay 1.0.0-dev.2; release file from dry run 53152654910; Fedora 41 HTTPS fetch passes; released warden 0.7.0-dev.11 builds; evidence/round-container/linux-any-5ec9edff16f1.md
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2027-01-01T18:39:11Z
