@@ -35,6 +35,8 @@ The old loop's problem text, replaced by the brief on 2026-12-30: Filed by progr
 - 2027-01-02 04:53 PT (q3, card, "Approve two loop settings for the landing: profiles off, Mac takes all nine
   repositories?"): "Approve both". The six `profile:` lines are out of `config.yaml` and go back after the nine
   merges; the Mac serves driver-hyperv, driver-firecracker and registry too.
+- 2027-01-02 08:28 PT (card, "Let me remove C/C++ from code scanning on buildwarden/buildwarden?"): "Yes, change it for
+  me". It was already out when the session looked: the setting was changed at 04:54 PT to Actions and Go.
 
 ## Decided without Jeff
 
