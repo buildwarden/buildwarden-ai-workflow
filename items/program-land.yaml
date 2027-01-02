@@ -116,6 +116,7 @@ questions:
     asked_at: 2027-01-02T07:14:46Z
     answer: 'Yes: the six profiles come out now and go back after the nine merges (card ''Approve two loop settings for the landing: profiles off, Mac takes all nine repositories?'', chose ''Approve both'', 2027-01-02 12:53Z)'
     answered_at: 2027-01-02T12:54:09Z
+    applied: c0725ed71dc9b23718f54669cbc374a68bbf8c1b
 marks:
   - step: design
     result: pass
