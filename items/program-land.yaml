@@ -106,6 +106,14 @@ questions:
     answer: Yes, release service v0.1.0 with the five drivers (card, 2026-12-30 15:38 PT)
     answered_at: 2026-12-30T23:39:12Z
     applied: design
+  - id: q3
+    text: 'May the six ''profile: loop-profile.yaml'' lines of buildwarden-relay and the five drivers come out of config.yaml now, as the design''s landing sitting (step 8) asks before program-land''s build? The design says Jeff takes them out first and puts them back after the merges. What the build found: all nine branches are pushed with draft PRs (specs #39, buildwarden #232, relay #38, container #18, qemu #13, vz #13, hyperv #14, firecracker #14, registry #12), but ''wf mark program-land build pass'' is refused: wf reads each profile at the entry''s trunk, origin/main, and the relay''s and drivers'' main have no loop-profile.yaml until their landing PR merges. config.yaml is yours, so no agent may change it. What depends on the answer: the build mark, and with it review and the PRs going ready. Meanwhile wf runs no gate in those six repositories; their gates are run by hand and ci-ok holds each merge.'
+    options:
+      - Yes, take the six profile lines out now and put them back, with main as the one trunk, after the nine merges (recommended, the design's plan)
+      - No, hold the build mark some other way (say how)
+    blocks: build
+    by: cloud/20270102T065606Z
+    asked_at: 2027-01-02T07:14:46Z
 marks:
   - step: design
     result: pass
