@@ -6,11 +6,10 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 | Item | Priority | State | Owed |
 |---|---|---|---|
-| program-land | 2 | working | build (cloud, waits for round-proof) |
+| program-land | 2 | needs-jeff | build (cloud, waits for q3) |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
 | program-end | 3 | queued | build (cloud, waits for program-land) |
-| round-proof | 3 | pr-ready | merge (machine:windows-desktop) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
@@ -143,8 +142,14 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | vz-fewer-macos-prompts | 174 | idea |  |
 | driver-mac-files-say-modified | 175 | idea |  |
 | driver-fetch-cancel-leaves-part | 176 | idea |  |
+| driver-links-to-moved-documents | 177 | idea |  |
+| texts-name-the-program-document | 178 | idea |  |
 
-127 items have merged (`items/done/`).
+128 items have merged (`items/done/`).
+
+## Needs Jeff, 2: past scoping, and needing a round with him
+
+- program-land: q3 (blocks build): May the six 'profile: loop-profile.yaml' lines of buildwarden-relay and the five drivers come out of config.yaml now, as the design's landing sitting (step 8) asks before program-land's build? The design says Jeff takes them out first and puts them back after the merges. What the build found: all nine branches are pushed with draft PRs (specs #39, buildwarden #232, relay #38, container #18, qemu #13, vz #13, hyperv #14, firecracker #14, registry #12), but 'wf mark program-land build pass' is refused: wf reads each profile at the entry's trunk, origin/main, and the relay's and drivers' main have no loop-profile.yaml until their landing PR merges. config.yaml is yours, so no agent may change it. What depends on the answer: the build mark, and with it review and the PRs going ready. Meanwhile wf runs no gate in those six repositories; their gates are run by hand and ci-ok holds each merge.
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -278,6 +283,8 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - vz-fewer-macos-prompts: an idea to scope: The separate vz driver asks for less on a Mac: find what causes the 'disk not ejected properly' messages, the repeated Local Network prompts and the sudo for every image refresh, and make each one a first-setup step or unnecessary (Jeff, 2027-01-01)
 - driver-mac-files-say-modified: an idea to scope: The separate QEMU and container drivers' released Mac files record a modified source tree (vcs.modified=true), because release.yml builds them after writing its untracked release/ directory in the clone: build them so that the record is true
 - driver-fetch-cancel-leaves-part: an idea to scope: warden's driver download can leave a part of the file when it is cancelled, and says nothing: bounded (internal/drivers/registry/fetch.go) drops save's error when the removal fails, and returns after a wait without it; seen as TestBounds on Windows CI (2027-01-02, run 53233735421)
+- driver-links-to-moved-documents: an idea to scope: The separate drivers' README (all but hyperv's) and AGENTS.md (qemu, vz, firecracker) name documents of buildwarden that are gone from its main and its program branch: docs/design/componentization.md and program-north-star.md, now in the loop's repository, and docs/development/loop-contract.md
+- texts-name-the-program-document: an idea to scope: The relay's AGENTS.md and README.md and the container and hyperv drivers' AGENTS.md name docs/program/componentization.md of the loop's repository, which program-end moves to docs/history: give them the new path with it
 
 ## Notes
 
@@ -290,10 +297,4 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/qemu-any: the profile of buildwarden/buildwarden at main lists no native.checks.qemu-any, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-any: the profile of buildwarden/buildwarden-ai-workflow at main lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
-- validate/macos-vz: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
-- validate/macos-qemu: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-qemu, so a round after any change of the branch re-runs the whole suite
-- validate/macos-finch: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-finch, so a round after any change of the branch re-runs the whole suite
-- validate/linux-kvm: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
-- validate/windows-hyperv: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
-- validate/macos-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - item vz-throughput-test: config.yaml names the profile buildwarden/buildwarden-driver-vz:loop-profile.yaml at origin/main: .dev/checkouts/buildwarden/buildwarden-driver-vz has no loop-profile.yaml at refs/remotes/origin/main
