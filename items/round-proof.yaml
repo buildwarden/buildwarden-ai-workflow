@@ -109,7 +109,10 @@ marks:
     result: pass
     by: jeff
     when: 2027-01-02T02:03:48Z
-leases:
   - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 706f88bb770259d8621cb395ffbb7fdc4a951715
     by: cloud/20270101T234907Z
-    until: 2027-01-02T04:04:08Z
+    when: 2027-01-02T02:08:55Z
+    note: f1 to f4 fixed at 706f88bb
