@@ -131,15 +131,21 @@ leases:
   - step: validate/macos-vz
     by: host:macos-vz/macbook.attended-20270102T021022Z
     until: 2027-01-02T22:10:26Z
+    released: 2027-01-02T02:11:30Z
+    why: CI is red on buildwarden#231 at 706f88bb, so wf owes the build and withholds validate; nothing was run
   - step: validate/linux-kvm
     by: host:linux-kvm/linux-amd64-tester1.attended-20261226T223641Z
     until: 2027-01-02T22:10:32Z
   - step: validate/macos-qemu
     by: host:macos-qemu/macbook.attended-20270102T021022Z
     until: 2027-01-02T22:10:34Z
+    released: 2027-01-02T02:11:30Z
+    why: CI is red on buildwarden#231 at 706f88bb, so wf owes the build and withholds validate; nothing was run
   - step: validate/windows-hyperv
     by: host:windows-hyperv/windows-desktop.attended-20270102T021022Z
     until: 2027-01-02T22:10:38Z
   - step: validate/macos-finch
     by: host:macos-finch/macbook.attended-20270102T021022Z
     until: 2027-01-02T22:10:42Z
+    released: 2027-01-02T02:11:30Z
+    why: CI is red on buildwarden#231 at 706f88bb, so wf owes the build and withholds validate; nothing was run
