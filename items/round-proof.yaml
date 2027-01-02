@@ -48,6 +48,14 @@ findings:
     by: cloud/20270101T234907Z
     found_at:
       buildwarden/buildwarden: a4819fe83613456d693637dcdd3bcbe6c27bbd29
+  - id: f2
+    class: fix
+    rule: 'design, Tests (linux-kvm: at the end, restart warden-firecracker.service)'
+    where: buildwarden/buildwarden:tools/native/released-files.sh:326
+    text: 'linux-kvm-builds prints the ''sudo systemctl restart warden-firecracker.service'' line only after every build passed. By then setup, run as root before the step, has remade the machine''s network slots with the released driver. Trigger: any build of the step fails, or podman is not running (exit 3 from container, the last check): the step ends with no such line, and testing.md tells the host to type ''the sudo line it prints'', so the slots stay the round''s. Seen with stand-ins: with podman''s info failing, the last line is NOT RUN and no restart line comes. Fix: print the line whatever the end (a trap on EXIT set once the step starts its builds), or give the command itself in testing.md''s linux-kvm row as owed after a pass and after a failure.'
+    by: cloud/20270101T234907Z
+    found_at:
+      buildwarden/buildwarden: a4819fe83613456d693637dcdd3bcbe6c27bbd29
 marks:
   - step: build
     result: pass
