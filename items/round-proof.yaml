@@ -27,6 +27,7 @@ questions:
     asked_at: 2027-01-01T19:00:56Z
     answer: 'Yes for all but vz. Jeff merged the registry''s pull request 10 with 20 entries (2027-01-01 23:48Z), after his card answer "Merge the 20 now, vz follows". vz''s v1.0.0-dev.2 is tagged at 9169ef1a but not released: GitHub gave its release no Mac runner in three tries. Build now; macos-vz is run once vz''s release and entry are out.'
     answered_at: 2027-01-01T23:49:08Z
+    applied: a4819fe83613456d693637dcdd3bcbe6c27bbd29
 leases:
   - step: build
     by: cloud/20270101T183909Z
