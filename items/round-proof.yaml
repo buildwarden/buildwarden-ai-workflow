@@ -129,3 +129,6 @@ leases:
   - step: validate/macos-qemu
     by: host:macos-qemu/macbook.attended-20270102T021022Z
     until: 2027-01-02T22:10:34Z
+  - step: validate/windows-hyperv
+    by: host:windows-hyperv/windows-desktop.attended-20270102T021022Z
+    until: 2027-01-02T22:10:38Z
