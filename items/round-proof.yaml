@@ -116,3 +116,7 @@ marks:
     by: cloud/20270101T234907Z
     when: 2027-01-02T02:08:55Z
     note: f1 to f4 fixed at 706f88bb
+leases:
+  - step: review
+    by: cloud/20270101T234907Z
+    until: 2027-01-02T04:09:43Z
