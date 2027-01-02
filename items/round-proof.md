@@ -17,6 +17,10 @@ and the guide's examples show the round's drivers.
   each host's case is a step of its own. Until vz's release and entry are out, `macos-vz` says
   `NOT RUN: the registry does not give vz 1.0.0-dev.2` and exits 3: that is no fail. Its checks
   are the other hosts' checks, none left out.
+- The change, with its security and surface triggers: approved on a card, 2027-01-02 02:03Z ("Approve the
+  test of the released files and the installation page's changes?": "Approve").
+- vz's release is out too, and its entry (registry pull request 11) is merged, 2027-01-02 02:01Z: every host
+  can run.
 
 ## Each host's command
 
