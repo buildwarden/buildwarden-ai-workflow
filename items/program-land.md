@@ -101,8 +101,18 @@ commits in (the README's Sponsors section).
 - Until a driver's kit pin moves past v0.7.0-dev.11, its `driver-release` also takes a pre-release on the program
   branch (decision 4).
 
+### Merge order
+
+One merge commit each, in this order, every one after `main`'s run of the one before is green:
+buildwarden-specs #39, buildwarden #232, buildwarden-relay #38, buildwarden-driver-container #18,
+buildwarden-driver-qemu #13, buildwarden-driver-vz #13, buildwarden-driver-hyperv #14,
+buildwarden-driver-firecracker #14, buildwarden-registry #12.
+
 ### Not proved before the merges
 
 - A real release from `main` in any repository, and the registry's first publishing from `main`.
 - Links between repositories on `main` are dead until the linked one has landed.
 - Until the program branch leaves the registry's `github-pages` environment, an old run there could serve the registry as it was.
+- buildwarden #232: GitHub's CodeQL default setup fails `Analyze (c-cpp)`, "No source files found": the program
+  left no C in the repository. It is not a required check. Settings, Code security, CodeQL: take C/C++ out of
+  the default setup's languages, at the merge.
