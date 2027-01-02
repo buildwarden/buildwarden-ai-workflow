@@ -23,44 +23,53 @@ work:
   - repository: buildwarden/buildwarden-specs
     trunk: main
     branch: feat/program-land
+    pr: 39
   - repository: buildwarden/buildwarden
     trunk: main
     branch: feat/program-land
+    pr: 232
     after:
       - buildwarden/buildwarden-specs
   - repository: buildwarden/buildwarden-relay
     trunk: main
     branch: feat/program-land
+    pr: 38
     after:
       - buildwarden/buildwarden
   - repository: buildwarden/buildwarden-driver-container
     trunk: main
     branch: feat/program-land
+    pr: 18
     after:
       - buildwarden/buildwarden-relay
   - repository: buildwarden/buildwarden-driver-qemu
     trunk: main
     branch: feat/program-land
+    pr: 13
     after:
       - buildwarden/buildwarden-driver-container
   - repository: buildwarden/buildwarden-driver-vz
     trunk: main
     branch: feat/program-land
+    pr: 13
     after:
       - buildwarden/buildwarden-driver-qemu
   - repository: buildwarden/buildwarden-driver-hyperv
     trunk: main
     branch: feat/program-land
+    pr: 14
     after:
       - buildwarden/buildwarden-driver-vz
   - repository: buildwarden/buildwarden-driver-firecracker
     trunk: main
     branch: feat/program-land
+    pr: 14
     after:
       - buildwarden/buildwarden-driver-hyperv
   - repository: buildwarden/buildwarden-registry
     trunk: main
     branch: feat/program-land
+    pr: 12
     after:
       - buildwarden/buildwarden-driver-firecracker
 triggers:
@@ -127,12 +136,18 @@ marks:
     result: pass
     by: jeff
     when: 2026-12-31T00:03:17Z
-leases:
   - step: build
-    by: cloud/20270102T065606Z
-    until: 2027-01-02T08:56:17Z
-    released: 2027-01-02T07:15:32Z
-    why: waiting on q3
-  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: 45a8fe8934ce68a6422c141be3fcc6a03507ca93
+      buildwarden/buildwarden-driver-container: d2bdfe8d387f981bdcf67af7c2c236b4c8d872fb
+      buildwarden/buildwarden-driver-firecracker: 03df1aafd03c8294f0bdfd413f5f3396b057d647
+      buildwarden/buildwarden-driver-hyperv: 943153de3e53b8e48f6d5c884819e5d86e06f07f
+      buildwarden/buildwarden-driver-qemu: b3ce8faba4c0a61c9c1b893d0a9858bc0eea163b
+      buildwarden/buildwarden-driver-vz: a2d2724151d5fe0c690e4dfb9ed63c5f2d21c92c
+      buildwarden/buildwarden-registry: aa06702b9d035ffc95dcab86f6e1039341f9fff3
+      buildwarden/buildwarden-relay: c0725ed71dc9b23718f54669cbc374a68bbf8c1b
+      buildwarden/buildwarden-specs: fad6827b98a7e246961df0d3cdaca7d998ae0672
     by: cloud/20270102T125403Z
-    until: 2027-01-02T14:54:43Z
+    when: 2027-01-02T12:55:21Z
+    note: Nine landing branches pushed with draft PRs; required CI green at every head; q3 applied in config.yaml; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; config.yaml names no profile for buildwarden/buildwarden-relay, so no gate runs there and no changed path raises a design review; config.yaml names no profile for buildwarden/buildwarden-driver-container, so no gate runs there and no changed path raises a design review; config.yaml names no profile for buildwarden/buildwarden-driver-qemu, so no gate runs there and no changed path raises a design review; config.yaml names no profile for buildwarden/buildwarden-driver-vz, so no gate runs there and no changed path raises a design review; config.yaml names no profile for buildwarden/buildwarden-driver-hyperv, so no gate runs there and no changed path raises a design review; config.yaml names no profile for buildwarden/buildwarden-driver-firecracker, so no gate runs there and no changed path raises a design review; config.yaml names no profile for buildwarden/buildwarden-registry, so no gate runs there and no changed path raises a design review
