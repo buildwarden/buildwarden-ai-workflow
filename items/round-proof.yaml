@@ -74,6 +74,10 @@ findings:
     by: cloud/20270101T234907Z
     found_at:
       buildwarden/buildwarden: a4819fe83613456d693637dcdd3bcbe6c27bbd29
+    closed: fixed
+    closed_at:
+      buildwarden/buildwarden: 706f88bb770259d8621cb395ffbb7fdc4a951715
+    closed_by: cloud/20270101T234907Z
   - id: f4
     class: note
     rule: portability
