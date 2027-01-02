@@ -32,8 +32,9 @@ Each directory is new. Exit 0 is a pass, 3 is "could not run here": give the ste
 - `macos-qemu`: `RF .scratch/rp-qemu macos-qemu`
 - `macos-finch`: `RF .scratch/rp-finch macos-finch`
 - `linux-kvm`: `RF .scratch/rp-linux linux-kvm`; the `sudo ... warden setup --driver ...` line it
-  prints; `RF .scratch/rp-linux linux-kvm-builds`;
-  `sudo systemctl restart warden-firecracker.service`
+  prints; `RF .scratch/rp-linux linux-kvm-builds`, podman running;
+  `sudo systemctl restart warden-firecracker.service`, owed once `setup` was typed, however the
+  builds end: that step prints it at its exit, whatever that is
 - `windows-hyperv`, attended, in Git Bash, podman's machine started and no build running:
   `RF .scratch/rp-service windows-service`; **Jeff, in an elevated PowerShell**, the two lines it
   prints (`... uninstall`, then `... install`); `RF .scratch/rp-service windows-service-record`;
@@ -59,6 +60,10 @@ round's released files".
   have it: its builds then use an installed driver, whose `driver.json` has no `installed_from`.
 - **The script checks more than the design lists**: what `install.sh` installed against the release's
   `checksums.txt` (it checks no digest itself), the digest of the driver that ran, and every signature.
+- **The container runtime is checked before a step's VM builds**, so a stopped podman ends the step (exit 3)
+  before the first build. On Linux, start it and run `linux-kvm-builds` again; on Windows, in a new directory.
+- **The script's PowerShell calls pass `-ExecutionPolicy Bypass`**, for that one process: Windows' default
+  policy does not load `Expand-Archive`. The machine's policy is not changed.
 - **The README's one-liner is the installation page's**, for the same reason.
 - **Sentences in the guide**: a relay older than 1.0.0-dev.1 runs by its image or its one
   binary (round-warden's f1); the drivers run a later relay than 1.0.0-dev.1 by default.
