@@ -145,12 +145,14 @@ marks:
     by: host:macos-vz/macbook.attended-20270102T021235Z
     when: 2027-01-02T02:15:50Z
     note: released-files.sh passes with warden 0.7.0-dev.11, the driver 1.0.0-dev.2 from the registry and relay 1.0.0-dev.2
-leases:
   - step: validate/macos-qemu
-    by: host:macos-qemu/macbook.attended-20270102T021022Z
-    until: 2027-01-02T22:10:34Z
-    released: 2027-01-02T02:11:30Z
-    why: CI is red on buildwarden#231 at 706f88bb, so wf owes the build and withholds validate; nothing was run
+    result: pass
+    at:
+      buildwarden/buildwarden: 706f88bb770259d8621cb395ffbb7fdc4a951715
+    by: host:macos-qemu/macbook.attended-20270102T021235Z
+    when: 2027-01-02T02:15:55Z
+    note: released-files.sh passes with warden 0.7.0-dev.11, the driver 1.0.0-dev.2 from the registry and relay 1.0.0-dev.2
+leases:
   - step: validate/windows-hyperv
     by: host:windows-hyperv/windows-desktop.attended-20270102T021022Z
     until: 2027-01-02T22:10:38Z
@@ -159,9 +161,6 @@ leases:
     until: 2027-01-02T22:10:42Z
     released: 2027-01-02T02:11:30Z
     why: CI is red on buildwarden#231 at 706f88bb, so wf owes the build and withholds validate; nothing was run
-  - step: validate/macos-qemu
-    by: host:macos-qemu/macbook.attended-20270102T021235Z
-    until: 2027-01-02T22:12:45Z
   - step: validate/macos-finch
     by: host:macos-finch/macbook.attended-20270102T021235Z
     until: 2027-01-02T22:12:51Z
