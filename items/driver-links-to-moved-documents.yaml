@@ -1,0 +1,3 @@
+item: driver-links-to-moved-documents
+title: 'The separate drivers'' README (all but hyperv''s) and AGENTS.md (qemu, vz, firecracker) name documents of buildwarden that are gone from its main and its program branch: docs/design/componentization.md and program-north-star.md, now in the loop''s repository, and docs/development/loop-contract.md'
+priority: 177
