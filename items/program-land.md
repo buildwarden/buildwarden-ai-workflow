@@ -32,6 +32,9 @@ The old loop's problem text, replaced by the brief on 2026-12-30: Filed by progr
 
 - 2026-12-30 16:02 PT (card, "Approve the detailed landing design, and file its twelve queue items?"): "Approve and file
   them". Filed the same day, with this item's nine entries.
+- 2027-01-02 04:53 PT (q3, card, "Approve two loop settings for the landing: profiles off, Mac takes all nine
+  repositories?"): "Approve both". The six `profile:` lines are out of `config.yaml` and go back after the nine
+  merges; the Mac serves driver-hyperv, driver-firecracker and registry too.
 
 ## Decided without Jeff
 
