@@ -159,10 +159,14 @@ marks:
     by: host:macos-finch/macbook.attended-20270102T021235Z
     when: 2027-01-02T02:15:59Z
     note: released-files.sh passes with warden 0.7.0-dev.11, the driver 1.0.0-dev.2 from the registry and relay 1.0.0-dev.2
+  - step: validate/macos-any
+    result: pass
+    at:
+      buildwarden/buildwarden: 706f88bb770259d8621cb395ffbb7fdc4a951715
+    by: host:macos-any/macbook.attended-20270102T021235Z
+    when: 2027-01-02T02:16:04Z
+    note: the five commands of testing.md exit 0, 36 packages ok
 leases:
   - step: validate/windows-hyperv
     by: host:windows-hyperv/windows-desktop.attended-20270102T021022Z
     until: 2027-01-02T22:10:38Z
-  - step: validate/macos-any
-    by: host:macos-any/macbook.attended-20270102T021235Z
-    until: 2027-01-02T22:12:57Z
