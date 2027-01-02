@@ -151,3 +151,7 @@ marks:
     by: cloud/20270102T125403Z
     when: 2027-01-02T12:55:21Z
     note: Nine landing branches pushed with draft PRs; required CI green at every head; q3 applied in config.yaml; config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review; config.yaml names no profile for buildwarden/buildwarden-relay, so no gate runs there and no changed path raises a design review; config.yaml names no profile for buildwarden/buildwarden-driver-container, so no gate runs there and no changed path raises a design review; config.yaml names no profile for buildwarden/buildwarden-driver-qemu, so no gate runs there and no changed path raises a design review; config.yaml names no profile for buildwarden/buildwarden-driver-vz, so no gate runs there and no changed path raises a design review; config.yaml names no profile for buildwarden/buildwarden-driver-hyperv, so no gate runs there and no changed path raises a design review; config.yaml names no profile for buildwarden/buildwarden-driver-firecracker, so no gate runs there and no changed path raises a design review; config.yaml names no profile for buildwarden/buildwarden-registry, so no gate runs there and no changed path raises a design review
+leases:
+  - step: build
+    by: cloud/20270102T125403Z
+    until: 2027-01-02T14:59:59Z
