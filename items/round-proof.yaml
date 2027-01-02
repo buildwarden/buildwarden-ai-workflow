@@ -64,6 +64,14 @@ findings:
     by: cloud/20270101T234907Z
     found_at:
       buildwarden/buildwarden: a4819fe83613456d693637dcdd3bcbe6c27bbd29
+  - id: f4
+    class: note
+    rule: portability
+    where: buildwarden/buildwarden:tools/native/released-files.sh:70
+    text: 'psh runs powershell.exe with no -ExecutionPolicy. Expand-Archive is a script module (.psm1) in Windows PowerShell 5.1, which the policy Restricted, the default of Windows clients, does not load: windows-service and windows-hyperv would then stop at the unpacking, before anything is installed. Not shown to happen on windows-desktop: its evidence passes -ExecutionPolicy Bypass where it runs a script, and its policy is not recorded; I could not run PowerShell here. Suggested: add -ExecutionPolicy Bypass in psh, which holds for that process alone, as the earlier rounds did.'
+    by: cloud/20270101T234907Z
+    found_at:
+      buildwarden/buildwarden: a4819fe83613456d693637dcdd3bcbe6c27bbd29
 marks:
   - step: build
     result: pass
