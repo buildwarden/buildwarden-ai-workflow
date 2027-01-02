@@ -90,6 +90,14 @@ findings:
     closed_at:
       buildwarden/buildwarden: 706f88bb770259d8621cb395ffbb7fdc4a951715
     closed_by: cloud/20270101T234907Z
+  - id: f5
+    class: note
+    rule: TEST-04
+    where: buildwarden/buildwarden:internal/drivers/registry/fetch_test.go:352
+    text: 'CI at 706f88bb is red by one test: TestBounds on windows-latest, "a part of the file is left: <nil>", in the ci run of 2027-01-02 02:09Z. The branch changes no Go file and the trunk has the same code and test, so this is the trunk''s behaviour, not this diff''s. The cause is not shown; a likely one is that the removal of the partial file after a stopped fetch failed on Windows while something else held it. It keeps ci-ok red until the job is run again. Suggested: re-run the job, and an idea for the test or the removal if it comes again.'
+    by: cloud/20270101T234907Z
+    found_at:
+      buildwarden/buildwarden: 706f88bb770259d8621cb395ffbb7fdc4a951715
 marks:
   - step: build
     result: pass
