@@ -159,3 +159,6 @@ leases:
   - step: validate/macos-qemu
     by: host:macos-qemu/macbook.attended-20270102T021235Z
     until: 2027-01-02T22:12:45Z
+  - step: validate/macos-finch
+    by: host:macos-finch/macbook.attended-20270102T021235Z
+    until: 2027-01-02T22:12:51Z
