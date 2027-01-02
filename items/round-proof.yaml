@@ -10,12 +10,23 @@ work:
   - repository: buildwarden/buildwarden
     trunk: program/componentization
     branch: feat/round-proof
+    pr: 231
 hosts:
   - macos-vz
   - macos-qemu
   - macos-finch
   - linux-kvm
   - windows-hyperv
+  - macos-any
+triggers:
+  - kind: security
+    why: the branch changes .github/workflows/integration.yml
+    by: wf
+    raised_at: 2027-01-02T00:22:43Z
+  - kind: surface
+    why: the branch changes docs/book/src/guide/cli.md, docs/book/src/guide/configuration.md, docs/book/src/guide/output.md
+    by: wf
+    raised_at: 2027-01-02T00:22:43Z
 questions:
   - id: q1
     text: Are the five drivers' v1.0.0-dev.2 released, and is the pull request of their registry entries merged? Nothing can be built or tested before it.
@@ -28,12 +39,11 @@ questions:
     answer: 'Yes for all but vz. Jeff merged the registry''s pull request 10 with 20 entries (2027-01-01 23:48Z), after his card answer "Merge the 20 now, vz follows". vz''s v1.0.0-dev.2 is tagged at 9169ef1a but not released: GitHub gave its release no Mac runner in three tries. Build now; macos-vz is run once vz''s release and entry are out.'
     answered_at: 2027-01-01T23:49:08Z
     applied: a4819fe83613456d693637dcdd3bcbe6c27bbd29
-leases:
+marks:
   - step: build
-    by: cloud/20270101T183909Z
-    until: 2027-01-01T21:00:53Z
-    released: 2027-01-01T19:01:00Z
-    why: waiting on q1
-  - step: build
+    result: pass
+    at:
+      buildwarden/buildwarden: a4819fe83613456d693637dcdd3bcbe6c27bbd29
     by: cloud/20270101T234907Z
-    until: 2027-01-02T01:49:15Z
+    when: 2027-01-02T00:22:43Z
+    note: the released-files script and its rounds; installation page; INTEGRATION_DRIVER docker@1.0.0-dev.2; CI green, 62 of 62 integration
