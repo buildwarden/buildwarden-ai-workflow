@@ -80,7 +80,10 @@ marks:
     by: cloud/20270101T234907Z
     when: 2027-01-02T00:22:43Z
     note: the released-files script and its rounds; installation page; INTEGRATION_DRIVER docker@1.0.0-dev.2; CI green, 62 of 62 integration
-leases:
   - step: review
+    result: fail
+    at:
+      buildwarden/buildwarden: a4819fe83613456d693637dcdd3bcbe6c27bbd29
     by: cloud/20270101T234907Z
-    until: 2027-01-02T02:23:32Z
+    when: 2027-01-02T00:28:51Z
+    note: f1 leftover files committed; f2 the Linux machine's slots stay changed when a build fails; notes f3, f4
