@@ -6,7 +6,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 | Item | Priority | State | Owed |
 |---|---|---|---|
-| program-land | 2 | working | build (cloud, leased to cloud/20270102T125403Z) |
+| program-land | 2 | unknown | see Notes |
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
 | program-end | 3 | queued | build (cloud, waits for program-land) |
@@ -286,16 +286,13 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 
 - config.yaml names no profile for buildwarden/buildwarden-specs, so no gate runs there and no changed path raises a design review
 - config.yaml names no profile for buildwarden/buildwarden-relay, so no gate runs there and no changed path raises a design review
-- config.yaml names no profile for buildwarden/buildwarden-driver-container, so no gate runs there and no changed path raises a design review
-- config.yaml names no profile for buildwarden/buildwarden-driver-qemu, so no gate runs there and no changed path raises a design review
-- config.yaml names no profile for buildwarden/buildwarden-driver-vz, so no gate runs there and no changed path raises a design review
-- config.yaml names no profile for buildwarden/buildwarden-driver-hyperv, so no gate runs there and no changed path raises a design review
-- config.yaml names no profile for buildwarden/buildwarden-driver-firecracker, so no gate runs there and no changed path raises a design review
-- config.yaml names no profile for buildwarden/buildwarden-registry, so no gate runs there and no changed path raises a design review
 - validate/macos-finch: the profile of buildwarden/buildwarden at main lists no native.checks.macos-finch, so a round after any change of the branch re-runs the whole suite
 - validate/macos-vz: the profile of buildwarden/buildwarden at main lists no native.checks.macos-vz, so a round after any change of the branch re-runs the whole suite
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at main lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
 - validate/qemu-any: the profile of buildwarden/buildwarden at main lists no native.checks.qemu-any, so a round after any change of the branch re-runs the whole suite
 - the profile of buildwarden/buildwarden-ai-workflow at main lists no triggers.seam, triggers.surface: for these no changed path raises Jeff's design review, only an agent's word
 - validate/macos-any: the profile of buildwarden/buildwarden-ai-workflow at main lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
+- config.yaml names no profile for buildwarden/buildwarden-driver-container, so no gate runs there and no changed path raises a design review
 - vz-throughput-test: validate/macos-vz: buildwarden/buildwarden-driver-vz lists no native.unaffected.macos-vz, so every change of its branch re-runs the host
+- config.yaml names no profile for buildwarden/buildwarden-driver-vz, so no gate runs there and no changed path raises a design review
+- item program-land: gh api repos/buildwarden/buildwarden-registry/pulls/12 --jq {number: .number, base: .base.ref, head: .head.sha, branch: .head.ref, mergeable: (.mergeable_state // "unknown"), merge_commit: (if .merged then (.merge_commit_sha // "") else "" end), draft: (.draft // false), merged: (.merged // false)}: exit status 1: gh: GitHub access to this repository is not enabled for this session. If this is the new name of a repository that this session has, use the old name. For any other repository: If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to the repository you need, then retry. If add_repo answers that read access is already available and you need GitHub API or write access, call add_repo again with access:"push" to attach the repository with credentials. If this session has no add_repo tool, it cannot add a repository itself: use another way your instructions give to reach the repository if there is one, and otherwise say so in your answer and go on with whatever does not need it. (HTTP 403)
