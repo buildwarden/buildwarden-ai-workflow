@@ -173,3 +173,7 @@ marks:
     by: host:windows-hyperv/windows-desktop.attended-20270102T021022Z
     when: 2027-01-02T03:36:59Z
     note: 'released service 0.1.0 installed and recorded; hyperv and podman 1.0.0-dev.2 from the registry, relay 1.0.0-dev.2, warden v0.7.0-dev.11: both builds pass'
+leases:
+  - step: merge
+    by: machine:windows-desktop/windows-desktop.20270102T034001Z
+    until: 2027-01-02T05:40:20Z
