@@ -166,7 +166,10 @@ marks:
     by: host:macos-any/macbook.attended-20270102T021235Z
     when: 2027-01-02T02:16:04Z
     note: the five commands of testing.md exit 0, 36 packages ok
-leases:
   - step: validate/windows-hyperv
+    result: pass
+    at:
+      buildwarden/buildwarden: 706f88bb770259d8621cb395ffbb7fdc4a951715
     by: host:windows-hyperv/windows-desktop.attended-20270102T021022Z
-    until: 2027-01-02T22:10:38Z
+    when: 2027-01-02T03:36:59Z
+    note: 'released service 0.1.0 installed and recorded; hyperv and podman 1.0.0-dev.2 from the registry, relay 1.0.0-dev.2, warden v0.7.0-dev.11: both builds pass'
