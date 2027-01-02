@@ -23,10 +23,12 @@ triggers:
     why: the branch changes .github/workflows/integration.yml
     by: wf
     raised_at: 2027-01-02T00:22:43Z
+    reviewed_at: 2027-01-02T02:03:48Z
   - kind: surface
     why: the branch changes docs/book/src/guide/cli.md, docs/book/src/guide/configuration.md, docs/book/src/guide/output.md
     by: wf
     raised_at: 2027-01-02T00:22:43Z
+    reviewed_at: 2027-01-02T02:03:48Z
 questions:
   - id: q1
     text: Are the five drivers' v1.0.0-dev.2 released, and is the pull request of their registry entries merged? Nothing can be built or tested before it.
@@ -87,3 +89,7 @@ marks:
     by: cloud/20270101T234907Z
     when: 2027-01-02T00:28:51Z
     note: f1 leftover files committed; f2 the Linux machine's slots stay changed when a build fails; notes f3, f4
+  - step: design-review
+    result: pass
+    by: jeff
+    when: 2027-01-02T02:03:48Z
