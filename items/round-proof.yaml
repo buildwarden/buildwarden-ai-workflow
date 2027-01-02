@@ -56,6 +56,14 @@ findings:
     by: cloud/20270101T234907Z
     found_at:
       buildwarden/buildwarden: a4819fe83613456d693637dcdd3bcbe6c27bbd29
+  - id: f3
+    class: note
+    rule: native round economy
+    where: buildwarden/buildwarden:tools/native/released-files.sh:403
+    text: 'Whether a container runtime runs is checked last, in linux-kvm-builds after four VM builds and in windows-hyperv after the Hyper-V build and doctor. When podman''s machine is stopped the whole step ends with exit 3, and windows-hyperv can only be run again whole, in a new directory. The note and testing.md say to start it first. Suggested: make the same which and info check before the first build.'
+    by: cloud/20270101T234907Z
+    found_at:
+      buildwarden/buildwarden: a4819fe83613456d693637dcdd3bcbe6c27bbd29
 marks:
   - step: build
     result: pass
