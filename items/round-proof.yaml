@@ -124,10 +124,14 @@ marks:
     by: cloud/20270101T234907Z
     when: 2027-01-02T02:08:55Z
     note: f1 to f4 fixed at 706f88bb
-leases:
   - step: review
+    result: pass
+    at:
+      buildwarden/buildwarden: 706f88bb770259d8621cb395ffbb7fdc4a951715
     by: cloud/20270101T234907Z
-    until: 2027-01-02T04:09:43Z
+    when: 2027-01-02T02:11:42Z
+    note: 'delta pass; f1 to f4 fixed; note f5: TestBounds failed once on windows-latest, the trunk''s own'
+leases:
   - step: validate/macos-vz
     by: host:macos-vz/macbook.attended-20270102T021022Z
     until: 2027-01-02T22:10:26Z
