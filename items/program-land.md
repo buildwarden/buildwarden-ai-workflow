@@ -53,3 +53,56 @@ In the design (`program-land.design.md`), 2026-12-30:
 - `round-proof`'s cases are a script on its branch, and firecracker's `setup` gets the driver by its path: the native
   rules refuse the commands as they were written.
 - The tags stay for Jeff to push: `LOOP.md` lets no agent make one, though past rounds were pushed by a session on his card.
+
+## The landing branches (2027-01-02)
+
+Each is the program branch's head plus one commit that names `main`; buildwarden's also merges `main`'s two
+commits in (the README's Sponsors section).
+
+### buildwarden-specs and buildwarden
+
+- Specs: the `release` workflow takes a pre-release tag that is on `main`. The Makefile sets the pre-release
+  rules (`PROGRAM`) by default, in place of `ci.yml`. No tagged directory changed.
+- buildwarden: `driver-release` takes a tag on `main` alone. `check-pins.sh` takes a pin at a tag only, whatever
+  the pull request's base. UX-03 and ORCH-03 lose the program's leave to break a surface, and the design template
+  its "Breaks" section. `released-files.sh` takes `install.sh` from `main`. Links to the other repositories go to `main`.
+
+### Relay and registry
+
+- Relay: a release tag of any kind must be on `main`. Guides, links and the loop's profile name `main`. The relay
+  and its images do not change.
+- Registry: `main` is the one branch that publishes, and the one `registry add` adds to by default.
+
+### The five drivers
+
+- The same five files in each, worded alike: the profile's trunk, `docs/releasing.md`, `release.yml`'s comment, the
+  README and `AGENTS.md`. No code, test or workflow step changes.
+
+### What still says "program", and why
+
+- The changelogs, as history; two test comments that say what a test once allowed; "a program's branch" in general, in
+  the specs' tagged texts.
+- The workflows' filter `program/**`: it names no one branch, and the program branches are kept until `rc.1`.
+- `docs/program/componentization.md` of the loop's repository, named in the relay's `AGENTS.md` and `README.md` and in
+  container's and hyperv's `AGENTS.md`. `program-end` moves that file: the idea `texts-name-the-program-document`.
+
+### Decided without Jeff, in the build
+
+- `check-pins.sh` loses its exception for a commit pin on a program branch. The design does not list the script here;
+  it only makes the check stricter. The tests that accepted such a pin now expect a refusal.
+- The relay's constant `PROGRAM` is removed, not set to `main`: one constant, `MAIN`, holds both kinds of tag.
+- The drivers' tag command makes an annotated tag and says `<tag>`, since `v1.0.0-dev.2` is used.
+- No driver pull request has the label `release`: only a comment of that workflow changes.
+
+### Seen here
+
+- In throwaway clones with local tags: a pre-release on `main` passes the specs', relay's and drivers' tag checks after a
+  merge commit, with the program branch gone too, and one on neither branch is refused. All 22 specification tags pass.
+- Until a driver's kit pin moves past v0.7.0-dev.11, its `driver-release` also takes a pre-release on the program
+  branch (decision 4).
+
+### Not proved before the merges
+
+- A real release from `main` in any repository, and the registry's first publishing from `main`.
+- Links between repositories on `main` are dead until the linked one has landed.
+- Until the program branch leaves the registry's `github-pages` environment, an old run there could serve the registry as it was.
