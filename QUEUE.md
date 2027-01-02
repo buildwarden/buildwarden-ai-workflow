@@ -10,7 +10,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | relay-claim-attempt-timeout | 2 | held |  |
 | prebuilt-artifacts | 3 | held |  |
 | program-end | 3 | queued | build (cloud, waits for program-land) |
-| round-proof | 3 | needs-jeff | build (cloud, waits for q1) |
+| round-proof | 3 | needs-host | validate/windows-hyperv (host:windows-hyperv, leased to host:windows-hyperv/windows-desktop.attended-20270102T021022Z) |
 | failed-build-never-passes | 4 | queued | design (cloud, waits for program-land) |
 | workdir-in-context | 4 | held |  |
 | collector-failure-fails-open | 5 | queued | design (cloud, waits for program-land) |
@@ -142,12 +142,9 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 | hyperv-service-release-cache-off | 173 | idea |  |
 | vz-fewer-macos-prompts | 174 | idea |  |
 | driver-mac-files-say-modified | 175 | idea |  |
+| driver-fetch-cancel-leaves-part | 176 | idea |  |
 
 127 items have merged (`items/done/`).
-
-## Needs Jeff, 2: past scoping, and needing a round with him
-
-- round-proof: q1 (blocks build): Are the five drivers' v1.0.0-dev.2 released, and is the pull request of their registry entries merged? Nothing can be built or tested before it.
 
 ## As Jeff chooses, 4: saved for scoping
 
@@ -280,6 +277,7 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - hyperv-service-release-cache-off: an idea to scope: buildwarden-driver-hyperv's release-service.yml leaves setup-go's cache on where release.yml turns it off: once the program is on main, main's ci writes a cache under the same key, and a later service/v* tag would build the LocalSystem program from it; set cache: false before the service's next release after v0.1.0
 - vz-fewer-macos-prompts: an idea to scope: The separate vz driver asks for less on a Mac: find what causes the 'disk not ejected properly' messages, the repeated Local Network prompts and the sudo for every image refresh, and make each one a first-setup step or unnecessary (Jeff, 2027-01-01)
 - driver-mac-files-say-modified: an idea to scope: The separate QEMU and container drivers' released Mac files record a modified source tree (vcs.modified=true), because release.yml builds them after writing its untracked release/ directory in the clone: build them so that the record is true
+- driver-fetch-cancel-leaves-part: an idea to scope: warden's driver download can leave a part of the file when it is cancelled, and says nothing: bounded (internal/drivers/registry/fetch.go) drops save's error when the removal fails, and returns after a wait without it; seen as TestBounds on Windows CI (2027-01-02, run 53233735421)
 
 ## Notes
 
@@ -297,4 +295,5 @@ Written by `wf status -o`. Do not edit: the item files are the state.
 - validate/macos-finch: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-finch, so a round after any change of the branch re-runs the whole suite
 - validate/linux-kvm: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.linux-kvm, so a round after any change of the branch re-runs the whole suite
 - validate/windows-hyperv: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.windows-hyperv, so a round after any change of the branch re-runs the whole suite
+- validate/macos-any: the profile of buildwarden/buildwarden at program/componentization lists no native.checks.macos-any, so a round after any change of the branch re-runs the whole suite
 - item vz-throughput-test: config.yaml names the profile buildwarden/buildwarden-driver-vz:loop-profile.yaml at origin/main: .dev/checkouts/buildwarden/buildwarden-driver-vz has no loop-profile.yaml at refs/remotes/origin/main
