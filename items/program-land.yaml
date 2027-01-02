@@ -118,5 +118,5 @@ marks:
     when: 2026-12-31T00:03:17Z
 leases:
   - step: build
-    by: cloud/20270101T234907Z
-    until: 2027-01-02T05:41:08Z
+    by: cloud/20270102T065606Z
+    until: 2027-01-02T08:56:17Z
