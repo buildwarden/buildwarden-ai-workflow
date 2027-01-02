@@ -1,0 +1,3 @@
+item: driver-fetch-cancel-leaves-part
+title: 'warden''s driver download can leave a part of the file when it is cancelled, and says nothing: bounded (internal/drivers/registry/fetch.go) drops save''s error when the removal fails, and returns after a wait without it; seen as TestBounds on Windows CI (2027-01-02, run 53233735421)'
+priority: 176
