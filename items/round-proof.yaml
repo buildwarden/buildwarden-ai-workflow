@@ -39,6 +39,15 @@ questions:
     answer: 'Yes for all but vz. Jeff merged the registry''s pull request 10 with 20 entries (2027-01-01 23:48Z), after his card answer "Merge the 20 now, vz follows". vz''s v1.0.0-dev.2 is tagged at 9169ef1a but not released: GitHub gave its release no Mac runner in three tries. Build now; macos-vz is run once vz''s release and entry are out.'
     answered_at: 2027-01-01T23:49:08Z
     applied: a4819fe83613456d693637dcdd3bcbe6c27bbd29
+findings:
+  - id: f1
+    class: fix
+    rule: 'consolidation: dead code'
+    where: buildwarden/buildwarden:old.exe:1
+    text: 'The commit ships two files of the builder''s Windows stand-in run: old.exe at the repository''s root, a shell script that prints an invented service answer (ok true, version dev), and the empty wp/warden-driver-qemu. Nothing names either, and no document or the note mentions them. Trigger: merging this branch puts them in the trunk, and in main with program-land, where a root old.exe also reads as a shipped binary. Fix: git rm old.exe wp/warden-driver-qemu. The worktree has pf/BuildWarden/warden-hyperv-service.exe from the same run, ignored by git, to delete too.'
+    by: cloud/20270101T234907Z
+    found_at:
+      buildwarden/buildwarden: a4819fe83613456d693637dcdd3bcbe6c27bbd29
 marks:
   - step: build
     result: pass
